@@ -10,6 +10,7 @@ For each lead (a census row with a Gaia event window [w0, w1] from its alert lig
 Output: results/evidence.csv (one row per lead) and results/evidence_null.csv.
 Usage: python src/evidence.py [--no-atlas] [--limit N]
 """
+import hashlib
 import json
 import sys
 import time
@@ -185,14 +186,23 @@ def vsx_type(name, ra, dec):
 
 
 def neighbours(pool):
-    rows = []
-    for i in range(0, len(pool), 40):
-        c = pool.iloc[i:i + 40]
+    """Gaia DR4 sources within 6" of each pool star. Every earlier 6" query result (data/cache/ev_nb6_*)
+    is reused per star: a star is covered when its own row is in the union (its circle was queried).
+    Only uncovered stars are queried, in chunks of 40. Before 2026-12-07 the cache key was the tuple
+    of 40 ids, so any change to the pool re-queried all ~860 stars against an overloaded archive."""
+    cached = [pd.read_parquet(f) for f in CACHE.glob("ev_nb6_*.parquet")]
+    g = pd.concat(cached, ignore_index=True).drop_duplicates("source_id") if cached else \
+        pd.DataFrame(columns=["source_id", "ra", "dec", "phot_g_mean_mag"])
+    todo = pool[~pool.source_id.isin(g.source_id)]
+    rows = [g]
+    for i in range(0, len(todo), 40):
+        c = todo.iloc[i:i + 40]
         circ = " OR ".join(f"1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',{r.ra},{r.dec},{6/3600}))" for r in c.itertuples())
-        key = abs(hash(tuple(c.source_id))) % 10**10
+        key = int(hashlib.sha1(",".join(map(str, sorted(c.source_id))).encode()).hexdigest()[:10], 16)
         rows.append(query(f"SELECT source_id, ra, dec, phot_g_mean_mag FROM gaiadr4.gaia_source WHERE {circ}",
                           name=f"ev_nb6_{key}"))
-    g = pd.concat(rows, ignore_index=True)
+    print(f"  neighbours: {len(pool) - len(todo)} stars from cache, {len(todo)} queried", flush=True)
+    g = pd.concat(rows, ignore_index=True).drop_duplicates("source_id")
     out = {}
     for r in pool.itertuples():
         sep = np.hypot((g.ra - r.ra) * np.cos(np.radians(r.dec)), g.dec - r.dec) * 3600
@@ -254,7 +264,11 @@ def survey_row(r, name, fn, min_faint, floor, atlas=False):
     if lc is None:
         return {f"{name}": "NO_COVERAGE"}, None
     t, y, grp = lc
-    res = window_test(t, y, r.w0, r.w1, min_faint=min_faint, floor=floor, group=grp,
+    # Trial #43: when the star is still faint at the end of its Gaia light curve (ends_faint), the event
+    # continues past w1, so survey epochs after w1 are not baseline (Gaia23btd: ATLAS and ASAS-SN show the
+    # fade continuing to 2024.9 while the Gaia window ends at 2023.75).
+    open_end = [(r.w1, 1e6)] if getattr(r, "ends_faint", False) == True else []  # noqa: E712 (NaN-safe)
+    res = window_test(t, y, r.w0, r.w1, exclude=open_end, min_faint=min_faint, floor=floor, group=grp,
                       contra_depth=None if name == "neowise" else r.depth)
     a = gaia_lc(r.Name, r.source_id)
     nw = null_window(r.w0, r.w1, t, a.g_obs_time.to_numpy() + GAIA_MJD0, a.g_mag.to_numpy(), r.g_base)

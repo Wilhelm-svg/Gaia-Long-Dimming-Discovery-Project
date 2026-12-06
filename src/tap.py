@@ -18,7 +18,21 @@ GAIA_TAP = "https://gea.esac.esa.int/tap-server/tap"
 # Gaia DR4 is also served by the ARI Heidelberg partner data centre (verified 2026-12-07: gaiadr4.gaia_source
 # answered in 3 s while ESA returned 503). Gaia queries fail over to it; cached results record the service used.
 GAIA_MIRRORS = [GAIA_TAP, "https://gaia.ari.uni-heidelberg.de/tap"]
-_last_good = {"gaia": GAIA_TAP}  # failover memory: skip a server that just returned 503
+_GOOD_FILE = CACHE / "_tap_last_good.txt"  # failover memory shared by all processes (each job used to
+# start at ESA and wait out a 503 first)
+
+
+def _load_good():
+    try:
+        svc, ts = _GOOD_FILE.read_text().split()
+        if svc in GAIA_MIRRORS and time.time() - float(ts) < 1800:  # trust it for 30 min, then retry ESA
+            return svc
+    except Exception:
+        pass
+    return GAIA_TAP
+
+
+_last_good = {"gaia": _load_good()}  # failover memory: skip a server that just returned 503
 SIMBAD_TAP = "https://simbad.cds.unistra.fr/simbad/sim-tap"
 VIZIER_TAP = "https://tapvizier.cds.unistra.fr/TAPVizieR/tap"
 
@@ -93,6 +107,10 @@ def query(adql, name=None, service=GAIA_TAP, mode="sync", retries=4, timeout=180
             txt.write_text(f"-- service: {svc}\n-- fetched: {time.strftime('%Y-%m-%d %H:%M:%S')}\n{adql}\n")
             if service == GAIA_TAP:
                 _last_good["gaia"] = svc
+                try:
+                    _GOOD_FILE.write_text(f"{svc} {time.time()}")
+                except OSError:
+                    pass
             return df
         except QueryError as e:
             if svc == service:  # the primary rejected the query itself: retrying will not help

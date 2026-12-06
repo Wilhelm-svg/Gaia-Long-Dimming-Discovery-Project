@@ -8,7 +8,7 @@ pre-ZTF part of the pool. Output: results/evidence_atlas.csv. Usage: python src/
 """
 import sys
 import time
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 import pandas as pd
 
@@ -31,8 +31,12 @@ def main(n=150):
         row, _ = evidence.survey_row(r, "atlas", None, 3, 0.2, atlas=True)
         return {"source_id": sid, "Name": r.Name, **row}
 
+    # as_completed, not map: map yields in submission order, so one slow star hid every finished one
+    # (2026-12-07: 3 results had arrived while the log still showed none).
     with ThreadPoolExecutor(8) as ex:
-        for k, row in enumerate(ex.map(run, e.source_id)):
+        futs = [ex.submit(run, s) for s in e.source_id]
+        for k, fu in enumerate(as_completed(futs)):
+            row = fu.result()
             out.append(row)
             print(f"  {k + 1}/{len(e)} {row['Name']} {row.get('atlas')} ({time.time() - t0:.0f}s)", flush=True)
             save_csv(pd.DataFrame(out), RESULTS / "evidence_atlas.csv")

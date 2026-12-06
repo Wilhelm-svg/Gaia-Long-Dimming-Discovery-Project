@@ -50,6 +50,13 @@ def fetch(source_ids, chunk=10):
     abort a batch; callers must handle sources missing from the returned dict."""
     LC.mkdir(parents=True, exist_ok=True)
     todo = [int(s) for s in source_ids if not (LC / f"{int(s)}.parquet").exists()]
+    if todo:  # bulk CDN first (identical files; DataLink returned 503 for hours on 2026-12-07)
+        try:
+            import gaia_bulk
+            gaia_bulk.fetch(todo)
+        except Exception as e:
+            print(f"  bulk route failed ({str(e)[:100]}); falling back to DataLink", flush=True)
+        todo = [s for s in todo if not (LC / f"{s}.parquet").exists()]
     for i in range(0, len(todo), chunk):
         try:
             parts = _download(todo[i:i + chunk])

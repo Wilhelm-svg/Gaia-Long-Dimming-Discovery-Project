@@ -5,7 +5,7 @@ Usage: python src/survey_batch.py <survey> [N]
 """
 import sys
 import time
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 import pandas as pd
 
@@ -28,8 +28,9 @@ def main(survey, n=400):
         row, _ = evidence.survey_row(r, survey, fn, mf, fl)
         return {"source_id": r.source_id, "Name": r.Name, **row}
 
-    with ThreadPoolExecutor(4) as ex:
-        for k, row in enumerate(ex.map(run, rows)):
+    with ThreadPoolExecutor(4) as ex:  # as_completed: one slow star must not hide finished ones
+        for k, fu in enumerate(as_completed([ex.submit(run, r) for r in rows])):
+            row = fu.result()
             out.append(row)
             if (k + 1) % 10 == 0 or row.get(survey) == "CONFIRMS":
                 print(f"  {k + 1}/{len(rows)} {row['Name']} {row.get(survey)} ({time.time() - t0:.0f}s)", flush=True)

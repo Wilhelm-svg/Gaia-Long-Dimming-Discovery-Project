@@ -34,18 +34,22 @@ def token():
     return t
 
 
-def fetch(source_id, ra, dec, mjd_min=57000.0, poll=15, max_wait=3600):
-    """Return the raw ATLAS forced-photometry table for one position (cached)."""
+def fetch(source_id, ra, dec, mjd_min=57000.0, poll=30, max_wait=6 * 3600):
+    """Return the raw ATLAS forced-photometry table for one position (cached).
+    The task URL is stored in data/atlas/<id>.task as soon as it is queued, so a restarted job resumes
+    polling the same task instead of queueing a duplicate (2026-12-07: duplicates from killed jobs held
+    our per-user slots, and the shared queue was ~1,100 tasks deep). A task that fails is deleted."""
     ADIR.mkdir(parents=True, exist_ok=True)
-    f = ADIR / f"{int(source_id)}.txt"
+    f, tf = ADIR / f"{int(source_id)}.txt", ADIR / f"{int(source_id)}.task"
     if not f.exists():
         h = {"Authorization": f"Token {token()}", "Accept": "application/json"}
-        task_url = None
+        task_url = tf.read_text().strip() if tf.exists() else None
         while not task_url:
             r = requests.post(f"{BASE}/queue/", headers=h, timeout=60,
                               data={"ra": ra, "dec": dec, "mjd_min": mjd_min, "send_email": False})
             if r.status_code == 201:
                 task_url = r.json()["url"]
+                tf.write_text(task_url)
             elif r.status_code == 429:  # throttled: wait as told
                 time.sleep(int(r.headers.get("Retry-After", 30)))
             else:
@@ -53,17 +57,23 @@ def fetch(source_id, ra, dec, mjd_min=57000.0, poll=15, max_wait=3600):
         t0 = time.time()
         while True:
             r = requests.get(task_url, headers=h, timeout=60)
+            if r.status_code == 404:  # task gone (deleted or expired): queue a new one next call
+                tf.unlink(missing_ok=True)
+                raise RuntimeError(f"ATLAS task vanished: {task_url}")
             r.raise_for_status()
             j = r.json()
             if j.get("finishtimestamp"):
                 if j.get("error_msg"):
+                    requests.delete(task_url, headers=h, timeout=60)
+                    tf.unlink(missing_ok=True)
                     raise RuntimeError(f"ATLAS task failed: {j['error_msg']}")
                 res = requests.get(j["result_url"], headers=h, timeout=120)
                 res.raise_for_status()
                 f.write_text(res.text, encoding="utf-8")
                 requests.delete(task_url, headers=h, timeout=60)
+                tf.unlink(missing_ok=True)
                 break
-            if time.time() - t0 > max_wait:
+            if time.time() - t0 > max_wait:  # keep the task (and its .task file): a rerun resumes it
                 raise TimeoutError(f"ATLAS task not finished after {max_wait} s: {task_url}")
             time.sleep(poll)
     return pd.read_csv(io.StringIO(f.read_text(encoding="utf-8").replace("###", "")), sep=r"\s+")

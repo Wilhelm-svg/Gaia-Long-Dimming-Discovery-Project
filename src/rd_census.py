@@ -9,12 +9,12 @@ Priority: not a DR4 YSO first (off-plane YSOs sit in well-studied star-forming r
 Output: results/alert_census_rd.csv. Usage: python src/rd_census.py [max_dr4_lcs]
 """
 import sys
-import time
 
 import numpy as np
 import pandas as pd
 
 import alert_lc
+import gaia_bulk
 import lightcurves
 from alert_census import event_features, triage
 from tap import DATA, RESULTS, save_csv
@@ -23,8 +23,10 @@ from tap import DATA, RESULTS, save_csv
 def gaia_lc(name, sid):
     """G light curve for a census Name: alert light curve, or DR4 epoch photometry for DR4_ names."""
     if str(name).startswith("DR4_"):
-        f = lightcurves.LC / f"{int(sid)}.parquet"
-        return pd.read_parquet(f) if f.exists() else pd.DataFrame(columns=["g_obs_time", "g_mag"])
+        for f in (lightcurves.LC / f"{int(sid)}.parquet", gaia_bulk.LC_G / f"{int(sid)}.parquet"):  # full, else G-only
+            if f.exists():
+                return pd.read_parquet(f)
+        return pd.DataFrame(columns=["g_obs_time", "g_mag"])
     return alert_lc.fetch(name)
 
 
@@ -46,23 +48,33 @@ def main(max_dr4=400):
     d = d.sort_values(["yso", "ecl", "g_range"], ascending=[True, True, False]).reset_index(drop=True)
     print(f"hits {len(d)}; with an alert {(~d.Name.str.startswith('DR4_')).sum()}; DR4 YSO {d.yso.sum()}", flush=True)
     need = d[d.Name.str.startswith("DR4_")].source_id.head(max_dr4).tolist()
-    for attempt in range(8 if need else 0):  # ESA DataLink 503s come in bursts (2026-12-07): retry later
-        got = lightcurves.fetch(need, chunk=10)
-        print(f"DataLink pass {attempt + 1}: {len(got)}/{len(need)} light curves cached", flush=True)
-        if len(got) == len(need):
-            break
-        time.sleep(300)
-    rng = np.random.default_rng(20261207)
-    feats = []
-    for r in d.itertuples():
-        try:
-            lc = gaia_lc(r.Name, r.source_id)
-        except Exception as e:  # gsaweb connect timeouts (2026-12-07): row stays NO_LC, retried next run
-            print(f"  {r.Name}: light curve not fetched ({str(e)[:60]})", flush=True)
-            lc = pd.DataFrame()
-        feats.append({"source_id": r.source_id, **(event_features(lc, rng) if len(lc) else {"n_g": 0})})
-    d = d.merge(pd.DataFrame(feats), on="source_id", how="left")
-    d["triage"] = [triage(r) if r.n_g >= 10 else "NO_LC" for _, r in d.iterrows()]
+    # Progressive filtering (Principle 3): stage 1 reads G only from the bulk CDN (~12 MB per row group,
+    # trial #42); stage 2 reads all colour columns only for stars whose G light curve is a dipping event.
+    if need:
+        got = gaia_bulk.fetch(need, cols=gaia_bulk.G_COLS, outdir=gaia_bulk.LC_G)
+        print(f"stage 1 (G only): {len(got)}/{len(need)} light curves", flush=True)
+
+    def features(frame):
+        rng, out = np.random.default_rng(20261207), []
+        for r in frame.itertuples():
+            try:
+                lc = gaia_lc(r.Name, r.source_id)
+            except Exception as e:  # gsaweb connect timeouts (2026-12-07): row stays NO_LC
+                print(f"  {r.Name}: light curve not fetched ({str(e)[:60]})", flush=True)
+                lc = pd.DataFrame()
+            out.append({"source_id": r.source_id, **(event_features(lc, rng) if len(lc) else {"n_g": 0})})
+        f = frame[["source_id"]].merge(pd.DataFrame(out), on="source_id", how="left")
+        f["triage"] = [triage(x) if x.n_g >= 10 else "NO_LC" for _, x in f.iterrows()]
+        return f
+
+    f = features(d)
+    keep = f[f.triage.isin(["SINGLE_EVENT", "LONG_STATE", "REPEATER"]) & (f.depth >= 0.8) & (f.asym_m > 0.25)]
+    full = [s for s in keep.source_id if s in set(need)]
+    if full:
+        lightcurves.fetch(full)  # bulk first, DataLink fallback: adds BP/RP for the colour slope
+        print(f"stage 2 (all columns): {len(full)} dipping candidates", flush=True)
+        f = features(d)  # recompute: the full files now take precedence and carry colours
+    d = d.merge(f, on="source_id", how="left")
     d["bp_rp0"] = d.bp_rp  # no extinction correction (see docstring)
     d["dr4_extragal"] = False
     d = d[d.triage != "NO_LC"]  # rows without a light curve yet are added by a later run (cache-first)

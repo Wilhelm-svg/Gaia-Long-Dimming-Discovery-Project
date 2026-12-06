@@ -30,7 +30,7 @@ Root cause (2026-12-06/07, confirmed with timestamps): the agent's shell tool re
 | SIMBAD | IDIA mirror `https://simbad.idia.ac.za/simbad/sim-tap` (0.8 s), Harvard as fallback | CDS Strasbourg offline since late Oct 2026 (cybersecurity incident). `novelty.simbad_cone`, `simbad_refs` |
 | VizieR | `https://vizier.idia.ac.za/viz-bin/asu-tsv` or Harvard `asu-tsv` | TAPVizieR at CDS and IDIA does not answer |
 | Gaia DR4 TAP | ESA, failing over to ARI Heidelberg `https://gaia.ari.uni-heidelberg.de/tap` | automatic in `tap.query` |
-| Gaia epoch photometry | alert light curves (`src/alert_lc.py`) first; DataLink only for BP/RP colour | DataLink ~1 source/min |
+| Gaia epoch photometry | DR4 bulk CDN (`src/gaia_bulk.py`; used automatically by `lightcurves.fetch`), DataLink as fallback | identical to DataLink (trial #42). ~15 MB per star for G only, ~45-65 MB with BP/RP. Alert light curves (`src/alert_lc.py`) for post-2020 Gaia data. Full playbook: `docs/kb/10-data-access-playbook.md` |
 | ATLAS forced photometry | `src/atlas.py`, batch: `src/atlas_batch.py` | token in the git-ignored `.env` (`ATLAS_TOKEN=...`); never commit it. Difference flux: per-camera reference correction in `evidence.atlas_lc` |
 | ADS literature (full text) | `evidence.ads` | `ADS_TOKEN` in `.env`; TNS discovery reports are excluded as "papers" |
 | NEOWISE, many stars at once | `src/neowise_batch.py` (IRSA TAP_UPLOAD) | one job for 200 positions instead of a 3-5 min cone each; matches the cones exactly. Since trial #40 it keeps only the nearest detection per exposure (cache `neowise2_*`) and flags blends |
