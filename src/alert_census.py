@@ -85,15 +85,24 @@ def match_dr4(t, tag="census"):
 
 
 def dr4_context(ids, tag="census"):
+    """gaia_source columns, plus GSP-Phot extinction/Teff from ap_xp when available. ap_xp is a separate
+    query because the ARI mirror has no ap_xp table: when ESA is down (503, 2026-12-07) the census
+    still runs, with NaN extinction (abs_g then uses A_G = 0 and bp_rp0 = bp_rp)."""
     parts = []
     for i in range(0, len(ids), 400):
         s = ",".join(str(x) for x in ids[i:i + 400])
-        parts.append(query(f"""SELECT g.source_id, g.ra, g.dec, g.l, g.b, g.phot_g_mean_mag AS gmag, g.bp_rp,
-            g.parallax, g.parallax_over_error AS plx_snr, g.ruwe, g.ipd_frac_multi_peak AS ipd_mp,
-            g.phot_variable_best_class AS best_class, a.ag_gspphot AS ag, a.abp_gspphot AS abp,
-            a.arp_gspphot AS arp, a.teff_gspphot AS teff
-            FROM gaiadr4.gaia_source AS g LEFT OUTER JOIN gaiadr4.ap_xp AS a ON a.source_id = g.source_id
-            WHERE g.source_id IN ({s})""", name=f"{tag}_ctx_{_key(ids[i:i + 400])}"))
+        g = query(f"""SELECT source_id, ra, dec, l, b, phot_g_mean_mag AS gmag, bp_rp,
+            parallax, parallax_over_error AS plx_snr, ruwe, ipd_frac_multi_peak AS ipd_mp,
+            phot_variable_best_class AS best_class
+            FROM gaiadr4.gaia_source WHERE source_id IN ({s})""", name=f"{tag}_gs_{_key(ids[i:i + 400])}")
+        try:
+            a = query(f"""SELECT source_id, ag_gspphot AS ag, abp_gspphot AS abp, arp_gspphot AS arp,
+                teff_gspphot AS teff FROM gaiadr4.ap_xp WHERE source_id IN ({s})""",
+                      name=f"{tag}_ap_{_key(ids[i:i + 400])}", retries=2)
+        except Exception as e:
+            print(f"  ap_xp unavailable ({str(e)[:60]}): extinction left NaN", flush=True)
+            a = pd.DataFrame(columns=["source_id", "ag", "abp", "arp", "teff"])
+        parts.append(g.merge(a, on="source_id", how="left"))
     return pd.concat(parts, ignore_index=True)
 
 

@@ -19,9 +19,11 @@ from alert_census import event_features, extragalactic, triage
 from tap import DATA, RESULTS
 
 
-def main(limit=None):
+def main(limit=None, cached_only=False):
     a = pd.read_csv(DATA / "gaia_alerts_index.csv")
     a = a[~extragalactic(a.Comment) & ~extragalactic(a.Class)].reset_index(drop=True)
+    if cached_only:  # gsaweb unreachable (2026-12-07): scan the light curves already on disk
+        a = a[[(alert_lc.ADIR / f"{n}.csv").exists() for n in a.Name]].reset_index(drop=True)
     if limit:
         a = a.head(limit)
     print(f"stellar alerts to scan: {len(a)}", flush=True)
@@ -52,4 +54,5 @@ def main(limit=None):
 
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]) if len(sys.argv) > 1 else None)
+    args = [x for x in sys.argv[1:] if x != "--cached"]
+    main(int(args[0]) if args else None, cached_only="--cached" in sys.argv)

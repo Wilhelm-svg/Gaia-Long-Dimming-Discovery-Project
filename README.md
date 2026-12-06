@@ -33,7 +33,11 @@ Root cause (2026-12-06/07, confirmed with timestamps): the agent's shell tool re
 | Gaia epoch photometry | alert light curves (`src/alert_lc.py`) first; DataLink only for BP/RP colour | DataLink ~1 source/min |
 | ATLAS forced photometry | `src/atlas.py`, batch: `src/atlas_batch.py` | token in the git-ignored `.env` (`ATLAS_TOKEN=...`); never commit it. Difference flux: per-camera reference correction in `evidence.atlas_lc` |
 | ADS literature (full text) | `evidence.ads` | `ADS_TOKEN` in `.env`; TNS discovery reports are excluded as "papers" |
-| NEOWISE, many stars at once | `src/neowise_batch.py` (IRSA TAP_UPLOAD) | one job for 200 positions instead of a 3-5 min cone each; matches the cones exactly |
+| NEOWISE, many stars at once | `src/neowise_batch.py` (IRSA TAP_UPLOAD) | one job for 200 positions instead of a 3-5 min cone each; matches the cones exactly. Since trial #40 it keeps only the nearest detection per exposure (cache `neowise2_*`) and flags blends |
+| ASAS-SN light curves | Sky Patrol V3 `https://asassn-v3.ifa.hawaii.edu`, `src/asassn.py` | V2/pyasassn retired 2026-12-01. V3 resolves Gaia DR4 ids (`/v3/gaia/dr4/<id>/light-curves`), CSV via `format=csv`. One request at a time (HTTP 429 with 4 threads) |
+| Gaia alert light curves offline | `alert_lc.OFFLINE = True` / `alert_scan.py --cached` / `rd_census.py --offline` | gsaweb stopped answering on 2026-12-07; 5,083 light curves are cached in `data/alert_lc/` |
+| Slow surveys on the novel tiers only | `src/survey_batch.py <ztf|asassn>`, `evidence.py --fast` | the full pool is checked against fast surveys; ZTF (~40 s/star) and ASAS-SN only for tiers A/B/C |
+| Several steps in one detached job | `tools/bg.py --log NAME tools/chain.py "src/a.py x" "src/b.py"` | stops at the first failure |
 
 ## Batch evidence chain
 `src/evidence.py` runs every check on every census lead (neighbours, SIMBAD status, VSX, ADS, ZTF, SkyMapper, NEOWISE; ATLAS via `atlas_batch.py`) with one window test per survey and a null window on the same star. Output `results/evidence.csv`, ranked by the number of independent instruments that confirm. `src/alert_scan.py` scans the light curves of all ~13,000 stellar alerts for fades, whatever the alert comment says.

@@ -17,7 +17,7 @@ import pandas as pd
 import alert_lc
 import lightcurves
 from alert_census import event_features, triage
-from tap import DATA, RESULTS
+from tap import DATA, RESULTS, save_csv
 
 
 def gaia_lc(name, sid):
@@ -30,7 +30,8 @@ def gaia_lc(name, sid):
 
 def main(max_dr4=400):
     d = pd.read_csv(RESULTS / "rd_dimmers.csv", dtype={"source_id": "int64"})
-    d = d[~d.spurious].copy()
+    # the DR4 query's n_g (vari_summary epoch count) would clash with event_features' n_g on merge
+    d = d[~d.spurious].rename(columns={"n_g": "n_g_vs"})
     a = pd.read_csv(DATA / "gaia_alerts_index.csv")
     names, comments = [], []
     for r in d.itertuples():
@@ -45,7 +46,7 @@ def main(max_dr4=400):
     d = d.sort_values(["yso", "ecl", "g_range"], ascending=[True, True, False]).reset_index(drop=True)
     print(f"hits {len(d)}; with an alert {(~d.Name.str.startswith('DR4_')).sum()}; DR4 YSO {d.yso.sum()}", flush=True)
     need = d[d.Name.str.startswith("DR4_")].source_id.head(max_dr4).tolist()
-    for attempt in range(8):  # ESA DataLink returns 503 in bursts (2026-12-07): retry missing ones later
+    for attempt in range(8 if need else 0):  # ESA DataLink 503s come in bursts (2026-12-07): retry later
         got = lightcurves.fetch(need, chunk=10)
         print(f"DataLink pass {attempt + 1}: {len(got)}/{len(need)} light curves cached", flush=True)
         if len(got) == len(need):
@@ -54,17 +55,24 @@ def main(max_dr4=400):
     rng = np.random.default_rng(20261207)
     feats = []
     for r in d.itertuples():
-        lc = gaia_lc(r.Name, r.source_id)
+        try:
+            lc = gaia_lc(r.Name, r.source_id)
+        except Exception as e:  # gsaweb connect timeouts (2026-12-07): row stays NO_LC, retried next run
+            print(f"  {r.Name}: light curve not fetched ({str(e)[:60]})", flush=True)
+            lc = pd.DataFrame()
         feats.append({"source_id": r.source_id, **(event_features(lc, rng) if len(lc) else {"n_g": 0})})
     d = d.merge(pd.DataFrame(feats), on="source_id", how="left")
     d["triage"] = [triage(r) if r.n_g >= 10 else "NO_LC" for _, r in d.iterrows()]
     d["bp_rp0"] = d.bp_rp  # no extinction correction (see docstring)
     d["dr4_extragal"] = False
-    d.to_csv(RESULTS / "alert_census_rd.csv", index=False)
+    d = d[d.triage != "NO_LC"]  # rows without a light curve yet are added by a later run (cache-first)
+    save_csv(d, RESULTS / "alert_census_rd.csv")
     print(d.triage.value_counts().to_string())
     print(pd.crosstab(d.triage, d.yso).to_string())
     print("DONE")
 
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]) if len(sys.argv) > 1 else 400)
+    alert_lc.OFFLINE = "--offline" in sys.argv
+    args = [x for x in sys.argv[1:] if x != "--offline"]
+    main(int(args[0]) if args else 400)

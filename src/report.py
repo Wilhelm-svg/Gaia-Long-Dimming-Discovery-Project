@@ -34,6 +34,8 @@ def main():
                      if (RESULTS / f).exists()]).drop_duplicates("Name")
     e = e.drop(columns=["dr4_extragal", "best_class"], errors="ignore").merge(cen, on="Name", how="left")
     sv = [s for s in SURVEYS if s in e]
+    if "neowise_blend" in e:  # trial #40: blended NEOWISE light curves are reported, not counted
+        e.loc[e.neowise_blend.fillna(False).astype(bool) & (e.neowise == "CONFIRMS"), "neowise"] = "BLENDED"
     e["n_confirm"] = sum((e[s] == "CONFIRMS").astype(int) for s in sv)
     e["n_contradict"] = sum((e[s] == "CONTRADICTS").astype(int) for s in sv)
     e["confirmed_by"] = e.apply(lambda r: ",".join(s for s in sv if r[s] == "CONFIRMS"), axis=1)

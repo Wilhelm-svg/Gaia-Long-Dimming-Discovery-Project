@@ -69,3 +69,22 @@ def test_atlas_per_camera_reference_is_removed(monkeypatch):
     res = evidence.window_test(tt, y, W0, W1)
     assert res["verdict"] == "CONFIRMS"
     assert abs(res["median_event_delta"] - (-2.5 * np.log10(0.4))) < 0.15  # ~1.0 mag
+
+
+def test_neowise_nearest_drops_blended_neighbour():
+    """Trial #40: two detections per exposure (target 0.4", neighbour 2.5" and 3.5 mag brighter);
+    only the target's survive, and the star is flagged as blended."""
+    from wise import blended, nearest
+    ra, dec = 100.0, -30.0
+    mjd = np.repeat(np.arange(58000.0, 58010.0), 2)
+    off = np.tile([0.4, 2.5], 10) / 3600
+    d = pd.DataFrame({"mjd": mjd, "ra": ra + off / np.cos(np.radians(dec)), "dec": dec,
+                      "w1mpro": np.tile([15.0, 11.5], 10)})
+    n = nearest(d, ra, dec)
+    assert len(n) == 10 and (n.w1mpro == 15.0).all() and blended(n)
+
+
+def test_neowise_single_source_not_blended():
+    from wise import blended, nearest
+    d = pd.DataFrame({"mjd": np.arange(58000.0, 58010.0), "ra": 100.0, "dec": -30.0, "w1mpro": 15.0})
+    assert not blended(nearest(d, 100.0, -30.0))

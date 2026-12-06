@@ -102,12 +102,13 @@ def smapper(r):
 
 
 def neowise(r):
-    from wise import neowise as nw
-    if (CACHE / f"neowise_{int(r.source_id)}.empty").exists():  # neowise_batch found no detections
+    from wise import blended, neowise as nw
+    if (CACHE / f"neowise2_{int(r.source_id)}.empty").exists():  # neowise_batch found no detections
         return None
-    d = nw(int(r.source_id), r.ra, r.dec)
+    d = nw(int(r.source_id), r.ra, r.dec)  # nearest detection per exposure (trial #40)
     if len(d) == 0:
         return None
+    BLEND[int(r.source_id)] = blended(d)
     d = d[(d.qual_frame > 0) & d.w1mpro.notna()]
     return d.mjd.to_numpy(), d.w1mpro.to_numpy(), 60.0  # visit bins
 
@@ -226,7 +227,8 @@ def load_pool():
         c = pd.read_csv(RESULTS / f"alert_census{sfx}.csv", dtype={"source_id": "int64"})
         s = pd.read_csv(RESULTS / f"alert_census{sfx}_simbad.csv", dtype={"source_id": "int64"})
         parts.append(c.merge(s[["Name", "simbad_status", "simbad_otype", "simbad_main_id"]], on="Name").assign(scope=sfx or "dr4"))
-    d = pd.concat(parts, ignore_index=True)
+    # one row per star: a red-dwarf hit (_rd) can also be a census alert (e.g. Gaia19dpn); keep the census row
+    d = pd.concat(parts, ignore_index=True).drop_duplicates("source_id").reset_index(drop=True)
     d["w0"] = d.t_first_faint + GAIA_MJD0
     d["w1"] = d.w0 + d.faint_span_d.clip(lower=10)
     keep = d.triage.isin(["SINGLE_EVENT", "LONG_STATE", "REPEATER"]) & (d.depth >= 0.8) & d.w0.notna()
@@ -240,6 +242,8 @@ def load_pool():
 
 
 WINDOW = "v1"  # set by --window v2 (trial #35)
+BLEND = {}  # source_id -> NEOWISE blend flag (trial #40), filled by the neowise adapter
+FAST = False  # set by --fast
 
 
 def survey_row(r, name, fn, min_faint, floor, atlas=False):
@@ -285,7 +289,9 @@ def main(use_atlas=True, limit=None):
         for sid, d in ex.map(ctx, pool.itertuples()):
             rows[sid].update(d)
     print("context done", flush=True)
-    jobs = [(name, *spec) for name, spec in SURVEYS.items()]
+    # --fast: slow light-curve services (ZTF ~40 s/star, ASAS-SN rate-limited) run later through
+    # survey_batch.py on the novel tiers only.
+    jobs = [(name, *spec) for name, spec in SURVEYS.items() if not (FAST and name in ("ztf", "asassn"))]
     if use_atlas:
         jobs.append(("atlas", None, lambda r: True, 3, 0.2))
     for name, fn, applies, mf, fl in jobs:
@@ -312,6 +318,7 @@ def save(pool, rows, final=False):
     sv = [s for s in ("ztf", "skymapper", "neowise", "atlas", "asassn") if s in e]
     e["n_confirm"] = sum((e[s] == "CONFIRMS").astype(int) for s in sv)
     e["n_contradict"] = sum((e[s] == "CONTRADICTS").astype(int) for s in sv)
+    e["neowise_blend"] = e.source_id.map(BLEND)
     e["isolated"] = e.nb6_bright.fillna(0) == 0
     e["novel"] = (e.simbad_status == "NOT_IN_SIMBAD") & (e.ads_n.fillna(0) == 0)
     e = e.sort_values(["n_confirm", "novel", "isolated", "depth"], ascending=[False, False, False, False])
@@ -328,4 +335,5 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if "--window" in a:
         WINDOW = a[a.index("--window") + 1]
+    FAST = "--fast" in a
     main(use_atlas="--no-atlas" not in a, limit=int(a[a.index("--limit") + 1]) if "--limit" in a else None)

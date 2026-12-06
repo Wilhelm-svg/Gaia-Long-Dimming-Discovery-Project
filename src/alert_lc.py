@@ -20,9 +20,14 @@ ADIR = DATA / "alert_lc"
 GAIA_T0 = 2455197.5
 
 
+OFFLINE = False  # True: cache only, never contact gsaweb (it timed out on 2026-12-07)
+
+
 def fetch(name):
     ADIR.mkdir(parents=True, exist_ok=True)
     f = ADIR / f"{name}.csv"
+    if not f.exists() and OFFLINE:
+        raise FileNotFoundError(f"{name}: not cached and alert_lc.OFFLINE is set")
     if not f.exists():
         r = requests.get(URL.format(name=name), timeout=60)
         r.raise_for_status()

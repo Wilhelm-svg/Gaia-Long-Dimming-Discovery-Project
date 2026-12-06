@@ -1,5 +1,24 @@
 # Progress log
 
+## 2026-12-07, session 8: automated evidence chain at scale; new lead Gaia20dhm; two new search channels
+
+**Verification is now a batch job, not a manual playbook.** `src/evidence.py` checks every lead in the pool (759 alerts) against SkyMapper, NEOWISE, SIMBAD, VSX, ADS and Gaia neighbours in about 30 s from caches. The slow surveys (ZTF, ATLAS, ASAS-SN) run only on the novel tiers (`src/survey_batch.py`, `src/atlas_batch.py`). `src/report.py` writes the tiered list `docs/candidates.md`.
+
+**Current tiers (pool 759):** A 3, B 11, C 128, X 1, crowded 67, known 504, extragal 45. The extragalactic tier is new (trial #38): 15 of the first 28 A/B rows were DR4-classified AGN.
+
+**New lead, Gaia20dhm** (G 15.3 G-type dwarf, Teff 5590 K, d ≈ 1.1 kpc, b -7). It had a ~4-yr dimming (2017.75-2022.0) with a slow 0.6-mag ingress, a 1.7-mag core in late 2020 and recovery by 2022. Four instruments show it: Gaia, ASAS-SN (3,456 epochs, 4 cameras), NEOWISE (W1 +0.40 at the core) and SkyMapper. ΔW1/ΔG ≈ 0.5 means it is much greyer than ISM dust. It has been flat since 2022 (ASAS-SN to 2026.75). It is not in SIMBAD, VSX or ADS. It lies south of ZTF's footprint, so the Tzanidakis+2025 ZTF dipper search could not have seen it. The closest published analogues are ASASSN-21qj (Kenworthy+2023 Nature, collision debris) and ASASSN-24fw (Forés-Toribio+2025; Zakamska+2026, achromatic, optically thick circumsecondary disc). Details are in `docs/vetting_log.md`.
+
+**New channels**
+- **ASAS-SN Sky Patrol V3** (`src/asassn.py`, trial #39). V2/pyasassn was retired on 2026-12-01; V3 resolves Gaia DR4 ids. First batch: 3 confirmations, 0/14 null false confirmations.
+- **All-sky DR4 red-dwarf dimmers** (`src/rd_dimmers.py`, trial #37). This is the v5 rule over the whole sky for off-plane M_G > 6.5 dwarfs: 48 queries, 1,093 hits (899 after the scan-angle filter), 527 of them YSOs. Gaia19dpn is recovered. Light curves for the 372 non-YSO hits wait on ESA DataLink.
+- **Comment-free alert scan** (`src/alert_scan.py`, trial #36). Without the comment filter, LONG_STATE alerts are mostly outbursts. Fixed with the Cody M > 0.25 dipping cut, which keeps all 7 controls. The cached-only run over 5,082 alerts gives 86 new fading alerts.
+
+**Defects found and fixed this session**
+- **NEOWISE blending (#40):** a neighbour within 3" was mixed into the light curve (Gaia23btd's W1 alternated 11.1/15.1). Now only the nearest detection per exposure is kept, plus a blend flag. Re-run in progress.
+- **Atomic CSV writes** (git "short read" while a job was writing); **UTF-8 job output** (a paper title crashed a job under cp1252); **ASAS-SN HTTP 429** (serialised requests with Retry-After); **gsaweb timeouts** (offline mode for cached alert light curves); **LOG10 on negative parallax** in ADQL.
+
+**Service status at the end of the session:** ESA TAP and DataLink return 503 (ARI Heidelberg failover works for gaia_source; ARI has no epoch photometry). gsaweb is not answering. IRSA, SkyMapper, ASAS-SN, ADS and SIMBAD (IDIA) work. The ATLAS queue is slow.
+
 ## 2026-12-07, session 7: root causes fixed (services, shell), novelty check done, new red-dwarf leads
 
 **Root causes and fixes**

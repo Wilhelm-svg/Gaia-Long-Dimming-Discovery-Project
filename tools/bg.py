@@ -23,7 +23,9 @@ def main(argv):
     name = name or Path(argv[1] if argv[0] == "-m" and len(argv) > 1 else argv[0]).stem
     out, err = open(LOGS / f"{name}.out", "w"), open(LOGS / f"{name}.err", "w")
     flags = getattr(subprocess, "DETACHED_PROCESS", 0) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
-    p = subprocess.Popen([sys.executable, "-u", *argv], cwd=ROOT, stdout=out, stderr=err,
+    # UTF-8 output: a paper title with a star symbol crashed a job under Windows' cp1252 (2026-12-07)
+    env = {**__import__("os").environ, "PYTHONIOENCODING": "utf-8"}
+    p = subprocess.Popen([sys.executable, "-u", *argv], cwd=ROOT, stdout=out, stderr=err, env=env,
                          stdin=subprocess.DEVNULL, creationflags=flags, close_fds=True)
     print(f"started {name} pid {p.pid} -> logs\\{name}.out")
 

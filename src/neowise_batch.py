@@ -13,9 +13,10 @@ import pandas as pd
 import requests
 
 from tap import CACHE
-from wise import IRSA, R
+from wise import IRSA, NEO_COLS, R
 
-COLS = "mjd, w1mpro, w1sigmpro, w2mpro, w2sigmpro, qual_frame"
+COLS = NEO_COLS  # includes detection ra/dec (trial #40), so wise.nearest can drop blended neighbours
+PFX = "neowise2_"
 
 
 def votable(df):
@@ -50,17 +51,17 @@ def write_cache(df, res):
     """One cache file per source, identical to what wise.neowise() would have written."""
     n = 0
     for r in df.itertuples():
-        f = CACHE / f"neowise_{int(r.source_id)}.parquet"
+        f = CACHE / f"{PFX}{int(r.source_id)}.parquet"
         if f.exists():
             continue
         d = res[res.sid == int(r.source_id)].drop(columns="sid")
         if len(d) == 0:
             # A genuine "no NEOWISE detection within 3\"" from a successful batch: record it as a marker
             # (tap.query refuses to cache empty results, which would trigger a slow cone per star).
-            (CACHE / f"neowise_{int(r.source_id)}.empty").write_text("no rows in TAP_UPLOAD batch\n")
+            (CACHE / f"{PFX}{int(r.source_id)}.empty").write_text("no rows in TAP_UPLOAD batch\n")
             continue
         d.to_parquet(f, index=False)
-        (CACHE / f"neowise_{int(r.source_id)}.adql").write_text(
+        (CACHE / f"{PFX}{int(r.source_id)}.adql").write_text(
             f"-- service: {IRSA} (TAP_UPLOAD batch, src/neowise_batch.py)\n-- fetched: {time.strftime('%Y-%m-%d %H:%M:%S')}\n"
             f"SELECT {COLS} FROM neowiser_p1bs_psd WHERE CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', {r.ra}, {r.dec}, {R})) = 1\n")
         n += 1
@@ -70,7 +71,7 @@ def write_cache(df, res):
 def main():
     import evidence
     pool = evidence.load_pool()
-    todo = pool[[not ((CACHE / f"neowise_{int(s)}.parquet").exists() or (CACHE / f"neowise_{int(s)}.empty").exists())
+    todo = pool[[not ((CACHE / f"{PFX}{int(s)}.parquet").exists() or (CACHE / f"{PFX}{int(s)}.empty").exists())
                  for s in pool.source_id]]
     print(f"positions: {len(pool)}, not yet cached: {len(todo)}", flush=True)
     for i in range(0, len(todo), 200):
