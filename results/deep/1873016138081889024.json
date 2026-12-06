@@ -1,0 +1,20 @@
+{
+ "source_id": 1873016138081889024,
+ "ra": 314.88484512673597,
+ "dec": 39.38636593311344,
+ "vizier_error": "504 Server Error: Gateway Time-out for url: https://vizier.cfa.harvard.edu/viz-bin/votable",
+ "ztf": {
+  "zg": {
+   "n": 843,
+   "median": 12.95,
+   "p95": 13.12,
+   "max": 13.43,
+   "err": 0.018,
+   "mjd": [
+    58205,
+    60961
+   ],
+   "faint_frac_0.5": 0.0
+  }
+ }
+}

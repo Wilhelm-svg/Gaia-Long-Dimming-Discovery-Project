@@ -1,0 +1,15 @@
+2606.05292 | 2026-06-03 | Patryk Iwanek (5) | Eppur binaria non é esclusa: Gaia astrometry does not disfavor a binary origin for Long Secondary Periods
+2605.22702 | 2026-05-21 | Luana Liberato (10) | Follow the wobble: Statistical methods to detect astrometric binary asteroids in Gaia FPR
+2604.09767 | 2026-04-10 | Cheyanne Shariat (4) | Gaia astrometry disfavors a binary origin for long secondary periods
+2504.03303 | 2025-04-04 | Quentin Petit (24) | Gaia GraL: Gaia gravitational lens systems IX. Using XGBoost to explore the Gaia Focused Product Release GravLens catalogue
+2503.13375 | 2025-03-17 | Ziyu Liu (4) | Asteroid (4337) Arecibo: Two ice-rich bodies forming a binary -- Based on Gaia astrometric data
+2502.17755 | 2025-02-25 | Nagaraj Vernekar (4) | Kinematics of metallicity populations in Omega Centauri using Gaia Focused Product Release and Hubble Space Telescope
+2502.11667 | 2025-02-17 | Camila Navarrete (4) | A comprehensive Gaia view of ellipsoidal and rotational red giant binaries
+2411.09750 | 2024-11-14 | Karolina Dziadura (3) | Assessing the detection of the Yarkovsky effect using Gaia DR3 and FPR catalogues
+2404.00151 | 2024-03-29 | I. Soszyński (15) | Discovery of the Longest-Period Classical Cepheid in the Milky Way
+2401.09531 | 2024-01-17 | D. M. Rowan (5) | High mass function ellipsoidal variables in the Gaia Focused Product Release: searching for black hole candidates in the binary zoo
+2310.14699 | 2023-10-23 |  Gaia Collaboration (5) | Gaia Focused Product Release: Asteroid orbital solution. Properties and assessment
+2310.06551 | 2023-10-10 |  Gaia Collaboration (403) | Gaia Focused Product Release: Sources from Service Interface Function image analysis -- Half a million new sources in omega Centauri
+2310.06295 | 2023-10-10 |  Gaia Collaboration (401) | Gaia Focused Product Release: A catalogue of sources around quasars to search for strongly lensed quasars
+2310.06175 | 2023-10-09 |  Gaia Collaboration (18) | Gaia Focused Product Release: Spatial distribution of two diffuse interstellar bands
+2310.06051 | 2023-10-09 |  Gaia Collaboration (407) | Gaia Focused Product Release: Radial velocity time series of long-period variables

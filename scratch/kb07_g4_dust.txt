@@ -1,0 +1,12 @@
+## Gaia17akq
+refPixelValueSFD ['1.2444 (mag)']
+refPixelValueSandF ['1.0702 (mag)']
+meanValueSandF ['1.0829 (mag)']
+## Gaia19apf
+refPixelValueSFD ['0.1190 (mag)']
+refPixelValueSandF ['0.1024 (mag)']
+meanValueSandF ['0.1031 (mag)']
+## Gaia19dss
+refPixelValueSFD ['3.5798 (mag)']
+refPixelValueSandF ['3.0787 (mag)']
+meanValueSandF ['3.3319 (mag)']

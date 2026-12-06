@@ -1,0 +1,16 @@
+﻿1: # 07. What is a long, deep fader? A decision guide plus three applied leads (2026-12-06)
+9: ## 0. Reference numbers you need before reading any colour change
+30: ## 1. Decision table
+48: ## 2. Short notes per class
+50: ### 2.1 RCB and DY Per: the WISE/2MASS selection cuts, with numbers
+75: ### 2.2 VY Scl low states
+81: ### 2.3 Symbiotics
+84: ### 2.4 YSOs
+87: ### 2.5 Disc occultations
+95: ### 2.6 Artefacts: checklist
+105: ## 3. Applying the guide to the three leads
+109: ### 3.1 Gaia17akq (Gaia DR4 5959498364248569088; l = 346.06°, b = -3.34°)
+162: ### 3.2 Gaia19apf (Gaia DR4 6129723521808742656; l = 295.16°, b = +12.33°)
+209: ### 3.3 Gaia19dss (Gaia DR4 4268452092069152000; l = 36.29°, b = -1.85°; VSX NL/VY:)
+259: ## 4. What is still missing (honest limits)
+270: ## 5. Sources read (abstract unless a section is named)

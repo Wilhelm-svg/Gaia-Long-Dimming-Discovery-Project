@@ -1,0 +1,4497 @@
+  
+ 
+ 
+ Characterizing Some Gaia Alerts with LAMOST and SDSS 
+ 
+ 
+ 
+   
+ 
+  // Restore the saved color scheme preference, or
+  // enact the browser preference if "automatic", 
+  // without expecting DOM load to have completed.
+  //
+  // Also restore any saved readingmode and ToC display preferences.
+  function initializeReadingPreferences() {
+    let saved_theme = localStorage.getItem("ar5iv_theme") || "automatic";
+    if (saved_theme === "automatic") {
+      if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        saved_theme = "dark";
+      }
+    }
+    if (saved_theme == "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      document.documentElement.setAttribute("data-theme", "light");
+    }
+
+    const tocDisplay = localStorage.getItem('arxiv_html_paper_toc_display');
+    if (tocDisplay) {
+      document.documentElement.setAttribute("data-toc-display", tocDisplay);
+    }
+    const readingMode = localStorage.getItem('arxiv_html_paper_reading_mode');
+    if (readingMode) {
+      document.documentElement.setAttribute("data-reading-mode", readingMode);
+    }
+  }
+  // Run as soon as JS starts, to minimize repainting
+  initializeReadingPreferences();
+ 
+ 
+ 
+ 
+ 
+ 
+  
+  
+  /* Reading mode hides the chrome and the empty .arxiv-html-header marker: the pinned JS reads
+     the marker's display to know which way to toggle. The marker draws no box. */
+  .arxiv-html-header { display: contents; }
+  html[data-reading-mode="enabled"] :is(.arxiv-html-site-chrome, .arxiv-html-header, .ds-site-footer) { display: none; }
+  /* The paper controls' icons are blocks, so they sit centred (the pinned JS shows the theme
+     icon by making its span a block). */
+  .arxiv-html-site-chrome .ds-site-header-tools svg { display: block; width: 18px; height: 18px; flex-shrink: 0; fill: currentColor; }
+  /* ar5iv dims every image in dark mode and puts it on a white wash, for paper figures;
+     arXiv's own render as they are (the logo on the bar, the funder logos on their white
+     chips). Important: ar5iv's dark rules are unlayered, as specific as
+     :root:not([data-theme]) img:not(.ltx_no_dark_filter). */
+  :is(.ds-site-header, .ds-site-footer) img { filter: none !important; }
+  .ds-site-header img { background-color: transparent !important; }
+
+  /* Wide (the theme's 1280px): the theme lays the body out as a grid whose full-width top rows
+     were the band's and its sticky reader bar's. The band takes the first and scrolls away; the
+     header, the paper's bar (no site navigation, the paper's controls), takes the second and
+     stays in view, the one sticky bar, with the anchor clearance that requires (DESIGN-POLICIES).
+     The controls show their names. */
+  @media (min-width: 1280px) {
+    html { scroll-padding-top: 80px; }
+    .arxiv-html-site-chrome { display: contents; }
+    .arxiv-html-site-chrome > #ds-announcement { grid-area: announce; }
+    .arxiv-html-site-chrome > .ds-site-header { grid-area: header; position: sticky; top: 0; z-index: 3; }
+    .arxiv-html-site-chrome .tool-icon { display: none; }
+  }
+  /* Narrow: the header scrolls away, and the controls show icons (names kept for screen
+     readers; Why HTML? goes). The theme's contents panel is fixed below where its old sticky
+     bar was, and hidden only once the reader has closed it, so until then it is an invisible box
+     over the header and the paper: it shows only while open, under the chrome, in its place in
+     the page. The paper's footer (build logs, reporting instructions) keeps the text's side
+     inset; the theme gives it none, so it met the screen edges. */
+  @media (max-width: 1279px) {
+    .arxiv-html-site-chrome .tool-wide { display: none; }
+    .arxiv-html-site-chrome .tool-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    html:not([data-toc-display="block"]) .ltx_page_navbar { display: none; }
+    .ltx_page_navbar { position: absolute; top: auto; }
+    .arxiv-html-footer { padding-inline: 1rem; }
+  }
+  
+ 
+ Skip to main content 
+ 
+   
+     
+       Report GitHub Issue 
+       × 
+     
+
+     
+       Title: 
+       
+
+       Content selection saved. Describe the issue below: 
+
+       Description: 
+        
+     
+
+     
+       Submit without GitHub 
+       Submit in GitHub 
+     
+   
+  
+  
+  
+  
+ 
+    
+   
+     
+   
+   
+     
+         
+     
+   
+      Why HTML? 
+     
+          Report Issue 
+          
+           Back to Abstract 
+     
+     
+          Download PDF 
+          
+           Contents 
+     
+     
+          Reading mode 
+     
+     
+                         Colour theme 
+       
+  
+  
+ 
+ 
+   Abstract   
+    I  Introduction   
+    II  Confronting Alerts with Archive Data   
+    III  Results  
+ 
+    III.1  Stars and Cataclysmic Variables   
+    III.2  Galaxies   
+    III.3  Active Galactic Nuclei (AGN) and Changing Look Quasars (CLQ)   
+    III.4  Various   
+  
+    IV  Conclusions   
+   References   
+    A  Tables   
+  
+ 
+ 
+ 
+   
+    License: arXiv.org perpetual non-exclusive license
+   
+   
+arXiv:2005.09911v1 [astro-ph.GA] 20 May 2020 
+  
+ 
+ Characterizing Some Gaia Alerts with LAMOST and SDSS 
+ 
+ 
+ Z. Huo
+  
+     
+ M. Dennefeld
+  
+     
+ X. Liu
+  
+     
+ T. Pursimo
+  
+     
+ T. Zhang
+   
+  Email:    
+     
+
+  Abstract 
+    
+ The ESA-Gaia satellite is regularly producing Alerts on objects where
+photometric variability has been detected after several passages over the
+same region of the sky.
+The physical nature of these objects has often to be determined with the help of complementary observations
+from ground-based facilities.
+We have compared the list of Gaia Alerts (from the beginning in 2014 to Nov. 1st, 2018) with
+archival LAMOST and SDSS spectroscopic data.
+A search radius of 3   ″  \arcsec    has been adopted.
+In using survey data, the date of the ground-based observation rarely corresponds to the date of the Alert,
+but this allows at least the identification of the source if it is persistent, or the host galaxy if the object
+was only transient like a supernova (SN). Some of the objects have several LAMOST
+observations, and we complemented this
+search by adding also SDSS DR15 data in order to look for long-term variability. A list of Gaia Nuclear Transients
+(GNT) from  [ 28 ]  has been included in this search also.
+We found 26 Gaia Alerts with spectra in LAMOST+SDSS labelled as stars, among which 12 have multi-epoch spectra.
+A majority of them are Cataclysmic Variables (CVs).
+Similarly, 206 Gaia Alerts have associated spectra labelled as galaxies, among which 49 have multi-epoch spectra. Those spectra were generally obtained on a date widely different from the Alert date, and are mostly emission-line galaxies with no particularity (except a few Seyferts), leading to the suspicion that most of the Alerts were due to a SN.
+As for the GNT list, we found 55 associated spectra labelled as galaxies, among them 13 with multi-epoch spectra.
+In these two galaxy samples, in only two cases, Gaia17aal and GNTJ170213+2543, was the date of the spectroscopic observation
+close enough to the Alert date: we find a trace of the SN itself in their LAMOST spectrum, both being now classified here as a type Ia SN. Compared to the galaxy sample from the Gaia alerts, the GNT sample has a higher proportion of AGNs, suggesting that some of the detected variations are also due to the AGN itself.
+Similarly for Quasars, we found only 30 Gaia Alerts but 68 GNT cases associated with single epoch quasar spectra in the databases.
+In addition to those, 12 plus 23 are quasars where multi-epoch spectra are available.
+For ten out of these 35, their multi-epoch spectra show appearance or disappearance of the broad
+Balmer lines and also variations in the continuum, qualifying them as “Changing Look Quasars” and therefore significantly increasing the available sample of such objects. 
+  
+   0    0  footnotetext:  CAS Key Laboratory of Optical Astronomy, National Astronomical Observatories, Chinese Academy of Sciences, 10101, Beijing;
+ Email: zhiyinghuo@nao.cas.cn       0    0  footnotetext:  Institute of Astrophysics Paris (IAP), and Sorbonne University, 98bis Boulevard Arago, F-75014 Paris;
+ Email: dennefeld@iap.fr      0    0  footnotetext:  South-Western Institute For Astronomy Research (SWIFAR), Yunnan University, Kunming, Yunnan 650091, P.R. China      0    0  footnotetext:  Nordic Optical Telescope (NOT), Apartado 474, E-38700 Santa Cruz de La Palma, Spain      0    0  footnotetext:  School of Astronomy and Space Science, University of Chinese Academy of Sciences, 101408, Beijing   
+ 
+  Keywords  Gaia Alerts –
+Stars –
+Galaxies –
+Supernovae –
+Quasars 
+ 
+ 
+  I  Introduction 
+
+ 
+ A few months after its launch in December 2013, the ESA-Gaia mission (Gaia Collaboration   2016  )
+started to produce regularly Alerts on photometric variability of targets which crossed its field of view   1    1 
+             1 
+            
+            
+            
+          http://gsaweb.ast.cam.ac.uk/alerts   .
+The variability is derived from comparison of actual photometry with values measured during previous passages, without any
+reference to magnitudes available in external catalogues. This procedure avoids the problem of having to
+compare magnitudes in various different systems, with all the associated calibration issues, but
+does not lead to an immediate identification of the variable object. A note is provided with the Alert on possible associations with
+catalogued objects, but is based on positional proximity only. Some
+complementary information is available through the very low dispersion spectra (R       ∼  30   \sim 30   )
+obtained on board by the Blue and the Red Photometers  [ 17 , BP and RP,] ,
+but this low resolution does not always allow an unambiguous classification.
+ [ 8 ]  have made simulations showing that about 75   %  \%    of the transients should be
+robustly classified by BP/RP, but in practice this classifier requires to be trained first with secured classifications. After a few years
+of experience, which helped to improve the internal classification, it appears for example that type Ia SNe are rather reliably identified,
+but other types of objects much less so.
+As a result, many objects still have the qualification of “Unknown” in the table of Alerts, particularly at the beginning of the survey.
+The light curve is another, important element for classification, but the irregular sampling with Gaia itself means
+that a long period of time is necessary before a proper light curve is obtained.
+It is therefore important to obtain complementary ground-based data to identify the exact nature of each variable source. 
+  
+ 
+ 
+ We have therefore started to search for associations between objects appearing in the Gaia Alerts and
+spectra obtained with the LAMOST Survey  [ 11 ,  29 ]  and/or with the Sloan Digital Sky Survey
+ [ 2 , SDSS-DR15;] .
+In addition to those Gaia Alerts, we have also included in our search the Gaia Nuclear Transients (GNT)
+detected by a different method by  [ 28 ] .
+This paper presents the spectral information retrieved during our search. In Section 2, we present the search of associations and the
+basic properties of the surveys used for this purpose. Results are given in Section 3, divided into stars, galaxies and quasars,
+while the conclusions are given in Section 4. 
+ 
+ 
+ 
+  II  Confronting Alerts with Archive Data 
+
+ 
+ We have selected all Alerts appearing in the Gaia Alerts website from the beginning (first one Gaia14aaa, detected on August 30th, 2014), to the end of October 2018
+(last one Gaia18dge, detected on October 31st, 2018), that is a total of 6308 candidates.
+ [ 28 ]  have investigated the detectability of nuclear transients by Gaia
+using a method different from the one used for the standard Alerts (AlertPipe) and found 482 candidates in
+the period ranging from June 2016 to June 2017, only 5 of which were also detected by the standard Gaia AlertPipe system.
+We have included in our search all candidates from this GNT list. As these authors have, by definition, targeted galaxies only,
+by cross-matching on source position a Gaia source with the sample of SDSS-DR12  [ 4 ] 
+catalogued galaxies or quasars, each object from their sample already has one associated SDSS entry, but not necessarily a spectrum for classification (they have only 142 spectral classifications, out of 482 objects). We therefore extended the search to find possibly other spectra and characteristics of their objects, and look for long term variability. 
+ 
+ 
+ Our sample has been cross-correlated with the LAMOST DR5 database  2    2 
+             2 
+            
+            
+            
+          http://dr5.lamost.org   , see also  [ 29 ] ,
+using a search radius of 3   ″  \arcsec   . LAMOST is a quasi-meridian reflecting Schmidt telescope, with an effective aperture
+between 3.6 m and 4.9 m (depending on the declination and hour angle of the pointing) and a field of view of 5 degrees diameter
+ [ 11 ,  43 ,  38 ] .
+With a wavelength coverage from 3700 to 9000   Å  \AA    and a spectral resolution of R    ≈  \approx    1800, LAMOST can observe
+up to 4000 objects simultaneously. In July 2017, LAMOST has finished its first five-year regular survey, collected
+about 9 millions of spectra released in DR5, including    ∼  \sim   8 millions of stars,    ∼  \sim   150 thousands of galaxies,
+   ∼  \sim   50 thousands of QSOs and    ∼  \sim   640 thousands of unclassified objects. The second five-years regular survey started
+in September 2017. 
+ 
+ 
+ The flux calibration of the LAMOST spectroscopic survey is relative only  [ 29 ] . Comparing a sample of targets in common with the
+SDSS indicates that the accuracy of the LAMOST flux calibration is about 10% at wavelengths between 4100 and 8900Å, but decreases
+to 15% at both ends due to the rapid decline of the instrument throughput  [ 15 ,  44 ] .
+The spectral response curves for individual LAMOST spectrographs can differ by up to 30% for a given night, and sometimes more from night to
+night  [ 44 ]  but are always calibrated. The final spectral distribution may also show some minor bumps between 5700 and 5900Å, in
+the connecting region between the blue and the red spectra.
+So when comparing multi-epoch spectra, these uncertainties at the blue end and in the
+overlap region should be taken into account. 
+ 
+ 
+ The limiting magnitude for the Galactic survey was r   ∼  \sim   17.8, going down to 18.5 mag in some limited fields, see  [ 47 ]  for more details.
+For the Extragalactic survey, the limiting magnitude for galaxies (that is, extended objects) was approximately r    ∼  \sim   18, see  [ 36 ]  for example;
+for point like objects like QSOs,
+the limiting magnitude was     i  =  20   i=20   , see  [ 3 ]  and  [ 22 ]  for more details.
+Since the LAMOST field of view is circular, field overlapping was necessary to achieve a continuous sky coverage.
+During the survey, some regions of the sky were therefore covered several times, and, as a consequence, some of the Gaia objects have
+been measured several times also (3 times on average). Although the ground-based observation is
+rarely coincident with the alerting date, this opens the possibility to look for intrinsic variability independently
+of the Alert from Gaia. 
+ 
+ 
+ In order to complement this, we have thus also cross-correlated our sample with the Sloan Digital Sky Survey
+(SDSS) sample  [ 2 ,  46 ] , up to DR15, to provide more observations, using the same search radius,
+and this yielded a larger number of identifications.
+The DR15 is the latest Data Release from SDSS-III  [ 2 ]  and the SDSS globally provides spectra with
+an average resolving power of R    ∼  \sim    2000, from    ∼  \sim    1300 at the blue end (3600   Å  \AA   ) to    ∼  \sim    2500 at the red
+end (    10000  ​  Å   10000\AA   )  [ 37 ] . The spectra are divided in two parts, blue and red,
+with a dichroic splitter at 6000    Å  \AA   , giving thus a small uncertainty around this wavelength. The entrance fiber sampled 3   ″  \arcsec    on the sky at the beginning of the SDSS survey
+ [ 46 ] , from DR1 to DR8, and then switched to a 2   ″  \arcsec    entrance fiber with the start of the
+BOSS survey  [ 12 ] , from DR9 to the present release.
+The search radius of 3   ″  \arcsec    used to find counterparts to our Gaia Alerts is thus consistent with the ground-based surveys properties. 
+ 
+ 
+ Spectral information for the Gaia Alerts and the GNT sample are given in the Tables. A few lines are given as example
+in the Appendix (with description of the different columns),
+while the full Tables are available online only. 
+ 
+ 
+ 
+  III  Results 
+
+ 
+  III.1  Stars and Cataclysmic Variables 
+
+ 
+ From the Gaia Alerts studied here, sixteen have single epoch SDSS or LAMOST spectra labelled as “STAR”.
+There are none among the GNT list, obviously because those alerts targeted, by definition, only galaxies.
+Among these sixteen, there are two late-type stars: Gaia14aaq, an M-type star with a SDSS spectrum, was also classified by  [ 23 ] 
+during one of the first ground-based follow-ups of Gaia Alerts;
+and Gaia17bsx, an M-type carbon star with a LAMOST spectrum, but already classified in an earlier survey by  [ 32 ] .
+Two others look like early type stars, as indicated from their LAMOST spectra: Gaia14adz has a spectrum labelled as G6 star, and its Gaia light curve shows no concluding features;
+and Gaia17akp was labelled A1V in the LAMOST DR5 Version 1 release, but its spectrum, while showing mainly hydrogen lines and Na in absorption, displays also a small H   α  \alpha    emission and further faint Balmer emissions are seen inside the broader, higher order, Balmer absorption lines, and is therefore possibly a CV (revised as such in the DR5 Version 3 release).
+Two others are white dwarfs from their SDSS spectra, also confirmed in Simbad:
+Gaia14aab is a sdA sub-dwarf from  [ 25 ] , while Gaia14adk was confirmed as a white dwarf by  [ 16 ] .
+But as none of those spectra are contemporary to the Gaia Alerts, it is difficult to assess what caused the alert,
+and how it would have reflected in their spectrum.
+Two others are mis-labelled stars: Gaia16acx, alerted as a SN candidate by Gaia on Feb. 9th, 2016, has a LAMOST spectrum
+within a distance of 2.75   ″  \arcsec   , taken on Dec. 25th, 2012, which was mis-labelled as ”STAR” due to its low SNR,
+but corresponds in fact to the galaxy UGC 691 at the redshift of 0.04907  [ 31 ] ;
+it is thus not contradictory with the Gaia Alert being indeed due to a SN in this host galaxy;
+and Gaia17bqd, labelled as “STAR” in SDSS, is in fact a BL Lac object at z=0.7269 identified by  [ 34 ] , quoted by Gaia Alerts, but the spectrum
+is very flat and the emission lines are barely seen, the redshift is highly uncertain.
+Here also, the large time interval between the Gaia Alert (June 25th, 2017) and the date of the SDSS spectrum (Jan. 2nd, 2003)
+does not allow to conclude on the nature of the observed variation. 
+ 
+ 
+ All the eight others are Cataclysmic Variables (CVs). Five of them were already known, and include:
+Gaia16apa = CRTS CSS090918 J001538+263657, a known CV from the Catalina Real-time Transient Survey
+(CRTS;   Thorstensen et al. 41 ,  Drake et al. 13 ,  Szkody et al. 40  );
+Gaia18bvj = V521 Peg, a variable star in  [ 27 ] ;
+Gaia18bwz = QZ Vir (also named T Leo,   Kato 24  ), a known dwarf nova in outburst caught by Gaia in July 2018;
+Gaia18crs = QW Ser, a known SU UMa-type dwarf nova with a 5 magnitude brightening outburst caught by Gaia
+ [ 35 ,  33 ,  39 , see] ;
+Gaia18cwe = V493 Ser, a known CV from the CRTS  [ 13 ] . 
+ Three CVs are newly identified: Gaia15abi, Gaia17bjn, and Gaia18cln, their SDSS or LAMOST spectra are shown in Figure   1  . 
+ 
+ 
+ All of those CVs, except one, show the classical Hydrogen and Helium lines in emission,
+with the addition sometimes of the     λ  ​  λ  ​  Å   \lambda\lambda\AA    5169 FeII, 4645 NIII-CIII or 4267 CII lines.
+The exception is the known CV QWSer = Gaia18crs
+which displays only strong Balmer absorption lines, but the SDSS spectrum is from 2006, thus many years before the Gaia Alert of 2018. The spectrum would thus indicate that the object was caught in a high-accretion phase at that time, while no spectrum is available during the Gaia Alert. Following this line,
+it is probable that the stellar spectrum mentioned earlier for Gaia17akp, with Balmer absorptions and only
+weak Balmer emissions, taken by LAMOST about two years before the Gaia Alert, indicates in fact also a
+CV but close to an outburst state. The points of the Gaia light curve start only on March 29, 2015, that is about 2 months after the LAMOST spectrum was taken, and remain low until the first alert on 13th Feb. 2017, but several outbursts are then seen over the next two years, confirming its CV nature. 
+ 
+ 
+ In addition to those single-epoch spectra, thirteen objects alerted by Gaia have multi-epoch spectra labelled as “STAR”. Among them:
+Gaia14acd is an F type star classified by LAMOST, the reason for the alert is still unknown (was not reobserved since then).
+Gaia14ado is a WD+MD binary with 2 epochs SDSS spectra  [ 16 ] .
+Gaia16bft is a young stellar object in the Simbad database.
+Gaia18asf is an M type star with emission lines seen in the SDSS spectra.
+And Gaia18bla, which has a SDSS spectrum labelled as star, is in fact a BL-Lac object at redshift z = 0.212  [ 5 ] , correctly identified by Gaia Alert due to the coincidence in position. 
+ 
+ 
+ Eight objects are CVs, which include Gaia16adh, 16ahb, 16ahl, 16bnz, 18cqo, 18crc, 18cry and 18cxq.
+Gaia16adh is a CV with an M type donor, confirmed by  [ 25 ]  who used the SDSS spectra, which were taken in 2013 and 2015.
+This object had already been pointed out as a SU UMa-type candidate from its photometric behavior
+  3    3 
+               3 
+              
+              
+              
+            http://ooruri.kusastro.kyoto-u.ac.jp/mailarchive/vsnet-alert/1231    but is not in the SIMBAD database.
+Gaia16ahb is a CRTS variable identified as CV candidate by   Drake et al.   (2014a, 2014b) and spectroscopically confirmed. Its light curve shows only one eruption on March 1st, 2016 during the whole Gaia survey until end of 2019.
+Gaia16ahl = IW And is a Nova-like star known from photometry, and confirmed as CV by  [ 18 ]  using LAMOST spectra:
+it was observed by LAMOST from 2012 to 2017 four times, and Balmer absorption/emission lines in different states were detected;
+it is the Z Cam system IW And as noted by Gaia Alert.
+Gaia16bnz is a new CV with 2 epochs LAMOST spectra taken in 2015 October and December: Balmer absorption/emission lines
+are present and changed between the two dates, which are however anterior to the Gaia Alert of Oct. 17th, 2016 (Figure   1  ). Its Gaia light-curve does not display strong variations during the    ∼  \sim    5 years of survey, the Alert being issued because of a long-term decline, and was thus not readily identified as a CV. While the first LAMOST spectrum shows essentially broad Balmer absorption lines, the second spectrum about 2 months later shows a strengthening of the Balmer emission lines within weakening absorptions, consistent with a progressive return to the low state.
+Gaia18cqo = TX Tri is a CV identified by CRTS (  Drake et al.  , 2014a).
+Gaia18crc =TW Tri is a CV with spectra taken at 5 different epochs by LAMOST, none coincident with the Gaia Alert,
+the object was investigated by  [ 42 ]  and  [ 18 ] .
+Gaia18cry is a CV (catalogued in SIMBAD), with spectra at 3 different epochs, one taken by the SDSS and two by LAMOST.
+And finally Gaia18cxq = EG Lyn is a CV (catalogued by SIMBAD) with 2 epochs SDSS spectra, see Figure   1  .
+For none of those are the LAMOST or SDSS spectra contemporary to the Gaia Alert. 
+ 
+ 
+ The spectrum of Gaia16adh is remarkable as the Balmer emission lines are double-peaked: the Full Width at Zero Intensity is
+measured at 4300 km/s for H   α  \alpha    (or 4380 at H   β  \beta   ), and the FWHM is 2200 km/s. This is quite typical of accretion disks viewed at high inclination and confirm the CV nature.
+There is no significative difference seen between the two SDSS spectra of, respectively,
+18th January 2013 and December, 1st, 2015, but we have no data to estimate whether the object remained in a high state during this interval. The Gaia outburst detected later on February 11th, 2016
+was a short, but bright outburst, but no further spectrum is available at, or after, this event. The next outburst seen in the light curve is only on Feb.5th, 2020, that is about 4 years later (compared to 3 years between the two spectra): it is thus quite plausible that the period of recurrence of this object is about 3-4 years.
+A few other spectra of CVs (like Gaia16ahb, 18bvj or 18cwe) mentioned above show a similar,
+double-peaked emission line profile, the most notable of them being V521Peg = Gaia18bvj, whose SDSS spectrum shows a FWHM of about 2000 km/s, but was taken about 4 years before the Gaia Alert of July 2018, no other outburst being recorded during the period covered by Gaia.
+It would obviously be quite desirable to get regularly spaced spectra of those objects to monitor their evolution.
+Discarding the miss-identified spectra of galaxies or quasars, we can conclude from this sample that a large fraction
+of the Gaia Alerts where the corresponding SDSS or LAMOST spectra were labelled as stellar are in fact CVs. 
+ 
+ 
+ 
+                       
+   Fig. 1  :   Some representative spectra of CVs from the Gaia Alerts. From left to right and top to bottom:
+Gaia15abi, Gaia17bjn, Gaia18cin, Gaia16bnz, Gaia18cry and Gaia18cxq. The dates of the Gaia Alert are given in each figure,
+together with the dates when the spectra were obtained. Typical lines are labelled.  
+ 
+ 
+ 
+  III.2  Galaxies 
+
+ 
+ Among the Gaia Alerts, hundred and fifty-seven have been found associated with a galaxy where a single epoch
+spectrum was available in either LAMOST or SDSS. From the GNT list of
+ [ 28 ] , forty one are in the same situation, giving us a total of 198 galaxies with single epoch spectra
+  4    4 
+               4 
+              
+              
+              
+            Note that although the initial GNT sample comprises 482 targets selected as having a SDSS counterpart,
+only about one third of them have a SDSS spectrum for classification, the rest of the sample having only SDSS photometry.   .
+Among those galaxies, excluding 4 where the spectra are of very low SNR   5    5 
+               5 
+              
+              
+              
+            These are Gaia17aqc, a blue source with previous variability in CSS, too faint for LAMOST, with a photometric redshift of 0.925; Gaia17bmd, a UV and radio source with no measured redshift, but a single epoch LAMOST spectrum shows a single emission line giving z = 0.159 if identified to H   α  \alpha   , to be confirmed; Gaia17cdu, a candidate SN in a LEDA galaxy with cz = 31028 km/s, alerted at g =18.9, giving an absolute magnitude of -19.3, compatible with a type Ia SN; and GNT J000121-0011, a NED galaxy with z = 0.462, but no identifiable features in the SDSS spectrum.   ,
+only 22 (Gaia Alerts) + 7 (GNT list)
+show no emission lines in their spectrum, the remaining 132+33 galaxies all having emission lines of various types and strengths.
+For most of the galaxies, some star formation is therefore still present, consistent with the idea that
+the Alert was often caused by the explosion of a SN.
+However, some of them show a broad H   α  \alpha    component underlying the narrow emission line,
+while no broad component is detected under H   β  \beta    (examples are Gaia14adg, GNTJ115000+3503, or GNTJ140030+5653, under others).
+The broad H   α  \alpha    component is strong in only a few of them,
+but even then no broad H   β  \beta    component is apparent. These objects are therefore all Seyfert galaxies of type 1.9.
+In those cases, the variability detected by Gaia could well be due to changes in the accretion rate or in the obscuration in front of
+the AGNs. In favor of this interpretation is the fact that we have proportionally
+more cases of broad lines in the sample of galaxies detected in the GNT list than in the standard
+Gaia Alerts (   ∼  \sim    27% versus     3  %   3\%   ).
+The fact that only Sey 1.9 are seen here could lead to the conclusion that the variations are due to changes in obscuration only:
+this is however misleading and probably a selection effect.
+Indeed, variations in Sey 1 or quasars are seen also (see next section), and the above objects appear only in the list of “Galaxy” because their Seyfert properties were not recognized in the surveys. 
+  
+ 
+ 
+ We have therefore also looked if some of the emission line objects could be AGNs, particularly type 2 Seyfert galaxies. Type 2 Seyfert galaxies are easily detectable because they have a strong      [  OIII  ]   ​  5007  ​  Å   [\rm{OIII}]5007\AA    line compared to H   β  \beta   , and a comparatively strong
+     [  NII  ]   ​  6584  ​  Å   [\rm{NII}]6584\AA    with respect to H   α  \alpha   , ratios which are quasi independent of the reddening. To quantify this,
+we used the well known BPT diagram  [ 7 ]  in its revised form from  [ 26 ] , derived from a large sample of SDSS spectra. This allows also to detect ambiguous cases, Liners or composites (a mix of Star Formation and AGN). At the end, very few emission line objects clearly appear in the Seyfert part of the diagram: e.g. Gaia17bip , and GNT014153+0101 (both classified as AGN broad line by SDSS, but there is no clear broad line component in their spectra! so they are rather Sey 2), or Gaia14aak, Gaia18crv, GNT080115+1101, GNT081437+1722 and GNT120346+5100 which are all genuine Seyferts. A few others fall at the limit between Starbursts and AGNs or Liners, like Gaia18dbt, or GNT131839+4630,
+or have an ambiguous classification because, although their [NII] is strong, the H   β  \beta    line is not well detected above the continuum, such as Gaia14aaa, Gaia18cuj or GNT003719+2613. Interestingly, in a few cases, although the galaxy was classified as active, the Alert was nevertheless probably due to a SN, as seen from the light curve (e.g. Gaia17bip, or Gaia18crv (spectroscopically classified SN2018gho), or GNT081437+1722). For the other AGNs, the light curve is more complex and points towards intrinsic variations. 
+ For all the other emission line objects, the starburst nature is therefore clear, and in most cases the Gaia light curve is compatible with a SN.
+We highlight one example, GNTJ105100+6559, which shows a strong emission-lines spectrum typical of starburst galaxies, but also
+a “blue bump” around     λ  ​  λ  ​  4650  ​  Å   \lambda\lambda 4650\AA    characteristic of a Wolf-Rayet (WR) contribution. This galaxy is thus forming massive stars and
+it is then plausible that Gaia has detected a SN, even if the light curve does not allow to establish its type. The Gaia light curve data (although poorly sampled) are given in  [ 28 ]  and shown here in Fig.   2  , together with its spectrum in Fig.   3  . 
+ 
+  
+   Fig. 2  :  The light curve of the galaxy GNTJ105100+6559, as given by  [ 28 ] , looking like a SN outburst.
+ 
+ 
+  
+   Fig. 3  :  The galaxy GNTJ105100+6559, showing strong emission lines and a blue complex around     λ  ​  λ  ​  4650  ​  Å   \lambda\lambda 4650\AA   ,
+characteristic of the presence of WR stars. This is a star-forming galaxy.
+ 
+ 
+ 
+ But to be able to really identify the source of variation in all those galaxies, spectra close to
+the detected Gaia variation would be essential, together with a reference spectrum at a different epoch.
+We have therefore looked with particular attention to those galaxies where several spectra were available in the
+databases. We have found 63 of those, including 13 from the GNT list.
+Gaia14aak and Gaia14abw are distant by only 0.58   ″  \arcsec   , and correspond to the same target in
+the SDSS and LAMOST archives, a type 2 Seyfert AGN with z=0.064  6    6 
+               6 
+              
+              
+              
+            They probably also correspond to a unique Gaia target, but detected at different scanning angles, not recognized as such in the very early phase of the survey.   . So the final sample of galaxies with multi epoch spectra
+contains 62 objects. 
+ 
+ 
+ However, in practically all those cases, the available spectra were taken at an epoch far away from the
+date of the Alert, therefore bringing no clues on the cause of Alert.
+There is therefore no surprise that we found no evidence of a SN residual in their spectrum,
+except for two cases.
+One is GNTJ170213+2543, where the LAMOST spectrum was obtained on April 21st, 2017,
+that is one week after the increase was noticed by Gaia (from G=19.5 to G=18.6). We subtracted the reference SDSS spectrum of
+March 2005 from the LAMOST spectrum to obtain the residual presented in Figure   4  . Fitting the residual with SNID
+ [ 9 ]  shows that it corresponds to a type Ia SN
+about 15 days after its brightness maximum. The redshift derived from the residual spectrum is z = 0.117, perfectly compatible with
+the one derived from the galaxy (z =0.1155) and Gaia thus detected the increase in brightness around 1 week
+after the maximum only, as its time coverage is very irregular. No more recent spectrum has been acquired since. 
+ 
+ 
+ The second case is the galaxy Gaia17aal, alerted on Dec 10th, 2016. One of
+the LAMOST observations was taken on Dec 18th, 2016, that is only one week later and the spectrum shows significant
+bumps compared to the SDSS reference spectrum taken in 2004. The galaxy looks “quiet” again in the second LAMOST spectrum of 2018.
+The LAMOST spectrum of 2016 displays a significant jump at 5900   Å  \AA   , probably caused
+by the blue/red band combination described in Section 2, so we used the blue and the red spectra independently. The residual
+spectrum was obtained by subtracting the SDSS spectrum from the LAMOST 2016 one, and fitted with SNID
+separately for the blue and the red band.
+Both fittings indicate a typical, normal, type Ia SN near its maximum brightness,
+and the redshift of 0.05 obtained from the residual spectrum is compatible with the one from the galaxy , see also Figure   4  . 
+ 
+ 
+ 
+       
+   Fig. 4  :  Left: Spectra of GNTJ170213+2543 observed by SDSS on March 17th, 2005
+and by LAMOST on April 21st, 2017 (top panel); residual after subtraction of the earliest spectrum from the later one,
+showing a type Ia SN spectrum, overlaid with the fit from SNID (bottom panel).
+Right: Spectra of Gaia17aal observed by SDSS on Apr. 25th, 2004 and by LAMOST on Dec. 18th, 2016 and Apr. 16th, 2018 (top panel);
+residual after subtraction of the earlier SDSS spectrum from the LAMOST spectrum taken in 2016 Dec,
+overlaid with the fit from SNID (bottom panel, also a type Ia SN).
+ 
+ 
+ 
+ In most of these 62 galaxies with multi-epoch spectra, we do not see any significant change in continuum or emission lines, thus suggesting
+that the change in magnitude noticed by Gaia was indeed due to a SN, although not confirmed here
+(but some of them were confirmed independently at different telescopes, as noted on Astronomer’s Telegrams:
+e.g. Gaia16aty on Atel9208, Gaia16avs on ATel 8935, Gaia17bka on ATel 10352, or Gaia18cgj on ATel 11938, etc…).
+In 6 out of 62 galaxies (Gaia16cav, 17bka, 17bwd, 18afc, 18awi, GNTJ085416.+2903), that is,     10  %   10\%    of them,
+we do not see any emission line, not even H   α  \alpha   , those are therefore dominated by an older stellar population.
+In the Gaia alerts fraction of them, in only two cases (4%), Gaia17bcr and 17dbr, do we see a weak, broad H   α  \alpha    component (but for these two, the light curve is more indicative of a SN than of nuclear variation),
+therefore there is no reason to suspect AGN variation as the main cause of the magnitude change in this sample.
+On the contrary, in the GNT list, this proportion is much higher, 5 galaxies out of 13 with multi-epoch spectra (   ∼  \sim   40%) : GNTJ084157+0526, GNTJ084535+3439, GNTJ131101+0003, GNTJ143445+3328 and GNTJ172959 +6242 show a broad H   α  \alpha    emission line.
+It is however small number statistics, further biased by the random availability of spectra in databases. But if we look
+at the whole GNT sample, among the 146 objects (out of 482) where at least one spectrum is now available, two thirds are classified as “QSO”, as compared to only     17  %   17\%    in the full Gaia Alerts, supporting the idea that a large fraction of the variations seen in the GNT sample are due to the central AGN itself. This is consistent with the purpose of  [ 28 ]  who looked specifically for nuclear variations. 
+ 
+ 
+ There are a few cases where a change of slope is seen in the blue part of the continuum (e.g. Gaia15afx, 16ajl, 16aru,
+17bcr, 17bij or 17bwd, 17bwl, 17byx), and the increase is relatively large, of the order of at least     50  %   50\%   .
+It is difficult to say whether all this change is intrinsic or partly due to losses because of atmospheric differential refraction,
+poor centering into the entrance fiber, or larger uncertainty in the LAMOST relative flux calibration,
+specially when close to the LAMOST magnitude limits. 
+ 
+ 
+ A couple of cases deserve a short comment (see Figure   5  ).
+In Gaia15afx, the 3 available spectra all show clear emission lines, mainly (from red to blue) [SII], [NII], H   α  \alpha   , [OIII] 5007
+and H   β  \beta    (emission over an underlying absorption). The LAMOST spectrum taken on Jan 12th, 2014, although of somewhat lower S/N,
+shows the same line intensities but a much bluer continuum compared to the two SDSS spectra taken in March 2002.
+It is difficult to say whether this change is related to the Alert, which occurred much later (May 23, 2015) and no later spectrum is available either.
+GNTJ143445+3328, initially classified as a galaxy, is in fact a 2MASX AGN with a redshift of 0.197, and has associated spectra at four different epochs. But one of the SDSS
+spectra (the one of March 2010) corresponds in fact to a different object at a separation of 2.98   ″  \arcsec    and with a redshift of 0.246,
+and belongs therefore to a background galaxy SDSS J143445.33+332823.5. The spectra of the AGN taken by SDSS on May 1st, 2005 and by
+LAMOST on April 27th, 2014 show significant emission lines, in particular a broad H   α  \alpha    component, compared to the later
+LAMOST spectrum of May 24th, 2017 (red tracing in Fig.   5  ), which was taken about half a year later than the Gaia alert,
+and where the broad H   α  \alpha    component and [OIII] have significantly weakened, therefore suggesting a change in the AGN properties (a Changing Look Quasar, see next section). 
+ 
+ 
+ 
+       
+   Fig. 5  :  Left: Spectra of Gaia15afx, where the latest LAMOST spectrum (in blue) seems to indicate a change in the blue part of the continuum.
+Right: Spectra of GNTJ143445+3328. The lower (pink) spectrum belongs to a different object, but the latest LAMOST spectrum (red) shows a
+distinct weakening of the broad H   α  \alpha    component in the AGN (see text) with respect to earlier spectra. The earlier LAMOST spectrum (blue) taken on Apr 27, 2014, seems to correspond to the earlier SDSS spectrum of 2005 (black), but is of lower quality.  
+ 
+ 
+ 
+  III.3  Active Galactic Nuclei (AGN) and Changing Look Quasars (CLQ) 
+
+ 
+ In addition to the AGNs discussed above, there are 30 Gaia alerts and 68 GNT targets with spectra classified as ‘‘QSO”
+in LAMOST or SDSS  7    7 
+               7 
+              
+              
+              
+            The SDSS class QSO comprises two subclasses, either “Broadline”, or “Starburst/Broadline”, the latter corresponding more to lower luminosity objects where the broadline component is not dominant    , with single epoch spectra only. None of them is coincident with, or close to, the date of the Alert, so that no clue can be given on the cause of the Alert (either a SN, or intrinsic variability of the AGN, or a Tidal Disruption Event).
+But twelve Gaia alerts and twenty-three GNT targets have two or more spectra classified as “QSO” in these surveys, and are therefore more interesting to consider in details.
+For a given object, we have normalized the spectra in flux to each other at the red end (where atmospheric dispersion is minimal),
+to reveal possible spectral changes. In many cases, no significant changes have been noticed.
+Taking into account a probable     10  %   10\%    (or sometimes even larger) uncertainty in the blue fluxes in the LAMOST spectra, we consider, in this work, principally
+changes in the broad emission lines to qualify for a “changing look” quasar, as described in   MacLeod et al. [30]  ,
+while changes in the continuum are considered as an additional, less reliable argument. 
+ 
+ 
+ A dozen of targets (out of 35) show some changes in either the emission lines or in the intensity of the continuum in the blue, or both, as illustrated in Figure   6   and   7  . All of them are classified as QSOs (except Gaia16abw which is in fact a blazar).
+For instance, the 2 SDSS spectra of Gaia16abw taken at 12 years interval show a difference of more than a factor of 2 in the continuum, with corresponding changes in the intensity of the emission lines, but a general shape otherwise totally similar:
+the normalization then reveals a significant decrease of the intensity of the MgII 2800   Å  \AA    emission line between
+2002 and 2014, its EW changed by more than a factor of two, see Figure   6  , and a similar decrease of the CIII] 1909 line. With the high redshift of this blazar (z = 1.41),
+it is unlikely that this change is due to the change of entrance fiber, from 3” to 2”, from DR9 onwards, so it should be considered as real. The Gaia data, between early 2015 and end of 2019, show indeed its G magnitude oscillating between 19.5 and 15 (the Alert being issued on a high point in Jan. 2016) and the spectra are consistent with the lines responding to a change in the continuum. 
+ 
+ 
+ Gaia16acj, a QSO at redshift 0.17, shows significant changes in the broad line H   β  \beta    and H   α  \alpha    intensity, and the LAMOST spectrum was
+taken only two days after the Gaia alert (Feb. 5th, 2016, pointing to a brightening of the QSO): the smaller equivalent width of the emission
+lines seen in the LAMOST spectrum may thus indeed be due to the brightening of the continuum, before the lines could respond to this change. 
+ 
+ 
+ Gaia17bum, observed at three different epochs, shows a significant increase in the MgII, H   δ  \delta   , H   γ  \gamma    and H   β  \beta    emission
+intensities between the first spectrum of Nov. 3rd, 2015 and
+the last one (Jan. 1st, 2016, blue line in Fig.   6  ) as well as a continuum getting bluer.
+Although the Gaia Alert was emitted about 1.5 years later than this last spectrum, the Gaia light curve showed some previous peaks (not alerted for) closer to the spectrum,
+for instance on Feb. 8th, 2016. But it apparently remained in the low state between June 2015 and the last low point on Jan. 9th, 2016 (that is, after the last LAMOST spectrum of Jan. 1st, showing significant increases), before getting high on Feb. 8th. There seems thus to be a lag between
+photometric and spectroscopic changes, the value of which is however impossible to assess here with so irregular data points
+(no Gaia points are available at dates close to the other two, earlier LAMOST spectra). The interval between significative changes, as seen from its Gaia light curve, seems to be some weeks or months, but not years. 
+ Two other Gaia Alerts show some weaker changes: Gaia16ack in the H   β  \beta    line, and Gaia17czm in the CIV line, but the odd shape
+around 5900   Å  \AA    (due to the LAMOST red/blue band splitting) makes the estimate of the continuum rather uncertain there. 
+ 
+ 
+   Table 1  :  Changing look AGN and QSOs. 
+ 
+ 
+ 
+ Name 
+ Ra 
+ Dec 
+ Pre Gmag 
+ Alert Gmag 
+ Epoch 
+ Redshift 
+ Emission Line 
+ Continuum Shape  
+ 
+ Gaia16abw 
+ 158.46428 
+ 60.85202 
+  
+ 15.66 
+ 2 
+ 1.40871 
+ decrease 
+   
+ 
+ Gaia16acj 
+ 196.21654 
+ 11.13351 
+  
+ 18.01 
+ 2 
+ 0.16914 
+ decrease 
+   
+ 
+ Gaia17bum 
+ 18.209680 
+ 32.13809 
+ 17.31 
+ 15.75 
+ 3 
+ 0.60384 
+ increase 
+ bluer  
+ 
+ Name 
+ Ra 
+ Dec 
+ Pre Gmag 
+ Gmag Peak 
+ Epoch 
+ Redshift 
+ Emission Line 
+ Continuum Shape  
+ 
+ GNTJ143445.35+332820.56 
+ 218.68896 
+ 33.47238 
+ 19.21 
+ 18.85 
+ 3 
+ 0.197561 
+ decrease 
+   
+ 
+ GNTJ092334.70+281526.86 
+ 140.89458 
+ 28.25746 
+ 19.61 
+ 19.17 
+ 2 
+ 0.55305 
+ decrease 
+   
+ 
+ GNTJ100036.45+511652.91 
+ 150.15186 
+ 51.28136 
+ 19.67 
+ 18.69 
+ 3 
+ 0.11668 
+ decrease 
+   
+ 
+ GNTJ100220.18+450927.30 
+ 150.58410 
+ 45.15758 
+ 19.32 
+ 18.60 
+ 3 
+ 0.40078 
+ decr/incr 
+ redder/bluer  
+ 
+ GNTJ102707.45+602633.62 
+ 156.78105 
+ 60.44267 
+ 18.92 
+ 18.42 
+ 2 
+ 0.37012 
+ increase 
+ bluer  
+ 
+ GNTJ131428.09+054307.34 
+ 198.61705 
+ 5.71871 
+ 19.63 
+ 18.87 
+ 2 
+ 0.16331 
+ decrease 
+ redder  
+ 
+ GNTJ131437.60+142503.90 
+ 198.65667 
+ 14.41775 
+ 19.91 
+ 19.32 
+ 2 
+ 0.2506 
+ decrease 
+ redder  
+ 
+ GNTJ150019.08+000249.02 
+ 225.07951 
+ 0.04695 
+ 19.08 
+ 18.39 
+ 3 
+ 0.37637 
+ increase 
+ bluer  
+ 
+ 
+ 
+ 
+ 
+               
+   Fig. 6  :  Three Gaia alerts of QSOs showing some changes in the broad emission lines and/or in the continuum,
+with multi-epoch spectra normalized at the red end. The light-curve of Gaia17bum is from Gaia Alerts, with dates of 3 spectra marked by red vertical lines.  
+ 
+ 
+ 
+                            
+   Fig. 7  :  Seven QSOs from the GNT list with multi-epoch spectra (normalized at the red end) and showing some changes in
+the broad emission lines and/or in the blue continuum. For GNTJ100036+5116, the spectra are shown not normalized to each other, for clarity in the figure.
+ 
+ 
+ 
+ In the QSOs from the GNT list with multi-epoch spectra, about ten of them display changes, seven of which are found
+to be strong, see Figure   7  . This larger fraction is obviously due to the target selection in this list (“Nuclear Transients”).
+In GNTJ092334+2815 and GNTJ100036+5116, the broad H   β  \beta    line disappeared in the LAMOST spectra compared to
+the SDSS ones taken about 10 years earlier, while the H   α  \alpha    line also looks weaker in GNTJ100036+5116 (but it falls outside the red end of the spectrum of GNTJ092334+2815 and can thus not be checked for that one). 
+ 
+ 
+ The quasar GNTJ100220+4509 was found by Gaia to have increased its G magnitude from 19.32 to 18.64  [ 28 ]  on Sept. 17th, 2016,
+thus after the last SDSS spectrum was taken.
+The first SDSS spectrum, from Apr 12th, 2002, shows a classical broad H   β  \beta    component with weak [OIII] lines.
+Only the blue side of the broad H   α  \alpha    component is visible at the edge of the spectrum because of its redshift z= 0.401.
+The second SDSS spectrum, obtained on 2014 Jan 26th, thus still before the Gaia Alert, shows that the broad H   β  \beta   
+component has disappeared.
+The blue continuum has slightly weakened also.
+We have obtained a new, ground-based spectrum in Feb. 2019 with the Nordic Optical Telescope (NOT), which shows that the H   β  \beta    broad component has
+reappeared, in an interval of therefore 5 years, see Fig.   7  .
+We are therefore here in the presence of a “changing look quasar”, as described in McLeod et al.
+(  2016  )  8    8 
+               8 
+              
+              
+              
+            Note that this object is the only one in common with their sample   , showing both disappearance and reappearance of the broad Balme component.
+The fact that the observing dates are not coincident
+between Gaia and ground facilities does not allow to decide whether the reappearance of the broad Balmer component
+is directly linked to the brightness increase detected by Gaia in 2016 and what would be the time delay between
+photometric and spectroscopic changes. 
+ 
+ 
+ GNTJ102707+6026 shows a clear increase in the blue continuum from 2002 to 2014, with no changes in the
+Balmer lines. This continuum increase also better reveals the strength of the FeII multiplets redwards of
+the MgII line (e.g.   Grandi 21   for reference), but the alerting date (Sep. 9th, 2016) is not covered by the spectra. 
+ 
+ 
+ For GNTJ131428+0543, the Balmer emission lines (except H   α  \alpha   ) have disappeared,
+and the blue continuum dropped, between the SDSS spectrum of March 2002, and the LAMOST spectrum of
+Feb. 8th, 2016, a few months before Gaia alerted on a change on July 11th the same year.
+For GNTJ131437+1425, the situation is almost the same, but the drop in blue continuum is only marginal. 
+ 
+ 
+ Another case, with opposite changes, is detected in GTNJ150019+0002: a broad H   β  \beta    component, weak or absent in the two SDSS
+spectra of 2000 and 2001, has appeared on the LAMOST spectrum of May 23rd, 2017, that is a few months after the Gaia detection of
+Feb. 13th the same year, while no change is noticed in the H   α  \alpha    line (which sits however at the red edge of the spectrum).
+The blue continuum has also increased, and there is evidence that the FeII multiplets redwards of the MgII line have increased also.
+We have thus here another clear case of “Changing Look Quasar”, possibly associated with the magnitude change noticed by Gaia.
+We list the information for these ten CLQs as well as the one CLAGN in Section 3.2 in Table   1  . 
+ 
+ 
+ We also note here three cases with relatively weaker changes: GNTJ121613+5242 shows a weak change in the shape of the
+H   δ  \delta    and H   β  \beta    lines, GNTJ150149+2830 in H   β  \beta    only, while GNTJ232841+2248 displays changes in the shapes of
+both H   β  \beta    and H   α  \alpha   . 
+ 
+ 
+ From the few cases seen here, it seems thus that an increase in H   β  \beta    line intensity is coming together with the
+increase of the blue continuum, and vice-versa. While this small sample is not statistically sufficient, it goes along the findings of
+ [ 30 ]  and almost doubles their sample. All the objects investigated here, like theirs, have first been selected because of
+photometric variability. On the contrary,  [ 45 ]  have recently looked for CLQ’s by searching directly for repeat spectra in the
+LAMOST or SDSS databases and found another 21 cases, confirming the trend of bluer when brighter, but surprisingly, there is no object
+in common with our sample! The reason for this (selection effects ?) needs to be investigated further. Similarly, while this paper was with
+the referee,  [ 20 ]  published a list 73 CLQ’s selected by photometric variability in the CRTS survey of known quasars, and having
+confirmed spectroscopic changes: none of them is in common with our list, but a full cross-check of the Gaia Alerts with CRTS remains to be done.
+What is really needed in the future, is a closer monitoring in time, to establish the possible link, and time delay between the changes
+in the magnitude, and the observed spectral changes. 
+ 
+ 
+ 
+  III.4  Various 
+
+ 
+ Eight objects (7 Gaia alerts and 1 GNT) have LAMOST spectra whose (automatic) classification was marked as “Unknown”,
+essentially because of too low a S/N ratio, but none of the spectra was coincident in time with the Alert. A closer examination of them allows to extract further information.
+For GNT154833-0017, alerted on Jan.16, 2017, a much earlier (2012) LAMOST spectrum exists, but its low S/N did not allow to
+conclude about the nature of the galaxy. A new, NOT spectrum was obtained by us on Feb. 28, 2019, showing a galaxy at redshift 0.062 with no emission lines (see Fig.   8  ).
+This WISE galaxy is catalogued at mag g=17.6, without redshift, and is therefore the host of the event, but no clue can be given on the nature of that event.
+Note that another WISE galaxy is found about 1’ NE with z = 0.061 and thus belongs to the same group. 
+ 
+  
+   Fig. 8  :  Spectrum of the galaxy GNT J154833-0017 obtained at the NOT in Feb. 2019. 
+ 
+ 
+ Gaia17cdi was alerted as a candidate Ia SN on August 22, 2017, but the LAMOST spectrum dates back to Jan. 29, 2014,
+and shows possibly H   α  \alpha   , [NII] and [SII] in emission, indicating in fact a galaxy with a redshift of       ∼  0.073   \sim 0.073   , which needs however confirmation.
+Nothing can be concluded from the LAMOST spectra nor from the extra-galactic databases for Gaia17cxa (no catalogued host),
+or Gaia18bxf (coincident with a 2MASX host, but no redshift available).
+For Gaia17djf, the much earlier (Oct. 2013) LAMOST spectrum shows in fact clearly H   α  \alpha    and [NII] in emission, or Na in absorption,
+thus giving a redshift of 0.048, consistent with the one of 0.049 found in the databases for a 2MASX galaxy (some other,
+broader features appear further in the red, possibly related to another, background object, which needs confirmation).
+For Gaia18adz, the 2MASX host has no measured redshift in the databases, but the LAMOST spectrum displays a possible H   α  \alpha    in emission, suggesting a redshift
+of       ∼  0.19   \sim 0.19   , but this needs confirmation (the corresponding absolute magnitude for the SN candidate would be too high).
+For Gaia18aov, the LAMOST spectrum taken several years earlier (June 2012), although classified as “Unknown”,
+shows clearly H   α  \alpha   , [NII] and [SII] in emission, indicating a redshift of 0.0118, giving a plausible, absolute magnitude of -15.3 for the SN candidate.
+This is in line with the redshift of 0.011826 found in the NED database for a very closeby galaxy, CGCG 275-003, thus probably the host of the SN.
+Finally, Gaia18bzv, a possible SN candidate in the galaxy UGC2536, has been identified as a type Ia SN (SN2018eqq) at z= 0.016
+(corresponding to the redshift of UGC2536) and the LAMOST spectrum of Nov. 2012, although of low S/N and classified as “Unknown”,
+shows a strong Na, and weaker MgI or H   α  \alpha    absorptions at this redshift, and has therefore recorded the spectrum of the host galaxy. 
+ 
+ 
+ 
+ 
+  IV  Conclusions 
+
+ 
+ 
+  1.  
+ 
+ We have compared over 6300 Gaia Alerts, complemented with 482 Gaia Nuclear Transients (GNT), with
+objects whose spectra had been recorded in the LAMOST spectroscopic survey and/or in
+the SDSS DR15 survey. 
+  
+  2.  
+ 
+ We have identified, among the Gaia Alerts, 14 stars, 157 galaxies and 30 QSOs with single epoch spectra,
+plus 42 galaxies and 68 QSOs among the GNT candidates. 
+ In addition to those, some objects have multi-epoch spectra (without distinction between LAMOST or SDSS): we identify 12 stars (plus a mis-identified one which is in fact a BL-Lac object), 12 QSOs and 49 galaxies in the Gaia alert sample;
+and 13 galaxies and 23 QSOs in the GNT sample. 
+ The relatively small number of identifications (compared to the total number of input objects) is partly due to the
+limiting magnitude and sampling of spectral observations, and to the fact that both LAMOST and SDSS
+cover only the northern part of the sky while Gaia is an all-sky survey. 
+  
+  3.  
+ 
+ Among the Gaia Alerts having LAMOST or SDSS spectra labelled as “STARS”, most of them (13) are cataclysmic variables, some of which display double-peaked emission lines. 
+  
+  4.  
+ 
+ For most galaxies, the alert was probably caused by a SN explosion, but no confirmation can be given here as the spectra do not coincide in time with the Alert.
+In only two cases, GNT J170213+2543 and Gaia17aal, are the ground-based spectra contemporary to the
+alerting date and their spectra reveal residuals from a SN: these two, previously unclassified, candidates are now confirmed here as type Ia SNe. 
+  
+  5.  
+ 
+ Ten quasars with multi-epoch spectra show significant changes in the broad emission lines, with sometimes
+also changes in the slope of the blue continuum.
+A few candidates with weaker changes are also identified.
+These changes
+qualify these objects as “Changing Look Quasars”, as described in  [ 30 ] ,
+almost doubling their sample, and confirm the trend of the object getting bluer, with a stronger broad Balmer component, when getting brighter.
+What is needed to better understand the physics underlying those changes are spectra taken closer to the photometric Alert and at regular intervals to quantify the time scales and eventual time-delays between photometric and spectroscopic changes. 
+  
+ 
+ 
+ 
+  Acknowledgements  This work was initiated during a visit to SWIFAR (in the frame of the Chinese-French LIA “Origins” program), whose hospitality and
+support are gratefully acknowledged by MD.
+ZYH thanks Dr. Wei Zhang, Zhongrui Bai and Dongwei Fan for helpful discussions. ZYH and XWL have been partially supported by
+the National Key Basic Research Program of China 2014CB845700.
+TMZ is supported by the NSFC 11633002.
+We acknowledge the use of data from the ESA Gaia Satellite, DPAC and the Photometric Science Alerts Team (http://gsaweb.ast.cam.ac.uk/alerts). 
+ The Guoshoujing Telescope (the Large Sky Area Multi-Object Fiber Spectroscopic Telescope LAMOST) is a National Major
+Scientific Project built by the Chinese Academy of Sciences. Funding for the project has been provided by the National
+Development and Reform Commission. LAMOST is operated and managed by the National Astronomical Observatories,
+Chinese Academy of Sciences. 
+ We used data from the Sloan Digital Sky Survey (SDSS) public releases. Funding for the SDSS has been provided by the Alfred P. Sloan
+Foundation, the U.S. Department of Energy Office of Science, and the Participating Institutions (details on the SDSS web site at www.sdss.org). 
+ This research has made use of the SIMBAD database, operated at CDS, Strasbourg, France, and of the NASA/IPAC Extragalactic Database (NED), which is funded by the National Aeronautics and Space Administration and operated by the California Institute of Technology. 
+ We thank an anonymous referee for valuable comments which helped to improve the manuscript. 
+  
+ 
+ 
+ 
+ References 
+
+ 
+      
+  [1] 
+ 
+Ackermann, M.,
+Ajello, M.,
+Allafort, A.,
+Antolini, E.,
+Atwood, W.B.,
+Axelsson, M.,
+Baldini, L.,
+Ballet, J.,
+Barbiellini, G.,
+Bastieri, D.,
+Bechtol, K.,
+Bellazzini, R.,
+Berenji, B.,
+Blandford, R.D.,
+Bloom, E.D.,
+Bonamente, E.,
+Borgland, A.W.,
+Bottacini, E.,
+Bouvier, A.,
+Bregeon, J.,
+Brigida, M.,
+Bruel, P.,
+Buehler, R.,
+Burnett, T.H.,
+Buson, S.,
+Caliandro, G.A.,
+Cameron, R.A.,
+Caraveo, P.A.,
+Casand jian, J.M.,
+Cavazzuti, E.,
+Cecchi, C.,
+Charles, E.,
+Cheung, C.C.,
+Chiang, J.,
+Ciprini, S.,
+Claus, R.,
+Cohen-Tanugi, J.,
+Conrad, J.,
+Costamante, L.,
+Cutini, S.,
+de Angelis, A.,
+de Palma, F.,
+Dermer, C.D.,
+Digel, S.W.,
+Silva, E.d.C.e.,
+Drell, P.S.,
+Dubois, R.,
+Escande, L.,
+Favuzzi, C.,
+Fegan, S.J.,
+Ferrara, E.C.,
+Finke, J.,
+Focke, W.B.,
+Fortin, P.,
+Frailis, M.,
+Fukazawa, Y.,
+Funk, S.,
+Fusco, P.,
+Gargano, F.,
+Gasparrini, D.,
+Gehrels, N.,
+Germani, S.,
+Giebels, B.,
+Giglietto, N.,
+Giommi, P.,
+Giordano, F.,
+Giroletti, M.,
+Glanzman, T.,
+Godfrey, G.,
+Grenier, I.A.,
+Grove, J.E.,
+Guiriec, S.,
+Gustafsson, M.,
+Hadasch, D.,
+Hayashida, M.,
+Hays, E.,
+Healey, S.E.,
+Horan, D.,
+Hou, X.,
+Hughes, R.E.,
+Iafrate, G.,
+Jóhannesson, G.,
+Johnson, A.S.,
+Johnson, W.N.,
+Kamae, T.,
+Katagiri, H.,
+Kataoka, J.,
+Knödlseder, J.,
+Kuss, M.,
+Lande, J.,
+Larsson, S.,
+Latronico, L.,
+Longo, F.,
+Loparco, F.,
+Lott, B.,
+Lovellette, M.N.,
+Lubrano, P.,
+Madejski, G.M.,
+Mazziotta, M.N.,
+McConville, W.,
+McEnery, J.E.,
+Michelson, P.F.,
+Mitthumsiri, W.,
+Mizuno, T.,
+Moiseev, A.A.,
+Monte, C.,
+Monzani, M.E.,
+Moretti, E.,
+Morselli, A.,
+Moskalenko, I.V.,
+Murgia, S.,
+Nakamori, T.,
+Naumann-Godo, M.,
+Nolan, P.L.,
+Norris, J.P.,
+Nuss, E.,
+Ohno, M.,
+Ohsugi, T.,
+Okumura, A.,
+Omodei, N.,
+Orienti, M.,
+Orlando, E.,
+Ormes, J.F.,
+Ozaki, M.,
+Paneque, D.,
+Parent, D.,
+Pesce-Rollins, M.,
+Pierbattista, M.,
+Piranomonte, S.,
+Piron, F.,
+Pivato, G.,
+Porter, T.A.,
+Rainò, S.,
+Rando, R.,
+Razzano, M.,
+Razzaque, S.,
+Reimer, A.,
+Reimer, O.,
+Ritz, S.,
+Rochester, L.S.,
+Romani, R.W.,
+Roth, M.,
+Sanchez, D.A.,
+Sbarra, C.,
+Scargle, J.D.,
+Schalk, T.L.,
+Sgrò, C.,
+Shaw, M.S.,
+Siskind, E.J.,
+Spandre, G.,
+Spinelli, P.,
+Strong, A.W.,
+Suson, D.J.,
+Tajima, H.,
+Takahashi, H.,
+Takahashi, T.,
+Tanaka, T.,
+Thayer, J.G.,
+Thayer, J.B.,
+Thompson, D.J.,
+Tibaldo, L.,
+Tinivella, M.,
+Torres, D.F.,
+Tosti, G.,
+Troja, E.,
+Uchiyama, Y.,
+Vandenbroucke, J.,
+Vasileiou, V.,
+Vianello, G.,
+Vitale, V.,
+Waite, A.P.,
+Wallace, E.,
+Wang, P.,
+Winer, B.L.,
+Wood, D.L.,
+Wood, K.S.,
+Zimmer, S.:
+Astrophys. J.
+ 743 (2),
+171
+(2011).
+ 1108.1420 .
+doi: 10.1088/0004-637X/743/2/171 
+
+
+  
+      
+  [2] 
+ 
+Aguado, D.S.,
+Ahumada, R.,
+Almeida, A.,
+Anderson, S.F.,
+Andrews, B.H.,
+Anguiano, B.,
+Aquino Ortíz, E.,
+Aragón-Salamanca, A.,
+Argudo-Fernández, M.,
+Aubert, M.,
+Avila-Reese, V.,
+Badenes, C.,
+Barboza Rembold, S.r.,
+Barger, K.,
+Barrera-Ballesteros, J.,
+Bates, D.,
+Bautista, J.,
+Beaton, R.L.,
+Beers, T.C.,
+Belfiore, F.,
+Bernardi, M.,
+Bershady, M.,
+Beutler, F.,
+Bird, J.,
+Bizyaev, D.,
+Blanc, G.A.,
+Blanton, M.R.,
+Blomqvist, M.,
+Bolton, A.S.,
+Boquien, M.,
+Borissova, J.,
+Bovy, J.,
+Brand t, W.N.,
+Brinkmann, J.,
+Brownstein, J.R.,
+Bundy, K.,
+Burgasser, A.,
+Byler, N.,
+Cano Diaz, M.,
+Cappellari, M.,
+Carrera, R.,
+Cervantes Sodi, B.,
+Chen, Y.,
+Cherinka, B.,
+Choi, P.D.,
+Chung, H.,
+Coffey, D.,
+Comerford, J.M.,
+Comparat, J.,
+Covey, K.,
+da Silva Ilha, G.,
+da Costa, L.,
+Dai, Y.S.,
+Damke, G.,
+Darling, J.,
+Davies, R.,
+Dawson, K.,
+de Sainte Agathe, V.,
+Deconto Machado, A.,
+Del Moro, A.,
+De Lee, N.,
+Diamond-Stanic, A.M.,
+Domínguez Sánchez, H.,
+Donor, J.,
+Drory, N.,
+du Mas des Bourboux, H.,
+Duckworth, C.,
+Dwelly, T.,
+Ebelke, G.,
+Emsellem, E.,
+Escoffier, S.,
+Fernández-Trincado, J.G.,
+Feuillet, D.,
+Fischer, J.-L.,
+Fleming, S.W.,
+Fraser-McKelvie, A.,
+Freischlad, G.,
+Frinchaboy, P.M.,
+Fu, H.,
+Galbany, L.,
+Garcia-Dias, R.,
+García-Hernández, D.A.,
+Garma Oehmichen, L.A.,
+Geimba Maia, M.A.,
+Gil-Marín, H.,
+Grabowski, K.,
+Gu, M.,
+Guo, H.,
+Ha, J.,
+Harrington, E.,
+Hasselquist, S.,
+Hayes, C.R.,
+Hearty, F.,
+Hernandez Toledo, H.,
+Hicks, H.,
+Hogg, D.W.,
+Holley-Bockelmann, K.,
+Holtzman, J.A.,
+Hsieh, B.-C.,
+Hunt, J.A.S.,
+Hwang, H.S.,
+Ibarra-Medel, H.J.,
+Jimenez Angel, C.E.,
+Johnson, J.,
+Jones, A.,
+Jönsson, H.,
+Kinemuchi, K.,
+Kollmeier, J.,
+Krawczyk, C.,
+Kreckel, K.,
+Kruk, S.,
+Lacerna, I.,
+Lan, T.-W.,
+Lane, R.R.,
+Law, D.R.,
+Lee, Y.-B.,
+Li, C.,
+Lian, J.,
+Lin, L.,
+Lin, Y.-T.,
+Lintott, C.,
+Long, D.,
+Longa-Peña, P.,
+Mackereth, J.T.,
+de la Macorra, A.,
+Majewski, S.R.,
+Malanushenko, O.,
+Manchado, A.,
+Maraston, C.,
+Mariappan, V.,
+Marinelli, M.,
+Marques-Chaves, R.,
+Masseron, T.,
+Masters, K.L.,
+McDermid, R.M.,
+Medina Peña, N.,
+Meneses-Goytia, S.,
+Merloni, A.,
+Merrifield, M.,
+Meszaros, S.,
+Minniti, D.,
+Minsley, R.,
+Muna, D.,
+Myers, A.D.,
+Nair, P.,
+Correa do Nascimento, J.,
+Newman, J.A.,
+Nitschelm, C.,
+Olmstead, M.D.,
+Oravetz, A.,
+Oravetz, D.,
+Ortega Minakata, R.A.,
+Pace, Z.,
+Padilla, N.,
+Palicio, P.A.,
+Pan, K.,
+Pan, H.-A.,
+Parikh, T.,
+Parker, I. James,
+Peirani, S.,
+Penny, S.,
+Percival, W.J.,
+Perez-Fournon, I.,
+Peterken, T.,
+Pinsonneault, M.H.,
+Prakash, A.,
+Raddick, M.J.,
+Raichoor, A.,
+Riffel, R.A.,
+Riffel, R.,
+Rix, H.-W.,
+Robin, A.C.,
+Roman-Lopes, A.,
+Rose, B.,
+Ross, A.J.,
+Rossi, G.,
+Rowlands, K.,
+Rubin, K.H.R.,
+Sánchez, S.F.,
+Sánchez-Gallego, J.R.,
+Sayres, C.,
+Schaefer, A.,
+Schiavon, R.P.,
+Schimoia, J.S.,
+Schlafly, E.,
+Schlegel, D.,
+Schneider, D.P.,
+Schultheis, M.,
+Seo, H.-J.,
+Shamsi, S.J.,
+Shao, Z.,
+Shen, S.,
+Shetty, S.,
+Simonian, G.,
+Smethurst, R.J.,
+Sobeck, J.,
+Souter, B.J.,
+Spindler, A.,
+Stark, D.V.,
+Stassun, K.G.,
+Steinmetz, M.,
+Storchi-Bergmann, T.,
+Stringfellow, G.S.,
+Suárez, G.,
+Sun, J.,
+Taghizadeh-Popp, M.,
+Talbot, M.S.,
+Tayar, J.,
+Thakar, A.R.,
+Thomas, D.,
+Tissera, P.,
+Tojeiro, R.,
+Troup, N.W.,
+Unda-Sanzana, E.,
+Valenzuela, O.,
+Vargas-Magaña, M.,
+Vázquez-Mata, J.A.,
+Wake, D.,
+Weaver, B.A.,
+Weijmans, A.-M.,
+Westfall, K.B.,
+Wild, V.,
+Wilson, J.,
+Woods, E.,
+Yan, R.,
+Yang, M.,
+Zamora, O.,
+Zasowski, G.,
+Zhang, K.,
+Zheng, Z.,
+Zheng, Z.,
+Zhu, G.,
+Zinn, J.C.,
+Zou, H.:
+Astrophys. J. Suppl. Ser.
+ 240 (2),
+23
+(2019).
+ 1812.02759 .
+doi: 10.3847/1538-4365/aaf651 
+
+
+  
+      
+  [3] 
+ 
+Ai, Y.L.,
+Wu, X.-B.,
+Yang, J.,
+Yang, Q.,
+Wang, F.,
+Guo, R.,
+Zuo, W.,
+Dong, X.,
+Zhang, Y.-X.,
+Yuan, H.-L.,
+Song, Y.-H.,
+Wang, J.,
+Dong, X.,
+Yang, M.,
+-Wu, H.,
+Shen, S.-Y.,
+Shi, J.-R.,
+He, B.-L.,
+Lei, Y.-J.,
+Li, Y.-B.,
+Luo, A.-L.,
+Zhao, Y.-H.,
+Zhang, H.-T.:
+Astron. J.
+ 151 (2),
+24
+(2016).
+ 1511.01647 .
+doi: 10.3847/0004-6256/151/2/24 
+
+
+  
+      
+  [4] 
+ 
+Alam, S.,
+Albareti, F.D.,
+Allende Prieto, C.,
+Anders, F.,
+Anderson, S.F.,
+Anderton, T.,
+Andrews, B.H.,
+Armengaud, E.,
+Aubourg, É.,
+Bailey, S.,
+Basu, S.,
+Bautista, J.E.,
+Beaton, R.L.,
+Beers, T.C.,
+Bender, C.F.,
+Berlind, A.A.,
+Beutler, F.,
+Bhardwaj, V.,
+Bird, J.C.,
+Bizyaev, D.,
+Blake, C.H.,
+Blanton, M.R.,
+Blomqvist, M.,
+Bochanski, J.J.,
+Bolton, A.S.,
+Bovy, J.,
+Shelden Bradley, A.,
+Brandt, W.N.,
+Brauer, D.E.,
+Brinkmann, J.,
+Brown, P.J.,
+Brownstein, J.R.,
+Burden, A.,
+Burtin, E.,
+Busca, N.G.,
+Cai, Z.,
+Capozzi, D.,
+Carnero Rosell, A.,
+Carr, M.A.,
+Carrera, R.,
+Chambers, K.C.,
+Chaplin, W.J.,
+Chen, Y.-C.,
+Chiappini, C.,
+Chojnowski, S.D.,
+Chuang, C.-H.,
+Clerc, N.,
+Comparat, J.,
+Covey, K.,
+Croft, R.A.C.,
+Cuesta, A.J.,
+Cunha, K.,
+da Costa, L.N.,
+Da Rio, N.,
+Davenport, J.R.A.,
+Dawson, K.S.,
+De Lee, N.,
+Delubac, T.,
+Deshpande, R.,
+Dhital, S.,
+Dutra-Ferreira, L.,
+Dwelly, T.,
+Ealet, A.,
+Ebelke, G.L.,
+Edmondson, E.M.,
+Eisenstein, D.J.,
+Ellsworth, T.,
+Elsworth, Y.,
+Epstein, C.R.,
+Eracleous, M.,
+Escoffier, S.,
+Esposito, M.,
+Evans, M.L.,
+Fan, X.,
+Fernández-Alvar, E.,
+Feuillet, D.,
+Filiz Ak, N.,
+Finley, H.,
+Finoguenov, A.,
+Flaherty, K.,
+Fleming, S.W.,
+Font-Ribera, A.,
+Foster, J.,
+Frinchaboy, P.M.,
+Galbraith-Frew, J.G.,
+García, R.A.,
+García-Hernández, D.A.,
+García Pérez, A.E.,
+Gaulme, P.,
+Ge, J.,
+Génova-Santos, R.,
+Georgakakis, A.,
+Ghezzi, L.,
+Gillespie, B.A.,
+Girardi, L.,
+Goddard, D.,
+Gontcho, S.G.A.,
+González Hernández, J.I.,
+Grebel, E.K.,
+Green, P.J.,
+Grieb, J.N.,
+Grieves, N.,
+Gunn, J.E.,
+Guo, H.,
+Harding, P.,
+Hasselquist, S.,
+Hawley, S.L.,
+Hayden, M.,
+Hearty, F.R.,
+Hekker, S.,
+Ho, S.,
+Hogg, D.W.,
+Holley-Bockelmann, K.,
+Holtzman, J.A.,
+Honscheid, K.,
+Huber, D.,
+Huehnerhoff, J.,
+Ivans, I.I.,
+Jiang, L.,
+Johnson, J.A.,
+Kinemuchi, K.,
+Kirkby, D.,
+Kitaura, F.,
+Klaene, M.A.,
+Knapp, G.R.,
+Kneib, J.-P.,
+Koenig, X.P.,
+Lam, C.R.,
+Lan, T.-W.,
+Lang, D.,
+Laurent, P.,
+Le Goff, J.-M.,
+Leauthaud, A.,
+Lee, K.-G.,
+Lee, Y.S.,
+Licquia, T.C.,
+Liu, J.,
+Long, D.C.,
+López-Corredoira, M.,
+Lorenzo-Oliveira, D.,
+Lucatello, S.,
+Lundgren, B.,
+Lupton, R.H.,
+Mack, I. Claude E.,
+Mahadevan, S.,
+Maia, M.A.G.,
+Majewski, S.R.,
+Malanushenko, E.,
+Malanushenko, V.,
+Manchado, A.,
+Manera, M.,
+Mao, Q.,
+Maraston, C.,
+Marchwinski, R.C.,
+Margala, D.,
+Martell, S.L.,
+Martig, M.,
+Masters, K.L.,
+Mathur, S.,
+McBride, C.K.,
+McGehee, P.M.,
+McGreer, I.D.,
+McMahon, R.G.,
+Ménard, B.,
+Menzel, M.-L.,
+Merloni, A.,
+Mészáros, S.,
+Miller, A.A.,
+Miralda-Escudé, J.,
+Miyatake, H.,
+Montero-Dorta, A.D.,
+More, S.,
+Morganson, E.,
+Morice-Atkinson, X.,
+Morrison, H.L.,
+Mosser, B.,
+Muna, D.,
+Myers, A.D.,
+Nand ra, K.,
+Newman, J.A.,
+Neyrinck, M.,
+Nguyen, D.C.,
+Nichol, R.C.,
+Nidever, D.L.,
+Noterdaeme, P.,
+Nuza, S.E.,
+O’Connell, J.E.,
+O’Connell, R.W.,
+O’Connell, R.,
+Ogando, R.L.C.,
+Olmstead, M.D.,
+Oravetz, A.E.,
+Oravetz, D.J.,
+Osumi, K.,
+Owen, R.,
+Padgett, D.L.,
+Padmanabhan, N.,
+Paegert, M.,
+Palanque-Delabrouille, N.,
+Pan, K.,
+Parejko, J.K.,
+Pâris, I.,
+Park, C.,
+Pattarakijwanich, P.,
+Pellejero-Ibanez, M.,
+Pepper, J.,
+Percival, W.J.,
+Pérez-Fournon, I.,
+Ṕrez-Ra‘fols, I.,
+Petitjean, P.,
+Pieri, M.M.,
+Pinsonneault, M.H.,
+Porto de Mello, G.F.,
+Prada, F.,
+Prakash, A.,
+Price-Whelan, A.M.,
+Protopapas, P.,
+Raddick, M.J.,
+Rahman, M.,
+Reid, B.A.,
+Rich, J.,
+Rix, H.-W.,
+Robin, A.C.,
+Rockosi, C.M.,
+Rodrigues, T.S.,
+Rodríguez-Torres, S.,
+Roe, N.A.,
+Ross, A.J.,
+Ross, N.P.,
+Rossi, G.,
+Ruan, J.J.,
+Rubiño-Martín, J.A.,
+Rykoff, E.S.,
+Salazar-Albornoz, S.,
+Salvato, M.,
+Samushia, L.,
+Sánchez, A.G.,
+Santiago, B.,
+Sayres, C.,
+Schiavon, R.P.,
+Schlegel, D.J.,
+Schmidt, S.J.,
+Schneider, D.P.,
+Schultheis, M.,
+Schwope, A.D.,
+Scóccola, C.G.,
+Scott, C.,
+Sellgren, K.,
+Seo, H.-J.,
+Serenelli, A.,
+Shane, N.,
+Shen, Y.,
+Shetrone, M.,
+Shu, Y.,
+Silva Aguirre, V.,
+Sivarani, T.,
+Skrutskie, M.F.,
+Slosar, A.,
+Smith, V.V.,
+Sobreira, F.,
+Souto, D.,
+Stassun, K.G.,
+Steinmetz, M.,
+Stello, D.,
+Strauss, M.A.,
+Streblyanska, A.,
+Suzuki, N.,
+Swanson, M.E.C.,
+Tan, J.C.,
+Tayar, J.,
+Terrien, R.C.,
+Thakar, A.R.,
+Thomas, D.,
+Thomas, N.,
+Thompson, B.A.,
+Tinker, J.L.,
+Tojeiro, R.,
+Troup, N.W.,
+Vargas-Magaña, M.,
+Vazquez, J.A.,
+Verde, L.,
+Viel, M.,
+Vogt, N.P.,
+Wake, D.A.,
+Wang, J.,
+Weaver, B.A.,
+Weinberg, D.H.,
+Weiner, B.J.,
+White, M.,
+Wilson, J.C.,
+Wisniewski, J.P.,
+Wood-Vasey, W.M.,
+Ye‘che, C.,
+York, D.G.,
+Zakamska, N.L.,
+Zamora, O.,
+Zasowski, G.,
+Zehavi, I.,
+Zhao, G.-B.,
+Zheng, Z.,
+Zhou, X.,
+Zhou, Z.,
+Zou, H.,
+Zhu, G.:
+Astrophys. J. Suppl. Ser.
+ 219 (1),
+12
+(2015).
+ 1501.00963 .
+doi: 10.1088/0067-0049/219/1/12 
+
+
+  
+      
+  [5] 
+ 
+Albert, J.,
+Aliu, E.,
+Anderhub, H.,
+Antoranz, P.,
+Armada, A.,
+Baixeras, C.,
+Barrio, J.A.,
+Bartko, H.,
+Bastieri, D.,
+Becker, J.K.,
+Bednarek, W.,
+Berger, K.,
+Bigongiari, C.,
+Biland, A.,
+Bock, R.K.,
+Bordas, P.,
+Bosch-Ramon, V.,
+Bretz, T.,
+Britvitch, I.,
+Camara, M.,
+Carmona, E.,
+Chilingarian, A.,
+Coarasa, J.A.,
+Commichau, S.,
+Contreras, J.L.,
+Cortina, J.,
+Costado, M.T.,
+Curtef, V.,
+Danielyan, V.,
+Dazzi, F.,
+De Angelis, A.,
+Delgado, C.,
+de los Reyes, R.,
+De Lotto, B.,
+Domingo-Santamaría, E.,
+Dorner, D.,
+Doro, M.,
+Errando, M.,
+Fagiolini, M.,
+Ferenc, D.,
+Fernández, E.,
+Firpo, R.,
+Flix, J.,
+Fonseca, M.V.,
+Font, L.,
+Fuchs, M.,
+Galante, N.,
+García-López, R.J.,
+Garczarczyk, M.,
+Gaug, M.,
+Giller, M.,
+Goebel, F.,
+Hakobyan, D.,
+Hayashida, M.,
+Hengstebeck, T.,
+Herrero, A.,
+Höhne, D.,
+Hose, J.,
+Hsu, C.C.,
+Jacon, P.,
+Jogler, T.,
+Kosyra, R.,
+Kranich, D.,
+Kritzer, R.,
+Laille, A.,
+Lindfors, E.,
+Lombardi, S.,
+Longo, F.,
+López, J.,
+López, M.,
+Lorenz, E.,
+Majumdar, P.,
+Maneva, G.,
+Mannheim, K.,
+Mansutti, O.,
+Mariotti, M.,
+Martínez, M.,
+Mazin, D.,
+Merck, C.,
+Meucci, M.,
+Meyer, M.,
+Mirand a, J.M.,
+Mirzoyan, R.,
+Mizobuchi, S.,
+Moralejo, A.,
+Nieto, D.,
+Nilsson, K.,
+Ninkovic, J.,
+Oña-Wilhelmi, E.,
+Otte, N.,
+Oya, I.,
+Paneque, D.,
+Panniello, M.,
+Paoletti, R.,
+Paredes, J.M.,
+Pasanen, M.,
+Pascoli, D.,
+Pauss, F.,
+Pegna, R.,
+Perlman, E.,
+Persic, M.,
+Peruzzo, L.,
+Piccioli, A.,
+Prandini, E.,
+Puchades, N.,
+Raymers, A.,
+Rhode, W.,
+Ribó, M.,
+Rico, J.,
+Rissi, M.,
+Robert, A.,
+Rügamer, S.,
+Saggion, A.,
+Saito, T.,
+Sánchez, A.,
+Sartori, P.,
+Scalzotto, V.,
+Scapin, V.,
+Schmitt, R.,
+Schweizer, T.,
+Shayduk, M.,
+Shinozaki, K.,
+Shore, S.N.,
+Sidro, N.,
+Sillanpää, A.,
+Sobczynska, D.,
+Stamerra, A.,
+Stark, L.S.,
+Takalo, L.,
+Tavecchio, F.,
+Temnikov, P.,
+Tescaro, D.,
+Teshima, M.,
+Torres, D.F.,
+Turini, N.,
+Vankov, H.,
+Vitale, V.,
+Wagner, R.M.,
+Wibig, T.,
+Wittek, W.,
+Zandanel, F.,
+Zanin, R.,
+Zapatero, J.:
+Astrophys. J. Lett.
+ 667 (1),
+21
+(2007).
+ 0706.4435 .
+doi: 10.1086/521982 
+
+
+  
+      
+  [6] 
+ 
+Anderson, S.F.,
+Margon, B.,
+Voges, W.,
+Plotkin, R.M.,
+Syphers, D.,
+Haggard, D.,
+Collinge, M.J.,
+Meyer, J.,
+Strauss, M.A.,
+Agüeros, M.A.,
+Hall, P.B.,
+Homer, L.,
+Ivezić, Ž.,
+Richards, G.T.,
+Richmond, M.W.,
+Schneider, D.P.,
+Stinson, G.,
+Vanden Berk, D.E.,
+York, D.G.:
+Astron. J.
+ 133 (1),
+313
+(2007).
+ astro-ph/0609458 .
+doi: 10.1086/509765 
+
+
+  
+      
+  [7] 
+ 
+Baldwin, J.A.,
+Phillips, M.M.,
+Terlevich, R.:
+Publ. Astron. Soc. Pac.
+ 93 ,
+5
+(1981).
+doi: 10.1086/130766 
+
+
+  
+      
+  [8] 
+ 
+Blagorodnova, N.,
+Koposov, S.E.,
+Wyrzykowski, Ł.,
+Irwin, M.,
+Walton, N.A.:
+Mon. Not. R. Astron. Soc.
+ 442 (1),
+327
+(2014).
+ 1404.7150 .
+doi: 10.1093/mnras/stu837 
+
+
+  
+      
+  [9] 
+ 
+Blondin, S.,
+Tonry, J.L.:
+Astrophys. J.
+ 666 (2),
+1024
+(2007).
+ 0709.4488 .
+doi: 10.1086/520494 
+
+
+  
+      
+  [10] 
+ 
+Croom, S.M.,
+Richards, G.T.,
+Shanks, T.,
+Boyle, B.J.,
+Sharp, R.G.,
+Bland-Hawthorn, J.,
+Bridges, T.,
+Brunner, R.J.,
+Cannon, R.,
+Carson, D.,
+Chiu, K.,
+Colless, M.,
+Couch, W.,
+De Propris, R.,
+Drinkwater, M.J.,
+Edge, A.,
+Fine, S.,
+Loveday, J.,
+Miller, L.,
+Myers, A.D.,
+Nichol, R.C.,
+Outram, P.,
+Pimbblet, K.,
+Roseboom, I.,
+Ross, N.,
+Schneider, D.P.,
+Smith, A.,
+Stoughton, C.,
+Strauss, M.A.,
+Wake, D.:
+Mon. Not. R. Astron. Soc.
+ 392 (1),
+19
+(2009).
+ 0810.4955 .
+doi: 10.1111/j.1365-2966.2008.14052.x 
+
+
+  
+      
+  [11] 
+ 
+Cui, X.-Q.,
+Zhao, Y.-H.,
+Chu, Y.-Q.,
+Li, G.-P.,
+Li, Q.,
+Zhang, L.-P.,
+Su, H.-J.,
+Yao, Z.-Q.,
+Wang, Y.-N.,
+Xing, X.-Z.,
+Li, X.-N.,
+Zhu, Y.-T.,
+Wang, G.,
+Gu, B.-Z.,
+Luo, A.-L.,
+Xu, X.-Q.,
+Zhang, Z.-C.,
+Liu, G.-R.,
+Zhang, H.-T.,
+Yang, D.-H.,
+Cao, S.-Y.,
+Chen, H.-Y.,
+Chen, J.-J.,
+Chen, K.-X.,
+Chen, Y.,
+Chu, J.-R.,
+Feng, L.,
+Gong, X.-F.,
+Hou, Y.-H.,
+Hu, H.-Z.,
+Hu, N.-S.,
+Hu, Z.-W.,
+Jia, L.,
+Jiang, F.-H.,
+Jiang, X.,
+Jiang, Z.-B.,
+Jin, G.,
+Li, A.-H.,
+Li, Y.,
+Li, Y.-P.,
+Liu, G.-Q.,
+Liu, Z.-G.,
+Lu, W.-Z.,
+Mao, Y.-D.,
+Men, L.,
+Qi, Y.-J.,
+Qi, Z.-X.,
+Shi, H.-M.,
+Tang, Z.-H.,
+Tao, Q.-S.,
+Wang, D.-Q.,
+Wang, D.,
+Wang, G.-M.,
+Wang, H.,
+Wang, J.-N.,
+Wang, J.,
+Wang, J.-L.,
+Wang, J.-P.,
+Wang, L.,
+Wang, S.-Q.,
+Wang, Y.,
+Wang, Y.-F.,
+Xu, L.-Z.,
+Xu, Y.,
+Yang, S.-H.,
+Yu, Y.,
+Yuan, H.,
+Yuan, X.-Y.,
+Zhai, C.,
+Zhang, J.,
+Zhang, Y.-X.,
+Zhang, Y.,
+Zhao, M.,
+Zhou, F.,
+Zhou, G.-H.,
+Zhu, J.,
+Zou, S.-C.:
+Research in Astronomy and Astrophysics
+ 12 (9),
+1197
+(2012).
+doi: 10.1088/1674-4527/12/9/003 
+
+
+  
+      
+  [12] 
+ 
+Dawson, K.S.,
+Schlegel, D.J.,
+Ahn, C.P.,
+Anderson, S.F.,
+Aubourg, É.,
+Bailey, S.,
+Barkhouser, R.H.,
+Bautista, J.E.,
+Beifiori, A.r.,
+Berlind, A.A.,
+Bhardwaj, V.,
+Bizyaev, D.,
+Blake, C.H.,
+Blanton, M.R.,
+Blomqvist, M.,
+Bolton, A.S.,
+Borde, A.,
+Bovy, J.,
+Brandt, W.N.,
+Brewington, H.,
+Brinkmann, J.,
+Brown, P.J.,
+Brownstein, J.R.,
+Bundy, K.,
+Busca, N.G.,
+Carithers, W.,
+Carnero, A.R.,
+Carr, M.A.,
+Chen, Y.,
+Comparat, J.,
+Connolly, N.,
+Cope, F.,
+Croft, R.A.C.,
+Cuesta, A.J.,
+da Costa, L.N.,
+Davenport, J.R.A.,
+Delubac, T.,
+de Putter, R.,
+Dhital, S.,
+Ealet, A.,
+Ebelke, G.L.,
+Eisenstein, D.J.,
+Escoffier, S.,
+Fan, X.,
+Filiz Ak, N.,
+Finley, H.,
+Font-Ribera, A.,
+Génova-Santos, R.,
+Gunn, J.E.,
+Guo, H.,
+Haggard, D.,
+Hall, P.B.,
+Hamilton, J.-C.,
+Harris, B.,
+Harris, D.W.,
+Ho, S.,
+Hogg, D.W.,
+Holder, D.,
+Honscheid, K.,
+Huehnerhoff, J.,
+Jordan, B.,
+Jordan, W.P.,
+Kauffmann, G.,
+Kazin, E.A.,
+Kirkby, D.,
+Klaene, M.A.,
+Kneib, J.-P.,
+Le Goff, J.-M.,
+Lee, K.-G.,
+Long, D.C.,
+Loomis, C.P.,
+Lundgren, B.,
+Lupton, R.H.,
+Maia, M.A.G.,
+Makler, M.,
+Malanushenko, E.,
+Malanushenko, V.,
+Mandelbaum, R.,
+Manera, M.,
+Maraston, C.,
+Margala, D.,
+Masters, K.L.,
+McBride, C.K.,
+McDonald, P.,
+McGreer, I.D.,
+McMahon, R.G.,
+Mena, O.,
+Miralda-Escudé, J.,
+Montero-Dorta, A.D.,
+Montesano, F.,
+Muna, D.,
+Myers, A.D.,
+Naugle, T.,
+Nichol, R.C.,
+Noterdaeme, P.,
+Nuza, S.E.,
+Olmstead, M.D.,
+Oravetz, A.,
+Oravetz, D.J.,
+Owen, R.,
+Padmanabhan, N.,
+Palanque-Delabrouille, N.,
+Pan, K.,
+Parejko, J.K.,
+Pâris, I.,
+Percival, W.J.,
+Pérez-Fournon, I.,
+Pérez-Ràfols, I.,
+Petitjean, P.,
+Pfaffenberger, R.,
+Pforr, J.,
+Pieri, M.M.,
+Prada, F.,
+Price-Whelan, A.M.,
+Raddick, M.J.,
+Rebolo, R.,
+Rich, J.,
+Richards, G.T.,
+Rockosi, C.M.,
+Roe, N.A.,
+Ross, A.J.,
+Ross, N.P.,
+Rossi, G.,
+Rubiño-Martin, J.A.,
+Samushia, L.,
+Sánchez, A.G.,
+Sayres, C.,
+Schmidt, S.J.,
+Schneider, D.P.,
+Scóccola, C.G.,
+Seo, H.-J.,
+Shelden, A.,
+Sheldon, E.,
+Shen, Y.,
+Shu, Y.,
+Slosar, A.,
+Smee, S.A.,
+Snedden, S.A.,
+Stauffer, F.,
+Steele, O.,
+Strauss, M.A.,
+Streblyanska, A.,
+Suzuki, N.,
+Swanson, M.E.C.,
+Tal, T.,
+Tanaka, M.,
+Thomas, D.,
+Tinker, J.L.,
+Tojeiro, R.,
+Tremonti, C.A.,
+Vargas Magaña, M.,
+Verde, L.,
+Viel, M.,
+Wake, D.A.,
+Watson, M.,
+Weaver, B.A.,
+Weinberg, D.H.,
+Weiner, B.J.,
+West, A.A.,
+White, M.,
+Wood-Vasey, W.M.,
+Yeche, C.,
+Zehavi, I.,
+Zhao, G.-B.,
+Zheng, Z.:
+Astron. J.
+ 145 (1),
+10
+(2013).
+ 1208.0022 .
+doi: 10.1088/0004-6256/145/1/10 
+
+
+  
+      
+  [13] 
+ 
+Drake, A.J.,
+Gänsicke, B.T.,
+Djorgovski, S.G.,
+Wils, P.,
+Mahabal, A.A.,
+Graham, M.J.,
+Yang, T.-C.,
+Williams, R.,
+Catelan, M.,
+Prieto, J.L.,
+Donalek, C.,
+Larson, S.,
+Christensen, E.:
+Mon. Not. R. Astron. Soc.
+ 441 (2),
+1186
+(2014a).
+ 1404.3732 .
+doi: 10.1093/mnras/stu639 
+
+
+  
+      
+  [14] 
+ 
+Drake, A.J.,
+Graham, M.J.,
+Djorgovski, S.G.,
+Catelan, M.,
+Mahabal, A.A.,
+Torrealba, G.,
+García-Álvarez, D.,
+Donalek, C.,
+Prieto, J.L.,
+Williams, R.,
+Larson, S.,
+Christen sen, E.,
+Belokurov, V.,
+Koposov, S.E.,
+Beshore, E.,
+Boattini, A.,
+Gibbs, A.,
+Hill, R.,
+Kowalski, R.,
+Johnson, J.,
+Shelly, F.:
+Astrophys. J. Suppl. Ser.
+ 213 (1),
+9
+(2014b).
+ 1405.4290 .
+doi: 10.1088/0067-0049/213/1/9 
+
+
+  
+      
+  [15] 
+ 
+Du, B.,
+Luo, A.-L.,
+Kong, X.,
+Zhang, J.-N.,
+Guo, Y.-X.,
+Cook, N.J.,
+Hou, W.,
+Yang, H.-F.,
+Li, Y.-B.,
+Song, Y.-H.,
+Chen, J.-J.,
+Zuo, F.,
+Wu, K.-F.,
+Wang, M.-X.,
+Wu, Y.,
+Wang, Y.-F.,
+Zhao, Y.-H.:
+Astrophys. J. Suppl. Ser.
+ 227 (2),
+27
+(2016).
+ 1611.08216 .
+doi: 10.3847/1538-4365/227/2/27 
+
+
+  
+      
+  [16] 
+ 
+Eisenstein, D.J.,
+Liebert, J.,
+Harris, H.C.,
+Kleinman, S.J.,
+Nitta, A.,
+Silvestri, N.,
+Anderson, S.A.,
+Barentine, J.C.,
+Brewington, H.J.,
+Brinkmann, J.,
+Harvanek, M.,
+Krzesiński, J.,
+Neilsen, J. Eric H.,
+Long, D.,
+Schneider, D.P.,
+Snedden, S.A.:
+Astrophys. J. Suppl. Ser.
+ 167 (1),
+40
+(2006).
+ astro-ph/0606700 .
+doi: 10.1086/507110 
+
+
+  
+      
+  [17] 
+ 
+Gaia Collaboration,
+Prusti, T.,
+de Bruijne, J.H.J.,
+Brown, A.G.A.,
+Vallenari, A.,
+Babusiaux, C.,
+Bailer-Jones, C.A.L.,
+Bastian, U.,
+Biermann, M.,
+Evans, D.W.,
+Eyer, L.,
+Jansen, F.,
+Jordi, C.,
+Klioner, S.A.,
+Lammers, U.,
+Lindegren, L.,
+Luri, X.,
+Mignard, F.,
+Milligan, D.J.,
+Panem, C.,
+Poinsignon, V.,
+Pourbaix, D.,
+Randich, S.,
+Sarri, G.,
+Sartoretti, P.,
+Siddiqui, H.I.,
+Soubiran, C.,
+Valette, V.,
+van Leeuwen, F.,
+Walton, N.A.,
+Aerts, C.,
+Arenou, F.,
+Cropper, M.,
+Drimmel, R.,
+Høg, E.,
+Katz, D.,
+Lattanzi, M.G.,
+O’Mullane, W.,
+Grebel, E.K.,
+Holland, A.D.,
+Huc, C.,
+Passot, X.,
+Bramante, L.,
+Cacciari, C.,
+Castañeda, J.,
+Chaoul, L.,
+Cheek, N.,
+De Angeli, F.,
+Fabricius, C.,
+Guerra, R.,
+Hernández, J.,
+Jean-Antoine-Piccolo, A.,
+Masana, E.,
+Messineo, R.,
+Mowlavi, N.,
+Nienartowicz, K.,
+Ordóñez-Blanco, D.,
+Panuzzo, P.,
+Portell, J.,
+Richards, P.J.,
+Riello, M.,
+Seabroke, G.M.,
+Tanga, P.,
+Thévenin, F.,
+Torra, J.,
+Els, S.G.,
+Gracia-Abril, G.,
+Comoretto, G.,
+Garcia-Reinaldos, M.,
+Lock, T.,
+Mercier, E.,
+Altmann, M.,
+Andrae, R.,
+Astraatmadja, T.L.,
+Bellas-Velidis, I.,
+Benson, K.,
+Berthier, J.,
+Blomme, R.,
+Busso, G.,
+Carry, B.,
+Cellino, A.,
+Clementini, G.,
+Cowell, S.,
+Creevey, O.,
+Cuypers, J.,
+Davidson, M.,
+De Ridder, J.,
+de Torres, A.,
+Delchambre, L.,
+Dell’Oro, A.,
+Ducourant, C.,
+Frémat, Y.,
+García-Torres, M.,
+Gosset, E.,
+Halbwachs, J.-L.,
+Hambly, N.C.,
+Harrison, D.L.,
+Hauser, M.,
+Hestroffer, D.,
+Hodgkin, S.T.,
+Huckle, H.E.,
+Hutton, A.,
+Jasniewicz, G.,
+Jordan, S.,
+Kontizas, M.,
+Korn, A.J.,
+Lanzafame, A.C.,
+Manteiga, M.,
+Moitinho, A.,
+Muinonen, K.,
+Osinde, J.,
+Pancino, E.,
+Pauwels, T.,
+Petit, J.-M.,
+Recio-Blanco, A.,
+Robin, A.C.,
+Sarro, L.M.,
+Siopis, C.,
+Smith, M.,
+Smith, K.W.,
+Sozzetti, A.,
+Thuillot, W.,
+van Reeven, W.,
+Viala, Y.,
+Abbas, U.,
+Abreu Aramburu, A.,
+Accart, S.,
+Aguado, J.J.,
+Allan, P.M.,
+Allasia, W.,
+Altavilla, G.,
+Álvarez, M.A.,
+Alves, J.,
+Anderson, R.I.,
+Andrei, A.H.,
+Anglada Varela, E.,
+Antiche, E.,
+Antoja, T.,
+Antón, S.,
+Arcay, B.,
+Atzei, A.,
+Ayache, L.,
+Bach, N.,
+Baker, S.G.,
+Balaguer-Núñez, L.,
+Barache, C.,
+Barata, C.,
+Barbier, A.,
+Barblan, F.,
+Baroni, M.,
+Barrado y Navascués, D.,
+Barros, M.,
+Barstow, M.A.,
+Becciani, U.,
+Bellazzini, M.,
+Bellei, G.,
+Bello García, A.,
+Belokurov, V.,
+Bendjoya, P.,
+Berihuete, A.,
+Bianchi, L.,
+Bienaymé, O.,
+Billebaud, F.,
+Blagorodnova, N.,
+Blanco-Cuaresma, S.,
+Boch, T.,
+Bombrun, A.,
+Borrachero, R.,
+Bouquillon, S.,
+Bourda, G.,
+Bouy, H.,
+Bragaglia, A.,
+Breddels, M.A.,
+Brouillet, N.,
+Brüsemeister, T.,
+Bucciarelli, B.,
+Budnik, F.,
+Burgess, P.,
+Burgon, R.,
+Burlacu, A.,
+Busonero, D.,
+Buzzi, R.,
+Caffau, E.,
+Cambras, J.,
+Campbell, H.,
+Cancelliere, R.,
+Cantat-Gaudin, T.,
+Carlucci, T.,
+Carrasco, J.M.,
+Castellani, M.,
+Charlot, P.,
+Charnas, J.,
+Charvet, P.,
+Chassat, F.,
+Chiavassa, A.,
+Clotet, M.,
+Cocozza, G.,
+Collins, R.S.,
+Collins, P.,
+Costigan, G.,
+Crifo, F.,
+Cross, N.J.G.,
+Crosta, M.,
+Crowley, C.,
+Dafonte, C.,
+Damerdji, Y.,
+Dapergolas, A.,
+David, P.,
+David, M.,
+De Cat, P.,
+de Felice, F.,
+de Laverny, P.,
+De Luise, F.,
+De March, R.,
+de Martino, D.,
+de Souza, R.,
+Debosscher, J.,
+del Pozo, E.,
+Delbo, M.,
+Delgado, A.,
+Delgado, H.E.,
+di Marco, F.,
+Di Matteo, P.,
+Diakite, S.,
+Distefano, E.,
+Dolding, C.,
+Dos Anjos, S.,
+Drazinos, P.,
+Durán, J.,
+Dzigan, Y.,
+Ecale, E.,
+Edvardsson, B.,
+Enke, H.,
+Erdmann, M.,
+Escolar, D.,
+Espina, M.,
+Evans, N.W.,
+Eynard Bontemps, G.,
+Fabre, C.,
+Fabrizio, M.,
+Faigler, S.,
+Falcão, A.J.,
+Farràs Casas, M.,
+Faye, F.,
+Federici, L.,
+Fedorets, G.,
+Fernández-Hernández, J.,
+Fernique, P.,
+Fienga, A.,
+Figueras, F.,
+Filippi, F.,
+Findeisen, K.,
+Fonti, A.,
+Fouesneau, M.,
+Fraile, E.,
+Fraser, M.,
+Fuchs, J.,
+Furnell, R.,
+Gai, M.,
+Galleti, S.,
+Galluccio, L.,
+Garabato, D.,
+García-Sedano, F.,
+Garé, P.,
+Garofalo, A.,
+Garralda, N.,
+Gavras, P.,
+Gerssen, J.,
+Geyer, R.,
+Gilmore, G.,
+Girona, S.,
+Giuffrida, G.,
+Gomes, M.,
+González-Marcos, A.,
+González-Núñez, J.,
+González-Vidal, J.J.,
+Granvik, M.,
+Guerrier, A.,
+Guillout, P.,
+Guiraud, J.,
+Gúrpide, A.,
+Gutiérrez-Sánchez, R.,
+Guy, L.P.,
+Haigron, R.,
+Hatzidimitriou, D.,
+Haywood, M.,
+Heiter, U.,
+Helmi, A.,
+Hobbs, D.,
+Hofmann, W.,
+Holl, B.,
+Holland , G.,
+Hunt, J.A.S.,
+Hypki, A.,
+Icardi, V.,
+Irwin, M.,
+Jevardat de Fombelle, G.,
+Jofré, P.,
+Jonker, P.G.,
+Jorissen, A.,
+Julbe, F.,
+Karampelas, A.,
+Kochoska, A.,
+Kohley, R.,
+Kolenberg, K.,
+Kontizas, E.,
+Koposov, S.E.,
+Kordopatis, G.,
+Koubsky, P.,
+Kowalczyk, A.,
+Krone-Martins, A.,
+Kudryashova, M.,
+Kull, I.,
+Bachchan, R.K.,
+Lacoste-Seris, F.,
+Lanza, A.F.,
+Lavigne, J.-B.,
+Le Poncin-Lafitte, C.,
+Lebreton, Y.,
+Lebzelter, T.,
+Leccia, S.,
+Leclerc, N.,
+Lecoeur-Taibi, I.,
+Lemaitre, V.,
+Lenhardt, H.,
+Leroux, F.,
+Liao, S.,
+Licata, E.,
+Lindstrøm, H.E.P.,
+Lister, T.A.,
+Livanou, E.,
+Lobel, A.,
+Löffler, W.,
+López, M.,
+Lopez-Lozano, A.,
+Lorenz, D.,
+Loureiro, T.,
+MacDonald, I.,
+Magalhães Fernandes, T.,
+Managau, S.,
+Mann, R.G.,
+Mantelet, G.,
+Marchal, O.,
+Marchant, J.M.,
+Marconi, M.,
+Marie, J.,
+Marinoni, S.,
+Marrese, P.M.,
+Marschalkó, G.,
+Marshall, D.J.,
+Martín-Fleitas, J.M.,
+Martino, M.,
+Mary, N.,
+Matijevič, G.,
+Mazeh, T.,
+McMillan, P.J.,
+Messina, S.,
+Mestre, A.,
+Michalik, D.,
+Millar, N.R.,
+Miranda, B.M.H.,
+Molina, D.,
+Molinaro, R.,
+Molinaro, M.,
+Molnár, L.,
+Moniez, M.,
+Montegriffo, P.,
+Monteiro, D.,
+Mor, R.,
+Mora, A.,
+Morbidelli, R.,
+Morel, T.,
+Morgenthaler, S.,
+Morley, T.,
+Morris, D.,
+Mulone, A.F.,
+Muraveva, T.,
+Musella, I.,
+Narbonne, J.,
+Nelemans, G.,
+Nicastro, L.,
+Noval, L.,
+Ordénovic, C.,
+Ordieres-Meré, J.,
+Osborne, P.,
+Pagani, C.,
+Pagano, I.,
+Pailler, F.,
+Palacin, H.,
+Palaversa, L.,
+Parsons, P.,
+Paulsen, T.,
+Pecoraro, M.,
+Pedrosa, R.,
+Pentikäinen, H.,
+Pereira, J.,
+Pichon, B.,
+Piersimoni, A.M.,
+Pineau, F.-X.,
+Plachy, E.,
+Plum, G.,
+Poujoulet, E.,
+Prša, A.,
+Pulone, L.,
+Ragaini, S.,
+Rago, S.,
+Rambaux, N.,
+Ramos-Lerate, M.,
+Ranalli, P.,
+Rauw, G.,
+Read, A.,
+Regibo, S.,
+Renk, F.,
+Reylé, C.,
+Ribeiro, R.A.,
+Rimoldini, L.,
+Ripepi, V.,
+Riva, A.,
+Rixon, G.,
+Roelens, M.,
+Romero-Gómez, M.,
+Rowell, N.,
+Royer, F.,
+Rudolph, A.,
+Ruiz-Dern, L.,
+Sadowski, G.,
+Sagristà Sellés, T.,
+Sahlmann, J.,
+Salgado, J.,
+Salguero, E.,
+Sarasso, M.,
+Savietto, H.,
+Schnorhk, A.,
+Schultheis, M.,
+Sciacca, E.,
+Segol, M.,
+Segovia, J.C.,
+Segransan, D.,
+Serpell, E.,
+Shih, I.-C.,
+Smareglia, R.,
+Smart, R.L.,
+Smith, C.,
+Solano, E.,
+Solitro, F.,
+Sordo, R.,
+Soria Nieto, S.,
+Souchay, J.,
+Spagna, A.,
+Spoto, F.,
+Stampa, U.,
+Steele, I.A.,
+Steidelmüller, H.,
+Stephenson, C.A.,
+Stoev, H.,
+Suess, F.F.,
+Süveges, M.,
+Surdej, J.,
+Szabados, L.,
+Szegedi-Elek, E.,
+Tapiador, D.,
+Taris, F.,
+Tauran, G.,
+Taylor, M.B.,
+Teixeira, R.,
+Terrett, D.,
+Tingley, B.,
+Trager, S.C.,
+Turon, C.,
+Ulla, A.,
+Utrilla, E.,
+Valentini, G.,
+van Elteren, A.,
+Van Hemelryck, E.,
+van Leeuwen, M.,
+Varadi, M.,
+Vecchiato, A.,
+Veljanoski, J.,
+Via, T.,
+Vicente, D.,
+Vogt, S.,
+Voss, H.,
+Votruba, V.,
+Voutsinas, S.,
+Walmsley, G.,
+Weiler, M.,
+Weingrill, K.,
+Werner, D.,
+Wevers, T.,
+Whitehead, G.,
+Wyrzykowski, Ł.,
+Yoldas, A.,
+Žerjal, M.,
+Zucker, S.,
+Zurbach, C.,
+Zwitter, T.,
+Alecu, A.,
+Allen, M.,
+Allende Prieto, C.,
+Amorim, A.,
+Anglada-Escudé, G.,
+Arsenijevic, V.,
+Azaz, S.,
+Balm, P.,
+Beck, M.,
+Bernstein, H.-H.,
+Bigot, L.,
+Bijaoui, A.,
+Blasco, C.,
+Bonfigli, M.,
+Bono, G.,
+Boudreault, S.,
+Bressan, A.,
+Brown, S.,
+Brunet, P.-M.,
+Bunclark, P.,
+Buonanno, R.,
+Butkevich, A.G.,
+Carret, C.,
+Carrion, C.,
+Chemin, L.,
+Chéreau, F.,
+Corcione, L.,
+Darmigny, E.,
+de Boer, K.S.,
+de Teodoro, P.,
+de Zeeuw, P.T.,
+Delle Luche, C.,
+Domingues, C.D.,
+Dubath, P.,
+Fodor, F.,
+Frézouls, B.,
+Fries, A.,
+Fustes, D.,
+Fyfe, D.,
+Gallardo, E.,
+Gallegos, J.,
+Gardiol, D.,
+Gebran, M.,
+Gomboc, A.,
+Gómez, A.,
+Grux, E.,
+Gueguen, A.,
+Heyrovsky, A.,
+Hoar, J.,
+Iannicola, G.,
+Isasi Parache, Y.,
+Janotto, A.-M.,
+Joliet, E.,
+Jonckheere, A.,
+Keil, R.,
+Kim, D.-W.,
+Klagyivik, P.,
+Klar, J.,
+Knude, J.,
+Kochukhov, O.,
+Kolka, I.,
+Kos, J.,
+Kutka, A.,
+Lainey, V.,
+LeBouquin, D.,
+Liu, C.,
+Loreggia, D.,
+Makarov, V.V.,
+Marseille, M.G.,
+Martayan, C.,
+Martinez-Rubi, O.,
+Massart, B.,
+Meynadier, F.,
+Mignot, S.,
+Munari, U.,
+Nguyen, A.-T.,
+Nordlander, T.,
+Ocvirk, P.,
+O’Flaherty, K.S.,
+Olias Sanz, A.,
+Ortiz, P.,
+Osorio, J.,
+Oszkiewicz, D.,
+Ouzounis, A.,
+Palmer, M.,
+Park, P.,
+Pasquato, E.,
+Peltzer, C.,
+Peralta, J.,
+Péturaud, F.,
+Pieniluoma, T.,
+Pigozzi, E.,
+Poels, J.,
+Prat, G.,
+Prod’homme, T.,
+Raison, F.,
+Rebordao, J.M.,
+Risquez, D.,
+Rocca-Volmerange, B.,
+Rosen, S.,
+Ruiz-Fuertes, M.I.,
+Russo, F.,
+Sembay, S.,
+Serraller Vizcaino, I.,
+Short, A.,
+Siebert, A.,
+Silva, H.,
+Sinachopoulos, D.,
+Slezak, E.,
+Soffel, M.,
+Sosnowska, D.,
+Straižys, V.,
+ter Linden, M.,
+Terrell, D.,
+Theil, S.,
+Tiede, C.,
+Troisi, L.,
+Tsalmantza, P.,
+Tur, D.,
+Vaccari, M.,
+Vachier, F.,
+Valles, P.,
+Van Hamme, W.,
+Veltz, L.,
+Virtanen, J.,
+Wallut, J.-M.,
+Wichmann, R.,
+Wilkinson, M.I.,
+Ziaeepour, H.,
+Zschocke, S.:
+Astron. Astrophys.
+ 595 ,
+1
+(2016).
+ 1609.04153 .
+doi: 10.1051/0004-6361/201629272 
+
+
+  
+      
+  [18] 
+ 
+Gentile Fusillo, N.P.,
+Rebassa-Mansergas, A.,
+Gänsicke, B.T.,
+Liu, X.-W.,
+Ren, J.J.,
+Koester, D.,
+Zhan, Y.,
+Hou, Y.,
+Wang, Y.,
+Yang, M.:
+Mon. Not. R. Astron. Soc.
+ 452 (1),
+765
+(2015).
+ 1506.04748 .
+doi: 10.1093/mnras/stv1338 
+
+
+  
+      
+  [19] 
+ 
+Glikman, E.,
+Urrutia, T.,
+Lacy, M.,
+Djorgovski, S.G.,
+Mahabal, A.,
+Myers, A.D.,
+Ross, N.P.,
+Petitjean, P.,
+Ge, J.,
+Schneider, D.P.,
+York, D.G.:
+Astrophys. J.
+ 757 (1),
+51
+(2012).
+ 1207.2175 .
+doi: 10.1088/0004-637X/757/1/51 
+
+
+  
+      
+  [20] 
+ 
+Graham, M.J.,
+Ross, N.P.,
+Stern, D.,
+Drake, A.J.,
+McKernan, B.,
+Ford, K.E.S.,
+Djorgovski, S.G.,
+Mahabal, A.A.,
+Glikman, E.,
+Larson, S.,
+Christensen, E.:
+Mon. Not. R. Astron. Soc.
+ 491 (4),
+4925
+(2020).
+ 1905.02262 .
+doi: 10.1093/mnras/stz3244 
+
+
+  
+      
+  [21] 
+ 
+Grandi, S.A.:
+Astrophys. J.
+ 251 ,
+451
+(1981).
+doi: 10.1086/159483 
+
+
+  
+      
+  [22] 
+ 
+Huo, Z.-Y.,
+Liu, X.-W.,
+Xiang, M.-S.,
+Shi, J.-R.,
+Yuan, H.-B.,
+Huang, Y.,
+Zhang, Y.,
+Hou, Y.-H.,
+Wang, Y.-F.,
+Yang, M.:
+Research in Astronomy and Astrophysics
+ 15 (8),
+1438
+(2015).
+ 1505.08064 .
+doi: 10.1088/1674-4527/15/8/023 
+
+
+  
+      
+  [23] 
+ 
+Jonker, P.G.,
+Fraser, M.,
+Hodgkin, S.T.,
+Campbell, H.,
+Torres, M.,
+Wevers, T.,
+van Velzen, S.,
+Rixon, G.,
+Koposov, S.,
+Walton, N.,
+Wyrzykowski, L.,
+Kostrzewa-Rutkowska, Z.:
+The Astronomer’s Telegram
+ 7005 ,
+1
+(2015)
+
+
+  
+      
+  [24] 
+ 
+Kato, T.:
+Publ. Astron. Soc. Jpn.
+ 49 ,
+583
+(1997).
+doi: 10.1093/pasj/49.5.583 
+
+
+  
+      
+  [25] 
+ 
+Kepler, S.O.,
+Pelisoli, I.,
+Koester, D.,
+Ourique, G.,
+Romero, A.D.,
+Reindl, N.,
+Kleinman, S.J.,
+Eisenstein, D.J.,
+Valois, A.D.M.,
+Amaral, L.A.:
+Mon. Not. R. Astron. Soc.
+ 455 (4),
+3413
+(2016).
+ 1510.08409 .
+doi: 10.1093/mnras/stv2526 
+
+
+  
+      
+  [26] 
+ 
+Kewley, L.J.,
+Groves, B.,
+Kauffmann, G.,
+Heckman, T.:
+Mon. Not. R. Astron. Soc.
+ 372 (3),
+961
+(2006).
+ astro-ph/0605681 .
+doi: 10.1111/j.1365-2966.2006.10859.x 
+
+
+  
+      
+  [27] 
+ 
+Kholopov, P.N.,
+Samus, N.N.,
+Frolov, M.S.,
+Goranskij, V.P.,
+Gorynya, N.A.,
+Karitskaya, E.A.,
+Kazarovets, E.V.,
+Kireeva, N.N.,
+Kukarkina, N.P.,
+Kurochkin, N.E.,
+Medvedeva, G.I.,
+Pastukhova, E.N.,
+Perova, N.B.,
+Rastorguev, A.S.,
+Shugarov, S.Y.:
+Combined General Catalogue of Variable Stars,
+0
+(1998)
+
+
+  
+      
+  [28] 
+ 
+Kostrzewa-Rutkowska, Z.,
+Jonker, P.G.,
+Hodgkin, S.T.,
+Wyrzykowski, Ł.,
+Fraser, M.,
+Harrison, D.L.,
+Rixon, G.,
+Yoldas, A.,
+van Leeuwen, F.,
+Delgado, A.,
+van Leeuwen, M.,
+Koposov, S.E.:
+Mon. Not. R. Astron. Soc.
+ 481 (1),
+307
+(2018).
+ 1808.03984 .
+doi: 10.1093/mnras/sty2221 
+
+
+  
+      
+  [29] 
+ 
+Luo, A.-L.,
+Zhao, Y.-H.,
+Zhao, G.,
+Deng, L.-C.,
+Liu, X.-W.,
+Jing, Y.-P.,
+Wang, G.,
+Zhang, H.-T.,
+Shi, J.-R.,
+Cui, X.-Q.,
+Chu, Y.-Q.,
+Li, G.-P.,
+Bai, Z.-R.,
+Wu, Y.,
+Cai, Y.,
+Cao, S.-Y.,
+Cao, Z.-H.,
+Carlin, J.L.,
+Chen, H.-Y.,
+Chen, J.-J.,
+Chen, K.-X.,
+Chen, L.,
+Chen, X.-L.,
+Chen, X.-Y.,
+Chen, Y.,
+Christlieb, N.,
+Chu, J.-R.,
+Cui, C.-Z.,
+Dong, Y.-Q.,
+Du, B.,
+Fan, D.-W.,
+Feng, L.,
+Fu, J.-N.,
+Gao, P.,
+Gong, X.-F.,
+Gu, B.-Z.,
+Guo, Y.-X.,
+Han, Z.-W.,
+He, B.-L.,
+Hou, J.-L.,
+Hou, Y.-H.,
+Hou, W.,
+Hu, H.-Z.,
+Hu, N.-S.,
+Hu, Z.-W.,
+Huo, Z.-Y.,
+Jia, L.,
+Jiang, F.-H.,
+Jiang, X.,
+Jiang, Z.-B.,
+Jin, G.,
+Kong, X.,
+Kong, X.,
+Lei, Y.-J.,
+Li, A.-H.,
+Li, C.-H.,
+Li, G.-W.,
+Li, H.-N.,
+Li, J.,
+Li, Q.,
+Li, S.,
+Li, S.-S.,
+Li, X.-N.,
+Li, Y.,
+Li, Y.-B.,
+Li, Y.-P.,
+Liang, Y.,
+Lin, C.-C.,
+Liu, C.,
+Liu, G.-R.,
+Liu, G.-Q.,
+Liu, Z.-G.,
+Lu, W.-Z.,
+Luo, Y.,
+Mao, Y.-D.,
+Newberg, H.,
+Ni, J.-J.,
+Qi, Z.-X.,
+Qi, Y.-J.,
+Shen, S.-Y.,
+Shi, H.-M.,
+Song, J.,
+Song, Y.-H.,
+Su, D.-Q.,
+Su, H.-J.,
+Tang, Z.-H.,
+Tao, Q.-S.,
+Tian, Y.,
+Wang, D.,
+Wang, D.-Q.,
+Wang, F.-F.,
+Wang, G.-M.,
+Wang, H.,
+Wang, H.-C.,
+Wang, J.,
+Wang, J.-N.,
+Wang, J.-L.,
+Wang, J.-P.,
+Wang, J.-X.,
+Wang, L.,
+Wang, M.-X.,
+Wang, S.-G.,
+Wang, S.-Q.,
+Wang, X.,
+Wang, Y.-N.,
+Wang, Y.,
+Wang, Y.-F.,
+Wang, Y.-F.,
+Wei, P.,
+Wei, M.-Z.,
+Wu, H.,
+Wu, K.-F.,
+Wu, X.-B.,
+Wu, Y.-Z.,
+Xing, X.-Z.,
+Xu, L.-Z.,
+Xu, X.-Q.,
+Xu, Y.,
+Yan, T.-S.,
+Yang, D.-H.,
+Yang, H.-F.,
+Yang, H.-Q.,
+Yang, M.,
+Yao, Z.-Q.,
+Yu, Y.,
+Yuan, H.,
+Yuan, H.-B.,
+Yuan, H.-L.,
+Yuan, W.-M.,
+Zhai, C.,
+Zhang, E.-P.,
+Zhang, H.-W.,
+Zhang, J.-N.,
+Zhang, L.-P.,
+Zhang, W.,
+Zhang, Y.,
+Zhang, Y.-X.,
+Zhang, Z.-C.,
+Zhao, M.,
+Zhou, F.,
+Zhou, X.,
+Zhu, J.,
+Zhu, Y.-T.,
+Zou, S.-C.,
+Zuo, F.:
+Research in Astronomy and Astrophysics
+ 15 (8),
+1095
+(2015).
+doi: 10.1088/1674-4527/15/8/002 
+
+
+  
+      
+  [30] 
+ 
+MacLeod, C.L.,
+Ross, N.P.,
+Lawrence, A.,
+Goad, M.,
+Horne, K.,
+Burgett, W.,
+Chambers, K.C.,
+Flewelling, H.,
+Hodapp, K.,
+Kaiser, N.,
+Magnier, E.,
+Wainscoat, R.,
+Waters, C.:
+Mon. Not. R. Astron. Soc.
+ 457 (1),
+389
+(2016).
+ 1509.08393 .
+doi: 10.1093/mnras/stv2997 
+
+
+  
+      
+  [31] 
+ 
+Mahdavi, A.,
+Geller, M.J.:
+Astrophys. J.
+ 607 (1),
+202
+(2004).
+ astro-ph/0402161 .
+doi: 10.1086/383458 
+
+
+  
+      
+  [32] 
+ 
+Mauron, N.,
+Azzopardi, M.,
+Gigoyan, K.,
+Kendall, T.R.:
+Astron. Astrophys.
+ 418 ,
+77
+(2004).
+ astro-ph/0401564 .
+doi: 10.1051/0004-6361:20034264 
+
+
+  
+      
+  [33] 
+ 
+Nogami, D.,
+Uemura, M.,
+Ishioka, R.,
+Iwamatsu, H.,
+Kato, T.,
+Pavlenko, E.P.,
+Baklanov, A.,
+Novak, R.,
+Kiyota, S.,
+Tanabe, K.,
+Masi, G.,
+Cook, L.M.,
+Morikawa, K.,
+Schmeer, P.:
+Publ. Astron. Soc. Jpn.
+ 56 ,
+99
+(2004).
+ astro-ph/0310274 .
+doi: 10.1093/pasj/56.sp1.S99 
+
+
+  
+      
+  [34] 
+ 
+Pâris, I.,
+Petitjean, P.,
+Aubourg, É.,
+Ross, N.P.,
+Myers, A.D.,
+Streblyanska, A.,
+Bailey, S.,
+Hall, P.B.,
+Strauss, M.A.,
+Anderson, S.F.,
+Bizyaev, D.,
+Borde, A.,
+Brinkmann, J.,
+Bovy, J.,
+Brandt, W.N.,
+Brewington, H.,
+Brownstein, J.R.,
+Cook, B.A.,
+Ebelke, G.,
+Fan, X.,
+Filiz Ak, N.,
+Finley, H.,
+Font-Ribera, A.,
+Ge, J.,
+Hamann, F.,
+Ho, S.,
+Jiang, L.,
+Kinemuchi, K.,
+Malanushenko, E.,
+Malanushenko, V.,
+Marchante, M.,
+McGreer, I.D.,
+McMahon, R.G.,
+Miralda-Escudé, J.,
+Muna, D.,
+Noterdaeme, P.,
+Oravetz, D.,
+Palanque-Delabrouille, N.,
+Pan, K.,
+Perez-Fournon, I.,
+Pieri, M.,
+Riffel, R.,
+Schlegel, D.J.,
+Schneider, D.P.,
+Simmons, A.,
+Viel, M.,
+Weaver, B.A.,
+Wood-Vasey, W.M.,
+Yèche, C.,
+York, D.G.:
+Astron. Astrophys.
+ 563 ,
+54
+(2014).
+ 1311.4870 .
+doi: 10.1051/0004-6361/201322691 
+
+
+  
+      
+  [35] 
+ 
+Patterson, J.,
+Thorstensen, J.R.,
+Kemp, J.,
+Skillman, D.R.,
+Vanmunster, T.,
+Harvey, D.A.,
+Fried, R.A.,
+Jensen, L.,
+Cook, L.M.,
+Rea, R.,
+Monard, B.,
+McCormick, J.,
+Velthuis, F.,
+Walker, S.,
+Martin, B.,
+Bolt, G.,
+Pavlenko, E.,
+O’Donoghue, D.,
+Gunn, J.,
+Novák, R.,
+Masi, G.,
+Garradd, G.,
+Butterworth, N.,
+Krajci, T.,
+Foote, J.,
+Beshore, E.:
+Publ. Astron. Soc. Pac.
+ 115 (813),
+1308
+(2003).
+ astro-ph/0309100 .
+doi: 10.1086/379220 
+
+
+  
+      
+  [36] 
+ 
+Shen, S.-Y.,
+Argudo-Fernández, M.,
+Chen, L.,
+Chen, X.-Y.,
+Feng, S.,
+Hou, J.-L.,
+Hou, Y.-H.,
+Jiang, P.,
+Jing, Y.-P.,
+Kong, X.,
+Luo, A.-L.,
+Luo, Z.-J.,
+Shao, Z.-Y.,
+Wang, T.-G.,
+Wang, W.-T.,
+Wang, Y.-F.,
+Wu, H.,
+Wu, X.-B.,
+Yang, H.-F.,
+Yang, M.,
+Yuan, F.-T.,
+Yuan, H.-L.,
+Zhang, H.-T.,
+Zhang, J.-N.,
+Zhang, Y.:
+Research in Astronomy and Astrophysics
+ 16 (3),
+43
+(2016).
+ 1512.02438 .
+doi: 10.1088/1674-4527/16/3/043 
+
+
+  
+      
+  [37] 
+ 
+Smee, S.A.,
+Gunn, J.E.,
+Uomoto, A.,
+Roe, N.,
+Schlegel, D.,
+Rockosi, C.M.,
+Carr, M.A.,
+Leger, F.,
+Dawson, K.S.,
+Olmstead, M.D.,
+Brinkmann, J.,
+Owen, R.,
+Barkhouser, R.H.,
+Honscheid, K.,
+Harding, P.,
+Long, D.,
+Lupton, R.H.,
+Loomis, C.,
+Anderson, L.,
+Annis, J.,
+Bernardi, M.,
+Bhardwaj, V.,
+Bizyaev, D.,
+Bolton, A.S.,
+Brewington, H.,
+Briggs, J.W.,
+Burles, S.,
+Burns, J.G.,
+Castander, F.J.,
+Connolly, A.,
+Davenport, J.R.A.,
+Ebelke, G.,
+Epps, H.,
+Feldman, P.D.,
+Friedman, S.D.,
+Frieman, J.,
+Heckman, T.,
+Hull, C.L.,
+Knapp, G.R.,
+Lawrence, D.M.,
+Loveday, J.,
+Mannery, E.J.,
+Malanushenko, E.,
+Malanushenko, V.,
+Merrelli, A.J.,
+Muna, D.,
+Newman, P.R.,
+Nichol, R.C.,
+Oravetz, D.,
+Pan, K.,
+Pope, A.C.,
+Ricketts, P.G.,
+Shelden, A.,
+Sandford, D.,
+Siegmund, W.,
+Simmons, A.,
+Smith, D.S.,
+Snedden, S.,
+Schneider, D.P.,
+SubbaRao, M.,
+Tremonti, C.,
+Waddell, P.,
+York, D.G.:
+Astron. J.
+ 146 (2),
+32
+(2013).
+ 1208.2233 .
+doi: 10.1088/0004-6256/146/2/32 
+
+
+  
+      
+  [38] 
+ 
+Su, D.-Q.,
+Cui, X.-Q.:
+Research in Astronomy and Astrophysics
+ 14 (9),
+1055
+(2014).
+doi: 10.1088/1674-4527/14/9/001 
+
+
+  
+      
+  [39] 
+ 
+Szkody, P.,
+Anderson, S.F.,
+Hayden, M.,
+Kronberg, M.,
+McGurk, R.,
+Riecken, T.,
+Schmidt, G.D.,
+West, A.A.,
+Gänsicke, B.T.,
+Nebot Gomez-Moran, A.,
+Schneider, D.P.,
+Schreiber, M.R.,
+Schwope, A.D.:
+Astron. J.
+ 137 (4),
+4011
+(2009).
+ 0901.3177 .
+doi: 10.1088/0004-6256/137/4/4011 
+
+
+  
+      
+  [40] 
+ 
+Szkody, P.,
+Everett, M.E.,
+Howell, S.B.,
+Land olt, A.U.,
+Bond, H.E.,
+Silva, D.R.,
+Vasquez-Soltero, S.:
+Astron. J.
+ 148 (4),
+63
+(2014).
+ 1407.3315 .
+doi: 10.1088/0004-6256/148/4/63 
+
+
+  
+      
+  [41] 
+ 
+Thorstensen, J.R.,
+Alper, E.H.,
+Weil, K.E.:
+Astron. J.
+ 152 (6),
+226
+(2016).
+ 1609.02215 .
+doi: 10.3847/1538-3881/152/6/226 
+
+
+  
+      
+  [42] 
+ 
+Thorstensen, J.R.,
+Taylor, C.J.,
+Kemp, J.:
+Publ. Astron. Soc. Pac.
+ 110 (754),
+1405
+(1998).
+doi: 10.1086/316282 
+
+
+  
+      
+  [43] 
+ 
+Wang, S.-G.,
+Su, D.-Q.,
+Chu, Y.-Q.,
+Cui, X.,
+Wang, Y.-N.:
+Appl. Opt.
+ 35 (25),
+5155
+(1996).
+doi: 10.1364/AO.35.005155 
+
+
+  
+      
+  [44] 
+ 
+Xiang, M.S.,
+Liu, X.W.,
+Yuan, H.B.,
+Huo, Z.Y.,
+Huang, Y.,
+Zheng, Y.,
+Zhang, H.W.,
+Chen, B.Q.,
+Zhang, H.H.,
+Sun, N.C.,
+Wang, C.,
+Zhao, Y.H.,
+Shi, J.R.,
+Luo, A.L.,
+Li, G.P.,
+Bai, Z.R.,
+Zhang, Y.,
+Hou, Y.H.,
+Yuan, H.L.,
+Li, G.W.:
+Mon. Not. R. Astron. Soc.
+ 448 (1),
+90
+(2015).
+ 1412.6625 .
+doi: 10.1093/mnras/stu2434 
+
+
+  
+      
+  [45] 
+ 
+Yang, Q.,
+Wu, X.-B.,
+Fan, X.,
+Jiang, L.,
+McGreer, I.,
+Shangguan, J.,
+Yao, S.,
+Wang, B.,
+Joshi, R.,
+Green, R.,
+Wang, F.,
+Feng, X.,
+Fu, Y.,
+Yang, J.,
+Liu, Y.:
+Astrophys. J.
+ 862 (2),
+109
+(2018).
+ 1711.08122 .
+doi: 10.3847/1538-4357/aaca3a 
+
+
+  
+      
+  [46] 
+ 
+York, D.G.,
+Adelman, J.,
+Anderson, J. John E.,
+Anderson, S.F.,
+Annis, J.,
+Bahcall, N.A.,
+Bakken, J.A.,
+Barkhouser, R.,
+Bastian, S.,
+Berman, E.,
+Boroski, W.N.,
+Bracker, S.,
+Briegel, C.,
+Briggs, J.W.,
+Brinkmann, J.,
+Brunner, R.,
+Burles, S.,
+Carey, L.,
+Carr, M.A.,
+Castander, F.J.,
+Chen, B.,
+Colestock, P.L.,
+Connolly, A.J.,
+Crocker, J.H.,
+Csabai, I.,
+Czarapata, P.C.,
+Davis, J.E.,
+Doi, M.,
+Dombeck, T.,
+Eisenstein, D.,
+Ellman, N.,
+Elms, B.R.,
+Evans, M.L.,
+Fan, X.,
+Federwitz, G.R.,
+Fiscelli, L.,
+Friedman, S.,
+Frieman, J.A.,
+Fukugita, M.,
+Gillespie, B.,
+Gunn, J.E.,
+Gurbani, V.K.,
+de Haas, E.,
+Haldeman, M.,
+Harris, F.H.,
+Hayes, J.,
+Heckman, T.M.,
+Hennessy, G.S.,
+Hindsley, R.B.,
+Holm, S.,
+Holmgren, D.J.,
+Huang, C.-h.,
+Hull, C.,
+Husby, D.,
+Ichikawa, S.-I.,
+Ichikawa, T.,
+Ivezić, Ž.,
+Kent, S.,
+Kim, R.S.J.,
+Kinney, E.,
+Klaene, M.,
+Kleinman, A.N.,
+Kleinman, S.,
+Knapp, G.R.,
+Korienek, J.,
+Kron, R.G.,
+Kunszt, P.Z.,
+Lamb, D.Q.,
+Lee, B.,
+Leger, R.F.,
+Limmongkol, S.,
+Lindenmeyer, C.,
+Long, D.C.,
+Loomis, C.,
+Loveday, J.,
+Lucinio, R.,
+Lupton, R.H.,
+MacKinnon, B.,
+Mannery, E.J.,
+Mantsch, P.M.,
+Margon, B.,
+McGehee, P.,
+McKay, T.A.,
+Meiksin, A.,
+Merelli, A.,
+Monet, D.G.,
+Munn, J.A.,
+Narayanan, V.K.,
+Nash, T.,
+Neilsen, E.,
+Neswold, R.,
+Newberg, H.J.,
+Nichol, R.C.,
+Nicinski, T.,
+Nonino, M.,
+Okada, N.,
+Okamura, S.,
+Ostriker, J.P.,
+Owen, R.,
+Pauls, A.G.,
+Peoples, J.,
+Peterson, R.L.,
+Petravick, D.,
+Pier, J.R.,
+Pope, A.,
+Pordes, R.,
+Prosapio, A.,
+Rechenmacher, R.,
+Quinn, T.R.,
+Richards, G.T.,
+Richmond, M.W.,
+Rivetta, C.H.,
+Rockosi, C.M.,
+Ruthmansdorfer, K.,
+Sand ford, D.,
+Schlegel, D.J.,
+Schneider, D.P.,
+Sekiguchi, M.,
+Sergey, G.,
+Shimasaku, K.,
+Siegmund, W.A.,
+Smee, S.,
+Smith, J.A.,
+Snedden, S.,
+Stone, R.,
+Stoughton, C.,
+Strauss, M.A.,
+Stubbs, C.,
+SubbaRao, M.,
+Szalay, A.S.,
+Szapudi, I.,
+Szokoly, G.P.,
+Thakar, A.R.,
+Tremonti, C.,
+Tucker, D.L.,
+Uomoto, A.,
+Vanden Berk, D.,
+Vogeley, M.S.,
+Waddell, P.,
+Wang, S.-i.,
+Watanabe, M.,
+Weinberg, D.H.,
+Yanny, B.,
+Yasuda, N.,
+SDSS Collaboration:
+Astron. J.
+ 120 (3),
+1579
+(2000).
+ astro-ph/0006396 .
+doi: 10.1086/301513 
+
+
+  
+      
+  [47] 
+ 
+Yuan, H.-B.,
+Liu, X.-W.,
+Huo, Z.-Y.,
+Xiang, M.-S.,
+Huang, Y.,
+Chen, B.-Q.,
+Zhang, H.-H.,
+Sun, N.-C.,
+Wang, C.,
+Zhang, H.-W.,
+Zhao, Y.-H.,
+Luo, A.-L.,
+Shi, J.-R.,
+Li, G.-P.,
+Yuan, H.-L.,
+Dong, Y.-Q.,
+Li, G.-W.,
+Hou, Y.-H.,
+Zhang, Y.:
+Mon. Not. R. Astron. Soc.
+ 448 (1),
+855
+(2015).
+ 1412.6628 .
+doi: 10.1093/mnras/stu2723 
+
+
+  
+    
+ 
+ 
+ 
+  Appendix A  Tables 
+
+ 
+ Spectral information for the Gaia Alerts and the GNT sample are given in the Tables below. Here we only display a few lines as examples, while the full Tables are available on line only.
+Table   1   lists all the 387 spectral information available for the 285 targets in the Gaia Alerts.
+This includes the name of the object, Ra and Dec in decimal degrees, the
+mean historic magnitude in the Gaia G band, the G band magnitude at the time of the alert, the date of the alert, the date of the spectral observation, the origin of the
+spectra (LAMOST or SDSS), Ra and Dec of the spectral data in decimal degrees, redshift, class and subclass of the object, the spectral type of the object:
+emission or absorption line star/galaxy (star: ELS/ALS, galaxy: ELG/ALG; if both emission and absorption lines are present, we note E+A or A+E), and comments about the origin of the photometric variability, if available. 
+ Table   2   lists all the 192 spectral information for the 146 targets in the GNT list, the columns are the same as in
+Table   1  , except that the name,
+the G band medium magnitude, the G band peak magnitude, and the date of the G band peak are taken from  [ 28 ] .
+Some additions/corrections are introduced in this table since their work, also a few more identifications and redshifts (from LAMOST, SDSS or NOT)
+as indicated in the comments, and the multi-spectra description. 
+ Full tables are available at CDS via anonymous ftp to cdsarc.u-strasbg.fr (130.79.128.5)
+or via http://cdsarc.u-strasbg.fr/viz-bin/qcat?J/other/A+SP, 
+ 
+ 
+   Table 1   :  Spectral information for Gaia alert targets. 
+ 
+ 
+ 
+  Name  
+  Gaia-Ra  
+  Gaia-Dec  
+  Pre-Gmag  
+  Alert Gmag  
+  Alert-Date  
+  Spec-Obsdate  
+  Spec-Tels  
+  Spec-Ra  
+  Spec-Dec  
+  Redshift  
+  Class  
+  Subclass  
+  Type  
+  Comments   
+ 
+ 
+ 
+  Gaia14aaa  
+  200.25961  
+  45.53943  
+  19.22  
+  17.32  
+  2014-08-30  
+  2004-02-20  
+  SDSS  
+  200.25944  
+  45.539947  
+  0.035907  
+  GALAXY  
+  STARFORMING  
+  ELG  
+  SN Ia   
+ 
+  Gaia14aab  
+  206.91011  
+  55.54871  
+  20.00  
+  19.11  
+  2014-07-27  
+  2013-05-16  
+  SDSS  
+  206.91008  
+  55.548800  
+  -0.000684  
+  STAR  
+  sdA  
+  ALS  
+  unknown   
+ 
+  Gaia14aac  
+  214.66744  
+  56.46959  
+  19.55  
+  18.68  
+  2014-08-02  
+  2003-03-05  
+  SDSS  
+  214.66744  
+  56.469549  
+  0.074111  
+  GALAXY  
+  
+  ALG  
+  unknown   
+ 
+  Gaia14aak  
+  213.74354  
+  38.19487  
+  19.72  
+  19.06  
+  2014-09-13  
+  2004-03-20  
+  SDSS  
+  213.74355  
+  38.194874  
+  0.064287  
+  GALAXY  
+  AGN  
+  ELG  
+  unknown   
+ 
+  Gaia14aak  
+  213.74354  
+  38.19487  
+  19.72  
+  19.06  
+  2014-09-13  
+  2016-02-09  
+  LAMOST  
+  213.743537  
+  38.194872  
+  0.063833401  
+  GALAXY  
+  Non  
+  ELG  
+  unknown   
+ 
+  Gaia14aam  
+  181.39832  
+  49.47269  
+  19.97  
+  19.21  
+  2014-09-18  
+  2002-06-16  
+  SDSS  
+  181.39834  
+  49.472683  
+  0.082712  
+  GALAXY  
+  
+  ELG  
+  SN Ib/c   
+ 
+  Gaia14aaq  
+  168.98055  
+  49.38777  
+  20.07  
+  18.43  
+  2014-09-22  
+  2015-04-18  
+  SDSS  
+  168.98048  
+  49.387738  
+  0.00026  
+  STAR  
+  M1  
+  ALS  
+  unknown   
+ 
+  Gaia14abe  
+  221.40848  
+  49.54213  
+  20.56  
+  19.98  
+  2014-10-10  
+  2003-04-04  
+  SDSS  
+  221.40845  
+  49.542121  
+  0.124505  
+  GALAXY  
+  
+  ELG  
+  unknown   
+ 
+  Gaia14abf  
+  202.89825  
+  43.49502  
+  19.32  
+  18.77  
+  2014-09-13  
+  2003-06-01  
+  SDSS  
+  202.89809  
+  43.494994  
+  0.163195  
+  GALAXY  
+  
+  ALG  
+  unknown   
+ 
+  Gaia14abn  
+  192.44347  
+  52.23241  
+  20.09  
+  19.61  
+  2014-09-20  
+  2002-04-17  
+  SDSS  
+  192.44312  
+  52.232371  
+  0.073223  
+  GALAXY  
+  STARBURST  
+  ELG  
+  unknown   
+ 
+ 
+ 
+ 
+   Table 2   :  Spectral information for GNT targets. 
+ 
+ 
+ 
+  Name  
+  Gaia-Ra  
+  Gaia-Dec  
+  Gmag  
+  Gmag-Peak  
+  Peak-Date  
+  Spec-Obsdate  
+  Spec-Tels  
+  Spec-Ra  
+  Spec-Dec  
+  Redshift  
+  Class  
+  Subclass  
+  Type  
+  Comments  
+   
+ 
+  GNTJ000121.47-001140.29  
+  0.33945  
+  -0.19453  
+  19.89  
+  19.33  
+  2016-07-07  
+  2001-10-21  
+  SDSS  
+  0.339471  
+  -0.194535  
+  0.461516  
+  GALAXY  
+  
+  low S/N  
+  Wrong z  
+   
+ 
+  GNTJ000426.46+160346.13  
+  1.11023  
+  16.06281  
+  19.06  
+  18.13  
+  2017-01-14  
+  2001-12-08  
+  SDSS  
+  1.110209  
+  16.062791  
+  0.063098  
+  GALAXY  
+  
+  E+A  
+  
+   
+ 
+  GNTJ001019.55+025340.28  
+  2.58145  
+  2.89452  
+  19.19  
+  18.80  
+  2017-01-11  
+  2014-11-27  
+  SDSS  
+  2.581443  
+  2.894539  
+  0.58875  
+  QSO  
+  BROADLINE  
+  
+  
+   
+ 
+  GNTJ002026.66+334607.55  
+  5.11107  
+  33.76876  
+  19.30  
+  18.60  
+  2017-05-23  
+  2013-10-05  
+  SDSS  
+  5.111053  
+  33.768762  
+  0.123615  
+  GALAXY  
+  
+  ALG  
+  
+   
+ 
+  GNTJ002326.09+282112.86  
+  5.85873  
+  28.35357  
+  19.29  
+  18.34  
+  2017-05-24  
+  2015-12-05  
+  SDSS  
+  5.858735  
+  28.353559  
+  0.242617  
+  QSO  
+  STARBURST BROADLINE  
+  
+  
+   
+ 
+  GNTJ002742.67-003858.23  
+  6.92781  
+  -0.64951  
+  19.78  
+  19.46  
+  2016-12-12  
+  2005-12-30  
+  SDSS  
+  6.927811  
+  -0.649497  
+  0.193833  
+  GALAXY  
+  
+  ALG  
+  
+   
+ 
+  GNTJ003217.08+185256.15  
+  8.07118  
+  18.88226  
+  20.35  
+  19.71  
+  2017-06-15  
+  2014-09-03  
+  SDSS  
+  8.071209  
+  18.882252  
+  0.530666  
+  QSO  
+  AGN BROADLINE  
+  
+  
+   
+ 
+  GNTJ003719.16+261312.23  
+  9.32982  
+  26.22006  
+  18.73  
+  18.01  
+  2017-05-26  
+  2013-01-17  
+  SDSS  
+  9.329845  
+  26.220078  
+  0.147671  
+  GALAXY  
+  BROADLINE  
+  ELG  
+  Sey1.9  
+   
+ 
+  GNTJ004244.39+294134.73  
+  10.68496  
+  29.69298  
+  20.67  
+  20.05  
+  2016-11-30  
+  2015-12-06  
+  SDSS  
+  10.684997  
+  29.692977  
+  0.306435  
+  QSO  
+  STARBURST BROADLINE  
+  
+  
+   
+ 
+  GNTJ005950.19+143648.25  
+  14.95912  
+  14.61340  
+  19.69  
+  19.17  
+  2016-11-29  
+  2000-10-04  
+  SDSS  
+  14.959116  
+  14.613416  
+  0.187316  
+  QSO  
+  STARBURST BROADLINE  
+  
+  
+   
+ 
+ 
+ 
+ 
+   *   
+ 
+ 
+ 
+ 
+ 
+ 
+   
+    Experimental support, please
+     view the build logs 
+    for errors. Generated by
+     
+       
+        L
+         A 
+        T
+         E 
+       
+       xml 
+       
+     .
+   
+   
+     Instructions for reporting errors 
+     We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+      support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+      methods listed below: 
+     
+       Click the "Report Issue"  ( 
+             
+           )  button, located in the page header. 
+     
+      Tip:  You can select the relevant text first, to include it in your report. 
+     Our team has already identified  the following issues . We appreciate your time reviewing and reporting rendering errors we
+      may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+      should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+      all. 
+     Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a  list of packages that need conversion , and welcome  developer contributions . 
+   
+  
+   
+     
+       
+        We gratefully acknowledge support from our   major funders  ,
+          member institutions   ,    ,
+        and all contributors.
+       
+       
+         About   &middot; 
+         Help   &middot; 
+         Contact   &middot; 
+         Subscribe   &middot; 
+         Copyright   &middot; 
+         Privacy   &middot; 
+         Accessibility   &middot; 
+         Operational Status  (opens in new tab)  
+       
+     
+   
+  
+   
+      
+       
+     
+   
+  
+ 

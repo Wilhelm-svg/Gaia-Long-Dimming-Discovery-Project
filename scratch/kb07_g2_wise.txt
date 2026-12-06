@@ -1,0 +1,13 @@
+## Gaia17akq
+{}
+        designation     j_m  j_msigcom     h_m  h_msigcom     k_m  k_msigcom ph_qual cc_flg         jdate
+0  17220531-4227300  15.758      0.074  15.166      0.104  14.878      0.103     AAA    ppp  2.451375e+06
+## Gaia19apf
+{}
+        designation     j_m  j_msigcom     h_m  h_msigcom     k_m  k_msigcom ph_qual  cc_flg         jdate
+0  12041151-4949480  16.311       0.09  15.932        NaN  15.711      0.241     AUD       0  2.451310e+06
+## Gaia19dss
+{}
+Empty DataFrame
+Columns: [designation, j_m, j_msigcom, h_m, h_msigcom, k_m, k_msigcom, ph_qual, cc_flg, jdate]
+Index: []

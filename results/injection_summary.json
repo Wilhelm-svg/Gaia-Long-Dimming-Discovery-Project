@@ -1,0 +1,14 @@
+{
+  "quiet_curves": 16,
+  "placements_per_cell_per_source": 25,
+  "n_dimming_trials": 24000,
+  "n_null_trials": 24032,
+  "target_v3_recall": 0.8316666666666667,
+  "target_v4_recall": 0.9290277777777778,
+  "target_gain": 0.09736111111111112,
+  "null_v3_rate": 0.16423934753661784,
+  "null_v4_rate": 0.26668608521970705,
+  "I1_pass": true,
+  "I2_pass": false,
+  "I3_pass": false
+}

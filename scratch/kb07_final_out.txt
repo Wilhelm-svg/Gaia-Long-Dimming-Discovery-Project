@@ -1,0 +1,9 @@
+cached neowise files: 76; rows in first five: [336, 417, 328, 328, 343]
+re-running cached query: SELECT mjd, w1mpro, w1sigmpro, w2mpro, w2sigmpro, qual_frame FROM neowiser_p1bs_psd WHERE CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 294.3465, 17.98414, 0.0008333333333333334)) = 1
+  status 200 rows 336
+Gaia17akq 8in at CatWISE pos: status 200 rows 1
+             mjd  n      w1      w2     date
+visit                                       
+972    58355.382  1  12.602  14.619  2018-08
+ZTF r high-state N=168; top LS peaks (period d, power): [(np.float64(0.49982), np.float64(0.336)), (np.float64(0.49972), np.float64(0.33)), (np.float64(0.49971), np.float64(0.324)), (np.float64(0.49992), np.float64(0.324)), (np.float64(0.49981), np.float64(0.317))]; FAP(best)=7.32e-12
+rms of detrended high-state r: 0.240 mag; median err 0.052

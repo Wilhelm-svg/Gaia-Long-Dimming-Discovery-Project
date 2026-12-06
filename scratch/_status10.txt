@@ -1,0 +1,10 @@
+﻿fading stellar alerts in the DR4 window: 277
+matched to DR4 within 1": 277
+  light curves 50/277
+  light curves 100/277
+  light curves 150/277
+---val
+southern alert dimmers: 90
+{"Name": "Gaia20ahb", "verdict": "SM_NO_OVERLAP", "sm_n": 14, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_NO_OVERLAP"}
+{"Name": "Gaia20aew", "verdict": "SM_NO_OVERLAP", "sm_n": 31, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_NO_OVERLAP"}
+{"Name": "Gaia20aep", "verdict": "SM_NO_OVERLAP", "sm_n": 33, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": null}

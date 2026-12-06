@@ -1,0 +1,3 @@
+-- service: https://irsa.ipac.caltech.edu/TAP
+-- fetched: 2026-12-06 12:32:57
+SELECT TOP 1 designation, w1mpro, w2mpro, w3mpro, w4mpro, w1sigmpro, w2sigmpro, w3snr, w4snr FROM allwise_p3as_psd WHERE CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 84.14663437067686, 41.454037912089795, 0.0008333333333333334)) = 1

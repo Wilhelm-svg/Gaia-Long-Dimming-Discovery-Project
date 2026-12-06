@@ -1,0 +1,26 @@
+Traceback (most recent call last):
+  File "C:\Users\wmull\src\Gaia-Long-Dimming-Discovery-Project\scratch\ctx_grep.py", line 15, in <module>
+    for i, m in enumerate(re.finditer(pat, txt, re.I)):
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\wmull\AppData\Local\Programs\Python\Python312\Lib\re\__init__.py", line 224, in finditer
+    return _compile(pattern, flags).finditer(string)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\wmull\AppData\Local\Programs\Python\Python312\Lib\re\__init__.py", line 307, in _compile
+    p = _compiler.compile(pattern, flags)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\wmull\AppData\Local\Programs\Python\Python312\Lib\re\_compiler.py", line 750, in compile
+    p = _parser.parse(p, flags)
+        ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\wmull\AppData\Local\Programs\Python\Python312\Lib\re\_parser.py", line 979, in parse
+    p = _parse_sub(source, state, flags & SRE_FLAG_VERBOSE, 0)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\wmull\AppData\Local\Programs\Python\Python312\Lib\re\_parser.py", line 460, in _parse_sub
+    itemsappend(_parse(source, state, verbose, nested + 1,
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\wmull\AppData\Local\Programs\Python\Python312\Lib\re\_parser.py", line 530, in _parse
+    sourceget()
+  File "C:\Users\wmull\AppData\Local\Programs\Python\Python312\Lib\re\_parser.py", line 263, in get
+    self.__next()
+  File "C:\Users\wmull\AppData\Local\Programs\Python\Python312\Lib\re\_parser.py", line 252, in __next
+    raise error("bad escape (end of pattern)",
+re.error: bad escape (end of pattern) at position 24

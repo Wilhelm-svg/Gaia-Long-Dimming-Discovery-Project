@@ -1,0 +1,3403 @@
+  
+ 
+ 
+ The Evolution of Photometric Variability of Pre-main and Main Sequence Stars with Gaia DR3 
+ 
+ 
+ 
+   
+ 
+  // Restore the saved color scheme preference, or
+  // enact the browser preference if "automatic", 
+  // without expecting DOM load to have completed.
+  //
+  // Also restore any saved readingmode and ToC display preferences.
+  function initializeReadingPreferences() {
+    let saved_theme = localStorage.getItem("ar5iv_theme") || "automatic";
+    if (saved_theme === "automatic") {
+      if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        saved_theme = "dark";
+      }
+    }
+    if (saved_theme == "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      document.documentElement.setAttribute("data-theme", "light");
+    }
+
+    const tocDisplay = localStorage.getItem('arxiv_html_paper_toc_display');
+    if (tocDisplay) {
+      document.documentElement.setAttribute("data-toc-display", tocDisplay);
+    }
+    const readingMode = localStorage.getItem('arxiv_html_paper_reading_mode');
+    if (readingMode) {
+      document.documentElement.setAttribute("data-reading-mode", readingMode);
+    }
+  }
+  // Run as soon as JS starts, to minimize repainting
+  initializeReadingPreferences();
+ 
+ 
+ 
+ 
+ 
+ 
+  
+  
+  /* Reading mode hides the chrome and the empty .arxiv-html-header marker: the pinned JS reads
+     the marker's display to know which way to toggle. The marker draws no box. */
+  .arxiv-html-header { display: contents; }
+  html[data-reading-mode="enabled"] :is(.arxiv-html-site-chrome, .arxiv-html-header, .ds-site-footer) { display: none; }
+  /* The paper controls' icons are blocks, so they sit centred (the pinned JS shows the theme
+     icon by making its span a block). */
+  .arxiv-html-site-chrome .ds-site-header-tools svg { display: block; width: 18px; height: 18px; flex-shrink: 0; fill: currentColor; }
+  /* ar5iv dims every image in dark mode and puts it on a white wash, for paper figures;
+     arXiv's own render as they are (the logo on the bar, the funder logos on their white
+     chips). Important: ar5iv's dark rules are unlayered, as specific as
+     :root:not([data-theme]) img:not(.ltx_no_dark_filter). */
+  :is(.ds-site-header, .ds-site-footer) img { filter: none !important; }
+  .ds-site-header img { background-color: transparent !important; }
+
+  /* Wide (the theme's 1280px): the theme lays the body out as a grid whose full-width top rows
+     were the band's and its sticky reader bar's. The band takes the first and scrolls away; the
+     header, the paper's bar (no site navigation, the paper's controls), takes the second and
+     stays in view, the one sticky bar, with the anchor clearance that requires (DESIGN-POLICIES).
+     The controls show their names. */
+  @media (min-width: 1280px) {
+    html { scroll-padding-top: 80px; }
+    .arxiv-html-site-chrome { display: contents; }
+    .arxiv-html-site-chrome > #ds-announcement { grid-area: announce; }
+    .arxiv-html-site-chrome > .ds-site-header { grid-area: header; position: sticky; top: 0; z-index: 3; }
+    .arxiv-html-site-chrome .tool-icon { display: none; }
+  }
+  /* Narrow: the header scrolls away, and the controls show icons (names kept for screen
+     readers; Why HTML? goes). The theme's contents panel is fixed below where its old sticky
+     bar was, and hidden only once the reader has closed it, so until then it is an invisible box
+     over the header and the paper: it shows only while open, under the chrome, in its place in
+     the page. The paper's footer (build logs, reporting instructions) keeps the text's side
+     inset; the theme gives it none, so it met the screen edges. */
+  @media (max-width: 1279px) {
+    .arxiv-html-site-chrome .tool-wide { display: none; }
+    .arxiv-html-site-chrome .tool-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    html:not([data-toc-display="block"]) .ltx_page_navbar { display: none; }
+    .ltx_page_navbar { position: absolute; top: auto; }
+    .arxiv-html-footer { padding-inline: 1rem; }
+  }
+  
+ 
+ Skip to main content 
+ 
+   
+     
+       Report GitHub Issue 
+       × 
+     
+
+     
+       Title: 
+       
+
+       Content selection saved. Describe the issue below: 
+
+       Description: 
+        
+     
+
+     
+       Submit without GitHub 
+       Submit in GitHub 
+     
+   
+  
+  
+  
+  
+ 
+    
+   
+     
+   
+   
+     
+         
+     
+   
+      Why HTML? 
+     
+          Report Issue 
+          
+           Back to Abstract 
+     
+     
+          Download PDF 
+          
+           Contents 
+     
+     
+          Reading mode 
+     
+     
+                         Colour theme 
+       
+  
+  
+ 
+ 
+   Abstract   
+    I  Introduction   
+    II  Data  
+ 
+    II.1  Cluster Sample   
+    II.2   Gaia  Data Release 3   
+    II.3  Main Sequence Sample for Noise Calibration   
+  
+    III  Analysis of photometric variability in variance space  
+ 
+    III.1  Noise Function: A Bayesian framework   
+    III.2  Methods of Measuring Photometric Variability   
+    III.3  Comparison with TESS variability   
+    III.4  The contribution of flare-like brightenings to observed variability   
+  
+    IV  The dependence of variability with age and temperature  
+ 
+    IV.1  Overview of variability   
+    IV.2  Examples of variability in two young regions: Upper Centaurus Lupus and Lower Centaurus Crux   
+    IV.3  Variability of young clusters   
+    IV.4  Variability versus age and spectral type   
+    IV.5  Variability of disk-bearing stars   
+  
+    V  Discussion  
+ 
+    V.1  Inferring the starspot coverage from variability   
+    V.2  Variability evolution across the HR diagram  
+ 
+    V.2.1  Variability near the transition at the Kraft Break   
+    V.2.2  Variability of Solar-like Stars   
+    V.2.3  Variability of Fully Convective Stars   
+  
+    V.3  Using spot variability to identify members of young clusters   
+  
+    VI  Conclusions   
+    VII  Acknowledgements   
+   References   
+    A  A Supplemental Description of Forward Modelling the Variability Signal  
+ 
+    A.1  The distribution of    Y  Y      
+    A.2  Likelihood and Priors   
+  
+    B  The BP and RP noise curves and star-level variability distributions  
+ 
+    B.1  BP and RP noise curves   
+    B.2  Variability distribution of star-level   
+  
+    C  Comparison with field main-sequence variability   
+    D  Posterior predictive checks of UCL/LCC   
+  
+ 
+ 
+ 
+   
+    License: CC BY 4.0
+   
+   
+arXiv:2612.01006v1 [astro-ph.SR] 01 Dec 2026 
+  
+ 
+ The Evolution of Photometric Variability of Pre-main and Main Sequence Stars with Gaia DR3 
+ 
+  
+ Chenghui Zhao (赵乘辉)
+ 
+               
+    
+  Affiliation:  Kavli Institute for Astronomy and Astrophysics, Peking University, Beijing 100871, China
+ 
+  Affiliation:  Department of Astronomy, Peking University, Beijing 100871, China
+    
+      
+ Gregory J. Herczeg (沈雷歌)
+ 
+               
+    
+  Affiliation:  Kavli Institute for Astronomy and Astrophysics, Peking University, Beijing 100871, China
+ 
+  Affiliation:  Department of Astronomy, Peking University, Beijing 100871, China
+    
+      
+ Sean P. Matt
+ 
+               
+    
+  Affiliation:  Homer L. Dodge Department of Physics and Astronomy, University of Oklahoma, Norman, OK 73019, USA
+    
+      
+ Min Fang (房敏)
+ 
+               
+    
+  Affiliation:  Purple Mountain Observatory, Chinese Academy of Sciences, 10 Yuanhua Road, Nanjing 210023, People’s Republic of China
+ 
+  Affiliation:  University of Science and Technology of China, Hefei 230026, People’s Republic of China
+    
+     
+ Nanyu Yao (姚南宇)
+   
+  Affiliation:  Kavli Institute for Astronomy and Astrophysics, Peking University, Beijing 100871, China
+ 
+  Affiliation:  Department of Astronomy, Peking University, Beijing 100871, China
+     
+
+  Abstract 
+    
+ Photometric variability offers a window into magnetic activity of young stars.
+In this study, we use Gaia DR3    G  G   -band photometry to measure the photometric variability in a large sample of diskless stars in young open clusters and star-forming regions, spanning stellar ages from       ∼   10  6    \sim 10^{6}    to several     10  9   10^{9}    yr and Gaia color indexes of      −  0.5   &lt;    (    B  ​  P   −   R  ​  P    )   0   &lt;  3.5   -0.5&lt;(BP-RP)_{0}&lt;3.5   . In Gaia DR3, the standard deviation in the multi-epoch    G  G   -band photometry provides an unbiased census of variability, which we forward model based on a Bayesian framework to separate intrinsic and instrumental contributions.
+The variability of early-type stars hotter than the Kraft Break at       (    B  ​  P   −   R  ​  P    )   0   ∼  0.6   (BP-RP)_{0}\sim 0.6    (or more massive than       ∼   1.3  ​   M  ⊙     \sim 1.3\,M_{\odot}   )
+is significantly lower than that of later-type stars, as expected because magnetic activity drops off with the disappearance of the outer convective envelope. Variability is high but declines with age for approximately G2–M3 stars (    0.75  &lt;    (    B  ​  P   −   R  ​  P    )   0   &lt;  2.5   0.75&lt;(BP-RP)_{0}&lt;2.5   ). Stars later than M3 have lower initial variability but a shallower decline.
+Converting results to mass, variability declines only weakly below       ∼   0.5  ​   M  ⊙     \sim 0.5\,M_{\odot}   , decreases rapidly between       ∼   0.5  ​   M  ⊙     \sim 0.5\,M_{\odot}    and       ∼   1.3  ​   M  ⊙     \sim 1.3\,M_{\odot}   , and declines rapidly during pre-main sequence evolution and remains low on the main sequence for stars more massive than       ∼   1.3  ​   M  ⊙     \sim 1.3\,M_{\odot}   . Additionally, the Gaia photometric variability may be used to identify disk-bearing accretors with up to 84% Class II recall. These results demonstrate the potential and limitations of photometric variability as an additional general probe for population-level stellar evolution studies and membership analyses. 
+  
+ 
+  \setCJKmainfont 
+ FandolSong-Regular.otf 
+ 
+ 
+  I  Introduction 
+
+ 
+ Starspots are manifestations of magnetic fields on the photospheres of late-type stars  [ 10 ,  115 ] . Stellar magnetic fields are generated by dynamos, which are closely linked to the internal distribution of stellar radiative and convective envelopes, as well as stellar rotation  [ 58 , e.g.] . As the internal structure evolves, the magnetic morphology changes, driving a corresponding evolution in the starspot distribution and temporal variation of photometric variability. 
+ 
+ 
+ The magnetic dynamos differ for partially convective and fully convective stars. Partially convective stars, which possess a convective envelope and a radiative core, can sustain the     α  −  Ω   \alpha-\Omega    dynamo at the tachocline (as in the Sun,   Charbonneau 22  ). The     α  −  Ω   \alpha-\Omega    dynamo generates axisymmetric magnetic fields with higher-order components and leads to multiple small-scale spots distributed on the stellar surface. In contrast,     α  2   \alpha^{2}    mean-field models and three-dimensional convection-driven simulations of fully convective stars produce a range of magnetic geometries  [ 21 ,  17 ] . In models with rapid rotation and strong density stratification, an axial-dipole-dominated field can produce high-latitude dark spots  [ 130 ] . Strong dipolar fields and large spots are also observed in young stars  [ 29 ,  27 ] . The different dynamo regimes may also produce abrupt changes in their large-scale magnetic topologies  [ 28 ,  101 ] , including the potential for enhanced variability (see review by   Henry and Jao 51  ). 
+ 
+ 
+ The rotation evolution of young low-mass stars is regulated by the star-disk interaction, angular momentum transport, and magnetized stellar wind braking  [ 13 ] .
+Using K2 and TESS rotation data,   Rebull et al. [97] ,  Rebull et al. [98] ,  Rebull et al. [99] ,  Rebull et al. [100]   showed that stellar rotation periods evolve with age and mass across 1 to 800 Myr. During the first    ∼  \sim    5 Myr, while most stars are interacting with their accretion disks, the rotation period distributions appear not to change significantly, which indicates significant angular momentum loss preventing spin up due to contraction. Subsequently, when the accretion disks have dissipated, stars generally spin up, resulting from Kelvin-Helmholtz contraction, until they reach the main sequence. Once they enter the main sequence, the rotational evolution is dominated by angular momentum loss from magnetized stellar winds. These observations motivated models of stellar angular momentum evolution  [ 39 ,  40 , e.g.] . Empirically, the magnetic activity (proxied by non-thermal emission,   Pevtsov et al. 92, e.g., ,  Reiners et al. 102, e.g.,  ; magnetic flux,   Reiners et al. 102, e.g.,  ; and angular momentum loss rate,   See et al. 107, e.g.   and references therein) scale with rotation via the Rossby number,     R  ​  o   Ro   , and therefore evolve with age as the star spins down. The spot-modulated variability should decline with age at a rate that depends on stellar mass and internal structure, as we explore in this paper. 
+ 
+ 
+ Photometric variability serves as an observable of surface magnetic activity, modulated by the starspots evolving (emerging at the surface and decaying) and rotating in and out of view.
+The projected coverage of starspots changes with rotation, leading to photometric variability.
+For example,   Morris [80]   found that variability decreases with age, consistent with a Skumanich-like decay  [ 5 , see also] . Starspot coverage infered from planetary transits also decreases with age  [ 3 ] .
+  Nichols-Fleming and Blackman [83]   further showed that the variability decay rate depends on spectral type in Kepler main-sequence stars, indicating a physical connection to the underlying magnetic field and stellar structure. In addition,   See et al. [108]   found a positive correlation between photometric variability and metallicity, which they interpreted through the dependence of convective turnover time, and hence Rossby number, on metallicity. 
+ 
+ 
+ In this paper, we use Gaia DR3 measure to compare the variability distributions of stellar populations systematically across age and intrinsic color, spanning the pre-main-sequence and main-sequence stages. A hierarchical model separates instrumental noise from stellar variability, and comparisons with evolutionary tracks place the population trends in the context of stellar structure. 
+ 
+ 
+ The paper is structured as follows. In Section   II  , we describe what catalogs and stars are used for the analysis of photometric variability, especially some well-studied young star forming regions. In Section   III  , we use a Bayesian framework to extract instrumental noise and photometric variability. We show our results of photometric variability in Section   IV   and discuss variability evolution and implications regarding starspots, stellar structure, asteroseismic activity, and accretion in Section   V  . Finally, we summarize our conclusions of this work in Section   VI  . 
+ 
+ 
+ 
+  II  Data 
+
+ 
+ In this section, we first describe the cluster membership lists used for the analysis, then describe the Gaia photometric data used to assess variability, and finally describe the instrumental noise in the Gaia data, which serves as the baseline distribution for our analysis. 
+ 
+ 
+  II.1  Cluster Sample 
+
+ 
+ Our cluster samples are obtained primarily from   Hunt and Reffert [54]  , most of which are       &gt;  20   &gt;20    Myr, combined with the membership of young clusters from many different sources. The membership in young regions often requires tailored analysis because differential extinction introduces significant uncertainties in assessments from the color-magnitude diagram. 
+ 
+ 
+ The   Hunt and Reffert [55]   catalog includes 5647 open clusters and 1309 moving groups, each identified using dynamics from Gaia DR3 astrometry  [ 38 ] . Each star in the catalog has a membership probability from Hierarchical Density-Based Spatial Clustering of Applications with Noise (HDBSCAN) based on proximity to the bulk of the cluster in location on the sky, distance, and proper motion. 
+ 
+ 
+ We supplement the   Hunt and Reffert [55]   open cluster/moving group with many well-studied young associations and moving groups within 500 pc (see Table   1  ).
+We set criteria to exclude disk-bearing stars because young stellar accretion contributes to photometric variability  [ 118 , e.g.] . For each young region, we first adopt
+the disk classification (either presence/absence of IR excess or Class I/II/III, sometimes including debris, transitional, and evolved disks) provided by the respective studies. For young regions without disk classification, the disk status is empirically classified using Gaia and ALLWISE photometry  [ 128 ,  25 ]  in the      B  ​  P   −   R  ​  P    BP-RP    versus      W  ​  2   −  J   W2-J    diagram using       B  ​  P   −   R  ​  P    =    −   4  ​   (    W  ​  2   −  J   )     −  4    BP-RP=-4(W2-J)-4   . The disk type classification and       B  ​  P   −   R  ​  P    =    −   4  ​   (    W  ​  2   −  J   )     −  4    BP-RP=-4(W2-J)-4    derivation are noted in Table   1  . The disk classification of stars from   Hunt and Reffert [55]   is also based on the same empirical criteria in the      B  ​  P   −   R  ​  P    BP-RP    versus      W  ​  2   −  J   W2-J    diagram. Some disks from the catalog of   Manara et al. [76]   are included as a comparison sample in Section   IV.5  . 
+ 
+ 
+ We restricted the membership probability    P  P    to greater than 0.9 to ensure age reliability. We also set astrometric quality cuts in parallax of      π  /   σ  π    &gt;  5   \pi/\sigma_{\pi}&gt;5   , for a parallax quality cut,      σ  π   &lt;   1  ​  mas    \sigma_{\pi}&lt;1\,\rm mas   , and RUWE      &lt;  1.4   &lt;1.4    to obtain reliable absolute magnitudes. The RUWE cut also removes some unresolved binaries, while those with small photocenter motions, including some close systems, can remain in the sample (see Section   IV.4  ). 
+ 
+ 
+ The ages of the stellar groups in Table   1   are adopted from the literature and were derived using a combination of methods.
+For most regions such as Taurus, Sco-Cen, Chamaeleon, TWA,    ϵ  \epsilon    Cha, CrA, and Serpens, their ages are based on isochrone fitting to low-mass members on the Hertzsprung–Russell diagram using pre-main-sequence evolutionary models from   Baraffe et al. [4]  ,   Feiden [34]  , or   Siess et al. [111]  .
+For Perseus,   Pavlidou et al. [87]   additionally estimate ages by matching the observed mass distributions to a common initial mass function.
+The IC 348 age range and the age of distributed stars in Perseus in Table   1   are adopted reference values.
+For TWA, the isochronal ages are cross-checked against a kinematic expansion age  [ 72 ,     9.6   −  0.8    +  0.9    9.6^{+0.9}_{-0.8}    Myr] .
+For the    β  \beta    Pic moving group, the age is adopted from lithium depletion boundary (LDB) of     24.7   −  0.6    +  0.9    24.7^{+0.9}_{-0.6}    Myr derived by   Luhman [73]   using the EAGLES lithium depletion model of   Jeffries et al. [60]  .
+The adopted age of    η  \eta    Cha is an estimate from fits to semi-empirical isochrones  [ 9 ]  , while disk fractions  [ 41 ] 
+provide independent consistency checks. 
+ 
+ 
+ The ages listed in Table   1   come from different methods and different pre-main sequence evolutionary models. The ages cannot be treated as a homogeneous set of formal uncertainties on the group ages. However, reassessing all systematic differences between age-dating methods and evolutionary models  [ 33 , e.g.]  is beyond the scope of our current analysis. 
+ 
+ 
+  Table 1:  Summary of Well-studied Stellar Groups Properties in this Analysis  
+ 
+ 
+ 
+ Group 
+ Subgroup 
+ Age 
+ Dist 
+ References  a    a References merged. For groups with multiple sources: S = Star/SpT Ref, A = Age Ref, D = Distance Ref. If not specified, the reference applies to all properties.    
+ Number of Sources 
+ Note  
+ 
+  
+  
+ (Myr) 
+ (pc) 
+  
+     N  clean   N_{\rm clean}     b    b     N  clean   N_{\rm clean}    is the number of sources in the source-specific membership lists after applying astrometric and photometric quality cuts (RUWE ¡ 1.4,      σ  ϖ   &lt;   1  ​  mas    \sigma_{\varpi}&lt;1\ \rm mas   ).    
+     N  diskless   N_{\rm diskless}     c    c     N  diskless   N_{\rm diskless}    is the number of diskless sources within     N  clean   N_{\rm clean}    (used for intrinsic variability modelling via MCMC in Section   III.2  ). For regions with disk classification from literature, ’diskless’ corresponds to Class III sources. For regions without such literature information, the diskless status is empirically determined by the absence of infrared excess in the BP-RP vs. W2-J diagram, as described in ’Note’ column.    
+   
+ 
+ 
+ 
+  Taurus  
+ L1527 
+     0.6   −  0.4    +  1.1    0.6^{+1.1}_{-0.4}    
+ 140 
+    Luhman [71]    
+ 18 
+ 4 
+  
+ 
+      (    B  ​  P   −   R  ​  P    )   0   (BP-RP)_{0}    derived from SpT  [ 71 ] ; disk status empirically classified in the      B  ​  P   −   R  ​  P    BP-RP    vs.      W  ​  2   −  J   W2-J    diagram. 
+    
+ 
+ L1495/B209 
+     1.5   −  1.1    +  4.3    1.5^{+4.3}_{-1.1}    
+ 130 
+ 44 
+ 24  
+ 
+ L1521/B213 
+     1.9   −  1.5    +  7.3    1.9^{+7.3}_{-1.5}    
+ 158 
+ 19 
+ 11  
+ 
+ L1536 
+     2.1   −  1.4    +  4.0    2.1^{+4.0}_{-1.4}    
+ 161 
+ 26 
+ 19  
+ 
+ L1517 
+     2.5   −  1.5    +  3.8    2.5^{+3.8}_{-1.5}    
+ 156 
+ 41 
+ 32  
+ 
+ L1524/B215  d    d Full name: L1524/L1529/B215.    
+     2.6   −  2.0    +  8.4    2.6^{+8.4}_{-2.0}    
+ 128 
+ 36 
+ 18  
+ 
+ L1551 
+     2.7   −  1.9    +  6.0    2.7^{+6.0}_{-1.9}    
+ 144 
+ 37 
+ 25  
+ 
+ L1544 
+     3.6   −  2.7    +  10.1    3.6^{+10.1}_{-2.7}    
+ 168 
+ 11 
+ 7  
+ 
+ HD 28354 
+     6.0   −  2.6    +  4.5    6.0^{+4.5}_{-2.6}    
+ 129 
+ 16 
+ 12  
+ 
+  Sco-Cen  
+ UCL/LCC 
+ 20 
+  100–200  
+    Luhman [70]    
+ 5250 
+ 3760 
+  
+ 
+ Overlapping members among subgroups are excluded. SpTs are from   Fang and Herczeg [33]  , supplemented by   Luhman [70]  . Disk status adopted from   Fang and Herczeg [33]  . 
+    
+ 
+ Lupus 
+ 6 
+ 25 
+ 14  
+ 
+ Ophiuchus 
+ 2–6 
+ 112 
+ 52  
+ 
+ Upper Sco 
+ 11 
+ 1025 
+ 745  
+ 
+ V1062 Sco 
+ 20 
+ 141 
+ 84  
+ 
+  Chamaeleon  
+ Cha I 
+ 1–2; 1.7 
+     189.4   −  0.7    +  0.8    189.4^{+0.8}_{-0.7}    
+    Galli et al. [41]    
+ 131 
+ 73 
+  
+ 
+      (    B  ​  P   −   R  ​  P    )   0   (BP-RP)_{0}    derived from SpT; disk status adopted from   Galli et al. [41]  . 
+    
+ 
+ Cha II 
+ 1–2; 1.7 
+     197.5   −  0.9    +  1.0    197.5^{+1.0}_{-0.9}    
+ 28 
+ 28  
+ 
+ TW Hya Association 
+  
+     10.0   −  2.0    +  2.0    10.0^{+2.0}_{-2.0}    
+ 40-100 
+   Luhman [72]   
+ 49 
+ 35 
+ 
+ 
+      (    B  ​  P   −   R  ​  P    )   0   (BP-RP)_{0}    derived from SpT; disk status adopted from   Luhman [72]  . 
+   
+ 
+    ϵ  \epsilon    Cha 
+  
+     5.0   −  2.0    +  3.0    5.0^{+3.0}_{-2.0}    
+ 101 
+ 
+ 
+ S:   Murphy et al. [82] ,  Kubiak et al. [65]   
+ A,D:   Dickson-Vandervelde et al. [26]   
+  
+ 32 
+ 28 
+ 
+ 
+      (    B  ​  P   −   R  ​  P    )   0   (BP-RP)_{0}    derived from SpT; disk status empirically classified in BP-RP vs. W2-J. 
+   
+ 
+    η  \eta    Cha 
+  
+     11.0   −  3.0    +  3.0    11.0^{+3.0}_{-3.0}    
+ 99 
+ 
+ 
+ S,D:   Robrade et al. [106]   
+ A:   Bell et al. [9]   
+  
+ 14 
+ 7 
+ 
+ 
+      (    B  ​  P   −   R  ​  P    )   0   (BP-RP)_{0}    derived from SpT; disk status empirically classified in BP-RP vs. W2-J for 5 new sources in   Robrade et al. [106]  , others adopted from a few early studies  [ 106 ] . 
+   
+ 
+ CrA 
+  
+ 15  e    e The adopted CrA age of 15 Myr represents its older population. The source catalogue also contains younger members.    
+ 149 
+   Esplin and Luhman [32]   
+ 328 
+ 225 
+ 
+ 
+      (    B  ​  P   −   R  ​  P    )   0   (BP-RP)_{0}    derived from SpT; disk status adopted from   Esplin and Luhman [32]  . 
+   
+ 
+  Perseus  
+ IC 348 
+ 2–6 
+ 310 
+  
+ 
+ S:   Luhman et al. [69] ,  Wang et al. [124]   
+ A:   Pavlidou et al. [87]   
+ D:   Wang et al. [124]   
+   
+ 303 
+ 190 
+  
+ 
+      (    B  ​  P   −   R  ​  P    )   0   (BP-RP)_{0}    derived from SpT; disk status adopted from   Luhman et al. [69]   for IC 348 and NGC 1333, empirically classified in BP-RP vs. W2-J for distributed. 
+    
+ 
+ NGC 1333 
+ 1 
+ 291 
+ 73 
+ 32  
+ 
+ Distributed 
+ 3 
+  
+ 51 
+ 42  
+ 
+  Serpens  
+ Main 
+ 4 
+ 438 
+  
+ 
+ S,A:   Zhou et al. [132]   
+ D:   Herczeg et al. [53]   
+   
+ 87 
+ 62 
+  
+ 
+ Reddening corrected using      E  ⁡   (    B  ​  P   −   R  ​  P    )    =   0.41  ​   A  V     E(BP-RP)=0.41A_{V}    with     A  V   A_{V}    and disk status from   Zhou et al. [132]  . 
+    
+ 
+ NE 
+ 8.3 
+ 478 
+ 74 
+ 68  
+ 
+ farSouth 
+ 13.8 
+ 383 
+ 47 
+ 45  
+ 
+ LDN 673 
+ 6.3 
+ 407 
+ 7 
+ 2  
+ 
+  
+ 
+ Beta Pic MG 
+ and nearby 
+   
+ BPMG 
+     24.7   −  0.6    +  0.9    24.7^{+0.9}_{-0.6}    
+        ∼    10  −   −  200    \sim 10--200     
+    Luhman [73]    
+ 139 
+ 107 
+  
+ 
+      (    B  ​  P   −   R  ​  P    )   0   (BP-RP)_{0}    derived from SpT; disk status adopted from   Luhman [73]  . 
+    
+ 
+ Tuc-Hor 
+     40.0   −  1.4    +  1.9    40.0^{+1.9}_{-1.4}    
+ 647 
+ 575  
+ 
+ chi1 For 
+     33.7   −  1.9    +  2.0    33.7^{+2.0}_{-1.9}    
+ 232 
+ 205  
+ 
+ Columba 
+     33.7   −  1.9    +  2.0    33.7^{+2.0}_{-1.9}    
+ 41 
+ 36  
+ 
+ Car-Ext 
+     33.7   −  1.9    +  2.0    33.7^{+2.0}_{-1.9}    
+ 738 
+ 658  
+ 
+ IC2602 
+     40.0   −  1.4    +  1.9    40.0^{+1.9}_{-1.4}    
+ 465 
+ 393  
+ 
+ IC2391 
+     51.0   −  3.9    +  5.6    51.0^{+5.6}_{-3.9}    
+ 432 
+ 404  
+ 
+ Orion 
+ Various 
+ Various 
+ Various 
+   Kounkel et al. [64]   
+ 1945 
+ 1381 
+ 
+ 
+ Reddening corrected using      E  ⁡   (    B  ​  P   −   R  ​  P    )    =   0.41  ​   A  V     E(BP-RP)=0.41A_{V}    with     A  V   A_{V}    from   Kounkel et al. [64]  . Disk status empirically classified in      B  ​  P   −   R  ​  P    BP-RP    vs.      W  ​  2   −  J   W2-J   . 
+   
+ 
+ 
+ 
+ 
+ 
+  II.2   Gaia  Data Release 3 
+
+ 
+ In addition to astrometry,  Gaia  Data Release 3  [ 37 ,  38 ,  105 ]  provides well-defined photometry on a large, unbiased sample of stars. While the published DR3 variability catalog is limited and suffers from biases, variability information on the full sample of stars can be extracted from the photometric uncertainties  [ 74 ] . 
+ 
+ 
+ The error of mean flux provided by Gaia  [ 18 ]  is expressed as 
+ 
+
+  
+  
+       σ    I  ¯   B    =        Σ  k   ​   I   B  ​  k   2   ​   w  k    −     I  ¯   B  2   ​   Σ  k   ​   w  k       N  obs  B   −  1     ​   1     Σ  k   ​   w  k        ,   \sigma_{\bar{I}_{B}}=\sqrt{\frac{\Sigma_{k}I^{2}_{Bk}w_{k}-\bar{I}_{B}^{2}\Sigma_{k}w_{k}}{N_{\mathrm{obs}}^{B}-1}}\frac{1}{\sqrt{\Sigma_{k}w_{k}}},    
+  
+  (1)    
+ 
+ where    B  B    denotes one of three passbands (   G  G   ,     G   B  ​  P    G_{BP}    and     G   R  ​  P    G_{RP}   ),    k  k    denotes the epoch of observation.     I   B  ​  k    I_{Bk}    is the flux measured at    k  k   -th epoch of observation in    B  B    passband,     w  k   w_{k}    is the weight of    k  k   -th observation (defined as the inverse variance of each observation epoch,     1  /   σ  2    1/\sigma^{2}   ),      I  ¯   B   \bar{I}_{B}    denotes the weighted mean flux in    B  B    band, i.e.,       I  ¯   B   =     ∑  k     I   B  ​  k    ​   w  k     /    ∑  k    w  k      \bar{I}_{B}=\sum_{k}I_{Bk}w_{k}/\sum_{k}w_{k}   , and     N   o  ​  b  ​  s    N_{obs}    is the number of observations. 
+ 
+ 
+ We define the observed variability as the normalized weighted standard deviation of multi-epoch observed flux 
+ 
+
+  
+  
+       σ  obs  B   =       N  obs  B   −  1    ​   σ    I  ¯   B     /    I  ¯   B     .   \sigma_{\rm obs}^{B}=\sqrt{N_{\mathrm{obs}}^{B}-1}\,\sigma_{\bar{I}_{B}}/\bar{I}_{B}.    
+  
+  (2)    
+ 
+ The statistical definition of observed variability (Equation   2  ) is consistent with the definition given by   Mowlavi et al. [81]   and   Guidry et al. [46]   used for Gaia DR2, as well as   Maíz Apellániz et al. [74]   and   Riello et al. [105]   used for Gaia DR3. 
+ 
+ 
+ 
+  II.3  Main Sequence Sample for Noise Calibration 
+
+ 
+ We measure photometric variability using the uncertainty in Gaia DR3 photometric data. As a reference, the representative percentile flux ranges of solar-like stars from Kepler are     10   −  3    10^{-3}    –     10   −  2.5    10^{-2.5}     [ 7 ,  103 ] , with quiet examples reaching     10   −  4    10^{-4}    –     10   −  3.7    10^{-3.7}     [ 7 ,  8 ] . The mean photometric uncertainty of Gaia  [ 105 ]  ranges from     10   −  3.7    10^{-3.7}    (0.2 mmag for G around 10   ∼  \sim   14) to     10   −  2.6    10^{-2.6}    (2.6 mmag for G=19). Taking      N  obs   =  100   N_{\rm obs}=100    as a rough value, Equation   2   gives observed variability amplitudes of approximately     1.8  ×   10   −  3     1.8\times 10^{-3}    and     2.4  ×   10   −  2     2.4\times 10^{-2}   , respectively, similar to the level of solar-like variability. 
+ 
+ 
+ The observed variability defined in Equation   2   should be decomposed into real photometric variability and instrumental noise. To extract the photometric variability     σ  ∗  B   \sigma_{*}^{B}   , we subtract the instrumental variance      (   σ  inst  B   )   2   (\sigma_{\rm inst}^{B})^{2}    from the observed variance      (   σ  obs  B   )   2   (\sigma_{\rm obs}^{B})^{2}     [ 117 , e.g.,]  
+ 
+
+  
+  
+        (   σ  ∗  B   )   2   =     (   σ  obs  B   )   2   −    (   σ  inst  B   )   2     .   (\sigma_{*}^{B})^{2}=(\sigma_{\rm obs}^{B})^{2}-(\sigma_{\rm inst}^{B})^{2}.    
+  
+  (3)    
+ 
+ 
+  
+  Figure 1:  An illustration of the HR diagram showing the main sequence region. Red solid and dashed lines are the boundaries of main sequence stars used to fit the noise function. 
+ 
+ 
+ We use main-sequence stars to model the noise function (see Section   III.1  ), defined as the dependence of instrumental errors on magnitude and color. We select all stars within 10 kpc that are brighter than     G  =  13   G=13    and uniformly sample fainter stars to ensure that the total number is not excessive. Galactic latitude     |  b  |   |b|    larger than     20  ​  °   20\degree    is used to minimize the photometric errors induced by dense-field effects. Although the higher-latitude cut may potentially introduce variability bias caused by metallicity-related magnetic activity, we find no significant effects on our estimated noise level. Furthermore, we set constraints of     RUWE  &lt;  1.4   \rm RUWE&lt;1.4    and      π  /   σ  π    &gt;  5   \pi/\sigma_{\pi}&gt;5   .
+Then we set empirical boundaries to identify the main sequence stars, as shown in Figure   1  . The upper solid red line can be expressed as 
+ 
+
+  
+  
+  
+      M  G   =     \displaystyle M_{G}=    
+    
+  
+  
+  
+       −  201.1   +   808.474362  ​   (    B  ​  P   −   R  ​  P    )     −   1369.50530  ​    (    B  ​  P   −   R  ​  P    )   2     \displaystyle-201.1+808.474362(BP-RP)-1369.50530(BP-RP)^{2}    
+    
+  
+  
+  
+      +   1312.22886  ​    (    B  ​  P   −   R  ​  P    )   3     −   780.768224  ​    (    B  ​  P   −   R  ​  P    )   4     \displaystyle+1312.22886(BP-RP)^{3}-780.768224(BP-RP)^{4}    
+    
+  
+  
+  
+      +   299.231932  ​    (    B  ​  P   −   R  ​  P    )   5     −   73.964147  ​    (    B  ​  P   −   R  ​  P    )   6     \displaystyle+299.231932(BP-RP)^{5}-73.964147(BP-RP)^{6}    
+    
+  
+  
+  
+      +   11.393889  ​    (    B  ​  P   −   R  ​  P    )   7     −   0.995060  ​    (    B  ​  P   −   R  ​  P    )   8     \displaystyle+11.393889(BP-RP)^{7}-0.995060(BP-RP)^{8}    
+    
+  
+  
+  
+      +   0.037633  ​    (    B  ​  P   −   R  ​  P    )   9     .   \displaystyle+0.037633(BP-RP)^{9}\ .    
+  
+  (4)    
+ 
+ The expression for the lower solid red line differs from  [ 96 ]  by a constant 
+ 
+
+  
+  
+  
+      M  G   =     \displaystyle M_{G}=    
+    
+  
+  
+  
+      20.3  −   118.35415  ​   (    B  ​  P   −   R  ​  P    )     +   305.43033  ​    (    B  ​  P   −   R  ​  P    )   2     \displaystyle 20.3-118.35415(BP-RP)+305.43033(BP-RP)^{2}    
+    
+  
+  
+  
+      −   393.13909  ​    (    B  ​  P   −   R  ​  P    )   3     +   294.22156  ​    (    B  ​  P   −   R  ​  P    )   4     \displaystyle-393.13909(BP-RP)^{3}+294.22156(BP-RP)^{4}    
+    
+  
+  
+  
+      −   135.40159  ​    (    B  ​  P   −   R  ​  P    )   5     +   38.90143  ​    (    B  ​  P   −   R  ​  P    )   6     \displaystyle-135.40159(BP-RP)^{5}+38.90143(BP-RP)^{6}    
+    
+  
+  
+  
+      −   6.80771  ​    (    B  ​  P   −   R  ​  P    )   7     +   0.66434  ​    (    B  ​  P   −   R  ​  P    )   8     \displaystyle-6.80771(BP-RP)^{7}+0.66434(BP-RP)^{8}    
+    
+  
+  
+  
+      −   0.02773  ​    (    B  ​  P   −   R  ​  P    )   9     .   \displaystyle-0.02773(BP-RP)^{9}\ .    
+  
+  (5)    
+ 
+ The red dashed lines are expressed as 
+ 
+
+  
+  
+  
+       M  G   =   2.1788  +   2.1788  ​   (    B  ​  P   −   R  ​  P    )      ,   \displaystyle M_{G}=2.1788+2.1788(BP-RP)\ ,    
+  
+  (6)    
+  
+  
+  
+        B  ​  P   −   R  ​  P    =  0.9   ,   \displaystyle BP-RP=0.9\ ,    
+  
+  (7)    
+  
+  
+  
+        B  ​  P   −   R  ​  P    =  4.5   .   \displaystyle BP-RP=4.5\ .    
+  
+  (8)    
+ 
+ 
+ 
+ 
+ 
+  III  Analysis of photometric variability in variance space 
+
+ 
+ The variability of a star can only be measured with an accurate description of the noise in the standard deviation.
+To investigate the dependence of the noise level with brightness and color, we forward model the variance in stellar flux, assuming that all stars have different levels of photometric variability but instrumental noise that is well described by the object brightness and color.
+We first obtain the noise function (Section   III.1  ) by modelling the instrumental noise and stellar variance for main sequence stars to fit the observed variability distribution of our main sequence star samples.
+We then model the stellar photometric variance for cluster stars, then combine the stellar variance with the noise level to fit the observed variability distribution of the cluster stars (Section   III.2  ). We compare Gaia and TESS variability in Section   III.3   and assess the effect of flare-like brightenings in Section   III.4  . 
+ 
+  
+  Figure 2:  Left: An illustration for G band noise curve obtained by forward modelling on the main-sequence stars in     0.75  &lt;    B  ​  P   −   R  ​  P    &lt;  1.0   0.75&lt;BP-RP&lt;1.0   . In mid-magnitude regime, where intrinsic stellar variability contributes substantially, the instrumental curve lies below most observed variances. At fainter magnitudes, rising instrumental noise overwhelms the stellar flux variance, causing the observed distribution to converge toward the inferred noise curve. Right: G band noise curves obtained by forward modelling on the main-sequence stars. The wave-like feature around G = 11 and an abrupt change at G = 13 are due to instrument and calibration effects  [ 20 ,  74 ] .
+The y-axis represents the variance, a square-root should be used to compare the typical noise value with relative flux fluctuation.
+The dotted grey line indicates the slope contributed by photon noise, and the dashed grey line shows a constant noise contribution from the background or read-out noise. The solid colored curves are the instrumental variance evaluated at the posterior-mean spline coefficients, inferred jointly with the intrinsic-variance distribution of the main-sequence reference stars. The BP and RP band noise curves can be seen in the Appendix   B  . 
+ 
+ 
+  III.1  Noise Function: A Bayesian framework 
+
+ 
+ We divide each measured flux      I  ^    i  ​  k    \hat{I}_{ik}    of star    i  i    by the mean flux     μ  i   \mu_{i}    over its     N  i   N_{i}    observations. The normalized flux      I   i  ​  k    =     I  ^    i  ​  k    /   μ  i     I_{ik}=\hat{I}_{ik}/\mu_{i}    can be decomposed as 
+ 
+
+  
+  
+       I   i  ​  k    =   1  +   δ   i  ​  k   int   +   ϵ   i  ​  k      ,   I_{ik}=1+\delta_{ik}^{\rm int}+\epsilon_{ik}\ ,    
+  
+  (9)    
+ 
+ where     δ   i  ​  k   int   \delta_{ik}^{\rm int}    is the flux contributed by photometric variability and     ϵ   i  ​  k    \epsilon_{ik}    is the noise from the instrument (Poisson noise, read-out noise, etc.). We assume that both photometric variability and instrumental noise follow a Gaussian distribution,      δ   i  ​  k   int   ∼   𝒩  ⁡   (  0  ,   v  i   )     \delta_{ik}^{\rm int}\sim\mathcal{N}(0,v_{i})    and      ϵ   i  ​  k    ∼   𝒩  ⁡   (  0  ,   ξ  ⁡   (  G  ,    B  ​  P   −   R  ​  P    )    )     \epsilon_{ik}\sim\mathcal{N}(0,\xi(G,BP-RP))   . The intrinsic variance is a physical property of the star, while the instrumental noise    ξ  \xi    is assumed to depend on magnitude and color  [ 105 ,  74 ] .
+The total variance of star    i  i    is the sum of intrinsic and instrumental variance, 
+ 
+
+  
+  
+       σ   tot  ,  i   2   =    v  i   +  ξ    ,   \sigma_{{\rm tot},i}^{2}=v_{i}+\xi,    
+  
+  (10)    
+ 
+ so the total flux follows another Gaussian distribution      I   i  ​  k    ∼   𝒩  ⁡   (  1  ,   σ   tot  ,  i   2   )     I_{ik}\sim\mathcal{N}(1,\sigma_{{\rm tot},i}^{2})   . 
+ 
+ 
+ From a probabilistic perspective, the observable     σ   obs  ,  i    \sigma_{{\rm obs},i}    defined in Equation   2   is an estimator of the unknown parameter     σ   tot  ,  i    \sigma_{{\rm tot},i}   . We rewrite     σ   obs  ,  i   2   \sigma_{{\rm obs},i}^{2}    as     Y   obs  ,  i    Y_{{\rm obs},i}   , then     Y   obs  ,  i    Y_{{\rm obs},i}    follows a scaled-    χ  2   \chi^{2}    distribution given by      Y   obs  ,  i    =     σ   tot  ,  i   2   ⋅   χ    N  i   −  1   2    /   (    N  i   −  1   )     Y_{{\rm obs},i}=\sigma_{{\rm tot},i}^{2}\cdot\chi^{2}_{N_{i}-1}/(N_{i}-1)   , which corresponds to a Gamma (   Γ  \Gamma   ) distribution (see Appendix   A.1  ) 
+ 
+
+  
+  
+       Y   obs  ,  i    |    σ   tot  ,  i   2   ∼   Γ  ⁡   (    α  i   =     N  i   −  1   2    ,    β  i   =    α  i    σ   tot  ,  i   2     )      .   Y_{{\rm obs},i}\,\big|\,\sigma_{{\rm tot},i}^{2}\sim\Gamma\left(\alpha_{i}=\frac{N_{i}-1}{2},\beta_{i}=\frac{\alpha_{i}}{\sigma_{{\rm tot},i}^{2}}\right)\ .    
+  
+  (11)    
+ 
+ The expectation of     Y   obs  ,  i    Y_{{\rm obs},i}    is       𝔼  Γ   ​   [    Y   obs  ,  i    |   σ   tot  ,  i   2    ]    =    α  i   /   β  i    =   σ   tot  ,  i   2    \mathbb{E}_{\Gamma}[Y_{{\rm obs},i}|\sigma^{2}_{{\rm tot},i}]=\alpha_{i}/\beta_{i}=\sigma^{2}_{{\rm tot},i}   , which is consistent with the probabilistic statement. In our forward model, each observation of     Y   obs  ,  i    Y_{{\rm obs},i}    for a star is a sampling process from this Gamma distribution. Therefore, the likelihood of our Bayesian framework is the product of the Gamma distribution over all stars within specific color bins. Furthermore, we assume that the variability of main sequence stars in each specified BP-RP bin follows a log-normal distribution with its own parameters, 
+ 
+
+  
+  
+       v  i   M  ​  S    ∼   LogNormal  ⁡   (    μ  MS   ​   (    B  ​  P   −   R  ​  P    )    ,    σ  MS  2   ​   (    B  ​  P   −   R  ​  P    )    )     .   v_{i}^{MS}\sim{\rm LogNormal}(\mu_{\rm MS}(BP-RP),\sigma^{2}_{\rm MS}(BP-RP)).    
+  
+  (12)    
+ 
+ 
+ 
+ This population distribution describes the star-to-star differences
+in intrinsic variance within each color bin. We adopt the log-normal
+form as a simple model for positive, right-skewed
+variances, allowing us to characterize the typical variability amplitude
+and its spread within a stellar population. The intrinsic variance
+differs between stars, while the instrumental variance depends on
+magnitude and color. The resulting flux distributions are therefore
+heteroscedastic, with a different total variance for each star.
+We infer the population parameters and instrumental noise function
+through the Gamma likelihood of the measured variances. 
+ 
+ 
+ We fit the main-sequence reference sample separately in 0.25-mag
+bins of observed      B  ​  P   −   R  ​  P    BP-RP   . Within each bin, the instrumental variance
+is represented by a cubic B-spline in log space, 
+ 
+
+  
+  
+       ln  ⁡   ξ  ⁡   (  G  )     =    ∑   j  =  0    J  −  1      a  j   ​   B  j   ​   (  G  )      ,   \ln\xi(G)=\sum_{j=0}^{J-1}a_{j}B_{j}(G),    
+  
+  (13)    
+ 
+ where      B  j   ​   (  G  )    B_{j}(G)    are fixed basis functions and     a  j   a_{j}    are fitted
+coefficients. The knots are fixed before fitting, with closer spacing
+around the instrumental structures at     G  ≃  11   G\simeq 11   –13.
+A zero-centred Student-   t  t    prior on adjacent coefficient differences,
+with a fitted common scale, favours smooth curves while allowing
+localized changes. 
+ 
+ 
+ For each reference star, the curve supplies the instrumental variance
+in      σ   tot  ,  i   2   =    v  i  MS   +   ξ  ⁡   (   G  i   )      \sigma_{{\rm tot},i}^{2}=v_{i}^{\rm MS}+\xi(G_{i})   , which enters the
+Gamma likelihood of     Y   obs  ,  i    Y_{{\rm obs},i}   . Within a color bin, the
+intrinsic-variance population distribution is assumed to be independent
+of magnitude, whereas the instrumental variance varies with    G  G   .
+We jointly sample the spline coefficients, their smoothing scale,
+the stellar-population parameters, and the individual intrinsic
+variances using Markov chain Monte Carlo. The likelihood and priors
+are described in Appendix   A.2  . 
+ 
+ 
+ Figure   2   (left) shows the G band noise curve obtained by forward modelling in     0.75  ≤    B  ​  P   −   R  ​  P    ≤  1.0   0.75\leq BP-RP\leq 1.0   , with the corresponding main sequence data points.
+Where intrinsic stellar variability contributes substantially, the
+instrumental curve lies below most observed variances.
+At fainter magnitudes, the rising instrumental noise overwhelms the stellar flux variance, causing the observed distribution to converge toward the inferred noise curve. Figure   2   (right) shows the G band noise curve across     0  &lt;    B  ​  P   −   R  ​  P    &lt;  3.5   0&lt;BP-RP&lt;3.5    (BP and RP band noise curves are shown in the Appendix   B  ). 
+ 
+ 
+ Several instrumental effects are seen, as previously described in   Carrasco et al. [20]   and   Maíz Apellániz et al. [74]  . The brighter regime is complex due to instrumental configurations. The fainter regime is dominated by photon noise (including background pollution) and read-out noise.
+An abrupt change at G = 13 is caused by aperture correction misalignment, causing a maximum noise variation of       ∼  0.5   \sim 0.5    dex. The wave-like change around G = 11 is due to saturation and gating effects. 
+ 
+ 
+ The order of magnitude and shape of our noise model are similar to Figure 14 in  [ 105 ] , although our     ξ   \sqrt{\xi}    differs from their     σ  m   \sigma_{m}    by       N  obs   −  1    \sqrt{N_{\rm obs}-1}   . Our noise curve provides more detail around locations where the instrument switches regimes in how data are recorded and additional terms that depend on BP-RP. 
+ 
+ 
+ 
+  III.2  Methods of Measuring Photometric Variability 
+
+ 
+ We measure photometric variability using three methods.
+First, we present the variability for individual stars, calculated by subtracting the noise level from their observed variance directly. Second, we present the population-level characteristic photometric variability of each cluster within each color index bin. Third, we present the population-level characteristic photometric variability within each magnitude, color index, and age bin. The first calculation is direct, while the second and third methods rely on forward modelling. 
+ 
+ 
+ In the first method, we calculate photometric variability of each star by subtracting the noise from the observed variance directly,      v  i   =    Y   obs  ,  i    −  ξ    v_{i}=Y_{{\rm obs},i}-\xi   . Results are shown in Section   IV.1   as well as Figure   16   in Appendix   B.2  . 
+ 
+ 
+ In the second method, we assume the distribution of intrinsic variability for stars belonging to the same cluster within a specific      (    B  ​  P   −   R  ​  P    )   0   (BP-RP)_{0}    range follows a log-normal distribution,      v   C  ​  l    ∼   LogNormal  ⁡   (   μ   C  ​  l    ,   σ   C  ​  l   2   )     v_{Cl}\sim{\rm LogNormal}(\mu_{Cl},\sigma^{2}_{Cl})   . The instrumental noise    ξ  \xi    of each star is obtained from the noise function, depending on its observed magnitude and color. Then the best estimate of     v   C  ​  l    v_{Cl}    of the stars within the specific      (    B  ​  P   −   R  ​  P    )   0   (BP-RP)_{0}    range of a cluster can be obtained from fitting the observed variance     Y   o  ​  b  ​  s    Y_{obs}    by sampling from the Gamma distribution,     Gamma  ⁡   (   σ  tot  2   )    {\rm Gamma}(\sigma_{{\rm tot}}^{2})   , where      σ  tot  2   =   ξ  +   v   C  ​  l      \sigma_{\rm tot}^{2}=\xi+v_{Cl}    (the likelihood of this process is shown in Appendix   A.2  ). Results are shown in Section   IV.2   and   IV.3  . 
+ 
+ 
+ In the third method, we assume the photometric variability     v  i   v_{i}    from a specific age and      (    B  ​  P   −   R  ​  P    )   0   (BP-RP)_{0}    follows a log-normal distribution, then perform forward modelling to fit the observed variance     Y   obs  ,  i    Y_{{\rm obs},i}   . Results are shown in Section   IV.4  . 
+ 
+ 
+ We tested the effect of the discontinuity at G=13 by repeating the age–color fits after excluding stars with 12.5¡G¡13.5, while keeping the calibrated noise curve fixed. Most trends change little under this fixed-noise comparison. The largest variability change is about 0.088 dex at     1.25  ≤    (    B  ​  P   −   R  ​  P    )   0   &lt;  1.50   1.25\leq(BP-RP)_{0}&lt;1.50    and     9.25  &lt;    log  ⁡  t   /  yr   ≤  9.50   9.25&lt;\log{t/\rm yr}\leq 9.50   . 
+ 
+ 
+ 
+  III.3  Comparison with TESS variability 
+
+   
+  Figure 3:  Gaia photometric variability compared with TESS observed variability for 434 stars spanning a broad range of ages and colors.
+The Gaia variability is after subtracting the instrumental noise, while TESS values are measured directly from the light curves. The dashed line marks equal amplitudes, and the grey band spans a factor of two. Faint bars show propagated Gaia uncertainties and the 16th–84th percentiles from resampling one-day TESS light-curve segments. Arrows mark Gaia variance intervals that reach zero. 
+ 
+ 
+ We compare Gaia DR3 variability with TESS light curves to verify the accuracy of the Gaia variability measurements.
+Figure   3   demonstrates that our Gaia photometric variability estimates,      σ  ^   ∗  G   \widehat{\sigma}_{*}^{G}   , are consistent with the TESS observed variability,     σ  obs  TESS   \sigma_{\rm obs}^{\rm TESS}   , for 434 stars selected to cover a broad range of ages and colors.
+The Gaia and TESS variability amplitudes are strongly correlated, with Spearman     ρ  =  0.753   \rho=0.753   . The TESS-to-Gaia variability ratio,     R  =    σ  obs  TESS   /    σ  ^   ∗  G     R=\sigma_{\rm obs}^{\rm TESS}/\widehat{\sigma}_{*}^{G}   , has a median of 0.63. After scaling the Gaia amplitudes by 0.63, the two amplitudes agree within a factor of 2 for 308 of the 434 stars (71.0%). 
+ 
+ 
+ The lower TESS amplitudes are partially attributed to the redder TESS bandpass of       ∼   600  −  1000    \sim 600-1000    nm  [ 104 ] , compared to roughly     400  −  900   400-900    for Gaia G. For example, for a 4500 K photosphere and a 3600 K spot, a blackbody calculation using the Gaia    G  G    and TESS response curves predicts a TESS variability amplitude about 0.92 times the Gaia amplitude for the same change in projected spot area  [ 105 ,  104 ] , so there is more variability with Gaia than would be expected from TESS lightcurves of the same stars. 
+ 
+ 
+ The Gaia variability may be larger than TESS
+because a single TESS sector covers only about 27 days and would exclude variability on longer timescales. For instance, long-term monitoring of weak-line T Tauri stars shows modest changes in mean brightness and rotational amplitude as the distribution of cool spots evolves  [ 43 ] . In addition,
+Corrections for instrumental trends in the TESS light curves can attenuate stellar variability on timescales of weeks or longer  [ 23 ] . 
+ 
+ 
+ At low Gaia amplitudes, the TESS-to-Gaia amplitude ratio is also sensitive to the noise calibration. From the 434 stars in Figure   3  , we select stars with       σ  ^   ∗  G   &lt;  0.003   \widehat{\sigma}_{*}^{G}&lt;0.003   . The 22 selected stars have a median instrumental noise of      σ  inst  G   =  0.0026   \sigma_{\rm inst}^{G}=0.0026   . At this noise level, underestimating the instrumental variance by 5% would give a constant star an apparent Gaia variability amplitude of about 0.0006. For a variable star, the same error would overestimate the Gaia amplitude and lower the inferred TESS-to-Gaia amplitude ratio. For the 22 selected stars, the median relative uncertainty in the inferred Gaia excess variance is 30%. We therefore suggest a conservative threshold of      σ  ∗  G   ∼  0.003   \sigma_{*}^{G}\sim 0.003   , below which results should be treated with caution. 
+ 
+ 
+ 
+  III.4  The contribution of flare-like brightenings to observed variability 
+
+  
+  Figure 4:  TESS light curves of TWA 7 (sector 36) and LkCa 4 (sector 71). Orange squares and shaded intervals mark the flare-like brightenings excluded from the masked measurement. Blue points are retained. Fluxes are normalized by the mean of all measurements that pass the quality cuts,      I  ¯    ext  ,  all    \bar{I}_{\rm ext,all}   . Annotations give the observed variability before and after masking, with values in parts per thousand (ppt) in parentheses.    1  1    ppt       =   10   −  3     =10^{-3}   . Time is BJD       TDB   −  2457000   {}_{\rm TDB}-2457000   . 
+ 
+ 
+ We select 58 stars with TESS or Kepler light curves to quantify how flare-like brightenings affect the observed variability.
+The sample combines young K- and M-type case-study targets, active stars such as GJ 1243  [ 50 ] , and older Kepler LEGACY stars  [ 112 ] .
+For most of these 58 stars, flares contribute a negligible amount to variability. 
+ 
+ 
+ For each star, we measured variability in one TESS sector or Kepler quarter. Within each window, we divided the flux by the mean of all valid measurements and calculated its standard deviation before and after masking visually identified flare-like brightenings. Figure   4   illustrates the masking procedure in two TESS light curves. 
+ 
+ 
+ Nine of the 58 stars had masked brightenings. Giving each star equal weight, the mean reduction in variability was 1.2% and the median was zero. The reduction in variability exceeded 10% in only three stars. 
+ 
+ 
+ Flare contributions depend on event amplitudes, durations, occurrence rates, and the underlying variability. In TESS observations of young stars,   Feinstein et al. [35]   found higher flare rates and larger relative flare amplitudes in stars cooler than 4000 K than in warmer stars.
+Our limited sample
+covers a wide range of ages, colors, and Gaia    G  G   -band variability. While not comprehensive, these measurements indicate that chromospheric flares contribute minimally to the variability for most stars in our sample. 
+ 
+ 
+ 
+ 
+  IV  The dependence of variability with age and temperature 
+
+ 
+ In this section, we show the results of photometric variability distribution and evolution based on the fitting methods described in Section   III.2  . We begin with an overview (Section   IV.1  ) of variability versus      (    B  ​  P   −   R  ​  P    )   0   (BP-RP)_{0}   , then provide a cluster example (Section   IV.2  ) of fits to the variability of members in UCL/LCC.
+We then apply this procedure to all clusters, obtaining the variability of most well-studied young regions (Section   IV.3  ). In addition to the fitting method at cluster-level, we also fit the variability distribution within each grid of age and      (    B  ​  P   −   R  ​  P    )   0   (BP-RP)_{0}    (Section   IV.4  ). Finally, we compare the variability of diskless stars to that of a limited sample of Class II stars (Section   IV.5  ). As an internal consistency check, we compare the inferred variability of the field main sequence calibration sample with that of the cluster populations in Appendix   C  . 
+ 
+  
+  Figure 5:  G band photometric variability versus      (    B  ​  P   −   R  ​  P    )   0   (BP-RP)_{0}    for stars in our sample within 300 pc. Blue dots are younger stars, red dots are older ones. A clear turning point occurs at       B  ​  P   −   R  ​  P    ∼  0.6   BP-RP\sim 0.6   , below which stars have significantly lower variability than those above the turning point. The same format figure of BP and RP band is shown in Appendix   B.2  . 
+ 
+ 
+  IV.1  Overview of variability 
+
+ 
+ Figure   5   shows the photometric variability in our sample of clusters within 300 pc. The photometric variability is calculated directly from the square root of the right-hand side of Equation (  3  ). Stars with an observed variability     σ  obs   \sigma_{\rm obs}    (defined in Equation   2  ) lower than the instrumental noise     σ  inst   \sigma_{\rm inst}    are not included (with a fraction of 0.66% in this sample) in Figure   5  , a bias that is addressed by analyzing the variability in variance space. 
+ 
+ 
+ The G band variability shows distinct patterns related to BP-RP color and stellar age. The standard deviation in photometric variability is       &lt;  0.005   &lt;0.005    for most stars with BP-RP      ≲  0.6   \lesssim 0.6    and significantly higher for stars with       B  ​  P   −   R  ​  P    &gt;  0.7   BP-RP&gt;0.7   .
+In the range of      B  ​  P   −   R  ​  P    BP-RP    between 0.7–2.4, the younger population exhibits more variability than that of the older population.
+In the very red end, with       B  ​  P   −   R  ​  P    &gt;  2.4   BP-RP&gt;2.4   , photometric variability overlaps across ages and with larger scatter. The same plots for the BP and RP band and an additional detailed figure showing G band variability versus      (    B  ​  P   −   R  ​  P    )   0   (BP-RP)_{0}    using our full samples within each age bin are all shown in the Appendix   B.2  . 
+ 
+ 
+ 
+  IV.2  Examples of variability in two young regions: Upper Centaurus Lupus and Lower Centaurus Crux 
+
+  
+  Figure 6:  Left: Posterior predictive checks for our forward-model fitting results of UCL/LCC for     0.25  &lt;    (    B  ​  P   −   R  ​  P    )   0   &lt;  0.5   0.25&lt;(BP-RP)_{0}&lt;0.5   ,     1.5  &lt;    (    B  ​  P   −   R  ​  P    )   0   &lt;  1.75   1.5&lt;(BP-RP)_{0}&lt;1.75   , and     3.0  &lt;    (    B  ​  P   −   R  ​  P    )   0   &lt;  3.25   3.0&lt;(BP-RP)_{0}&lt;3.25   . The grey distribution represents the observed variance, the dark blue solid lines are the fitting results of our model, which consists of instrumental noise (sky blue dashed line) and photometric variability (orange dotted line) of cluster stars. Stars across all magnitudes are combined together. Right: MCMC corner plot of fitting     μ   C  ​  l    \mu_{Cl}    and     σ   C  ​  l    \sigma_{Cl}   . The mean values of fitted     μ   C  ​  l    \mu_{Cl}    and     σ   C  ​  l    \sigma_{Cl}    serve as the parameters of the log-normal distribution (orange) in the left column. The     μ   C  ​  l    \mu_{Cl}    in our model is the natural logarithm of variance, so the median intrinsic variance of the cluster population is     e   μ   C  ​  l     e^{\mu_{Cl}}   . The fitting results for all color bins of UCL/LCC are shown in Appendix   D  . 
+ 
+ 
+  Table 2:  Fitted parameters and G band photometric variability of UCL/LCC, derived from forward modelling with stars binned by intrinsic color      (   B  ​  P  ​  -  ​  R  ​  P   )   0   (BP\text{-}RP)_{0}   . Note that     μ  Cl   \mu_{\text{Cl}}    in our model is the natural logarithm of variance, so      σ  ∗   =   e    μ  Cl   /  2     \sigma_{*}=e^{\mu_{\text{Cl}}/2}   . 
+ 
+ 
+ 
+      (   B  ​  P  ​  -  ​  R  ​  P   )   0   (BP\text{-}RP)_{0}    
+    N  N    
+     μ  CL   \mu_{\text{CL}}    
+     σ  CL   \sigma_{\text{CL}}    
+      log  10   ⁡   σ  ∗    \log_{10}\sigma_{*}    
+     σ  ∗  med   \sigma_{*}^{\text{med}}    
+     3  ​   σ  dex    3\sigma_{\text{dex}}    
+     σ  ∗   \sigma_{*}     range   
+ 
+ 
+ 
+  
+  
+  
+  
+  
+  (    10   −  2    10^{-2}   )  
+  (mmag)  
+  
+  (    10   −  2    10^{-2}   )  
+  (mmag)   
+ 
+  -0.25–0.00  
+  41  
+     −   10.19   −  0.23    +  0.23     -10.19_{-0.23}^{+0.23}    
+     1.39   −  0.14    +  0.18    1.39_{-0.14}^{+0.18}    
+  -2.213  
+  0.61  
+  6.65  
+  0.90  
+  0.22–1.73  
+  2.35–18.84   
+ 
+  0.00–0.25  
+  36  
+     −   10.95   −  0.16    +  0.15     -10.95_{-0.16}^{+0.15}    
+     0.90   −  0.11    +  0.13    0.90_{-0.11}^{+0.13}    
+  -2.377  
+  0.42  
+  4.56  
+  0.59  
+  0.21–0.83  
+  2.32–8.97   
+ 
+  0.25–0.50  
+  35  
+     −   11.47   −  0.17    +  0.14     -11.47_{-0.17}^{+0.14}    
+     0.97   −  0.11    +  0.14    0.97_{-0.11}^{+0.14}    
+  -2.490  
+  0.32  
+  3.51  
+  0.63  
+  0.16–0.67  
+  1.69–7.28   
+ 
+  0.50–0.75  
+  77  
+     −   10.69   −  0.22    +  0.15     -10.69_{-0.22}^{+0.15}    
+     1.35   −  0.09    +  0.16    1.35_{-0.09}^{+0.16}    
+  -2.322  
+  0.48  
+  5.17  
+  0.88  
+  0.17–1.31  
+  1.88–14.24   
+ 
+  0.75–1.00  
+  46  
+     −   7.77   −  0.12    +  0.14     -7.77_{-0.12}^{+0.14}    
+     1.05   −  0.10    +  0.11    1.05_{-0.10}^{+0.11}    
+  -1.687  
+  2.06  
+  22.35  
+  0.68  
+  0.94–4.51  
+  10.20–48.94   
+ 
+  1.00–1.25  
+  50  
+     −   7.50   −  0.12    +  0.10     -7.50_{-0.12}^{+0.10}    
+     1.08   −  0.09    +  0.12    1.08_{-0.09}^{+0.12}    
+  -1.629  
+  2.35  
+  25.52  
+  0.71  
+  1.04–5.30  
+  11.32–57.56   
+ 
+  1.25–1.50  
+  78  
+     −   7.19   −  0.08    +  0.09     -7.19_{-0.08}^{+0.09}    
+     0.66   −  0.05    +  0.07    0.66_{-0.05}^{+0.07}    
+  -1.560  
+  2.75  
+  29.89  
+  0.43  
+  1.68–4.52  
+  18.19–49.11   
+ 
+  1.50–1.75  
+  67  
+     −   7.08   −  0.10    +  0.12     -7.08_{-0.10}^{+0.12}    
+     0.75   −  0.05    +  0.07    0.75_{-0.05}^{+0.07}    
+  -1.537  
+  2.91  
+  31.55  
+  0.49  
+  1.66–5.10  
+  17.98–55.36   
+ 
+  1.75–2.00  
+  112  
+     −   7.48   −  0.08    +  0.08     -7.48_{-0.08}^{+0.08}    
+     0.89   −  0.04    +  0.07    0.89_{-0.04}^{+0.07}    
+  -1.625  
+  2.37  
+  25.75  
+  0.58  
+  1.21–4.64  
+  13.17–50.36   
+ 
+  2.00–2.25  
+  160  
+     −   7.36   −  0.07    +  0.06     -7.36_{-0.07}^{+0.06}    
+     0.93   −  0.05    +  0.06    0.93_{-0.05}^{+0.06}    
+  -1.597  
+  2.53  
+  27.44  
+  0.60  
+  1.26–5.06  
+  13.71–54.92   
+ 
+  2.25–2.50  
+  326  
+     −   7.48   −  0.06    +  0.06     -7.48_{-0.06}^{+0.06}    
+     1.10   −  0.05    +  0.04    1.10_{-0.05}^{+0.04}    
+  -1.624  
+  2.38  
+  25.84  
+  0.72  
+  1.04–5.42  
+  11.33–58.91   
+ 
+  2.50–2.75  
+  508  
+     −   8.45   −  0.04    +  0.04     -8.45_{-0.04}^{+0.04}    
+     1.02   −  0.03    +  0.03    1.02_{-0.03}^{+0.03}    
+  -1.836  
+  1.46  
+  15.85  
+  0.66  
+  0.68–3.14  
+  7.38–34.08   
+ 
+  2.75–3.00  
+  669  
+     −   8.72   −  0.03    +  0.03     -8.72_{-0.03}^{+0.03}    
+     0.85   −  0.02    +  0.03    0.85_{-0.02}^{+0.03}    
+  -1.893  
+  1.28  
+  13.90  
+  0.55  
+  0.68–2.42  
+  7.36–26.25   
+ 
+  3.00–3.25  
+  615  
+     −   8.56   −  0.03    +  0.04     -8.56_{-0.03}^{+0.04}    
+     0.73   −  0.02    +  0.02    0.73_{-0.02}^{+0.02}    
+  -1.860  
+  1.38  
+  15.00  
+  0.48  
+  0.80–2.39  
+  8.67–25.94   
+ 
+  3.25–3.50  
+  231  
+     −   8.37   −  0.05    +  0.05     -8.37_{-0.05}^{+0.05}    
+     0.66   −  0.03    +  0.04    0.66_{-0.03}^{+0.04}    
+  -1.817  
+  1.53  
+  16.57  
+  0.43  
+  0.93–2.51  
+  10.07–27.27   
+ 
+ 
+ 
+ 
+ We use this subsection to demonstrate the forward model and MCMC procedures in detail for two regions, Upper Centaurus Lupus (UCL) and Lower Centaurus Crux (LCC), to provide an example of our approach. In the next section, we will apply the same methodology uniformly to all other young regions in Table   1  .
+The UCL and LCC subgroups of the Scorpius-Centaurus (Sco-Cen) OB association  [ 88 ,  70 ,  95 ]  are the most populous sub-regions in our sample, with well-established membership from astrometry and spectral characterization  [ 70 ,  33 ] .
+The large sample and narrow age spread make UCL/LCC an ideal testbed for the variability-fitting methodology. 
+ 
+ 
+ Figure   6   shows the fits to the variability in UCL/LCC in the ranges     0.25  &lt;    (    B  ​  P   −   R  ​  P    )   0   &lt;  0.5   0.25&lt;(BP-RP)_{0}&lt;0.5   ,     1.5  &lt;    (    B  ​  P   −   R  ​  P    )   0   &lt;  1.75   1.5&lt;(BP-RP)_{0}&lt;1.75   , and     3.0  &lt;    (    B  ​  P   −   R  ​  P    )   0   &lt;  3.25   3.0&lt;(BP-RP)_{0}&lt;3.25   . In each      B  ​  P   −   R  ​  P    BP-RP    bin, we perform a forward Monte-Carlo simulation, which ensures the posterior propagation, for each star within the color range. For the 35 sources within     0.25  &lt;    (    B  ​  P   −   R  ​  P    )   0   &lt;  0.5   0.25&lt;(BP-RP)_{0}&lt;0.5   , we first obtain the instrumental noise    ξ  \xi    from the fitted noise curve according to its color and G band magnitude, then sample photometric variability    v  v    from the fitted log-normal distribution. Finally, we sample from a Gamma distribution, which is determined by the combination of instrumental noise and intrinsic variability, i.e.,     ξ  +  v   \xi+v   . The sampled values contribute to the variance distribution within a color bin of the cluster. 
+ 
+ 
+ The variability of stars within     0.25  &lt;    (    B  ​  P   −   R  ​  P    )   0   &lt;  0.5   0.25&lt;(BP-RP)_{0}&lt;0.5    in UCL/LCC has a median of       ∼  0.0032   \sim 0.0032    (      ∼   3.51  ​  mmag    \sim 3.51\ \rm mmag   ) and a scatter (3-   σ  \sigma   ) of    ∼  \sim    0.63 dex, corresponding to a variability range of 1.69 – 7.28 mmag. Stars in     1.5  &lt;    (    B  ​  P   −   R  ​  P    )   0   &lt;  1.75   1.5&lt;(BP-RP)_{0}&lt;1.75    have median variability of       ∼  0.0291   \sim 0.0291    (   ∼  \sim    31.6 mmag) and a 3-   σ  \sigma    scatter of    ∼  \sim    0.49 dex (18.0 – 55.4 mmag). The corresponding instrumental noise is around      10   −  2.5    ∼  0.0032   10^{-2.5}\sim 0.0032   , much smaller than the lower bound of the observed variance distribution. The variability of stars within     3.0  &lt;    (    B  ​  P   −   R  ​  P    )   0   &lt;  3.25   3.0&lt;(BP-RP)_{0}&lt;3.25    in UCL/LCC is       ∼  0.0138   \sim 0.0138    (   ∼  \sim    15.0 mmag), extracted from the observed variability with a median of       ∼  0.0158   \sim 0.0158    and an instrumental noise with a median of       ∼  0.009   \sim 0.009   . The model successfully separates the physical signal from the observed variance, though the instrumental noise, observed variability, and photometric variability overlap partially. 
+ 
+ 
+ We calculate photometric variability in UCL/LCC in every BP-RP bin (Table   2  ). Stars with       (    B  ​  P   −   R  ​  P    )   0   &lt;  0.75   (BP-RP)_{0}&lt;0.75    have a low variability level of around 0.004. The variability increases five-fold to reach the high-variability regime of       (    B  ​  P   −   R  ​  P    )   0   &gt;  0.75   (BP-RP)_{0}&gt;0.75   . Since UCL/LCC occupies most of the population of our Sco-Cen sample, the scatter plot of Sco-Cen is shown in Figure   7   and   16  . 
+ 
+ 
+ To assess how the choice of population model affects our results, we compared the single log-normal
+distribution with a two-log-normal mixture, Gamma, and Weibull distribution. These alternatives change the characteristic amplitudes of the three color bins by at most 0.037 dex and preserve their color ordering. The two-log-normal mixture better reproduces the high-variability tail in the reddest bin. We adopt a single log-normal distribution as a simple model that captures the characteristic variability amplitudes needed for our analysis. 
+ 
+ 
+ 
+  IV.3  Variability of young clusters 
+
+  
+  Figure 7:  Fitted variability versus age and intrinsic color for the young regions from Table   1  . The error bars represent the intrinsic spread of variability within a cluster. Labels and error bars for clusters with the same age are shifted by a small horizontal displacement for better visualization.  
+ 
+  
+  Figure 8:  Variability versus age and spectral type or intrinsic color. The error bars represent the intrinsic spread of variability within specific age and      (    B  ​  P   −   R  ​  P    )   0   (BP-RP)_{0}   . The shaded regions show the posterior uncertainty that our model attempts to explain the data. Labels and error bars for clusters with the same age are jittered by a small horizontal displacement for better visualization. Hot stars have little variability, warm and cool stars have variability that declines with age, and very cool stars stay variable to the limits of our age and brightness sensitivity for them (      ∼  500   \sim 500    Myr). 
+ 
+ 
+ In this subsection we measure the variability distribution (as shown in Figure   7  ), for all clusters
+in Table   1  , following the approach in Section   IV.2  . Only      (    B  ​  P   −   R  ​  P    )   0   (BP-RP)_{0}    bins containing more than four cluster members are included in the fitting. Two sequences emerge in variability versus age and intrinsic color. One branch, consisting of cool stars, has high variability, with      σ  ∗  G   &gt;   10   −  2     \sigma_{*}^{G}&gt;10^{-2}    across spectral types later than K. The other branch, consisting of hotter stars, is confined to lower variability (     σ  ∗  G   &lt;   10   −  2     \sigma_{*}^{G}&lt;10^{-2}   ) and bluer cluster members. Among clusters younger than 10 Myr, which are dominated by the Orion complex with smaller contributions from Taurus, Serpens, and Perseus, the upper sequence reaches      σ  ∗  G   ∼   10   −  1.5    ∼  0.032   \sigma_{*}^{G}\sim 10^{-1.5}\sim 0.032   . Orion and Serpens also contribute to a lower-variability blue population at       (    B  ​  P   −   R  ​  P    )   0   &lt;  0.75   (BP-RP)_{0}&lt;0.75    with      σ  ∗  G   ∼   10   −  2.3    ∼  0.005   \sigma_{*}^{G}\sim 10^{-2.3}\sim 0.005   . 
+ 
+ 
+ For clusters older than 10 Myr, the high-variability sequence shows a color-dependent trend. Members with       (    B  ​  P   −   R  ​  P    )   0   &gt;  2.75   (BP-RP)_{0}&gt;2.75   , corresponding to spectral types later than M3.5, have typical variability       ∼   10   −  1.85    ∼  0.014   \sim 10^{-1.85}\sim 0.014   , roughly half that of earlier-type stars. Sco-Cen, Corona Australis, and the    β  \beta    Pic Moving Group all show an apparent split in the variability distribution at       (    B  ​  P   −   R  ​  P    )   0   ∼  2.75   (BP-RP)_{0}\sim 2.75   . 
+ 
+ 
+ In addition, cluster members show a slight decreasing trend in variability with age across all spectral types. For     0.75  &lt;    (    B  ​  P   −   R  ​  P    )   0   &lt;  2.75   0.75&lt;(BP-RP)_{0}&lt;2.75    in the upper sequence, members older than 10 Myr have      σ  ∗  G   ∼   10   −  1.6    ∼  0.025   \sigma_{*}^{G}\sim 10^{-1.6}\sim 0.025   , slightly lower than their younger counterparts. Stars with       (    B  ​  P   −   R  ​  P    )   0   &lt;  0.75   (BP-RP)_{0}&lt;0.75    show only a possible mild decrease, from      σ  ∗  G   ∼   10   −  2.3    ∼  0.005   \sigma_{*}^{G}\sim 10^{-2.3}\sim 0.005    at young ages to      σ  ∗  G   ∼   10   −  2.4    ∼  0.004   \sigma_{*}^{G}\sim 10^{-2.4}\sim 0.004    at older ages. 
+ 
+ 
+ 
+  IV.4  Variability versus age and spectral type 
+
+ 
+ Figure   8   shows the dependence of photometric variability on age and color, extracted from both the clusters in Table   1   and in the   Hunt and Reffert [55]   catalog. The intrinsic variance is calculated by performing forward model fits to the variability distribution in each age and color bin. Three main sequences correspond to three      (    B  ​  P   −   R  ​  P    )   0   (BP-RP)_{0}    ranges: a hot range (     −  0.5   &lt;    (    B  ​  P   −   R  ​  P    )   0   &lt;  0.75   -0.5&lt;(BP-RP)_{0}&lt;0.75   ) with OBAF type stars, a warm range (    0.75  &lt;    (    B  ​  P   −   R  ​  P    )   0   &lt;  2.5   0.75&lt;(BP-RP)_{0}&lt;2.5   ) with G,K and stars earlier than M3, and a cool range (    2.5  &lt;    (    B  ​  P   −   R  ​  P    )   0   &lt;  3.5   2.5&lt;(BP-RP)_{0}&lt;3.5   ) with stars later than around M4. 
+ 
+ 
+ The hot range has     σ  ∗  G   \sigma_{*}^{G}    from 0.003 to 0.005 before 10 Myr, decreasing to 0.003 with age. Tracks with       (    B  ​  P   −   R  ​  P    )   0   &lt;  0.5   (BP-RP)_{0}&lt;0.5    (earlier than F2.5) have variability increase by 0.1 - 0.2 dex at the old age range in our sample (      ∼   10  9    \sim 10^{9}    yr), while the     0.5  &lt;    (    B  ​  P   −   R  ​  P    )   0   &lt;  0.75   0.5&lt;(BP-RP)_{0}&lt;0.75    track decreases to      σ  ∗  G   ∼     \sigma_{*}^{G}\sim    0.002. The decline in the     0.5  &lt;    (    B  ​  P   −   R  ​  P    )   0   &lt;  0.75   0.5&lt;(BP-RP)_{0}&lt;0.75    track appears to bridge the nearly flat hot star tracks and the stronger age-dependent decline across the warm range. 
+ 
+ 
+ The warm range, approximately G2–M3 (    0.75  &lt;    (    B  ​  P   −   R  ​  P    )   0   &lt;  2.5   0.75&lt;(BP-RP)_{0}&lt;2.5   ), shows a decrease in variability with age. The initial variability within different      (    B  ​  P   −   R  ​  P    )   0   (BP-RP)_{0}    increases from 0.016 to 0.04, while intrinsic color ranges from 0.75 to 1.5 (G-K6). Then the variability decreases to 0.025, until       (    B  ​  P   −   R  ​  P    )   0   ∼  2.5   (BP-RP)_{0}\sim 2.5    (M3).
+The variability decreases faster from       (    B  ​  P   −   R  ​  P    )   0   ∼  0.75   (BP-RP)_{0}\sim 0.75    (F9.5) to       (    B  ​  P   −   R  ​  P    )   0   ∼  1.75   (BP-RP)_{0}\sim 1.75    (K8), then slows after K8 until reaching       (    B  ​  P   −   R  ​  P    )   0   ∼  2.5   (BP-RP)_{0}\sim 2.5    (M3). The lower decreasing rate at       (    B  ​  P   −   R  ​  P    )   0   ∼  2.5   (BP-RP)_{0}\sim 2.5    extends to the cool range (M3.5 and later), which exhibits a much shallower decrease. 
+ 
+ 
+ The cool range (later than    ∼  \sim    M3.5) shows only slightly decreasing variability over all spectral type stars. The average variability starts around 0.017 at 4 Myr and decreases to 0.012 at 400 Myr. Their variability between spectral types in a specific age is similar, with differences much smaller than their scatter. 
+ 
+ 
+ Residual unresolved binaries can shift the observed color and absolute magnitude, dilute the fractional variability of the primary, or increase the measured scatter through companion variability or eclipses. To assess sensitivity to the selection, we refitted all age–color bins with a stricter RUWE cut of 1.2, keeping the calibrated noise curve fixed. The median absolute change in (     log  10   ⁡   σ  ∗  G    \log_{10}\sigma_{*}^{G}   ) was 0.0033 dex, and the largest fractional amplitude change was 5.1%. In addition, we
+selected stars around the single-star sequence in the Pleiades and Praesepe and fitted variability in     0.5  ≤    (    B  ​  P   −   R  ​  P    )   0   &lt;  1.5   0.5\leq(BP-RP)_{0}&lt;1.5    and     1.5  ≤    (    B  ​  P   −   R  ​  P    )   0   &lt;  2.5   1.5\leq(BP-RP)_{0}&lt;2.5    in each cluster. After removing photometric binary candidates and refitting with the same calibrated noise curve, the fitted variability increased in two groups and decreased in two. The median change across the four groups was     +   0.4  %    +0.4\%   . The largest change was a 9.0% decrease in the Praesepe group with     0.5  ≤    (    B  ​  P   −   R  ​  P    )   0   &lt;  1.5   0.5\leq(BP-RP)_{0}&lt;1.5   . 
+ 
+ 
+ 
+  IV.5  Variability of disk-bearing stars 
+
+ 
+ The left panel of Figure   9   shows the comparison of the variability for a variety of disk-type stars younger than     30  ​  Myr   30\,\rm Myr    and within      −  0.5   &lt;    (    B  ​  P   −   R  ​  P    )   0   &lt;  3.5   -0.5&lt;(BP-RP)_{0}&lt;3.5   . We supplement our catalog with a reliable catalog of 314 Class II sources compiled by   Manara et al. [76]  . Most of these stars are actively accreting and expected to exhibit more variability than diskless stars due to accretion and extinction  [ 52 ,  24 , e.g.] . 
+ 
+ 
+ The right panel in Figure   9   shows the (normalized) distribution of Class II stars and diskless stars within     1  &lt;    (    B  ​  P   −   R  ​  P    )   0   &lt;  2   1&lt;(BP-RP)_{0}&lt;2    (upper panel) and     2  &lt;    (    B  ​  P   −   R  ​  P    )   0   &lt;  3.5   2&lt;(BP-RP)_{0}&lt;3.5    (lower panel). In     1.0  &lt;    (    B  ​  P   −   R  ​  P    )   0   &lt;  2.0   1.0&lt;(BP-RP)_{0}&lt;2.0   , the variability of Class II stars from   Manara et al. [76]   has a median     σ  ∗  G   \sigma_{*}^{G}    of       ∼  0.133   \sim 0.133    with a maximum of      σ  ∗  G   ∼  0.923   \sigma_{*}^{G}\sim 0.923    (for UX Cha). The disk-bearing stars classified in Table   1   exhibit a median     σ  ∗  G   \sigma_{*}^{G}    of      10   −  1.15    ∼  0.071   10^{-1.15}\sim 0.071   , 0.28 dex lower than that of Class II sources from   Manara et al. [76]  . In contrast, the diskless stars show a median variability of      10   −  1.58    ∼  0.026   10^{-1.58}\sim 0.026   , 0.71 dex lower than the Class II stars. 
+ 
+  
+  Figure 9:  Left: Variability versus intrinsic color      (    B  ​  P   −   R  ​  P    )   0   (BP-RP)_{0}    of a variety of disk types of young (      &lt;   30  ​  Myr    &lt;30\rm\,Myr   ) stars, compared to diskless stars of the same approximate age. Right: Distribution of variability of young stars (      &lt;   30  ​  Myr    &lt;30\rm\,Myr   ) within     1  &lt;    (    B  ​  P   −   R  ​  P    )   0   &lt;  2   1&lt;(BP-RP)_{0}&lt;2    (upper panel) and     2  &lt;    (    B  ​  P   −   R  ​  P    )   0   &lt;  3.5   2&lt;(BP-RP)_{0}&lt;3.5    (lower panel). Class II stars from   Manara et al. [76]   are denoted by solid red lines; data from the combined membership catalog described in Section   II.1   are denoted by grey (diskless stars) and red (disk-bearing stars) shadows. Overlapping sources from both catalogs adopt the disk classification from   Manara et al. [76]  . The pink vertical dot-dashed line is the Class II/diskless threshold provided by naive Bayes classifier with equal prior between diskless samples and   Manara et al. [76]   samples.  
+ 
+   
+  Figure 10:  Confusion matrices for the Class II – diskless variability thresholds. Rows give the disk classifications described in Section   II.1  , and columns give threshold predictions. 
+ 
+ 
+ We apply a naive Bayesian classifier to the Class II stars from   Manara et al. [76]   and diskless stars to derive a variability threshold for classifying Class II stars of       ∼   10   −  1.24    ∼  0.0575   \sim 10^{-1.24}\sim 0.0575   , corresponding to a Class II recall of     84  %   84\%    (84/100) and diskless recall of     91.3  %   91.3\%    (7,593/8,318), as seen in the confusion matrices in Figure   10  .
+In     2.0  &lt;    (    B  ​  P   −   R  ​  P    )   0   &lt;  3.5   2.0&lt;(BP-RP)_{0}&lt;3.5   , the variability distinction between Class II stars and diskless stars can reach 0.64 dex, with a threshold of      10   −  1.43    ∼  0.0372   10^{-1.43}\sim 0.0372   . The Class II recall is     71.6  %   71.6\%    (96/134) and the diskless recall is     89.1  %   89.1\%    (9,061/10,174). Because diskless stars greatly outnumber Class II stars in the selected sample, the precision and F1 scores depend strongly on these class proportions. In the two selected color intervals, the in-sample precisions are 10.38% and 7.94%, the F1 scores are 0.1848 and 0.1430, and the false-positive rates are 8.72% and 10.94%, respectively. Applying these thresholds to another population requires accounting for its Class II prevalence when estimating the purity of the selected candidates. 
+ 
+ 
+ The variability distributions of Class II and Class III objects have significant overlap. The variability of the Class III objects extends to       ∼   10   −  1     \sim 10^{-1}   , above       ∼  40   \sim 40   % of the Class II objects. While accretion is highly variable  [ 49 , see review by] , the G band is dominated by photospheres for many types of Class II stars. For example, some Herbig Ae/Be stars, such as AB Aur, MWC 480, and V892 Tau, and some mid-M stars, such as 2MASS J15445789-3423392, Sz 115, and 2MASS J04334171+1750402, have G band variability less than 0.03. A few disks classified as Class II may not be actively accreting, as is the case for CoKu Tau/4  [ 31 , e.g.] , so the optical emission is entirely photospheric and any variability would be dominated by spots. 
+ 
+ 
+ 
+ 
+  V  Discussion 
+
+ 
+ In this section, we discuss the implications of photometric variability in constraining starspot coverage, magnetic field, and stellar structure. Our direct result from §4 is the relation between Gaia G-band variability amplitude, intrinsic color, and adopted group age. This relation can be interpreted in terms of rotation, magnetic activity, and stellar structure. In Section   V.1  , we discuss how well variability constrains starspot sizes. In Section   V.2  , we discuss the stellar evolution across HRD, combining the variability evolution with stellar magnetic field morphology and stellar structure. In Section   V.3  , we discuss the feasibility of identifying members of young clusters using spot variability. 
+ 
+ 
+  V.1  Inferring the starspot coverage from variability 
+
+ 
+ In this section, we explore how the variability constrains the coverage of starspots. The size of spots inferred from variability is highly degenerate with spot distribution, contrast, and stellar inclination. Neither azimuthally symmetric bands nor stars viewed pole-on would exhibit variability.
+Therefore, we only evaluate a conditional lower limit of the spot filling factor. 
+ 
+ 
+ To convert the photometric variability into a constraint on spot coverage     f  spot   f_{\rm spot}   , a strict geometric lower limit on the filling factor     f  spot   f_{\rm spot}    (defined as the fraction of the total stellar surface covered by spots) is needed to produce a measured photometric variability     σ  ∗   \sigma_{*}     [ 59 ,  48 , e.g.] . The assumptions chosen to maximize the modulation are a single circular spot with zero temperature, so it does not contribute to the brightness, and no limb darkening. Using full light curves, interpretable Gaussian-process models  [ 68 ]  and parallel-tempering inversions  [ 57 ]  infer ensemble spot distributions that complement the single-spot geometric bound derived here from Gaia DR3 photometric scatter. 
+ 
+ 
+ An unbiased set of variability measurements from Gaia DR3 is limited to the standard deviation in light curves,     σ  ∗   \sigma_{*}   . A sinusoidal light curve has an amplitude     A  =   2  ​   2   ​   σ  ∗     A=2\sqrt{2}\sigma_{*}   . The fraction of the projected spot area,
+    f  cool   f_{\rm cool}    (using the same convention with   Gully-Santiago et al. 47  ), is roughly 1 – 2 times the spot filling factor, depending on the spot distribution. Here we adopt      f  cool   ≈   f  spot    f_{\rm cool}\approx f_{\rm spot}   . The amplitude, defined as the difference between the maximum and minimum flux divided by the unspotted flux, is approximately equal to     f  cool   f_{\rm cool}   . Therefore, we estimate the spot filling factor as      f  spot   =   2  ​   2   ​   σ  ∗     f_{\rm spot}=2\sqrt{2}\sigma_{*}   . In this simple model, the fraction of projected spot area for      σ  ∗   =  0.01   \sigma_{*}=0.01    is      f  cool   ∼  0.028   f_{\rm cool}\sim 0.028   , while for      σ  ∗   =  0.04   \sigma_{*}=0.04    is      f  cool   ∼  0.11   f_{\rm cool}\sim 0.11   . 
+ 
+ 
+ If there is only one single spot on the stellar surface,     f  cool   f_{\rm cool}    will be limited to     0  &lt;   f  cool   &lt;   4  ​   f  spot     0&lt;f_{\rm cool}&lt;4f_{\rm spot}   , depending on the single epoch spectroscopic observations. If we further consider the stellar inclination    i  i    and magnetic obliquity    ϕ  \phi   , the spot coverage can be approximately written as 
+ 
+
+  
+  
+       f  cool   ≈     2  ​   2      sin  ⁡  i   ​   sin  ⁡  ϕ     ​   σ  ∗     ,   f_{\rm cool}\approx\frac{2\sqrt{2}}{\sin i\sin\phi}\sigma_{*},    
+  
+  (14)    
+ 
+ which means an edge-on (    i  =   90  ​  °    i=90\degree   ) star with a spot on the equator (    ϕ  =   90  ​  °    \phi=90\degree    if a dipole field) gives a conditional minimum     f  cool   f_{\rm cool}   .     f  cool   f_{\rm cool}    values near 1 are not reliable because our approximations are broken. 
+ 
+ 
+ Figure   11   compares results from our variability survey with sources with single-epoch spectroscopic measurements of fractional spot coverage from   Cao and Pinsonneault [19]   and   Pérez Paolino et al. [90]  . The comparison reveals a gap
+between the spot filling factor and the conditional     f  spot   f_{\rm spot}    lower limit. Stars located above the limit have larger     f  spot   f_{\rm spot}    than the conditional lower limit. Stars such as SO 797, CD-36 7429B, Sz67, and PZ99 J160550.5-253313 are located near the lower limit of spot filling factor in the case of       sin  ⁡  i   ​   sin  ⁡  ϕ    =  0.2   \sin i\sin\phi=0.2   , indicating if they have one spot, their inclination and magnetic obliquity will follow       sin  ⁡  i   ​   sin  ⁡  ϕ    =  0.2   \sin i\sin\phi=0.2   . Under the condition that       sin  ⁡  i   ​   sin  ⁡  ϕ    =  0.2   \sin i\sin\phi=0.2   , the stars above the lower limit line with       sin  ⁡  i   ​   sin  ⁡  ϕ    =  0.2   \sin i\sin\phi=0.2    would need to have multiple spots to compensate for the relatively higher     f  spot   f_{\rm spot}    while maintaining a lower     σ  ∗   \sigma_{*}   . 
+ 
+ 
+ Mid-M and late-M stars mostly have magnetic fields dominated by axisymmetric dipole components  [ 79 ,  78 ]  and therefore tend to exhibit larger near-polar spots  [ 109 ] .
+However, early-type M stars have dominant toroidal components with
+non-axisymmetric fields  [ 28 ] , indicating a more distributed spot coverage. Therefore, our assumption of single-spot coverage is presumably more appropriate for the mid and late M type stars (later than around M3) than the earlier type stars. However, the mid and late type M stars in Figure   11   did not show significantly lower     f  cool   f_{\rm cool}    (based on the single spot assumption) than the earlier type stars. The similarity is likely due to the high degeneracy of many factors that generate variability, including flares and spot evolution, and the lack of a theoretical picture describing the connection between spots and magnetic geometry.
+Nevertheless, our results show that photometric variability appears consistent with variations due to spots rotating in and out of view. 
+ 
+ 
+ Stars with spectral types F, G and K have complex higher-order non-axisymmetric fields  [ 91 ,  44 ] . A more realistic model for these stars requires multiple spots  [ 126 ,  67 ] . In principle, the spot distribution can be reconstructed using spherical harmonics, but this is beyond the goal of the paper and the limits of the dataset. 
+ 
+  
+  Figure 11:  Spot filling factor spectroscopic observations of   Cao and Pinsonneault [19]   and   Pérez Paolino et al. [90]   versus photometric variability. A positive correlation can be seen both for cool stars and warm stars. The straight lines show the minimum spot filling factor required to produce the variability for different combinations of inclination    i  i    and magnetic obliquity    ϕ  \phi   . Black lines represent the minimum projected spot filling factor given the observed variability, under the different      sin  ⁡  i   ​   sin  ⁡  ϕ    \sin i\sin\phi    values noted at the top right of each line. 
+ 
+ 
+ 
+  V.2  Variability evolution across the HR diagram 
+
+  
+  Figure 12:  Photometric variability across the H-R diagram in the pre-main sequence (¡ 50 Myr). The grey model tracks and red isochrone lines are from   Feiden [34]  . Circles are typical photometric variability within specific temperature and luminosity bins, covering most of the pre-main sequence area.  
+ 
+ 
+ Figure   12   shows the photometric variability within each age and      (    B  ​  P   −   R  ​  P    )   0   (BP-RP)_{0}    bin onto an HR diagram, compared to tracks of stellar evolution from the magnetic model of   Feiden [34]  . The effective temperature of each variability point is converted from      (    B  ​  P   −   R  ​  P    )   0   (BP-RP)_{0}    using empirical relations from   Pecaut and Mamajek [89]  . The luminosity of each variability point comes from the interpolation between age points, which is determined by the cross-points of isochrones on the corresponding temperature. We follow   Gregory et al. [44]   in dividing the pre-main sequence region into several regions. The (1) yellow shadow represents the fully convective region, in which young stars are under gravitational contraction, moving along the Hayashi line. The (2) green shadow represents regions where stars have small radiative core (mass fraction of radiative core is less than 0.4) and (3) blue shadow represents regions where stars have substantial radiative core (mass fraction of radiative core is greater than 0.4), respectively. In these regions, stars develop a radiative interior and gradually move to the near-horizontal Henyey track. The (4) grey shadow represents the region with stars that have a convective core and a radiative envelope. We denote this boundary as      f  rad   =  0.99   f_{\rm rad}=0.99   , as   Feiden [34]   did not provide stellar parameters suitable for stars that have such structures. The      f  rad   =  0.99   f_{\rm rad}=0.99    line is located slightly cooler than the Kraft Break (see Section   V.2.1  ) expected by   Beyer and White [11]  , because the definition of Kraft Break is based on the rotation rate of main sequence stars, while our     f  rad   f_{\rm rad}    point is before the MS entry for higher mass stars (Figure   13  ). 
+ 
+ 
+ In the fully convective regime, photometric variability stays stable, with only a mild decrease over the first       ∼  500   \sim 500    million years of the stellar life. In the small radiative core regime (radiative core fraction     0.01  &lt;   f  rad   &lt;  0.4   0.01&lt;f_{\rm rad}&lt;0.4   , following the definition from   Gregory et al. 44  ), the youngest isochrones show a modest enhancement in variability along the model-predicted radiative core development region, whereas this dependence becomes less evident for older stars approaching the main sequence. In substantial radiative core regime (    0.4  &lt;   f  rad   &lt;  0.99   0.4&lt;f_{\rm rad}&lt;0.99   , blue shadow in Figure   12  ), the variability of older stars is significantly lower than that of the younger stars. The regions with a convective core and a radiative envelope exhibit the lowest variability, with a possible contribution from stellar pulsations (see Section   V.2.1  ) rather than spots. 
+ 
+  
+  Figure 13:  Variability evolution across 5 Gyr from 0.2     M  ⊙   M_{\odot}    to 2.0     M  ⊙   M_{\odot}   . Only       &lt;  50   &lt;50    Myr are labeled by color, showing the radiative core mass fraction. Red stars denote the main sequence entry point of each mass track. Short dashes mark portions of the tracks where the variability is extrapolated beyond the sampled range in age and intrinsic color. 
+ 
+ 
+ Figure   13   shows the variability evolution for different stellar masses along the magnetic stellar evolution tracks of   Feiden [34]  . The variability along each mass track comes from the sampling on a Temperature-Age diagram along the mass track, after a 2-d interpolation of variability. Stars of less than     0.5  ​   M  ⊙    0.5\,M_{\odot}    show a shallow decline in variability, while stars between    0.5  0.5   –   1.3  1.3    M ⊙  exhibit large rates of variability decline during both the pre-MS and MS stage. The variability of stars with masses larger than     1.3  ​   M  ⊙    1.3M_{\odot}    decreases significantly during their pre-main stage, after which they remain at low variability and decreasing gently after they enter the main-sequence stage. These results could be shifted in mass and age (at       &lt;  30   &lt;30    Myr) due to uncertainties and biases in models induced by starspot coverage  [ 90 ,  131 ] . 
+ 
+ 
+  V.2.1  Variability near the transition at the Kraft Break 
+
+ 
+ The Kraft Break is originally defined as the rotation rate change near F5 (equivalent to       ∼   6500  ​  K    \sim 6500\,\rm K      Wang et al. 123  ) and       (    B  ​  P   −   R  ​  P    )   0   ≈  0.57   (BP-RP)_{0}\approx 0.57      Beyer and White 11  ), corresponding to a mass threshold at     1.2  ​   M  ⊙    1.2\,M_{\odot}     [ 56 ]  to     1.37  ​   M  ⊙    1.37\,M_{\odot}     [ 11 ]  for pre-main sequence stars.
+Stars cooler than the Kraft Break have an outer convective layer, thus having the ingredients necessary for an     α  −  Ω   \alpha-\Omega    dynamo. The ionized gas couples with the magnetic field, driving the stellar spin down as angular momentum is carried away by the stellar wind. On the hotter side of the Kraft Break, the outer convective layer is replaced by a radiative layer, which does not generate strong surface magnetic fields. 
+ 
+ 
+ The transition from strong to weak variability is consistent with the location of the Kraft Break for pre-main sequence stars (Figures   5   and   12  ). These results support the view that the magnetic evolution of large mass stars in pre-main sequence stage is driven by radiative core growth and dynamo transition. 
+ 
+ 
+ Stars more massive than       ∼   1.3  ​   M  ⊙     \sim 1.3\,M_{\odot}    initially lie in the cool, partially convective region of the HR diagram and have high variability. The partially convective structure potentially indicates that a dynamo is operating in the stellar interior because of an effective tachocline, similar to the main sequence stars that have the same structure. In tens of Myr, the rapid decrease in variability along these mass tracks in pre-main sequence is consistent with the decrease of magnetic field strength as the stars lose their convective layer  [ 66 ,  121 ] . When stars go through the transition, their convective layer disappears, yielding weak magnetic fields (fewer than     10  %   10\%    of OB stars have detectable fossil fields,   122 ,  45 , e.g., ). 
+ 
+ 
+ Despite their weak magnetic fields and lack of deep convective envelopes  [ 10 ,  115 ] , we still measure photometric variability of 0.003–0.005 with a scatter of    ∼  \sim    0.5 dex for hot stars.
+The range of       (    B  ​  P   −   R  ​  P    )   0   &lt;  0.75   (BP-RP)_{0}&lt;0.75    includes spectral types found among    β  \beta    Cephei, slowly pulsating B,    δ  \delta    Scuti, and    γ  \gamma    Doradus stars  [ 2 ] . Published pulsation amplitudes for these classes span roughly a millimagnitude or less to tens of millimagnitudes  [ 113 ,  1 ,  14 ,  62 ] . Pulsations can therefore contribute to the measured variability in this color range. 
+ 
+ 
+ 
+  V.2.2  Variability of Solar-like Stars 
+
+ 
+ Solar mass stars spin-up due to the gravitational contraction before arriving at the zero age main sequence, typically at an age of    ∼  \sim    30 Myr and long after their disks dissipate  [ 39 ,  13 ,  58 ] . The rotation period decreases from    ∼  \sim    10 days to    ∼  \sim    5 days during the contraction  [ 39 ,  40 ] . However,      R  ​  o   =    P  rot   /   τ  c     Ro=P_{\rm rot}/\tau_{\rm c}    depends on both spin-up and the evolving convective turnover time, whose effects can oppose each other. Rapid solar-mass rotators can be magnetically saturated near the zero-age main sequence, whereas slow or median branches can remain unsaturated  [ 39 ,  77 ] . 
+ 
+ 
+ A radiative core starts to grow at 3–10 Myr for solar-type stars. The radiative core corresponds to a new interface, presumably allowing the star to exhibit an interface (    α  ​  Ω   \alpha\Omega   -like) dynamo. As solar mass stars move from the fully convective region to the partially convective region in the HRD, the dipole-dominated magnetic field changes to a more complex field with higher order components  [ 44 ] . A higher variability region can be seen near the small radiative core region at the youngest age, and the variability decreases approaching the main sequence. As the Gaia variability reveals the long-term changing of stellar flux, the higher variability where the radiative core develops can potentially be explained by the transition of stellar dynamo.   Pérez Paolino et al. [90]   find that     f  spot   f_{\rm spot}    reaches a maximum near the radiative core forming region (although those     f  spot   f_{\rm spot}    have the risk of overestimation, caused by near-pole-on observation with near-pole spots), consistent with our high variability region. We suspect that this high variability may reflect changes in spot coverage or spatial distribution with an evolving large-scale magnetic field topology, in addition to be dominated by existing spots. In frequency terms, this hypothesis predicts additional low-frequency power from spot evolution beyond the signal at the stellar rotation period, but the Gaia DR3 variability used here does not retain the temporal information needed to test this prediction. Long-term time-resolved light curves are required to test this interpretation. 
+ 
+ 
+   Getman et al. [42]   found declining optical rotational-modulation amplitudes in 5–25 Myr solar-type stars and interpreted their X-ray–rotation relation as consistent with a saturated regime.
+A possible explanation is that stars have more distributed magnetic fields and spots (e.g., higher order components or uniformly distributed along the longitude direction) driven by the developing radiative core. However, the characteristic variability obtained via log-normal fitting obscures the potentially complex variability distribution of a population. 
+ 
+ 
+ In post-zero age main sequence (post-ZAMS), photometric variability decreases while the radiative core grows more slowly. A possible explanation is that there might be an increasing fraction of stars within specific color and mass range that enter the unsaturated regime over time. These stars would form an apparent lower variability clump, causing the characteristic variability to decrease. This explanation has tentative support in the distribution of variability around       (    B  ​  P   −   R  ​  P    )   0   ∼  1.0   (BP-RP)_{0}\sim 1.0    and near the ZAMS age of       log  ⁡  Age   /  yr   ∼     \log\rm Age/yr\sim    7.6 (see Figure   5   and the Appendix   B.2  ), which is qualitatively reminiscent of the separation between slow and fast rotators in young clusters  [ 6 ] . A robust test of this speculation would require rotation measurements. 
+ 
+ 
+ In the post-ZAMS, the magnetic braking dominates stellar rotation, and stars spin down with an asymptotic power law (Skumanich-like) decay.
+Along the     1  ​   M  ⊙    1\,M_{\odot}    track, the variability declines over 0.1–1 Gyr approximately as      σ  ∗   ∝   t   −  s     \sigma_{*}\propto t^{-s}   , with     s  ≃  0.5   s\simeq 0.5   , consistent with stellar spin-down. We assessed its sensitivity to the cluster-age uncertainties reported by   Hunt and Reffert [54] ,  Hunt and Reffert [55]  
+using two age distributions constructed from the published 16th, 50th, and 84th percentiles of      log  10   ⁡   (   t  /  yr   )    \log_{10}(t/\mathrm{yr})   . In each realization, we drew one age per cluster, reassigned its members to age bins, and repeated the fits with the instrumental-noise calibration held fixed. Fitting the amplitudes gives an exponent     s  =  0.49   s=0.49    for the catalogue median ages and median values of     s  =  0.39   s=0.39    and     s  =  0.38   s=0.38    for the two age distributions. The decline remains present in both tests. 
+ 
+ 
+ For a 1     M  ⊙   M_{\odot}    stellar track,
+a variability plateau is present roughly after 2 Gyr.
+The low photometric variability
+is close to the noise level in this range.
+For illustration, in the solar-color range     0.75  ≤    B  ​  P   −   R  ​  P    &lt;  1.0   0.75\leq BP-RP&lt;1.0    at low extinction, our calibrated instrumental scatter is      σ  inst  G   ≃   2.2  ×   10   −  3      \sigma_{\rm inst}^{G}\simeq 2.2\times 10^{-3}    at     G  =  10   G=10    and     7.3  ×   10   −  3     7.3\times 10^{-3}    at     G  =  16   G=16   . These values exceed the       ∼   10   −  4     \sim 10^{-4}   –    10   −  3    10^{-3}    percentile flux ranges seen in quiet solar-type examples  [ 8 ,  103 ] .
+Population fits can constrain variability below the per-observation noise, but require an accurate noise calibration. Therefore, we cannot clearly distinguish whether the variability plateau originates from the physical properties of the stars or is dominated by instrumental noise. 
+ 
+ 
+ 
+  V.2.3  Variability of Fully Convective Stars 
+
+ 
+ Fully convective stars have spectral types later than M3.5 (Figure   12  ), corresponding to stellar masses smaller than       ∼   0.35  ​   M  ⊙     \sim 0.35\,M_{\odot}    near the MS and smaller than       ∼   0.5  ​   M  ⊙     \sim 0.5\,M_{\odot}    in pre-MS (Figure   13  ). 
+ 
+ 
+ In our coolest color bins, the typical    G  G   -band variability
+declines from about 0.017 at 4 Myr to 0.012 at 400 Myr
+(Section   IV.4  ).
+Rotation and activity measurements in Praesepe show that many
+low-mass M dwarfs remain rapid rotators at ages of several hundred
+Myr  [ 30 ,  84 ] .
+The shallow decline in variability is consistent with most of the
+fully convective stars in our sample still rotating rapidly enough
+for their magnetic activity to remain saturated. 
+ 
+ 
+ The     0.5  ​   M  ⊙    0.5\,M_{\odot}    mass track starts in the fully convective region and forms a      f  rad   ∼  0.4   f_{\rm rad}\sim 0.4    radiative core after 50 Myr (see     2.42  &lt;    (    B  ​  P   −   R  ​  P    )   0   &lt;  2.61   2.42&lt;(BP-RP)_{0}&lt;2.61   , roughly M2.5 – M3, in Figure   13  ). This mass marks a transition in variability evolution in Figure   13  . Stars more massive than     0.5  ​   M  ⊙    0.5\,M_{\odot}    show a stronger decline in variability, while stars less massive than     0.5  ​   M  ⊙    0.5\,M_{\odot}    show only a modest decline in variability.   Donati et al. [28]   and   See et al. [107]   identify roughly     0.5  ​   M  ⊙    0.5\,M_{\odot}    as a transition point and find that lower mass stars possess 1–2 dex stronger poloidal component than toroidal component.   Gregory et al. [44]   showed for MS M-dwarfs, the transition from dominantly axisymmetric to non-axisymmetric occurs at     0.5  ​   M  ⊙    0.5\,M_{\odot}   .
+In Praesepe, stars near     0.5  ​   M  ⊙    0.5\,M_{\odot}    with measured rotation
+periods span both sides of the activity saturation threshold, while
+most lower-mass M dwarfs remain on the rapidly rotating side
+ [ 84 ] . The stronger decline in variability near
+    0.5  ​   M  ⊙    0.5\,M_{\odot}    than at lower masses may therefore reflect an
+increasing fraction of stars leaving the saturated regime as they
+spin down. Changes in large-scale magnetic field geometry may
+accompany this rotational evolution  [ 107 ] . 
+ 
+ 
+ 
+ 
+  V.3  Using spot variability to identify members of young clusters 
+
+ 
+ Diskless young stars were historically difficult to identify, often relying on spectroscopic follow-up of bright X-ray sources and color-magnitude diagrams  [ 127 ,  16 ,  75 , e.g.] . For star-forming regions and open clusters within 1 kpc, Gaia astrometry has mostly solved this membership problem  [ 133 ,  129 , see reviews by] . However, for more distant regions, including in the Magellanic Clouds and high-mass galactic star-forming regions like Carina, the population of young diskless stars is still challenging to discover. Stars with disks are identified by emission from warm dust or accreting gas, but those stars only trace the most recent few Myr of star formation. 
+ 
+ 
+ Our analysis demonstrates that some young (      &lt;  100   &lt;100    Myr) low-mass populations can be identified using their variability signal alone, independent of astrometry.
+In the BP-RP range 0.75–1.75 (approximately G2–K5,      T  eff   ≈  4000   T_{\rm eff}\approx 4000   –5500 K),      log  10   ⁡   (   σ  ∗  G   )    \log_{10}(\sigma_{*}^{G})    evolves by 0.9–1.2 dex between the youngest (     log  ⁡  Age   ≈  6.4   \log{\rm Age}\approx 6.4   –6.6) and oldest (     log  ⁡  Age   ≈  9.4   \log{\rm Age}\approx 9.4   –9.6) bins.
+In contrast, hot stars with BP-RP       &lt;  0.75   &lt;0.75    show evolution of only    ∼  \sim   0.1–0.4 dex over the same age range. Fully convective M dwarfs with BP-RP       &gt;  2.5   &gt;2.5    evolve by       ≲  0.2   \lesssim 0.2    dex for their first 100 Myr, when they are still in their pre-main sequence phase. 
+ 
+ 
+ A total statistical population and therefore descriptions of star formation histories could be recovered by first establishing the age distribution of those young stars through a set of variability measurements. Variability at each age includes a large scatter, so the ages could only be assessed for large samples. The number of K and early M stars could then be converted to a total stellar population or cluster mass using an initial mass function to recover the unseen population of hotter or cooler stars  [ 94 , see for example] . For individual stars, variability can also be used as an input for probability estimates of membership in open clusters. 
+ 
+ 
+ Modern deep monitoring surveys, including LSST and WFST, will provide sufficient data for variability-based membership identification of distant regions.   Bonito et al. [12]   discuss the power of LSST for measuring variability of young stars, especially those with disks and active accretion. Most previous surveys of variability and identification of young populations have focused on very young regions, identifying the large variability of the disk-hosting population  [ 114 ,  61 ,  110 , e.g.] . For instance,
+  Froebrich et al. [36]   monitored 1687 Gaia-selected members in 21 nearby (      &lt;  1   &lt;1    kpc) young clusters as part of the HOYS survey and found that the variability fraction from accretion and obscuration correlates with disk fraction. Identification of young stars and age dating may also be possible from stellar rotation periods  [ 77 ,  99 , e.g.] . 
+ 
+ 
+ Our relationship between variability and age provides a framework for extending these studies to also identify the diskless populations with variability alone, though this framework will be challenging to implement and subject to biases. Any application of the framework to other variability surveys would require adapting to different filters. Since chromospheric emission and accretion are both hotter than photospheres, bluer bands should be more sensitive to variability. 
+ 
+ 
+ As a complementary application, the Class II / diskless threshold from Section   IV.5   (     σ  ∗  G   ≳  0.0575   \sigma_{*}^{G}\gtrsim 0.0575    at     1.0  &lt;    (    B  ​  P   −   R  ​  P    )   0   &lt;  2.0   1.0&lt;(BP-RP)_{0}&lt;2.0   ) can guide a disk-candidate selection for LSST, with a calibration for different bands. LSST will discover far more young stars than current surveys  [ 12 ] , but with additional limitations from source confusion. Faint and distant LSST sources therefore lack reliable W3/W4 disk diagnostics.
+Optical light curves provide a complementary variability-based selection route, subject to sufficient temporal coverage and photometric precision, and an LSST threshold requires calibration for its bandpasses, cadence, and instrumental noise. In our comparison sample,
+about     16  %   16\%    of Class II sources fall below the cut. Optical variability in Class II stars can arise from cold and hot stellar spots and variable circumstellar obscuration, with their relative contributions depending on viewing geometry  [ 120 ,  119 ] . Variability from cool magnetic spots and hot accretion regions is generally expected to be stronger at shorter optical wavelength. About     8.72  %   8.72\%    of diskless stars exceed the      σ  ∗  G   ≈  0.0575   \sigma_{*}^{G}\approx 0.0575    threshold in     1.0  &lt;    (    B  ​  P   −   R  ​  P    )   0   &lt;  2.0   1.0&lt;(BP-RP)_{0}&lt;2.0   , mostly spot-active Class III sources. At the sample proportions used here, the selected candidates have a purity of about     10.38  %   10.38\%    (Section   IV.5  ). Despite this overlap, the threshold offers an initial pre-selection step before targeted infrared or spectroscopic follow-up, especially for populations that LSST can reach and WISE cannot. 
+ 
+ 
+ 
+ 
+  VI  Conclusions 
+
+ 
+ We used Gaia DR3 photometric scatter and a hierarchical model in variance space to separate instrumental noise from intrinsic stellar variability and characterize its dependence on color and adopted population age. The main conclusions are as follows. 
+ 
+ 
+ 
+  1.  
+ 
+ The variability evolution shows three broad mass-dependent patterns. Stars below approximately 0.5     M  ⊙   M_{\odot}    exhibit a weak decline, those between approximately 0.5 and 1.3     M  ⊙   M_{\odot}    show stronger declines during both pre-main-sequence and main-sequence evolution, and more massive stars decline rapidly during the pre-main sequence before remaining at low variability. These patterns are consistent with changes in stellar structure and magnetic properties. Differences in stellar spin-down may also contribute to the weaker decline in variability at lower masses. 
+  
+  2.  
+ 
+ A marked variability transition near       (  BP-RP  )   0   ≃  0.6   (\text{BP-RP})_{0}\simeq 0.6    is present in both pre-main-sequence and main-sequence populations. Its location is consistent with a pre-main-sequence photometric analogue of the Kraft Break and with changes in the outer convective envelope. 
+  
+  3.  
+ 
+ Hot stars exhibit low-amplitude photometric variability, with characteristic G-band relative-flux amplitudes of approximately 0.003–0.005. These amplitudes are consistent with a contribution from stellar pulsations. 
+  
+  4.  
+ 
+ Class II stars show systematically higher G-band variability than the diskless comparison sample. Within (    1  &lt;    (    B  ​  P   −   R  ​  P    )   0   &lt;  2   1&lt;(BP-RP)_{0}&lt;2   ), a threshold of (     σ  ∗  G   ≈  0.0575   \sigma_{*}^{G}\approx 0.0575   ) recovers 84% of the Class II sample and rejects 91.3% of the diskless comparison sample. The in-sample precision is approximately 10.4% at the selected sample proportions, making variability useful for candidate pre-selection with follow-up. 
+  
+  5.  
+ 
+ For approximately G2–M3 stars (    0.75  &lt;    (    B  ​  P   −   R  ​  P    )   0   &lt;  2.5   0.75&lt;(BP-RP)_{0}&lt;2.5   ), Gaia G-band variability declines with age, more weakly towards M3. The measured change is approximately 0.4–1.2 dex between the youngest and oldest bins, offering a variability-based tracer independent of astrometry, supporting photometric variability as a complementary indicator for selecting young diskless candidates and assessing the ages of stellar populations. 
+  
+ 
+ 
+ 
+ 
+  VII  Acknowledgements 
+
+ 
+ The authors are grateful to the referee for a thorough reading of the manuscript and for thoughtful suggestions that strengthened the analysis and helped clarify the presentation of the results.
+The authors thank Zhen Guo, Yang Huang, Yaguang Li, Yan Luo, and Huawei Zhang for discussion and help for the project.
+CZ and GJH are supported by National Natural Science Foundation of China (NSFC) general program 12573031. 
+ 
+ 
+ Some of the coding, figure improvement, and text phrasing for this work were assisted by ChatGPT, DeepSeek and GLM. The optimization of algorithms of statistical inference is assisted by Gemini.
+This work has made use of data from the European Space Agency (ESA) mission
+ Gaia  ( https://www.cosmos.esa.int/gaia ), processed by the  Gaia 
+Data Processing and Analysis Consortium (DPAC,
+ https://www.cosmos.esa.int/web/gaia/dpac/consortium ). Funding for the DPAC
+has been provided by national institutions, in particular the institutions
+participating in the  Gaia  Multilateral Agreement. This work has made use of data from The Semantic Scholar Open Data Platform  [ 63 ] . This research has made use of the SIMBAD database,
+operated at CDS, Strasbourg, France  [ 125 ] . This research has made use of the VizieR catalogue access tool, CDS,
+Strasbourg, France  [ 86 ] . The original description
+of the VizieR service was published in   Ochsenbein et al. [85]  . Some data processing was performed with the TOPCAT software  [ 116 ] . This work has made use of JAX  [ 15 ]  and NumPyro  [ 93 ] . 
+ 
+ 
+ 
+ References 
+
+ 
+  [1] 
+  C. Aerts, J. Christensen-Dalsgaard, and D. W. Kurtz   (2010) 
+ 
+  Asteroseismology .
+ 
+  Astronomy and Astrophysics Library ,   Springer Netherlands ,  Dordrecht .
+ 
+ External Links:   Link ,
+ Document  
+ 
+ Cited by:   §V.2.1  .
+  
+  [2] 
+  C. Aerts   (2021) 
+ 
+  Probing the interior physics of stars through asteroseismology .
+ 
+  Reviews of Modern Physics   93 ,  pp. 015001 .
+ 
+ External Links:   Link ,
+ Document  
+ 
+ Cited by:   §V.2.1  .
+  
+  [3] 
+  A. Araújo, C. Lima, F. Menezes, and A. Valio   (2025) 
+ 
+  Starspot Area Coverage: Correlation with Age and Spectral Type in FGK and M Stars .
+ 
+  The Astrophysical Journal   985 ,  pp. L28 .
+ 
+ External Links:   Link ,
+ Document  
+ 
+ Cited by:   §I  .
+  
+  [4] 
+  I. Baraffe, D. Homeier, F. Allard, and G. Chabrier   (2015) 
+ 
+  New evolutionary models for pre-main sequence and main sequence low-mass stars down to the hydrogen-burning limit .
+ 
+  A&amp;A   577 ,  pp. A42 .
+ 
+ External Links:   Document  
+ 
+ Cited by:   §II.1  .
+  
+  [5] 
+  M. G. Barber and A. W. Mann   (2023) 
+ 
+  Using the Gaia Excess Uncertainty as a Proxy for Stellar Variability and Age .
+ 
+  The Astrophysical Journal   953 ,  pp. 127 .
+ 
+ External Links:   Link ,
+ Document  
+ 
+ Cited by:   §I  .
+  
+  [6] 
+  S. A. Barnes   (2003) 
+ 
+  On the Rotational Evolution of Solar- and Late-Type Stars, Its Magnetic Origins, and the Possibility of Stellar Gyrochronology* .
+ 
+  The Astrophysical Journal   586  ( 1 ),  pp. 464 .
+ 
+ External Links:   Link ,
+ Document  
+ 
+ Cited by:   §V.2.2  .
+  
+  [7] 
+  G. Basri, L. M. Walkowicz, N. Batalha, R. L. Gilliland, J. Jenkins, W. J. Borucki, D. Koch, D. Caldwell, A. K. Dupree, D. W. Latham, G. W. Marcy, S. Meibom, and T. Brown   (2011) 
+ 
+  PHOTOMETRIC VARIABILITY IN  KEPLER  TARGET STARS. II. AN OVERVIEW OF AMPLITUDE, PERIODICITY, AND ROTATION IN FIRST QUARTER DATA .
+ 
+  The Astronomical Journal   141  ( 1 ),  pp. 20 .
+ 
+ External Links:   Link ,
+ Document  
+ 
+ Cited by:   §II.3  .
+  
+  [8] 
+  F. A. Bastien, K. G. Stassun, G. Basri, and J. Pepper   (2013) 
+ 
+  An observational correlation between stellar brightness variations and surface gravity .
+ 
+  Nature   500  ( 7463 ),  pp. 427–430 .
+ 
+ External Links:   Link ,
+ Document  
+ 
+ Cited by:   §II.3  ,
+  §V.2.2  .
+  
+  [9] 
+  C. P. M. Bell, E. E. Mamajek, and T. Naylor   (2015) 
+ 
+  A self-consistent, absolute isochronal age scale for young moving groups in the solar neighbourhood .
+ 
+  MNRAS   454  ( 1 ),  pp. 593–614 .
+ 
+ External Links:   Document ,
+ 1508.05955  
+ 
+ Cited by:   §II.1  ,
+  Table 1  .
+  
+  [10] 
+  S. V. Berdyugina   (2005) 
+ 
+  Starspots: A Key to the Stellar Dynamo .
+ 
+  Living Reviews in Solar Physics   2  ( 1 ),  pp. 1–62 .
+ 
+ External Links:   Link ,
+ Document  
+ 
+ Cited by:   §I  ,
+  §V.2.1  .
+  
+  [11] 
+  A. C. Beyer and R. J. White   (2024) 
+ 
+  The Kraft Break Sharply Divides Low-mass and Intermediate-mass Stars .
+ 
+  The Astrophysical Journal   973  ( 1 ),  pp. 28 .
+ 
+ External Links:   Link ,
+ Document  
+ 
+ Cited by:   §V.2.1  ,
+  §V.2  .
+  
+  [12] 
+  R. Bonito, L. Venuti, S. Ustamujic,  et al.    (2023) 
+ 
+  Young stellar objects, accretion disks, and their variability with rubin observatory LSST .
+ 
+  ApJS   265 ,  pp. 27 .
+ 
+ External Links:   Document ,
+ 2302.00897  
+ 
+ Cited by:   §V.3  ,
+  §V.3  .
+  
+  [13] 
+  J. Bouvier, S. P. Matt, S. Mohanty, A. Scholz, K. G. Stassun, and C. Zanni   (2014) 
+ 
+  Angular Momentum Evolution of Young Low-Mass Stars and Brown Dwarfs: Observations and Theory .
+ 
+ In  Protostars and Planets VI ,   H. Beuther, R. S. Klessen, C. P. Dullemond, and T. Henning (Eds.) ,
+ 
+  pp. 433–450 .
+ 
+ External Links:   Document ,
+ 1309.7851  
+ 
+ Cited by:   §I  ,
+  §V.2.2  .
+  
+  [14] 
+  D. M. Bowman and D. W. Kurtz   (2018) 
+ 
+  Characterizing the observational properties of δ Sct stars in the era of space photometry from the Kepler mission .
+ 
+  Monthly Notices of the Royal Astronomical Society   476 ,  pp. 3169–3184 .
+ 
+ External Links:   Link ,
+ Document  
+ 
+ Cited by:   §V.2.1  .
+  
+  [15] 
+  J. Bradbury, R. Frostig, P. Hawkins, M. J. Johnson, C. Leary, D. Maclaurin, G. Necula, A. Paszke, J. VanderPlas, S. Wanderman-Milne, and Q. Zhang   (2018) 
+ 
+  JAX: composable transformations of python+numpy programs .
+ 
+ External Links:   Link  
+ 
+ Cited by:   §VII  .
+  
+  [16] 
+  C. Briceno, L. W. Hartmann, J. R. Stauffer, M. Gagne, R. A. Stern, and J. Caillault   (1997) 
+ 
+  X-Rays Surveys and the Post-T Tauri Problem .
+ 
+  AJ   113 ,  pp. 740–752 .
+ 
+ External Links:   Document  
+ 
+ Cited by:   §V.3  .
+  
+  [17] 
+  M. K. Browning   (2008) 
+ 
+  Simulations of Dynamo Action in Fully Convective Stars .
+ 
+  ApJ   676  ( 2 ),  pp. 1262–1280 .
+ 
+ External Links:   Document ,
+ 0712.1603  
+ 
+ Cited by:   §I  .
+  
+  [18] 
+  G. Busso, C. Cacciari, M. Bellazzini, J. M. Carrasco, F. De Angeli, D. W. Evans, C. Fabricius, P. Montegriffo, E. Pancino, M. Rainer, and N. Sanna   (2022) 
+ 
+  Gaia dr3 documentation chapter 5: photometric data .
+ 
+ Note:  European Space Agency and Gaia Data Processing
+and Analysis Consortium 
+ 
+ External Links:   Link  
+ 
+ Cited by:   §II.2  .
+  
+  [19] 
+  L. Cao and M. H. Pinsonneault   (2022) 
+ 
+  Star-spots and magnetism: testing the activity paradigm in the pleiades and m67 .
+ 
+  Monthly Notices of the Royal Astronomical Society   517  ( 2 ),  pp. 2165–2189 .
+ 
+ External Links:   Document ,
+ Link ,
+ https://academic.oup.com/mnras/article-pdf/517/2/2165/46546206/stac2706.pdf  
+ 
+ Cited by:   Figure 11  ,
+  §V.1  .
+  
+  [20] 
+  J. M. Carrasco, D. W. Evans, P. Montegriffo, C. Jordi, F. van Leeuwen, M. Riello, H. Voss, F. De Angeli, G. Busso, C. Fabricius, C. Cacciari, M. Weiler, E. Pancino, A. G. A. Brown, G. Holland, P. Burgess, P. Osborne, G. Altavilla, M. Gebran, S. Ragaini, S. Galleti, G. Cocozza, S. Marinoni, M. Bellazzini, A. Bragaglia, L. Federici, and L. Balaguer-Núñez   (2016) 
+ 
+  Gaia Data Release 1. Principles of the photometric calibration of the G band .
+ 
+  A&amp;A   595 ,  pp. A7 .
+ 
+ External Links:   Document ,
+ 1611.02036  
+ 
+ Cited by:   Figure 2  ,
+  §III.1  .
+  
+  [21] 
+  G. Chabrier and M. Küker   (2006) 
+ 
+  Large-scale    α  \alpha   2̂-dynamo in low-mass stars and brown dwarfs .
+ 
+  A&amp;A   446  ( 3 ),  pp. 1027–1037 .
+ 
+ External Links:   Document ,
+ astro-ph/0510075  
+ 
+ Cited by:   §I  .
+  
+  [22] 
+  P. Charbonneau   (2014) 
+ 
+  Solar Dynamo Theory .
+ 
+  ARA&amp;A   52 ,  pp. 251–290 .
+ 
+ External Links:   Document  
+ 
+ Cited by:   §I  .
+  
+  [23] 
+  Z. R. Claytor, J. L. van Saders, L. Cao, M. H. Pinsonneault, J. Teske, and R. L. Beaton   (2024) 
+ 
+  TESS stellar rotation up to 80 days in the southern continuous viewing zone .
+ 
+  ApJ   962 ,  pp. 47 .
+ 
+ External Links:   Document ,
+ 2307.05664  
+ 
+ Cited by:   §III.3  .
+  
+  [24] 
+  A. M. Cody, J. Stauffer, A. Baglin, G. Micela, L. M. Rebull, E. Flaccomio, M. Morales-Calderón, S. Aigrain, J. Bouvier, L. A. Hillenbrand, R. Gutermuth, I. Song, N. Turner, S. H. P. Alencar, K. Zwintz, P. Plavchan, J. Carpenter, K. Findeisen, S. Carey, S. Terebey, L. Hartmann, N. Calvet, P. Teixeira, F. J. Vrba, S. Wolk, K. Covey, K. Poppenhaeger, H. M. Günther, J. Forbrich, B. Whitney, L. Affer, W. Herbst, J. Hora, D. Barrado, J. Holtzman, F. Marchis, K. Wood, M. M. Guimarães, J. Lillo Box, E. Gillen, A. McQuillan, C. Espaillat, L. Allen, P. D’Alessio, and F. Favata   (2014) 
+ 
+  CSI 2264: SIMULTANEOUS OPTICAL AND INFRARED LIGHT CURVES OF YOUNG DISK-BEARING STARS IN NGC 2264 WITH  CoRoT  and  SPITZER  —EVIDENCE FOR MULTIPLE ORIGINS OF VARIABILITY .
+ 
+  The Astronomical Journal   147  ( 4 ),  pp. 82 .
+ 
+ External Links:   Link ,
+ Document  
+ 
+ Cited by:   §IV.5  .
+  
+  [25] 
+  R. M. Cutri, E. L. Wright, T. Conrow, J. W. Fowler, P. R. M. Eisenhardt, C. Grillmair, J. D. Kirkpatrick, F. Masci, H. L. McCallon, S. L. Wheelock, S. Fajardo-Acosta, L. Yan, D. Benford, M. Harbut, T. Jarrett, S. Lake, D. Leisawitz, M. E. Ressler, S. A. Stanford, C.-W. Tsai, F. Liu, G. Helou, A. Mainzer, D. Gettngs, A. Gonzalez, D. Hoffman, K. A. Marsh, D. Padgett, M. F. Skrutskie, R. Beck, M. Papin, and M. Wittman   (2021) 
+ 
+  VizieR Online Data Catalog: AllWISE Data Release (Cutri+ 2013) .
+ 
+ Note:  VizieR On-line Data Catalog: II/328. Originally published in: IPAC/Caltech (2013) 
+ 
+ Cited by:   §II.1  .
+  
+  [26] 
+  D. A. Dickson-Vandervelde, E. C. Wilson, and J. H. Kastner   (2021) 
+ 
+  Gaia-based Isochronal, Kinematic, and Spatial Analysis of the ɛ Cha Association .
+ 
+  AJ   161  ( 2 ),  pp. 87 .
+ 
+ External Links:   Document ,
+ 2011.06621  
+ 
+ Cited by:   Table 1  .
+  
+  [27] 
+  J. Donati, J. Bouvier, S. H. Alencar, C. Hill, A. Carmona, C. P. Folsom, F. Ménard, S. G. Gregory, G. A. Hussain, K. Grankin, C. Moutou, L. Malo, M. Takami, G. J. Herczeg, and MaTYSSE Collaboration   (2018) 
+ 
+  The magnetic propeller accretion regime of lkca 15 .
+ 
+  Monthly Notices of the Royal Astronomical Society: Letters   483  ( 1 ),  pp. L1–L5 .
+ 
+ External Links:   Document ,
+ Link ,
+ https://academic.oup.com/mnrasl/article-pdf/483/1/L1/56977579/mnrasl_483_1_l1.pdf  
+ 
+ Cited by:   §I  .
+  
+  [28] 
+  J.-F. Donati, J. Morin, P. Petit, X. Delfosse, T. Forveille, M. Aurière, R. Cabanac, B. Dintrans, R. Fares, T. Gastine, M. M. Jardine, F. Lignières, F. Paletou, J. C. Ramirez Velez, and S. Théado   (2008) 
+ 
+  Large-scale magnetic topologies of early M dwarfs .
+ 
+  Monthly Notices of the Royal Astronomical Society   390 ,  pp. 545–560 .
+ 
+ External Links:   Link ,
+ Document  
+ 
+ Cited by:   §I  ,
+  §V.1  ,
+  §V.2.3  .
+  
+  [29] 
+  J.-F. Donati, L. Yu, C. Moutou, A. C. Cameron, L. Malo, K. Grankin, E. Hébrard, G. A. J. Hussain, A. A. Vidotto, S. H. P. Alencar, R. D. Haywood, J. Bouvier, P. Petit, M. Takami, G. J. Herczeg, S. G. Gregory, M. M. Jardine, J. Morin, and MaTYSSE Collaboration   (2017) 
+ 
+  The hot Jupiter of the magnetically active weak-line T Tauri star V830 Tau .
+ 
+  MNRAS   465  ( 3 ),  pp. 3343–3360 .
+ 
+ External Links:   Document ,
+ 1611.02055  
+ 
+ Cited by:   §I  .
+  
+  [30] 
+  S. T. Douglas, M. A. Agüeros, K. R. Covey, E. C. Bowsher, J. J. Bochanski, P. A. Cargile, A. Kraus, N. M. Law, J. J. Lemonias, H. G. Arce, D. F. Fierroz, and A. Kundert   (2014) 
+ 
+  The Factory and the Beehive. II. Activity and Rotation in Praesepe and the Hyades .
+ 
+  ApJ   795  ( 2 ),  pp. 161 .
+ 
+ External Links:   Document ,
+ 1409.7603  
+ 
+ Cited by:   §V.2.3  .
+  
+  [31] 
+  P. D’Alessio, L. Hartmann, N. Calvet, R. Franco-Hernández, W. J. Forrest, B. Sargent, E. Furlan, K. Uchida, J. D. Green, D. M. Watson, and et al.   (2005) 
+ 
+  The Truncated Disk of CoKu Tau/4 .
+ 
+  ApJ   621  ( 1 ),  pp. 461–472 .
+ 
+ External Links:   Document ,
+ astro-ph/0411522  
+ 
+ Cited by:   §IV.5  .
+  
+  [32] 
+  T. L. Esplin and K. L. Luhman   (2022) 
+ 
+  A Census of Stars and Disks in Corona Australis .
+ 
+  AJ   163  ( 2 ),  pp. 64 .
+ 
+ External Links:   Document ,
+ 2111.14903  
+ 
+ Cited by:   Table 1  ,
+  Table 1  .
+  
+  [33] 
+  M. Fang and G. J. Herczeg   (2025) 
+ 
+  A comprehensive Gaia spectroscopic study of stars in the Sco-Cen complex: star formation history and disk lifetime .
+ 
+  arXiv e-prints ,  pp. arXiv:2509.19693 .
+ 
+ External Links:   Document ,
+ 2509.19693  
+ 
+ Cited by:   §II.1  ,
+  Table 1  ,
+  §IV.2  .
+  
+  [34] 
+  G. A. Feiden   (2016) 
+ 
+  Magnetic Inhibition of Convection and the Fundamental Properties of Low-mass Stars. II. Fully Convective Main-sequence Stars .
+ 
+  A&amp;A   593 ,  pp. A99 .
+ 
+ External Links:   Document  
+ 
+ Cited by:   §II.1  ,
+  Figure 12  ,
+  §V.2  ,
+  §V.2  .
+  
+  [35] 
+  A. D. Feinstein, B. T. Montet, M. Ansdell, B. Nord, J. L. Bean, M. N. Günther, M. A. Gully-Santiago, and J. E. Schlieder   (2020) 
+ 
+  Flare statistics for young stars from a convolutional neural network analysis of TESS data .
+ 
+  AJ   160 ,  pp. 219 .
+ 
+ External Links:   Document ,
+ 2005.07710  
+ 
+ Cited by:   §III.4  .
+  
+  [36] 
+  D. Froebrich, A. Scholz, J. Campbell-White, S. Vanaverbeke, C. Herbert, J. Eislöffel, T. Urtly, T. P. Long, I. L. Walton, K. Wiersema, N. J. Quinn, T. Rodda, J. González-Carballo, M. Morales Aimar, R. Castillo García, F. C. Soldán Alfaro, F. García de la Cuesta, D. Licchelli, A. Escartin Perez, J. L. Salto González, M. Deldem, S. R. L. Futcher, T. Nelson, S. Dvorak, D. Moździerski, K. Kotysz, P. Mikołajczyk, G. Fleming, M. Phillips, T. Vale, Y. Öğmen, F. Dubois, S. M. Rolfe, D. A. Campbell, H. Eggenstein, F. Hambsch, M. A. Heald, P. Lewin, A. C. Rose, G. Stone, M. V. Crow, S. F. Dawes, D. OKeeffe, A. Popowicz, K. Bernacki, A. Malcher, S. Lasota, J. Fiolka, A. Dustor, A. Vajpayee, P. Devine, M. Kolb, J. Marquette, G. L. Ruppel, D. R. Crowson, C. M. da Silva, M. Michaud, A. L. Patel, M. D. Dickers, L. Dover, I. I. Grozdanova, J. S. Urquhart, and C. J. R. Lynch   (2024) 
+ 
+  A survey for variable young stars with small telescopes - VIII. Properties of 1687 Gaia selected members in 21 nearby clusters .
+ 
+  MNRAS   529  ( 2 ),  pp. 1283–1298 .
+ 
+ External Links:   Document ,
+ 2401.16883  
+ 
+ Cited by:   §V.3  .
+  
+  [37] 
+  Gaia Collaboration, T. Prusti, J. H. J. de Bruijne, A. G. A. Brown, A. Vallenari, C. Babusiaux, C. A. L. Bailer-Jones, U. Bastian, M. Biermann, D. W. Evans, L. Eyer, F. Jansen, C. Jordi, S. A. Klioner, U. Lammers, L. Lindegren, X. Luri, F. Mignard, D. J. Milligan, C. Panem, V. Poinsignon, D. Pourbaix, S. Randich, G. Sarri, P. Sartoretti, H. I. Siddiqui, C. Soubiran, V. Valette, F. van Leeuwen, N. A. Walton, C. Aerts, F. Arenou, M. Cropper, R. Drimmel, E. Høg, D. Katz, M. G. Lattanzi, W. O’Mullane, E. K. Grebel, A. D. Holland, C. Huc, X. Passot, L. Bramante, C. Cacciari, J. Castañeda, L. Chaoul, N. Cheek, F. De Angeli, C. Fabricius, R. Guerra, J. Hernández, A. Jean-Antoine-Piccolo, E. Masana, R. Messineo, N. Mowlavi, K. Nienartowicz, D. Ordóñez-Blanco, P. Panuzzo, J. Portell, P. J. Richards, M. Riello, G. M. Seabroke, P. Tanga, F. Thévenin, J. Torra, S. G. Els, G. Gracia-Abril, G. Comoretto, M. Garcia-Reinaldos, T. Lock, E. Mercier, M. Altmann, R. Andrae, T. L. Astraatmadja, I. Bellas-Velidis, K. Benson, J. Berthier, R. Blomme, G. Busso, B. Carry, A. Cellino, G. Clementini, S. Cowell, O. Creevey, J. Cuypers, M. Davidson, J. De Ridder, A. de Torres, L. Delchambre, A. Dell’Oro, C. Ducourant, Y. Frémat, M. García-Torres, E. Gosset, J.-L. Halbwachs, N. C. Hambly, D. L. Harrison, M. Hauser, D. Hestroffer, S. T. Hodgkin, H. E. Huckle, A. Hutton, G. Jasniewicz, S. Jordan, M. Kontizas, A. J. Korn, A. C. Lanzafame, M. Manteiga, A. Moitinho, K. Muinonen, J. Osinde, E. Pancino, T. Pauwels, J.-M. Petit, A. Recio-Blanco, A. C. Robin, L. M. Sarro, C. Siopis, M. Smith, K. W. Smith, A. Sozzetti, W. Thuillot, W. van Reeven, Y. Viala, U. Abbas, A. Abreu Aramburu, S. Accart, J. J. Aguado, P. M. Allan, W. Allasia, G. Altavilla, M. A. Álvarez, J. Alves, R. I. Anderson, A. H. Andrei, E. Anglada Varela, E. Antiche, T. Antoja, S. Antón, B. Arcay, A. Atzei, L. Ayache, N. Bach, S. G. Baker, L. Balaguer-Núñez, C. Barache, C. Barata, A. Barbier, F. Barblan, M. Baroni, D. Barrado y Navascués, M. Barros, M. A. Barstow, U. Becciani, M. Bellazzini, G. Bellei, A. Bello García, V. Belokurov, P. Bendjoya, A. Berihuete, L. Bianchi, O. Bienaymé, F. Billebaud, N. Blagorodnova, S. Blanco-Cuaresma, T. Boch, A. Bombrun, R. Borrachero, S. Bouquillon, G. Bourda, H. Bouy, A. Bragaglia, M. A. Breddels, N. Brouillet, T. Brüsemeister, B. Bucciarelli, F. Budnik, P. Burgess, R. Burgon, A. Burlacu, D. Busonero, R. Buzzi, E. Caffau, J. Cambras, H. Campbell, R. Cancelliere, T. Cantat-Gaudin, T. Carlucci, J. M. Carrasco, M. Castellani, P. Charlot, J. Charnas, P. Charvet, F. Chassat, A. Chiavassa, M. Clotet, G. Cocozza, R. S. Collins, P. Collins, and G. Costigan   (2016) 
+ 
+  The Gaia mission .
+ 
+  A&amp;A   595 ,  pp. A1 .
+ 
+ External Links:   Document ,
+ 1609.04153  
+ 
+ Cited by:   §II.2  .
+  
+  [38] 
+  Gaia Collaboration, A. Vallenari, A. G. A. Brown, T. Prusti, J. H. J. de Bruijne, F. Arenou, C. Babusiaux, M. Biermann, O. L. Creevey, C. Ducourant, D. W. Evans, L. Eyer, R. Guerra, A. Hutton, C. Jordi, S. A. Klioner, U. L. Lammers, L. Lindegren, X. Luri, F. Mignard, C. Panem, D. Pourbaix, S. Randich, P. Sartoretti, C. Soubiran, P. Tanga, N. A. Walton, C. A. L. Bailer-Jones, U. Bastian, R. Drimmel, F. Jansen, D. Katz, M. G. Lattanzi, F. van Leeuwen, J. Bakker, C. Cacciari, J. Castañeda, F. De Angeli, C. Fabricius, M. Fouesneau, Y. Frémat, L. Galluccio, A. Guerrier, U. Heiter, E. Masana, R. Messineo, N. Mowlavi, C. Nicolas, K. Nienartowicz, F. Pailler, P. Panuzzo, F. Riclet, W. Roux, G. M. Seabroke, R. Sordo, F. Thévenin, G. Gracia-Abril, J. Portell, D. Teyssier, M. Altmann, R. Andrae, M. Audard, I. Bellas-Velidis, K. Benson, J. Berthier, R. Blomme, P. W. Burgess, D. Busonero, G. Busso, H. Cánovas, B. Carry, A. Cellino, N. Cheek, G. Clementini, Y. Damerdji, M. Davidson, P. de Teodoro, M. Nuñez Campos, L. Delchambre, A. Dell’Oro, P. Esquej, J. Fernández-Hernández, E. Fraile, D. Garabato, P. García-Lario, E. Gosset, R. Haigron, J.-L. Halbwachs, N. C. Hambly, D. L. Harrison, J. Hernández, D. Hestroffer, S. T. Hodgkin, B. Holl, K. Janßen, G. Jevardat de Fombelle, S. Jordan, A. Krone-Martins, A. C. Lanzafame, W. Löffler, O. Marchal, P. M. Marrese, A. Moitinho, K. Muinonen, P. Osborne, E. Pancino, T. Pauwels, A. Recio-Blanco, C. Reylé, M. Riello, L. Rimoldini, T. Roegiers, J. Rybizki, L. M. Sarro, C. Siopis, M. Smith, A. Sozzetti, E. Utrilla, M. van Leeuwen, U. Abbas, P. Ábrahám, A. Abreu Aramburu, C. Aerts, J. J. Aguado, M. Ajaj, F. Aldea-Montero, G. Altavilla, M. A. Álvarez, J. Alves, F. Anders, R. I. Anderson, E. Anglada Varela, T. Antoja, D. Baines, S. G. Baker, L. Balaguer-Núñez, E. Balbinot, Z. Balog, C. Barache, D. Barbato, M. Barros, M. A. Barstow, S. Bartolomé, J.-L. Bassilana, N. Bauchet, U. Becciani, M. Bellazzini, A. Berihuete, M. Bernet, S. Bertone, L. Bianchi, A. Binnenfeld, S. Blanco-Cuaresma, A. Blazere, T. Boch, A. Bombrun, D. Bossini, S. Bouquillon, A. Bragaglia, L. Bramante, E. Breedt, A. Bressan, N. Brouillet, E. Brugaletta, B. Bucciarelli, A. Burlacu, A. G. Butkevich, R. Buzzi, E. Caffau, R. Cancelliere, T. Cantat-Gaudin, R. Carballo, T. Carlucci, M. I. Carnerero, J. M. Carrasco, L. Casamiquela, M. Castellani, A. Castro-Ginard, L. Chaoul, P. Charlot, L. Chemin, V. Chiaramida, A. Chiavassa, N. Chornay, G. Comoretto, G. Contursi, W. J. Cooper, T. Cornez, S. Cowell, F. Crifo, M. Cropper, M. Crosta, C. Crowley, C. Dafonte, A. Dapergolas, M. David, P. David, P. de Laverny, F. De Luise, and R. De March   (2023) 
+ 
+  Gaia Data Release 3. Summary of the content and survey properties .
+ 
+  A&amp;A   674 ,  pp. A1 .
+ 
+ External Links:   Document ,
+ 2208.00211  
+ 
+ Cited by:   §II.1  ,
+  §II.2  .
+  
+  [39] 
+  F. Gallet and J. Bouvier   (2013) 
+ 
+  Improved angular momentum evolution model for solar-like stars .
+ 
+  A&amp;A   556 ,  pp. A36 .
+ 
+ External Links:   Document ,
+ 1306.2130  
+ 
+ Cited by:   §I  ,
+  §V.2.2  .
+  
+  [40] 
+  F. Gallet and J. Bouvier   (2015) 
+ 
+  Improved angular momentum evolution model for solar-like stars. II. Exploring the mass dependence .
+ 
+  A&amp;A   577 ,  pp. A98 .
+ 
+ External Links:   Link  
+ 
+ Cited by:   §I  ,
+  §V.2.2  .
+  
+  [41] 
+  P. A. B. Galli, H. Bouy, J. Olivares, N. Miret-Roig, L. M. Sarro, D. Barrado, A. Berihuete, E. Bertin, and J.-C. Cuillandre   (2021) 
+ 
+  Chamaeleon DANCe. Revisiting the stellar populations of Chamaeleon I and Chamaeleon II with Gaia-DR2 data .
+ 
+  A&amp;A   646 ,  pp. A46 .
+ 
+ External Links:   Document ,
+ 2012.00329  
+ 
+ Cited by:   §II.1  ,
+  Table 1  ,
+  Table 1  .
+  
+  [42] 
+  K. V. Getman, E. D. Feigelson, and G. P. Garmire   (2023) 
+ 
+  Magnetic Activity–Rotation–Age–Mass Relations in Late-pre-main-sequence Stars .
+ 
+  ApJ   952 ,  pp. 63 .
+ 
+ External Links:   Document  
+ 
+ Cited by:   §V.2.2  .
+  
+  [43] 
+  K. N. Grankin, J. Bouvier, W. Herbst, and S. Yu. Melnikov   (2008) 
+ 
+  Results of the rotor-program. ii. the long-term photometric variability of weak-line t tauri stars .
+ 
+  A&amp;A   479 ,  pp. 827–843 .
+ 
+ External Links:   Document  
+ 
+ Cited by:   §III.3  .
+  
+  [44] 
+  S. G. Gregory, J.-F. Donati, J. Morin, G. A. J. Hussain, N. J. Mayne, L. A. Hillenbrand, and M. Jardine   (2012) 
+ 
+  Can We Predict the Global Magnetic Topology of a Pre-main-sequence Star from Its Position in the Hertzsprung-Russell Diagram? .
+ 
+  The Astrophysical Journal   755 ,  pp. 97 .
+ 
+ External Links:   Link ,
+ Document  
+ 
+ Cited by:   §V.1  ,
+  §V.2.2  ,
+  §V.2.3  ,
+  §V.2  ,
+  §V.2  .
+  
+  [45] 
+  J. H. Grunhut, G. A. Wade, C. Neiner, M. E. Oksala, V. Petit, E. Alecian, D. A. Bohlender, J.-C. Bouret, H. F. Henrichs, G. A. J. Hussain, O. Kochukhov, and the MiMeS Collaboration   (2017) 
+ 
+  The MiMeS survey of Magnetism in Massive Stars: magnetic analysis of the O-type stars .
+ 
+  Monthly Notices of the Royal Astronomical Society   465  ( 2 ),  pp. 2432–2470 .
+ 
+ External Links:   Link ,
+ Document  
+ 
+ Cited by:   §V.2.1  .
+  
+  [46] 
+  J. A. Guidry, Z. P. Vanderbosch, J. J. Hermes, B. N. Barlow, I. D. Lopez, T. M. Boudreaux, K. A. Corcoran, K. J. Bell, M. H. Montgomery, T. M. Heintz, B. G. Castanheira, J. S. Reding, B. H. Dunlap, D. E. Winget, K. I. Winget, and J. W. Kuehne   (2021) 
+ 
+  I Spy Transits and Pulsations: Empirical Variability in White Dwarfs Using Gaia and the Zwicky Transient Facility .
+ 
+  The Astrophysical Journal   912  ( 2 ),  pp. 125 .
+ 
+ External Links:   Link ,
+ Document  
+ 
+ Cited by:   §II.2  .
+  
+  [47] 
+  M. A. Gully-Santiago, G. J. Herczeg, I. Czekala, G. Somers, K. Grankin, K. R. Covey, J. F. Donati, S. H. P. Alencar, G. A. J. Hussain, B. J. Shappee, G. N. Mace, J. Lee, T. W.-S. Holoien, J. Jose, and C. Liu   (2017) 
+ 
+  Placing the Spotted T Tauri Star LkCa 4 on an HR Diagram .
+ 
+  The Astrophysical Journal   836 ,  pp. 200 .
+ 
+ External Links:   Link ,
+ Document  
+ 
+ Cited by:   §V.1  .
+  
+  [48] 
+  Z. Guo, M. Gully-Santiago, and G. J. Herczeg   (2018) 
+ 
+  The Effect of Spots on the Luminosity Spread of the Pleiades .
+ 
+  The Astrophysical Journal   868 ,  pp. 143 .
+ 
+ External Links:   Link ,
+ Document  
+ 
+ Cited by:   §V.1  .
+  
+  [49] 
+  L. Hartmann, G. Herczeg, and N. Calvet   (2016) 
+ 
+  Accretion onto Pre-Main-Sequence Stars .
+ 
+  Annual Review of Astronomy and Astrophysics   54  ( 1 ),  pp. 135–180 .
+ 
+ External Links:   Link ,
+ Document  
+ 
+ Cited by:   §IV.5  .
+  
+  [50] 
+  S. L. Hawley, J. R. A. Davenport, A. F. Kowalski, J. P. Wisniewski, L. Hebb, R. Deitrick, and E. J. Hilton   (2014) 
+ 
+  Kepler flares I. active and inactive M dwarfs .
+ 
+  ApJ   797 ,  pp. 121 .
+ 
+ External Links:   Document ,
+ 1410.7779  
+ 
+ Cited by:   §III.4  .
+  
+  [51] 
+  T. J. Henry and W. Jao   (2024) 
+ 
+  The Character of M Dwarfs .
+ 
+  ARA&amp;A .
+ 
+ External Links:   Link ,
+ Document  
+ 
+ Cited by:   §I  .
+  
+  [52] 
+  W. Herbst, D. K. Herbst, E. J. Grossman, and D. Weinstein   (1994) 
+ 
+  Catalogue of UBVRI Photometry of T Tauri Stars and Analysis of the Causes of Their Variability .
+ 
+  AJ   108 ,  pp. 1906 .
+ 
+ External Links:   Document  
+ 
+ Cited by:   §IV.5  .
+  
+  [53] 
+  G. J. Herczeg, M. A. Kuhn, X. Zhou, J. Hatchell, C. F. Manara, D. Johnstone, M. Dunham, A. Bhardwaj, J. Jose, and Z. Yuan   (2019) 
+ 
+  An Initial Overview of the Extent and Structure of Recent Star Formation within the Serpens Molecular Cloud Using Gaia Data Release 2 .
+ 
+  ApJ   878  ( 2 ),  pp. 111 .
+ 
+ External Links:   Document ,
+ 1904.04085  
+ 
+ Cited by:   Table 1  .
+  
+  [54] 
+  E. L. Hunt and S. Reffert   (2023) 
+ 
+  Improving the open cluster census. II. An all-sky cluster catalogue with Gaia DR3 .
+ 
+  A&amp;A   673 ,  pp. A114 .
+ 
+ External Links:   Document ,
+ 2303.13424  
+ 
+ Cited by:   §II.1  ,
+  §V.2.2  .
+  
+  [55] 
+  E. L. Hunt and S. Reffert   (2024) 
+ 
+  Improving the open cluster census. III. Using cluster masses, radii, and dynamics to create a cleaned open cluster catalogue .
+ 
+  A&amp;A   686 ,  pp. A42 .
+ 
+ External Links:   Document ,
+ 2403.05143  
+ 
+ Cited by:   §II.1  ,
+  §II.1  ,
+  §IV.4  ,
+  §V.2.2  .
+  
+  [56] 
+  I. Iben   (1967) 
+ 
+  Stellar Evolution. VII. The Evolution of a 2.25 M_{sun} Star from the Main Sequence to the Helium-Burning Phase .
+ 
+  ApJ   147 ,  pp. 650 .
+ 
+ External Links:   Document  
+ 
+ Cited by:   §V.2.1  .
+  
+  [57] 
+  K. Ikuta, K. Namekata, Y. Notsu, H. Maehara, S. Okamoto, S. Honda, D. Nogami, and K. Shibata   (2023) 
+ 
+  Starspot Mapping with Adaptive Parallel Tempering. II. Application to TESS Data for M-dwarf Flare Stars AU Microscopii, YZ Canis Minoris, and EV Lacertae .
+ 
+  The Astrophysical Journal   948 ,  pp. 64 .
+ 
+ External Links:   Link ,
+ Document  
+ 
+ Cited by:   §V.1  .
+  
+  [58] 
+  E. Ișık, J. L. van Saders, A. Reiners, and T. S. Metcalfe   (2023) 
+ 
+  Scaling and Evolution of Stellar Magnetic Activity .
+ 
+  Space Science Reviews   219 ,  pp. 70 .
+ 
+ External Links:   Link ,
+ Document  
+ 
+ Cited by:   §I  ,
+  §V.2.2  .
+  
+  [59] 
+  R. J. Jackson and R. D. Jeffries   (2013) 
+ 
+  On the relationship between the size and surface coverage of starspots on magnetically active low-mass stars .
+ 
+  Monthly Notices of the Royal Astronomical Society   431 ,  pp. 1883–1890 .
+ 
+ External Links:   Link ,
+ Document  
+ 
+ Cited by:   §V.1  .
+  
+  [60] 
+  R. D. Jeffries, R. J. Jackson, N. J. Wright, G. Weaver, G. Gilmore, S. Randich, A. Bragaglia, A. J. Korn, R. Smiljanic, K. Biazzo, A. R. Casey, A. Frasca, A. Gonneau, G. Guiglion, L. Morbidelli, L. Prisinzano, G. G. Sacco, G. Tautvaišienė, C. C. Worley, and S. Zaggia   (2023) 
+ 
+  The Gaia-ESO Survey: empirical estimates of stellar ages from lithium equivalent widths (eagles) .
+ 
+  Monthly Notices of the Royal Astronomical Society   523  ( 1 ),  pp. 802–824 .
+ 
+ External Links:   Link ,
+ Document  
+ 
+ Cited by:   §II.1  .
+  
+  [61] 
+  S. D. Jiang and L. A. Hillenbrand   (2024) 
+ 
+  The Emerging Stellar Complex in Mon R2: Membership and Optical Variability Classification .
+ 
+  AJ   167 ,  pp. 221 .
+ 
+ External Links:   Document  
+ 
+ Cited by:   §V.3  .
+  
+  [62] 
+  A. B. Kaye, G. Handler, K. Krisciunas, E. Poretti, and F. M. Zerbi   (1999) 
+ 
+  Gamma Doradus Stars: Defining a New Class of Pulsating Variables .
+ 
+  Publications of the Astronomical Society of the Pacific   111 ,  pp. 840–844 .
+ 
+ External Links:   Link ,
+ Document  
+ 
+ Cited by:   §V.2.1  .
+  
+  [63] 
+  R. M. Kinney, C. Anastasiades, R. Authur, I. Beltagy, J. Bragg, A. Buraczynski, I. Cachola, S. Candra, Y. Chandrasekhar, A. Cohan, M. Crawford, D. Downey, J. Dunkelberger, O. Etzioni, R. Evans, S. Feldman, J. Gorney, D. W. Graham, F.Q. Hu, R. Huff, D. King, S. Kohlmeier, B. Kuehl, M. Langan, D. Lin, H. Liu, K. Lo, J. Lochner, K. MacMillan, T. C. Murray, C. Newell, S. Rao, S. Rohatgi, P. Sayre, S. Z. Shen, A. Singh, L. Soldaini, S. Subramanian, A. Tanaka, A. D. Wade, L. M. Wagner, L. L. Wang, C. Wilhelm, C. Wu, J. Yang, A. Zamarron, M. van Zuylen, and D. S. Weld   (2023) 
+ 
+  The semantic scholar open data platform .
+ 
+  ArXiv   abs/2301.10140 .
+ 
+ External Links:   Link  
+ 
+ Cited by:   §VII  .
+  
+  [64] 
+  M. Kounkel, K. Covey, G. Suárez, C. Román-Zúñiga, J. Hernandez, K. Stassun, K. O. Jaehnig, E. D. Feigelson, K. Peña Ramírez, A. Roman-Lopes, N. Da Rio, G. S. Stringfellow, J. S. Kim, J. Borissova, J. G. Fernández-Trincado, A. Burgasser, D. A. García-Hernández, O. Zamora, K. Pan, and C. Nitschelm   (2018) 
+ 
+  The APOGEE-2 Survey of the Orion Star-forming Complex. II. Six-dimensional Structure .
+ 
+  AJ   156  ( 3 ),  pp. 84 .
+ 
+ External Links:   Document ,
+ 1805.04649  
+ 
+ Cited by:   Table 1  ,
+  Table 1  .
+  
+  [65] 
+  K. Kubiak, K. Mužić, I. Sousa, V. Almendros-Abad, R. Köhler, and A. Scholz   (2021) 
+ 
+  New low-mass members of Chamaeleon I and ϵ Cha .
+ 
+  Astronomy and Astrophysics   650 ,  pp. A48 .
+ 
+ External Links:   Link ,
+ Document  
+ 
+ Cited by:   Table 1  .
+  
+  [66] 
+  A. Lavail, O. Kochukhov, G. a. J. Hussain, E. Alecian, G. J. Herczeg, and C. Johns-Krull   (2017) 
+ 
+  Magnetic fields of intermediate mass T Tauri stars .
+ 
+  A&amp;A   608 ,  pp. A77 .
+ 
+ External Links:   Link  
+ 
+ Cited by:   §V.2.1  .
+  
+  [67] 
+  R. Luger, D. Foreman-Mackey, C. Hedges, and D. W. Hogg   (2021) 
+ 
+  Mapping Stellar Surfaces. I. Degeneracies in the Rotational Light-curve Problem .
+ 
+  AJ   162  ( 3 ),  pp. 123 .
+ 
+ External Links:   Document ,
+ 2102.00007  
+ 
+ Cited by:   §V.1  .
+  
+  [68] 
+  R. Luger, D. Foreman-Mackey, and C. Hedges   (2021) 
+ 
+  Mapping Stellar Surfaces. II. An Interpretable Gaussian Process Model for Light Curves .
+ 
+  The Astronomical Journal   162 ,  pp. 124 .
+ 
+ External Links:   Link ,
+ Document  
+ 
+ Cited by:   §V.1  .
+  
+  [69] 
+  K. L. Luhman, T. L. Esplin, and N. P. Loutrel   (2016) 
+ 
+  A Census of Young Stars and Brown Dwarfs in IC 348 and NGC 1333 .
+ 
+  ApJ   827  ( 1 ),  pp. 52 .
+ 
+ External Links:   Document ,
+ 1605.08907  
+ 
+ Cited by:   Table 1  ,
+  Table 1  .
+  
+  [70] 
+  K. L. Luhman   (2022) 
+ 
+  A Census of the Stellar Populations in the Sco-Cen Complex .
+ 
+  AJ   163  ( 1 ),  pp. 24 .
+ 
+ External Links:   Document ,
+ 2111.13946  
+ 
+ Cited by:   Table 1  ,
+  Table 1  ,
+  §IV.2  .
+  
+  [71] 
+  K. L. Luhman   (2023) 
+ 
+  A Census of the Taurus Star-forming Region and Neighboring Associations with Gaia .
+ 
+  AJ   165  ( 2 ),  pp. 37 .
+ 
+ External Links:   Document ,
+ 2211.09785  
+ 
+ Cited by:   Table 1  ,
+  Table 1  .
+  
+  [72] 
+  K. L. Luhman   (2023) 
+ 
+  A Census of the TW Hya Association with Gaia .
+ 
+  The Astronomical Journal   165 ,  pp. 269 .
+ 
+ External Links:   Link ,
+ Document  
+ 
+ Cited by:   §II.1  ,
+  Table 1  ,
+  Table 1  .
+  
+  [73] 
+  K. L. Luhman   (2024) 
+ 
+  A Census of the    β  \beta    Pic Moving Group and Other Nearby Associations with Gaia .
+ 
+  AJ   168  ( 4 ),  pp. 159 .
+ 
+ External Links:   Document ,
+ 2409.06092  
+ 
+ Cited by:   §II.1  ,
+  Table 1  ,
+  Table 1  .
+  
+  [74] 
+  J. Maíz Apellániz, G. Holgado, M. Pantaleoni González, and J. A. Caballero   (2023) 
+ 
+  Stellar variability in Gaia DR3. I. Three-band photometric dispersions for 145 million sources .
+ 
+  A&amp;A   677 ,  pp. A137 .
+ 
+ External Links:   Document ,
+ 2304.14249  
+ 
+ Cited by:   §II.2  ,
+  §II.2  ,
+  Figure 2  ,
+  §III.1  ,
+  §III.1  .
+  
+  [75] 
+  E. E. Mamajek, M. R. Meyer, and J. Liebert   (2002) 
+ 
+  Post-T Tauri Stars in the Nearest OB Association .
+ 
+  AJ   124  ( 3 ),  pp. 1670–1694 .
+ 
+ External Links:   Document ,
+ astro-ph/0205417  
+ 
+ Cited by:   §V.3  .
+  
+  [76] 
+  C. F. Manara, M. Ansdell, G. P. Rosotti, A. M. Hughes, P. J. Armitage, G. Lodato, and J. P. Williams   (2023) 
+ 
+  Demographics of Young Stars and their Protoplanetary Disks: Lessons Learned on Disk Evolution and its Connection to Planet Formation .
+ 
+ In  Protostars and Planets VII ,   S. Inutsuka, Y. Aikawa, T. Muto, K. Tomida, and M. Tamura (Eds.) ,
+ 
+  Astronomical Society of the Pacific Conference Series , Vol.  534 ,  pp. 539 .
+ 
+ External Links:   Document ,
+ 2203.09930  
+ 
+ Cited by:   §II.1  ,
+  Figure 9  ,
+  §IV.5  ,
+  §IV.5  ,
+  §IV.5  .
+  
+  [77] 
+  S. P. Matt, A. S. Brun, I. Baraffe, J. Bouvier, and G. Chabrier   (2015) 
+ 
+  The Mass-dependence of Angular Momentum Evolution in Sun-like Stars .
+ 
+  ApJ   799  ( 2 ),  pp. L23 .
+ 
+ External Links:   Document ,
+ 1412.4786  
+ 
+ Cited by:   §V.2.2  ,
+  §V.3  .
+  
+  [78] 
+  J. Morin, J. F. Donati, P. Petit, X. Delfosse, T. Forveille, and M. M. Jardine   (2010) 
+ 
+  Large-scale magnetic topologies of late M dwarfs .
+ 
+  Monthly Notices of the Royal Astronomical Society   407  ( 4 ),  pp. 2269–2286 .
+ 
+ External Links:   Link ,
+ Document  
+ 
+ Cited by:   §V.1  .
+  
+  [79] 
+  J. Morin, J.-F. Donati, P. Petit, X. Delfosse, T. Forveille, L. Albert, M. Aurière, R. Cabanac, B. Dintrans, R. Fares, T. Gastine, M. M. Jardine, F. Lignières, F. Paletou, J. C. Ramirez Velez, and S. Théado   (2008) 
+ 
+  Large-scale magnetic topologies of mid M dwarfs .
+ 
+  Monthly Notices of the Royal Astronomical Society   390 ,  pp. 567–581 .
+ 
+ External Links:   Link ,
+ Document  
+ 
+ Cited by:   §V.1  .
+  
+  [80] 
+  B. M. Morris   (2020) 
+ 
+  A Relationship between Stellar Age and Spot Coverage .
+ 
+  The Astrophysical Journal   893  ( 1 ),  pp. 67 .
+ 
+ External Links:   Link ,
+ Document  
+ 
+ Cited by:   §I  .
+  
+  [81] 
+  N. Mowlavi, L. Rimoldini, D. W. Evans, M. Riello, F. De Angeli, L. Palaversa, M. Audard, L. Eyer, P. Garcia-Lario, P. Gavras, B. Holl, G. Jevardat de Fombelle, I. Lecœur-Taïbi, and K. Nienartowicz   (2021) 
+ 
+  Large-amplitude variables in Gaia Data Release 2. Multi-band variability characterization .
+ 
+  A&amp;A   648 ,  pp. A44 .
+ 
+ External Links:   Document ,
+ 2009.07746  
+ 
+ Cited by:   §II.2  .
+  
+  [82] 
+  S. J. Murphy, W. A. Lawson, and M. S. Bessell   (2013) 
+ 
+  Re-examining the membership and origin of the ɛ Cha association .
+ 
+  Monthly Notices of the Royal Astronomical Society   435 ,  pp. 1325–1349 .
+ 
+ External Links:   Link ,
+ Document  
+ 
+ Cited by:   Table 1  .
+  
+  [83] 
+  F. Nichols-Fleming and E. G. Blackman   (2020) 
+ 
+  Determination of the star-spot covering fraction as a function of stellar age from observational data .
+ 
+  MNRAS   491  ( 2 ),  pp. 2706–2714 .
+ 
+ External Links:   Document ,
+ 1909.03183  
+ 
+ Cited by:   §I  .
+  
+  [84] 
+  A. Núñez, M. A. Agüeros, J. L. Curtis, K. R. Covey, S. T. Douglas, S. R. Chu, S. DeLaurentiis, M. (. Wang, and J. J. Drake   (2024) 
+ 
+  The Factory and the Beehive. V. Chromospheric and Coronal Activity and Its Dependence on Rotation in Praesepe and the Hyades .
+ 
+  ApJ   962  ( 1 ),  pp. 12 .
+ 
+ External Links:   Document ,
+ 2311.18690  
+ 
+ Cited by:   §V.2.3  ,
+  §V.2.3  .
+  
+  [85] 
+  F. Ochsenbein, P. Bauer, and J. Marcout   (2000) 
+ 
+  The VizieR database of astronomical catalogues .
+ 
+  A&amp;AS   143 ,  pp. 23–32 .
+ 
+ External Links:   Document ,
+ astro-ph/0002122  
+ 
+ Cited by:   §VII  .
+  
+  [86] 
+  F. Ochsenbein   (1996) 
+ 
+  The vizier database of astronomical catalogues .
+ 
+   CDS, Centre de DonnÃ©es astronomiques de Strasbourg .
+ 
+ External Links:   Document ,
+ Link  
+ 
+ Cited by:   §VII  .
+  
+  [87] 
+  T. Pavlidou, A. Scholz, and K. Muzic   (2026) 
+ 
+  The age sequence of young clusters in Perseus: estimating ages from mass distributions .
+ 
+  Monthly Notices of the Royal Astronomical Society   546  ( 3 ),  pp. stag160 .
+ 
+ External Links:   Link ,
+ Document  
+ 
+ Cited by:   §II.1  ,
+  Table 1  .
+  
+  [88] 
+  M. J. Pecaut and E. E. Mamajek   (2016) 
+ 
+  The star formation history and accretion-disc fraction among the K-type members of the Scorpius–Centaurus OB association .
+ 
+  MNRAS   461 ,  pp. 794–816 .
+ 
+ External Links:   Document  
+ 
+ Cited by:   §IV.2  .
+  
+  [89] 
+  M. J. Pecaut and E. E. Mamajek   (2013) 
+ 
+  Intrinsic Colors, Temperatures, and Bolometric Corrections of Pre-main-sequence Stars .
+ 
+  ApJS   208  ( 1 ),  pp. 9 .
+ 
+ External Links:   Document ,
+ 1307.2657  
+ 
+ Cited by:   §V.2  .
+  
+  [90] 
+  F. Pérez Paolino, J. S. Bary, L. A. Hillenbrand, B. Horner, and A. Carvalho   (2025) 
+ 
+  Spectral Biases, Starspot Morphology, and Dynamo Transitions on the Pre-main Sequence: Insights from the X-Shooter WTTS Library .
+ 
+  ApJ   990  ( 2 ),  pp. 205 .
+ 
+ External Links:   Document ,
+ 2505.10837  
+ 
+ Cited by:   Figure 11  ,
+  §V.1  ,
+  §V.2.2  ,
+  §V.2  .
+  
+  [91] 
+  P. Petit, B. Dintrans, S. K. Solanki, J.-F. Donati, M. Aurière, F. Lignières, J. Morin, F. Paletou, J. Ramirez Velez, C. Catala, and R. Fares   (2008) 
+ 
+  Toroidal versus poloidal magnetic fields in Sun-like stars: a rotation threshold .
+ 
+  MNRAS   388  ( 1 ),  pp. 80–88 .
+ 
+ External Links:   Document ,
+ 0804.1290  
+ 
+ Cited by:   §V.1  .
+  
+  [92] 
+  A. A. Pevtsov, G. H. Fisher, L. W. Acton, D. W. Longcope, C. M. Johns-Krull, C. C. Kankelborg, and T. R. Metcalf   (2003) 
+ 
+  The relationship between x-ray radiance and magnetic flux .
+ 
+  The Astrophysical Journal   598  ( 2 ),  pp. 1387 .
+ 
+ External Links:   Document ,
+ Link  
+ 
+ Cited by:   §I  .
+  
+  [93] 
+  D. Phan, N. Pradhan, and M. Jankowiak   (2019) 
+ 
+  Composable effects for flexible and accelerated probabilistic programming in numpyro .
+ 
+  arXiv preprint arXiv:1912.11554 .
+ 
+ Cited by:   §VII  .
+  
+  [94] 
+  L. Prisinzano, F. Damiani, G. Micela,  et al.    (2016) 
+ 
+  The  Gaia-ESO  survey: membership and initial mass function of the    γ  \gamma    velorum cluster .
+ 
+  A&amp;A   589 ,  pp. A70 .
+ 
+ External Links:   Document ,
+ 1601.06513  
+ 
+ Cited by:   §V.3  .
+  
+  [95] 
+  S. Ratzenböck, J. E. Großschedl, T. Möller, J. Alves, I. Bomze, and S. Meingast   (2023) 
+ 
+  Significance mode analysis (SigMA) for hierarchical structures. An application to the Sco-Cen OB association .
+ 
+  A&amp;A   677 ,  pp. A59 .
+ 
+ External Links:   Document ,
+ 2211.14225  
+ 
+ Cited by:   §IV.2  .
+  
+  [96] 
+  A. Rebassa-Mansergas, E. Solano, F. M. Jiménez-Esteban, S. Torres, C. Rodrigo, A. Ferrer-Burjachs, L. M. Calcaferro, L. G. Althaus, and A. H. Córsico   (2021) 
+ 
+  White dwarf-main-sequence binaries from Gaia EDR3: the unresolved 100 pc volume-limited sample .
+ 
+  Monthly Notices of the Royal Astronomical Society   506  ( 4 ),  pp. 5201–5211 .
+ 
+ External Links:   Document  
+ 
+ Cited by:   §II.3  .
+  
+  [97] 
+  L. M. Rebull, J. R. Stauffer, J. Bouvier, A. M. Cody, L. A. Hillenbrand, D. R. Soderblom, J. Valenti, D. Barrado, H. Bouy, D. Ciardi, M. Pinsonneault, K. Stassun, G. Micela, S. Aigrain, F. Vrba, G. Somers, J. Christiansen, E. Gillen, and A. Collier Cameron   (2016) 
+ 
+  Rotation in the Pleiades with K2. I. Data and First Results .
+ 
+  AJ   152  ( 5 ),  pp. 113 .
+ 
+ External Links:   Document ,
+ 1606.00052  
+ 
+ Cited by:   §I  .
+  
+  [98] 
+  L. M. Rebull, J. R. Stauffer, A. M. Cody, L. A. Hillenbrand, T. J. David, and M. Pinsonneault   (2018) 
+ 
+  Rotation of Low-mass Stars in Upper Scorpius and    ρ  \rho    Ophiuchus with K2 .
+ 
+  AJ   155  ( 5 ),  pp. 196 .
+ 
+ External Links:   Document ,
+ 1803.04440  
+ 
+ Cited by:   §I  .
+  
+  [99] 
+  L. M. Rebull, J. R. Stauffer, A. M. Cody,  et al.    (2020) 
+ 
+  Rotation of Low-mass Stars in Taurus with K2 .
+ 
+  AJ   159 ,  pp. 273 .
+ 
+ External Links:   Document  
+ 
+ Cited by:   §I  ,
+  §V.3  .
+  
+  [100] 
+  L. M. Rebull, J. R. Stauffer, L. A. Hillenbrand, A. M. Cody, E. Kruse, and B. P. Powell   (2022) 
+ 
+  Rotation of Low-mass Stars in Upper Centaurus-Lupus and Lower Centaurus-Crux with TESS .
+ 
+  AJ   164  ( 3 ),  pp. 80 .
+ 
+ External Links:   Document ,
+ 2205.13083  
+ 
+ Cited by:   §I  .
+  
+  [101] 
+  A. Reiners and G. Basri   (2009) 
+ 
+  On the magnetic topology of partially and fully convective stars .
+ 
+  Astronomy and Astrophysics   496 ,  pp. 787–790 .
+ 
+ External Links:   Link ,
+ Document  
+ 
+ Cited by:   §I  .
+  
+  [102] 
+  A. Reiners, D. Shulyak, P. J. Käpylä, I. Ribas, E. Nagel, M. Zechmeister, J. A. Caballero, Y. Shan, B. Fuhrmeister, A. Quirrenbach, P. J. Amado, D. Montes, S. V. Jeffers, M. Azzaro, V. J. S. Béjar, P. Chaturvedi, Th. Henning, M. Kürster, and E. Pallé   (2022) 
+ 
+  Magnetism, rotation, and nonthermal emission in cool stars. Average magnetic field measurements in 292 M dwarfs .
+ 
+  A&amp;A   662 ,  pp. A41 .
+ 
+ External Links:   Document ,
+ 2204.00342  
+ 
+ Cited by:   §I  .
+  
+  [103] 
+  T. Reinhold, A. I. Shapiro, S. K. Solanki, B. T. Montet, N. A. Krivova, R. H. Cameron, and E. M. Amazo-Gómez   (2020) 
+ 
+  The Sun is less active than other solar-like stars .
+ 
+  Science   368  ( 6490 ),  pp. 518–521 .
+ 
+ External Links:   Link ,
+ Document  
+ 
+ Cited by:   §II.3  ,
+  §V.2.2  .
+  
+  [104] 
+  G. R. Ricker, J. N. Winn, R. Vanderspek, D. W. Latham, G. A. Bakos, J. L. Bean, Z. K. Berta-Thompson, T. M. Brown, L. Buchhave, N. R. Butler, R. P. Butler, W. J. Chaplin, D. Charbonneau, J. Christensen-Dalsgaard, M. Clampin, D. Deming, J. Doty, N. D. Lee, C. Dressing, E. W. Dunham, M. Endl, F. Fressin, J. Ge, T. Henning, M. J. Holman, A. W. Howard, S. Ida, J. Jenkins, G. Jernigan, J. A. Johnson, L. Kaltenegger, N. Kawai, H. Kjeldsen, G. Laughlin, A. M. Levine, D. Lin, J. J. Lissauer, P. MacQueen, G. Marcy, P. R. McCullough, T. D. Morton, N. Narita, M. Paegert, E. Palle, F. Pepe, J. Pepper, A. Quirrenbach, S. A. Rinehart, D. Sasselov, B. Sato, S. Seager, A. Sozzetti, K. G. Stassun, P. Sullivan, A. Szentgyorgyi, G. Torres, S. Udry, and J. Villasenor   (2015) 
+ 
+  The transiting exoplanet survey satellite .
+ 
+  Journal of Astronomical Telescopes, Instruments, and Systems   1  ( 1 ),  pp. 014003 .
+ 
+ External Links:   Document ,
+ 1406.0151  
+ 
+ Cited by:   §III.3  .
+  
+  [105] 
+  M. Riello, F. De Angeli, D. W. Evans, P. Montegriffo, J. M. Carrasco, G. Busso, L. Palaversa, P. W. Burgess, C. Diener, M. Davidson, and et al.   (2021) 
+ 
+  Gaia Early Data Release 3. Photometric content and validation .
+ 
+  A&amp;A   649 ,  pp. A3 .
+ 
+ External Links:   Document ,
+ 2012.01916  
+ 
+ Cited by:   §II.2  ,
+  §II.2  ,
+  §II.3  ,
+  §III.1  ,
+  §III.1  ,
+  §III.3  .
+  
+  [106] 
+  J. Robrade, S. Czesla, S. Freund, J. H. M. M. Schmitt, and P. C. Schneider   (2022) 
+ 
+  eROSITA X-ray scan of the  η  Chamaeleontis cluster: Member study and search for dispersed low-mass stars .
+ 
+  Astronomy &amp; Astrophysics   661 ,  pp. A34 .
+ 
+ External Links:   Link ,
+ Document  
+ 
+ Cited by:   Table 1  ,
+  Table 1  .
+  
+  [107] 
+  V. See, L. Amard, S. Bellotti, S. Boro Saikia, E. L. Brown, J. Donati, R. Fares, A. J. Finley, C. P. Folsom, É. M. Hébrard, M. M. Jardine, S. V. Jeffers, B. Klein, L. T. Lehmann, S. C. Marsden, S. P. Matt, M. W. Mengel, J. Morin, P. Petit, K. Smith, A. A. Vidotto, and I. A. Waite   (2025) 
+ 
+  The magnetic and spin-down properties of slowly rotating fully convective M dwarfs .
+ 
+  Monthly Notices of the Royal Astronomical Society   542  ( 2 ),  pp. 1318–1330 .
+ 
+ External Links:   Link ,
+ Document  
+ 
+ Cited by:   §I  ,
+  §V.2.3  .
+  
+  [108] 
+  V. See, J. Roquette, L. Amard, and S. P. Matt   (2021) 
+ 
+  Photometric Variability as a Proxy for Magnetic Activity and Its Dependence on Metallicity .
+ 
+  The Astrophysical Journal   912 ,  pp. 127 .
+ 
+ External Links:   Link ,
+ Document  
+ 
+ Cited by:   §I  .
+  
+  [109] 
+  D. Shulyak, D. Sokoloff, L. Kitchatinov, and D. Moss   (2015) 
+ 
+  Towards understanding dynamo action in M dwarfs .
+ 
+  MNRAS   449  ( 4 ),  pp. 3471–3478 .
+ 
+ External Links:   Document ,
+ 1503.04971  
+ 
+ Cited by:   §V.1  .
+  
+  [110] 
+  A. Sicilia-Aguilar, R. S. Kahar, M. E. Pelayo-Baldárrago, V. Roccatagliata, D. Froebrich, F. J. Galindo-Guil, J. Campbell-White, J. S. Kim, I. Mendigutía, L. Schlueter, P. S. Teixeira, S. Matsumura, M. Fang, A. Scholz, P. Ábrahám, A. Frasca, A. Garufi, C. Herbert, Á. Kóspál, and C. F. Manara   (2024) 
+ 
+  North-PHASE: studying periodicity, hot spots, accretion stability, and early evolution in young stars in the Northern hemisphere .
+ 
+  MNRAS   532  ( 2 ),  pp. 2108–2132 .
+ 
+ External Links:   Document ,
+ 2406.16702  
+ 
+ Cited by:   §V.3  .
+  
+  [111] 
+  L. Siess, E. Dufour, and M. Forestini   (2000) 
+ 
+  An Internet server for pre-main sequence tracks of low- and intermediate-mass stars .
+ 
+  A&amp;A   358 ,  pp. 593 .
+ 
+ Cited by:   §II.1  .
+  
+  [112] 
+  V. Silva Aguirre, M. N. Lund, H. M. Antia, W. H. Ball, S. Basu,  et al.    (2017) 
+ 
+  Standing on the shoulders of dwarfs: the Kepler asteroseismic LEGACY sample. II. radii, masses, and ages .
+ 
+  The Astrophysical Journal   835  ( 2 ),  pp. 173 .
+ 
+ External Links:   Document  
+ 
+ Cited by:   §III.4  .
+  
+  [113] 
+  A. Stankov and G. Handler   (2005) 
+ 
+  Catalog of Galactic β Cephei Stars .
+ 
+  The Astrophysical Journal Supplement Series   158 ,  pp. 193–216 .
+ 
+ External Links:   Link ,
+ Document  
+ 
+ Cited by:   §V.2.1  .
+  
+  [114] 
+  J. Stauffer, A. M. Cody, A. Baglin,  et al.    (2014) 
+ 
+  CSI 2264: characterizing accretion-burst dominated light curves for young stars in NGC 2264 .
+ 
+  AJ   147 ,  pp. 83 .
+ 
+ External Links:   Document ,
+ 1401.6600  
+ 
+ Cited by:   §V.3  .
+  
+  [115] 
+  K. G. Strassmeier   (2009) 
+ 
+  Starspots .
+ 
+  The Astronomy and Astrophysics Review   17  ( 3 ),  pp. 251–308 .
+ 
+ External Links:   Link ,
+ Document  
+ 
+ Cited by:   §I  ,
+  §V.2.1  .
+  
+  [116] 
+  M. Taylor   (2011) 
+ 
+  TOPCAT: Tool for OPerations on Catalogues And Tables .
+ 
+ Note:  Astrophysics Source Code Library, record ascl:1101.010 
+ 
+ External Links:   1101.010  
+ 
+ Cited by:   §VII  .
+  
+  [117] 
+  S. Vaughan, R. Edelson, R. S. Warwick, and P. Uttley   (2003) 
+ 
+  On characterizing the variability properties of X-ray light curves from active galaxies .
+ 
+  Monthly Notices of the Royal Astronomical Society   345  ( 4 ),  pp. 1271–1284 .
+ 
+ External Links:   Document ,
+ Link  
+ 
+ Cited by:   §II.3  .
+  
+  [118] 
+  L. Venuti, J. Bouvier, E. Flaccomio,  et al.    (2014) 
+ 
+  Mapping accretion and its variability in the young open cluster NGC 2264: a study based on CoRoT photometry .
+ 
+  A&amp;A   570 ,  pp. A82 .
+ 
+ External Links:   Document  
+ 
+ Cited by:   §II.1  .
+  
+  [119] 
+  L. Venuti, A. M. Cody, G. Beccari, L. M. Rebull, M. J. Irwin, A. Thanvantri, S. Thanvantri, S. H. P. Alencar, C. O. Leal, G. Barentsen, J. E. Drew, and S. B. Howell   (2024) 
+ 
+  Circumstellar Disk Accretion Across the Lagoon Nebula: The Influence of Environment and Stellar Mass .
+ 
+  AJ   167  ( 3 ),  pp. 120 .
+ 
+ External Links:   Document ,
+ 2401.06767 ,
+ Link  
+ 
+ Cited by:   §V.3  .
+  
+  [120] 
+  L. Venuti, A. M. Cody, L. M. Rebull, G. Beccari, M. J. Irwin, S. Thanvantri, S. B. Howell, and G. Barentsen   (2021) 
+ 
+  Multicolor Variability of Young Stars in the Lagoon Nebula: Driving Causes and Intrinsic Timescales .
+ 
+  AJ   162  ( 3 ),  pp. 101 .
+ 
+ External Links:   Document ,
+ 2105.11588  
+ 
+ Cited by:   §V.3  .
+  
+  [121] 
+  F. Villebrun, E. Alecian, G. Hussain, J. Bouvier, C. P. Folsom, Y. Lebreton, L. Amard, C. Charbonnel, F. Gallet, L. Haemmerlé, T. Böhm, C. Johns-Krull, O. Kochukhov, S. C. Marsden, J. Morin, and P. Petit   (2019) 
+ 
+  Magnetic fields of intermediate-mass T Tauri stars. I. Magnetic detections and fundamental stellar parameters .
+ 
+  Astronomy and Astrophysics   622 ,  pp. A72 .
+ 
+ External Links:   Link ,
+ Document  
+ 
+ Cited by:   §V.2.1  .
+  
+  [122] 
+  G. A. Wade, V. Petit, J. Grunhut, and C. Neiner   (2014) 
+ 
+  Magnetic fields of Be stars: preliminary results from a hybrid analysis of the MiMeS sample .
+ 
+  arXiv e-prints ,  pp. arXiv:1411.6165 .
+ 
+ External Links:   Document ,
+ 1411.6165  
+ 
+ Cited by:   §V.2.1  .
+  
+  [123] 
+  X. Wang, S. Wang, and J. M. J. Ong   (2026) 
+ 
+  Unified Kraft Break at ∼6500 K: A Newly Identified Single-star Obliquity Transition Matches the Classical Rotation Break .
+ 
+  The Astrophysical Journal   996 ,  pp. L7 .
+ 
+ External Links:   Link ,
+ Document  
+ 
+ Cited by:   §V.2.1  .
+  
+  [124] 
+  X. Wang, M. Fang, Y. Gao, H. Zhang, G. J. Herczeg, H. Ma, E. Chen, and X. Zhou   (2022) 
+ 
+  Distributed YSOs in the Perseus Molecular Cloud from the Gaia and LAMOST Surveys .
+ 
+  ApJ   936  ( 1 ),  pp. 23 .
+ 
+ External Links:   Document ,
+ 2207.13368  
+ 
+ Cited by:   Table 1  ,
+  Table 1  .
+  
+  [125] 
+  M. Wenger, F. Ochsenbein, D. Egret, P. Dubois, F. Bonnarel, S. Borde, F. Genova, G. Jasniewicz, S. Laloë, S. Lesteven, and R. Monier   (2000) 
+ 
+  The SIMBAD astronomical database. The CDS reference database for astronomical objects .
+ 
+  A&amp;AS   143 ,  pp. 9–22 .
+ 
+ External Links:   Document ,
+ astro-ph/0002110  
+ 
+ Cited by:   §VII  .
+  
+  [126] 
+  T. Willamo, J. J. Lehtinen, T. Hackman, M. J. Käpylä, O. Kochukhov, S. V. Jeffers, H. Korhonen, and S. C. Marsden   (2022) 
+ 
+  Zeeman-Doppler imaging of five young solar-type stars .
+ 
+  A&amp;A   659 ,  pp. A71 .
+ 
+ External Links:   Document ,
+ 2110.06729  
+ 
+ Cited by:   §V.1  .
+  
+  [127] 
+  S. J. Wolk and F. M. Walter   (1996) 
+ 
+  A Search for Protoplanetary Disks Around Naked T Tauri Stars .
+ 
+  AJ   111 ,  pp. 2066 .
+ 
+ External Links:   Document  
+ 
+ Cited by:   §V.3  .
+  
+  [128] 
+  E. L. Wright, P. R. M. Eisenhardt, A. K. Mainzer, M. E. Ressler, R. M. Cutri, T. Jarrett, J. D. Kirkpatrick, D. Padgett, R. S. McMillan, M. Skrutskie, S. A. Stanford, M. Cohen, R. G. Walker, J. C. Mather, D. Leisawitz, T. N. Gautier, I. McLean, D. Benford, C. J. Lonsdale, A. Blain, B. Mendez, W. R. Irace, V. Duval, F. Liu, D. Royer, I. Heinrichsen, J. Howard, M. Shannon, M. Kendall, A. L. Walsh, M. Larsen, J. G. Cardon, S. Schick, M. Schwalm, M. Abid, B. Fabinsky, L. Naes, and C. Tsai   (2010) 
+ 
+  The Wide-field Infrared Survey Explorer (WISE): Mission Description and Initial On-orbit Performance .
+ 
+  AJ   140  ( 6 ),  pp. 1868–1881 .
+ 
+ External Links:   Document ,
+ 1008.0031  
+ 
+ Cited by:   §II.1  .
+  
+  [129] 
+  N. J. Wright, S. Goodwin, R. D. Jeffries, M. Kounkel, and E. Zari   (2022) 
+ 
+  OB Associations .
+ 
+  arXiv e-prints ,  pp. arXiv:2203.10007 .
+ 
+ External Links:   Document ,
+ 2203.10007  
+ 
+ Cited by:   §V.3  .
+  
+  [130] 
+  R. K. Yadav, T. Gastine, U. R. Christensen, and A. Reiners   (2015) 
+ 
+  Formation of starspots in self-consistent global dynamo models: Polar spots on cool stars .
+ 
+  A&amp;A   573 ,  pp. A68 .
+ 
+ External Links:   Document ,
+ 1407.3187  
+ 
+ Cited by:   §I  .
+  
+  [131] 
+  L. Zallio, M. Vioque, S. M. Andrews, A. Empey, G. P. Rosotti, A. Miotello, C. F. Manara, J. M. Carpenter, D. Deng, N. T. Kurtovic, C. J. Law, C. Longarini, T. Paneque-Carreño, R. Teague, M. Villenave, H. Yen, and F. Zagaria   (2026) 
+ 
+  Benchmarking pre-main sequence stellar evolutionary tracks using disk-based dynamical stellar masses .
+ 
+  A&amp;A   708 ,  pp. L1 .
+ 
+ External Links:   Document ,
+ 2603.03422  
+ 
+ Cited by:   §V.2  .
+  
+  [132] 
+  X. Zhou, G. J. Herczeg, Y. Liu, M. Fang, and M. Kuhn   (2022) 
+ 
+  The Ages of Optically Bright Subclusters in the Serpens Star-forming Region .
+ 
+  ApJ   933  ( 1 ),  pp. 77 .
+ 
+ External Links:   Document ,
+ 2205.11089  
+ 
+ Cited by:   Table 1  ,
+  Table 1  .
+  
+  [133] 
+  C. Zucker, J. Alves, A. Goodman, S. Meingast, and P. Galli   (2023) 
+ 
+  The Solar Neighborhood in the Age of Gaia .
+ 
+ In  Protostars and Planets VII ,   S. Inutsuka, Y. Aikawa, T. Muto, K. Tomida, and M. Tamura (Eds.) ,
+ 
+  Astronomical Society of the Pacific Conference Series , Vol.  534 ,  pp. 43 .
+ 
+ External Links:   Document ,
+ 2212.00067  
+ 
+ Cited by:   §V.3  .
+  
+ 
+ 
+  
+ 
+  Appendix A  A Supplemental Description of Forward Modelling the Variability Signal 
+
+ 
+  A.1  The distribution of    Y  Y    
+
+ 
+ From the definition in equation   2  ,    Y  Y    can be rewritten as 
+ 
+
+  
+  
+     Y  =    1    ∑  k    ω  k     ​    ∑  k     ω  k   ​    (     I  k   −   I  ¯     I  ¯    )   2      ≈    1   N  −  1    ​    ∑  k     (     I  k   −   I  ¯     I  ¯    )   2      Y=\frac{1}{\sum_{k}\omega_{k}}\sum_{k}\omega_{k}\left(\frac{I_{k}-\bar{I}}{\bar{I}}\right)^{2}\approx\frac{1}{N-1}\sum_{k}\left(\frac{I_{k}-\bar{I}}{\bar{I}}\right)^{2}    
+  
+  (A1)    
+ 
+ The approximation is made under the assumption that 1) the instrumental error in different epochs for a star is constant, 2)    N  ≫  1   N\gg 1   . Consider that if      I  i   ∼   𝒩  ⁡   (   I  ¯   ,   σ  tot  2   )     I_{i}\sim\mathcal{N}(\bar{I},\sigma_{\rm tot}^{2})   , then the summation under many normal distributions yields scaled-    χ  2   \chi^{2}    distribution 
+ 
+
+  
+  
+     Y  =    σ  tot  2   ​    χ   N  −  1   2    N  −  1      Y=\sigma_{\rm tot}^{2}\frac{\chi^{2}_{N-1}}{N-1}    
+  
+  (A2)    
+ 
+ 
+ 
+ A     χ  2   \chi^{2}    distribution with degree of freedom    k  k    is equivalent to a Gamma distribution    Γ  \Gamma    with parameter      α  =   k  /  2    ,   β  =   1  /  2     \alpha=k/2,\beta=1/2   . Then from the scaling property of the Gamma distribution, if     X  ∼   Γ  ⁡   (  α  ,  β  )     X\sim\Gamma(\alpha,\beta)   , then     Y  =   C  ​  X    Y=CX    follows 
+ 
+
+  
+  
+     Y  ∼   Γ  ⁡   (  α  ,   β  /  C   )     Y\sim\Gamma(\alpha,\beta/C)    
+  
+  (A3)    
+ 
+ Then    Y  Y    follows a Gamma distribution with parameter     α  =    (   N  −  1   )   /  2    \alpha=(N-1)/2    and     β  =   α  /   σ  tot  2     \beta=\alpha/\sigma_{\rm tot}^{2}   . 
+ 
+ 
+ 
+  A.2  Likelihood and Priors 
+
+ 
+ The likelihood of fitting the noise curves is the product of the Gamma distribution of each star within a specific BP-RP bin, 
+ 
+
+  
+  
+      p  ⁡   (  𝐘  ∣  θ  )    =    ∏   i  =  1    N  star     [     β  i   α  i     Γ  ⁡   (   α  i   )     ​   Y  i    α  i   −  1    ​   e   −    β  i   ​   Y  i       ]     p(\mathbf{Y}\mid\theta)=\prod_{i=1}^{N_{\rm star}}\left[\frac{\beta_{i}^{\alpha_{i}}}{\Gamma(\alpha_{i})}Y_{i}^{\alpha_{i}-1}e^{-\beta_{i}Y_{i}}\right]    
+  
+  (A4)    
+ 
+ The formulation of the likelihood of fitting cluster intrinsic variability is exactly the same as the likelihood   A4  . The difference is that the instrumental noise    ξ  \xi    is a fixed conditional input from the calibrated noise curve rather than a changeable parameter, and the product runs over the stars in a single cluster or within a specific age range, depending on the requirement. 
+ 
+ 
+ For the instrumental-noise calibration, we parameterize the spline
+coefficients through their adjacent differences,
+     Δ  ​   a  j    =    a  j   −   a   j  −  1      \Delta a_{j}=a_{j}-a_{j-1}    (see Equation   13  ), and adopt 
+ 
+ 
+ 
+  
+     a  0   \displaystyle a_{0}    
+        ∼   𝒩  ⁡   (   −  8   ,   5  2   )     ,   \displaystyle\sim\mathcal{N}(-8,5^{2}),    
+  
+  (A5)   
+ 
+  
+     s  smooth   \displaystyle s_{\rm smooth}    
+        ∼   HalfNormal  ⁡   (  0.2  )     ,   \displaystyle\sim\operatorname{HalfNormal}(0.2),    
+   
+ 
+  
+      Δ  ​   a  j    |   s  smooth    \displaystyle\Delta a_{j}\mid s_{\rm smooth}    
+        ∼  iid   ​   t   ν  =  3    ​   (  0  ,   s  smooth   )    ,   j  =  1   ,  …  ,   J  −  1    ,   \displaystyle\overset{\rm iid}{\sim}t_{\nu=3}(0,s_{\rm smooth}),\qquad j=1,\ldots,J-1,    
+   
+ 
+  
+     a  j   \displaystyle a_{j}    
+        =    a  0   +     ∑   ℓ  =  1   j     Δ  ​   a  ℓ       .   \displaystyle=a_{0}+\sum_{\ell=1}^{j}\Delta a_{\ell}.    
+    
+ 
+ Here    J  J    is the number of spline coefficients. The shared scale
+    s  smooth   s_{\rm smooth}    controls their typical variation, while the
+Student-   t  t    tails allow localized changes in the noise curve. 
+ 
+ 
+ The intrinsic variances of the main-sequence reference stars follow 
+ 
+ 
+ 
+  
+      ln  ⁡   v  i  MS    |    μ  MS   ,   σ  MS     \displaystyle\ln v_{i}^{\rm MS}\mid\mu_{\rm MS},\sigma_{\rm MS}    
+        ∼   𝒩  ⁡   (   μ  MS   ,   σ  MS  2   )     ,   \displaystyle\sim\mathcal{N}(\mu_{\rm MS},\sigma_{\rm MS}^{2}),    
+  
+  (A6)   
+ 
+  
+     μ  MS   \displaystyle\mu_{\rm MS}    
+        ∼   𝒩  ⁡   (   −  11   ,   2  2   )     ,   \displaystyle\sim\mathcal{N}(-11,2^{2}),    
+   
+ 
+  
+     σ  MS   \displaystyle\sigma_{\rm MS}    
+        ∼   HalfNormal  ⁡   (  1  )     .   \displaystyle\sim\operatorname{HalfNormal}(1).    
+    
+ 
+ For the cluster and age–color populations, we use 
+ 
+ 
+ 
+  
+      ln  ⁡   v  i    |   μ  ,  σ    \displaystyle\ln v_{i}\mid\mu,\sigma    
+        ∼   𝒩  ⁡   (  μ  ,   σ  2   )     ,   \displaystyle\sim\mathcal{N}(\mu,\sigma^{2}),    
+  
+  (A7)   
+ 
+  
+    μ  \displaystyle\mu    
+        ∼   𝒩  ⁡   (   −  9   ,   3  2   )     ,   \displaystyle\sim\mathcal{N}(-9,3^{2}),    
+   
+ 
+  
+    σ  \displaystyle\sigma    
+        ∼   HalfNormal  ⁡   (  2  )     .   \displaystyle\sim\operatorname{HalfNormal}(2).    
+    
+ 
+ Each fitted population has its own    μ  \mu    and    σ  \sigma   . All logarithms
+are natural logarithms, and     v  i   v_{i}    is the dimensionless intrinsic
+relative-flux variance. The normal distributions are specified by
+their mean and variance; the half-normal and Student-   t  t    distributions
+are specified by their scale parameters. 
+ 
+ 
+ 
+ 
+  Appendix B  The BP and RP noise curves and star-level variability distributions 
+
+ 
+  B.1  BP and RP noise curves 
+
+ 
+ Our paper focuses on the    G  G   -band variability metric because of higher fidelity and signal-to-noise compared to the BP and RP bands.
+Figure   14   shows the BP and RP band noise curve obtained by the forward model described in Section   III  . The BP band noise level reaches a minimum of      σ  inst  2   ∼   10   −  5.5     {\sigma_{\rm inst}^{2}\sim 10^{-5.5}}   , while the RP band noise level reaches a minimum of      σ  inst  2   ∼   10   −  6     {\sigma_{\rm inst}^{2}\sim 10^{-6}}   . Both the BP and RP band noise curve shows simpler structures than that of G band, partly because the knots of the B-Spline function are not tuned for BP and RP band noise feature. 
+ 
+  
+  Figure 14:  Same format as Figure   2   (right panel) showing the noise curve, but for BP and RP band.
+ 
+ 
+ 
+ 
+  B.2  Variability distribution of star-level 
+
+  
+  Figure 15:  Same format as Figure   5  , showing BP and RP band variability versus BP-RP. Both of BP and RP show clear boundaries between the radiative and convective regimes at BP-RP=0.7, similar to Figure   5   for G band. Older stars later than       (    B  ​  P   −   R  ​  P    )   0   ∼  2   (BP-RP)_{0}\sim 2    show higher variability than younger stars in BP. This higher BP variability of older late type stars is mainly dominated by noise, because the brightness decreases during pre-main sequence evolution, as well as the blue end is faint for late type stars. For     σ  ∗   R  ​  P    \sigma_{*}^{RP}   , the variability of older stars remains smaller than that of young stars.
+ 
+ 
+ 
+ Figure   15   shows BP and RP band photometric variability of stars within 300 pc and      −  0.5   &lt;    (    B  ​  P   −   R  ​  P    )   0   &lt;  4   -0.5&lt;(BP-RP)_{0}&lt;4   . The Kraft Break can also be seen clearly at       (    B  ​  P   −   R  ​  P    )   0   ∼  0.6   (BP-RP)_{0}\sim 0.6   . The higher variability and the decay of variability with age at     1  &lt;    (    B  ​  P   −   R  ​  P    )   0   &lt;  2   1&lt;(BP-RP)_{0}&lt;2    are also shown. Older stars with       (    B  ​  P   −   R  ​  P    )   0   ≳  2   (BP-RP)_{0}\gtrsim 2    show higher BP variability than younger stars. This enhanced BP variability among older late-type stars stems mainly from noise. During pre-main sequence evolution, brightness declines, and late-type stars appear faint at the blue end. For     σ  ∗   R  ​  P    \sigma_{*}^{RP}   , older stars retain lower variability than young stars. 
+ 
+  
+  Figure 16:  Evolution of G band variability versus intrinsic      (    B  ​  P   −   R  ​  P    )   0   (BP-RP)_{0}   . Grey density map represents stars from Hunt’s catalog, while colored symbols serves as stars in Table   1  . Variability is calculated at star-level, and stars whose observed variance is smaller than corresponding instrumental noise can be contained by the arcsinh scale. Although the ’negative variability’ is unphysical, it represents statistical fluctuations.  
+ 
+ 
+ Figure   16   shows how G band photometric variability evolves with BP-RP and age. For stars younger than 10 Myr, there are two clumps in the variability -      (    B  ​  P   −   R  ​  P    )   0   (BP-RP)_{0}    plane: a lower-left one and an upper-right one. The lower-left one has low variability for stars with       (    B  ​  P   −   R  ​  P    )   0   ∼  0.75   (BP-RP)_{0}\sim 0.75   . The upper-right one extends horizontally with higher variability for stars with      (    B  ​  P   −   R  ​  P    )   0   (BP-RP)_{0}    of    0.75  0.75   –   2.5  2.5   . Stars redder than       (    B  ​  P   −   R  ​  P    )   0   =  2.5   (BP-RP)_{0}=2.5    have variability that is lower that the cool stars but much higher than the hot stars. 
+ 
+ 
+ Beyond 10 Myr, the two clumps progressively merge. The lower branch remains at a stable level. The upper-right branch shows weak double variability density peak within     0.75  &lt;    (    B  ​  P   −   R  ​  P    )   0   &lt;  1.25   0.75&lt;(BP-RP)_{0}&lt;1.25   . When the age gets older than 1 Gyr, there are few M-type stars due to the catalog sample limitation. 
+ 
+ 
+ 
+ 
+  Appendix C  Comparison with field main-sequence variability 
+
+ 
+ We check the low variability measured in older clusters by comparing it with the field main-sequence population used to calibrate Gaia noise. We select the field stars within the color and absolute    G  G   -magnitude boundaries in Figure   1   and apply the latitude and astrometric quality cuts in Section   II.3  . At each color, we compare the characteristic amplitude     exp  ⁡   (   μ  /  2   )    \exp(\mu/2)    of the field population with that of the oldest cluster bin available at that color. 
+ 
+ 
+ For     0.5  &lt;    B  ​  P   −   R  ​  P    &lt;  1.5   0.5&lt;BP-RP&lt;1.5   , the characteristic field-MS amplitude is 0.0023–0.0030, compared with 0.0018–0.0027 in the oldest available cluster bins. The differences in their logarithmic population centers range from     −  0.14   -0.14    to     −  0.02   -0.02    dex (cluster minus field MS). At     1.5  &lt;    B  ​  P   −   R  ​  P    &lt;  3.0   1.5&lt;BP-RP&lt;3.0   , the field-MS amplitude is lower by 0.16–0.29 dex. However, the oldest available cluster age exhibits variability that decreases from       log  10   ⁡   (   Age  /  yr   )    =  9.38   \log_{10}(\mathrm{Age/yr})=9.38    to 8.63 across this color range, so these cluster measurements represent progressively younger populations toward later spectral types. At     3.0  &lt;    B  ​  P   −   R  ​  P    &lt;  3.5   3.0&lt;BP-RP&lt;3.5   , the difference narrows to 0.05–0.09 dex, but the oldest available cluster bins are only       log  10   ⁡   (   Age  /  yr   )    =  7.63   \log_{10}(\mathrm{Age/yr})=7.63   –8.38. Thus, the comparison is consistent with the inferred age evolution. The field-MS variability approaches that of old clusters where old cluster data exist and generally lies below the younger red-star populations. 
+ 
+  
+  Figure 17:  Posterior-level comparison between the field-MS calibration population and cluster members. (a) The black curve is the characteristic field-MS amplitude,     exp  ⁡   (    μ  MS   /  2   )    \exp(\mu_{\rm MS}/2)   . The grey band is the central 68% interval of its inferred population distribution and is not the uncertainty on the population center. Colored curves show the characteristic cluster amplitude in four representative age bins. The error bars show posterior uncertainties on the population centers, the cluster population spreads are omitted for clarity. (b) Difference between the oldest available cluster population and the field-MS population in each color bin. Positive values indicate higher cluster variability, and point color gives the age of the oldest available cluster bin. The field-MS model is binned by observed      B  ​  P   −   R  ​  P    BP-RP   , whereas cluster members are binned by extinction-corrected      (    B  ​  P   −   R  ​  P    )   0   (BP-RP)_{0}   . The field population is therefore shown as an age-unlabelled consistency reference rather than as a point on the cluster age sequence. 
+ 
+ 
+ 
+  Appendix D  Posterior predictive checks of UCL/LCC 
+
+ 
+ Figure   18   shows the posterior predictive checks of the forward model fitting for UCL/LCC (see Section   III   and   IV.2   for the forward model description and UCL/LCC demonstration). Each panel of this figure combines stars of all G band brightness. Within      −  0.25   &lt;    (    B  ​  P   −   R  ​  P    )   0   &lt;  0.75   -0.25&lt;(BP-RP)_{0}&lt;0.75    and     2.5  &lt;    (    B  ​  P   −   R  ​  P    )   0   &lt;  3.5   2.5&lt;(BP-RP)_{0}&lt;3.5   , the instrumental noise partially overlaps with the observed and intrinsic variability. In the remaining color bins, the instrumental noise level is much smaller than the observed signal. 
+ 
+  
+  Figure 18:  Posterior predictive checks for our forward-model fitting of UCL/LCC for G band. Grey distributions are observed variance, dark blue lines are fitting results of our model, which consists of instrumental noise (sky blue) and intrinsic variability (orange) of cluster stars. Stars spanning all magnitudes are combined together in each panel. The multi-peak structure of noise distribution arises from the strong magnitude dependence of the noise curves, especially for      −  0.25   ≤    B  ​  P   −   R  ​  P    ≤  0   -0.25\leq BP-RP\leq 0   . 
+ 
+ 
+ 
+ 
+ 
+ 
+   
+    Experimental support, please
+     view the build logs 
+    for errors. Generated by
+     
+       
+        L
+         A 
+        T
+         E 
+       
+       xml 
+       
+     .
+   
+   
+     Instructions for reporting errors 
+     We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+      support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+      methods listed below: 
+     
+       Click the "Report Issue"  ( 
+             
+           )  button, located in the page header. 
+     
+      Tip:  You can select the relevant text first, to include it in your report. 
+     Our team has already identified  the following issues . We appreciate your time reviewing and reporting rendering errors we
+      may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+      should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+      all. 
+     Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a  list of packages that need conversion , and welcome  developer contributions . 
+   
+  
+   
+     
+       
+        We gratefully acknowledge support from our   major funders  ,
+          member institutions   ,    ,
+        and all contributors.
+       
+       
+         About   &middot; 
+         Help   &middot; 
+         Contact   &middot; 
+         Subscribe   &middot; 
+         Copyright   &middot; 
+         Privacy   &middot; 
+         Accessibility   &middot; 
+         Operational Status  (opens in new tab)  
+       
+     
+   
+  
+   
+      
+       
+     
+   
+  
+ 

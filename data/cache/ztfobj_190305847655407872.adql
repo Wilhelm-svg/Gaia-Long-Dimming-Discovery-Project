@@ -1,0 +1,3 @@
+-- service: https://irsa.ipac.caltech.edu/TAP
+-- fetched: 2026-12-06 11:54:42
+SELECT oid, filtercode, nobs, ngoodobs, medianmag, magrms, medmagerr, minmag, maxmag, skewness, nabovemeanbystd_3, nabovemeanbystd_5, nconsecabovemeanbystd_3, vonneumannratio, refchi, refsharp, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',83.091152,37.684257))*3600 AS sep FROM ztf_objects_dr24 WHERE CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',83.091152,37.684257,0.0004166666666666667))=1

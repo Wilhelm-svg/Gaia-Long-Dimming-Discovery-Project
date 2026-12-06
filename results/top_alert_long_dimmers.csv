@@ -1,0 +1,4 @@
+Name,source_id,Date,ra,dec,gmag,AlertMag,alert_depth,Comment,best_class,g_range,g_skew,g_abbe,unclassified_dr4
+Gaia19dss,4268452092069152000,2019-08-21 08:52:22,286.03471,2.14247,18.63,20.02,1.3900000000000006,long-term decline of ~1.6 mags in Galactic plane source,S,2.323287,1.4803119,0.087157965,True
+Gaia17akq,5959498364248569088,2017-02-12 19:50:59,260.52216,-42.45834,18.06,19.42,1.360000000000003,nearly 2 mag smooth 200 d long drop in brightness of a source towards the galactic plane,,1.8270549,1.1939348,0.07950082,True
+Gaia19apf,6129723521808742656,2019-02-13 16:46:42,181.04791,-49.82992,16.78,17.91,1.129999999999999,blue source fades by 1.7 mag over 7 months,S,2.3742883,1.3251936,0.08531039,True

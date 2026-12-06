@@ -1,0 +1,3 @@
+Gaia19apf: no GUVcat source within 5 arcsec
+Gaia17akq: no GUVcat source within 5 arcsec
+Gaia19dss: no GUVcat source within 5 arcsec

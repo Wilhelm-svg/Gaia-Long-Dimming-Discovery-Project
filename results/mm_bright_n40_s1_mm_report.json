@@ -1,0 +1,58 @@
+{
+ "train_rows": 53150,
+ "rv_rows": 48604,
+ "binary_frac": 0.18669802445907807,
+ "method": "binned median (class x G x BP-RP) robust z; no fitted model",
+ "T1_auc_binary_rv_z": 0.6232100723690766,
+ "T1_pass": false,
+ "train_rv_z_robust_sd": 1.0038540741318047,
+ "T3_auc_rare_joint_nov": 0.7743688194632009,
+ "T3_rho_G": 0.014846220484847532,
+ "T3_pass": true,
+ "T2_holdout_rows": 27173,
+ "T2_holdout_pixels_dropped_overlap": 5018,
+ "T2_auc": 0.6122376965144491,
+ "T2_robust_sd": 1.0209019494700269,
+ "T2_median": 0.09577535996128059,
+ "T2_pass": false,
+ "T1prime_holdout_auc_spectroscopic": 0.8887901459146852,
+ "T1prime_pass": true,
+ "pool_rv_low_n": 81,
+ "pool_rv_low_class_mix": {
+  "ECL": 64,
+  "LPV": 16,
+  "RR": 1
+ },
+ "pool_rv_high_n": 1412,
+ "pool_rv_high_class_mix": {
+  "NONE": 539,
+  "LPV": 413,
+  "SOLARLIKE": 395,
+  "S": 23,
+  "DSCT|SXPHE": 13,
+  "YSO": 12,
+  "CEP": 4,
+  "SDB": 3
+ },
+ "pool_astro_high_n": 2735,
+ "pool_astro_high_class_mix": {
+  "NONE": 1037,
+  "SOLARLIKE": 1004,
+  "LPV": 422,
+  "ECL": 132,
+  "S": 55,
+  "DSCT|SXPHE": 33,
+  "YSO": 18,
+  "ELL": 8
+ },
+ "pool_joint_n": 60,
+ "pool_joint_class_mix": {
+  "SOLARLIKE": 23,
+  "NONE": 14,
+  "S": 10,
+  "ECL": 5,
+  "LPV": 4,
+  "YSO": 3,
+  "CP": 1
+ }
+}

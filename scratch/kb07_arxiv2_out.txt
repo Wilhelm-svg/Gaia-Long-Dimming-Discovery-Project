@@ -1,0 +1,80 @@
+### ti:"UX Ori" AND au:Grinin
+  2105.07873v2 | 2021-05-17 | S. G. Shulman; V. P. Grinin | UX Ori Stars Eclipses by Large-Scale Disc Perturbations | MNRAS, 512, 3098-3112 (2022)
+  2403.20065v1 | 2024-03-29 | Vladimir Grinin; Tatiana Demidova | Clumpy accretion as a possible reason of prolonged eclipses of UX~Ori type stars | 
+  2605.26982v1 | 2026-05-26 | P. O. Dimitrieva; L. V. Tambovtseva; V. P. Grinin | Veiling of Photosphere Lines in the Spectra of UX ORI Stars at Deep Light Minima. I. The Star RR Tau | Astron. Rep. 70, 110-114 (2026)
+  1303.4138v1 | 2013-03-18 | W. J. de Wit; V. P. Grinin; I. S. Potravnov | An active asteroid belt causing the UX Ori phenomenon in RZ Psc | 
+  2502.21261v1 | 2025-02-28 | L. V. Tambovtseva; A. A. Djupvik; V. P. Grinin | Observations of UX Ori in deep minima with the Nordic Optical Telescope. I. Analysis of spectral lines | Astronomy & Astrophysics, 2025, Volume 694, id.A257, 18 pp
+  2308.09688v1 | 2023-08-18 | V. P. Grinin; L. V. Tambovtseva; A. A. Djupvik | Modelling UX Ori Star Eclipses based on Spectral Observations with the Nordic Optical Telescope. I. RR Tau | MNRAS 2023, 524, 4047
+### ti:"UXOR" OR ti:"UXors"
+  astro-ph/0306113v2 | 2003-06-05 | C. P. Dullemond; M. E. van den Ancker; B. Acke | Explaining UXOR variability with self-shadowed disks | Astrophys.J. 594 (2003) L47-L50
+  2607.25724v1 | 2026-07-28 | Nariman Ismailov; Faida Surkhai Huseynova; Volkan Bakış | Herbig AeBe Star AS442A as a UXOR-type system | 
+  astro-ph/0411205v1 | 2004-11-08 | Alcione Mora | Kinematics of the circumstellar gas around UXOR stars | 
+  1111.2166v1 | 2011-11-09 | E. H. Semkov; S. P. Peneva | Optical photometry of GM Cep: evidence for UXor type of variability | 
+  1908.08673v1 | 2019-08-23 | I. S. Potravnov; V. P. Grinin; N. A. Serebriakova | Flares of accretion activity of the 20 Myr old UXOR RZ Psc | A&A 630, A64 (2019)
+  1902.04824v1 | 2019-02-13 | P. C. Huang; W. P. Chen; M. Mugrauer | Diagnosing the Clumpy Protoplanetary Disk of the UXor Type Young Star GM Cephei | ApJ, 2019, 871, 183
+### ti:"UX Orionis" AND ti:"variab"
+### au:Koenig AND au:Leisawitz AND ti:"WISE"
+### ti:"dippers" AND au:Cody AND ti:"CSI 2264"
+### ti:"planetary collision afterglow"
+  2310.08360v1 | 2023-10-12 | Matthew Kenworthy; Simon Lock; Grant Kennedy | A planetary collision afterglow and transit of the resultant debris cloud | 2023, Nature, 622, 251-254. Published 2023 October 11 at https://www.nature.com/articles/s41586-023-06573-9
+### ti:"epsilon Aurigae" AND ti:"disk"
+  1004.2464v1 | 2010-04-14 | Brian Kloppenborg; Robert Stencel; John D. Monnier | In the Shadow of the Transiting Disk: Imaging epsilon Aurigae in Eclipse | Nature 464, 870-872(8 April 2010)
+  1203.6511v1 | 2012-03-29 | C. Muthumariappan; M. Parthasarathy | 2D Monte-Carlo Radiative transfer modeling of the disk shaped secondary of Epsilon Aurigae | 
+  1612.05287v3 | 2016-12-15 | Justus L. Gibson; Robert E. Stencel; William Ketzeback | Structure in the Disk of epsilon Aurigae: Analysis of the ARCES and TripleSpec data obtained during the 2010 eclipse | MNRAS 479, Pages 2161-2182, Sept. 2018
+### ti:"eRASS1" AND ti:"main catalogue"
+### ti:"SRG/eROSITA all-sky survey" AND au:Merloni
+  2401.17296v2 | 2024-01-30 | Hannah McCall; Thomas H. Reiprich; Angie Veronica | The SRG/eROSITA All-Sky Survey: View of the Virgo Cluster | A&A 689, A113 (2024)
+  2102.13449v1 | 2021-02-26 | W. Becker; N. Hurley-Walker; Ch. Weinberger | Hoinga: A supernova remnant discovered in the SRG/eROSITA All-Sky Survey eRASS1 | A&A 648, A30 (2021)
+  2401.17306v1 | 2024-01-30 | Sophia G. H. Waddell; J. Buchner; K. Nandra | The SRG/eROSITA all-sky survey: Hard X-ray selected Active Galactic Nuclei | A&A 706, A144 (2026)
+  2406.05118v2 | 2024-06-07 | J. Wolf; M. Salvato; S. Belladitta | The SRG/eROSITA All-Sky Survey: X-ray beacons at late cosmic dawn | A&A 691, A30 (2024)
+  2401.17274v1 | 2024-01-30 | A. Merloni; G. Lamer; T. Liu | The SRG/eROSITA all-sky survey: First X-ray catalogues and data release of the western Galactic hemisphere | A&A, vol. 682, A34 (2024)
+  2401.17276v2 | 2024-01-30 | Y. E. Bahar; E. Bulbul; V. Ghirardini | The SRG/eROSITA All-Sky Survey: Constraints on AGN Feedback in Galaxy Groups | A&A 691, A188 (2024)
+### ti:"Gaia Data Release 4" AND ti:"photometr"
+### ti:"Gaia Data Release 4" AND ti:"variability"
+  2612.05842v1 | 2026-12-03 | Panagiotis Gavras; Lorenzo Rimoldini; Nicholas Chornay | Gaia Data Release 4: General variability detection | 
+  2612.02893v1 | 2026-12-01 | N. Chornay; B. Holl; L. Rimoldini | Gaia Data Release 4: Supervised Classification of Variable Sources | 
+  2612.03491v1 | 2026-12-02 | Marc Audard; Máté Madarász; Julia Roquette | Gaia Data Release 4: Characterising the variability of young stellar objects | 
+  2612.03738v1 | 2026-12-02 |  Gaia Collaboration; A. Castro-Ginard; S. Moreira | Gaia Data Release 4: Star clusters: Detection, dynamics, and stellar variability | 
+  2612.06074v1 | 2026-12-03 | N. Mowlavi; M. Trabucchi; T. Lebzelter | Gaia Data Release 4: The third Gaia catalogue of Long-Period Variable candidates | 
+  2612.02681v1 | 2026-12-01 | Maria I. Carnerero; Claudia M. Raiteri; Elisa Distefano | Gaia Data Release 4: The second Gaia catalogue of variable active galactic nuclei | 
+### ti:"Gaia Data Release 4" AND ti:"H-alpha"
+### ti:"Gaia Data Release 4" AND ti:"artefacts"
+### ti:"Gaia Data Release 4" AND ti:"epoch photometry"
+### ti:"low states" AND ti:"cataclysmic"
+  1902.04334v1 | 2019-02-12 | Jeremy Shears | Low state transitions in the nova-like cataclysmic variable HS 0506+7725 | 
+  1211.1194v1 | 2012-11-06 | E. M. Ratti; T. F. J. van Grunsven; P. G. Jonker | CXOGBSJ174444.7-260330: a new long orbital period cataclysmic variable in a low state | 
+  1401.5055v2 | 2014-01-20 | C. J. Manser; B. T. Gaensicke | Spectroscopy of the enigmatic short-period cataclysmic variable IR Com in an extended low state | 
+### ti:"VY Scl" AND ti:"low state"
+  1409.0939v1 | 2014-09-03 | P. Zemko; M. Orio; K. Mukai | X-ray observations of VY Scl type nova-like binaries in the high and low state | 
+  1312.5122v1 | 2013-12-18 | Polina Zemko; Marina Orio | X-ray observations of VY Scl type nova-like binaries in the high and low state | 
+### ti:"nova-like" AND ti:"low states"
+  1902.04334v1 | 2019-02-12 | Jeremy Shears | Low state transitions in the nova-like cataclysmic variable HS 0506+7725 | 
+  1409.0939v1 | 2014-09-03 | P. Zemko; M. Orio; K. Mukai | X-ray observations of VY Scl type nova-like binaries in the high and low state | 
+  1312.5122v1 | 2013-12-18 | Polina Zemko; Marina Orio | X-ray observations of VY Scl type nova-like binaries in the high and low state | 
+  0801.2503v1 | 2008-01-16 | Ryan T. Hamilton; Edward M. Sion | Far Ultraviolet Spectral Analysis of the Prototype Nova-Like Variable VY Sculptoris from the High State to the Low State | 
+### ti:"Statistical issues" AND au:Koen
+### ti:"long secondary periods" AND ti:"Gaia"
+  2604.09767v1 | 2026-04-10 | Cheyanne Shariat; Kareem El-Badry; Morgan MacLeod | Gaia astrometry disfavors a binary origin for long secondary periods | 
+  2311.04314v1 | 2023-11-07 | Michal Pawlak; Michele Trabucchi; Laurent Eyer | Investigating the Long Secondary Period Phenomenon with the ASAS-SN and Gaia data | 
+  2606.05292v1 | 2026-06-03 | Patryk Iwanek; Piotr A. Kołaczek-Szymański; Dorota M. Skowron | Eppur binaria non é esclusa: Gaia astrometry does not disfavor a binary origin for Long Secondary Periods | 
+### ti:"dust-enshrouded" AND ti:"AGB" AND ti:"WISE"
+### ti:"R Coronae Borealis" AND ti:"ASAS-SN"
+  1809.04075v2 | 2018-09-11 | J. V. Shields; T. Jayasinghe; K. Z. Stanek | An All-Sky Search For R Coronae Borealis Stars in ASAS-SN | 
+  1903.05166v1 | 2019-03-12 | John R. Percy | ASAS-SN Observations of the Pulsation of some R Coronae Borealis (RCB) Stars | 
+### ti:"cataclysmic variables" AND ti:"150 pc"
+### ti:"Symbiotic binaries in the Gaia data"
+  2607.12690v1 | 2026-07-14 | Jaroslav Merc | Symbiotic binaries in the Gaia data. I. Known symbiotics in DR3 and FPR | Monthly Notices of the Royal Astronomical Society, 2026, Volume 546, Issue 3, id.stag125, 12 pp
+  2607.12699v1 | 2026-07-14 | Jaroslav Merc; Lionel Mulato; Joanna Mikołajewska | Symbiotic binaries in the Gaia data. II. Symbiotic candidates from general variability classification in DR3 | 
+### ti:"IPHAS" AND ti:"second data release"
+  1406.4862v2 | 2014-06-18 | Geert Barentsen; H. J. Farnhill; J. E. Drew | The Second Data Release of the INT Photometric H-Alpha Survey of the Northern Galactic Plane (IPHAS DR2) | 
+### ti:"Gaia" AND ti:"DY Per"
+### ti:"Gaia" AND ti:"long-period eclipsing binaries"
+### ti:"Boyajian" OR ti:"KIC 8462852" AND ti:"dimming"
+  2609.02726v1 | 2026-09-02 | Hector Socas-Navarro | Revisiting orbital recurrence in the dimmings of Boyajian's star (KIC~8462852) | 
+  1708.07556v2 | 2017-08-24 | Huan Y. A. Meng; George Rieke; Franky Dubois | Extinction and the Dimming of KIC 8462852 | 
+  1801.00720v1 | 2018-01-02 | H. J. Deeg; R. Alonso; D. Nespral | Non-grey dimming events of KIC 8462852 from GTC spectrophotometry | A&A 610, L12 (2018)
+  1612.07332v2 | 2016-12-21 | Brian D. Metzger; Ken J. Shen; Nicholas C. Stone | Secular Dimming of KIC 8462852 Following its Consumption of a Planet | 
+  1610.03219v1 | 2016-10-11 | Brian C. Lacki | The High Rate of the Boyajian's Star Anomaly as a Phenomenon | 
+  1712.04948v1 | 2017-12-13 | James. R. A. Davenport; Kevin R. Covey; Riley W. Clarke | The GALEX View of "Boyajian's Star" (KIC 8462852) | 
+### ti:"ZTF" AND ti:"dippers" AND ti:"YSO"
+### ti:"forced photometry service" AND ti:"ZTF"

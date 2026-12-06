@@ -1,0 +1,1409 @@
+  
+ 
+ 
+ Gaia-GIC-1: An Evolving Catastrophic Planetesimal Collision Candidate 
+ 
+ 
+ 
+   
+ 
+ 
+  // Restore the saved color scheme preference, or
+  // enact the browser preference if "automatic", 
+  // without expecting DOM load to have completed.
+  //
+  // Also restore any saved readingmode and ToC display preferences.
+  function initializeReadingPreferences() {
+    let saved_theme = localStorage.getItem("ar5iv_theme") || "automatic";
+    if (saved_theme === "automatic") {
+      if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        saved_theme = "dark";
+      }
+    }
+    if (saved_theme == "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      document.documentElement.setAttribute("data-theme", "light");
+    }
+
+    const tocDisplay = localStorage.getItem('arxiv_html_paper_toc_display');
+    if (tocDisplay) {
+      document.documentElement.setAttribute("data-toc-display", tocDisplay);
+    }
+    const readingMode = localStorage.getItem('arxiv_html_paper_reading_mode');
+    if (readingMode) {
+      document.documentElement.setAttribute("data-reading-mode", readingMode);
+    }
+  }
+  // Run as soon as JS starts, to minimize repainting
+  initializeReadingPreferences();
+ 
+ 
+ 
+ 
+ 
+ 
+  
+  
+  /* Reading mode hides the chrome and the empty .arxiv-html-header marker: the pinned JS reads
+     the marker's display to know which way to toggle. The marker draws no box. */
+  .arxiv-html-header { display: contents; }
+  html[data-reading-mode="enabled"] :is(.arxiv-html-site-chrome, .arxiv-html-header, .ds-site-footer) { display: none; }
+  /* The paper controls' icons are blocks, so they sit centred (the pinned JS shows the theme
+     icon by making its span a block). */
+  .arxiv-html-site-chrome .ds-site-header-tools svg { display: block; width: 18px; height: 18px; flex-shrink: 0; fill: currentColor; }
+  /* ar5iv dims every image in dark mode and puts it on a white wash, for paper figures;
+     arXiv's own render as they are (the logo on the bar, the funder logos on their white
+     chips). Important: ar5iv's dark rules are unlayered, as specific as
+     :root:not([data-theme]) img:not(.ltx_no_dark_filter). */
+  :is(.ds-site-header, .ds-site-footer) img { filter: none !important; }
+  .ds-site-header img { background-color: transparent !important; }
+
+  /* Wide (the theme's 1280px): the theme lays the body out as a grid whose full-width top rows
+     were the band's and its sticky reader bar's. The band takes the first and scrolls away; the
+     header, the paper's bar (no site navigation, the paper's controls), takes the second and
+     stays in view, the one sticky bar, with the anchor clearance that requires (DESIGN-POLICIES).
+     The controls show their names. */
+  @media (min-width: 1280px) {
+    html { scroll-padding-top: 80px; }
+    .arxiv-html-site-chrome { display: contents; }
+    .arxiv-html-site-chrome > #ds-announcement { grid-area: announce; }
+    .arxiv-html-site-chrome > .ds-site-header { grid-area: header; position: sticky; top: 0; z-index: 3; }
+    .arxiv-html-site-chrome .tool-icon { display: none; }
+  }
+  /* Narrow: the header scrolls away, and the controls show icons (names kept for screen
+     readers; Why HTML? goes). The theme's contents panel is fixed below where its old sticky
+     bar was, and hidden only once the reader has closed it, so until then it is an invisible box
+     over the header and the paper: it shows only while open, under the chrome, in its place in
+     the page. The paper's footer (build logs, reporting instructions) keeps the text's side
+     inset; the theme gives it none, so it met the screen edges. */
+  @media (max-width: 1279px) {
+    .arxiv-html-site-chrome .tool-wide { display: none; }
+    .arxiv-html-site-chrome .tool-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    html:not([data-toc-display="block"]) .ltx_page_navbar { display: none; }
+    .ltx_page_navbar { position: absolute; top: auto; }
+    .arxiv-html-footer { padding-inline: 1rem; }
+  }
+  
+ 
+ Skip to main content 
+ 
+   
+     
+       Report GitHub Issue 
+       × 
+     
+
+     
+       Title: 
+       
+
+       Content selection saved. Describe the issue below: 
+
+       Description: 
+        
+     
+
+     
+       Submit without GitHub 
+       Submit in GitHub 
+     
+   
+  
+  
+  
+  
+ 
+    
+   
+     
+   
+   
+     
+         
+     
+   
+      Why HTML? 
+     
+          Report Issue 
+          
+           Back to Abstract 
+     
+     
+          Download PDF 
+          
+           Contents 
+     
+     
+          Reading mode 
+     
+     
+                         Colour theme 
+       
+  
+  
+ 
+ 
+   Abstract   
+    I  Introduction   
+    II  Data  
+ 
+    II.1  Optical Light Curves   
+    II.2  Infrared Light Curve   
+    II.3  Spectroscopy   
+    II.4  Spectral Energy Distribution   
+  
+    III  Properties  
+ 
+    III.1  Light Curve Properties   
+    III.2  Periodicity   
+  
+    IV  Discussion  
+ 
+    IV.1  Planetary Collision Impact Scenario   
+    IV.2  Alternative Scenarios   
+  
+    V  Conclusion   
+    VI  Acknowledgments   
+   References   
+    A  Cluster Membership Probability   
+  
+ 
+ 
+ 
+   
+    License: CC BY 4.0
+   
+   
+arXiv:2603.10952v1 [astro-ph.EP] 11 Mar 2026 
+  
+ 
+ Gaia-GIC-1: An Evolving Catastrophic Planetesimal Collision Candidate 
+ 
+  
+ Anastasios Tzanidakis
+ 
+               
+    
+  Thanks:  Corresponding Author:  atzanida@uw.edu 
+ 
+  Affiliation:  Department of Astronomy and the DiRAC Institute, University of Washington, 3910 15th Avenue NE, Seattle, WA 98195, USA
+    
+     
+ James R. A. Davenport
+   
+  Affiliation:  Department of Astronomy and the DiRAC Institute, University of Washington, 3910 15th Avenue NE, Seattle, WA 98195, USA
+     
+
+  Abstract 
+    
+ We report the discovery of the optical dipper and low-luminosity infrared stellar transient Gaia20ehk (hereafter, Gaia-GIC-1), which is currently undergoing high-amplitude variability due to transiting dusty material. In this work, we identify Gaia-GIC-1 as a likely young F-type star based on the spectral energy distribution before the onset of the high-amplitude optical variability. We detect a significant periodic modulation of 380.5 days in Gaia-G band before the onset of the infrared brightening, consistent with a    ∼  \sim   1.1 AU orbit assuming circular orbits and a 1.3 M  ⊙   star. The system has remained in an infrared bright state for    &gt;  &gt;   4 years since the last near-infrared detection, confirmed by recent SPHEREx observations, while continuing to undergo large amplitude irregular optical dimming. We measure the dust temperature from the freshly generated debris to be    ∼  \sim   900 Kelvin based on available WISE photometry, and the dust clump size to have a minimum cross-sectional area of 0.13 AU  2  , and the dust mass      4  ×   10  20       kg   4\text{\times}{10}^{20}\text{\,}\mathrm{kg}   . Currently, optical follow-up spectroscopy has not revealed any prominent features in the system, likely due to its highly variable nature. We hypothesize that Gaia-GIC-1 represents debris recently formed in a planetary collision, which produced a clumpy dust cloud on a bound orbit, producing the observed dimming events. The ongoing collisional activity in this system presents a unique opportunity for understanding terrestrial planet formation. 
+  
+ 
+ 
+ Keywords:  Circumstellar dust(236), Variable stars(1761), Planet formation(1241), 
+ 
+ 
+  I  Introduction 
+
+ 
+ Giant impacts represent some of the most fundamental events in late-stage planetary formation. Canonical planet formation theories predict that terrestrial planets reach their final mass assembly through collisions between up to Mars-sized planetesimals, typically during the first    ∼  \sim   100 Myr of the system evolution  [ 73 , and references therein] . Giant impact collisions are expected to be a common occurrence during the terrestrial planet formation era  [ 5 ] , with collision-generated debris disks persisting for millions of years and producing detectable infrared (IR) excess signatures  [ 72 ] . These collisions are thought to be a primary driver of warm debris disks and occur 10% around young stars  [ 18 ,  28 ] . Numerical simulations indicate that most Earth-like planets experience several giant impact collision events within 2 Gyr, with the vast majority occurring in the first 200 Myr  [ 52 ] . However, these simulations are computationally intensive, and a new generation of machine learning accelerated simulations is being developed to explore wider ranges of impact velocities and masses  [ 35 ] . 
+ 
+ 
+ Time-domain monitoring is now surfacing plausible giant-impact aftermaths among young stars. Intensive photometric monitoring of extreme debris disks (EEDs) reveals week-to-month-long mid-IR and optical modulations that are consistent with optically thick post-impact clumps that shear around the orbits and then collisionally grind down  [ 64 ,  42 ,  65 ,  58 ,  32 ] . Within favorable viewing geometries and impact conditions, excess IR photometric variability is directly connected to the reprocessing of heat and dissipation of freshly generated debris  [ 40 ,  65 ,  58 ] , while the irregular optical variability arises due to the occultation of dusty sheared clumps  [ 27 ] . Optical monitoring of young main-sequence stars has also revealed complex irregular dips with timescales spanning days to years, which have often been attributed to the impact collisions of planetary embryos, though with little presence of IR excess  [ 4 ,  68 ,  75 ,  30 ,  12 ] . The highly variable nature of impact collisions contradicts the scenario of steady-state cascades, and instead points to violent collisions among large bodies in the inner AU. 
+ 
+ 
+ In this study, we present the discovery of Gaia-GIC-1, a low-luminosity infrared transient with simultaneous optical dimming, resulting from what we believe to be the collision of large planetesimals. This is the first such system discovered with the Gaia Alerts, and one of a very small number of such giant impact candidates known. Section   II   presents the details of the discovery and follow-up photometric and spectroscopic data. In Section   III  , we lay out the light curve properties of the discovered system. In Section   IV  , we provide a discussion on the mass and properties of the occulting dust clump. We summarize our conclusions in Section   V   and outline future observations that could further illuminate the nature of this and similar systems. 
+ 
+ 
+ 
+  II  Data 
+
+  
+  Figure 1:  Multi–wavelength view of Gaia-GIC-1.  Top‑left:  DECaPS2 three‑color (    g  ​  r  ​  z   g\,r\,z   ) mosaic,       40  ​  ″   ×  40   ​  ″   40\arcsec\times 40\arcsec   , with the identified star marked by yellow cross‑hairs.  Top‑middle  and  top‑right:  WISE/NEOWISE     W  ​  2   W2    (    4.6  ​  μ   4.6\,\mu   m) cut‑outs of identical size from 2018 and 2024, respectively, showing an increase in mid‑IR brightening and a subtle centroid shift relative to the neighboring field.  Bottom:  unWISE       W  ​  1   /  W   ​  2   W1/W2    NEO7 coadd. The dashed yellow box indicates a 20  ′  x20  ′   region around Gaia-GIC-1. 
+ 
+ 
+  II.1  Optical Light Curves 
+
+ 
+ Gaia20ehk (AT 2020tdg;   Hodgkin et al. 22  ) was first identified by the  Gaia  Photometric Science Alerts (GPSA)  [ 23 ] . We retrieved the GPSA G-band light curve with  GaiaAlertsPy  1    1 
+                  1  
+                
+                
+                
+                
+                
+                
+                
+               github.com/AndyTza/GaiaAlertsPy       [ 67 ] . Archival    i  i   -band detections were gathered from SkyMapper DR4  [ 45 ]  and DECam Plane Survey  [ 60 ]  (DECAPS). Additional follow-up    i  i   -band proprietary photometry was obtained on behalf of the Microlensing Telescope Network (KMTNet;   Kim et al. [34]  ) from the Cerro-Tololo Inter-American Observatory (CTIO) and the South African Astronomical Observatory (SAAO) sites. One    i  i   -band detection was also provided through the SALTICAM target acquisition during spectroscopic follow-up, discussed in Section   II.3  . Standard aperture photometry was performed on the obtained images using  photutils   2    2 
+               2 
+              
+              
+              
+              
+              
+              
+              
+             photutils.readthedocs.io/    . We present an image of the sky location mosaic of Gaia-GIC-1 in Figure   1   identified by several surveys. The collated optical light curve is shown in the top panel of Figure   2  . 
+ 
+   
+  Figure 2:  Compiled optical and infrared light curve of Gaia-GIC-1. ( Top ) Optical Gaia-   G  G    and    i  i    band light curves. The dashed horizontal line is the median Gaia-   G  G    magnitude in quiescence. ( Bottom ) WISE photometry in the W  1   and W  2  , where upside-down triangles indicate the 3-   σ  \sigma    upper limits. The dashed vertical gray lines mark a 380.5-day interval, and the highlighted solid gray line is the epoch of the Gaia alert. The data are available as a machine-readable table. 
+ 
+ 
+ 
+  II.2  Infrared Light Curve 
+
+ 
+ Initial epochal infrared data were obtained using WISE unTIMELY  [ 39 ] , which contained epochs of data up until December 2020 that include up to year 7 of NEOWISE data. To obtain WISE data after 2020, we used the NASA IPAC Infrared Science Archive (IRSA) to download the WISE single epoch images in the W  1   and W  2   bandpasses of all WISE scans between 2021 and 2024  [ 70 ] . We ran forced photometry on the Gaia sky position of Gaia-GIC-1 with a general 2D Gaussian PSF model from  photutils . We converted our PSF flux to Vega magnitudes using zero-point offsets  [ 71 ] . Overall, we find that our derived forced PSF photometry measurements are consistent with the magnitude measurements made using the unTIMELY light curve. Before the onset of the IR outburst, we are unable to draw robust detections of Gaia-GIC-1 in the W  1   and W  2  , respectively, due to its faintness and proximity to a nearby source. We applied a customized image subtraction pipeline based on the ZOGY algorithm  [ 11 ,  74 ]  on the unWISE images. The resulting difference images yielded no detections above a 5   σ  \sigma    threshold prior to MJD 58,500 in either the W  1   or W  2   bands. We therefore treat all WISE photometry before MJD 58,500 as upper limits in our subsequent analysis, demonstrated in Figure   2  . We searched through the archival Infrared Astronomical Satellite (IRAS) images and did not find any corresponding source at the location of Gaia-GIC-1, except for one source       ∼  0.5   \sim 0.5    deg away, which is unlikely to be associated with Gaia-GIC-1. The most recent detection between 1-4.5    μ  \mu   m was made by the SPHEREx mission  [ 13 ] . Flux measurements were obtained via the IRSA SPHEREx spectrophotometry tool. We convolved the linearly interpolated SPHEREx spectrum with the NEOWISE W  1   and W  2   bandpasses using  pyphot   [ 16 ]  and averaged the resulting Vega magnitudes. We note that photometry for this source with SPHEREx is challenging due to the large pixel-scale size of the SPHEREx detector (6.2 arcseconds), and with the nearest stellar source 8.2 arcseconds away. While the SPHEREx detection makes it clear that Gaia-GIC-1 remains IR bright, additional follow-up photometry is needed to monitor its brightness in the optical and infrared. 
+ 
+ 
+ 
+  II.3  Spectroscopy 
+
+ 
+ Optical spectroscopy of Gaia-GIC-1 was obtained using the Goodman High Throughput Spectrograph on the 4.1-meter Southern Astrophysical Research (SOAR) telescope. The initial spectrum was acquired on 2024 December 19 as part of the SOAR2024B-026 program. Observations were conducted using the Red Camera with the 400 lines/mm grating (centered at approximately 600 nm), providing a spectral resolution of     R  ≈  2000   R\approx 2000   . The SOAR reductions were done using  PypeIt   [ 51 ] . Additional spectroscopic observations were obtained with the Robert Stobie Spectrograph (RSS) on the Southern African Large Telescope (SALT) on 2025 February 22 through a Director’s Discretionary Time. Observations utilized the Pg0900 grating with a 1-arcsecond slit in “Faint” gain and “slow” readout modes, yielding a spectral resolution of     R  ≈  1700   R\approx 1700   -   2300  2300   . Two consecutive 20-minute exposures were acquired to allow for cosmic ray rejection. One acquisition image was taken with the SALTCAM finder in the    i  i   -band. Spectroscopic reductions were performed using the RSS reduction pipeline  3    3 
+               3 
+              
+              
+              
+              
+              
+              
+              
+             https://astronomers.salt.ac.za/software/rss-pipeline/    , which applies bad pixel replacement, cosmic ray cleaning, CCD gap filling, wavelength calibration, auto gain correction, and flat fielding. 
+ 
+ 
+ Both optical spectra of Gaia-GIC-1 have a low signal-to-noise ratio (SNR), and are thus difficult to extrapolate any meaningful constraints from either the primary star or any occulting material, likely due to the ongoing large dimming variability Gaia-GIC-1 is experiencing. We fit and divide out the local continuum using a line-free window around the H   α  \alpha    line within     ±  10 Å   \pm\text{10 Å}   , and integrate the continuum-normalized spectrum to measure the equivalent-width (EW) and estimate the 1   σ  \sigma    EW uncertainty by propagating the scatter from the normalized continuum. Both SALT and SOAR did not meet our 5   σ  \sigma    threshold criterion, and we thus report the upper limits of the      |   EW   H  α    |   &lt;   10.3  ​  Å    |\mathrm{EW}_{H_{\alpha}}|&lt;10.3\text{Å}    and      |   EW   H  α    |   &lt;   3  ​  Å    |\mathrm{EW}_{H_{\alpha}}|&lt;3\text{Å}    for SALT and SOAR, respectively. In the SALT spectrum, we identified weak features of the Ca II infrared triplet lines     λ  ​  λ   \lambda\lambda   8498, 8542, and 8662 Å, which would be consistent with photospheric absorption features seen in FGK dwarfs  [ 6 ] . 
+ 
+   
+  Figure 3:  Optical spectra of Gaia-GIC-1 obtained with SOAR (purple) and SALT (black) telescopes. Gray lines show the unbinned spectra, while the colored lines show binned versions for clarity. Flux is given in arbitrary units. 
+ 
+ 
+ 
+  II.4  Spectral Energy Distribution 
+
+ 
+ We constructed the broadband spectral energy distribution (SED) using available archival data of the star before the onset of the IR brightening event to avoid any contamination from excess IR emission. Our SED compilation incorporates photometric measurements from Gaia BP/G/RP photometry  [ 17 ]  and 2MASS     H  ​  J  ​   K  s    HJK_{s}    bands  [ 62 ]  presented in Table   1  . To perform the SED fitting, we used the Modules for Experiments in Stellar Astrophysics  [ 46 ,  47 ,  48 ,  49 ,  50 , MESA]  Isochrones &amp; Stellar Tracks using the  isochrones  package  [ 43 ]  to generate synthetic photometry while simultaneously fitting for fundamental stellar parameters, distance, and extinction presented in Figure   4   using  MultiNest   [ 15 ] . We adopt broad uniform priors for all stellar parameters, uniform 16-84  th   percentile photogeometric distance from   Bailer-Jones et al. [2]  , and uniform extinction values from 1-4 mag based on the E(B-V) values reported by   Schlegel et al. [61]  . Within 30 arc-minutes of Gaia-GIC-1, we identified two open clusters, FSR 1347 and FSR 1352  [ 25 ] . Though Gaia-GIC-1 is not flagged as a member of either cluster, both clusters have derived isochronal ages between 6-16 Myr, extinctions A  V   3-3.9 mag, and distances 3.29 - 3.38 kpc, consistent within the posterior distribution margin derived for Gaia-GIC-1 from   Bailer-Jones et al. [2]  . The astrometric properties of Gaia-GIC-1 are broadly consistent with the FSR 1347/1352 region, with marginal evidence suggesting a possible cluster membership association with FSR 1352 (see  Appendix   A   ). 
+ 
+ 
+ To determine whether the available photometry constrains the stellar age, we performed two SED fits using different age priors. First, motivated by the potential association with FSR 1347/1352, we adopted a narrow uniform age prior       log  10   ⁡   (   t  /  yr   )    ∈   [   6.8  ,   7.5   ]    \log_{10}(t/\mathrm{yr})\in[6.8,\,7.5]    based on the clusters’ ages, while maintaining our broad distance and A  V   priors. Next, we ran a second iteration with a broad age prior       log  10   ⁡   (   t  /  yr   )    ∈   [   6.8  ,   9.5   ]    \log_{10}(t/\mathrm{yr})\in[6.8,\,9.5]    under the scenario that Gaia-GIC-1 is a field star and test if the posterior distribution favors a young age solution. In our broad age prior model, the posterior distribution peaks with a       log  10   ⁡   (   t  /  yr   )    ∼   9   −  8.1    +  9.2     \log_{10}(t/\mathrm{yr})\sim 9^{+9.2}_{-8.1}   , while the narrow age model       log  10   ⁡   (   t  /  yr   )    ∼   7.1   −  6.8    +  7.2     \log_{10}(t/\mathrm{yr})\sim 7.1^{+7.2}_{-6.8}   . Comparing our SED fits, we measured a Bayes factor of       ∼  1   \sim 1   , indicating no preference for either model. While the stellar age cannot be reliably constrained using the available photometry and MIST isochrones alone, the derived stellar parameters remained consistent between both fits. From our fit presented in Figure   4  , we derive a stellar effective temperature of      T  eff   =   6478.8   −  292    +  206     T_{\mathrm{eff}}=6478.8^{+206}_{-292}    K, metallicity of      [   Fe  /  H   ]   =   −   0.2   −  0.4    +  0.5      [\mathrm{Fe/H}]=-0.2^{+0.5}_{-0.4}    dex, and extinction of      A  V   =   3.8   −  0.2    +  0.1     A_{V}=3.8^{+0.1}_{-0.2}    mag. From this fit, we assume a radius of      R  ⋆   =    1.7   −  0.2    +  0.3    ​   R  ⊙     R_{\star}=1.7^{+0.3}_{-0.2}~R_{\odot}   , mass of      M  ⋆   =    1.3   −  0.2    +  0.2    ​   M  ⊙     M_{\star}=1.3^{+0.2}_{-0.2}~M_{\odot}   , distance     d  =   3551   −  396    +  699     d=3551^{+699}_{-396}    pc, surface gravity      log  ⁡  g   =   4.1   −  0.1    +  0.1     \log g=4.1^{+0.1}_{-0.1}    cgs ( https://doi.org/10.5281/zenodo.17982426 (catalog 10.5281/zenodo.17982426) ). Based on the SED posteriors, we interpret Gaia-GIC-1 as a mid-F5 star. 
+ 
+  
+  Figure 4:  Corner plot showing posterior distributions from MIST fitting to pre-eclipse photometry of Gaia-GIC-1. Diagonal panels show marginalized posteriors for Teff, [Fe/H],     A  V   A_{V}   , radius, mass, distance, and log g. The off-diagonal panels show parameter correlations with 68% and 95% confidence contours. 
+ 
+ 
+ 
+ 
+ 
+ Survey/Band 
+ Magnitude 
+ Magnitude Error  
+ 
+ 
+ 
+ 2MASS-H 
+ 15.45 
+ 0.02  
+ 
+ 2MASS-J 
+ 16.19 
+ 0.09  
+ 
+ 2MASS-Ks  4    4 
+                     4 
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                  Possible spurious detection with SNR   ∼  \sim   5    
+ 15.41 
+ 0.21  
+ 
+ Gaia DR2 - BP 
+ 19.68 
+ 0.06  
+ 
+ Gaia DR2 - G 
+ 18.79 
+ 0.002  
+ 
+ Gaia DR2 - RP 
+ 17.71 
+ 0.02  
+ 
+ 
+  Table 1:  Compiled broadband median photometry of Gaia-GIC-1 outside the dimming events before December 2011 or after January 2019. We assume that the intrinsic stellar SED is unchanged before or after the dimming event. 
+ 
+ 
+ 
+ 
+  III  Properties 
+
+ 
+  III.1  Light Curve Properties 
+
+ 
+ From the beginning of the  Gaia  coverage until approximately     MJD  ≲  58 300   {\rm MJD}\lesssim 58\,300    (roughly 2014–2017), the source remained in a quiescent state at     G  ≈  18.8   G\approx 18.8    mag. At least three distinct optical dips are present in Figure   2   between epochs     MJD  ∼  57 000   {\rm MJD}\sim 57\,000    and     MJD  ∼  58 800   {\rm MJD}\sim 58\,800    with average depth of    ∼  \sim   0.4 mag (25   %  \%    reduction in flux) and average timescale of 200 days, though we note that curiously the third dip at epoch    ∼  \sim   58500 was not as deep as the previous dips. While sparse, archival    i  i   -band data from DECaPS and SkyMapper DR4 captured one epoch during the first optical dimming event. Notably, during the first dimming event, the Gaia-G band dropped by 0.4 mag, while the    i  i   -band remained nearly constant, producing a    Δ  \Delta   (G-   i  i   )   ∼  \sim   0.8 mag, which could hint that the obscuring material may be wavelength-dependent. Starting near     MJD  ∼  58 700   {\rm MJD}\sim 58\,700   , the system underwent rapid fading and variability that has been ongoing for at least 4 years, reaching     G  ≈  20.3   G\approx 20.3    mag just before the automated GPSA alert trigger. The average fading rate during this interval is       ∼  0.4   \sim 0.4    mag yr  -1  . Following the alert epoch (    MJD  ≳  59 000   {\rm MJD}\gtrsim 59\,000   ; late 2020 onward), the star has remained faint in optical wavelengths, fluctuating between     G  ≈  19.8   G\approx 19.8    and at least       &gt;  20.8   &gt;20.8    mag. Unlike the earlier monotonic behavior, the post-alert light curve is dominated by irregular variations, with no sign of a sustained re-brightening trend across the current Gaia baseline; however, higher-cadence optical monitoring is required to confirm. 
+ 
+ 
+ The optical evolution is strikingly anti‑correlated with the IR behavior displayed in the bottom panel of Figure   2  , where W 1  and W 2  brighten while the Gaia-   G  G    magnitude fades. However, the IR flux has exhibited a characteristic plateau since 2019. The recent SPHEREx detection has also confirmed that Gaia-GIC-1 is currently bright in the IR. Optical dimming coupled with infrared brightening typically indicates newly formed circumstellar dust obscuring reprocessed thermal IR emission. To measure the dust temperature, we fit a modified blackbody to the epochal WISE photometry after subtracting the stellar contribution from the stellar parameters derived in Section   II.4  . We use the following modified blackbody: 
+ 
+
+  
+  
+       S  λ   ∝     (    λ  0   λ   )   β   ​   B  λ   ​   (   T  d   )     ,   S_{\lambda}\propto\bigg(\frac{\lambda_{0}}{\lambda}\bigg)^{\beta}B_{\lambda}(T_{d}),    
+  
+  (1)    
+ 
+ where     λ  0   \lambda_{0}    is the wavelength at which the optical depth is unity, and    β  \beta    is the spectral emissivity index. Since far-IR observations of Gaia-GIC-1 are currently unavailable to measure the emissivity index directly, we adopt a    β  \beta    value of 0.9 based on the grain-size distribution index in debris disks undergoing collisional cascades  [ 63 ] , and set     λ  0   \lambda_{0}   =100   μ  \mu   m. We simultaneously constrain the dust temperature and radius using MCMC. Figure   5   shows the blackbody fits (top) and dust temperature evolution (bottom). We measure the median posterior distribution dust temperature, which has plateaued at T  dust  =900   ±  \pm   24 K with a characteristic radius of 0.2   ±  \pm   0.04 AU. 
+ 
+ 
+ 
+           
+  Figure 5:  
+( Top ) Spectral energy distribution of Gaia-GIC-1 spanning optical to mid-infrared wavelengths. The black dashed line shows the stellar photosphere model derived from MIST isochrone fitting, with the light gray shaded region indicating the associated uncertainty, and the upside-down triangles denote the     3  ​  σ   3\sigma    upper limits. The solid black line represents a modified blackbody fit to the infrared excess emission after subtracting the photospheric contribution. ( Bottom ) Dust temperature evolution after subtracting the stellar photospheric contribution. The data are available as a machine-readable table. 
+ 
+ 
+ 
+  III.2  Periodicity 
+
+  
+  Figure 6:  Top panel displays the Lomb-Scargle Periodogram of the optical Gaia light curve of Gaia-GIC-1. The dashed and solid lines, bottom to top, are the 5   %  \%    and 1   %  \%    False Alarm Probability levels. The bottom panel displays the normalized flux light curve of Gaia-GIC-1 at a 380.5-day interval. 
+ 
+ 
+ We computed the Lomb-Scargle Periodogram  [ 37 ,  59 ]  on the Gaia-G light curve, before and after the onset of the near-IR excess, separated at the epoch of 2020-09-12, shown in Figure   6  . We find a significant periodic signal at the 380.5-day interval above the 1   %  \%    False Alarm Probability (FAP) interval, which diminishes during the IR bright phase, and is consistent with the optical Gaia-G light curve in the bottom panel of Figure   6  . The FAP intervals were measured using 1,000 bootstrap samples with replacement on the flux values while keeping the observed times. Using our estimated stellar mass of 1.3 M  ⊙   and the measured 380.5-day orbital period, we infer that the dusty material is at a semi-major axis of 1.1 AU. At     MJD  ∼  58 790   {\rm MJD}\sim 58\,790    with the onset of the IR-excess feature, the Gaia-G light curve shows more erratic variability, with no clear signs of periodicity. To test this further, we computed the quasi-periodicity metric (Q)  [ 10 ,  8 ]  based on the top 5 highest peaks in the post-IR periodogram in Figure   6   and in all tested periods, we found high Q   &gt;  &gt;   0.8 values, indicating that the source is likely experiencing aperiodic behavior during the IR-bright phase. 
+ 
+ 
+ 
+ 
+  IV  Discussion 
+
+ 
+  IV.1  Planetary Collision Impact Scenario 
+
+ 
+ Our current interpretation of the available data is that Gaia-GIC-1 resembles a transiting planetary collision afterglow. There are only a handful of known stellar variables associated with anti-correlated near-IR and optical properties, a typical signature of newly generated circumstellar dust. In such instances, the freshly produced dust grains from the collisional debris absorb and scatter in the optical wavelengths, while re-radiating thermally in the infrared  [ 73 ] . The temporal evolution of photometric evolution in Gaia-GIC-1 suggests we may be witnessing the dynamic clearing and geometric evolution of impact-generated debris and the host star. Gaia-GIC-1 most clearly resembles the light curve properties of ASASSN-21qj  [ 32 ,  38 ] , with both systems exhibiting a striking transition from optical quiescent to irregular optical variability accompanied by the brightening in the near-IR. However, we note there are several distinguishing factors of this system. For instance, Gaia-GIC-1 shows three quasi-periodic optical dips before the onset of the irregular variability, which provide a strong constraint on the period of the transiting material to an equivalent semi-major axis of    ∼  \sim   1.1 AU. Such dusty occultation before the onset of the near-IR excess has been observed before, such as the case of HD 161991  [ 65 ] , and other analog systems  [ 42 ] . However, some alternative theories suggest that such complex variables could also be consistent with the breakup of exocometary bodies  [ 38 ] . The large-amplitude and sudden increase in the near-IR flux points to a sudden large generation of a warm circumstellar disk in the inner region. 
+ 
+ 
+ Although the MIST age posteriors do not provide strong constraints on the stellar age, Gaia-GIC-1 displays several indicators that suggest a young age with the current available archival data. We examined the 2MASS color-color locus of Gaia-GIC-1 using its     (   H  −   K  s    )   (H-K_{s})    and     (   H  −  J   )   (H-J)    colors. The target lies within     1  ​  σ   1\sigma    of both the weak-line T-Tauri star (WTTS) and main-sequence loci, while appearing inconsistent with the classical T-Tauri star (CTTS) locus  [ 19 ,  41 ] . While the 2MASS colors alone cannot definitively distinguish a WTTS or main-sequence classification, disfavoring a CTTS classification suggests an age of       &gt;  10   &gt;10   Myr. Our tentative WTTS classification would be consistent with the ages of candidate host clusters FSR 1352/1347, which are generally above 10 Myr and are compatible with our EW  Hα   limits. Population-level statistics of protoplanetary disks suggest that the disk fraction among low-mass young stars drops to a few percent by    &gt;  &gt;   10 Myr in the 3.4-4.6    μ  \mu   m wavelength  [ 56 ] . Given the tentative constraints and clues on the stellar age, a planetary collision would be anticipated at this phase  [ 73 ] . At the present faint and highly irregular optical variability state, follow-up observations make it challenging to constrain any age diagnostic (i.e., joint constraint with SED and gyrochronological  [ 1 ]  or Li I 6708 Å abundance  [ 29 ] . Such constraints would likely only become feasible if the star returns to its quiescent brightness. 
+ 
+ 
+ 
+     
+  Figure 7:  Radius of an occulting clump as a function of semi-major axis. Brown lines show the clump size required to match the observed transit durations (solid: 200 d; dashed: 26 d) for a circular, central transit around a 1.3M  ⊙  , 1.7 R  ⊙   star. The horizontal pink line indicates the equivalent clump size implied by a total occulting cross-section of 0.13  
+ 
+ AU  2  . The vertical purple band shows the semi-major axis corresponding to an orbital period of 380.5 days, corresponding to a    ∼  \sim   1.1 AU orbit.   
+ 
+ 
+ To quantify the debris mass produced by the proposed collision, we estimate the total dust mass based on the IR excess flux. From section   III  , we adopt an average dust temperature of 900 Kelvin, and a total cross-sectional emitting area of 0.13 AU  2  . Assuming the emission is due to small dust grains generated in a collisional cascade, with bulk density 3 g cm  -3   and a grain size distribution of 1 cm - 1    μ  \mu   m, we estimate the total emitting mass to be on the order of 5      ×   10  21    \times 10^{21}    kg. Our derived mass estimate is also consistent with the W  2   excess flux, which yields a similar cross-section of 0.08 AU  2  . We caution that this must be a conservative minimum mass estimate since our distance error is on the order of    ∼  \sim   1 kpc, and the near-IR is probing the heated material within only a few AU  [ 14 ] . Our estimated dust mass is on the mass scale of a small icy moon, such as that of Enceladus  [ 53 ] , which likely indicates that the initial colliding bodies should be considerably larger, though this could be estimated more precisely through collisional simulations  [ 32 ] . 
+ 
+ 
+ The observed transit properties of Gaia-GIC-1 appear to deviate from an edge-on circular orbit. In Figure   7  , we show the anticipated clump radius assuming an edge-on circular orbit capable of producing the observed optical dips. The initial Gaia-G dips have depths of 25% with characteristic durations of 200 days. At the constrained semi-major axis of 1.1 AU, this duration would imply a transiting dust cloud radius of     5  ×   10  2    5\times 10^{2}        R  ⊙   R_{\odot}   , requiring a substantially larger emitting cross-sectional area than the derived 0.13 AU  2  . Conversely, if we adopt the measured cross-sectional area of 0.13 AU  2   at 1.1 AU, the implied transit duration would be only 26 days, which would be inconsistent with observations. We note that the degeneracy between semi-major axis, transit duration, and emitting area likely arises from an elongated dust structure, further supported by the highly asymmetric dimming profiles in the Gaia-G photometry. We constrain the transverse velocity of the occulting material by measuring flux slopes during ingress and egress, assuming the occultations are caused by a sharp dust edge  [ 31 ] . We measure the steepest flux gradient with a transverse velocity of     3.0  ±  0.4   3.0\pm 0.4    km s  -1  , which is substantially lower than the anticipated    ∼  \sim   30 km s  -1   Keplerian velocity at 1.1 AU for a circular orbit. One scenario this could be consistent with is the debris being on a highly eccentric orbit, where the orbital velocity material is minimized near the apoapsis. Such orbital geometry could explain both the extended transit durations and the complex quasi-periodic behavior observed in Gaia-GIC-1. Alternatively, the extended transit durations and asymmetric dip profiles could arise from a gradual distribution of optical depth within the dust cloud itself, rather than being dominated by the physical velocity of the debris, which would be more consistent with the observed dimming profiles. Qualitatively, this scenario suggests an evolving, shearing debris field in which impact ejecta with high velocity dispersion will contribute to a range of semi-major axes a, as predicted by simulations  [ 73 ,  33 ] . 
+ 
+ 
+ 
+  IV.2  Alternative Scenarios 
+
+ 
+ Tidally disrupted bodies, including gas giants  [ 36 ,  44 ] , planets  [ 69 ,  54 ] , and exocomets  [ 55 ] , can reach separations with their host stars that can facilitate either ongoing tidal stripping and Roche lobe overflow, or complete breakup near the Roche limit, by producing strongly asymmetric dusty transits (e.g.,  [ 24 ] ). We explore whether the Gaia-GIC-1 light curve is consistent with tidal disruption of a planetesimal generating warm debris; however, the current available data suggest this scenario is unlikely. At the given constrained mass and radius of the primary star, the Roche limit for a comet-like body (    ρ  ∼   0.5  ​  g  ​   cm   −  3      \rho\sim 0.5\,\mathrm{g\,cm}^{-3}   ) is    ∼  \sim   0.01 AU, while an Earth-like planet (    ρ  ∼   5.5  ​  g  ​   cm   −  3      \rho\sim 5.5\,\mathrm{g\,cm}^{-3}   ) would have an even smaller Roche limit of    ∼  \sim   0.004AU. In the scenario of circularly orbiting dusty material resulting from the disruption of a comet-like body, if the material is near the Roche limit, this would be inconsistent with the initial periodic occultations measured to be at    ∼  \sim   1.1 AU semi-major axis. Similarly, assuming the occulting cross-sectional area of 0.13 AU  2   and stellar radius, the velocity at the Roche limit    ∼  \sim   352 km sec  -1   would imply a transit duration of    ∼  \sim   2 days, which is in stark contrast with the individual 200 day transits we find prior to the onset of the IR-excess nor the estimated 3 km sec  -1   minimum velocity estimated via the steepest flux gradient. For a highly eccentric orbit (e=0.9) at the Roche limit, a comet-like body would have periapsis and apoapsis velocities of    ∼  \sim   5,000 km sec  -1   and    ∼  \sim   85 km sec  -1  , respectively. The resulting transiting timescales would be severely undersampled by the 21-day average Gaia cadence, making this scenario difficult to constrain. Thus, it remains plausible that if the material is near the Roche limit on highly elliptical orbits, and would require higher photometric monitoring to test more concretely. 
+ 
+ 
+ Alternative pathways to produce near-IR excess have also been previously proposed, including gravitational stirring of a dense planetesimal belt by an unseen planet or low-mass companion, and delayed orbital instabilities can trigger collisions, yielding episodic dust production  [ 57 ,  7 ] . We did not find any archival data to suggest that Gaia-GIC-1 is a wide binary system that could drive such orbital instabilities. For example, we examined the Gaia RUWE score to be    ∼  \sim   1, and the nearby stellar source (Gaia DR3 5593847977064283520) is unlikely to be associated with Gaia-GIC-1, as they are 8.3 arcseconds apart and have a large physical separation. 
+ 
+ 
+ Canonical T-Tauri stellar variables have also been found to have irregular variability in the optical and near-IR  [ 9 ] . Though typically, these sources are known to have typical signatures or IR excess due to the presence of a circumstellar disk, signatures of their youth in an optical spectrum, such as signs of ongoing extreme accretion events through the presence of H   α  \alpha    emission  [ 20 ] . Our spectroscopic H   α  \alpha    EW upper limits would also suggest the unlikely scenario of dealing with a CTT star, though, within our detection limits, a more mature WTT star is plausible with typical EW       H  α    {}_{H_{\alpha}}         &lt;  10   &lt;10   Å  [ 3 ] . Given our tentative optical spectrum, we rule out the scenario of a typical Class I/II YSO variability, since we did not find any such emission lines. Systematic searches for dipper variables among both young stellar objects  [ 21 ]  and main-sequence stars  [ 68 ]  have revealed diverse dimming phenomenologies. However, the combination of periodic and asymmetric optical dips, anti-correlated near-IR brightening, and lack of persistent IR excess in Gaia-GIC-1 distinguishes it from typical dipper populations, which generally lack significant IR variability and excess. 
+ 
+ 
+ 
+ 
+  V  Conclusion 
+
+ 
+ We report the discovery of Gaia-GIC-1 (Gaia20ehk), an ongoing optical dimming and low-luminosity infrared stellar transient, which we hypothesize to be undergoing planetesimal collision afterglow seen by Gaia. Based on the constructed archival SED of the source before the irregular dimming events, we constrain the star to be a young F5-type star. Optical follow-up spectroscopy reveals a nearly featureless spectrum, which is likely due to the low SNR and high stellar variability obscured by dust, though we note that no prominent features of stellar accretion were found. Analysis of the Gaia-G optical light curve reveals a quasi-periodic optical dip with    ∼  \sim   25% flux amplitude and timescale of 200 days with a period of    ∼  \sim   380.5 days, implying an orbital semi-major axis of 1.1 AU. Based on the available photometry, we derive a conservative dust mass of 4      ×   10  20    \times 10^{20}    kg, and dust temperature of 900 Kelvin, and suggest that the newly generated circumstellar material is likely from the collision of two planetesimals. Continued optical and near-IR photometry is strongly encouraged, as recent photometric optical-to-near-IR photometric detections show the stellar source to still exhibit strong variability. 
+ 
+ 
+ Continued infrared monitoring of Gaia-GIC-1 with the exceptional sensitivity and broad wavelength coverage of  JWST  is essential for disentangling the origin of its mid‑IR excess and tracing the thermal evolution of any post‑impact debris. Multi‑epoch MIRI photometry and low‑resolution spectroscopy can pin down the temperature–luminosity decay curve of the warm dust, distinguishing a rapidly cooling impact afterglow from passively heated circumstellar material, and possibly resolve key solid‑state features such as the 9–12    μ  ​  m   \mu m    silicate features that could be even more compelling evidence for a giant impact scenario (e.g.,  [ 66 ] ). Integrating time‑resolved  JWST  observations with existing optical and NEOWISE light curves will allow construction of a self‑consistent model of the collision geometry, debris mass, and clearing timescales. Thanks to the Gaia Photometric Science Alerts, we have likely found the first planetesimal impact seen by Gaia and other space-based observatories due to its all-sky photometric coverage over the last decade. Subsequent discoveries can also be driven by the Vera C. Rubin Observatory’s Legacy Survey of Space and Time (LSST)  [ 26 ] . 
+ 
+ 
+ 
+  VI  Acknowledgments 
+
+ 
+ The authors thank the anonymous referee for their helpful comments and suggestions that improved the quality of this work. AT acknowledges useful conversations with Eric Gaidos, Lynne Hillenbrand, and Nick Tusay for understanding the origins of the following system. We thank Chung-Uk Lee for obtaining follow-up photometry and Kishalay De for helping us with the unWISE image differencing analysis. The authors acknowledge support from the Institute for Data Intensive Research in Astrophysics &amp; Cosmology (DiRAC) in the Department of Astronomy at the University of Washington. The DiRAC Institute is supported through generous gifts from the Charles and Lisa Simonyi Fund for Arts and Sciences and the Washington Research Foundation. The authors would also like to acknowledge the generous support from Breakthrough Listen. The Breakthrough Prize Foundation funds the Breakthrough Initiatives, which manage Breakthrough Listen. This publication makes use of data products from the Wide-field Infrared Survey Explorer and NASA/IPAC Infrared Science Archive, which is a joint project of the University of California, Los Angeles, and the Jet Propulsion Laboratory/California Institute of Technology, funded by the National Aeronautics and Space Administration. This publication makes use of data products from the Spectro-Photometer for the History of the Universe, Epoch of Reionization and Ices Explorer (SPHEREx), which is a joint project of the Jet Propulsion Laboratory and the California Institute of Technology, and is funded by the National Aeronautics and Space Administration. This research has made use of publicly available data (https://kmtnet.kasi.re.kr/ulens/) from the KMTNet system operated by the Korea Astronomy and Space Science Institute (KASI) at three host sites of CTIO in Chile, SAAO in South Africa, and SSO in Australia. Data transfer from the host site to KASI was supported by the Korea Research Environment Open NETwork (KREONET). 
+ 
+ 
+ 
+ References 
+
+ 
+  [1] 
+  R. Angus, T. D. Morton, D. Foreman-Mackey, J. van Saders, J. Curtis, S. R. Kane, M. Bedell, R. Kiman, D. W. Hogg, and J. Brewer   (2019) 
+ 
+  Toward Precise Stellar Ages: Combining Isochrone Fitting with Empirical Gyrochronology .
+ 
+  AJ   158  ( 5 ),  pp. 173 .
+ 
+ External Links:   Document ,
+ 1908.07528  
+ 
+ Cited by:   §IV.1  .
+  
+  [2] 
+  C. A. L. Bailer-Jones, J. Rybizki, M. Fouesneau, M. Demleitner, and R. Andrae   (2021) 
+ 
+  Estimating Distances from Parallaxes. V. Geometric and Photogeometric Distances to 1.47 Billion Stars in Gaia Early Data Release 3 .
+ 
+  AJ   161  ( 3 ),  pp. 147 .
+ 
+ External Links:   Document ,
+ 2012.05220  
+ 
+ Cited by:   Figure 8  ,
+  §II.4  .
+  
+  [3] 
+  G. Barentsen, J. S. Vink, J. E. Drew, R. Greimel, N. J. Wright, J. J. Drake, E. L. Martin, L. Valdivielso, and R. L. M. Corradi   (2011) 
+ 
+  T Tauri candidates and accretion rates using IPHAS: method and application to IC 1396 .
+ 
+  MNRAS   415  ( 1 ),  pp. 103–132 .
+ 
+ External Links:   Document ,
+ 1103.1646  
+ 
+ Cited by:   §IV.2  .
+  
+  [4] 
+  T. S. Boyajian, D. M. LaCourse, S. A. Rappaport, D. Fabrycky, D. A. Fischer, D. Gandolfi, G. M. Kennedy, H. Korhonen, M. C. Liu, A. Moor, K. Olah, K. Vida, M. C. Wyatt, W. M. J. Best, J. Brewer, F. Ciesla, B. Csák, H. J. Deeg, T. J. Dupuy, G. Handler, K. Heng, S. B. Howell, S. T. Ishikawa, J. Kovács, T. Kozakis, L. Kriskovics, J. Lehtinen, C. Lintott, S. Lynn, D. Nespral, S. Nikbakhsh, K. Schawinski, J. R. Schmitt, A. M. Smith, Gy. Szabo, R. Szabo, J. Viuho, J. Wang, A. Weiksnar, M. Bosch, J. L. Connors, S. Goodman, G. Green, A. J. Hoekstra, T. Jebson, K. J. Jek, M. R. Omohundro, H. M. Schwengeler, and A. Szewczyk   (2016) 
+ 
+  Planet Hunters IX. KIC 8462852 - where’s the flux? .
+ 
+  MNRAS   457  ( 4 ),  pp. 3988–4004 .
+ 
+ External Links:   Document ,
+ 1509.03622  
+ 
+ Cited by:   §I  .
+  
+  [5] 
+  R. M. Canup   (2004) 
+ 
+  Dynamics of Lunar Formation .
+ 
+  ARA&amp;A   42  ( 1 ),  pp. 441–475 .
+ 
+ External Links:   Document  
+ 
+ Cited by:   §I  .
+  
+  [6] 
+  Y. Chmielewski   (2000) 
+ 
+  The infrared triplet lines of ionized calcium as a diagnostic tool for F, G, K-type stellar atmospheres .
+ 
+  A&amp;A   353 ,  pp. 666–690 .
+ 
+ Cited by:   §II.3  .
+  
+  [7] 
+  M. S. Clement, N. A. Kaib, and J. E. Chambers   (2020) 
+ 
+  Embryo Formation with GPU Acceleration: Reevaluating the Initial Conditions for Terrestrial Accretion .
+ 
+  PSJ   1  ( 1 ),  pp. 18 .
+ 
+ External Links:   Document ,
+ 2005.03668  
+ 
+ Cited by:   §IV.2  .
+  
+  [8] 
+  A. M. Cody and L. A. Hillenbrand   (2018) 
+ 
+  The Many-faceted Light Curves of Young Disk-bearing Stars in Upper Sco – Oph Observed by K2 Campaign 2 .
+ 
+  AJ   156  ( 2 ),  pp. 71 .
+ 
+ External Links:   Document ,
+ 1802.06409  
+ 
+ Cited by:   §III.2  .
+  
+  [9] 
+  A. M. Cody, J. Stauffer, A. Baglin, G. Micela, L. M. Rebull, E. Flaccomio, M. Morales-Calderón, S. Aigrain, J. Bouvier, L. A. Hillenbrand, R. Gutermuth, I. Song, N. Turner, S. H. P. Alencar, K. Zwintz, P. Plavchan, J. Carpenter, K. Findeisen, S. Carey, S. Terebey, L. Hartmann, N. Calvet, P. Teixeira, F. J. Vrba, S. Wolk, K. Covey, K. Poppenhaeger, H. M. Günther, J. Forbrich, B. Whitney, L. Affer, W. Herbst, J. Hora, D. Barrado, J. Holtzman, F. Marchis, K. Wood, M. Medeiros Guimarães, J. Lillo Box, E. Gillen, A. McQuillan, C. Espaillat, L. Allen, P. D’Alessio, and F. Favata   (2014) 
+ 
+  CSI 2264: Simultaneous Optical and Infrared Light Curves of Young Disk-bearing Stars in NGC 2264 with CoRoT and Spitzer—Evidence for Multiple Origins of Variability .
+ 
+  AJ   147  ( 4 ),  pp. 82 .
+ 
+ External Links:   Document ,
+ 1401.6582  
+ 
+ Cited by:   §IV.2  .
+  
+  [10] 
+  A. M. Cody, J. Stauffer, A. Baglin, G. Micela, L. M. Rebull, E. Flaccomio, M. Morales-Calderón, S. Aigrain, J. Bouvier, L. A. Hillenbrand, R. Gutermuth, I. Song, N. Turner, S. H. P. Alencar, K. Zwintz, P. Plavchan, J. Carpenter, K. Findeisen, S. Carey, S. Terebey, L. Hartmann, N. Calvet, P. Teixeira, F. J. Vrba, S. Wolk, K. Covey, K. Poppenhaeger, H. M. Günther, J. Forbrich, B. Whitney, L. Affer, W. Herbst, J. Hora, D. Barrado, J. Holtzman, F. Marchis, K. Wood, M. Medeiros Guimarães, J. Lillo Box, E. Gillen, A. McQuillan, C. Espaillat, L. Allen, P. D’Alessio, and F. Favata   (2014) 
+ 
+  CSI 2264: Simultaneous Optical and Infrared Light Curves of Young Disk-bearing Stars in NGC 2264 with CoRoT and Spitzer—Evidence for Multiple Origins of Variability .
+ 
+  AJ   147  ( 4 ),  pp. 82 .
+ 
+ External Links:   Document ,
+ 1401.6582  
+ 
+ Cited by:   §III.2  .
+  
+  [11] 
+  K. De, M. J. Hankins, M. M. Kasliwal, A. M. Moore, E. O. Ofek, S. M. Adams, M. C. B. Ashley, A. Babul, A. Bagdasaryan, K. B. Burdge, J. Burnham, R. G. Dekany, A. Declacroix, A. Galla, T. Greffe, D. Hale, J. E. Jencson, R. M. Lau, A. Mahabal, D. McKenna, M. Sharma, P. L. Shopbell, R. M. Smith, J. Soon, J. Sokoloski, R. Soria, and T. Travouillon   (2020) 
+ 
+  Palomar Gattini-IR: Survey Overview, Data Processing System, On-sky Performance and First Results .
+ 
+  PASP   132  ( 1008 ),  pp. 025001 .
+ 
+ External Links:   Document ,
+ 1910.13319  
+ 
+ Cited by:   §II.2  .
+  
+  [12] 
+  W. J. de Wit, V. P. Grinin, I. S. Potravnov, D. N. Shakhovskoi, A. Müller, and M. Moerchen   (2013) 
+ 
+  Active asteroid belt causes the UXOR phenomenon in RZ Piscium .
+ 
+  A&amp;A   553 ,  pp. L1 .
+ 
+ External Links:   Document ,
+ 1303.4138  
+ 
+ Cited by:   §I  .
+  
+  [13] 
+  O. Doré, M. W. Werner, M. L. N. Ashby, L. E. Bleem, J. Bock, J. Burt, P. Capak, T. Chang, J. Chaves-Montero, C. H. Chen, F. Civano, I. I. Cleeves, A. Cooray, B. Crill, I. J. M. Crossfield, M. Cushing, S. de la Torre, T. DiMatteo, N. Dvory, C. Dvorkin, C. Espaillat, S. Ferraro, D. Finkbeiner, J. Greene, J. Hewitt, D. W. Hogg, K. Huffenberger, H. Jun, O. Ilbert, W. Jeong, J. Johnson, M. Kim, J. D. Kirkpatrick, T. Kowalski, P. Korngut, J. Li, C. M. Lisse, M. MacGregor, E. E. Mamajek, P. Mauskopf, G. Melnick, B. Ménard, M. Neyrinck, K. Öberg, A. Pisani, J. Rocca, M. Salvato, E. Schaan, N. Z. Scoville, Y. Song, D. J. Stevens, A. Tenneti, H. Teplitz, V. Tolls, S. Unwin, M. Urry, B. Wandelt, B. F. Williams, D. Wilner, R. A. Windhorst, S. Wolk, H. W. Yorke, and M. Zemcov   (2018) 
+ 
+  Science Impacts of the SPHEREx All-Sky Optical to Near-Infrared Spectral Survey II: Report of a Community Workshop on the Scientific Synergies Between the SPHEREx Survey and Other Astronomy Observatories .
+ 
+  arXiv e-prints ,  pp. arXiv:1805.05489 .
+ 
+ External Links:   Document ,
+ 1805.05489  
+ 
+ Cited by:   §II.2  .
+  
+  [14] 
+  C.P. Dullemond and J.D. Monnier   (2010) 
+ 
+  The inner regions of protoplanetary disks .
+ 
+  Annual Review of Astronomy and Astrophysics   48  ( Volume 48, 2010 ),  pp. 205–239 .
+ 
+ External Links:   Document ,
+ Link ,
+ ISSN 1545-4282  
+ 
+ Cited by:   §IV.1  .
+  
+  [15] 
+  F. Feroz, M. P. Hobson, and M. Bridges   (2009) 
+ 
+  MULTINEST: an efficient and robust Bayesian inference tool for cosmology and particle physics .
+ 
+  MNRAS   398  ( 4 ),  pp. 1601–1614 .
+ 
+ External Links:   Document ,
+ 0809.3437  
+ 
+ Cited by:   §II.4  .
+  
+  [16] 
+  Pyphot 
+ 
+ External Links:   Document ,
+ Link  
+ 
+ Cited by:   §II.2  .
+  
+  [17] 
+  Gaia Collaboration, A. Vallenari, A. G. A. Brown, T. Prusti, J. H. J. de Bruijne, F. Arenou, C. Babusiaux, M. Biermann, O. L. Creevey, C. Ducourant, D. W. Evans, L. Eyer, R. Guerra, A. Hutton, C. Jordi, S. A. Klioner, U. L. Lammers, L. Lindegren, X. Luri, F. Mignard, C. Panem, D. Pourbaix, S. Randich, P. Sartoretti, C. Soubiran, P. Tanga, N. A. Walton, C. A. L. Bailer-Jones, U. Bastian, R. Drimmel, F. Jansen, D. Katz, M. G. Lattanzi, F. van Leeuwen, J. Bakker, C. Cacciari, J. Castañeda, F. De Angeli, C. Fabricius, M. Fouesneau, Y. Frémat, L. Galluccio, A. Guerrier, U. Heiter, E. Masana, R. Messineo, N. Mowlavi, C. Nicolas, K. Nienartowicz, F. Pailler, P. Panuzzo, F. Riclet, W. Roux, G. M. Seabroke, R. Sordo, F. Thévenin, G. Gracia-Abril, J. Portell, D. Teyssier, M. Altmann, R. Andrae, M. Audard, I. Bellas-Velidis, K. Benson, J. Berthier, R. Blomme, P. W. Burgess, D. Busonero, G. Busso, H. Cánovas, B. Carry, A. Cellino, N. Cheek, G. Clementini, Y. Damerdji, M. Davidson, P. de Teodoro, M. Nuñez Campos, L. Delchambre, A. Dell’Oro, P. Esquej, J. Fernández-Hernández, E. Fraile, D. Garabato, P. García-Lario, E. Gosset, R. Haigron, J. -L. Halbwachs, N. C. Hambly, D. L. Harrison, J. Hernández, D. Hestroffer, S. T. Hodgkin, B. Holl, K. Janßen, G. Jevardat de Fombelle, S. Jordan, A. Krone-Martins, A. C. Lanzafame, W. Löffler, O. Marchal, P. M. Marrese, A. Moitinho, K. Muinonen, P. Osborne, E. Pancino, T. Pauwels, A. Recio-Blanco, C. Reylé, M. Riello, L. Rimoldini, T. Roegiers, J. Rybizki, L. M. Sarro, C. Siopis, M. Smith, A. Sozzetti, E. Utrilla, M. van Leeuwen, U. Abbas, P. Ábrahám, A. Abreu Aramburu, C. Aerts, J. J. Aguado, M. Ajaj, F. Aldea-Montero, G. Altavilla, M. A. Álvarez, J. Alves, F. Anders, R. I. Anderson, E. Anglada Varela, T. Antoja, D. Baines, S. G. Baker, L. Balaguer-Núñez, E. Balbinot, Z. Balog, C. Barache, D. Barbato, M. Barros, M. A. Barstow, S. Bartolomé, J. -L. Bassilana, N. Bauchet, U. Becciani, M. Bellazzini, A. Berihuete, M. Bernet, S. Bertone, L. Bianchi, A. Binnenfeld, S. Blanco-Cuaresma, A. Blazere, T. Boch, A. Bombrun, D. Bossini, S. Bouquillon, A. Bragaglia, L. Bramante, E. Breedt, A. Bressan, N. Brouillet, E. Brugaletta, B. Bucciarelli, A. Burlacu, A. G. Butkevich, R. Buzzi, E. Caffau, R. Cancelliere, T. Cantat-Gaudin, R. Carballo, T. Carlucci, M. I. Carnerero, J. M. Carrasco, L. Casamiquela, M. Castellani, A. Castro-Ginard, L. Chaoul, P. Charlot, L. Chemin, V. Chiaramida, A. Chiavassa, N. Chornay, G. Comoretto, G. Contursi, W. J. Cooper, T. Cornez, S. Cowell, F. Crifo, M. Cropper, M. Crosta, C. Crowley, C. Dafonte, A. Dapergolas, M. David, P. David, P. de Laverny, F. De Luise, and R. De March   (2023) 
+ 
+  Gaia Data Release 3. Summary of the content and survey properties .
+ 
+  A&amp;A   674 ,  pp. A1 .
+ 
+ External Links:   Document ,
+ 2208.00211  
+ 
+ Cited by:   §II.4  .
+  
+  [18] 
+  H. Genda, H. Kobayashi, and E. Kokubo   (2015) 
+ 
+  Warm Debris Disks Produced by Giant Impacts during Terrestrial Planet Formation .
+ 
+  ApJ   810  ( 2 ),  pp. 136 .
+ 
+ External Links:   Document ,
+ 1508.00977  
+ 
+ Cited by:   §I  .
+  
+  [19] 
+  À. Gras-Velázquez and T. P. Ray   (2005) 
+ 
+  Weak-line T Tauri stars: circumstellar disks and companions. I. Spectral energy distributions and infrared excesses .
+ 
+  A&amp;A   443  ( 2 ),  pp. 541–556 .
+ 
+ External Links:   Document  
+ 
+ Cited by:   §IV.1  .
+  
+  [20] 
+  L. A. Hillenbrand, A. S. Carvalho, D. Stern, M. Connelley, F. Pérez Paolino, A. Shetty, Z. Milby, and H. Isaacson   (2025) 
+ 
+  FUOr-Aur 0544+3330: A New Young Stellar Object Outburst in the Outskirts of Auriga OB1, Viewed Face-on .
+ 
+  ApJ   988  ( 1 ),  pp. 77 .
+ 
+ External Links:   Document ,
+ 2505.11440  
+ 
+ Cited by:   §IV.2  .
+  
+  [21] 
+  L. A. Hillenbrand, T. J. Kiker, M. Gee, O. Lester, N. L. Braunfeld, L. M. Rebull, and M. A. Kuhn   (2022) 
+ 
+  A Zwicky Transient Facility Look at Optical Variability of Young Stellar Objects in the North America and Pelican Nebulae Complex .
+ 
+  AJ   163  ( 6 ),  pp. 263 .
+ 
+ External Links:   Document ,
+ 2203.09633  
+ 
+ Cited by:   §IV.2  .
+  
+  [22] 
+  S. T. Hodgkin, E. Breedt, A. Delgado, D. L. Harrison, M. V. Leeuwen, G. Rixon, T. Wevers, A. Yoldas, N. Ihanec, K. Kruszyńska, K. A. Rybicki, Ł. Wyrzykowski, Z. Kostrzewa-Rutkowska, D. Eappachen, and G. Marton   (2020) 
+ 
+  GaiaAlerts Transient Discovery Report for 2020-09-14 .
+ 
+  Transient Name Server Discovery Report   2020-2792 ,  pp. 1 .
+ 
+ Cited by:   §II.1  .
+  
+  [23] 
+  S. T. Hodgkin, D. L. Harrison, E. Breedt, T. Wevers, G. Rixon, A. Delgado, A. Yoldas, Z. Kostrzewa-Rutkowska, Ł. Wyrzykowski, M. van Leeuwen, N. Blagorodnova, H. Campbell, D. Eappachen, M. Fraser, N. Ihanec, S. E. Koposov, K. Kruszyńska, G. Marton, K. A. Rybicki, A. G. A. Brown, P. W. Burgess, G. Busso, S. Cowell, F. De Angeli, C. Diener, D. W. Evans, G. Gilmore, G. Holland, P. G. Jonker, F. van Leeuwen, F. Mignard, P. J. Osborne, J. Portell, T. Prusti, P. J. Richards, M. Riello, G. M. Seabroke, N. A. Walton, P. Ábrahám, G. Altavilla, S. G. Baker, U. Bastian, P. O’Brien, J. de Bruijne, T. Butterley, J. M. Carrasco, J. Castañeda, J. S. Clark, G. Clementini, C. M. Copperwheat, M. Cropper, G. Damljanovic, M. Davidson, C. J. Davis, M. Dennefeld, V. S. Dhillon, C. Dolding, M. Dominik, P. Esquej, L. Eyer, C. Fabricius, M. Fridman, D. Froebrich, N. Garralda, A. Gomboc, J. J. González-Vidal, R. Guerra, N. C. Hambly, L. K. Hardy, B. Holl, A. Hourihane, J. Japelj, D. A. Kann, C. Kiss, C. Knigge, U. Kolb, S. Komossa, Á. Kóspál, G. Kovács, M. Kun, G. Leto, F. Lewis, S. P. Littlefair, A. A. Mahabal, C. G. Mundell, Z. Nagy, D. Padeletti, L. Palaversa, A. Pigulski, M. L. Pretorius, W. van Reeven, V. A. R. M. Ribeiro, M. Roelens, N. Rowell, N. Schartel, A. Scholz, A. Schwope, B. M. Sipőcz, S. J. Smartt, M. D. Smith, I. Serraller, D. Steeghs, M. Sullivan, L. Szabados, E. Szegedi-Elek, P. Tisserand, L. Tomasella, S. van Velzen, P. A. Whitelock, R. W. Wilson, and D. R. Young   (2021) 
+ 
+  Gaia Early Data Release 3. Gaia photometric science alerts .
+ 
+  A&amp;A   652 ,  pp. A76 .
+ 
+ External Links:   Document ,
+ 2106.01394  
+ 
+ Cited by:   §II.1  .
+  
+  [24] 
+  M. Hon, S. Rappaport, A. Shporer, A. Vanderburg, K. A. Collins, C. N. Watkins, R. P. Schwarz, K. Barkaoui, S. W. Yee, J. N. Winn, A. S. Polanski, E. A. Gilbert, D. R. Ciardi, J. Audenaert, W. Fong, J. Haviland, K. Hesse, D. Muthukrishna, G. Petitpas, E. Hadjiyska Schmelzer, N. Narita, A. Fukui, S. Seager, and G. R. Ricker   (2025) 
+ 
+  A Disintegrating Rocky Planet with Prominent Comet-like Tails around a Bright Star .
+ 
+  ApJ   984  ( 1 ),  pp. L3 .
+ 
+ External Links:   Document ,
+ 2501.05431  
+ 
+ Cited by:   §IV.2  .
+  
+  [25] 
+  E. L. Hunt and S. Reffert   (2024) 
+ 
+  Improving the open cluster census. III. Using cluster masses, radii, and dynamics to create a cleaned open cluster catalogue .
+ 
+  A&amp;A   686 ,  pp. A42 .
+ 
+ External Links:   Document ,
+ 2403.05143  
+ 
+ Cited by:   Figure 8  ,
+  Appendix A  ,
+  §II.4  .
+  
+  [26] 
+  Ž. Ivezić, S. M. Kahn, J. A. Tyson, B. Abel, E. Acosta, R. Allsman, D. Alonso, Y. AlSayyad, S. F. Anderson, J. Andrew, J. R. P. Angel, G. Z. Angeli, R. Ansari, P. Antilogus, C. Araujo, R. Armstrong, K. T. Arndt, P. Astier, É. Aubourg, N. Auza, T. S. Axelrod, D. J. Bard, J. D. Barr, A. Barrau, J. G. Bartlett, A. E. Bauer, B. J. Bauman, S. Baumont, E. Bechtol, K. Bechtol, A. C. Becker, J. Becla, C. Beldica, S. Bellavia, F. B. Bianco, R. Biswas, G. Blanc, J. Blazek, R. D. Blandford, J. S. Bloom, J. Bogart, T. W. Bond, M. T. Booth, A. W. Borgland, K. Borne, J. F. Bosch, D. Boutigny, C. A. Brackett, A. Bradshaw, W. N. Brandt, M. E. Brown, J. S. Bullock, P. Burchat, D. L. Burke, G. Cagnoli, D. Calabrese, S. Callahan, A. L. Callen, J. L. Carlin, E. L. Carlson, S. Chandrasekharan, G. Charles-Emerson, S. Chesley, E. C. Cheu, H. Chiang, J. Chiang, C. Chirino, D. Chow, D. R. Ciardi, C. F. Claver, J. Cohen-Tanugi, J. J. Cockrum, R. Coles, A. J. Connolly, K. H. Cook, A. Cooray, K. R. Covey, C. Cribbs, W. Cui, R. Cutri, P. N. Daly, S. F. Daniel, F. Daruich, G. Daubard, G. Daues, W. Dawson, F. Delgado, A. Dellapenna, R. de Peyster, M. de Val-Borro, S. W. Digel, P. Doherty, R. Dubois, G. P. Dubois-Felsmann, J. Durech, F. Economou, T. Eifler, M. Eracleous, B. L. Emmons, A. Fausti Neto, H. Ferguson, E. Figueroa, M. Fisher-Levine, W. Focke, M. D. Foss, J. Frank, M. D. Freemon, E. Gangler, E. Gawiser, J. C. Geary, P. Gee, M. Geha, C. J. B. Gessner, R. R. Gibson, D. K. Gilmore, T. Glanzman, W. Glick, T. Goldina, D. A. Goldstein, I. Goodenow, M. L. Graham, W. J. Gressler, P. Gris, L. P. Guy, A. Guyonnet, G. Haller, R. Harris, P. A. Hascall, J. Haupt, F. Hernandez, S. Herrmann, E. Hileman, J. Hoblitt, J. A. Hodgson, C. Hogan, J. D. Howard, D. Huang, M. E. Huffer, P. Ingraham, W. R. Innes, S. H. Jacoby, B. Jain, F. Jammes, M. J. Jee, T. Jenness, G. Jernigan, D. Jevremović, K. Johns, A. S. Johnson, M. W. G. Johnson, R. L. Jones, C. Juramy-Gilles, M. Jurić, J. S. Kalirai, N. J. Kallivayalil, B. Kalmbach, J. P. Kantor, P. Karst, M. M. Kasliwal, H. Kelly, R. Kessler, V. Kinnison, D. Kirkby, L. Knox, I. V. Kotov, V. L. Krabbendam, K. S. Krughoff, P. Kubánek, J. Kuczewski, S. Kulkarni, J. Ku, N. R. Kurita, C. S. Lage, R. Lambert, T. Lange, J. B. Langton, L. Le Guillou, D. Levine, M. Liang, K. Lim, C. J. Lintott, K. E. Long, M. Lopez, P. J. Lotz, R. H. Lupton, N. B. Lust, L. A. MacArthur, A. Mahabal, R. Mandelbaum, T. W. Markiewicz, D. S. Marsh, P. J. Marshall, S. Marshall, M. May, R. McKercher, M. McQueen, J. Meyers, M. Migliore, M. Miller, D. J. Mills, C. Miraval, J. Moeyens, F. E. Moolekamp, D. G. Monet, M. Moniez, S. Monkewitz, C. Montgomery, C. B. Morrison, F. Mueller, G. P. Muller, F. Muñoz Arancibia, D. R. Neill, S. P. Newbry, J. Nief, A. Nomerotski, M. Nordby, P. O’Connor, J. Oliver, S. S. Olivier, K. Olsen, W. O’Mullane, S. Ortiz, S. Osier, R. E. Owen, R. Pain, P. E. Palecek, J. K. Parejko, J. B. Parsons, N. M. Pease, J. M. Peterson, J. R. Peterson, D. L. Petravick, M. E. Libby Petrick, C. E. Petry, F. Pierfederici, S. Pietrowicz, R. Pike, P. A. Pinto, R. Plante, S. Plate, J. P. Plutchak, P. A. Price, M. Prouza, V. Radeka, J. Rajagopal, A. P. Rasmussen, N. Regnault, K. A. Reil, D. J. Reiss, M. A. Reuter, S. T. Ridgway, V. J. Riot, S. Ritz, S. Robinson, W. Roby, A. Roodman, W. Rosing, C. Roucelle, M. R. Rumore, S. Russo, A. Saha, B. Sassolas, T. L. Schalk, P. Schellart, R. H. Schindler, S. Schmidt, D. P. Schneider, M. D. Schneider, W. Schoening, G. Schumacher, M. E. Schwamb, J. Sebag, B. Selvy, G. H. Sembroski, L. G. Seppala, A. Serio, E. Serrano, R. A. Shaw, I. Shipsey, J. Sick, N. Silvestri, C. T. Slater, J. A. Smith, R. C. Smith, S. Sobhani, C. Soldahl, L. Storrie-Lombardi, E. Stover, M. A. Strauss, R. A. Street, C. W. Stubbs, I. S. Sullivan, D. Sweeney, J. D. Swinbank, A. Szalay, P. Takacs, S. A. Tether, J. J. Thaler, J. G. Thayer, S. Thomas, A. J. Thornton, V. Thukral, J. Tice, D. E. Trilling, M. Turri, R. Van Berg, D. Vanden Berk, K. Vetter, F. Virieux, T. Vucina, W. Wahl, L. Walkowicz, B. Walsh, C. W. Walter, D. L. Wang, S. Wang, M. Warner, O. Wiecha, B. Willman, S. E. Winters, D. Wittman, S. C. Wolff, W. M. Wood-Vasey, X. Wu, B. Xin, P. Yoachim, and H. Zhan   (2019) 
+ 
+  LSST: From Science Drivers to Reference Design and Anticipated Data Products .
+ 
+  ApJ   873  ( 2 ),  pp. 111 .
+ 
+ External Links:   Document ,
+ 0805.2366  
+ 
+ Cited by:   §V  .
+  
+  [27] 
+  A. P. Jackson, M. C. Wyatt, A. Bonsor, and D. Veras   (2014) 
+ 
+  Debris froms giant impacts between planetary embryos at large orbital radii .
+ 
+  MNRAS   440  ( 4 ),  pp. 3757–3777 .
+ 
+ External Links:   Document ,
+ 1403.1888  
+ 
+ Cited by:   §I  .
+  
+  [28] 
+  A. P. Jackson and M. C. Wyatt   (2012) 
+ 
+  Debris from terrestrial planet formation: the Moon-forming collision .
+ 
+  MNRAS   425  ( 1 ),  pp. 657–679 .
+ 
+ External Links:   Document ,
+ 1206.4190  
+ 
+ Cited by:   §I  .
+  
+  [29] 
+  R. D. Jeffries, R. J. Jackson, N. J. Wright, G. Weaver, G. Gilmore, S. Randich, A. Bragaglia, A. J. Korn, R. Smiljanic, K. Biazzo, A. R. Casey, A. Frasca, A. Gonneau, G. Guiglion, L. Morbidelli, L. Prisinzano, G. G. Sacco, G. Tautvaišienė, C. C. Worley, and S. Zaggia   (2023) 
+ 
+  The Gaia-ESO Survey: empirical estimates of stellar ages from lithium equivalent widths (EAGLES) .
+ 
+  MNRAS   523  ( 1 ),  pp. 802–824 .
+ 
+ External Links:   Document ,
+ 2304.12197  
+ 
+ Cited by:   §IV.1  .
+  
+  [30] 
+  B. JoHantgen, D. M. Rowan, R. Forés-Toribio, C. S. Kochanek, K. Z. Stanek, B. J. Shappee, S. Dong, J. L. Prieto, and T. A. Thompson   (2025) 
+ 
+  A Systematic Search for Big Dippers in ASAS-SN .
+ 
+  arXiv e-prints ,  pp. arXiv:2507.19594 .
+ 
+ External Links:   Document ,
+ 2507.19594  
+ 
+ Cited by:   §I  .
+  
+  [31] 
+  G. M. Kennedy, M. A. Kenworthy, J. Pepper, J. E. Rodriguez, R. J. Siverd, K. G. Stassun, and M. C. Wyatt   (2017) 
+ 
+  The transiting dust clumps in the evolved disc of the Sun-like UXor RZ Psc .
+ 
+  Royal Society Open Science   4  ( 1 ),  pp. 160652 .
+ 
+ External Links:   Document ,
+ 1701.06568  
+ 
+ Cited by:   §IV.1  .
+  
+  [32] 
+  M. Kenworthy, S. Lock, G. Kennedy, R. van Capelleveen, E. Mamajek, L. Carone, F. Hambsch, J. Masiero, A. Mainzer, J. D. Kirkpatrick, E. Gomez, Z. Leinhardt, J. Dou, P. Tanna, A. Sainio, H. Barker, S. Charbonnel, O. Garde, P. Le Dû, L. Mulato, T. Petit, and M. Rizzo Smith   (2023) 
+ 
+  A planetary collision afterglow and transit of the resultant debris cloud .
+ 
+  Nature   622  ( 7982 ),  pp. 251–254 .
+ 
+ Cited by:   §I  ,
+  §IV.1  ,
+  §IV.1  .
+  
+  [33] 
+  S. J. Kenyon and B. C. Bromley   (2005) 
+ 
+  Prospects for Detection of Catastrophic Collisions in Debris Disks .
+ 
+  AJ   130  ( 1 ),  pp. 269–279 .
+ 
+ External Links:   Document ,
+ astro-ph/0503551  
+ 
+ Cited by:   §IV.1  .
+  
+  [34] 
+  S. Kim, C. Lee, B. Park, D. Kim, S. Cha, Y. Lee, C. Han, M. Chun, and I. Yuk   (2016) 
+ 
+  KMTNET: A Network of 1.6 m Wide-Field Optical Telescopes Installed at Three Southern Observatories .
+ 
+  Journal of Korean Astronomical Society   49  ( 1 ),  pp. 37–44 .
+ 
+ External Links:   Document  
+ 
+ Cited by:   §II.1  .
+  
+  [35] 
+  C. Lammers, M. Cranmer, S. Hadden, S. Ho, N. Murray, and D. Tamayo   (2024) 
+ 
+  Accelerating Giant-impact Simulations with Machine Learning .
+ 
+  ApJ   975  ( 2 ),  pp. 228 .
+ 
+ External Links:   Document ,
+ 2408.08873  
+ 
+ Cited by:   §I  .
+  
+  [36] 
+  S. Li, N. Miller, D. N. C. Lin, and J. J. Fortney   (2010) 
+ 
+  WASP-12b as a prolate, inflated and disrupting planet from tidal dissipation .
+ 
+  Nature   463  ( 7284 ),  pp. 1054–1056 .
+ 
+ External Links:   Document ,
+ 1002.4608  
+ 
+ Cited by:   §IV.2  .
+  
+  [37] 
+  N. R. Lomb   (1976) 
+ 
+  Least-Squares Frequency Analysis of Unequally Spaced Data .
+ 
+  Ap&amp;SS   39  ( 2 ),  pp. 447–462 .
+ 
+ External Links:   Document  
+ 
+ Cited by:   §III.2  .
+  
+  [38] 
+  J. P. Marshall, S. Ertel, F. Kemper, C. del Burgo, G. P. P. L. Otten, P. Scicluna, S. T. Zeegers, Á. Ribas, and O. Morata   (2023) 
+ 
+  Sudden Extreme Obscuration of a Sun-like Main-sequence Star: Evolution of the Circumstellar Dust around ASASSN-21qj .
+ 
+  ApJ   954  ( 2 ),  pp. 140 .
+ 
+ External Links:   Document ,
+ 2309.16969  
+ 
+ Cited by:   §IV.1  .
+  
+  [39] 
+  A. M. Meisner, D. Caselden, E. F. Schlafly, and F. Kiwy   (2023) 
+ 
+  unTimely: a Full-sky, Time-domain unWISE Catalog .
+ 
+  AJ   165  ( 2 ),  pp. 36 .
+ 
+ External Links:   Document ,
+ 2209.14327  
+ 
+ Cited by:   §II.2  .
+  
+  [40] 
+  H. Y. A. Meng, K. Y. L. Su, G. H. Rieke, D. J. Stevenson, P. Plavchan, W. Rujopakarn, C. M. Lisse, S. Poshyachinda, and D. E. Reichart   (2014) 
+ 
+  Large impacts around a solar-analog star in the era of terrestrial planet formation .
+ 
+  Science   345  ( 6200 ),  pp. 1032–1035 .
+ 
+ External Links:   Document ,
+ Link ,
+ https://www.science.org/doi/pdf/10.1126/science.1255153  
+ 
+ Cited by:   §I  .
+  
+  [41] 
+  M. R. Meyer, N. Calvet, and L. A. Hillenbrand   (1997) 
+ 
+  Intrinsic Near-Infrared Excesses of T Tauri Stars: Understanding the Classical T Tauri Star Locus .
+ 
+  AJ   114 ,  pp. 288–300 .
+ 
+ External Links:   Document  
+ 
+ Cited by:   §IV.1  .
+  
+  [42] 
+  A. Moór, P. Ábrahám, Á. Kóspál, K. Y. L. Su, G. H. Rieke, K. Vida, G. Cataldi, A. Bódi, Z. Bognár, B. Cseh, G. Csörnyei, N. Egei, A. Farkas, O. Hanyecz, B. Ignácz, C. Kalup, R. Könyves-Tóth, L. Kriskovics, L. Mészáros, A. Pál, A. Ordasi, K. Sárneczky, B. Seli, Á. Sódor, R. Szakáts, J. Vinkó, and G. Zsidi   (2022) 
+ 
+  Mid-infrared time-domain study of recent dust production events in the extreme debris disc of TYC 4209-1322-1 .
+ 
+  MNRAS   516  ( 4 ),  pp. 5684–5701 .
+ 
+ External Links:   Document ,
+ 2210.11856  
+ 
+ Cited by:   §I  ,
+  §IV.1  .
+  
+  [43] 
+  isochrones: Stellar model grid package 
+ 
+ Note:  Astrophysics Source Code Library, record ascl:1503.010 
+ 
+ Cited by:   §II.4  .
+  
+  [44] 
+  T. E. Oberst, J. E. Rodriguez, K. D. Colón, D. Angerhausen, A. Bieryla, H. Ngo, D. J. Stevens, K. G. Stassun, B. S. Gaudi, J. Pepper, K. Penev, D. Mawet, D. W. Latham, T. M. Heintz, B. W. Osei, K. A. Collins, J. F. Kielkopf, T. Visgaitis, P. A. Reed, A. Escamilla, S. Yazdi, K. K. McLeod, L. T. Lunsford, M. Spencer, M. D. Joner, J. Gregorio, C. Gaillard, K. Matt, M. T. Dumont, D. C. Stephens, D. H. Cohen, E. L. N. Jensen, S. Calchi Novati, V. Bozza, J. Labadie-Bartz, R. J. Siverd, M. B. Lund, T. G. Beatty, J. D. Eastman, M. T. Penny, M. Manner, R. Zambelli, B. J. Fulton, C. Stockdale, D. L. DePoy, J. L. Marshall, R. W. Pogge, A. Gould, M. Trueblood, and P. Trueblood   (2017) 
+ 
+  KELT-16b: A Highly Irradiated, Ultra-short Period Hot Jupiter Nearing Tidal Disruption .
+ 
+  AJ   153  ( 3 ),  pp. 97 .
+ 
+ External Links:   Document ,
+ 1608.00618  
+ 
+ Cited by:   §IV.2  .
+  
+  [45] 
+  C. A. Onken, C. Wolf, M. S. Bessell, S. Chang, L. C. Luvaul, J. L. Tonry, M. C. White, and G. S. Da Costa   (2024) 
+ 
+  SkyMapper Southern Survey: Data release 4 .
+ 
+  PASA   41 ,  pp. e061 .
+ 
+ External Links:   Document ,
+ 2402.02015  
+ 
+ Cited by:   §II.1  .
+  
+  [46] 
+  B. Paxton, L. Bildsten, A. Dotter, F. Herwig, P. Lesaffre, and F. Timmes   (2011) 
+ 
+  Modules for Experiments in Stellar Astrophysics (MESA) .
+ 
+  ApJS   192 ,  pp. 3 .
+ 
+ External Links:   1009.1622 ,
+ Document  
+ 
+ Cited by:   §II.4  .
+  
+  [47] 
+  B. Paxton, M. Cantiello, P. Arras, L. Bildsten, E. F. Brown, A. Dotter, C. Mankovich, M. H. Montgomery, D. Stello, F. X. Timmes, and R. Townsend   (2013) 
+ 
+  Modules for Experiments in Stellar Astrophysics (MESA): Planets, Oscillations, Rotation, and Massive Stars .
+ 
+  ApJS   208 ,  pp. 4 .
+ 
+ External Links:   1301.0319 ,
+ Document  
+ 
+ Cited by:   §II.4  .
+  
+  [48] 
+  B. Paxton, P. Marchant, J. Schwab, E. B. Bauer, L. Bildsten, M. Cantiello, L. Dessart, R. Farmer, H. Hu, N. Langer, R. H. D. Townsend, D. M. Townsley, and F. X. Timmes   (2015) 
+ 
+  Modules for Experiments in Stellar Astrophysics (MESA): Binaries, Pulsations, and Explosions .
+ 
+  ApJS   220 ,  pp. 15 .
+ 
+ External Links:   1506.03146 ,
+ Document  
+ 
+ Cited by:   §II.4  .
+  
+  [49] 
+  B. Paxton, J. Schwab, E. B. Bauer, L. Bildsten, S. Blinnikov, P. Duffell, R. Farmer, J. A. Goldberg, P. Marchant, E. Sorokina, A. Thoul, R. H. D. Townsend, and F. X. Timmes   (2018) 
+ 
+  Modules for Experiments in Stellar Astrophysics (MESA): Convective Boundaries, Element Diffusion, and Massive Star Explosions .
+ 
+  ApJS   234 ,  pp. 34 .
+ 
+ External Links:   1710.08424 ,
+ Document  
+ 
+ Cited by:   §II.4  .
+  
+  [50] 
+  B. Paxton, R. Smolec, J. Schwab, A. Gautschy, L. Bildsten, M. Cantiello, A. Dotter, R. Farmer, J. A. Goldberg, A. S. Jermyn, S. M. Kanbur, P. Marchant, A. Thoul, R. H. D. Townsend, W. M. Wolf, M. Zhang, and F. X. Timmes   (2019) 
+ 
+  Modules for Experiments in Stellar Astrophysics (MESA): Pulsating Variable Stars, Rotation, Convective Boundaries, and Energy Conservation .
+ 
+  ApJS   243  ( 1 ),  pp. 10 .
+ 
+ External Links:   Document ,
+ 1903.01426  
+ 
+ Cited by:   §II.4  .
+  
+  [51] 
+  J. Prochaska, J. Hennawi, K. Westfall, R. Cooke, F. Wang, T. Hsyu, F. Davies, E. Farina, and D. Pelliccia   (2020) 
+ 
+  PypeIt: The Python Spectroscopic Data Reduction Pipeline .
+ 
+  The Journal of Open Source Software   5  ( 56 ),  pp. 2308 .
+ 
+ External Links:   Document ,
+ 2005.06505  
+ 
+ Cited by:   §II.3  .
+  
+  [52] 
+  E. V. Quintana, T. Barclay, W. J. Borucki, J. F. Rowe, and J. E. Chambers   (2016) 
+ 
+  The Frequency of Giant Impacts on Earth-like Worlds .
+ 
+  ApJ   821  ( 2 ),  pp. 126 .
+ 
+ External Links:   Document ,
+ 1511.03663  
+ 
+ Cited by:   §I  .
+  
+  [53] 
+  N. J. Rappaport, L. Iess, P. Tortora, A. Anabtawi, S. W. Asmar, L. Somenzi, and F. Zingoni   (2007) 
+ 
+  Mass and interior of enceladus from cassini data analysis .
+ 
+  Icarus   190  ( 1 ),  pp. 175–178 .
+ 
+ External Links:   ISSN 0019-1035 ,
+ Document ,
+ Link  
+ 
+ Cited by:   §IV.1  .
+  
+  [54] 
+  S. Rappaport, A. Levine, E. Chiang, I. El Mellah, J. Jenkins, B. Kalomeni, E. S. Kite, M. Kotson, L. Nelson, L. Rousseau-Nepton, and K. Tran   (2012) 
+ 
+  Possible Disintegrating Short-period Super-Mercury Orbiting KIC 12557548 .
+ 
+  ApJ   752  ( 1 ),  pp. 1 .
+ 
+ External Links:   Document ,
+ 1201.2662  
+ 
+ Cited by:   §IV.2  .
+  
+  [55] 
+  S. Rappaport, A. Vanderburg, T. Jacobs, D. LaCourse, J. Jenkins, A. Kraus, A. Rizzuto, D. W. Latham, A. Bieryla, M. Lazarevic, and A. Schmitt   (2018) 
+ 
+  Likely transiting exocomets detected by Kepler .
+ 
+  MNRAS   474  ( 2 ),  pp. 1453–1468 .
+ 
+ External Links:   Document ,
+ 1708.06069  
+ 
+ Cited by:   §IV.2  .
+  
+  [56] 
+  Á. Ribas, H. Bouy, and B. Merín   (2015) 
+ 
+  Protoplanetary disk lifetimes vs. stellar mass and possible implications for giant planet populations .
+ 
+  A&amp;A   576 ,  pp. A52 .
+ 
+ External Links:   Document ,
+ 1502.00631  
+ 
+ Cited by:   §IV.1  .
+  
+  [57] 
+  G. H. Rieke, K. Y. L. Su, C. Melis, and A. Gáspár   (2021) 
+ 
+  Extreme Variability of the V488 Persei Debris Disk .
+ 
+  ApJ   918  ( 2 ),  pp. 71 .
+ 
+ External Links:   Document ,
+ 2108.02901  
+ 
+ Cited by:   §IV.2  .
+  
+  [58] 
+  G. H. Rieke, K. Y. L. Su, C. Melis, and A. Gáspár   (2021) 
+ 
+  Extreme Variability of the V488 Persei Debris Disk .
+ 
+  ApJ   918  ( 2 ),  pp. 71 .
+ 
+ External Links:   Document ,
+ 2108.02901  
+ 
+ Cited by:   §I  .
+  
+  [59] 
+  J. D. Scargle   (1982) 
+ 
+  Studies in astronomical time series analysis. II. Statistical aspects of spectral analysis of unevenly spaced data. .
+ 
+  ApJ   263 ,  pp. 835–853 .
+ 
+ External Links:   Document  
+ 
+ Cited by:   §III.2  .
+  
+  [60] 
+  E. F. Schlafly, G. M. Green, D. Lang, T. Daylan, D. P. Finkbeiner, A. Lee, A. M. Meisner, D. Schlegel, and F. Valdes   (2018) 
+ 
+  The DECam Plane Survey: Optical Photometry of Two Billion Objects in the Southern Galactic Plane .
+ 
+  ApJS   234  ( 2 ),  pp. 39 .
+ 
+ External Links:   Document ,
+ 1710.01309  
+ 
+ Cited by:   §II.1  .
+  
+  [61] 
+  D. J. Schlegel, D. P. Finkbeiner, and M. Davis   (1998) 
+ 
+  Maps of Dust Infrared Emission for Use in Estimation of Reddening and Cosmic Microwave Background Radiation Foregrounds .
+ 
+  ApJ   500  ( 2 ),  pp. 525–553 .
+ 
+ External Links:   Document ,
+ astro-ph/9710327  
+ 
+ Cited by:   §II.4  .
+  
+  [62] 
+  M. F. Skrutskie, R. M. Cutri, R. Stiening, M. D. Weinberg, S. Schneider, J. M. Carpenter, C. Beichman, R. Capps, T. Chester, J. Elias, J. Huchra, J. Liebert, C. Lonsdale, D. G. Monet, S. Price, P. Seitzer, T. Jarrett, J. D. Kirkpatrick, J. E. Gizis, E. Howard, T. Evans, J. Fowler, L. Fullmer, R. Hurt, R. Light, E. L. Kopan, K. A. Marsh, H. L. McCallon, R. Tam, S. Van Dyk, and S. Wheelock   (2006) 
+ 
+  The Two Micron All Sky Survey (2MASS) .
+ 
+  AJ   131  ( 2 ),  pp. 1163–1183 .
+ 
+ External Links:   Document  
+ 
+ Cited by:   §II.4  .
+  
+  [63] 
+  A. Steele, A. M. Hughes, J. Carpenter, A. Ricarte, S. M. Andrews, D. J. Wilner, and E. Chiang   (2016) 
+ 
+  Resolved Millimeter-wavelength Observations of Debris Disks around Solar-type Stars .
+ 
+  ApJ   816  ( 1 ),  pp. 27 .
+ 
+ External Links:   Document ,
+ 1510.08890  
+ 
+ Cited by:   §III.1  .
+  
+  [64] 
+  K. Y. L. Su, A. P. Jackson, A. Gáspár, G. H. Rieke, R. Dong, J. Olofsson, G. M. Kennedy, Z. M. Leinhardt, R. Malhotra, M. Hammer, H. Y. A. Meng, W. Rujopakarn, J. E. Rodriguez, J. Pepper, D. E. Reichart, D. James, and K. G. Stassun   (2019) 
+ 
+  Extreme Debris Disk Variability: Exploring the Diverse Outcomes of Large Asteroid Impacts During the Era of Terrestrial Planet Formation .
+ 
+  AJ   157  ( 5 ),  pp. 202 .
+ 
+ External Links:   Document ,
+ 1903.10627  
+ 
+ Cited by:   §I  .
+  
+  [65] 
+  K. Y. L. Su, G. M. Kennedy, E. Schlawin, A. P. Jackson, and G. H. Rieke   (2022) 
+ 
+  A Star-sized Impact-produced Dust Clump in the Terrestrial Zone of the HD 166191 System .
+ 
+  ApJ   927  ( 2 ),  pp. 135 .
+ 
+ External Links:   Document ,
+ 2203.02366  
+ 
+ Cited by:   §I  ,
+  §IV.1  .
+  
+  [66] 
+  K. Y. L. Su, A. Moór, C. Xie, I. Pascucci, G. H. Rieke, Á. Kóspál, M. C. Wyatt, P. Ábrahám, L. Matrà, Z. Roumeliotis, and D. J. Wilner   (2025) 
+ 
+  Discovery of Volatile Gas in the Giant Impact Disk Around the 150 Myr Old HD 23514 .
+ 
+  ApJ   988  ( 1 ),  pp. L2 .
+ 
+ External Links:   Document ,
+ 2506.20919  
+ 
+ Cited by:   §V  .
+  
+  [67] 
+  A. Tzanidakis, J. R. A. Davenport, E. C. Bellm, and Y. Wang   (2023) 
+ 
+  Gaia17bpp: A Giant Star with the Deepest and Longest Known Dimming Event .
+ 
+  ApJ   955  ( 1 ),  pp. 69 .
+ 
+ External Links:   Document ,
+ 2306.12409  
+ 
+ Cited by:   §II.1  .
+  
+  [68] 
+  A. Tzanidakis, J. R. A. Davenport, N. Caplar, E. C. Bellm, W. Beebe, D. Branton, S. Campos, A. J. Connolly, M. DeLucchi, K. Malanchev, and S. McGuire   (2025) 
+ 
+  A Systematic Search for Main-sequence Dipper Stars Using the Zwicky Transient Facility .
+ 
+  ApJ   991  ( 1 ),  pp. 118 .
+ 
+ External Links:   Document ,
+ 2508.03964  
+ 
+ Cited by:   §I  ,
+  §IV.2  .
+  
+  [69] 
+  A. Vanderburg, J. A. Johnson, S. Rappaport, A. Bieryla, J. Irwin, J. A. Lewis, D. Kipping, W. R. Brown, P. Dufour, D. R. Ciardi, R. Angus, L. Schaefer, D. W. Latham, D. Charbonneau, C. Beichman, J. Eastman, N. McCrady, R. A. Wittenmyer, and J. T. Wright   (2015) 
+ 
+  A disintegrating minor planet transiting a white dwarf .
+ 
+  Nature   526  ( 7574 ),  pp. 546–549 .
+ 
+ External Links:   Document ,
+ 1510.06387  
+ 
+ Cited by:   §IV.2  .
+  
+  [70] 
+  WISE Team   (2020) 
+ 
+  WISE all-sky single exposure (l1b) source table .
+ 
+   IPAC .
+ 
+ Note:  Data 
+ 
+ External Links:   Document ,
+ Link  
+ 
+ Cited by:   §II.2  .
+  
+  [71] 
+  E. L. Wright, P. R. M. Eisenhardt, A. K. Mainzer, M. E. Ressler, R. M. Cutri, T. Jarrett, J. D. Kirkpatrick, D. Padgett, R. S. McMillan, M. Skrutskie, S. A. Stanford, M. Cohen, R. G. Walker, J. C. Mather, D. Leisawitz, T. N. Gautier, I. McLean, D. Benford, C. J. Lonsdale, A. Blain, B. Mendez, W. R. Irace, V. Duval, F. Liu, D. Royer, I. Heinrichsen, J. Howard, M. Shannon, M. Kendall, A. L. Walsh, M. Larsen, J. G. Cardon, S. Schick, M. Schwalm, M. Abid, B. Fabinsky, L. Naes, and C. Tsai   (2010) 
+ 
+  The Wide-field Infrared Survey Explorer (WISE): Mission Description and Initial On-orbit Performance .
+ 
+  AJ   140  ( 6 ),  pp. 1868–1881 .
+ 
+ External Links:   Document ,
+ 1008.0031  
+ 
+ Cited by:   §II.2  .
+  
+  [72] 
+  M. C. Wyatt   (2008) 
+ 
+  Evolution of debris disks. .
+ 
+  ARA&amp;A   46 ,  pp. 339–383 .
+ 
+ External Links:   Document  
+ 
+ Cited by:   §I  .
+  
+  [73] 
+  M. C. Wyatt and A. P. Jackson   (2016) 
+ 
+  Insights into Planet Formation from Debris Disks. II. Giant Impacts in Extrasolar Planetary Systems .
+ 
+  Space Sci. Rev.   205  ( 1-4 ),  pp. 231–265 .
+ 
+ External Links:   Document ,
+ 1603.04857  
+ 
+ Cited by:   §I  ,
+  §IV.1  ,
+  §IV.1  ,
+  §IV.1  .
+  
+  [74] 
+  B. Zackay, E. O. Ofek, and A. Gal-Yam   (2016) 
+ 
+  Proper Image Subtraction—Optimal Transient Detection, Photometry, and Hypothesis Testing .
+ 
+  ApJ   830  ( 1 ),  pp. 27 .
+ 
+ External Links:   Document ,
+ 1601.02655  
+ 
+ Cited by:   §II.2  .
+  
+  [75] 
+  N. L. Zakamska, G. Adamane Pallathadka, D. Bizyaev, J. Merc, J. E. Owen, K. C. Schlaufman, K. Bąkowska, S. Bednarz, K. Bernacki, A. Gurgul, K. R. Hall, F. Hambsch, K. Kotysz, S. Kurowski, A. Liakos, P. J. Mikołajczyk, E. Pakštienė, G. Pojmański, A. Popowicz, H. Reggiani, D. E. Reichart, Ł. Wyrzykowski, J. Zdanavičius, M. Żejmo, P. Zieliński, and S. Zola   (2025) 
+ 
+  ASASSN-24fw: Candidate circumplanetary disk occultation of a main-sequence star .
+ 
+  arXiv e-prints ,  pp. arXiv:2507.05367 .
+ 
+ External Links:   Document ,
+ 2507.05367  
+ 
+ Cited by:   §I  .
+  
+ 
+ 
+  
+  
+ 
+  Appendix A  Cluster Membership Probability 
+
+ 
+ We performed a Gaussian Mixture Model (GMM) analysis to assess the cluster membership probability of Gaia-GIC-1 of two identified open clusters within    &lt;  &lt;   30-arcminutes. We constructed a training set consisting of flagged members of FSR 1347 and FSR 1352 from Gaia DR3  [ 25 ] , along with field stars within the same sky footprint. We initialized our GMM on K=3 clusters, and trained it on the three-dimensional astrometry available from Gaia DR3, including parallax and the proper motions (     μ  α   ​  cos  ​   (  δ  )    \mu_{\alpha}\text{cos}(\delta)   ,     μ  δ   \mu_{\delta}   ,    ω  \omega   ). To account for measurement uncertainties, we employed a Monte Carlo approach, drawing 1000 realizations from the astrometric parameters for Gaia-GIC-1 distributions centered on the measured values with widths of 2   σ  \sigma    of the reported Gaia DR3 uncertainties. For each realization, we computed the posterior probability of membership of each component. We found a median membership probability of P(FSR 1352)=0.6, compared to P(Field)=0.38 and P(FSR 1347)   ≈  \approx   0, suggesting marginal evidence that Gaia-GIC-1 might be a member of FSR 1352, though we caution that this should be done more concretely if radial velocities are obtained for Gaia-GIC-1 and both clusters. We present our diagnostic plots in Figure   8  . 
+ 
+  
+  Figure 8:  Astrometric and photometric properties of FSR 1347, FSR 1352, and Gaia-GIC-1 (magenta star). ( Left ): Sky distribution of the two open clusters, where the solid lines represent the 50% cluster membership and dashed lines the total cluster radius  [ 25 ] . ( Center Left ) Proper motions of the identified clusters, including the reported 2D proper motions, are reported in both Gaia DR2 and Gaia DR3. For reference, we also include the field median marked. ( Center Right ) Probability distribution of the reported cluster member distances and Gaia-GIC-1 from   Bailer-Jones et al. [2]  . ( Right ) Extinction corrected Gaia DR3 color-magnitude diagram including the open cluster members and the position of Gaia-GIC-1. 
+ 
+ 
+ 
+ 
+ 
+ 
+   
+    Experimental support, please
+     view the build logs 
+    for errors. Generated by
+     
+       
+        L
+         A 
+        T
+         E 
+       
+       xml 
+       
+     .
+   
+   
+     Instructions for reporting errors 
+     We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+      support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+      methods listed below: 
+     
+       Click the "Report Issue"  ( 
+             
+           )  button, located in the page header. 
+     
+      Tip:  You can select the relevant text first, to include it in your report. 
+     Our team has already identified  the following issues . We appreciate your time reviewing and reporting rendering errors we
+      may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+      should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+      all. 
+     Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a  list of packages that need conversion , and welcome  developer contributions . 
+   
+  
+   
+     
+       
+        We gratefully acknowledge support from our   major funders  ,
+          member institutions   ,    ,
+        and all contributors.
+       
+       
+         About   &middot; 
+         Help   &middot; 
+         Contact   &middot; 
+         Subscribe   &middot; 
+         Copyright   &middot; 
+         Privacy   &middot; 
+         Accessibility   &middot; 
+         Operational Status  (opens in new tab)  
+       
+     
+   
+  
+   
+      
+       
+     
+   
+  
+ 

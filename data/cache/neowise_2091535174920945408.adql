@@ -1,0 +1,3 @@
+-- service: https://irsa.ipac.caltech.edu/TAP
+-- fetched: 2026-12-06 12:28:57
+SELECT mjd, w1mpro, w1sigmpro, w2mpro, w2sigmpro, qual_frame FROM neowiser_p1bs_psd WHERE CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 282.344371610032, 33.910737341807064, 0.0008333333333333334)) = 1

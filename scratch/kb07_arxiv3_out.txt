@@ -1,0 +1,21 @@
+### au:Koenig_X AND ti:"young stellar objects"
+  2306.03728v1 | 2023-06-06 | L. M. Rebull; R. L. Anderson; G. Hall | Young Stellar Object Candidates in IC 417 | 
+  1703.02771v2 | 2017-03-08 | G. Saral; J. L. Hora; M. Audard | Young Stellar Objects in the Massive Star-Forming Regions W51 and W43 | 
+### ti:"classification scheme for young stellar objects"
+  1407.2262v1 | 2014-07-08 | Xavier Koenig; David Leisawitz | A Classification Scheme for Young Stellar Objects Using the WIDE-FIELD INFRARED SURVEY EXPLORER AllWISE Catalog: Revealing Low-Density Star Formation in the Outer Galaxy | 
+### ti:"CSI 2264" AND ti:"dips"
+  1501.06609v1 | 2015-01-26 | John Stauffer; Ann Marie Cody; Pauline McGinnis | CSI 2264: Characterizing Young Stars in NGC 2264 with Short-Duration, Periodic Flux Dips in their Light Curves | 
+  1701.04842v1 | 2017-01-17 | M. G. Guarcello; E. Flaccomio; G. Micela | CSI 2264: Simultaneous optical and X-ray variability in pre-Main Sequence stars. I: Time resolved X-ray spectral analysis during optical dips and accretion bursts in stars with disks | A&A 602, A10 (2017)
+### ti:"CSI 2264" AND ti:"dippers"
+### ti:"Alcock" AND ti:"DY Per"
+### ti:"DY Persei" AND ti:"MACHO"
+### ti:"VY Sculptoris" AND ti:"low states" AND ti:"Leach"
+### ti:"low states" AND ti:"VY Scl"
+  1409.0939v1 | 2014-09-03 | P. Zemko; M. Orio; K. Mukai | X-ray observations of VY Scl type nova-like binaries in the high and low state | 
+  1312.5122v1 | 2013-12-18 | Polina Zemko; Marina Orio | X-ray observations of VY Scl type nova-like binaries in the high and low state | 
+### ti:"Gaia" AND ti:"cataclysmic" AND ti:"low state"
+### ti:"Gaia Data Release 4" AND ti:"photometric content"
+### ti:"Gaia Data Release 4" AND ti:"BP/RP"
+  2612.03817v1 | 2026-12-02 | P. Montegriffo; F. De Angeli; R. Andrae | Gaia Data Release 4: External calibration of BP/RP low-resolution spectroscopic data | 
+  2612.05304v1 | 2026-12-03 | M. Bellazzini; P. Montegriffo; F. DeAngeli | Gaia Data Release 4: Synthetic photometry from Gaia BP/RP spectra and the Gaia-DR4 Synthetic Photometry Catalogue | 
+### ti:"Gaia Data Release 4" AND ti:"Halpha"

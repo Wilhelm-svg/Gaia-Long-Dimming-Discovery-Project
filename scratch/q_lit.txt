@@ -1,0 +1,18 @@
+ti:Gaia AND ti:alerts
+abs:"Gaia alert" AND (abs:fading OR abs:dimming OR abs:dip OR abs:dipping)
+abs:"R Coronae Borealis" AND abs:Gaia
+abs:"VY Scl" AND abs:Gaia
+abs:Gaia AND abs:"low state" AND abs:cataclysmic
+abs:Gaia AND abs:"long-duration" AND (abs:dimming OR abs:occultation OR abs:dip)
+abs:Gaia AND abs:"dimming events"
+abs:Gaia AND abs:"fading" AND abs:"young stellar"
+abs:"Gaia" AND abs:"symbiotic" AND abs:alert
+au:Hodgkin AND abs:Gaia
+au:Kun_M AND abs:Gaia
+au:Marton_G AND abs:Gaia
+au:Tisserand AND abs:Gaia
+abs:Gaia AND abs:"epoch photometry" AND (abs:dimming OR abs:fading OR abs:dips OR abs:dipper)
+abs:"Gaia DR3" AND (abs:dimming OR abs:dippers OR abs:fading) AND abs:"light curves"
+abs:"disk occultation" OR abs:"occulting disk" OR abs:"eclipsing disk"
+abs:Gaia AND abs:"Boyajian" OR abs:"KIC 8462852-like"
+abs:"Gaia17bpp"

@@ -1,0 +1,7 @@
+-- service: https://gea.esac.esa.int/tap-server/tap
+-- fetched: 2026-12-06 00:20:39
+SELECT TOP 20 u.source_id, s.phot_g_scanangle_sig24, g.phot_g_mean_mag, g.random_index
+        FROM gaiadr4.vari_unsupervised AS u
+        LEFT OUTER JOIN gaiadr4.spurious_signal AS s ON s.source_id = u.source_id
+        LEFT OUTER JOIN gaiadr4.gaia_source AS g ON g.source_id = u.source_id
+        WHERE u.model_name = 'VADE_BRIGHT'

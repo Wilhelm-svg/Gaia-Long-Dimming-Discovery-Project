@@ -1,0 +1,4 @@
+-- service: https://gea.esac.esa.int/tap-server/tap
+-- fetched: 2026-12-06 11:50:17
+SELECT source_id, phot_g_mean_mag, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',83.0911519345931,37.684256558308256))*3600 AS sep
+                      FROM gaiadr4.gaia_source WHERE CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',83.0911519345931,37.684256558308256,0.001388888888888889))=1

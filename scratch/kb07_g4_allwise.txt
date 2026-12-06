@@ -1,0 +1,8 @@
+## Gaia17akq
+           designation      ra     dec  w1mpro  w1sigmpro  w2mpro  w2sigmpro  w3mpro  w3sigmpro  w3snr  w4mpro  w4snr cc_flags  ext_flg ph_qual    sep  w1w2   w2w3   w3w4
+0  J172204.75-422726.6  260.52 -42.457  11.609      0.024  11.779      0.023  11.248        NaN    1.2   8.961   -0.3     00P0        0    AAUU  7.048 -0.17  0.531  2.287
+## Gaia19apf
+           designation      ra     dec  w1mpro  w1sigmpro  w2mpro  w2sigmpro  w3mpro  w3sigmpro  w3snr  w4mpro  w4snr  cc_flags  ext_flg ph_qual    sep   w1w2   w2w3   w3w4
+0  J120412.03-494943.5  181.05 -49.829  14.743      0.031  14.802      0.052  13.123        NaN   -0.7   9.564   -1.2         0        0    AAUU  6.668 -0.059  1.679  3.559
+## Gaia19dss
+no AllWISE row: empty

@@ -1,0 +1,3326 @@
+Astronomy & Astrophysics manuscript no. pdflatex ©ESO 2026
+December 3, 2026
+Gaia Data Release 4: The bottom of the main sequence
+Gaia Collaboration, L M. Sarro
+ , R. L. Smart
+ , A. Mohandasan
+ , A. C. Lanzafame
+ , U. Abbas
+ ,
+C. A. L. Bailer-Jones, A. Castro-Ginard
+ , et al.
+(Full author list and affiliations details can be found after the references)
+Received 17 September 2026 / Accepted 13 November 2026
+ABSTRACT
+Context. Gaia Data Release 4 (DR4) represents a significant advance with respect to previous data releases. It is based on a time baseline of 66
+months and includes many new products, from epoch data (astrometry, photometry and spectra) to derived astrophysical quantities.
+Aims. With this work, we aimed at characterising the main sequence fainter than MG > 9.5 mag using the Gaia DR4 data. In doing so, we explored
+the wealth and limits of the Gaia data in DR4. We studied this domain of the Hertzsprung-Russell diagram from several perspectives, including
+the luminosity function, activity, kinematical ages, multiplicity, and the chemodynamical properties of the populations.
+Methods. We defined a Gaia bottom of the main sequence (GBMS) catalogue using distance posteriors, and we provide selection flags and criteria
+that can be used for the definition of subsamples with quality levels adapted to particular scientific contexts. We studied several aspects of the
+catalogue and illustrated the effects of particular choices of the selection criteria. Finally, we augmented the very faint end of the GBMS catalogue
+with new astrometric solutions derived by combining Gaia epoch astrometry with non-Gaia observations.
+Results. We found smooth trends for several activity indicators across the main sequence with no evidence of a sharp transition. We detected a
+chemical separation between two distinct populations in the [M/H]− [α/Fe] diagram. We identified 426,179 high-confidence binary candidates
+and 240,818 high-confidence higher-order multiple-system candidates out of a total of 2,115,396 binaries and 2,887,258 higher-order multiples,
+respectively, in a subsample of 13,082,495 million sources of the GBMS catalogue out to a heliocentric distance of 500 pc. We found new
+astrometric solutions at the stellar-substellar boundary when combining Gaia with non-Gaia observations, and the luminosity function dip found
+in previous studies at MG ≈ 17–18 mag (spectral types L4-L6) remains visible in the Gaia DR4 data.
+Key words. catalogs – stars: fundamental parameters – stars: brown dwarfs – stars: low-mass – galaxy: stellar content – galaxy: kinematics and
+dynamics
+1. Introduction
+The bottom of the main sequence contains the coolest and least
+massive stars and its extension to the non-stellar regime. This
+domain of the Hertzsprung-Russel diagram sets the scene for
+several physical processes essential for the understanding of key
+areas of astrophysics.
+Since M-type dwarfs are the most numerous spectral
+type (75% of the census of stars inside 10 pc according to
+Henry & Jao 2024), they represent a major component of the
+Galaxy. This prevalence is more evident in local censuses of
+the solar neighbourhood (Reylé et al. 2021; Winters et al. 2021;
+Golovin et al. 2023), where M-type dwarfs dominate the mass
+function (Kirkpatrick et al. 2024) and their statistical distribu-
+tions can be studied with unparalleled detail. The ubiquity and
+extremely long evolutionary timescales of red dwarfs make them
+useful probes of Galactic evolution (Souto et al. 2022), and their
+low luminosities and radii make them ideal targets for terres-
+trial exoplanet searches in the solar neighbourhood (Ricker et al.
+2015; Sebastian et al. 2021; Ribas et al. 2023). Spectra and as-
+trophysical parameters for M-type dwarfs have been recently
+compiled for 820,493 sources in Li et al. (2025a), and a carefully
+curated list of sources with well-determined spectral energy dis-
+tributions and stellar parameters were used as an input catalogue
+for the CARMENES project (Cifuentes et al. 2020).
+The transition between partially and fully convective in-
+teriors is hypothesised to occur in the stellar regime. The
+colour–absolute magnitude diagram (CAMD) feature near MG ≈
+10.2 mag known as the Jao gap (Jao et al. 2018; Jao & Feiden
+2020; Griggio et al. 2026) has been proposed as evidence of
+this transition to fully convective interiors (MacDonald & Gizis
+2018; Baraffe & Chabrier 2018; Mansfield & Kroupa 2023, and
+references therein). Under this hypothesis, the Jao gap would be
+the result of the ‘convective kissing instability’ proposed ear-
+lier by van Saders & Pinsonneault (2012), which produces a pe-
+riod of structural instability and radial pulsations caused by non-
+equilibrium 3He fusion in the stellar core. During this period,
+stars in a narrow range of masses (0.34–0.36 M⊙) undergo inter-
+mittent mixing between the core and envelope convection zones,
+which are separated by a radiative layer. This transition is also
+thought to play a central role in the origin and evolution of mag-
+netic activity (starspots, flares, chromospheric activity, angular
+momentum loss; Lu et al. 2024). For stars with a solidly rotating
+radiative core and a differentially rotating convective envelope,
+the magnetic field is thought to be generated by the α-Ω dy-
+namo mechanism first proposed by Parker (1955). Fully convec-
+tive stars, however, lack the tachocline layer at the boundary be-
+tween the radiative core and the differentially rotating convective
+envelope, where the Ω mechanism takes place. These stars are
+hypothesised to generate magnetic fields via the α2 mechanism
+(Chabrier & Küker 2006). Therefore, substantial changes in the
+magnetic properties of stars across the boundary are expected.
+Although there is observational evidence of differences between
+early- and late-M spectral types in terms of the signatures of
+magnetic activity (Li et al. 2025b; Jao et al. 2023; Zhang et al.
+2021, and references therein), the question is far from settled
+(Wright et al. 2018).
+Article number, page 1
+arXiv:2612.03434v1  [astro-ph.SR]  2 Dec 2026
+A&A proofs: manuscript no. pdflatex
+Further down along the main sequence, one encounters a
+second fundamental transition: the stellar–substellar boundary.
+While the least massive stars (spectral types M and early L) re-
+main almost unchanged in the observational main sequence for
+many Hubble lifetimes. Across the boundary, brown dwarfs lack
+a sustained source of energy that can counterbalance continu-
+ous cooling on timescales of megayears (Dieterich et al. 2014),
+although the most massive brown dwarfs can fleetingly fuse
+deuterium or even lithium shortly after birth. Brown dwarfs
+move along the sequence towards the later spectral types as they
+cool and age. Recent theoretical models of this cooling pro-
+cess include dust and cloud components for the coolest objects
+(Morley et al. 2012), non-grey atmospheres (Marley et al. 2021),
+disequilibrium chemistry due to vertical mixing (Phillips et al.
+2020), and a new equation of state for dense hydrogen-helium
+mixtures (Chabrier et al. 2023). A detailed account of the pop-
+ulation properties of the substellar domain can be found in
+Kirkpatrick et al. (2021) and Kirkpatrick et al. (2024), and a
+list of more than 4000 confirmed ultra-cool dwarfs (UCDs)
+and imaged exoplanets can be consulted in the Ultracool-
+Sheet1(Best et al. 2025).
+The analysis of multiplicity rates and orbital parame-
+ter distributions provides insights into formation mechanisms
+(Offner et al. 2023). Recent studies of multiplicity in the so-
+lar neighbourhood (Clark et al. 2024; Winters et al. 2019) con-
+firm a significantly lower average multiplicity rate for M-
+type stars (20-25%) compared to earlier spectral types – the
+rate is greater than 70% for O-type stars (Mason et al. 2009;
+Sana et al. 2012; Villaseñor et al. 2025) and typically around
+50% for intermediate-mass stars. This lower average rate seems
+to reflect a steady, continuous decrease in the M-type regime
+from the multiplicity rates of intermediate mass stars (40–50%)
+down to≈ 10% for M < 0.1M⊙ (González-Payo et al. 2026;
+Cifuentes et al. 2025). The binary fraction in substellar systems
+seems to decrease even more with respect to stellar counterparts.
+Fontanive et al. (2018) constrained the binary rate of T5–Y0 ul-
+tracool brown dwarfs at separations of 1.5–1000 au to 5.5+5.2 −3.3%. In this article, we explore the faint end of the main sequence
+through the eyes of Gaia DR4 (Gaia Collaboration et al. 2026b).
+In Sect. 2 we describe the construction of a catalogue of Gaia
+sources in the bottom of the main sequence, which we refer to
+as the Gaia Bottom of the Main Sequence (GBMS) catalogue.
+Selections of this catalogue are used in subsequent sections. In
+Sect. 3 we characterise the catalogue selection function, in Sect.
+4 we study the luminosity function (LF), in Sect. 5 we study the
+Jao gap in the Gaia DR4 data and explore variations in chromo-
+spheric activity levels and photometric variability in relation to
+this substructure, and in Sect. 6 we study the multiplicity proper-
+ties. In Sect. 7 we examine several aspects of the kinematic and
+dynamic properties. In particular, we derive ages using standard
+age-velocity relations, study the chemodynamical populations,
+and summarise the distributions of the Galactic orbits parame-
+ters. In Sect. 8 we search for new astrometric solutions in the
+brown dwarf regime by combining Gaia data with external mea-
+surements. Finally, in Sect. 9 we summarise the main contribu-
+tions of this work.
+2. The catalogue
+In this section, we describe the construction of the cata-
+logue that serves as the basis of this work. The reader can
+find detailed descriptions of the Gaia DR4 data used here
+1 https://doi.org/10.5281/zenodo.4169084
+in Gaia Collaboration et al. (2026b), Hernandez et al. (2026),
+Evans et al. (2026), and references therein. We first describe the
+process that results in the full catalogue; then, we define an
+abridged version of the catalogue and the selection filters ap-
+plied; next, we describe the gbms table that contains the cata-
+logue, and finally, we discuss additional filters that can be ap-
+plied to it. Comparisons with simulations and existing catalogues
+serve as a quality check and show the degree of completeness of
+our catalogue and the main causes for incompleteness.
+2.1. The full GBMS catalogue
+We define the bottom of the main sequence as the population of
+sources with luminosities starting slightly above the transition
+from partially to fully convective interiors, a region that encom-
+passes the Jao gap at MG ≈ 10.2 mag. Operationally, we iden-
+tify this population as non-white dwarf (WD) sources with an
+absolute Gaia G-band magnitude MG fainter than 9.5 mag, pro-
+viding a margin above the gap. This implicitly includes brown
+dwarfs despite not being strictly part of the main sequence. Un-
+less specified otherwise, we calculated absolute magnitudes us-
+ing distance posteriors inferred within a probabilistic framework.
+This approach incorporates prior knowledge to mitigate biases
+inherent in parallax inversion for distance estimation (Luri et al.
+2018; Bailer-Jones et al. 2021, and references therein).
+We start the GBMS catalogue construction with the selec-
+tion of a set of≈ 530M sources in the gaia_source table with
+G+5·log(ϖ/1000)+5> 8 mag. Sources with true absolute mag-
+nitudes MG > 9.5 mag but with G + 5· log(ϖ/1000) + 5≤ 8 mag
+are thus not included in our catalogue (Sect. 2.4.1 contains an
+estimate of the incompleteness induced). Some sources in the
+gaia_source table that should have parallaxes from the non-
+single star (NSS) pipeline have missing parallaxes as explained
+in the known issues web page. These sources were not included
+in the initial queries and are thus missing from the analysis car-
+ried out in this work. The 89,872 NSS sources with astrom-
+etry missing from the gaia_source table that fulfil the selec-
+tion criteria described in this section have been included in the
+gbms table for the sake of completeness, and flagged in the
+from_nss column. They represent 0.1% of the full GBMS cat-
+alogue described in this section (but the fraction can be sig-
+nificantly larger for other scientific areas). Research projects
+based on the gaia_source table can easily circumvent this is-
+sue by adding the NSS results in the nss_two_body_orbit and
+nss_acceleration_astro tables to those in the gaia_source
+table. The numbers of sources included in the following sec-
+tions correspond to the catalogue used in the preparation of the
+manuscript which did not include the NSS sources missing from
+gaia_source table.
+We inferred posterior probability distributions of ge-
+ometric distances following the procedure described by
+Bailer-Jones et al. (2021). We derived the posterior distribution
+of the distance including the tentative_parallax_bias cor-
+rection and using the same prior probability distributions used
+therein. We used the median of the distance posterior distribu-
+tion rmed to calculate estimates of the quantity
+QG ≡ MG + AG ≈ G− 5· log(rmed) + 5, (1)
+where AG is the extinction in the Gaia G band. In the following,
+we ignore the extinction and use QG and MG indistinctly. Initial
+membership was defined as objects with QG > 9.5 mag.
+To clean the set of sources from WDs, we constructed
+a Gaussian mixture model (GMM) of their distribution in
+Article number, page 2
+Gaia Collaboration et al.: Gaia Data Release 4: The bottom of the main sequence
+the space defined by QG, G − GRP and GBP − GRP us-
+ing the catalogue by Gentile Fusillo et al. (2021). We cross-
+matched the Gaia DR3 source IDs to Gaia DR4 ones using the
+dr3_neighbourhood table. Of the 359,073 sources with pW D >
+0.75 (the recommended threshold in Gentile Fusillo et al. 2021)
+we found 328,337 sources with QG > 9.5 mag. The model is fit
+with 21 Gaussian components (corresponding to the minimum
+Bayesian Information Criterion) of arbitrary shape and orienta-
+tion. These 21 components define an initial model from which
+very wide Gaussian components (introduced by the Expectation-
+Maximization algorithm to account for outlying sources) are re-
+moved. We used this GMM to calculate the probability density
+at the position of each of the sources in the initial catalogue and
+define a threshold of 0.001 mag−3 above which, we considered
+sources to be WDs. This threshold was defined by visual inspec-
+tion of the CAMDs to avoid residual over/underdensities at the
+WD sequence. We did not remove sources without GBP mag-
+nitudes because WDs are bluer than the main sequence at the
+same value of MG and we expect the main sequence to be more
+affected than the WD sequence by missing GBP values. Hence,
+we made the assumption that a source with missing BP magni-
+tude is more likely to belong to the main sequence than to the
+WD sequence. If both GBP and GRP were missing, the source
+was removed from the catalogue.
+We also removed sources with GBP−GRP colour indices bluer
+than a least-squares linear fit to the Gaussian mixture centres,
+under the hypothesis that sources bluer than the WD sequence
+are unlikely to belong to the main sequence, or their Gaia mea-
+surements are so noisy that can safely be excluded from the
+catalogue. We truncated this linear fit at GBP − GRP =2 mag to
+avoid removing UCDs because their low signal-to-noise ratio BP
+fluxes (when available) result in a relatively large scatter of the
+colour index.
+After removing sources with QG < 9.5 mag, WDs, and
+sources with no BP/RP photometry, we retained 89,284,316
+sources that constitute the full GBMS catalogue. We show its
+distribution in two CAMDs in Fig. B.1, where the y axis has been
+labelled MG despite being calculated as MG = G−5·log(rmed)+5
+omitting the extinction. As shown in Fig. B.1, the full GBMS
+catalogue contains a significant amount of sources with low-
+quality measurements. Even though the main sequence is visible
+as an overdensity, both the colour indices and absolute magni-
+tudes extend to unphysical values given the known properties of
+this region of the main sequence and the Gaia mission character-
+istics. These CAMDs highlight the necessity to define additional
+ad hoc filters adapted to the particular scientific objectives of
+each catalogue use. In the following we describe the selection of
+a subset of sources that is our proposed compromise between
+completeness and contamination. Additional filters applied to
+this abridged version such as those described in Sect. 2.3 can
+lead to cleaner subsamples.
+2.2. The abridged GBMS catalogue
+In order to distil a subset of the GBMS catalogue
+with good quality astrometric solutions, we fol-
+lowed a procedure with the same principles and
+used the same diagnostic variables (parallax_error,
+parallax_over_error, astrometric_sigma5d_max,
+pmra_error, pmdec_error, astrometric_excess_noise,
+ipd_gof_harmonic_amplitude, ipd_frac_multi_peak,
+ipd_frac_odd_win, ruwe, visibility_periods_used,
+pmra, pmdec, and astrometric_gof_al), as described in
+Gaia Collaboration et al. (2021). In brief, we train a random
+forest classifier (hereafter RF; Breiman 2001) to distinguish be-
+tween both types of solutions (good quality and noisy solutions)
+from a subset of the astrometric quality flags available in the
+catalogue.
+The set of positive examples contains 1,271,391 sources se-
+lected by requiring Gaia and 2MASS (Skrutskie et al. 2006)
+photometry that is consistent with the main sequence locus in a
+five-dimensional space defined by the G−J colour index and four
+absolute magnitudes (MG, MRP, MH , and MK ). We constructed
+the set of negative examples (those representing bad astrometric
+solutions expected to contaminate the data) from the set of Gaia
+solutions with negative parallaxes and G + log(−ϖ/1000) + 5>
+8 mag. It represents the mirror set (with negative parallaxes) to
+the one that defined the initial stage of the catalogue construc-
+tion. We assume that their true parallaxes are sufficiently close to
+zero that the distribution of their astrometric quality variables is
+representative of the ones contaminating our initial query. From
+the query, we randomly retained the same number of examples
+selected in the category of good astrometric solutions, and we
+subsequently combined all examples to construct a balanced set
+used to train a random forest. We set the target variable to zero
+for the subset of bad astrometric solutions and to one for the set
+of good examples. We can interpret the output of the random for-
+est, p, as an indicator of the quality of the astrometric solution.
+However, since the training set does not contain intermediate la-
+bels between 0 and 1, we have no control over the precise form
+of the relationship between intermediate values of p and the as-
+trometric quality. It is necessarily monotonic but it needs not be
+linear or follow an analytical relation.
+We trained an RF classifier with 1000 trees with 5 nodes
+each on this set of examples. The area under the receiver operat-
+ing characteristic curve (a graphical representation that reflects
+the performance of a binary classifier model at varying thresh-
+old values) is 0.995 and the F1 score at the optimal point, when
+trained on a random stratified 66.7% and evaluated on the re-
+maining 33.3%, is 0.94, corresponding to an accuracy of 0.99.
+These are performance metrics derived from a balanced training
+set.
+The gaia_source table contains astrometry from sev-
+eral Gaia processing modules (Gaia Collaboration et al.
+2026b): all_source_astrometry, gaia_source_environment,
+crowded_field_source, and four NSS tables. Not all input
+variables of the RF classifier are available from all modules.
+Astrometry from the all_source_astrometry (97% of the full
+GBMS catalogue) provides all of the input variables; astrometry
+from the gaia_source_environment table (see Harrison et al.
+2026), on the other hand, accounts for 2% of the GBMS full
+catalogue but only provides 9 of the 14 input variables and the
+rest of modules account for 1% of the full catalogue and provide
+8 input variables.
+As mentioned above, when we applied this RF classifier to
+the full GBMS catalogue, we obtained as output a p value be-
+tween zero and one for each source. We show the histogram of p
+values in Fig. 1. It shows a large peak at p≈ 0 and a secondary
+peak at p≈ 0.96.
+We defined the abridged version of the catalogue as the sub-
+set of the full catalogue that contains sources with
+– at least ten valid observations in either BP or RP,
+– p> 0.05,
+– the gaia_source boolean column unreliable_astrometry
+set to false or null, and
+– an origin of the astrometry in gaia_source
+(column astrometry_origin) different from
+Article number, page 3
+A&A proofs: manuscript no. pdflatex
+Fig. 1: Histogram in logarithmic scale of the random forest out-
+put values for the full GBMS catalogue.
+‘gaia_source_environment’. This means that we avoided
+including in the abridged catalogue sources with astro-
+metric solutions in gaia_source from the Gaia Source
+Environment Analysis pipeline (SEAPipe, Harrison et al.
+2023).
+While a significant fraction of the 2,316,095 sources in the
+full catalogue with astrometry from SEAPipe are valid main-
+sequence members, it also includes contamination in the form
+of a vertical component at GBP − GRP ≈ 1.5− 2 mag that ex-
+tends to redder values of the colour index as shown in Fig. B.2.
+This contamination is particularly deleterious in the faint abso-
+lute magnitude regime (QG >15 mag) where the relative number
+of detected main-sequence sources decreases sharply, resulting
+in an unphysical LF as compared to the one obtained for the im-
+mediate vicinity of the Sun (shown in Section 4). Furthermore,
+five of the RF input variables are missing from that module and
+the resulting values of p are very correlated with the strongest
+diagnostic variable (parallax_over_error). Figure B.2 shows
+the average parallax signal-to-noise (S/N) ratio in the GBP − GRP
+CAMD of SEAPipe sources. A similar diagram using the aver-
+age value of p would show the same problem: the contamina-
+tion in the faint regime distorting the LF has parallax S/N ratios
+similar or even higher than those of the sources in the main se-
+quence. We did not find simple ways (other than hard cuts in
+the CAMD) to retain the fraction of SEAPipe sources on the
+main sequence and remove the contamination at the faint end,
+and opted for excluding these sources with SEAPipe astrome-
+try. This exclusion has an effect in the catalogue completeness
+(as discussed in Sect. 2.4.2). We encourage the catalogue users
+to explore possibilities to recover main sequence sources with
+SEAPipe astrometry while avoiding the distortion introduced by
+the contamination. One possibility found in the last stages of
+the preparation of this work is the use of the G-band magni-
+tude difference between the SEAPipe sources matched to the
+same parent. The selection of sources with a magnitude differ-
+ence greater than 1.5 mag removes most of the contamination
+at the faint end and retains 389,541 sources, while still removing
+good main-sequence sources. The phot_variable_flag can also
+be used (by selecting values ‘NON_VARIABLE’ and ‘POSSI-
+BLE’) with similar effects (removal of the contamination at the
+faint end but also of good candidates in the bright part). This
+filter retains 653,251 sources.
+There are 37,866,930 sources that fulfil the criteria used to
+define the abridged catalogue. They can be easily selected from
+the gbms table using the boolean flag abridged. Figure 2 shows
+the logarithmic density of points in the Gaia CAMDs for this
+abridged version of the catalogue. It shows cleaner distributions
+compared to the distributions of the full catalogue shown in Fig.
+B.1 and, although extreme unphysical colour indices (extending
+up to GBP − GRP ≈ 15 mag, for example) are still present, their
+relative weight has decreased significantly. Also in the G− GRP
+CAMD, a parallel sequence displaced by≈ 0.8 mag towards
+redder colour indices is apparent, that is discussed below. In the
+definition of the abridged version of the catalogue, we preferred
+to adopt a liberal approach and let the catalogue users define
+their own filters for cleaning the sample. This adoption of a lib-
+eral approach implies that the catalogue still contains a fraction
+of sources that do not belong to the bottom of the main sequence
+as defined in this work. In Sect. 2.3 below we discuss additional
+filters and some of their implications (a flag for an even cleaner
+selection is defined therein and is included in the gbms table).
+Appendix A gives an overall description of the GBMS catalogue
+presented in this work, and Appendix B includes additional di-
+agnostics. As mentioned above, the Gaia archive gbms table con-
+tains additional sources from the NSS processing module not dis-
+cussed here.
+Figure 3 shows a linear density plot of the distribution of
+sources in Galactic coordinates l and b for the full (left) and
+abridged (right) catalogues. While the left panel is dominated
+by the Galactic centre and the Magellanic Clouds (as a re-
+sult of contamination from poor quality astrometry), the right
+panel has no conspicuous contribution from the Magellanic
+Clouds. The overdensities towards the Galactic centre and disc
+remain only in the subset of the GBMS abridged catalogue with
+phot_proc_flag=000100, where marginal overdensities at the
+Magellanic Clouds position of a few thousand sources are also
+present. In the abridged version, the relative weight of the Galac-
+tic centre has diminished, and the scanning law patterns become
+visible as a result of the relation between the number of measure-
+ments and the quality of the astrometric solution. These over-
+densities in the full catalogue distribution (at the Galactic cen-
+tre/disc and at the loci of the Magellanic Clouds) can be removed
+with the application of a combination of the filters suggested in
+Sect. 2.3. Figure 4 shows the distribution of median posterior dis-
+tances for the full GBMS catalogue (grey) and for the abridged
+version (blue). The long tail of distances in the full catalogue is
+dominated by sources with G magnitudes fainter than 21 mag.
+Figure 5 shows the decadic logarithm of the density of
+sources in the T eff-log g diagram for the abridged version of the
+GBMS catalogue. The x axis range is optimised for clarity, but
+there are 1417 sources with T eff > 7500 K that are not repre-
+sented. It shows several features outside the realm of the GBMS
+catalogue that we do not investigate here. Effective temperature
+(teff) and surface gravity (logg, Creevey et al. 2026) estimates
+are available in gaia_source for 69% and 67% of the abridged
+version of the GBMS catalogue, respectively. Of the available
+estimates, 97.4% of the teff values are below 4000 K, while
+99.6% of the logg values are above 4.5 dex. For convenience,
+we include a flag in the GBMS table (inconsistent_ap) that
+identifies the 2,135,282 sources in the full catalogue where ei-
+ther the gaia_source teff or logg is available and out of the
+boundaries (4000 K and 4.5 dex) used above (682,383 sources in
+the abridged catalogue). The mode of the effective temperature
+distribution is≈ 3450 K. Although there are several calibrations
+in the literature that relate absolute magnitudes, spectral types,
+and effective temperatures (Henry & Jao 2024; Rajpurohit et al.
+2013; Cifuentes et al. 2020, and references therein) the mode of
+T eff is broadly consistent with spectral type M2–M3 and the
+Article number, page 4
+Gaia Collaboration et al.: Gaia Data Release 4: The bottom of the main sequence
+Fig. 2: Logarithmic density of points in the Gaia CAMDs (using the GBP − GRP colour index in the left panel and G− GRP in the
+right panel) for the abridged version of the GBMS catalogue.
+Fig. 3: Linear density plots of the distribution of sources in Galactic coordinates for the full (left) and abridged (right) versions of
+the catalogue.
+cut at MG = 9.5 mag. A histogram of the effective tempera-
+tures available in the abridged version of the catalogue shows a
+discontinuity at T eff =3000 K, the transition between the esti-
+mates from the GSP-Phot (General Stellar Parametrizer from
+Photometry) and ESP-UCD (Extended Stellar Parametrizer for
+UltraCool Dwarfs) modules. This discontinuity is due to the dif-
+ferent scopes of the two modules, with GSP-Phot processing
+sources brighter than G = 20 mag and ESP-UCD imposing no
+restriction in that respect.
+2.3. Additional filters
+In the following, we describe filters that we found useful for
+cleaning further the abridged version of the catalogue. We leave
+the decision to apply them or not and how to the catalogue user.
+2.3.1. Astrometric quality
+The first filter is based on the value of p (the astrometric qual-
+ity index output by the RF classifier described in section 2.2). It
+can be used to select subsamples of increasing astrometric qual-
+ity. However, the interpretation of p as a quality index is not
+straightforward. As stated above, we set the target value in the
+training set to either zero or one, with no intermediate value in
+the examples. The outcome of the RF classifier is the percentage
+of trees that classified a given source in the category of good as-
+trometry. No regression was carried out, and hence, although the
+p value is related to the astrometric quality in a broad sense, the
+relationship between the two may not be linear.
+2.3.2. Photometric processing flags
+The next filter is based on the photometric processing flags. Ta-
+ble 1 shows the relative frequencies of the various values found
+in the abridged version of the catalogue.
+The most extreme colour indices are found for
+phot_proc_flag=000100 (as shown in Fig. B.3; this means that
+the source had nominal processing, bit 2 set, but is not a primary
+or a calibration source). Indeed, the parallel sequence in the
+G− GRP CAMD of the abridged catalogue originates in this
+Article number, page 5
+A&A proofs: manuscript no. pdflatex
+Fig. 4: Histogram of median posterior distances for the full
+(grey) and abridged (blue) versions of the GBMS catalogue.
+Fig. 5: Zoomed-in view of the Kiel diagram drawn using the
+abridged version of the catalogue. The colour-code reflects the
+decadic logarithm of the density of sources.
+subset and is not apparent for other values of phot_proc_flag.
+As shown in Fig. B.4, this corresponds predominantly to sources
+with values of ipd_frac_multi_peak greater than 20 (likely
+affected by a companion or chance alignment).
+2.3.3. Excess flux
+The excess flux filter arises from the comparison between the
+G-band flux with the BP- and RP-band fluxes. This compar-
+ison led to the definition of the flux excess in previous data
+releases (Riello et al. 2021). We used the updated definition
+for Gaia DR4 to calculate two columns of the GBMS table:
+corrected_excess_flux and corrected_excess_flux_sigma.
+We computed the corrected_excess_flux column as
+C∗ = C− f (GBP − GRP), (2)
+where C is the flux ratio C = (IBP + IRP)/IG, and f (·) is a piece-
+wise, fourth order polynomial defined in Evans et al. (2026). The
+second column (corrected_excess_flux_sigma) represents the
+standard deviation of the flux excess factor C∗ for a reference set
+of stars. We selected the reference set (amongst those tested in
+the scientific validation of the Gaia photometry) that results in a
+more liberal selection filter, but one that does not coincide with
+the definition in Evans et al. (2026). In particular, the fit used in
+the computation of corrected_excess_flux_sigma is
+σC∗(G) = +b·
+( G
+20
+)c
+, (3)
+where a = 3.169× 10−3, b = 0.1363, and c = 18.46. The cat-
+alogue user can test the filter |C∗| < n·σC∗ to retain catalogue
+sources within n reference set standard deviations. In our tests
+with the catalogue, we find that even relatively permissive values
+of n such as 10 can produce cleaner CAMDs with less extreme
+colour indices. However, the filter is not of general applicability.
+In our analysis of the sources removed by this filter we find that
+σC∗ is very dependent on the reference set of sources used for
+its definition, and that no reference set is of universal validity.
+In particular, the distribution of the C∗ for the Gaia Catalogue of
+Nearby Stars (GCNS; Gaia Collaboration et al. 2021) has signif-
+icantly more scatter than that of the various reference sets tested
+and, for example, application of the 3σC∗ filter would remove
+a significant fraction of these GCNS sources (43,879 sources or
+22% if we use the reference set that yielded the c coefficient vec-
+tor provided above).
+The application of the excess flux filter can be useful for
+the removal of the most anomalous photometry which occurs
+for the subset of sources with photometric processing flags
+phot_proc_flag=000100. This subset of the catalogue repre-
+sents 21% of the full GBMS catalogue and 9.7% of the abridged
+version, and it shows the largest G−GRP colour index dispersion
+in the CAMDs. For reference, 560,345 sources in the abridged
+catalogue have phot_proc_flag=000100 and |C∗| > 10· σC∗.
+Removing them eliminates most of the sources with extreme
+G− GRP colour indices and 7% of the GCNS (13,991 sources).
+Figure B.5 illustrates the effect of this filter on the abridged ver-
+sion of the GBMS catalogue for reference, and on the GCNS
+sample in particular, where it would remove sources predomi-
+nantly in the main-sequence locus as defined by the calibration
+(phot_proc_flag=000111, with exquisite photometric quality)
+sources.
+2.3.4. Astrophysical parameters
+The GBMS catalogue can also be filtered according to the as-
+trophysical parameters (Creevey et al. 2026; Heiter et al. 2026).
+Besides filtering out sources with parameters inconsistent with
+being in the bottom of the main sequence (giants, subgiants, and
+main-sequence stars with spectral types earlier than M3 V), more
+complex filters can be designed. For example, sources with G-
+band extinctions AG < 2 mag and T eff > 4000 K fall in a vertical
+strip in the GBP −GRP CAMD with colour indices consistent with
+being outside the GBMS catalogue domain but included due to
+astrometric errors. This interpretation is supported by the val-
+ues of p (the output of the RF model) which concentrate at the
+selection boundary of p = 0.05. However, some sources in the
+GBMS catalogue with inconsistent values of T eff are confirmed
+as members with additional information (as discussed below).
+We foundnd that 681,912 sources in the abridged catalogue have
+T eff > 4000 K (2%), and 93,239 have log g< 4.5 dex (0.4%).
+Article number, page 6
+Gaia Collaboration et al.: Gaia Data Release 4: The bottom of the main sequence
+Table 1: Relative frequencies of the different photometric processing flags present in the abridged version of the GBMS.
+phot_proc_flag 000000 000100 000110 000111 001000 010000
+Counts 4000 3,669,168 30,773,415 2,424,362 701,108 153,487
+Percentage 0.01% 9.7% 81.6% 6.4% 1.9% 0.4%
+2.3.5. Scan-angle spurious signals
+The table spurious_signal contains useful diagnostics that can
+help identify spurious signals introduced in the image parame-
+ter determination of the Gaia data processing, due to presence
+of contaminating signals in a source onboard allocated window
+depending on the transit scan-angle. Although the definition of
+hard thresholds to identify sources affected by these spurious sig-
+nals is difficult, we used selection boundaries based on the rec-
+ommendations in the spurious signals Sect. 15.19 of the Gaia
+documentation (Audard et al. 2026): phot_g_corr_exf (should
+not be larger than 0.8), phot_g_corr_ipd (its absolute value
+should not be larger than 0.8), phot_g_scanangle_sig24 (should
+not be larger than 8), and astro_scanangle_sig35 (should not
+be larger than 3.7). All of the provided thresholds are in the
+grey zone and somewhat only approximate. Their application re-
+sults in a fraction of GBMS abridged catalogue sources of which
+photometry/astrometry is potentially affected by scan-angle de-
+pendent contamination between 0.24% (fail all filters) and 9%
+(fail any of the filters). The scan_angle_spurious flag identifies
+sources failing any of these filters.
+To conclude this section, we recommend that users carefully
+analyse which of the proposed filters they want to use to meet
+their specific objectives. One example defined to minimise the
+residual overdensities towards the Galactic centre and disc is the
+removal of sources with phot_proc_flag=000100 and p > 0.2.
+Another example is the boolean flag clean included in the cat-
+alogue for producing cleaner versions of the CAMDs and con-
+sisting in the selection of sources in the abridged version of the
+catalogue (abridged=true) with:
+– p> 0.3
+– inconsistentAP=false
+– mg_r_med_geo> 17.5 mag or |C∗|< 3·σC∗
+– mg_r_med_geo> 17.5 mag or dens_wd< 10−5 mag−3
+This filter results in 21,328,437 sources being selected (56%
+of the abridged catalogue).
+2.4. Catalogue validation
+2.4.1. Expected counts from Gaia simulations
+Robin et al. (2012) describe the Gaia Universe Model used as
+the basis of the simulated Gaia catalogues published with each
+data release. For Gaia DR4, the Milky Way simulations in
+gum_mw contain 3.9 billion sources, 88.2 million of which have
+true (noiseless) values of MG greater than 9.5 mag and G <
+20.7 mag (74 million non-WDs). The catalogue of 1484 mil-
+lion simulated sources (with observational noise added) avail-
+able in gaia_source_simulation contains 205 million sources
+with measured values of the parallax and G such that MG >
+9.5 mag (calculated using the reciprocal of the parallax as dis-
+tance estimate, which implicitly ignores sources with negative
+observed parallaxes; it encompasses all types of objects, in-
+cluding extragalactic ones with large parallax errors and ap-
+proximately 400,000 WDs). For comparison, we found 323.3
+million sources in the gaia_source table (two billion sources)
+with MG > 9.5 mag calculated in the same way, and 111 mil-
+lion sources when calculated with the distance posterior median.
+In particular, we found that i) 48.6 of the 205 million sources
+(23.7%) have true MG > 9.5 mag; ii) 66.3 million sources
+with true MG > 9.5 are included in the catalogue of simulated
+sources; hence, 17.7 million sources (≈28% of the 66.3 mil-
+lions) have parallax measurement that are negative or result in
+G + 5· (log(ϖ) + 1) < 9.5 mag, with 75% of the 17.7 millions
+in the range between 8 and 9.5 mag; iii) 151 of the 205 million
+sources are Milky Way sources with true MG < 9.5 but pass the
+selection cut due to the measurement errors and/or the effect of
+extinction (≈ 74% contamination); and iv) the remaining sources
+are extragalactic sources, asteroids and other classes included in
+the Gaia Universe Model (additional 2.5% contamination).
+The scale factor between the almost 1.5 billion simulated
+sources in gaia_source_simulation and the two billion sources
+included in the gaia_source table is 1.35. However, the simu-
+lated observations predict 205 million sources with MG > 9.5
+as calculated with the reciprocal of the parallax, compared to
+the 323.3 million observed sources in gaia_source fulfilling that
+condition (a scale factor of 1.57). This discrepancy is a sign that
+the naïve scaling does not reflect the complex selection function
+applied to generate the simulated observations.
+If we apply the 1.35 scaling factor after removing the approx-
+imately 400,000 WDs, we would expect to find (66.3− 0.4)×
+1.35≈ 89 million sources with true MG > 9.5 mag, in line with
+the size of the full catalogue (probably just by a chance com-
+pensation of contamination and incompleteness). For a scaling
+factor of 1.57, the full catalogue would represent an 86% of the
+expected number of sources.
+2.4.2. Comparison with previous catalogues
+Although there is no appropriate catalogue with the size of
+the GBMS, we find it important to check the completeness of
+the latter against existing alternatives. The first external cata-
+logue that we compare to the GBMS is the LAMOST cata-
+logue of M-type stars by Li et al. (2025a). It contains 870,518
+stars, 820,493 of which are dwarfs. After cross-matching with
+the Gaia DR4 catalogue and retaining only dwarfs with spec-
+tral type M3 V or later, we are left with 196,580 stars. The
+GBMS full catalogue contains 70% of the 196,580 dwarfs from
+this LAMOST catalogue fitting the criteria for GBMS member-
+ship. Hence, 58,432 (30%) are missing from the full GBMS
+(16,957 have missing parallaxes in gaia_source , or their par-
+allaxes and G magnitudes result in MG(ϖ) < 8 mag; the re-
+maining 41,475 have MG(rmed) < 9.5 mag except for 562 that
+lack both GBP and GRP and 9 with positions in the CAMDs
+that result in high values of the WD probability density). Fur-
+thermore, 8267 of the 138,148 sources in the full catalogue
+(6%) are missing from the abridged version. 74% of these 8267
+have astrometry_origin=gaia_source_environment, 15% have
+the unreliable_astrometry flag set, 12% have fewer than ten
+observations in BP and RP, and 2% have p< 0.05.
+Article number, page 7
+A&A proofs: manuscript no. pdflatex
+We also retrieve a subset of the SDSS DR17 APOGEE Stel-
+lar Parameters and Abundances Pipeline (ASPCAP) catalogue
+(described in Jönsson et al. 2020, for DR16, DR17 descrip-
+tion in preparation) with T eff < 3500 K (near the mode of the
+GBMS distribution of effective temperatures) and log g > 4.5.
+The GBMS full catalogue contains 85.4% of the 7936 dwarfs in
+this APOGEE catalogue fitting the criteria for GBMS member-
+ship (the abridged version contains 81.5%). Sources not included
+in the full catalogue have missing parallaxes or MG < 9.5 mag.
+The main reason for the exclusion of the 312 sources from the
+abridged version of the catalogue is the origin of the astrometry
+in the gaia_source table (gaia_source_environment, 85% of the
+cases). Approximately 10% of the exclusions were due to the
+unreliable_astrometry flag being set, and the remaining 5% is
+due to an insufficient number of valid transits in the computa-
+tion of the photometry. A comparison of the ASPCAP effective
+temperatures with those in gaia_source shows good agreement
+down to 3300 K where a bias appears that reaches a value of
+≈−150 K at 3100 K in the sense of lower GBMS temperatures.
+We find 41 of our APOGEE sources (thus with T eff < 3500 K) in
+the abridged version of the GBMS catalogue but with GSP-Phot
+effective temperatures near 6000 K seemingly associated with
+the point-like overdensity at that temperature seen in Fig. 5.
+We then compared the GBMS catalogue with the GCNS
+(Gaia Collaboration et al. 2021). The GCNS contains 331,312
+sources, 206,010 of which have MG > 9.5 mag using their
+dist_50 (distance posterior median) for calculating the absolute
+magnitude and a probability to be a WD less than 0.5. We found
+Gaia DR4 cross-matches in the dr3_neighbourhood table for
+295,235 GCNS sources with wd_prob< 0.5, 197,129 of which
+have MG(dist_50) >= 9.5. Therefore, there are 8883 sources
+that are missing because no probable match was found. The full
+GBMS catalogue contains 195,378 of the 197,129 sources (99%)
+while the abridged catalogue contains 187,907 (95%). Sources
+missing from the full catalogue are mostly due to their MG < 9.5
+mag if calculated using the updated geometric posterior median
+derived from Gaia DR4 parallaxes. Of the 7471 GCNS sources
+in the full catalogue but missing from the abridged version,
+4493 (60%) have Gaia DR4 astrometry from SEAPipe, and 2487
+(33%) have the unreliable_astrometry flag set. However, they
+all seem to occupy positions in the Gaia CAMDs compatible
+with the main sequence.
+3. The selection function
+Interpreting the number of counts and occurrence rates derived
+from the GBMS catalogue requires a quantitative account of the
+probability that a source enters the sample. Following Rix et al.
+(2021), we decomposed the total selection functionStot into two
+independent sequential terms:
+Stot(ℓ, b, G) =SGaia(ℓ, b, G)×Ssample(ℓ, b, G), (4)
+whereSGaia(ℓ, b, G) is the probability that a source at sky posi-
+tion (ℓ, b) with apparent magnitude G enters the Gaia DR4 cat-
+alogue andSsample(ℓ, b, G) is the conditional probability that a
+source already in Gaia DR4 passes the selection cuts defining
+the GBMS sample.
+The completeness of Gaia varies significantly across the
+sky with both position and magnitude, driven by the satel-
+lite’s scanning law and source crowding in dense fields (see
+Cantat-Gaudin et al. 2023, for Gaia DR3). We determined
+SGaia using the hierarchical Bayesian model described in
+Castro-Ginard et al. (2026). For each source, Gaia records how
+0 5 10 15 20
+G [mag]
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+Selection function
+SGaia mean / median
+Ssample mean / median 16–84 / 5–95th percentile
+Fig. 6: Sky-averaged selection function of the Gaia DR4 source
+catalogue (blue) and the GBMS catalogue (orange) conditional
+on the source being in Gaia DR4. For both selection functions,
+the solid lines represent the mean (solid) and median (dash-
+dotted) values, and the shaded areas represent the 16th-84th and
+5th-95th percentiles.
+many times it was detected (astrometric_matched_transits)
+out of the number of times the satellite could have observed it
+(n, defined by the scanning law). The selection probability per
+source θ, which depends on its magnitude G, is then described
+by a Binomial distribution and estimated from fitting it to the
+data (see Boubert & Everall 2020, for a detailed discussion on
+the model). The model of Castro-Ginard et al. (2026) improves
+on previous approaches by treating n as a free parameter to be
+inferred jointly withθ, and constrained by the nominal scanning
+law. This joint inference across all magnitude bins within each
+sky pixel naturally absorbs the crowding effects without an ex-
+plicit correction. We applied this model, described in detail by
+Castro-Ginard et al. (2026), to Gaia DR4 using DR4’s scanning
+law and data gaps available through the Gaia archive, over the
+full sky at HEALPix (Hierarchical Equal Area isoLatitude Pixe-
+lation of a sphere) level 5 (Górski et al. 2005).
+The termSsample describes the probability that a source al-
+ready in Gaia DR4 satisfies the criteria to be included in the
+GBMS catalogue. We applied the method of Castro-Ginard et al.
+(2023), where the inclusion probability at (ℓ, b, G) is estimated
+empirically as the fraction of sources in the Gaia catalogue pass-
+ing the selection criteria within cells of the observable space.
+This method requires no forward modelling of the Gaia data-
+taking process and captures all relevant effects purely from
+the observed rates. The implementation of this term uses the
+GaiaUnlimited23 Python package. The GaiaUnlimited ini-
+tiative aims at determining the Gaia survey selection function
+and providing corresponding data and tools.
+Figure 6 shows the source’s selection probability for both the
+Gaia DR4 source catalogue (in blue) and the GBMS catalogue
+(in orange), averaged over the whole sky. We observed that Gaia
+DR4 is basically complete from G ≳ 15 mag to the detection
+limit at G ≲ 21 mag, where it drops sharply. The median value
+in brighter magnitudes is still∼ 1, but the overall completeness
+decreases, dominated by a few pixels. The selection probabil-
+ity of the GBMS, representing the fraction of sources passing
+the selection criteria for the GBMS, is reliable at the faint end
+2 https://gaia-unlimited.org/
+3 https://gaiaunlimited.readthedocs.io/en/latest/
+Article number, page 8
+Gaia Collaboration et al.: Gaia Data Release 4: The bottom of the main sequence
+(G ≳ 15 mag) where enough sources are present to provide ro-
+bust statistics. For the brighter end (G ≲ 15 mag), the selection
+probability is progressively less informed by the data and col-
+lapses to the uninformative prior from G ≲ 7 mag. Both selec-
+tion probabilities, as a function of sky position and magnitude,
+are released in the gbms_selection_function .
+4. The luminosity function
+The LF describes the number density of stars per unit absolute-
+magnitude interval as a function of intrinsic luminosity, or equiv-
+alently absolute magnitude. It therefore provides a way to char-
+acterise how luminosities are distributed within a stellar popu-
+lation, regardless of their distance or their apparent brightness
+in the sky. A well-constructed LF is particularly important for
+studying the poorly constrained population at the bottom of the
+main sequence, where stars are intrinsically faint, leading to low
+detection rates.
+Our analysis is based on the abridged GBMS sample (Sect.
+2.2), which contains 37.9 million objects. To account for spatial
+variations in the depth of Gaia observations, a limiting apparent
+magnitude, mlim, is assigned independently for each HEALPix
+pixel on the sky. It is derived from the selection function pre-
+sented in Sect. 3 and corresponds to a completeness level of 95%.
+It varies across the sky depending on the underlying interstellar
+matter distribution and Gaia’s sensitivity in a given direction.
+The resulting mlim distribution has a median∼ 20.47 mag and
+spans the range 19.25–20.79 mag.
+For each source, we calculated the absolute magnitude in the
+G-band, MG, from the mean apparent magnitude, G , and the me-
+dian value of the geometric-distance posterior. We then used the
+mlim assigned to the corresponding HEALPix pixel to determine
+the maximum distance, dmax, at which the source would remain
+observable in the G-band. We excluded sources with mG > mlim.
+We obtained the LF for the sample using the gener-
+alised volume method (Felten 1976; Tinney et al. 1993). This
+method accounts for the decrease in stellar density with in-
+creasing distance above the Galactic plane (Eqn. 9 and 10 in
+Gaia Collaboration et al. 2021). For each source, we estimate the
+maximum generalised volume over which it could have been ob-
+served,Vmax, at a given MG and mlim. The LF in each MG bin,
+ϕ, is obtained as, ϕ = ∑ i 1 Vmax,i , where the sum extends over
+all sources in that bin. We also applied a full Bayesian deriva-
+tion of the LF including 103 million additional sources with
+8 < MG < 9.5 mag, but the resulting LFs (Bayesian and non-
+Bayesian) were indiscernible.
+Figure 7 presents the LFs of the abridged GBMS catalogue.
+For comparison with GCNS, we also present the LF for the sub-
+sample of the abridged catalogue, located within 100 pc. The
+stellar mass corresponding to the MG, derived using the Gaia
+DR4 mass-magnitude relation (Gaia Collaboration et al. 2026a),
+is denoted in the upper margin of the top panel. In the bottom
+panel of the figure, we show the meanV/Vmax in MG bins,
+whereV is the generalised volume at the object’s original dis-
+tance. This statistic should approach 0.5 for a complete sample
+consistent with the adopted density model.
+The GBMS LF within 100 pc agrees well with the GCNS
+LF, whereas the LF without a distance limit exhibits some dif-
+ferences. At the faint end (MG ≳ 18), the GBMS LF is more
+stable and has smaller uncertainties than the GCNS LF, likely
+owing to the improved astrometric precision of the Gaia DR4
+data. Similar fluctuations are also apparent in theV/Vmax dis-
+tributions. The two samples agree well at intermediate magni-
+0.37 0.26 0.18 0.10 0.07
+M [M ]
+10 3
+10 2
+[mag 1 pc 3]
+10 12 14 16 18 20
+MG [mag]
+0.0
+0.5
+1.0
+/ max
+Fig. 7: Top panel: LFs for the abridged GBMS catalogue. The LF
+for the full catalogue and for sources within 100 pc are shown in
+red and green, respectively. The GCNS LF is shown in black
+for comparison. The corresponding stellar-mass scale is shown
+along the upper axis. Bottom panel: MeanV/Vmax for the cor-
+responding LFs.
+10 6
+10 5
+ [K 1pc 3]
+12501500175020002250250027503000
+Teff [K]
+0.0
+0.5
+1.0
+/ max
+Fig. 8: Top panel: Number density of GBMS sources (abridged
+catalogue) per unit effective temperature plotted as a function of
+Teff. Bottom panel: MeanV/Vmax ratio plotted as a function of
+Teff for the corresponding samples.
+tudes, although the GBMS LF shows a slight excess over the
+range 13 ≲ MG ≤ 15 mag.
+At the bright end, the GBMS LF falls below the GCNS LF.
+This behaviour is likely caused by incompleteness introduced by
+the astrometric-quality selection. Intrinsically bright stars should
+Article number, page 9
+A&A proofs: manuscript no. pdflatex
+remain observable to larger distances, but a fraction of these
+distant sources is removed because of poor astrometric quality.
+When the GBMS LF is examined using volume-limited samples,
+no further decline is observed beyond distances of approximately
+1 kpc, indicating that the adopted selection does not add substan-
+tial numbers of sources at larger distances.
+A prominent dip is observed in the LF between MG =
+16.5 mag and MG = 18.5 mag. Faintward from this dip, near the
+lower magnitude limit of the LF (MG =18–20 mag), we observe
+localised oscillations. This regime approaches the limit of survey
+completeness and the amplitudes of the variations are within the
+local Poisson uncertainties.
+At the maximum angular resolution of Gaia, 0.15 ′′
+(Hernandez et al. 2026), closely separated multiple objects are
+blended into single sources. Although, the NSS solutions recover
+some of these unresolved systems, many remain undetected.
+Gaia astrometric selection criteria are found to be insufficient to
+filter out all of them (LeBlanc et al. 2026; Cifuentes et al. 2025).
+These selection effects must be incorporated when comparing
+the observed LF with simulations.
+In order to test whether the observed dip is an artefact of
+unresolved binarity, we examine its persistence after applying
+more stringent astrometric quality cuts, ipd_frac_multi_peak
+= 0 and RUWE < 1.4. While these criteria reduce the overall
+normalisation of the LF, the morphology of the dip remains un-
+changed. Furthermore, empirical binary fractions drop sharply
+in this faint regime (MG > 16 mag; LeBlanc et al. 2026), lim-
+iting the possibility for hidden companions to erase or reshape
+this feature. The region of the LF faintward from MG = 16 mag
+is further discussed in Sect. 8.
+4.1. Stellar number density as a function of Teff
+Of the∼ 37.9 million objects in the GBMS abridged catalogue,
+the ap_xp table provides Teff estimates from the ESP-UCD mod-
+ule for∼ 1.6 million objects, spanning approximately 1000–
+3000 K, and from GSP-Phot for∼ 26 million objects, spanning
+∼ 2500–35, 000 K. In addition, the ap_rvs table provides Gen-
+eral Stellar Parametrizer from Spectroscopy (GSP-Spec) Teff
+estimates for approximately 140 thousand objects, spanning∼
+3000–16, 000 K. In this subsection, we explore the stellar num-
+ber density as a function of Teff (LF–Teff henceforth). We con-
+structed the LF–Teff using a generalised volume estimator, sim-
+ilar to the one adopted for the classical LF described in Sect.
+4. However, in this case, sources were grouped into Teff bins
+rather than MG bins. We adopted equal-width bins of 25 K for the
+ESP-UCD. We do not present a LF as a function of GSP-Spec Teff
+here as the number of sources with GSP-Spec Teff values is sub-
+stantially smaller than the number with GSP-Phot or ESP-UCD
+Teff. The LF as a function of GSP-Phot is also omitted due to
+the fluctuations caused by incompleteness in the analysed Teff
+range. Following the Gaia DR4 documentation, we retained only
+ESP-UCD estimates satisfying flags_espucd, 3, resulting in a
+quality-selected sample of approximately 700 thousand objects.
+The top panel of Fig. 8 displaysϕ as a function of ESP-UCD
+Teff, while the bottom panel showcases the corresponding
+V/Vmax, with indications of incompleteness towards the hot
+boundary due to the ESP-UCD quality requirements. We derived
+the distribution presented here using a selection function defined
+in G rather than directly in Teff. Consequently, the accessible
+volume assigned to each source is determined from the G-band
+magnitude limit. For the quality-selected ESP-UCD sample, the
+meanV/Vmax remains close to the expected value of 0.5. We
+emphasise that this LF has not been corrected for incomplete-
+Table 2: Main parameters of the three moving groups selected
+for LF construction.
+Association Age d Count V
+[Myr] [pc] [pc3]
+Octans-Near 55 57 1968 142,288
+Corona-Ursa Major 414 114 18,136 555,547
+Crius 203 670 59 2631 89,373
+ness arising from the limited availability of Teff estimates within
+the GBMS sample or from the quality-flag selection applied to
+the ESP-UCD sample.
+4.2. Luminosity functions in moving groups
+We used BANYAN Σ (Gagné & Faherty 2018; Gagné et al. 2026)
+to identify candidate members of several moving groups in the
+GBMS catalogue. Since moving groups are generally younger
+than the field population, their members are expected to be
+brighter at a fixed mass, and their LFs may therefore differ from
+that of the field-dominated sample. The details of the member-
+ship probability calculations can be found in Appendix C.
+To assess this effect, we computed the LFs of three moving
+groups: Ursa Major corona, Octans-Near association, and Crius
+203. We selected these groups based on the relatively large num-
+bers of high-probability members they contain, the sufficiently
+nearby distances (d ∼ 100 pc) to provide broad coverage of
+∼9.5–19 mag in MG, and the distinct ages they span. Their prop-
+erties are listed in Table 2. The number of stars with (best_prob
+≥ 0.9) were counted in MG bins, after applying mlim cuts for 95%
+completeness.
+We computed the LFs of these groups differently from those
+of the abridged GBMS catalogue, which is dominated by field
+stars. Instead of applying theVmax method, we computed the
+luminosity distribution of each group and normalised it by
+the volume of the ellipsoid associated with the group model
+used by BANYAN Σ. Specifically, we used the ellipsoidal volume
+enclosing a probability of 0.683 for the corresponding three-
+dimensional Gaussian model, analogous to the probability en-
+closed by a one-standard-deviation interval in a one-dimensional
+Gaussian distribution. For Ursa Major corona, which is repre-
+sented by 20 Gaussian components, we accounted for the over-
+lap between ellipsoids and subtracted it from the total volume.
+The estimated volumes are listed in Table 2.
+Figure 9 shows the LFs of the three selected moving groups,
+Ursa Major corona, Octans-Near association, and Crius 203. The
+GBMS LF is also shown as a reference for the field-dominated
+population. The group LFs show deviations from the GBMS LF,
+especially at the faint end. The most populous group, Ursa Major
+corona, shows a dip around MG ∼ 18 mag, similar to the field
+LF, while less populous Octans-Near and Crius 203 do not have
+a sufficient number of candidate members near the faint end to
+discern such trends.
+The number of members identified across the three groups is
+quite large. If confirmed through future spectroscopic or radial
+velocity (RV) follow-up measurements, these candidate popula-
+tions represent a major step forward in mapping the low-mass
+distribution in these systems of various ages. However, differ-
+ences in sample size, spatial extent, extinction, and internal dis-
+tance spread currently introduce additional uncertainties in the
+LF. Contamination by field stars, incomplete recovery of gen-
+Article number, page 10
+Gaia Collaboration et al.: Gaia Data Release 4: The bottom of the main sequence
+0.37 0.26 0.18 0.10 0.07
+M [M ]
+10 12 14 16 18 20
+MG [mag]
+10 6
+10 5
+10 4
+10 3
+10 2
+[mag 1 pc 3
+]
+GBMS
+Octans-Nears
+Corona-Ursa Major
+Crius 203
+Fig. 9: Candidate-member LFs for three representative stellar
+groups of distinct ages compared with the (abridged) GBMS LF
+(shown in grey).
+uine members, and the current omission of RVs in the mem-
+bership determination may also affect the inferred distribution.
+Therefore, the LFs presented here should be interpreted as em-
+pirical distributions of candidate member populations rather than
+as a measurement of their intrinsic LFs. The difference between
+the groups cannot yet be interpreted solely as an evolutionary
+sequence.
+5. Stellar activity across the Jao gap
+In this section, we investigate the fine structure of the lower main
+sequence in Gaia DR4 and its relationship with stellar magnetic
+activity. We examine the distributions of chromospheric emis-
+sion, stellar rotation, rotational modulation, and flares around the
+Jao gap.
+5.1. The Jao gap
+To investigate the fine structure of the lower main sequence,
+we followed the image-processing approach introduced by
+Jao & Feiden (2020). The analysis was performed on a sample of
+1,215,826 stars selected from the abridged version of the GBMS
+catalogue, limiting distances to 200 pc. The significantly larger
+sample size and improved photometric precision of DR4 allow
+the morphology of the lower main sequence to be investigated at
+unprecedented detail.
+We constructed a CAMD in the (GBP −GRP, MG) plane using
+square bins of 0.01 mag in both colour and absolute magnitude.
+For each colour bin, we modelled the distribution in absolute
+magnitude with a skew-Gaussian profile. Unlike previous imple-
+mentations, the centroid of the distribution was not fitted inde-
+pendently in each colour slice. Instead, we obtained an initial
+estimate of the ridge line from the individual fits which we sub-
+sequently represented using a cubic B-spline as a smooth func-
+tion of colour. During the final optimisation, we kept the centroid
+fixed to the spline value, while the remaining profile parameters
+were adjusted independently in each colour bin. This procedure
+suppresses artificial column-to-column fluctuations of the ridge
+position and considerably reduces the vertical striping that oth-
+erwise appears in the residual CAMD.
+We obtained the residual image by subtracting the fit-
+ted smooth distribution from the observed CAMD. Following
+Jao & Feiden (2020), the residual image was zero-padded to a
+1200×1200 array and transformed into Fourier space, where
+a first-order Butterworth low-pass filter with cutoff frequency
+D0 = 100 was applied. We then transformed the filtered im-
+age back into the spatial domain to enhance coherent structures
+while suppressing pixel-scale noise.
+Figure 10 presents the observed CAMD, the residual image,
+and the Fourier-enhanced residual map. The Jao gap is immedi-
+ately recovered as the dominant feature, with a morphology and
+orientation fully consistent with previous studies. The feature ap-
+pears as a narrow under-density extending diagonally across the
+main sequence and is clearly distinguished from the surround-
+ing stellar distribution. The Fourier-enhanced image reveals a
+sequence of nearly parallel structures on either side of the gap,
+confirming that the lower main sequence is not described by a
+single smooth stellar locus.
+Compared with the DR2 analysis of Jao & Feiden (2020),
+the present DR4 results exhibit a substantially smoother resid-
+ual background, reflecting both the larger stellar sample and the
+improved determination of the main-sequence ridge. The use
+of a spline-constrained centroid removed most of the spurious
+vertical artefacts produced by independent slice-by-slice fitting,
+allowing the dominant morphological features to emerge more
+clearly. Although weaker structures remain close to the noise
+level, the principal discontinuity associated with the Jao gap is
+recovered with high significance, demonstrating that it is an in-
+trinsic property of the nearby low-mass stellar population rather
+than an artefact of the data reduction or fitting procedure.
+The enhanced residual map provides a convenient framework
+for investigating how stellar properties vary across the fine struc-
+ture of the lower main sequence. In Sections 5.2 and 5.3 we use
+this representation to examine the behaviour of chromospheric
+and photospheric activity, stellar rotation, and flare energy across
+the Jao gap.
+5.2. Chromospheric activity
+To investigate the relationship between chromospheric activity
+and the fine structure of the lower main sequence, we analysed
+the Ca ii infrared triplet activity index R′ IRT (activityindex) derived by the ESP-CS (Extended Stellar Parametrizer – Cool
+Stars) pipeline from Gaia Radial Velocity Spectrometer (RVS)
+spectra (Lanzafame et al. 2023; Creevey et al. 2026, and Gaia
+documentation). A total of 150,208 stars with reliable R′ IRT mea- surements (out of 997,464 selected stars within 200 pc pertaining
+to the abridged GBMS catalogue) fall within the colour–absolute
+magnitude region investigated in this section.
+Figure 11 summarises the distribution of the activity mea-
+surements. The upper-left panel shows the CAMD of the com-
+plete stellar sample, illustrating the morphology of the lower
+main sequence and the location of the Jao gap. The upper-right
+panel presents the fraction of stars with available R′ IRT mea- surements relative to the total stellar population in each colour–
+absolute magnitude bin. As expected from the Gaia RVS se-
+lection function, the sampling is highly non-uniform, with the
+highest completeness occurring along the brighter portion of
+the lower main sequence and decreasing rapidly towards fainter
+magnitudes. This behaviour reflects the magnitude dependence
+of the RVS observations rather than any intrinsic stellar property.
+Article number, page 11
+A&A proofs: manuscript no. pdflatex
+Fig. 10: Fine structure of the lower main sequence in the Gaia DR4 CAMD (subsample of the abridged GBMS catalogue). Left:
+Residual CAMD obtained after subtracting, for each colour bin, a skew-Gaussian model of the vertical stellar distribution. Middle:
+Band-limited residual CAMD after applying a first-order Butterworth low-pass filter (Butterworth 1930) with D0 = 100 in Fourier
+space. Right: Smooth model of the lower main sequence used for the subtraction. We constructed the CAMDs using 1,215,826 Gaia
+DR4 stars with a bin size of 0.01×0.01 mag in the (GBP − GRP, MG) plane.
+Although both panels use the same binning, the approximately
+sevenfold smaller sample of stars with activity measurements
+produces greater statistical fluctuations, giving the upper-right
+map a more granular appearance.
+We divided the R′ IRT measurements into four equally popu-
+lated quartiles. Their boundaries, 8.68× 10−6, 1.52× 10−5, and
+2.18×10−5, correspond to the empirical 25th, 50th, and 75th per-
+centiles of the selected sample, rather than to predefined physical
+activity thresholds. The lower panels show the fraction of mea-
+sured stars belonging to each quartile in every CAMD bin. This
+normalisation accounts for the local number of available activ-
+ity measurements and substantially reduces the influence of the
+non-uniform RVS sampling.
+A systematic variation of chromospheric activity is observed
+along the lower main sequence. Within the region enclosed by
+the red curves in Fig. 11, the stellar overdensity progressively
+shifts towards higher MG (lower luminosity) with increasing ac-
+tivity, from the lowest (Q1) to the highest (Q4) quartile. The in-
+termediate quartiles show a gradual displacement between these
+extremes. This trend along the main sequence is superimposed
+on a variation towards bluer colours across the sequence, partic-
+ularly evident among the most active stars.
+The Q4 panel also reveals a concentration of highly active
+sources above the main-sequence ridge. Their location is com-
+patible with young overluminous stars, potentially including pre-
+main-sequence objects, although unresolved binaries may also
+contribute. Their nature cannot be established from the CAMD
+and chromospheric activity alone.
+The redistribution of chromospheric activity occurs over the
+same region of the CAMD occupied by the Jao gap, but is not
+confined to the narrow photometric under-density itself. Instead,
+the relative populations of the four quartiles vary progressively
+across a broader region of the lower main sequence, with no ev-
+ident sharp discontinuity at the gap. Since we normalised the
+quartile fractions to the local number of stars with measured
+R′ IRT, this behaviour is not simply a consequence of the strong spatial variations in RVS completeness.
+These results complement previous investigations of mag-
+netic activity across the Jao gap. Jao et al. (2023) reported a
+sharp decline in the incidence of Hα emission across the gap
+using 640 M dwarfs, whereas Jao & Youngblood (2025) found
+no corresponding discontinuity in near-ultraviolet emission. Our
+much larger sample provides a complementary view through the
+continuous distribution of Ca ii infrared triplet emission. The ap-
+parently different results are not necessarily inconsistent: Hα
+emission incidence and R′ IRT probe different aspects and levels of chromospheric activity. The latter reveals a gradual redistri-
+bution of activity across the lower main sequence rather than a
+sharp separation between distinct activity populations.
+In the following section, we show that independent Gaia
+DR4 diagnostics of magnetic activity—stellar rotation, spot-
+induced photometric modulation, and flare occurrence—display
+the same systematic behaviour, indicating that the observed re-
+distribution is a general property of stellar magnetism rather than
+a peculiarity of the Ca ii infrared triplet.
+5.3. Stellar variability
+We next investigate whether the chromospheric activity patterns
+are accompanied by corresponding changes in stellar rotation
+and photometric variability. We used the Gaia DR4 rotational
+modulation catalogue (Distefano et al. 2026a) and the flare cata-
+logue (Distefano et al. 2026b).
+Figure 12 presents the distribution of 106,271 stars
+with measured rotational periods (best_rotation_period ,
+left panel), the corresponding photometric modulation am-
+plitudes (mean_fit_amplitude, middle panel), both in the
+vari_rotation_modulation table, and 4432 stars with de-
+tected flare events (flare_g_amplitude, right panel) in the
+vari_flaring_star table. To reduce the overlap of individual
+Article number, page 12
+Gaia Collaboration et al.: Gaia Data Release 4: The bottom of the main sequence
+Fig. 11: Distribution of the chromospheric activity across the
+bottom of the main sequence (subsample of the abridged GBMS
+catalogue). Upper left: CAMD of the Gaia DR4 sample. Up-
+per right: Fraction of stars with reliable R′ IRT measurements (150,208 stars) relative to the total stellar population in each
+colour–magnitude bin. Lower panels: Relative fractions of stars
+in the four quartiles (Q1–Q4) of the R′ IRT distribution normalised to the total number of stars with activity measurements in each
+bin. All panels use bins of 0.01× 0.01 mag in colour and abso-
+lute magnitude. The red curves show the main-sequence ridge,
+and its upper and lower envelopes were adopted from Jao et al.
+(2023)
+.
+measurements and highlight spatial trends, the panels display the
+median value of each observable in colour–magnitude bins. We
+omitted bins containing fewer than five measurements. We used
+0.07× 0.07 mag bins for rotation periods and modulation am-
+plitudes, and larger 0.15× 0.15 mag bins for the substantially
+smaller flare sample. The colour scales were oriented consis-
+tently, with red indicating shorter rotation periods or larger vari-
+ability amplitudes.
+The rotation-period distribution exhibits a systematic gradi-
+ent across the lower main sequence. Among stars with measured
+periods, faster rotators preferentially occupy the less luminous
+(higher MG) side of the sequence, whereas longer periods are
+more common towards its more luminous side. This behaviour
+qualitatively resembles the redistribution of chromospheric ac-
+tivity described in Sect. 5.2.
+Previous investigations of M-dwarf rotation and magnetic
+activity have revealed a broad mass-dependent distribution of
+rotation periods, extending from less than one day to more
+than 100 days, with distinct populations of fast and slow rota-
+tors (Irwin et al. 2011; Newton et al. 2016). The connection be-
+tween rotation and chromospheric activity has also been estab-
+lished through Hα measurements (Newton et al. 2017) and fur-
+ther investigated using photometric and spectroscopic activity
+indicators in the CARMENES survey (Díez Alonso et al. 2019;
+Shan et al. 2024). These studies provide the context for interpret-
+ing the Gaia DR4 measurements, which predominantly sample
+relatively fast rotators. Our analysis addresses a complementary
+question: how the observed rotation and activity diagnostics are
+distributed across the fine structure of the lower main sequence,
+particularly in the vicinity of the Jao gap.
+An important limitation is that the Gaia rotation sample
+is strongly dominated by periods shorter than approximately
+10 d. Consequently, a substantial population of slowly rotating
+M dwarfs is not represented, or is strongly under-represented,
+in the left panel of Fig. 12. Ground-based surveys, particularly
+MEarth, have demonstrated that M dwarfs span a much broader
+range of rotation periods, extending to several tens or even more
+than 100 d (Newton et al. 2016; Shan et al. 2024). More recent
+large-scale measurements from the TESS All-Sky Rotation Sur-
+vey (Boyle et al. 2026) further illustrate the importance of ac-
+counting for survey selection functions and the reliability of
+photometric period determinations. Period aliases and harmonic
+ambiguities remain important considerations when interpreting
+such catalogues.
+The observed gradient in the Gaia sample is therefore rep-
+resentative of the detected rotators and should not be interpreted
+as a complete characterisation of the underlying rotation-period
+distribution. In particular, the absence of an apparent sharp tran-
+sition at the Jao gap does not exclude a different behaviour
+among the undetected slow rotators.
+The rotational modulation amplitudes show a broadly sim-
+ilar spatial pattern. Larger amplitudes are preferentially found
+towards the less luminous side of the sequence, where shorter ro-
+tation periods and higher chromospheric activity levels are also
+observed. Rotational modulation is generally associated with
+starspots and depends on their coverage, contrast, and longitu-
+dinal distribution, as well as stellar inclination. The agreement
+with the R′ IRT distribution is therefore consistent with a common magnetic origin, although modulation amplitude is not a direct
+measure of magnetic field strength.
+The flare sample (Distefano et al. 2026b), although consid-
+erably smaller, follows the same general pattern. The most ener-
+getic flare events are preferentially associated with stars located
+on the less luminous side of the lower main sequence, where the
+highest levels of chromospheric activity and the shortest rotation
+periods are also observed. The limited number of flare detections
+and the strong observational selection effects affecting flare de-
+tectability preclude a detailed statistical analysis; nevertheless,
+the observed distribution is qualitatively consistent with the be-
+haviour inferred from both R′ IRT and rotational modulation.
+5.4. Synthesis of the magnetic activity diagnostics
+The combined distributions of R′ IRT, rotation periods, rotational modulation amplitudes, and flare amplitudes provide comple-
+mentary diagnostics of stellar magnetism near the Jao gap. Al-
+though these observables probe different manifestations of mag-
+netic activity and are affected by different selection functions,
+they show broadly consistent spatial trends. The less luminous
+Article number, page 13
+A&A proofs: manuscript no. pdflatex
+Fig. 12: Gaia DR4 rotation and variability across the lower main sequence (subsample of the abridged GBMS catalogue). Panels
+show binned median rotation periods (left), rotational modulation amplitudes (centre), and maximum G-band flare amplitudes
+(right). Bin sizes are 0.07× 0.07 mag for rotation and modulation and 0.15× 0.15 mag for flares, with at least five measurements per
+bin. Red indicates shorter periods or larger amplitudes. The grey background shows the CAMD; red curves mark the main-sequence
+ridge and envelopes from Jao et al. (2023), and the black line indicates the Jao gap.
+side of the lower main sequence is preferentially populated by
+stars with stronger chromospheric emission, shorter detected ro-
+tation periods, and larger photometric variability amplitudes.
+This correspondence is consistent with the established con-
+nection between stellar rotation, magnetic activity, and angular
+momentum evolution. The classical study of Skumanich (1972)
+established the decline of stellar rotation and chromospheric
+emission with age in solar-type stars, while subsequent obser-
+vations have extended the rotation–activity connection to the M-
+dwarf regime.
+The most direct evidence of the behaviour of magnetic activ-
+ity across the Jao gap comes from the large R′ IRT sample, which reveals a progressive redistribution of chromospheric activity
+across the lower main sequence. The rotation and variability di-
+agnostics support this interpretation qualitatively, although their
+selection effects prevent an equally strong conclusion from being
+drawn independently from each sample.
+Taken together, these results suggest that the Jao gap is em-
+bedded within a broader transition in the magnetic properties of
+low-mass stars, rather than marking a sharp boundary between
+two distinct activity regimes. This interpretation provides an ob-
+servational connection between the fine structure of the lower
+main sequence and the evolution of stellar magnetism near the
+transition to complete convection.
+The absence of an abrupt change in the observed activity
+distributions across the Jao gap does not contradict previous
+evidence of distinct rotational and magnetic activity regimes
+among M dwarfs (Newton et al. 2017; Díez Alonso et al. 2019;
+Shan et al. 2024). Rather, it indicates that these regimes do not
+manifest themselves as a sharp spatial discontinuity in the chro-
+mospheric activity distribution across the gap.
+6. Multiplicity
+Low-mass stars (M∗ ≃ 0.1–0.6 M⊙; M0–M6 V) and very low
+mass stars (M∗ ≤ 0.1 M⊙; M7 V and later) in the field have
+multiplicity frequencies that typically range from 22+6 −4% to 26±3%, respectively, which are either estimated from a Bayesian
+analysis of several input surveys accounting for survey incom-
+pleteness (Allen et al. 2007; Duchêne & Kraus 2013) or from
+modern volume-limited samples with near-perfect completeness
+(Reid & Gizis 1997; Delfosse et al. 2004; Dieterich et al. 2012;
+Winters et al. 2019; LeBlanc et al. 2026), whereas T- and Y-
+type stars are generally found to have lower multiplicity fre-
+quencies (Fontanive et al. 2018). Furthermore, a ratio of 21%
+of higher-order multiple to binary systems is seen in low-mass
+stars (Reid & Hawley 2005). Here we show results from the
+search for wide binaries and higher-order multiples in the GBMS
+abridged catalogue in systems with components that were spa-
+tially resolved by Gaia (corresponding to angular separations>
+0.15′′, Hernandez et al. 2026). The gbms_multiples table in the
+Gaia DR4 archive contains the binary/multiple candidates found
+in this section.
+6.1. The selection
+We obtained the binaries and higher-order multiples by matching
+the abridged version of the GBMS catalogue against the two bil-
+lion sources in the gaia_source table and adopting the following
+selection cuts for the two components:
+– Angular separation, θ arcsec ≤ 100× ϖ mas , where ϖ is the
+parallax of the GBMS source.
+– Parallax differences,
+|ϖ1 −ϖ2|< max
+[
+1 mas, 3
+√
+σ2ϖ1 +σ2ϖ2
+]
+.
+– Proper motion differences, ∆µ < 0.2· µ1, where µ1 is
+the proper motion of the GBMS catalogue star, ∆µ =[
+(µ∗ α,1 −µ∗ α,2)2 + (µδ,1 −µδ,2)2
+]1/2
+, and µ∗ represents µα ·
+cos(δ).
+– Proper motion directions, ∆ψ< 18◦, calculated from the dot-
+product of the proper motions.
+Article number, page 14
+Gaia Collaboration et al.: Gaia Data Release 4: The bottom of the main sequence
+We performed the matching using ADQL queries for a seg-
+mentation in parallax of the abridged GBMS catalogue and ap-
+plying the selection cuts listed above. After cleaning we find
+2,115,396 binary candidates and 2,887,258 higher-order mul-
+tiple candidates (triples and quadruples with multiplicity≤ 4)
+within 500 pc. We applied this 500 pc limit to reduce chance
+alignments, which dominate the candidates beyond this limit
+(El-Badry et al. 2021).
+6.2. Chance alignment probabilities
+We estimated the chance alignment probability following
+Lépine & Bongiorno (2007) as developed by El-Badry et al.
+(2021). First, we produced an artificial comparison catalogue by
+applying a small shift in the right ascension of each GBMS entry.
+This preserves chance alignment statistics as the source density
+does not change significantly. We then calculated the probabil-
+ity by comparing the Gaussian kernel density estimates (KDE)
+in a 7-dimensional space (as described below) of binary candi-
+dates, N, and chance alignments from the shifted catalogue at the
+same point in space. More details can be found in El-Badry et al.
+(2021). Here we touch upon the salient points. The seven dimen-
+sions are (1) angular separation, (2) distance, (3) parallax differ-
+ence uncertainty, (4) local sky density, (5) tangential velocity, (6)
+parallax difference over error, and (7) proper motion difference
+over error. As in El-Badry et al. (2021), we re-scale these quan-
+tities to have similar, order-unity dynamic range before fitting
+KDEs to the binary and higher-order multiple candidates and the
+corresponding chance alignment distributions. We obtained the
+probability as the ratio of N at a position x in the 7D space for
+the chance alignments to that for the binary candidates:
+R(x) = Nchance(x)/Ncandidates(x). (5)
+To reduce the noise in the chance-alignment KDE, we produced
+three different realisations of the artificial comparison catalogues
+with right ascension shift angles of 1, 0.7, and 0.5 degrees.
+These realisations were combined, and the density was divided
+by three.
+6.3. Binaries and higher-order multiples
+Figure 13 shows the high-confidence 426,179 binaries and
+240,818 higher-order multiples. They were obtained by im-
+posing a threshold of 0.1 on the chance alignment proba-
+bilities (below which defines high-confidence binaries, which
+leaves 1,689,217 low-confidence binaries and 2,646,440 low-
+confidence multiple system candidates). The higher-order mul-
+tiple candidates show a concentration of sources towards the
+Galactic centre and other crowded regions, indicative of contam-
+ination from background sources.
+The separation distribution in the top left panel of Fig. 13 is
+similar to that seen by El-Badry et al. (2021, their Fig. 2) after
+they removed resolved triples, clusters, and moving groups. In-
+deed, the contamination from chance alignments dominates the
+low-confidence binaries (orange histogram) increasing rapidly
+with separation. Cluster and moving group members would
+mainly be found in low-confidence binaries, as well as in triples
+and quadruples. Background stars would mainly affect the low-
+confidence higher-order multiples, such cases can be removed by
+imposing strict limits on the chance alignment probability. Unre-
+solved multiples would lead to an underestimation of the triples
+and quadruples and hence an overestimation in the number of
+binary candidates. The chance alignment probability allows the
+Table 3: Number of GBMS binary and higher-order multiples
+found in other Gaia DR4 products.
+Table name: NRP NRPS NOP
+Binaries 165,504 97 111,138
+High-confidence binaries 160,369 90 26,262
+Multiples 148,914 72 224,205
+High-confidence multiples 71,418 41 28,480
+Notes. NRP=nss_resolved_pair ,
+NRPS=nss_resolved_pair_supp , NOP=optical_pair .
+user to select subsets that have a low contamination from chance
+alignments out to much wider separations, by imposing increas-
+ingly lower limits even down to 10−10. However, any eventual
+second peak at large separations (> 10,000 au) can also be at-
+tributed to the presence of physically unbound binaries as these
+were not explicitly removed in the selection criterion for scalar
+proper motion differences.
+6.4. Wide binary fraction
+Using the relationship between the absolute G-magnitudes and
+masses from Gaia Collaboration et al. (2026a) we found a range
+of 2.2–4.2% in the wide-binary fractions ( fWB) for different
+mass bins of the 500 pc GBMS wide-binary sample of high-
+confidence binaries (Fig.14). This covers M and L dwarfs, with
+slightly increasing fractions towards the least massive bin (cov-
+ering approximately L0–8 dwarfs). The first bin corresponds to
+a limiting magnitude of MG ∼10.2 mag, representative of the
+Jao gap; the second and third bins roughly cover M4.0–7.0 V
+and M7.5–9.5 V spectral types, respectively. Not shown, in a
+volume-limited 100 pc sample of the GBMS with M0.0–7.0 V
+dwarfs (that can be considered complete) we find an fWB =
+8.84% (by imposing parallaxes > 10 mas), compared to 2.2–
+4.2% that is seen in the 500 pc sample. This value of 8.84% can
+be compared to the lower value seen in the 100 pc GCNS sam-
+ple (Gaia Collaboration et al. 2021) where they find 3.4%. In the
+smaller 25 pc sample (not shown) we obtain fWB = 11.5% (348
+wide systems in a sample of 3021 GBMS M-type stars), much
+higher than the 4.8% seen in GCNS (Gaia Collaboration et al.
+2021) and the 7.9±0.8 rate in Winters et al. (2019) even though
+the latter included higher-order multiples. Recent results show a
+slightly higher rate fWB = 8.7±0.5% (LeBlanc et al. 2026). On
+average, the wide binary fraction in the abridged GBMS cata-
+logue is higher than that seen in the literature for smaller samples
+out to closer distances likely due to the presence of physically
+unbound binaries in our sample.
+6.5. Comparison to other Gaia DR4 products and
+exoplanetary candidates
+There are several Gaia DR4 products dedicated to resolved bina-
+ries such as nss_resolved_pair (NRP; table of NSS astrometric
+models for resolved pairs of sources that are physically bound),
+nss_resolved_pair_supp (NRPS; similar to the previous table
+but for pairs that were detected as missing from the main cata-
+logue table, as described in the Gaia DR4 documentation), and
+optical_pair (NOP; table of pairs of sources analysed by the
+resolved binary pipeline for which the best astrometric solution
+corresponds to that of two chance alignment sources). A search
+Article number, page 15
+A&A proofs: manuscript no. pdflatex
+Fig. 13: Top left: Separation distributions of the high-confidence (R(x) < 0.1) binaries (blue histogram) and low-confidence binaries
+(orange histogram) in the abridged GBMS catalogue within 500 pc. Bottom left: Sky distribution of the high-confidence binary
+candidates in Galactic coordinates. Top right: Separation distributions of the high-confidence (R(x) < 0.1) higher-order multiples
+(blue histogram) and low-confidence multiples (orange histogram) in the abridged GBMS catalogue within 500 pc. Bottom right:
+Sky distribution of the high-confidence higher-order multiple candidates in Galactic coordinates.
+0.55-0.24 0.24-0.09 0.09-0.08 0.08-0.06
+Mass [M ]
+0
+1
+2
+3
+4
+5Wide Binary Fraction (%)
+Fig. 14: Bar chart of the wide-binary fraction of the high-
+confidence binaries within 500 pc obtained from the abridged
+GBMS catalogue. We derived the error bars, representing 1σ
+confidence intervals, from a binomial distribution.
+of the binary candidates found in this section in the tables listed
+above results in 97%, 93% and 24% (as summarised in Table 3)
+of our high-confidence pairs in the NRP, NRPS and NOP tables,
+respectively (as shown in Fig. 15), whereas for the higher-order
+multiples we find 48%, 57% and 13% high-confidence multi-
+ples in the NRP, NRPS and NOP tables, respectively. Fig. 15
+also shows the 79 single companion and 19 multiple compan-
+ion exoplanetary candidates from Gaia collaboration & Sozzetti
+(2026). On the other hand, the Gaia sensitivity to unresolved
+multiple systems is expected to lead to a much more detailed
+and complete view of multiplicity at the bottom of the main
+sequence. Gaia DR4 products of relevance in this case are:
+nss_acceleration_astro (nss astrometric models for sources
+having a non-linear proper motion which is compatible with an
+acceleration solution), nss_two_body_orbit (nss orbital models
+for sources compatible with an orbital two-body solution; this
+covers astrometric binaries, spectroscopic binaries, eclipsing bi-
+naries and certain combinations thereof) and nss_multiplicity
+(sources involved in more than one pair, with a maximum of 20
+in a radius of 4′′) in crowded fields.
+7. Kinematical ages, chemodynamics, and orbital
+properties
+In this section we explore the kinematic and dynamic properties
+of the abridged catalogue and subsamples thereof, derive ages
+using standard relations, study correlations with the atmospheric
+chemical abundances, and summarise the distribution of Galactic
+orbits in several representation spaces. In each subsection we de-
+fine adequate subsamples of the abridged version of the GBMS
+catalogue.
+Article number, page 16
+Gaia Collaboration et al.: Gaia Data Release 4: The bottom of the main sequence
+Fig. 15: Separations of the high-confidence (abridged) GBMS
+binaries found in the various Gaia DR4 products and the exo-
+planetary candidate catalogue as a function of their distances.
+7.1. Kinematic age estimates
+As stars age, their motion through the galaxy will be impacted by
+increased interactions with passing stars, giant molecular clouds,
+or general galactic structures. While it is difficult to estimate the
+age of an individual star given solely its kinematics, the trend
+of increased velocity dispersion with older ages becomes clear
+when a population of objects is examined (Edvardsson et al.
+1993; Nordström et al. 2004; Faherty et al. 2009). This so called
+‘kinematic heating’ of stellar and substellar populations has been
+quantified for the thin disc of the galaxy and dubbed the age ve-
+locity relation (AVR for short). Several authors have proposed
+empirical AVRs for thin disc sources, for example Wielen (1977)
+and Faherty et al. (2009).
+In this section we investigate the sample of stars with full ve-
+locity information using the relation of Aumer & Binney (2009):
+σtot =ν1,0
+( τ +τ1
+10 +τ1
+)β
+, (6)
+where 55.179 < ν1,0 < 57.975 km s−1, 0.148 < τ1 < 0.261 Gyr,
+and 0.349 < β < 0.385 are the ranges of valid fitted model pa-
+rameters from their Table 2. In their work, they used the non-
+weighted dispersion defined as
+σtot =
+(
+σ2 U +σ2 V +σ2 W )1/2 . (7)
+A weighted dispersion is given as
+¯σ2 tot =
+∑
+i |Wi|(Ui − ¯U)2 ∑
+i |Wi| +
+∑
+i |Wi|(Vi − ¯V)2 ∑
+i |Wi| +0.5
+∑
+i |Wi|(Wi − ¯W)2 ∑
+i |Wi| .
+(8)
+We begin by selecting all stars in the catalogue with full ve-
+locity information. In order to refine the sample we retain the
+stars in the catalogue with a value of p > 0.5, and to ensure a
+high-quality astrometric sample we also impose that ϖ/σϖ >
+10. To retain meaning to a stellar population, we also restrict
+the sources to be within rmed < 300 pc, where rmed is the me-
+dian of the posterior probability of the distance to that source as
+explained in Section 2. We further refined the sample by accept-
+ing sources with best_hyp == ‘FIELD’ from the BANYAN Σ
+analysis presented in Sect. 4.2, and we calculated a probability
+of the source being a thin-disc object, Pthin, by applying the ap-
+proach of Kordopatis et al. (2013). We tested the values of Pthin
+to ensure that we are not skewing our results, since its definition
+requires the velocity components as input. The main aim was to
+reject probable thick disc stars, for which the relations are not
+applicable, and to avoid contamination of the samples. Varying
+the P_thin threshold between 0.2 and 0.7 did not have a signif-
+icant impact on the results.
+As the independent variable in our analysis and in the ab-
+sence of a clear sub-spectral type classification, we can use T eff
+or MG for binning the samples. In this part of the diagram, MG
+correlates well with (GBP −GRP) and T eff, and it should therefore
+be a good representation of sub-spectral class. We use MG (cal-
+culated using rmed and neglecting AG) as the independent vari-
+able for binning the stars, and binned the resulting sample in
+bin-sizes of 0.5 mag, between 9.5 mag and 13.5 mag, to ensure
+a sample size in each bin of at least 300 sources.
+In order to make a robust estimate on the uncertainty on the
+age, we performed Monte-Carlo simulations where we consid-
+ered the input right ascension (ra), declination (dec), proper mo-
+tions in α and δ (pmra and pmdec), radial velocity and distance
+along with the errors and correlations in the main archive table
+to calculate the U, V, W components for the sample, from which
+we subsequently estimatedσtot. We repeated the simulations 100
+times to retain the computation at a reasonable timescale, with-
+out compromising the results – tests on smaller samples choos-
+ing N=100 or 1000 did not have an impact on the overall trends
+and mean ages. As most of our stars are relatively nearby, the
+astrometric properties are extremely precise, with the result that
+the uncertainties in σtot, and thus the ages, are unrealistically
+small. We refer to this source of uncertainty as σstat. However,
+we need to consider a realistic error coming from the definition
+of the model, and for this we considered the following additional
+contributions to the age errors: the dispersion in the age estimate
+from the variation of the input parameters of β,ν1,0,τ1 in Eq. 6
+representing different metallicities, which we denote asσσtot , and
+the dispersion introduced by the range of parameters from Ta-
+ble 3 of Aumer & Binney (2009) in Eq. 6. It represents the fit-
+ted parameters by exploring the impact of the β parameter and
+varying it between 0.25 and 0.50. This parameter is the largest
+contributor to the age estimates. We denote this asσβ. We addi-
+tionally use the difference in the results by considering as input
+the weighted dispersion (Eq. 8) instead of the non-weighted dis-
+persion and we denote it byσσwtd . The errors induced on the age
+by consideringσstat,σβ,σσtot ,σσwtd were added in quadrature to
+provide the final error estimates.
+We show the kinematical ages in Fig. 16 as a function of
+T eff. We find a relatively flat distribution of age between 3 000
+and 3 600 K, with a small inflection point around 3300 K. This
+region corresponds to the change of regime from fully convective
+to partially convective energy transport, but given the error bars,
+this inflection point is not significant. As we move to sub-3000
+K we do see an increase in the age, but with a larger uncertainty.
+Further dedicated studies will be needed to confirm if what this
+figure shows has any significance.
+Article number, page 17
+A&A proofs: manuscript no. pdflatex
+Fig. 16: Kinematical ages of sources in the abridged GBMS cat-
+alogue with full velocity information.
+7.2. Chemodynamical analysis
+We investigate here correlations between the kinematic and
+chemical properties such as metallicities and the global [α/Fe]
+values present in our catalogue. A cross-match with the ap_rvs
+table for [α/Fe] and T eff produced by GSP-Spec (Palicio et al.
+2026) results in 139,708 matches. We apply additional filtering
+to the GSP-Spec results that require rvs_spec_sig_to_noise>
+10 and logchisq_gspspec<−3 to obtain a final sample of 6892
+sources. We used here the calibrated GSP-Spec parameters.
+Figure 17 shows the velocity dispersion as a function of
+[α/Fe]. We find a strong correlation between [α/Fe] and radial
+velocity dispersion (R = 0.833, p = 0.0002), with a slope of 59.6
+km s−1 dex−1 (Fig. 17, panel a). This kinematic-chemical relation
+demonstrates thatα-enhanced stars are systematically kinemati-
+cally hotter. The [M/H]− [α/Fe] plane (Fig. 17, panel b) reveals
+two chemically distinct sequences separated by 0.2± 0.078 dex.
+To trace the α-enhancement sequences, we applied a quantile-
+based selection method. For each [M/H] bin, we classified stars
+below the 30th percentile of the [α/Fe] distribution as low-α,
+while those above the 70th percentile were classified as high-α.
+We chose this 30/70 split to (i) ensure robust separation against
+outliers, (ii) maintain equal statistical weight between the two
+sequences, and (iii) minimise contamination from the transition
+region while retaining sufficient sample sizes for reliable trend
+analysis. A GMM identified a low−α (-0.049 dex, 66% of our
+stars) and a high−α (0.089 dex, 34% of stars) population. Both
+sequences exhibit negative metallicity gradients with nearly par-
+allel slopes (-0.103 versus -0.215), suggesting a similar chemical
+enrichment history offset by delayed iron-enrichment from Type
+Ia supernovae.
+We subsequently estimated kinematical ages (as described in
+Section 7.1) by applying Eq. 6, and using the full velocity infor-
+mation available. We used only the low-α sample, where these
+relations are valid, and divided the sample into bins of [α/Fe].
+The bins were chosen to properly balance the number of sources
+in each bin. A single age is estimated for each of the binned
+samples. Fig. 18 shows the distribution of the kinematical ages
+as a function of the mean [α/Fe]. There are much less sources in
+the higher α bins, and the uncertainty in the age value properly
+reflects this fact. Considering still this large uncertainty, a clear
+correlation of age with α-enhancement is apparent. Even vary-
+ing the bin-sizes and the bin ranges, the same trend still emerges.
+This result is in agreement with expected trends based on higher
+mass samples, and it seems to confirm its applicability in the
+low-mass range.
+7.3. Galactic orbits
+In this section, we analyse the main results relative to the calcula-
+tion of Galactic orbits for a subset of the GBMS catalogue with
+valid RV, using GravPot orbit integrator (Fernandez-Trincado
+2017)4. As mentioned in Appendix A, we included Rperi, Rapo,
+e, Zmax, the mean angular momentum (LZ ), mean Jacobi energy
+(EJ ), maximum orbital energy (Emax), and minimum orbital en-
+ergy (Emin) of Gaia-RV and non Gaia-RV in the abridged GBMS
+catalogue. To improve the reliability of the orbital solutions, we
+adopted the following quality filters: radial_velocity_error
+< 5 km s−1, pmra_error < 0.5 mas, pmdec_error < 0.5 mas,
+rmed_S/N > 10 (where rmed_S/N is defined usingσrmed = (rhi −
+rlo)/2), and ruwe < 1.4. After applying these criteria, approxi-
+mately 40% of the Gaia-RV sample and 50% of the non-Gaia-
+RV sample remain.
+Using GravPot, 98.5% of the Gaia RV sources have peri-
+centric distance Rperi < 10 kpc and e < 0.6. The median or-
+bital parameters are Rperi = 7.05 kpc, apocentric distance Rapo
+= 8.80 kpc, e = 0.137, and maximum vertical excursion Zmax =
+0.265 kpc. As an independent validation, we repeated the orbit
+integrations with Agama5 using several Milky Way potentials,
+including axisymmetric and non-axisymmetric potential variants
+from Hunter et al. (2024). Across the Agama models, the fraction
+of sources with Rperi < 10 kpc and e < 0.6 ranges from 95.8% to
+96.9%. With the axisymmetrised potential, 96.8% of the sample
+pass the selection, with median values Rperi = 7.32 kpc, Rapo =
+8.98 kpc, e = 0.132, and Zmax = 0.225 kpc. The close agreement
+between the GravPot and Agama-derived parameters using dif-
+ferent potentials gives higher confidence in our results.
+Figure 19 shows the projected GravPot orbit tracks of the
+selected objects in the X–Y and X–Z planes. The density distri-
+bution shows that most of the selected sources remain confined
+to the inner disc-like region, with the highest orbit-point density
+close to the Galactic plane. The X–Z projection shows that the
+majority of the orbits have small vertical excursions, while only
+a small fraction reaches large distances from the plane.
+Figure 20 shows the density distribution of the main orbital
+parameters. Most objects occupy low-e orbits with modest Rapo
+and small Zmax, consistent with predominantly disc-like kinemat-
+ics. In the e–LZ plane, the highest-density region is centred near
+LZ ∼ 2000 kpc km s−1, as expected for prograde disc orbits near
+the solar circle. The extended low-density tails towards larger
+Rapo, larger Zmax, and the wings towards both lower and higher
+LZ at larger e indicate a smaller population of dynamically hotter
+sources, including thick-disc-like or halo-like candidates.
+To compare the dynamical properties of the sample,
+we explored their distribution in the characteristic orbital
+energy–Jacobi energy plane, where Echar = (Emin + Emax)/2
+(Moreno et al. 2015). Figure 21 shows the density distribution of
+the sample in the Echar–EJ plane. The blue and orange ellipses
+show the 1σ and 2σ Gaussian regions for the disc and stellar-
+halo population from Fernández-Trincado et al. (2020), respec-
+tively. A low-density tail of objects extends towards the stellar-
+halo region, lying within the 1σ halo Gaussian region, while
+most of them also overlap with the 2σ disc region. We therefore
+interpret these objects as dynamically hotter candidates rather
+than assigning them unambiguous halo membership.
+4 https://gravpot.utinam.cnrs.fr/
+5 https://agama.software/
+Article number, page 18
+Gaia Collaboration et al.: Gaia Data Release 4: The bottom of the main sequence
+0.2
+ 0.1
+ 0.0 0.1 0.2
+[ /Fe]  (dex)
+20
+25
+30
+35
+40
+45RV (km s 1)
+R² = 0.833
+p = 0.0002
+(a) Velocity Dispersion vs. [ /Fe]
+= 59.6  [ /Fe] +31.2
+1.5
+ 1.0
+ 0.5
+ 0.0 0.5
+[M/H] (dex)
+0.2
+0.1
+0.0
+0.1
+0.2
+0.3
+0.4
+0.5
+[ /Fe] (dex)
+(b) Chemical Abundance Distribution
+Low-  sequence
+High-  sequence
+0
+5
+10
+15
+20
+25
+30
+35
+40
+Number of stars per bin
+Fig. 17: (a) Radial velocity dispersionσRV as a function of binned [α/Fe] for a subsample of the abridged GBMS catalogue. Error
+bars represent standard errors. The solid line shows a linear fit (σRV = 59.6× [α/Fe] + 31.2 km s−1, R2 = 0.833, p = 0.0002),
+indicating thatα-enhanced stars are kinematically hotter. (b) Two-dimensional histogram of [M/H] vs. [α/Fe] with linear star count
+scaling. Blue and red curves show the low-α sequence traced from the 30th percentile ofα/Fe in each metallicity bin, and the high-α
+sequence from the 70th percentile, respectively, with 1σ bands. The mean separation between sequences is 0.20 dex.
+Fig. 18: Kinematical age of the low-α sample estimated from
+Eq. 6.
+8. Completing the stellar-substellar main sequence
+The stellar–substellar boundary marks the transition between
+objects capable of sustaining stable hydrogen fusion and those
+that are not, making it a fundamental regime for studies of
+stellar atmospheres, evolution, and formation (Kumar 1963;
+Hayashi & Nakano 1963; Burrows et al. 2001; Baraffe et al.
+2003). Characterising this population is observationally chal-
+lenging because these intrinsically faint, ultracool objects emit
+most of their radiation at near-infrared wavelengths, and lie close
+to or below the optical detection limit of Gaia, limiting the com-
+pleteness of statistical samples even within the immediate solar
+neighbourhood (Gaia Collaboration et al. 2021).
+Across the stellar–substellar boundary, atmospheric chem-
+istry changes dramatically. The high-temperature atmospheres
+of late-type stars, dominated by gaseous molecular oxides, give
+way to the condensation of iron and silicate clouds in L dwarfs,
+followed by the appearance of strong methane and ammonia
+absorption features in the cooler T and Y dwarfs (Kirkpatrick
+2005; Marley & Robinson 2015). These transitions redistribute
+the emitted flux across the spectrum, producing pronounced,
+non-linear features in CAMDs that provide powerful diagnos-
+tics of atmospheric structure and composition (Dieterich et al.
+2014).
+The evolutionary behaviour of objects also changes funda-
+mentally across the hydrogen-burning limit. Whereas stars set-
+tle onto the main sequence after initiating stable core hydrogen
+fusion, brown dwarfs instead cool and fade continuously after
+a brief phase of deuterium or lithium burning (Burrows et al.
+1997; Baraffe et al. 2003). This continuous cooling introduces a
+strong age–mass–luminosity degeneracy, whereby a young, low-
+mass brown dwarf can exhibit the same luminosity and effec-
+tive temperature as an older, more massive object. The stellar–
+substellar boundary is also important for understanding forma-
+tion mechanisms, as it encompasses objects that may originate
+through both star-like gravitational fragmentation and planet-
+like formation pathways (Luhman 2012). Consequently, accu-
+rately characterising this population is essential for constraining
+the continuity of the initial mass function across the hydrogen-
+burning limit (Chabrier 2003).
+8.1. Additional targets
+To investigate the stellar–substellar transition, we defined a sam-
+ple consisting of all sources with absolute magnitude MG > 16,
+corresponding approximately to the median absolute magnitude
+of L0 dwarfs. The abridged GBMS catalogue is incomplete in
+this regime and we supplemented it with known UCDs from
+the Gaia UCD sample (GUCDS; Smart et al. 2019) using four
+complementary approaches. First, we recovered objects in the
+GUCDS that were excluded from the abridged GBMS but are
+present in the full catalogue. Second, we searched the Gaia DR4
+gaia_source table for known GUCDS objects not included in
+the initial GBMS selection. Third, we identified spectroscopi-
+cally confirmed UCDs with five-parameter astrometric solutions
+in Gaia DR3 that are absent from Gaia DR4. Finally, for known
+UCDs with only two-parameter solutions in Gaia DR4, we de-
+Article number, page 19
+A&A proofs: manuscript no. pdflatex
+Fig. 19: Density distribution of sampled GravPot orbit tracks for
+the quality-filtered Gaia radial velocity sample of the abridged
+GBMS catalogue. The top and bottom panels show the pro-
+jected orbit density in the X–Y and X–Z planes, respectively. The
+colour scale gives the number of sampled orbit points per spatial
+bin.
+rived five-parameter astrometric solutions by combining Gaia
+Epoch Astrometry with ancillary astrometric observations.
+The abridged GBMS catalogue contains 3889 sources with
+MG > 16 mag. Among the GUCDS spectroscopically confirmed
+L0 and later-type objects, there are 251 extra objects in the
+full GBMS catalogue, and 11 and 3 new sources with paral-
+lax measurements in Gaia DR4 and Gaia DR3, respectively.
+Finally, a further 61 GUCDS L0 and later-type sources have
+only two-parameter astrometric solutions in Gaia DR4 where,
+as described in the next section, we are able to obtain full
+five-parameter solutions. Including these 326 additional objects
+yields a final sample of 4215 UCDs with Gaia-based astrometric
+and photometric measurements spanning the stellar–substellar
+transition.
+8.2. Combining epoch astrometry and other data
+For objects with only two-parameter Gaia DR4 astrometric solu-
+tions, we derived full five-parameter solutions by combining the
+Gaia DR4 epoch astrometry with ancillary astrometry from the
+Wide-field Infrared Survey Explorer (WISE). We selected WISE
+because it provides publicly available all-sky observations span-
+ning more than a decade in the mid-infrared, where L dwarfs
+emit a substantial fraction of their flux. Although the WISE pixel
+scale (≈ 6′′) limits the astrometric precision of individual mea-
+surements, this is partially compensated by the long-term stabil-
+ity of the instrument and high signal-to-noise of the targets.
+We used the measured focal-plane positions in the W2
+band derived from the unWISE coadds (Meisner et al. 2017;
+Lang et al. 2016; Lang 2014). These measurements were cor-
+rected for geometric distortion as part of their construction, and
+multiple exposures were combined to provide higher signal-to-
+noise ratios and improved centroiding precision. We also inves-
+tigated using positions from individual geometrically corrected
+WISE exposures available through the IPAC Single-exposure
+Source Database (Cutri et al. 2013). Empirical testing demon-
+strated that the unWISE coadds were more robust than the
+single-exposure measurements, producing successful solutions
+for∼20% more objects while improving the average astrometric
+precision by∼10%.
+To combine the unWISE observations with the Gaia DR4
+epoch astrometry, we must express all measurements in a com-
+mon reference frame. For each unWISE observation, we com-
+puted the standard coordinates, the coordinates on the celestial
+sphere (α, δ) projected to a tangent plane, of Gaia reference stars
+assuming a gnomonic projection with the tangent point defined
+by the target Gaia DR4 position at the reference epoch 2017.5.
+We then used the measured W2 focal-plane coordinates of the 50
+Gaia sources closest to the target to derive a linear transforma-
+tion from the unWISE mosaic coordinates to the Gaia standard
+coordinate system. This transform allowed us to find standard
+coordinates (ξ, η) for the target in the different unWISE epochs.
+We determined the astrometric parameters of the target, par-
+allaxϖ, and proper-motion componentsµξ,µη through aχ2 min-
+imisation of the system of equations given in Eq. (9). In this
+model, W denotes the centroid position of the target measured
+along the Gaia scan direction, θ is the scan angle, and PW is
+the parallax factor projected onto the along-scan direction, com-
+puted from the Gaia spacecraft position (Lindegren & Bastian
+2022) provided in the epoch_astrometry . The quantities Pξ, Pη
+are the corresponding parallax factors for the WISE spacecraft
+in the standard-coordinate system. The system consists of three
+equations, as we are fitting three different observations,ξ,η, W,
+to common astrometric parameters. In Eq. 9, the first two equa-
+tions model the unWISE observations, and the third equation
+models the Gaia epoch astrometry. The system is strictly lin-
+ear in the parametersξ0,η0,µξ,µη,ϖ and is solved via weighted
+least squares.
+ ξ =ξ0 + (t− t0)µξ + Pξ ϖ, η =η0 + (t− t0)µη + Pη ϖ, W = sinθξ0 + cosθη0 + (t− t0) sinθµξ + (t− t0) cosθµη + PW ϖ. (9)
+Figure 22 shows the astrometric solution for the L6 dwarf
+2MASS J14460061+0024519. This object was observed in 11
+Gaia transits included in the DR4 Epoch Astrometry but did not
+converge to a five-parameter solution that satisfied the Gaia DR4
+inclusion criteria. Combining the unWISE observations with the
+Gaia Epoch Astrometry data yields a parallax of 42.8± 1.7 mas,
+consistent with the published value of 40.3± 1.2 mas (Vrba et al.
+2026).
+8.3. Combining observations across source_ids
+The Gaia DR4 cross match algorithm performs robustly for the
+vast majority of nominal stellar sources, providing highly accu-
+rate association of objects across transits (see Torra et al. 2021;
+Castañeda et al. 2026; Gaia Collaboration et al. 2026a). With the
+Article number, page 20
+Gaia Collaboration et al.: Gaia Data Release 4: The bottom of the main sequence
+Fig. 20: Density distribution of orbital parameters for the quality-filtered sample of the abridged GBMS catalogue. The panels show
+the eccentricity as a function of apocentric radius, pericentric radius, maximum vertical excursion, and angular momentum. The
+vertical scale denotes the number density of objects.
+Fig. 21: Density distribution in the characteristic orbital energy–
+Jacobi energy plane for the quality-filtered sample of the
+abridged GBMS catalogue. The blue and orange ellipses show
+the disc and stellar-halo regions, respectively. The colour scale
+gives the number density of objects.
+introduction of epoch data in Gaia DR4, the astronomical com-
+munity now has the tools to independently inspect and evalu-
+ate complex systems and fields. In particular, very faint, highly
+red sources possessing significant proper motions represent chal-
+lenging non-standard cases where epoch-level analysis yields
+valuable insights into source multiplicity and/or motion.
+As a representative example of these complex ob-
+jects, Fig. 23 shows a Pan-STARRS colour image of
+a 20 × 20 arcsec2 region centred on the L7pec object
+2MASS J00470038+6803543, with nearby entries from the
+all_source_astrometry table over-plotted. This detailed epoch-
+level resolution reveals that the Gaia DR4 transit observations
+for this extreme brown dwarf are distributed across four dis-
+tinct source_id entries. Table 4 summarises these corresponding
+source identifiers alongside the total number of matched transits
+and the temporal baseline covered by each entry, demonstrating
+Fig. 22: Motion of 2MASS J14460061+0024519. The blue
+points are the unWISE positions with errors in orange over 10
+years. The green line is the predicted motion from our derived
+astrometric solution. The red lines are the Gaia along-scan posi-
+tions, with errors for each of the, nominally, nine individual CCD
+chips. The black arrow indicates the direction of the proper mo-
+tion.
+Table 4: Gaia transit information for the four source_id
+entries in the all_source_astrometry table within 2 ′′ of
+2MASS J00470038+6803543.
+source_id Q M W Obs range
+529737834619080704 5 2 1 2015.01 – 2015.01
+529737834619080576 0 7 62 2015.27 – 2017.15
+529737834619080448 4 4 448 2017.62 – 2019.04
+529737834619080320 5 5 1536 2019.30 – 2019.64
+Notes. Parameters Q = quality_flag, M = matched_transits, W
+= which_matched_semesters.
+the capacity of Gaia DR4 epoch data to disentangle complex
+multi-transit astrometric histories.
+Of the four all_source_astrometry entries, only
+source_id 529737834619080576 is included in the
+gaia_source table, where it is assigned a two-parameter
+astrometric solution. The reasons for excluding the remaining
+three sources are indicated by the quality_flag (Q) in Table 4.
+For this bitwise indicator, a value of four corresponds to
+Article number, page 21
+A&A proofs: manuscript no. pdflatex
+Fig. 23: Pan-STARRS z and g colour image of a 20× 20 arcsec2
+region centred on 2MASS J00470038+6803543 (north is up;
+east is to the left). The circle marks the SIMBAD position, while
+the line indicates the published proper-motion vector. The filled
+rhombi show the positions of the four source_id entries in the
+all_source_astrometry table, while the one in a square is the
+entry in the gaia_source table.
+astrometric_matched_transits < 5, whereas a value of five
+indicates that the semi-major axis of the position error ellipse
+exceeds 100 mas. To compute the astrometric solution for a
+single target using epoch data from different source_ids, all
+epoch data must be referenced to the same point (ra0,dec0),
+the reference position of the primary source_id as described in
+Appendix D of Lindegren & Bastian (2022).
+Table 5 enables comparison of the solutions obtained using
+three different data sets: (1) the Gaia transits associated with this
+source_id only, (2) the Gaia transits associated with all four
+source_id entries, and (3) the combined Gaia and unWISE ob-
+servations. There are two literature values for the parallax of this
+object (Liu et al. 2016; Dahn et al. 2017), and the weighted mean
+of these estimates is 81.92± 1.31, which is within the errors
+equivalent to the values obtained here.
+The 61 targets with spectral types later than L0 lack-
+ing parallax measurements were cross-matched against the
+all_source_astrometry table using a 2′′ matching radius to
+identify candidate detections. These candidates were visually in-
+spected using available optical and near-infrared sky surveys,
+specifically Pan-STARRS to its southern limit and VISTA sur-
+veys across the remainder of the sky. When no secondary astro-
+nomical sources were resolved within the matching radius, the
+extra detections were evaluated for inclusion in the astrometric
+solution. The which_matched_semesters parameter listed in Ta-
+ble 4 further guides this assessment, as split observations natu-
+rally fall into consecutive observing epochs. For example, fol-
+lowing the order in Table 4, the four entries were respectively
+observed during semester 1, semesters 2–6, 7–9, and 10–11,
+respectively, and W is the bitwise value that represents those
+semesters. Combining observations across distinct source_id
+entries reduced the nominal parallax errors for all of the 30 with
+split source_ids in the targets lacking Gaia DR4 parallaxes.
+In the accompanying online table, we report the astrometric
+parameters derived for all 61 objects using combined unWISE
+Table 5: Parameters of 2MASS J00470038+6803543 derived us-
+ing (1) transits of 529737834619080576, (2) transits of all four
+source_id entries, and (3) combined Gaia and unWISE data.
+Data
+set
+ϖ
+(mas)
+µα cosδ
+(mas yr−1)
+µδ
+(mas yr−1)
+1 40± 45 383.6± 5.2 -195.1± 4.3
+2 83.2± 4.7 383.0± 2.1 -198.4± 1.7
+3 76.9± 2.9 386.9± 1.0 -200.3± 1.1
+and Gaia DR4 epoch astrometry. Solutions were deemed reli-
+able when the reducedχ2 < 5, the parallaxϖ> 10 mas, and the
+parallax uncertaintyσϖ < 10 mas. The number of Gaia transits
+per object ranges from 5 to 110. Parallax uncertainties span 1.1
+to 9.6 mas, median 3.5 mas; while proper-motion uncertainties
+range from 0.6 to 13.4 mas yr−1, median 2.1 mas yr−1. For 19 ob-
+jects with literature parallaxes, the reducedχ2 of the differences
+and the median residual values relative to the total uncertainties
+indicate that our derived values are consistent with the published
+values.
+8.4. Analysis of the stellar–substellar region
+The upper panel of Fig. 24 shows the Hertzsprung–Russell dia-
+gram with the full sample (4215 entries). We colour-coded the
+866 GUCDS objects with spectroscopically confirmed spectral
+types. The yellow/red objects with MG < 16 mag are probably
+young or misclassified objects. The broad distribution of unclas-
+sified objects at MG = 16–17 mag is likely dominated by M
+dwarfs that have been scattered into this region by uncertainties
+in their photometry and distance estimates. This contamination
+decreases towards MG = 17–17.5 mag because the surveyed vol-
+ume declines rapidly, and therefore the inferred distances have
+smaller relative errors, and the number of objects decreases. We
+individually inspected all objects lying more than 2σ from the
+median colour at a given absolute magnitude, and removed those
+that were blended with background stars or galaxies, mismatches
+of the GUCDS to the Gaia DR4 or probable misclassified objects
+in the GUCDS.
+Both contamination and incompleteness in this region may
+contribute to the structure observed in the LF (Sect. 4). In partic-
+ular, we wish to ensure that the dip at MG ≈ 17.6 mag – where
+the transition between stellar and substellar objects is located
+(Gaia Collaboration et al. 2021; Henry & Jao 2024) – is not due
+to observational biases. As shown in the lower panel of Fig. 24,
+including the additional objects, thereby increasing the nominal
+completeness of the sample, increases only slightly the number
+of objects in the trough of the dip and increases the numbers of
+objects in fainter bins. This behaviour suggests that the feature
+is unlikely to arise from sample incompleteness.
+The physical origin of this feature is likely related to the
+transition across the hydrogen-burning limit. For stellar ob-
+jects, there is an approximately monotonic mass–luminosity re-
+lation, whereas a small decrease in mass below the hydrogen-
+burning threshold leads to a rapid reduction in the energy gen-
+erated by nuclear fusion and a substantial decrease in luminos-
+ity (Baraffe et al. 1998; Chabrier et al. 2000). M dwarfs above
+this limit remain invariant on the main sequence for timescales
+comparable to the age of the Galaxy, leading to a distribu-
+tion that follows the underlying formation function. In con-
+trast, brown dwarfs continuously cool and fade after formation
+Article number, page 22
+Gaia Collaboration et al.: Gaia Data Release 4: The bottom of the main sequence
+Fig. 24: Top: CAMD of the abridged and extra samples, colour-
+coded by spectroscopically confirmed GUCDS spectral types.
+Spectral types are assigned numerical values, where L0 = 70,
+T0 ≡ 80, and T6 = 86. The cyan symbols are objects with-
+out spectroscopically derived spectral types. Bottom: Luminos-
+ity function of the abridged sample compared to that of the com-
+bined abridged and extra sample.
+(Burrows et al. 1997; Chabrier 2003), reducing their number at a
+given luminosity to form a drop. At lower luminosities, progres-
+sively more massive brown dwarfs cool, but at some point their
+evolution slows, increasing the number counts in lower bins and
+reflecting the combined formation and evolution rate.
+The observed dip and subsequent rise therefore reflect the
+combined effects of the initial mass function and the cooling and
+evolutionary timescales of substellar objects. There are also at-
+mospheric effects due to the condensation of dust and the for-
+mation of molecules that move the optical radiation into the in-
+frared (Tsuji et al. 1996; Allard et al. 2001; Saumon & Marley
+2008). A complete numerical simulation combining birth rates,
+atmospheric opacity effects, and substellar evolution (Burgasser
+2004; Allen et al. 2005) is required for full evaluation, which is
+beyond the scope of this paper.
+9. Conclusions
+In this work we have presented the GBMS catalogue, available
+as the gbms table in the Gaia archive. It contains Gaia DR4 non-
+WD sources from the gaia_source table with absolute magni-
+tudes fainter than 9.5 mag. We inferred distance posterior distri-
+butions, and we used their median values to calculate the abso-
+lute magnitudes. The full catalogue contains approximately 89
+million sources with very different data qualities. We examined
+various quality diagnostics and defined an abridged version of
+the catalogue with approximately 38 million sources. We de-
+fined this abridged version as the higher-quality subset of the
+full catalogue. It forms the basis of the subsequent study of the
+bottom of the main sequence. We derived or inferred a number
+of complementary quantities, from distance posterior summaries
+to Galactic orbital parameters or memberships to known stellar
+groups. We also derived the underlying selection function of the
+catalogue and produced a catalogue of candidate multiple sys-
+tems.
+We presented LFs for the abridged version of the catalogue in
+terms of MG and of T eff (not corrected for the partial availability
+of estimates). There is good agreement between our estimates
+and the GCNS LF, with a small excess at intermediate magni-
+tudes and signs of incompleteness at the bright end when no lim-
+iting distance is applied. We also derived approximate LFs for
+three nearby young stellar groups with several thousand mem-
+bers in the catalogue (Ursa Major corona, Octans-Near associa-
+tion, and Crius 203).
+We constructed a high-resolution residual CAMD of the
+lower main sequence using a sample of 1,215,826 nearby stars.
+The resulting residual CAMD clearly recovers the Jao gap to-
+gether with the surrounding fine structures previously identi-
+fied by Jao & Feiden (2020). We investigated the distribution of
+chromospheric activity using 150,208 Gaia DR4 measurements
+of the Ca ii infrared triplet activity index R′ IRT. After correcting for the colour–magnitude dependence of the Gaia RVS selection
+function, we found that chromospheric activity changes system-
+atically across the lower main sequence. The four quartiles of
+the R′ IRT distribution migrate progressively from the more lu- minous to the less luminous side of the main-sequence ridge.
+No abrupt discontinuity was observed at the location of the Jao
+gap, indicating that the transition in chromospheric activity ex-
+tends over a finite region rather than being confined to the nar-
+row photometric under-density. Independent Gaia DR4 mea-
+surements of stellar rotation, rotational modulation amplitudes,
+and flare activity display the same qualitative behaviour. Faster
+rotators, stars with larger spot-induced photometric modulation,
+and stars producing the strongest flares are preferentially located
+on the less luminous side of the main sequence, where the high-
+est chromospheric activity levels are also found. The remarkable
+consistency among these four independent magnetic diagnostics
+strongly indicates that they trace a common underlying evolu-
+tion of stellar magnetic properties. Overall, the observational ev-
+idence presented in this work indicates that the Jao gap should
+not be interpreted as the locus of a sudden transition between
+two distinct magnetic regimes. Instead, it appears to identify the
+central region of a broader and continuous reorganisation of stel-
+lar magnetic properties occurring near the transition to complete
+convection.
+By studying the potential companions of the sources in the
+abridged catalogue, we found 426,179 binary candidates and
+240,818 higher-order multiples within 500 pc with probabili-
+ties of being chance alignments lower than 0.1 (available in the
+gbms_multiples table). The estimated fraction of wide binaries
+Article number, page 23
+A&A proofs: manuscript no. pdflatex
+(3.2%, 8.7%, and 11.5% for M-type: M0–M9.5 V stars in the
+500 pc, 100 pc, and 25 pc samples, respectively) is overall higher
+than that found in the literature for smaller samples of nearby
+objects. This higher fraction is likely caused by a combination
+of factors such as the contamination from background sources
+and unresolved multiples, whereas incompleteness would cause
+an underestimation of the wide binary fraction for the 500 pc
+sample.
+We also found that the kinematical ages of a subsample of
+the catalogue with full velocity information are compatible at the
+1σ level with an average age constant as a function of T eff in the
+3000–3600 K range, although there is a weak signal suggesting
+a minimum at≈ 3300 K. The analysis of the chemodynamical
+properties of our catalogue showed two separate populations in
+the [M/H] versus [α/Fe] 2D histogram and a clear correlation
+(R2 = 0.833) between radial velocity dispersions and [α/Fe] as
+well as a correlation between the kinematical ages and [α/Fe], as
+expected for the low-α subsample.
+Finally, we explored the domain of the main sequence across
+the stellar-substellar boundary, and we examined the effects of
+the incompleteness of the GBMS catalogue using literature iden-
+tifications and spectral types. The very faint, fast-moving objects
+in this region can lead to complex matching requirements. The
+epoch astrometry in the all_source_astrometry table provides
+the observations to resolve them. We were able to recover 326
+UCDs missing from the abridged GBMS catalogue with spectral
+types or magnitudes that indicate L0 or later. Of these, we de-
+rived new astrometric solutions combining Gaia epoch astrome-
+try and unWISE observations for 61.
+Data availability
+The tables gbms (containing the full 89 million dataset),
+gbms_multiples and gbms_selection_function are available
+through the Gaia archive and its mirrors under Performance
+verification. The tables D.2 and D.1 are available in elec-
+tronic form at the CDS via anonymous ftp to cdsarc.u-
+strasbg.fr (130.79.128.5) or via http://cdsweb.u-strasbg.fr/cgi-
+bin/qcat?J/A+A/.
+Acknowledgements. We thank the anonymous referee for their constructive
+comments on the manuscript, Federico Marocco and Aaron Meisner for fruit-
+ful discussions on the use of the unWISE observations and Jonathan Gagné
+for pre-publication access to BANYAN Σ stellar groups lists. This work has
+benefited from The UltracoolSheet at http://bit.ly/UltracoolSheet, maintained
+by Will Best, Trent Dupuy, Michael Liu, Aniket Sanghi, Rob Siverd, and
+Zhoujian Zhang, and developed from compilations by Dupuy & Liu (2012),
+Dupuy & Kraus (2013), Deacon et al. (2014), Liu et al. (2016), Best et al.
+(2018), Best et al. (2021), Sanghi et al. (2023), and Schneider et al. (2023).
+This research was partially funded by the Horizon Europe HORIZON-CL4-
+2023-SPACE-01-71 SPACIOUS project funded under Grant Agreement no.
+101135205. In addition to the partial funding, the analysis of the large vol-
+umes of data used in this work would not have been possible without the
+SPACIOUS computing facilities. This work presents results from the European
+Space Agency (ESA) space mission Gaia. Gaia data are being processed by
+the Gaia Data Processing and Analysis Consortium (DPAC). Funding for the
+DPAC is provided by national institutions, in particular the institutions partici-
+pating in the Gaia Multilateral Agreement (MLA). The Gaia mission website is
+https://www.cosmos.esa.int/gaia. The Gaia archive website is https:
+//archives.esac.esa.int/gaia. The detailed list of acknowledgements for
+the Gaia mission and data processing can be found in Gaia Collaboration et al.
+(2026b) and at https://gea.esac.esa.int/archive/documentation/
+GDR4/Miscellaneous/sec_acknowl. Instructions for how to acknowledge
+the use of Gaia data are given at https://www.cosmos.esa.int/web/
+gaia-users/credits. This research has used NASA’s Astrophysics Data
+System, and the VizieR catalogue access tool (CDS, Strasbourg, France).
+This publication made extensive use of the online authoring Overleaf plat-
+form (https://www.overleaf.com/). The data processing and analysis
+made use of TOPCAT (Taylor 2005), R (R Core Team 2013), and Astropy
+(Astropy Collaboration et al. 2013, 2018), In case of errors or omissions, please
+contact the Gaia Helpdesk.
+References
+Abdurro’uf, Accetta, K., Aerts, C., et al. 2022, ApJS, 259, 35
+Allard, F., Hauschildt, P. H., Alexander, D. R., Tamanai, A., & Schweitzer, A.
+2001, ApJ, 556, 357
+Allen, P. R., Koerner, D. W., Reid, I. N., & Trilling, D. E. 2005, ApJ, 625, 385
+Allen, P. R., Luhman, K. L., Myers, P. C., et al. 2007, ApJ, 655, 1095
+Astropy Collaboration, Price-Whelan, A. M., Sip˝ocz, B. M., et al. 2018, AJ, 156,
+123
+Astropy Collaboration, Robitaille, T. P., Tollerud, E. J., et al. 2013, A&A, 558,
+A33
+Audard, M., Ábrahám, P., Binnenfeld, A., et al. 2026, Gaia DR4 documentation
+Chapter 15: Variability, Gaia DR4 documentation, European Space Agency;
+Gaia Data Processing and Analysis Consortium. Online at https://gea.
+esac.esa.int/archive/documentation/GDR4/index.html, id. 15
+Aumer, M. & Binney, J. J. 2009, MNRAS, 397, 1286
+Bailer-Jones, C. A. L. 2023, AJ, 166, 269
+Bailer-Jones, C. A. L., Rybizki, J., Fouesneau, M., Demleitner, M., & Andrae,
+R. 2021, AJ, 161, 147
+Baraffe, I. & Chabrier, G. 2018, A&A, 619, A177
+Baraffe, I., Chabrier, G., Allard, F., & Hauschildt, P. H. 1998, A&A, 337, 403
+Baraffe, I., Chabrier, G., Barman, T. S., Allard, F., & Hauschildt, P. H. 2003,
+A&A, 402, 701
+Best, W. M. J., Dupuy, T. J., Liu, M. C., et al. 2025, The UltracoolSheet: Photom-
+etry, Astrometry, Spectroscopy, and Multiplicity for 4000+ Ultracool Dwarfs
+and Imaged Exoplanets
+Boubert, D. & Everall, A. 2020, MNRAS, 497, 4246
+Boyle, A. W., Bouma, L. G., & Mann, A. W. 2026, ApJS, 284
+[arXiv:2603.05586]
+Breiman, L. 2001, Mach. Learn., 45, 5–32
+Buder, S., Kos, J., Wang, X. E., et al. 2025, PASA, 42, e051
+Burgasser, A. J. 2004, ApJ, 614, L73
+Burrows, A., Hubbard, W. B., Lunine, J. I., & Liebert, J. 2001, Reviews of Mod-
+ern Physics, 73, 719
+Burrows, A., Marley, M., Hubbard, W. B., et al. 1997, ApJ, 491, 856
+Butterworth, S. 1930, Experimental Wireless and the Wireless Engineer, 7, 536
+Cantat-Gaudin, T., Fouesneau, M., Rix, H.-W., et al. 2023, A&A, 669, A55
+Castañeda, J., Hobbs, D., Fabricius, C., et al. 2026, Gaia DR4 documenta-
+tion Chapter 3: Pre-processing, Gaia DR4 documentation, European Space
+Agency; Gaia Data Processing and Analysis Consortium. Online at https://
+gea.esac.esa.int/archive/documentation/GDR4/index.html, id. 3
+Castro-Ginard, A., Brown, A. G. A., Belotto Evangelista, E., et al. 2026, arXiv
+e-prints, arXiv:2610.32551
+Castro-Ginard, A., Brown, A. G. A., Kostrzewa-Rutkowska, Z., et al. 2023,
+A&A, 677, A37
+Chabrier, G. 2003, PASP, 115, 763
+Chabrier, G., Baraffe, I., Allard, F., & Hauschildt, P. 2000, ApJ, 542, 464
+Chabrier, G., Baraffe, I., Phillips, M., & Debras, F. 2023, A&A, 671, A119
+Chabrier, G. & Küker, M. 2006, A&A, 446, 1027
+Cifuentes, C., Caballero, J. A., Cortés-Contreras, M., et al. 2020, A&A, 642,
+A115
+Cifuentes, C., Caballero, J. A., González-Payo, J., et al. 2025, A&A, 693, A228
+Clark, C. A., van Belle, G. T., Horch, E. P., et al. 2024, AJ, 167, 174
+Creevey, O., Andrae, R., Baudeau, N., et al. 2026, accepted (Gaia DR4 SI)
+Cutri, R. M., Wright, E. L., Conrow, T., et al. 2013, Explanatory Supplement
+to the AllWISE Data Release Products, Explanatory Supplement to the All-
+WISE Data Release Products, by R. M. Cutri et al.
+Dahn, C. C., Harris, H. C., Subasavage, J. P., et al. 2017, AJ, 154, 147
+Delfosse, X., Beuzit, J.-L., Marchal, L., et al. 2004, in Astronomical Society
+of the Pacific Conference Series, Vol. 318, Spectroscopically and Spatially
+Resolving the Components of the Close Binary Stars, ed. R. W. Hilditch,
+H. Hensberge, & K. Pavlovski, 166–174
+Dieterich, S. B., Henry, T. J., Golimowski, D. A., Krist, J. E., & Tanner, A. M.
+2012, AJ, 144, 64
+Dieterich, S. B., Henry, T. J., Jao, W.-C., et al. 2014, AJ, 147, 94
+Díez Alonso, E., Caballero, J. A., Montes, D., et al. 2019, A&A, 621
+Distefano, E., Lanzafame, A. C., Lanza, A. F., et al. 2026a, A&A, submitted
+(Gaia DR4 SI)
+Distefano, E., Lanzafame, A. C., Lanza, A. F., et al. 2026b, A&A, submitted
+Drimmel, R. & Poggio, E. 2018, Research Notes of the American Astronomical
+Society, 2, 210
+Duchêne, G. & Kraus, A. 2013, ARA&A, 51, 269
+Edvardsson, B., Andersen, J., Gustafsson, B., et al. 1993, A&A, 275, 101
+El-Badry, K., Rix, H.-W., & Heintz, T. M. 2021, MNRAS, 506, 2269
+Evans, D., Riello, M., Burgess, P., & De Angeli, F. 2026, in prep. (Gaia DR4 SI)
+Article number, page 24
+Gaia Collaboration et al.: Gaia Data Release 4: The bottom of the main sequence
+Faherty, J. K., Burgasser, A. J., Cruz, K. L., et al. 2009, AJ, 137, 1
+Felten, J. E. 1976, ApJ, 207, 700
+Fernandez-Trincado, J. G. 2017, Phd thesis, Université Bourgogne Franche-
+Comté, nNT: 2017UBFCD076, tel-03117693
+Fernández-Trincado, J. G., Chaves-Velasquez, L., Pérez-Villegas, A., et al. 2020,
+MNRAS, 495, 4113
+Fontanive, C., Biller, B., Bonavita, M., & Allers, K. 2018, MNRAS, 479, 2702
+Gagné, J. & Faherty, J. K. 2018, ApJ, 862, 138
+Gagné, J., Mamajek, E. E., Malo, L., et al. 2018, ApJ, 856, 23
+Gagné, J., Moranta, L., Faherty, J. K., et al. 2026, arXiv e-prints,
+arXiv:2602.15695
+Gaia Collaboration, Babusiaux, C., Jorissen, A., & Dsilva, K. 2026a, submitted
+(Gaia DR4 SI)
+Gaia Collaboration, Brown, A., & Vallenari, A. 2026b, submitted (Gaia DR4 SI)
+Gaia Collaboration, Smart, R. L., Sarro, L. M., et al. 2021, A&A, 649, A6
+Gaia collaboration & Sozzetti, A. 2026, submitted (Gaia DR4 SI)
+Gentile Fusillo, N. P., Tremblay, P. E., Cukanovaite, E., et al. 2021, MNRAS,
+508, 3877
+Golovin, A., Reffert, S., Just, A., et al. 2023, A&A, 670, A19
+González-Payo, J., Caballero, J. A., Cifuentes, C., Cortés-Contreras, M., & Rica,
+F. 2026, MNRAS, 549, stag838
+Górski, K. M., Hivon, E., Banday, A. J., et al. 2005, ApJ, 622, 759
+GRAVITY Collaboration, Abuter, R., Amorim, A., et al. 2020, A&A, 636, L5
+Griggio, M., Libralato, M., Gerasimov, R., et al. 2026, arXiv e-prints,
+arXiv:2606.02703
+Harrison, D., Osborne, P., & Burgess, P. 2026, submitted (Gaia DR4 SI)
+Harrison, D. L., van Leeuwen, F., Osborne, P. J., et al. 2023, A&A, 679, A158
+Hayashi, C. & Nakano, T. 1963, Progress of Theoretical Physics, 30, 460
+Heiter, U., Lobel, A., Carballo, R., et al. 2026, in prep. (Gaia DR4 SI)
+Henry, T. J. & Jao, W.-C. 2024, ARA&A, 62, 593
+Hernandez, J., Lindegren, L., Klioner, S., & Bastian, U. 2026, submitted (Gaia
+DR4 SI)
+Hunter, G. H., Sormani, M. C., Beckmann, J. P., et al. 2024, A&A, 692, A216
+Irwin, J., Berta, Z. K., Burke, C. J., et al. 2011, ApJ, 727
+Jao, W.-C. & Feiden, G. A. 2020, AJ, 160, 102
+Jao, W.-C., Henry, T. J., Gies, D. R., & Hambly, N. C. 2018, ApJ, 861, L11
+Jao, W.-C., Henry, T. J., White, R. J., et al. 2023, AJ, 166, 63
+Jao, W.-C. & Youngblood, A. 2025, AJ, 169, 144
+Jönsson, H., Holtzman, J. A., Allende Prieto, C., et al. 2020, AJ, 160, 120
+Kirkpatrick, J. D. 2005, ARA&A, 43, 195
+Kirkpatrick, J. D., Gelino, C. R., Faherty, J. K., et al. 2021, ApJS, 253, 7
+Kirkpatrick, J. D., Marocco, F., Gelino, C. R., et al. 2024, ApJS, 271, 55
+Kordopatis, G., Gilmore, G., Wyse, R. F. G., et al. 2013, MNRAS, 436, 3231
+Kumar, S. S. 1963, ApJ, 137, 1121
+Lang, D. 2014, AJ, 147, 108
+Lang, D., Hogg, D. W., & Schlegel, D. J. 2016, AJ, 151, 36
+Lanzafame, A. C., Brugaletta, E., Frémat, Y., et al. 2023, A&A, 674, A30
+LeBlanc, M. R., Johns, T. M., Henry, T. J., et al. 2026, AJ, 172, 277
+Lépine, S. & Bongiorno, B. 2007, AJ, 133, 889
+Li, S., Li, Y.-B., Luo, A.-L., et al. 2025a, ApJS, 281, 58
+Li, W., Zhang, L., Su, T., et al. 2025b, A&A, 704, A274
+Lindegren, L. & Bastian, U. 2022, Gaia Data Processing and Analysis Con-
+sortium (DPAC) technical note GAIA-C3-TN-LU-LL-061, https://dms.
+cosmos.esa.int/COSMOS/doc_fetch.php?id=504573
+Liu, M. C., Dupuy, T. J., & Allers, K. N. 2016, ApJ, 833, 96
+Lu, Y. L., See, V., Amard, L., Angus, R., & Matt, S. P. 2024, Nature Astronomy,
+8, 223
+Luhman, K. L. 2012, ARA&A, 50, 65
+Luri, X., Brown, A. G. A., Sarro, L. M., et al. 2018, A&A, 616, A9
+MacDonald, J. & Gizis, J. 2018, MNRAS, 480, 1711
+Mansfield, S. & Kroupa, P. 2023, MNRAS, 525, 6005
+Marley, M. S. & Robinson, T. D. 2015, ARA&A, 53, 279
+Marley, M. S., Saumon, D., Visscher, C., et al. 2021, ApJ, 920, 85
+Mason, B. D., Hartkopf, W. I., Gies, D. R., Henry, T. J., & Helsel, J. W. 2009,
+AJ, 137, 3358
+Meisner, A. M., Lang, D., & Schlegel, D. J. 2017, AJ, 154, 161
+Moreno, E., Pichardo, B., & Schuster, W. J. 2015, MNRAS, 451, 705
+Morley, C. V., Fortney, J. J., Marley, M. S., et al. 2012, ApJ, 756, 172
+Newton, E. R., Irwin, J., Charbonneau, D., et al. 2017, ApJ, 834, 85
+Newton, E. R., Irwin, J., Charbonneau, D., et al. 2016, ApJ, 821
+Nordström, B., Mayor, M., Andersen, J., et al. 2004, A&A, 418, 989
+Offner, S. S. R., Moe, M., Kratter, K. M., et al. 2023, in Astronomical Society
+of the Pacific Conference Series, Vol. 534, Protostars and Planets VII, ed.
+S. Inutsuka, Y. Aikawa, T. Muto, K. Tomida, & M. Tamura, 275
+Palicio, P., Recio-Blanco, A., de Laverny, P., & Navarrete, C. 2026, submited
+(Gaia DR4 SI)
+Parker, E. N. 1955, ApJ, 122, 293
+Phillips, M. W., Tremblin, P., Baraffe, I., et al. 2020, A&A, 637, A38
+R Core Team. 2013, R: A Language and Environment for Statistical Computing,
+R Foundation for Statistical Computing, Vienna, Austria
+Rajpurohit, A. S., Reylé, C., Allard, F., et al. 2013, A&A, 556, A15
+Reid, I. N. & Gizis, J. E. 1997, AJ, 113, 2246
+Reid, I. N. & Hawley, S. L. 2005, New light on dark stars : red dwarfs, low-mass
+stars, brown dwarfs (Springer Berlin, Heidelberg)
+Reid, M. J. & Brunthaler, A. 2020, ApJ, 892, 39
+Reylé, C., Jardine, K., Fouqué, P., et al. 2021, A&A, 650, A201
+Ribas, I., Reiners, A., Zechmeister, M., et al. 2023, A&A, 670, A139
+Ricker, G. R., Winn, J. N., Vanderspek, R., et al. 2015, Journal of Astronomical
+Telescopes, Instruments, and Systems, 1, 014003
+Riello, M., De Angeli, F., Evans, D. W., et al. 2021, A&A, 649, A3
+Rix, H.-W., Hogg, D. W., Boubert, D., et al. 2021, AJ, 162, 142
+Robin, A. C., Luri, X., Reylé, C., et al. 2012, A&A, 543, A100
+Sana, H., de Mink, S. E., de Koter, A., et al. 2012, Science, 337, 444
+Saumon, D. & Marley, M. S. 2008, ApJ, 689, 1327
+Sebastian, D., Gillon, M., Ducrot, E., et al. 2021, A&A, 645, A100
+Shan, Y., Revilla, D., Skrzypinski, S. L., et al. 2024, A&A, 684
+Skrutskie, M. F., Cutri, R. M., Stiening, R., et al. 2006, AJ, 131, 1163
+Skumanich, A. 1972, ApJ, 171, 565
+Smart, R. L., Marocco, F., Sarro, L. M., et al. 2019, MNRAS, 485, 4423
+Souto, D., Cunha, K., Smith, V. V., et al. 2022, ApJ, 927, 123
+Steinmetz, M., Matijeviˇc, G., Enke, H., et al. 2020, AJ, 160, 82
+Taylor, M. B. 2005, in Astronomical Society of the Pacific Conference Se-
+ries, Vol. 347, Astronomical Data Analysis Software and Systems XIV, ed.
+P. Shopbell, M. Britton, & R. Ebert, 29
+Tinney, C. G., Reid, I. N., & Mould, J. R. 1993, ApJ, 414, 254
+Torra, F., Castañeda, J., Fabricius, C., et al. 2021, A&A, 649, A10
+Tsuji, T., Ohnaka, K., Aoki, W., & Nakajima, T. 1996, A&A, 308, L29
+van Saders, J. L. & Pinsonneault, M. H. 2012, ApJ, 751, 98
+Villaseñor, J. I., Sana, H., Mahy, L., et al. 2025, A&A, 698, A41
+Vrba, F. J., Schneider, A. C., Munn, J. A., et al. 2026, ApJ, 999, 24
+Wielen, R. 1977, A&A, 60, 263
+Winters, J. G., Charbonneau, D., Henry, T. J., et al. 2021, AJ, 161, 63
+Winters, J. G., Henry, T. J., Jao, W.-C., et al. 2019, AJ, 157, 216
+Worley, C. C., Smiljanic, R., Magrini, L., et al. 2024, A&A, 684, A148
+Wright, N. J., Newton, E. R., Williams, P. K. G., Drake, J. J., & Yadav, R. K.
+2018, MNRAS, 479, 2351
+Zhang, L.-y., Meng, G., Long, L., et al. 2021, ApJS, 253, 19
+Zhong, J., Li, J., Carlin, J. L., et al. 2019, ApJS, 244, 8
+Article number, page 25
+A&A proofs: manuscript no. pdflatex
+Authors and affiliations
+Gaia Collaboration, L M. Sarro
+ 1⋆, R. L. Smart
+ 2, 3, A. Mohandasan
+ 4, A. C. Lanzafame
+ 5, 6, U. Abbas
+ 2,
+C. A. L. Bailer-Jones7, A. Castro-Ginard
+ 8, 9, 10, O. L. Creevey
+ 11, E. Distefano
+ 5, M. Schultheis
+ 11, C. Reylé
+ 4,
+H. Cánovas
+ 12, M. Dirk
+ 13, 2, G. Kordopatis
+ 11, R. Sordo
+ 14, J. K. Faherty
+ 15, F. Di Giacomo
+ 14, B. Holl
+ 16, 17,
+M. Dal Ponte
+ 14, S. Baig
+ 3, A. G. A. Brown
+ 18, A. Vallenari
+ 14, J. Sahlmann
+ 19, J. H. J. de Bruijne
+ 20,
+T. Prusti
+ 21, 20, F. Arenou
+ 22, 23, C. Babusiaux
+ 24, J. Bakker19, A. Barbier
+ 25, M. Biermann
+ 26, C. Ducourant
+ 27,
+D. W. Evans
+ 28, L. Eyer
+ 16, C. Jordi
+ 9, 10, 29, S. A. Klioner
+ 30, U. Lammers
+ 19, L. Lindegren
+ 31, X. Luri
+ 9, 8, 10,
+F. Mignard
+ 11, S. Randich
+ 32, P. Sartoretti
+ 22, 23, R. Smiljanic
+ 33, P. Tanga
+ 11, 32, D. Teyssier
+ 19, 12,
+N. A. Walton
+ 28, C. Aerts
+ 34, 35, 7, U. Bastian
+ 26, M. Cropper
+ 36, R. Drimmel
+ 2, A. Hutton19, F. Jansen37,
+D. Katz
+ 23, M. G. Lattanzi
+ 2, 38, C. Nicolas25, C. Soubiran
+ 27, F. Thévenin
+ 11, F. van Leeuwen
+ 28, R. Andrae
+ 7, 39,
+M. Audard
+ 16, R. Blomme
+ 40, J. Castañeda
+ 41, 9, 10, F. De Angeli
+ 28, C. Fabricius
+ 10, 9, 8, M. Fouesneau
+ 7,
+Y. Frémat
+ 40, L. Galluccio
+ 11, 42, A. Guerrier
+ 25, U. Heiter
+ 43, E. Masana
+ 10, 9, 8, R. Messineo44,
+K. Nienartowicz
+ 45, 17, F. Pailler
+ 25, P. Panuzzo
+ 22, 23, W. Roux
+ 25, G. M. Seabroke
+ 36, G. Gracia-Abril
+ 46, 26,
+A. Mora12, J. Portell
+ 41, 9, 10, M. Altmann
+ 26, 47, K. Benson36, J. Berthier
+ 47, P. W. Burgess
+ 28, D. Busonero
+ 2,
+G. Busso
+ 28, J. M. Carrasco
+ 8, 9, 10, B. Carry
+ 11, A. Cellino
+ 2, N. Cheek48, G. Clementini
+ 49, Y. Damerdji
+ 50, 51, 52,
+M. Davidson
+ 53, P. de Teodoro19, L. Delchambre
+ 51, A. Dell’Oro
+ 32, E. Fraile Garcia
+ 54, D. Garabato
+ 55, 56,
+P. García-Lario
+ 19, N. Garralda Torres57, P. Gavras
+ 54, R. Haigron22, 23, N. C. Hambly
+ 53, D. L. Harrison
+ 28,
+D. Hatzidimitriou
+ 58, J. Hernández
+ 19, S. T. Hodgkin
+ 28, S. Jamal
+ 7, G. Jevardat de Fombelle
+ 16, S. Jordan
+ 26,
+A. Krone-Martins
+ 59, 60, A. Lobel
+ 40, W. Löffler
+ 26, A. Lorca
+ 61, O. Marchal
+ 62, P. M. Marrese
+ 42, 63,
+A. Moitinho
+ 64, 65, P. Montegriffo
+ 49, K. Muinonen
+ 66, 67, M. Nuñez Campos61, I. Oreshina-Slezak11, P. Osborne
+ 28,
+E. Pancino
+ 32, T. Pauwels40, A. Recio-Blanco
+ 11, M. Riello
+ 28, A. C. Robin
+ 4, T. Roegiers
+ 68, C. Siopis
+ 69, 70,
+M. Smith36, A. Sozzetti
+ 2, E. Utrilla71, K. Weingrill
+ 72, H. Zhao
+ 73, P. Ábrahám
+ 74, 75, A. Abreu Aramburu
+ 76,
+S. Ahmed
+ 28, V. S. Akhmetov
+ 2, 77, 78, B. Alessi
+ 64, D. Almeida
+ 64, 65, 79, G. Altavilla
+ 42, 63, M. A. Álvarez
+ 55, 56,
+F. Anders
+ 9, 8, 10, R. I. Anderson
+ 80, E. Anglada Varela
+ 61, T. Antoja
+ 9, 8, 10, D. Baines
+ 19, S. G. Baker
+ 36,
+L. Balaguer-Núñez
+ 10, 9, 8, Z. Balog
+ 26, C. Barache47, A. Barbieri
+ 81, 14, 16, M. A. Barstow
+ 82, S. Bartolomé
+ 41, 9, 10,
+D. Bashi
+ 83, 84, 28, J. -L. Bassilana85, N. Baudeau
+ 86, U. Becciani
+ 5, M. Bellazzini
+ 49, W. Beordo
+ 2, 87,
+M. Bernet
+ 9, 8, 10, C. Bertolotto44, S. Bertone
+ 2, 88, L. Bianchi
+ 89, A. Binnenfeld
+ 90, J. Bland-Hawthorn
+ 91,
+T. Boch
+ 62, C. Boeche14, F. Boix Duran
+ 10, 9, 8, A. Bombrun92, D. Bossini
+ 81, 14, S. Bouquillon47, J. Braine
+ 27,
+L. Bramante44, E. Breedt
+ 28, N. Brouillet
+ 27, B. Bucciarelli
+ 2, 87, A. G. Butkevich
+ 2, R. Buzzi
+ 2, I. Caballero
+ 93,
+D. Cabezas48, E. Caffau
+ 23, R. Cancelliere
+ 94, T. Cantat-Gaudin
+ 7, C. Cantero Mitjans
+ 16, D. Capilla Guilarte28,
+R. Carballo
+ 95, M. I. Carnerero
+ 2, L. Casamiquela
+ 23, A. R. Casey
+ 96, 97, M. Castellani
+ 42, V. Cesare
+ 98,
+S. Chamarthi28, P. Charlot
+ 27, C. Chaudet
+ 17, L. Chemin
+ 99, 62, A. Chiavassa
+ 11, N. Chornay
+ 17, D. Chosson
+ 22, 23,
+M. Chritin16, W. J. Cooper
+ 3, 2, T. Cornez85, A. Couanon85, S. Cowell28, N. Cristi-Cambiaso
+ 11, 100, M. Crosta
+ 2, 101,
+C. Crowley
+ 102, M. Cruz Reyes
+ 103, C. Dafonte
+ 55, 56, M. David
+ 104, P. de Laverny
+ 11, R. De March
+ 44, J. De
+Ridder
+ 34, G. De Somma
+ 105, 106, R. de Souza
+ 107, A. de Torres102, E. F. del Peloso26, M. Delbo
+ 11, A. Delgado54,
+J. -B. Delisle
+ 16, L. Denglos25, T. E. Dharmawardena
+ 7, 97, 96, C. Diener28, 108, C. Dolding
+ 36, I. Dolgakov
+ 30,
+K. Dsilva
+ 69, 70, K. El-Badry
+ 109, 7, H. Enke
+ 72, J. J. Escribano12, P. Esquej54, M. Fabrizio
+ 42, 63, S. Faes
+ 22,
+S. Faigler
+ 110, M. Fatovi´c
+ 111, 112, 105, G. Fedorets
+ 113, A. Fernandez Centeno48, J. Fernández-Hernández54,
+P. Fernique
+ 62, A. Fienga
+ 114, 115, F. Figueras
+ 9, 8, 10, L. Filipello
+ 2, 87, C. Fouron86, M. Gai
+ 2, N. Gaillard
+ 19, 116,
+M. Galinier
+ 117, A. Garcia-Serrano
+ 10, 9, 8, A. Garofalo
+ 49, E. Gerlach
+ 30, R. Geyer
+ 30, P. Giacobbe
+ 2,
+G. Gilmore
+ 28, 118, S. Girona
+ 119, G. Giuffrida
+ 42, A. Gomboc
+ 120, A. Gomez
+ 55, J. González-Núñez
+ 48, 121,
+E. Gosset51, M. Granvik
+ 66, 122, V. Gregori Barrera10, 9, 8, B. Grieger
+ 61, R. Guerra
+ 19, R. Gutiérrez-Sánchez
+ 123,
+S. Harnqvist
+ 53, M. Haywood
+ 23, A. Helmi
+ 124, S. L. Hidalgo
+ 125, 126, T. Hilger
+ 30, D. Hobbs
+ 31, C. Hottier
+ 22,
+H. E. Huckle36, P. Huijse
+ 34, 127, J. Hurtado Moreno41, 9, 10, M. Illingworth53, Ó. Jiménez-Arranz
+ 31,
+A. Jorissen
+ 69, 70, J. Juaristi Campillo26, T. Juhasz74, Z. Kaczmarek
+ 26, I. N. Kallimanis
+ 14, 81, P. Kervella
+ 23, 128,
+S. Khanna
+ 2, A. J. Korn
+ 43, Á. Kóspál
+ 74, Z. Kostrzewa-Rutkowska18, 57, K. Kruszy´nska
+ 129, 130, V. Lainey
+ 47,
+S. Lambert
+ 131, A. F. Lanza
+ 5, C. F. P. Laporte23, 132, A. Latorre9, J. -F. Le Campion27, Y. Lebreton
+ 23, 133,
+T. Lebzelter
+ 75, S. Leccia
+ 105, N. Leclerc
+ 22, 23, I. Lecoeur-Taibi
+ 17, G. Lecoutre4, S. Liao
+ 38, 2, 134, L. Liberato
+ 11,
+E. Licata
+ 2, T. A. Lister
+ 129, Z. Liu
+ 47, J. López-Miralles
+ 93, C. Loup62, M. Madarász
+ 74, 135, L. Mahy
+ 40,
+K. Makan
+ 72, H. Manche47, R. Manick
+ 22, R. G. Mann
+ 53, M. Manteiga
+ 55, 56, C. P. Marcellino
+ 5,
+J. M. Marchant
+ 136, M. Marconi
+ 105, D. Marín Pina
+ 9, 10, 137, S. Marinoni
+ 42, 63, D. J. Marshall
+ 138, J. Martín
+Lozano
+ 48, L. Martin Polo48, J. M. Martín-Fleitas
+ 61, G. Marton
+ 74, C. Mas16, D. Mascarenhas
+ 85,
+A. Masip
+ 41, 9, 10, S. Massalkhi
+ 139, T. Mazeh
+ 110, P. J. McMillan
+ 82, J. Meichsner
+ 30, J. Merc
+ 140, 125,
+Article number, page 26
+Gaia Collaboration et al.: Gaia Data Release 4: The bottom of the main sequence
+S. Messina
+ 5, Sz. Mészáros
+ 74, 141, N. R. Millar28, A. Mints
+ 72, D. Mohamed142, D. Molina
+ 8, 9, 10, R. Molinaro
+ 105,
+L. Molnár
+ 74, 143, G. Monari
+ 62, M. Monguió
+ 9, 144, A. Montero48, L. Monti
+ 49, S. Moreira
+ 64, 65, D. Morris
+ 53,
+N. Mowlavi
+ 16, R. Mudimadugula72, T. Muraveva
+ 49, C. Murphy19, I. Musella
+ 105, Z. Nagy
+ 74, N. Nardetto
+ 11,
+C. Navarrete
+ 11, 145, B. O’Brien
+ 53, A. Ogden28, J. Oliveira93, C. Ordenovic11, O. Orenstein
+ 110, 146, I. Ortiz de
+Landaluce
+ 12, C. Pagani
+ 82, I. Pagano
+ 5, J. Palacios Calatayud48, L. Palaversa
+ 112, P. A. Palicio
+ 11, 125, 126,
+L. Pallas-Quintela
+ 55, 56, M. Pawlak
+ 31, S. Payne-Wardenaar26, S. Pearson18, A. Penttilä
+ 66, X. Pérez-Couto
+ 55, 56,
+S. Perina
+ 2, J. Phillips28, M. Pinamonti
+ 2, F. -X. Pineau
+ 62, E. Plachy
+ 74, G. Plum147, E. Poggio
+ 2, A. Polidoro85,
+D. Pourbaix†
+ 69, 148, A. Prša
+ 149, L. Pulone
+ 42, M. Rainer
+ 150, C. M. Raiteri
+ 2, P. Ramos
+ 151, 9, 10,
+M. Ramos-Lerate
+ 12, M. Ratajczak
+ 130, P. Re Fiorentin
+ 2, L. Rimoldini
+ 17, C. Rios Diaz54, V. Ripepi
+ 105,
+A. Riva
+ 2, H. -W. Rix
+ 7, G. Rixon
+ 28, N. Robichon
+ 23, C. Robin85, M. Romero-Gómez
+ 9, 8, 10, N. Rowell
+ 53,
+D. Ruz Mieres
+ 28, K. A. Rybicki
+ 130, G. Sadowski
+ 69, 70, A. Sáez Núñez
+ 10, 9, 8, A. Sagristà Sellés
+ 26,
+L. Sairam
+ 28, J. Saiz Santos54, V. Sanchez Gimenez
+ 10, 9, 8, N. Sanna
+ 32, T. Santana-Ros
+ 152, 9, M. Sarasso
+ 2,
+M. Schölch
+ 9, 8, 10, E. Sciacca
+ 5, D. Ségransan
+ 16, M. Semczuk
+ 9, 8, 10, E. Serpell
+ 153, S. Shahaf
+ 154,
+A. Siebert
+ 62, 155, L. Siltala
+ 66, 156, E. Slezak11, O. N. Snaith
+ 147, 157, 158, E. Solano
+ 123, T. Soler-Terricabras
+ 9, 8, 10,
+F. Solitro44, D. Souami
+ 23, 159, F. Spoto
+ 160, L. A. Squillante
+ 44, I. A. Steele
+ 136, H. Steidelmüller30, M. Stuhlinger48,
+L. Szabados
+ 74, M. Szilágyi
+ 74, F. Taris47, M. B. Taylor
+ 161, R. Teixeira
+ 107, T. Tepper-Garcia
+ 91, L. Tolomei
+ 44,
+N. Tonello
+ 119, F. Torra
+ 54, 9, 10, G. Torralba Elipe
+ 55, 162, 56, M. Trabucchi
+ 81, 14, 16, E. Trentin
+ 105, M. Tsantaki
+ 32,
+C. Turon
+ 23, A. Ulla
+ 163, 164, N. Unger
+ 16, M. van Leeuwen
+ 28, O. Vanel
+ 22, 23, A. Vecchiato
+ 2, D. Vicente
+ 119,
+E. Villar
+ 57, 9, 10, S. Voutsinas53, M. Weiler10, 9, 8, M. Wicker
+ 130, Ł. Wyrzykowski
+ 130, 165, A. Yoldas28, J. Zorec
+ 166,
+S. Zucker
+ 167, 110, and A. Župi´c
+ 55, 56
+1 Departamento de Inteligencia Artificial, UNED, c/ Juan del Rosal 16, 28040 Madrid, Spain
+2 INAF - Osservatorio Astrofisico di Torino, via Osservatorio 20, 10025 Pino Torinese, Italy
+3 Centre for Astrophysics Research, University of Hertfordshire, College Lane, AL10 9AB, Hatfield, United Kingdom
+4 Université Marie et Louis Pasteur, CNRS, Observatoire des Sciences de l’Univers THETA Franche-Comté Bourgogne, Institut UTINAM,
+Observatoire de Besançon, BP 1615, 25010 Besançon Cedex, France
+5 INAF - Osservatorio Astrofisico di Catania, via S. Sofia 78, 95123 Catania, Italy
+6 Dipartimento di Fisica e Astronomia "Ettore Majorana", Università di Catania, Via S. Sofia 64, 95123 Catania, Italy
+7 Max Planck Institute for Astronomy, Königstuhl 17, 69117 Heidelberg, Germany
+8 Departament de Física Quàntica i Astrofísica (FQA), Universitat de Barcelona (UB), c. Martí i Franquès 1, 08028 Barcelona, Spain
+9 Institut de Ciències del Cosmos (ICCUB), Universitat de Barcelona (UB), Martí i Franquès 1, 08028 Barcelona, Spain
+10 Institut d’Estudis Espacials de Catalunya (IEEC), c. Esteve Terradas 1, 08860 Castelldefels (Barcelona), Spain
+11 Université Côte d’Azur, Observatoire de la Côte d’Azur, CNRS, Laboratoire Lagrange, Bd de l’Observatoire, CS 34229, 06304 Nice Cedex
+4, France
+12 Telespazio UK S.L. for European Space Agency (ESA), European Space Astronomy Centre (ESAC), Camino bajo del Castillo, s/n, 28692
+Villanueva de la Cañada, 28692 Madrid, Spain
+13 University of Hertfordshire, Hertfordshire, United Kingdom
+14 INAF - Osservatorio astronomico di Padova, Vicolo Osservatorio 5, 35122 Padova, Italy
+15 Department of Astrophysics, American Museum of Natural History, New York, NY, USA
+16 Department of Astronomy, University of Geneva, Chemin Pegasi 51, 1290 Versoix, Switzerland
+17 Department of Astronomy, University of Geneva, Chemin d’Ecogia 16, 1290 Versoix, Switzerland
+18 Leiden Observatory, Leiden University, Einsteinweg 55, 2333 CC Leiden, The Netherlands
+19 European Space Agency (ESA), European Space Astronomy Centre (ESAC), Camino bajo del Castillo, s/n, 28692 Villanueva de la Cañada,
+28692 Madrid, Spain
+20 European Space Agency (ESA), European Space Research and Technology Centre (ESTEC), Keplerlaan 1, 2201AZ Noordwijk, The Nether-
+lands
+21 Department of Theoretical Physics and Astrophysics, Faculty of Science, Masaryk University, Kotláˇrská 2, 611 37 Brno, Czechia
+22 UNIDIA, Observatoire de Paris, Université PSL, CNRS, 5 Place Jules Janssen, 92190 Meudon, France
+23 LIRA, Observatoire de Paris, Université PSL, Sorbonne Université, Université Paris Cité, CY Cergy Paris Université, CNRS, 5 Place Jules
+Janssen, 92190 Meudon, France
+24 Univ. Grenoble Alpes, CNRS, IPAG, 38000 Grenoble, France
+25 CNES Centre Spatial de Toulouse, 18 avenue Edouard Belin, 31401 Toulouse Cedex 9, France
+26 Astronomisches Rechen-Institut, Zentrum für Astronomie der Universität Heidelberg, Mönchhofstr. 12-14, 69120 Heidelberg, Germany
+27 Laboratoire d’astrophysique de Bordeaux, Univ. Bordeaux, CNRS, B18N, allée Geoffroy Saint-Hilaire, 33615 Pessac, France
+28 Institute of Astronomy, University of Cambridge, Madingley Road, Cambridge CB3 0HA, United Kingdom
+29 Institut d’Estudis Catalans (IEC), c. del Carme 47, 08001 Barcelona, Spain
+30 Lohrmann Observatory, Technische Universität Dresden, Mommsenstraße 13, 01062 Dresden, Germany
+31 Lund Observatory, Division of Astrophysics, Department of Physics, Lund University, Box 118, 22100 Lund, Sweden
+32 INAF - Osservatorio Astrofisico di Arcetri, Largo Enrico Fermi 5, 50125 Firenze, Italy
+33 Nicolaus Copernicus Astronomical Center, Polish Academy of Sciences, ul. Bartycka 18, 00-716 Warsaw, Poland
+34 Institute of Astronomy, KU Leuven, Celestijnenlaan 200D, 3001 Leuven, Belgium
+35 Department of Astrophysics/IMAPP, Radboud University, P.O.Box 9010, 6500 GL Nijmegen, The Netherlands
+36 Mullard Space Science Laboratory, University College London, Holmbury St Mary, Dorking, Surrey RH5 6NT, United Kingdom
+37 European Space Agency (ESA, retired), European Space Research and Technology Centre (ESTEC), Keplerlaan 1, 2201AZ Noordwijk, The
+Article number, page 27
+A&A proofs: manuscript no. pdflatex
+Netherlands
+38 Shanghai Astronomical Observatory, Chinese Academy of Sciences, 80 Nandan Road, Shanghai 200030, People’s Republic of China
+39 Deutsches Zentrum für Astrophysik, Postplatz 1, 02826 Görlitz, Germany
+40 Royal Observatory of Belgium, Ringlaan 3, 1180 Brussels, Belgium
+41 DAPCOM Data Services, Vilabella, 5-7, 08500 Vic, Barcelona, Spain
+42 INAF - Osservatorio Astronomico di Roma, Via Frascati 33, 00078 Monte Porzio Catone (Roma), Italy
+43 Observational Astrophysics, Division of Astronomy and Space Physics, Department of Physics and Astronomy, Uppsala University, Box 524,
+751 20 Uppsala, Sweden
+44 ALTEC S.p.a, Corso Marche, 79,10146 Torino, Italy
+45 Sednai Sàrl, Geneva, Switzerland
+46 Gaia DPAC Project Office, ESAC, Camino bajo del Castillo, s/n, Urbanización Villafranca del Castillo, Villanueva de la Cañada, 28692
+Madrid, Spain
+47 LTE, Observatoire de Paris, Université PSL, Sorbonne Université, Université de Lille, LNE, CNRS, 61 avenue de l’Observatoire, Paris, 75014,
+France
+48 Serco Gestión de Negocios for European Space Agency (ESA), European Space Astronomy Centre (ESAC), Camino bajo del Castillo, s/n,
+28692 Villanueva de la Cañada, 28692 Madrid, Spain
+49 INAF - Osservatorio di Astrofisica e Scienza dello Spazio di Bologna, via Piero Gobetti 93/3, 40129 Bologna, Italy
+50 CRAAG - Centre de Recherche en Astronomie, Astrophysique et Géophysique, Route de l’Observatoire Bp 63 Bouzareah 16340 Algiers,
+Algeria
+51 Institut d’Astrophysique et de Géophysique, Université de Liège, 19c, Allée du 6 Août, B-4000 Liège, Belgium
+52 Research Center in Applied Mathematics, CRMA. Sidi Abdellah Scientific and Technological Hub, Algeria
+53 Institute for Astronomy, University of Edinburgh, Royal Observatory, Blackford Hill, Edinburgh EH9 3HJ, United Kingdom
+54 Starion for European Space Agency (ESA), European Space Astronomy Centre (ESAC), Camino bajo del Castillo, s/n, 28692 Villanueva de
+la Cañada, 28692 Madrid, Spain
+55 Universidade da Coruña (UDC), Department of Computer Science and Information Technologies, Campus de Elviña s/n, 15071, A Coruña,
+Galicia, Spain
+56 CIGUS CITIC, Centre for Information and Communications Technologies Research, Universidade da Coruña, Campus de Elviña s/n, 15071
+A Coruña, Galicia, Spain
+57 ATG Europe for European Space Agency (ESA), European Space Astronomy Centre (ESAC), Camino bajo del Castillo, s/n, 28692 Villanueva
+de la Cañada, 28692 Madrid, Spain
+58 Department of Physics, Section of Astrophysics, Astronomy and Mechanics, National and Kapodistrian University of Athens, University
+Campus Zografos, GR 15784, Athens, Greece
+59 Donald Bren School of Information and Computer Sciences, University of California, Irvine, CA 92697, USA
+60 Instituto de Astrofísica e Ciências do Espaço, Faculdade de Ciências, Universidade de Lisboa, Campo Grande, 1749-016 Lisboa, Portugal
+61 Aurora Technology for European Space Agency (ESA), European Space Astronomy Centre (ESAC), Camino bajo del Castillo, s/n, 28692
+Villanueva de la Cañada, 28692 Madrid, Spain
+62 Université de Strasbourg, CNRS, Observatoire astronomique de Strasbourg, UMR 7550, 11 rue de l’Université, 67000 Strasbourg, France
+63 Space Science Data Center - ASI, Via del Politecnico SNC, 00133 Roma, Italy
+64 Universidade de Lisboa - Faculdade de Ciências, Campo Grande, 1749-016 Lisboa, Portugal
+65 LIP, Laboratory for Instrumentation and Experimental Particle Physics, Av. Prof. Gama Pinto 2, Lisbon 1649-003, Portugal
+66 Department of Physics, University of Helsinki, P.O. Box 64, 00014 Helsinki, Finland
+67 Finnish Geospatial Research Institute FGI, Vuorimiehentie 5, 02150 Espoo, Finland
+68 HE Space Operations BV for European Space Agency (ESA), European Space Research and Technology Centre (ESTEC), Keplerlaan 1,
+2201AZ Noordwijk, The Netherlands
+69 Institut d’Astronomie et d’Astrophysique, Université Libre de Bruxelles CP 226, Avenue Franklin Roosevelt 50, 1050 Brussels, Belgium
+70 Brussels Laboratory of the Universe (BLU-ULB), Université libre de Bruxelles, Brussels, Belgium
+71 Aurora Technology for European Space Agency (ESA), European Space Astronomy Centre (ESAC), Camino bajo del Castillo, s/n, 28692
+Villanueva de la Cañada, 28692 Madrid, Spain
+72 Leibniz Institute for Astrophysics Potsdam (AIP), An der Sternwarte 16, 14482 Potsdam, Germany
+73 Institute of Astronomy and Physics, Inner Mongolia University, Hohhot 010021, People’s Republic of China
+74 Konkoly Observatory, HUN-REN Research Centre for Astronomy and Earth Sciences, MTA Centre of Excellence, H-1121, Konkoly Thege
+Miklós út 15-17, Budapest, Hungary
+75 University of Vienna, Department of Astrophysics, Türkenschanzstraße 17, A1180 Vienna, Austria
+76 Universidad Complutense de Madrid, Av. Complutense, s/n, Moncloa - Aravaca, 28040 Madrid, Spain
+77 Main Astronomical Observatory, National Academy of Sciences of Ukraine, 27 Akademika Zabolotnoho St, 03143 Kyiv, Ukraine
+78 Institute of Astronomy, V.N.Karazin Kharkiv National University, Svobody sq. 4, 61022, Kharkiv, Ukraine
+79 CENTRA - Centro de Astrofísica e Gravitação, IST, Universidade de Lisboa, 1049-001 Lisboa, Portugal
+80 Institut für Astrophysik und Geophysik, Georg-August-Universität Göttingen, Friedrich-Hund-Platz 1, 37077 Göttingen, Germany
+81 Department of Physics and Astronomy G. Galilei, University of Padova, Vicolo dell’Osservatorio 3, 35122, Padova, Italy
+82 School of Physics and Astronomy, University of Leicester, University Road, Leicester LE1 7RH, United Kingdom
+83 Astrophysics Group, Cavendish Laboratory, University of Cambridge, JJ Thomson Avenue, Cambridge CB3 0HE, United Kingdom
+84 Department of Physics, Bar-Ilan University, Ramat Gan 5290002, Israel
+85 Thales Services for CNES Centre Spatial de Toulouse, 18 avenue Edouard Belin, 31401 Toulouse Cedex 9, France
+86 Telespazio for CNES Centre Spatial de Toulouse, 18 avenue Edouard Belin, 31401 Toulouse Cedex 9, France
+87 University of Turin, Department of Physics, Via Pietro Giuria 1, 10125 Torino, Italy
+88 University of Maryland, College Park, MD, USA
+89 EURIX S.r.l., Corso Vittorio Emanuele II 61, 10128, Torino, Italy
+90 Institute of Physics, Ecole Polytechnique Fédérale de Lausanne (EPFL), Observatoire de Sauverny, 1290 Versoix, Switzerland
+91 Sydney Institute for Astronomy, School of Physics, University of Sydney, NSW 2006, Australia
+92 bombrunbecker GmbH, Bergstr. 6, 69120 Heidelberg, Germany
+Article number, page 28
+Gaia Collaboration et al.: Gaia Data Release 4: The bottom of the main sequence
+93 SSC Space for European Space Agency (ESA), European Space Astronomy Centre (ESAC), Camino bajo del Castillo, s/n, 28692 Villanueva
+de la Cañada, 28692 Madrid, Spain
+94 University of Turin, Department of Computer Sciences, Corso Svizzera 185, 10149 Torino, Italy
+95 Dpto. de Matemática Aplicada y Ciencias de la Computación, Univ. de Cantabria, ETS Ingenieros de Caminos, Canales y Puertos, Avda. de
+los Castros s/n, 39005 Santander, Spain
+96 Monash University, 10 College Walk, Monash University, Clayton, VIC 3800, Australia
+97 Center for Computational Astrophysics, Flatiron Institute, 162 Fifth Ave, New York, NY 10010, USA
+98 IRA, Medicina Radio Astronomical Station, INAF, Via Fiorentina 3513, 40059, Medicina (BO), Italy
+99 Universidad Andres Bello, Facultad de Ciencias Exactas, Departamento de Ciencias Físicas - Instituto de Astrofísica, Fernandez Concha 700,
+Las Condes, Santiago, Chile
+100 Centre d’Etudes et de Recherche de Grasse (CERGA), ACRI-ST, Avenue Nicolas Copernic, Grasse, 06130, Provence-Alpes-Côte-d’Azur,
+France
+101 University of Turin, Mathematical Department "G.Peano", Via Carlo Alberto 10, 10123 Torino, Italy
+102 HE Space Operations BV for European Space Agency (ESA), European Space Astronomy Centre (ESAC), Camino bajo del Castillo, s/n,
+28692 Villanueva de la Cañada, 28692 Madrid, Spain
+103 Department of Physics and Astronomy, Johns Hopkins University, Baltimore, MD 21218, USA
+104 University of Antwerp, Onderzoeksgroep Toegepaste Wiskunde, Middelheimlaan 1, 2020 Antwerp, Belgium
+105 INAF - Osservatorio Astronomico di Capodimonte, Via Moiariello 16, 80131, Napoli, Italy
+106 Istituto Nazionale di Fisica Nucleare (INFN) – Sezione di Napoli, Complesso Universitario di Monte Sant’Angelo, Edificio G, Via Cinthia,
+80126 Napoli, Italy
+107 Instituto de Astronomia, Geofìsica e Ciências Atmosféricas, Universidade de São Paulo, Rua do Matão, 1226, Cidade Universitaria, 05508-
+900 São Paulo, SP, Brazil
+108 State Secretariat for Education, Research and Innovation (SERI), Switzerland
+109 Department of Astronomy, California Institute of Technology, 1200 E. California Blvd., Pasadena, CA 91125, USA
+110 School of Physics and Astronomy, Tel Aviv University, Tel Aviv 6997801, Israel
+111 Dipartimento di Fisica "Ettore Pancini”, Università di Napoli Federico II, Via Cintia 80126, Naples, Italy
+112 Ru ¯der Boškovi´c Institute, Bijeniˇcka cesta 54, 10000 Zagreb, Croatia
+113 Finnish Centre for Astronomy with ESO, University of Turku, FI-20014 Turku, Finland
+114 Université Côte d’Azur, Observatoire de la Côte d’Azur, CNRS, Laboratoire Géoazur, Bd de l’Observatoire, CS 34229, 06304 Nice Cedex 4,
+France
+115 IMCCE, Observatoire de Paris, Université PSL, CNRS, Sorbonne Université, Univ. Lille, 77 av. Denfert-Rochereau, 75014 Paris, France
+116 Forest, Nature and Landscape Unit, KU Leuven, Celestijnenlaan 200E, 3001 Leuven-Heverlee, Belgium
+117 Istituto di Astrofisica e Planetologia Spaziali, Istituto Nazionale di Astrofisica, via del Fosso del Cavaliere, 100, Rome, Italy
+118 Institute of Astrophysics, FORTH, Crete, Greece
+119 Barcelona Supercomputing Center (BSC), Plaça Eusebi Güell 1-3, 08034-Barcelona, Spain
+120 Center for Astrophysics and Cosmology, University of Nova Gorica, Vipavska 13, 5000 Nova Gorica, Slovenia
+121 Escola de Enxeñaría de Telecomunicación, Universidade de Vigo, Campus Lagoas-Marcosende, 36310 Vigo, Galicia, Spain
+122 Asteroid Engineering Laboratory, Luleå University of Technology, Box 848, 981 28 Kiruna, Sweden
+123 Departamento de Astrofísica, Centro de Astrobiología (CSIC-INTA), ESA-ESAC. Camino Bajo del Castillo s/n. 28692 Villanueva de la
+Cañada, Madrid, Spain
+124 Kapteyn Astronomical Institute, University of Groningen, Landleven 12, 9747 AD Groningen, The Netherlands
+125 IAC - Instituto de Astrofisica de Canarias, Via Láctea s/n, 38200 La Laguna S.C., Tenerife, Spain
+126 Department of Astrophysics, University of La Laguna, Via Láctea s/n, 38200 La Laguna S.C., Tenerife, Spain
+127 Millennium Institute of Astrophysics, Nuncio Monseñor Sotero Sanz 100, Of. 104, Providencia, Santiago, Chile
+128 French-Chilean Laboratory for Astronomy, IRL 3386, CNRS and U. de Chile, Casilla 36-D, Santiago, Chile
+129 Las Cumbres Observatory, 6740 Cortona Drive Suite 102, Goleta, CA 93117, USA
+130 Astronomical Observatory, University of Warsaw, Al. Ujazdowskie 4, 00-478 Warszawa, Poland
+131 SYRTE, Observatoire de Paris, Université PSL, CNRS, Sorbonne Université, LNE, 61 avenue de l’Observatoire 75014 Paris, France
+132 Kavli IPMU (WPI), UTIAS, The University of Tokyo, Kashiwa, Chiba 277-8583, Japan
+133 Université Rennes, CNRS, IPR (Institut de Physique de Rennes) - UMR 6251, 35000 Rennes, France
+134 University of Chinese Academy of Sciences, No.19(A) Yuquan Road, Shijingshan District, Beijing 100049, People’s Republic of China
+135 Department of Experimental Physics, Institute of Physics, University of Szeged, Dóm tér 9, 6720 Szeged, Hungary
+136 Astrophysics Research Institute, Liverpool John Moores University, 146 Brownlow Hill, Liverpool L3 5RF, United Kingdom
+137 Institut für Theoretische Astrophysik, Zentrum für Astronomie der Universität Heidelberg, Mönchhofstr. 12-14, 69120 Heidelberg, Germany
+138 Institut de Recherche en Astrophysique et Planétologie (IRAP), CNRS, CNES, Université de Toulouse, France
+139 Quasar Science Resources, S.L. for European Space Agency (ESA), European Space Astronomy Centre (ESAC), Camino bajo del Castillo,
+s/n, 28692 Villanueva de la Cañada, 28692 Madrid, Spain
+140 Astronomical Institute, Faculty of Mathematics and Physics, Charles University, V Holešoviˇckách 2, 180 00 Prague, Czech Republic
+141 ELTE Eötvös Loránd University, Gothard Astrophysical Observatory, 9700, Szombathely, Szent Imre H. st. 112, Hungary
+142 SII for CNES Centre Spatial de Toulouse, 18 avenue Edouard Belin, 31401 Toulouse Cedex 9, France
+143 Institute of Physics and Astronomy, ELTE Eötvös Loránd University, H-1117, Pázmány Péter sétány 1A, Budapest, Hungary
+144 Dribia Data Research S.L., Pg. de Gràcia, 55, 3r 4a, 08007 Barcelona
+145 Departamento de Física, Universidad Técnica Federico Santa María, Vicuña Mackenna 3939, San Joaquín, Santiago de Chile, Chile
+146 Department of Computer Science and Applied Mathematics, Weizmann Institute of Science, Rehovot 7610001, Israel
+147 GEPI, Observatoire de Paris, Université PSL, CNRS, 5 Place Jules Janssen, 92190 Meudon, France
+148 F.R.S.-FNRS, Rue d’Egmont 5, 1000 Brussels, Belgium
+149 Villanova University, Department of Astrophysics and Planetary Science, 800 E Lancaster Avenue, Villanova PA 19085, USA
+150 INAF - Osservatorio Astronomico di Brera, via E. Bianchi, 46, 23807 Merate (LC), Italy
+151 National Astronomical Observatory of Japan, 2-21-1 Osawa, Mitaka, Tokyo 181-8588, Japan
+152 Departamento de Física, Ingeniería de Sistemas y Teoría de la Señal, Universidad de Alicante, Carr. San Vicente del Raspeig, s/n, 03690 San
+Article number, page 29
+A&A proofs: manuscript no. pdflatex
+Vicente del Raspeig, Alicante, Spain
+153 Telespazio Germany for European Space Agency (ESA), European Space Operations Centre (ESOC), Robert-Bosch Strasse 5, 64293 Darm-
+stadt, Germany
+154 Department of Particle Physics and Astrophysics, Weizmann Institute of Science, Rehovot 7610001, Israel
+155 Centre de Données Astronomique de Strasbourg, Strasbourg, France
+156 Department of Systems Innovation, University of Tokyo, Tokyo, 113-8656, Japan
+157 Research Software Engineering, Newcastle University, Newcastle upon Tyne, NE4 5TG, England, United Kingdom
+158 Astrophysics Group, Department of Physics and Astronomy, University of Exeter, Exeter EX4 4QL, United Kingdom
+159 naXys, Department of Mathematics, University of Namur, Rue de Bruxelles 61, 5000 Namur, Belgium
+160 Harvard-Smithsonian Center for Astrophysics, 60 Garden St., MS 15, Cambridge, MA 02138, USA
+161 H H Wills Physics Laboratory, University of Bristol, Tyndall Avenue, Bristol BS8 1TL, United Kingdom
+162 Escuela Superior de Ingeniería y Tecnología - Universidad Internacional de la Rioja, Spain
+163 Applied Physics Department, Universidade de Vigo, 36310 Vigo, Spain
+164 Centro de Investigaciõn Mariña, Universidade de Vigo, CIM/GEOMA, 36310 Vigo, Galicia, Spain
+165 Astrophysics Division, National Centre for Nuclear Research, Pasteura 7, 02-093, Warsaw, Poland
+166 Sorbonne Université, CNRS, UMR7095, Institut d’Astrophysique de Paris, 98bis bd. Arago, 75014 Paris, France
+167 Department of Earth and Planetary Sciences, Tel Aviv University, Tel Aviv 6997801, Israel
+⋆ Corresponding author: lsb@dia.uned.es
+Article number, page 30
+Gaia Collaboration et al.: Gaia Data Release 4: The bottom of the main sequence
+Appendix A: Catalogue description
+We included the following columns in the catalogue:
+1. Geometric distance posterior percentiles (16-th/Lo,
+50-th/Med, and 84-th/Hi) calculated as described by
+Bailer-Jones et al. (2021);
+2. Absolute magnitude calculated using the median of the geo-
+metric distance posterior (mg_r_med_geo);
+3. Excess flux C∗ defined in Evans et al. (2026) and the stan-
+dard deviation of its value for a reference set of sources
+(σC∗);
+4. Astrometric quality index, p, output by the random forest
+classifier;
+5. WD GMM probability density at the source location in the
+CAMDs;
+6. Gaia DR3 source IDs obtained from the dr3_neighbourhood
+table when there is one match with probable_match set to
+true6;
+7. Radial velocities (and associated uncertainties) adopted in
+this paper (Gaia and non-Gaia), together with the origin if
+not from Gaia DR4;
+8. Kinegeometric posteriors (distance and transverse velocities)
+inferred as described in Bailer-Jones (2023), together with
+1σ intervals denoted Hi and Lo and posterior correlations
+(only for sources in the abridged catalogue);
+9. Cartesian Galactocentric coordinates (X, Y, Z) and velocities
+(U, V, W, just for the sources with radial velocity measure-
+ments), as well as tangential velocities, all with 1σ intervals
+(we provide tangential velocities derived from the kinegeo-
+metric posteriors only for sources in the abridged version of
+the catalogue);
+10. Output from BANYAN Σ (Gagné et al. 2018) for the member-
+ship analysis to stellar groups;
+11. Galactic orbit parameters inferred as described below;
+12. Boolean flags for quick selection of sources: abridged,
+clean, inconsistent_aps (as described in Section 2.3), and
+scan_angle_spurious.
+We used the Gaia DR3 source IDs to retrieve radial ve-
+locities from external archives. We added these external ra-
+dial velocities to the Gaia DR4 RVs in the catalogue adopt-
+ing an order of priorities. If a Gaia measurement is available
+it was preferred over all others. If absent, we searched for and
+added (if available) measurements from the following surveys in
+this order: RAVE DR6 (Steinmetz et al. 2020), APOGEE DR17
+(Abdurro’uf et al. 2022), GALAH DR4 (Buder et al. 2025),
+GES DR5 (Worley et al. 2024), and the value-added catalogue
+of M-type stars in LAMOST DR5 Zhong et al. (2019). When
+several measurements were available in the RAVE survey we
+kept the one with the highest signal-to-noise ratio. For the
+APOGEE measurements we adopted the value for which a
+radial_velocity_error_combined was available; if there
+was more than one, we retained that with the smallest measure-
+ment uncertainty (error). For the LAMOST measurements, we
+included in the catalogue the uncertainty-weighted average of
+all measurements recommended for use (according to their va-
+lidity flag). There are 493,807 sources in the full GBMS cata-
+logue with radial velocities (not counting the NSS solutions that
+were not used in this work), 378,748 from Gaia and 115,059
+from external surveys. Most of them correspond to sources in the
+abridged catalogue, as expected: 346,764 Gaia radial velocities
+6 Sources without Gaia DR3 matches appear with a large negative
+value due to a problem in the ingestion of the catalogue.
+and 108,079 non-Gaia radial velocities. In all cases, the percent-
+age of sources with a radial velocity measurement is well below
+1%.
+We internally used but did not publish one hundred samples
+of the three-dimensional kinegeometric posterior that we com-
+bined with radial velocity samples when a measurement was
+available. We assumed that the radial velocity uncertainties rep-
+resent standard deviations of a Gaussian distribution and sam-
+pled from it. The 100 combined samples of distance, transverse
+velocity and radial velocity were used to derive Cartesian veloci-
+ties in the Galactocentric reference frame, U, V, and W. We used
+U⊙ = 9.5 km s−1 (Drimmel & Poggio 2018), V⊙ = 250.7 km s−1
+(Reid & Brunthaler 2020; GRAVITY Collaboration et al. 2020),
+and W⊙ = 8.56 km s−1 (Drimmel & Poggio 2018) to correct for
+the solar motion.
+We calculated the Galactic orbits with the GravPot orbit in-
+tegrator (Fernandez-Trincado 2017) as described in Sect. 7.3. We
+adopted as Sun’s position R = 8 kpc and Z = 0 kpc, and the same
+solar motion used in the derivation of the U, V, and W velocities.
+For each source with full six-dimensional phase-space informa-
+tion, we integrated the orbit backwards in time for 1 Gyr and
+derived orbital parameters.
+Appendix B: Additional catalogue diagnostics
+In this section, we include a selection of diagnostic plots needed
+to assess the quality of the catalogue as a function of the various
+filters applied. We start with Fig. B.1 which shows the CAMD of
+the full catalogue for the colour indices GBP − GRP and G− GRP.
+We adjusted the ranges to show the main sequence, but the data
+show values of the colour indices and absolute magnitudes out
+of the expected ranges given the Gaia characteristics.
+In Fig. B.2 we show the distribution of sources not in-
+cluded in the abridged catalogue because their astrometry in
+the gaia_source table originated from SEAPipe (2% of the full
+GBMS catalogue) colour-coded by the decadic logarithm of the
+parallax S/N ratio. The vertical strip at GBP − GRP ∼ 1− 2 mag
+that extends down to MG ≈ 20 cannot be easily removed using
+the parallax S/N ratio because it is characterised by values in the
+top third, and typically above 100.
+In Fig. B.3 we show the CAMDs corresponding to sources
+in the full catalogue with phot_proc_flag equal to 000100.
+They represent sources with nominal photometric processing
+that do not belong to the categories of primary or calibra-
+tion sources, and is one of the major contributors to the ex-
+treme values of the colour indices visible in the CAMDs of the
+abridged catalogue. Figure B.4 shows the G− GRP CAMD of
+sources with phot_proc_flag=000100, using the value of the
+ipd_frac_multi_peak as colour-code. It shows that the parallel
+sequence to the right of the main sequence is due to sources with
+values of ipd_frac_multi_peak greater than 20 and thus, prob-
+ably with nearby companions, be they true physical companions
+or chance alignments. Finally, Fig. B.5 shows the effect of a filter
+that removes sources with phot_proc_flag=000100 and excess
+fluxes abs(C∗)> 10·σC∗ on the GCNS catalogue.
+While for the abridged catalogue, the sources filtered out
+with this criterion fall mostly outside the fiducial main sequence
+marked by the calibration sources, when applied to the GCNS, it
+removes sources predominantly on this fiducial sequence. This
+undesired removal of nearby main-sequence sources worsens as
+the value of n is decreased. Therefore, we recommend cautious
+consideration of this filter where completeness of these nearby
+sources is important.
+Article number, page 31
+A&A proofs: manuscript no. pdflatex
+Fig. B.1: Decadic logarithm of the density of sources in the CAMDs of the full GBMS catalogue.
+Fig. B.2: GBP − GRP CAMD coloured by the logarithm of
+the mean parallax S/N ratio for sources in the full catalogue
+with astrometry from the SEAPipe module in the gaia_source
+table, identified as those having astrometry_origin equal to
+gaia_source_environment.
+Article number, page 32
+Gaia Collaboration et al.: Gaia Data Release 4: The bottom of the main sequence
+Fig. B.3: Decadic logarithm of the density in the Gaia CAMDs of sources in the abridged GBMS catalogue with
+phot_proc_flag=000100.
+Fig. B.4: G − GRP CAMD of the abridged version of
+the GBMS catalogue for phot_proc_flag=000100 colour-
+coded by ipd_frac_multi_peak. Black contour lines de-
+note the decadic logarithmic density of calibration sources
+(phot_proc_flag=000111) in the abridged GBMS catalogue.
+Fig. B.5: G− GRP CAMD of the abridged version of the GBMS
+catalogue sources that would be removed by a filter defined by
+phot_proc_flag=000100 and abs(C∗) > 10· σC∗. Black con-
+tour lines denote the decadic logarithmic density of calibration
+sources (phot_proc_flag=000111) in the abridged GBMS cat-
+alogue. These calibration sources were chosen for the exquisite
+quality of their photometry, and are shown here as a reference
+of the position of the main sequence. White contour lines on the
+contrary, denote the decadic logarithmic density of the GCNS
+sources that would be removed with that filter (the overlap with
+the distribution of calibration sources indicates that the filter
+would remove good quality members of the main sequence). The
+black and white contour lines do not represent the same density
+levels and are adapted to the range of values for each set.
+Article number, page 33
+A&A proofs: manuscript no. pdflatex
+Appendix C: Membership classification
+We calculated the membership probability of the sources in
+GBMS using the 2026 version of the BANYAN Σ membership
+classification tool, a Bayesian classifier designed to identify can-
+didate members of 8125 young moving groups and associations
+within 500 pc. Astrometric details of the 37.9 million objects in
+the GBMS catalogue, such as position, proper motions, distance
+estimates from the distance posterior, and associated uncertain-
+ties, were provided as input for the classifier. Since only 1.1% of
+the sample has radial velocities (RV) and for the sake of consis-
+tency, we opted out of using it as input.
+For each source, BANYAN Σ determined the probability of
+membership in each of the associations included in the clas-
+sifier, based on 6D multivariate Gaussian models in Galac-
+tic coordinates and velocities for known stars in those asso-
+ciations, and its probability of being a field star, based on
+a 10-component multivariate Gaussian model of field stars in
+the Solar neighbourhood. The latest BANYAN Σ model accounts
+for heterogeneous and correlated errors and captures com-
+plex association shapes using GMMs. The catalogue column
+banyan_best_hyp contains the most probable classification, the
+abbreviation of the best group it belongs to or ‘FIELD’ other-
+wise. For sources not with banyan_best_hyp ‘FIELD’, we in-
+clude banyan_best_group_prob, which gives the corresponding
+membership probability.
+Approximately 2.1 % of the GBMS sources, or 0.8 mil-
+lion objects, were classified as potential members of∼ 3900
+nearby groups. Of these, ∼ 1 % of the GBMS sources, or
+0.4 million objects, have membership probability≥ 90%. The
+largest candidate-member samples are associated with Ursa Ma-
+jor corona (∼ 24, 000 objects), the Theia 6046 moving group
+(∼ 15, 000objects) and the Circinus molecular cloud (∼ 12, 000
+objects).
+Appendix D: Online tables
+Here we describe the two tables that are attached and will be
+distributed via and CDS/VizieR that contain the extra sources
+added for the faint end of the TBMS.
+extra_recovered: A 2-column list of faint (MG > 16 mag)
+additional targets source IDs recovered from the full GBMS cat-
+alogue with abridged=False, in DR4 but not in the GBMS, and
+in DR3 with five-parameter solutions but in DR4 with only two-
+parameter solutions.
+Table D.1: Content of the extra_recovered table.
+Column Name Description
+source_id DR3/DR4 Source Identifier
+DATASET_SOURCE Origin classification subset
+extra_recalculated: A 16-column table providing multi-
+epoch astrometric parameters, component parallax fits, proper
+motions, frame selection statistics, and other information.
+Table D.2: Content of the extra_recalculated table.
+Column Name Description
+SOURCE_ID Target identifier / Source ID
+RA Right ascension (J2000) [deg]
+DEC Declination (J2000) [deg]
+PARALLAX Recalculated weighted parallax [mas]
+PARALLAX_ERROR Parallax uncertainty [mas]
+PMRA Proper motion inα (µα cosδ) [mas yr−1]
+PMRA_ERROR Proper motionα uncertainty [mas yr−1]
+PMDEC Proper motion inδ (µδ) [mas yr−1]
+PMDEC_ERROR Proper motionδ uncertainty [mas yr−1]
+PHOT_G_MEAN_MAG Gaia G-band mean magnitude [mag]
+CHI2 Astrometric fit chi-squared (χ2)
+unWISE_Epochs_used Number of unWISE epochs used
+Gaia_Epochs_used Number of Gaia epochs used
+SpT_numeric Numeric spectral type (70≡ L0, 80≡ T0)
+Article number, page 34

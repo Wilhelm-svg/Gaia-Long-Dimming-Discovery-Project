@@ -1,0 +1,7 @@
+-- service: https://gea.esac.esa.int/tap-server/tap
+-- fetched: 2026-12-06 11:46:19
+SELECT g.source_id, g.ra, g.dec, g.l, g.b, g.pmra, g.pmdec, g.parallax, g.parallax_over_error,
+                      g.phot_g_mean_mag, g.bp_rp, g.ruwe, g.ipd_frac_multi_peak, g.teff, g.logg, g.distance_gspphot,
+                      g.phot_variable_best_class, s.phot_g_scanangle_sig24, s.astro_scanangle_sig35
+                      FROM gaiadr4.gaia_source AS g LEFT OUTER JOIN gaiadr4.spurious_signal AS s ON s.source_id=g.source_id
+                      WHERE g.source_id = 423817344029845632

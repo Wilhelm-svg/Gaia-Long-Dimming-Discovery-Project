@@ -1,0 +1,58 @@
+topic,term,n_papers_with_gaia
+Be stars,Be star*,6478
+open clusters,open cluster*,786
+white dwarfs,white dwarf*,705
+light curves,light curve*,679
+exoplanet,exoplanet*,511
+black hole,black hole,379
+eclipsing binaries,eclipsing binar*,321
+RR Lyrae,RR Lyrae,290
+quasars,quasar*,290
+brown dwarfs,brown dwarf*,265
+Cepheids,Cepheid*,264
+wide binaries,wide binar*,176
+stellar streams,stellar stream*,174
+microlensing,microlensing,152
+young stellar objects,young stellar object*,130
+flares,flare*,116
+subdwarfs,subdwarf*,116
+outlier,outlier*,111
+XP spectra,XP spectra,108
+unresolved binaries,unresolved binar*,93
+hypervelocity,hypervelocity,86
+blue stragglers,blue straggler*,82
+unsupervised,unsupervised,80
+planetary nebula,planetary nebula*,77
+RUWE,RUWE,70
+occultation,occultation*,58
+proper motion anomaly,proper motion anomal*,53
+epoch astrometry,epoch astrometry,49
+BP/RP spectra,BP/RP spectra,48
+RVS spectra,RVS spectra,45
+symbiotic,symbiotic,44
+chemically peculiar,chemically peculiar,43
+ultracool dwarfs,ultracool dwarf*,41
+long period variables,long period variable*,40
+astrometric acceleration,astrometric acceleration*,39
+Wolf-Rayet,Wolf-Rayet,38
+post-AGB,post-AGB,36
+dimming,dimming,36
+epoch photometry,epoch photometry,35
+crowded field,crowded field*,34
+emission line stars,emission line star*,25
+epoch spectra,epoch spectra,23
+anomaly detection,anomaly detection,13
+radial velocity variability,radial velocity variab*,12
+autoencoder,autoencoder*,12
+spectroscopic variability,spectroscopic variability,10
+self-organizing map,self-organi*ing map*,10
+Apsis,Apsis,10
+dipper,dipper*,9
+scan angle,scan angle,8
+Hertzsprung gap,Hertzsprung gap,8
+spectral variability,spectral variability,6
+R Coronae Borealis,R Coronae Borealis,5
+source environment,source environment,4
+diffuse light,diffuse light,1
+residual images,residual image,1
+classification outliers,classification outlier,0

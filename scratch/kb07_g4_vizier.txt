@@ -1,0 +1,489 @@
+## Gaia17akq
+[IPHAS2 II/321/iphas2 r=4"] no match
+[VPHAS2 II/341/vphasp r=4"] no match
+[eRASS1 J/A+A/682/A34/erass1-m r=15"] no match
+[2SXPS IX/58/2sxps r=15"] no match
+[4XMMdr13 IX/69/xmm4d13s r=15"] no match
+[2RXS J/A+A/588/A103/cat2rxs r=15"] no match
+[RKcv B/cb/cbdata r=4"] no match
+[VSX B/vsx/vsx r=4"] 1 rows
+                   0
+_r              0.04
+recno        5395335
+OID           477382
+Name       Gaia17akq
+V                  0
+RAJ2000   260.522156
+DEJ2000   -42.458328
+Type             VAR
+l_max               
+max             17.9
+u_max               
+n_max              G
+f_min               
+l_min               
+min             19.5
+u_min               
+n_min              G
+Epoch            NaN
+u_Epoch             
+l_Period            
+Period           NaN
+u_Period            
+Sp                  
+n_OID               
+[GaiaDR3vari I/358/vclassre r=4"] no match
+[VVVDR2 II/348/vvv2 r=4"] no match
+[GLIMPSE II/293/glimpse r=4"] no match
+[unWISE II/363/unwise r=4"] 1 rows
+                            0
+_r                      2.355
+objID        2609m425o0154111
+RAJ2000            260.523045
+DEJ2000            -42.458441
+XposW1                952.002
+XposW2                952.413
+YposW1               1388.153
+YposW2               1388.106
+FW1                    1006.5
+FW2               1072.199951
+e_XposW1                0.025
+e_XposW2                0.066
+e_YposW1                0.027
+e_YposW2                0.067
+e_FW1                  14.561
+e_FW2                   37.77
+q_W1                      1.0
+q_W2                      1.0
+rchi2W1            114.400002
+rchi2W2                 21.57
+fFW1                   0.1872
+fFW2                   0.1795
+FW1lbs            1076.900024
+FW2lbs                 1164.0
+e_FW1lbs               14.888
+e_FW2lbs            38.792999
+fwhmW1                 2.6542
+fwhmW2                 2.8577
+SpModW1              0.004478
+SpModW2               0.00148
+e_SpModW1            0.000524
+e_SpModW2            0.001314
+skyW1                 -136.25
+skyW2             -147.949997
+RAW1deg            260.523045
+RAW2deg            260.523096
+DEW1deg            -42.458441
+DEW2deg            -42.458127
+coaddID              2609m425
+detIDW1    2609m425w1o0176159
+detIDW2    2609m425w2o0132091
+nmW1                      136
+nmW2                      131
+PrimW1                      1
+PrimW2                      1
+FlagsW1                     0
+FlagsW2                     0
+f_FlagsW1                   0
+f_FlagsW2                   0
+Prim                        1
+[CatWISE II/365/catwise r=4"] 1 rows
+                               0
+_r                         2.481
+objID         2609m425_b0-163321
+RA_ICRS               260.523103
+e_RA_ICRS                 0.0626
+DE_ICRS               -42.458353
+e_DE_ICRS                 0.0554
+Name         J172205.54-422730.0
+ePos                     -0.0257
+Xpos                    1389.091
+Ypos                     953.121
+skyW1                     -19.27
+e_skyW1                44.099998
+confW1                       0.0
+skyW2                      48.93
+e_skyW2                39.799999
+confW2                 17.530001
+nW1                           12
+mW1                           12
+nW2                           12
+mW2                           12
+MJD                 57195.454403
+RAPMdeg                260.52308
+e_RAPMdeg                 0.0665
+DEPMdeg               -42.458342
+e_DEPMdeg                 0.0607
+ePosPM                    -0.028
+pmRA                     0.17739
+e_pmRA                    0.0269
+pmDE                    -0.03938
+e_pmDE                    0.0235
+snrW1pm                57.700001
+snrW2pm                     25.4
+FW1pm                     1000.0
+e_FW1pm                     20.0
+FW2pm                      890.0
+e_FW2pm                     30.0
+W1mproPM                   14.99
+e_W1mproPM                 0.019
+chi2W1pm                   13.23
+W2mproPM                  15.131
+e_W2mproPM                 0.043
+chi2W2pm                   2.934
+chi2pm                     8.023
+pmQual                     1N001
+Dist                         0.0
+dW1mpro                   -0.045
+chi2dW1mpro                1.597
+dW2mpro                    0.044
+chi2dW2mpro                0.338
+ELONavg                262.60687
+e_ELONavg                  0.063
+ELATavg               -19.261981
+e_ELATavg                  0.055
+dELON                     -0.045
+e_dELON                    0.129
+dELAT                        0.0
+e_dELAT                     0.11
+snrdELON                    0.35
+snrdELAT                     0.0
+chi2pmRA               51.599998
+chi2pmDE                    5.99
+ka                             3
+k1                             3
+k2                             3
+km                             3
+plx1                        0.06
+e_plx1                     0.067
+plx2                      -0.064
+e_plx2                     0.063
+Sep                          NaN
+ccf                             
+abf                           00
+WISEA                      WISEA
+[Chandra CSC2 IX/57/csc2master r=15"] no match
+## Gaia19apf
+[IPHAS2 II/321/iphas2 r=4"] no match
+[VPHAS2 II/341/vphasp r=4"] no match
+[eRASS1 J/A+A/682/A34/erass1-m r=15"] no match
+[2SXPS IX/58/2sxps r=15"] no match
+[4XMMdr13 IX/69/xmm4d13s r=15"] no match
+[2RXS J/A+A/588/A103/cat2rxs r=15"] no match
+[RKcv B/cb/cbdata r=4"] no match
+[VSX B/vsx/vsx r=4"] 1 rows
+                   0
+_r              0.02
+recno        3140381
+OID           686546
+Name       Gaia19apf
+V                  0
+RAJ2000   181.047913
+DEJ2000   -49.829922
+Type             VAR
+l_max               
+max             16.4
+u_max               
+n_max              G
+f_min               
+l_min               
+min             18.2
+u_min               
+n_min              G
+Epoch            NaN
+u_Epoch             
+l_Period            
+Period           NaN
+u_Period            
+Sp                  
+n_OID               
+[GaiaDR3vari I/358/vclassre r=4"] 1 rows
+                              0
+_r                        0.043
+recno                   9320092
+Source      6129723521808742656
+SolID        375316653866487564
+Classifier         nTransits:5+
+Class                         S
+ClassSc                0.498334
+RA_ICRS              181.047939
+DE_ICRS              -49.829928
+[VVVDR2 II/348/vvv2 r=4"] no match
+[GLIMPSE II/293/glimpse r=4"] no match
+[unWISE II/363/unwise r=4"] 1 rows
+                            0
+_r                      0.224
+objID        1811m500o0072248
+RAJ2000            181.048012
+DEJ2000            -49.829898
+XposW1               1215.564
+XposW2               1215.787
+YposW1               1118.413
+YposW2               1118.462
+FW1                345.519989
+FW2                326.369995
+e_XposW1                0.036
+e_XposW2                0.141
+e_YposW1                0.034
+e_YposW2                0.135
+e_FW1                  7.2487
+e_FW2                  24.525
+q_W1                      1.0
+q_W2                      1.0
+rchi2W1                 2.158
+rchi2W2                0.7478
+fFW1                   0.4886
+fFW2                   0.4082
+FW1lbs             346.519989
+FW2lbs             316.109985
+e_FW1lbs               7.3965
+e_FW2lbs            25.155001
+fwhmW1                 2.6263
+fwhmW2                 2.8518
+SpModW1             -0.003217
+SpModW2             -0.005233
+e_SpModW1            0.000792
+e_SpModW2            0.002877
+skyW1                  -6.027
+skyW2                 -6.6434
+RAW1deg            181.048012
+RAW2deg            181.047955
+DEW1deg            -49.829898
+DEW2deg            -49.829727
+coaddID              1811m500
+detIDW1    1811m500w1o0102706
+detIDW2    1811m500w2o0072019
+nmW1                      171
+nmW2                      169
+PrimW1                      1
+PrimW2                      1
+FlagsW1                     0
+FlagsW2                     0
+f_FlagsW1                   0
+f_FlagsW2                   0
+Prim                        1
+[CatWISE II/365/catwise r=4"] 1 rows
+                               0
+_r                         0.309
+objID         1811m500_b0-046864
+RA_ICRS               181.048017
+e_RA_ICRS                 0.0789
+DE_ICRS               -49.829862
+e_DE_ICRS                 0.0958
+Name         J120411.52-494947.4
+ePos                      0.0237
+Xpos                    1119.399
+Ypos                    1216.615
+skyW1                        0.4
+e_skyW1                      6.2
+confW1                       0.0
+skyW2                       1.23
+e_skyW2                16.700001
+confW2                      0.95
+nW1                           13
+mW1                           13
+nW2                           10
+mW2                           13
+MJD                 57091.301979
+RAPMdeg               181.048019
+e_RAPMdeg                 0.0862
+DEPMdeg               -49.829838
+e_DEPMdeg                 0.1039
+ePosPM                    0.0207
+pmRA                    -0.00116
+e_pmRA                    0.0283
+pmDE                     0.08991
+e_pmDE                    0.0324
+snrW1pm                     38.0
+snrW2pm                     17.0
+FW1pm                      330.0
+e_FW1pm                      9.0
+FW2pm                      340.0
+e_FW2pm                     20.0
+W1mproPM               16.195999
+e_W1mproPM                 0.029
+chi2W1pm                   1.403
+W2mproPM                  16.174
+e_W2mproPM                 0.064
+chi2W2pm                   1.037
+chi2pm                     1.212
+pmQual                     1N000
+Dist                       0.327
+dW1mpro                    -0.06
+chi2dW1mpro                 1.18
+dW2mpro                   -0.172
+chi2dW2mpro                1.847
+ELONavg                206.01544
+e_ELONavg                  0.081
+ELATavg               -44.137653
+e_ELATavg                  0.094
+dELON                     -0.112
+e_dELON                    0.163
+dELAT                       0.32
+e_dELAT                    0.188
+snrdELON                   0.684
+snrdELAT                   1.702
+chi2pmRA                   0.417
+chi2pmDE                    5.97
+ka                             3
+k1                             3
+k2                             3
+km                             3
+plx1                      -0.108
+e_plx1                     0.091
+plx2                      -0.073
+e_plx2                     0.087
+Sep                          NaN
+ccf                             
+abf                           00
+WISEA                      WISEA
+[Chandra CSC2 IX/57/csc2master r=15"] no match
+## Gaia19dss
+[IPHAS2 II/321/iphas2 r=4"] 3 rows
+                                   0                    1                    2
+_r                              0.21                 2.56                 3.46
+IPHAS            J190408.32+020833.1  J190408.20+020831.3  J190408.50+020830.6
+RAJ2000                    286.03468            286.03417            286.03543
+DEJ2000                      2.14252              2.14202              2.14184
+sourceID               569926-1-5145        569927-1-6369        569926-1-5103
+posErr                          0.09                 0.09                 0.09
+mergedClass                       -1                   -1                   -1
+mergedClassStat                  2.6                 0.76                -0.66
+pStar                           0.94                  0.9                  1.0
+pGalaxy                         0.05                 0.05                  0.0
+pNoise                           0.0                 0.05                  0.0
+rmi                             0.67                  NaN                 1.94
+rmha                            0.48                  NaN                 0.59
+r                          18.280001                  NaN            20.059999
+rErr                            0.01                  NaN                 0.06
+rPeakMag                   18.440001                  NaN            20.129999
+rPeakMagErr                     0.04                  NaN                 0.16
+rAperMag1                      18.35                  NaN            20.120001
+rAperMag1Err                    0.02                  NaN                 0.07
+rAperMag3                      18.24                  NaN                 20.1
+rAperMag3Err                   0.016                  NaN                 0.08
+rGauSig                         2.86                  NaN                 1.93
+rEll                            0.16                  NaN                  0.2
+rPA                            55.82                  NaN           148.529999
+rClass                             1                   -1                   -1
+rClassStat                      2.97                  NaN                 1.03
+rDeblend                           0                    0                    0
+rSaturated                         0                    0                    0
+rMJD                     54276.95966                  NaN          54276.95966
+rSeeing                         1.13                  NaN                 1.13
+rDetectionID           569926-1-5145               
+[VPHAS2 II/341/vphasp r=4"] 5 rows
+                                     0                            1                            2
+_r                                0.14                         0.17                         2.45
+sourceID                  0113b-27-680                0113a-26-9061                0113a-26-9042
+RAJ2000                      286.03471                    286.03472                     286.0342
+DEJ2000                        2.14252                      2.14252                      2.14203
+VPHASDR2   VPHASDR2 J190408.3+020833.1  VPHASDR2 J190408.3+020833.1  VPHASDR2 J190408.2+020831.3
+PrimaryID                0113a-26-9061                0113a-26-9061                0113a-26-9042
+fPrimary                             0                            1                            1
+Nobs                                 2                            2                            2
+clean                                0                            1                            0
+u-g                              -0.63                        -0.58                          NaN
+g-r2                              1.02                         1.02                          NaN
+r-i                               0.55                         0.63                         1.18
+r-ha                               NaN                         0.62                         0.49
+cleanu                               1                            1                            0
+umag                         18.700001                        18.76                          NaN
+umagAB                           19.66                    19.719999                          NaN
+e_umag                            0.02                         0.03                          NaN
+chiu                               0.8                          0.8                          NaN
+warningu                      No_error                     No_error                    Too_faint
+umagap                       18.700001                        18.75                          NaN
+umagapAB                         19.67                    19.709999                          NaN
+e_umagap                          0.03                         0.03                          NaN
+snru                         36.700001                    35.799999                          NaN
+umaglim                      21.700001                    21.799999                          NaN
+PSFFWHMu                          1.04                          1.0        
+[eRASS1 J/A+A/682/A34/erass1-m r=15"] no match
+[2SXPS IX/58/2sxps r=15"] no match
+[4XMMdr13 IX/69/xmm4d13s r=15"] no match
+[2RXS J/A+A/588/A103/cat2rxs r=15"] no match
+[RKcv B/cb/cbdata r=4"] no match
+[VSX B/vsx/vsx r=4"] 1 rows
+                   0
+_r              0.11
+recno        8373763
+OID           844620
+Name       Gaia19dss
+V                  0
+RAJ2000   286.034698
+DEJ2000       2.1425
+Type          NL/VY:
+l_max               
+max             18.0
+u_max               
+n_max              G
+f_min               
+l_min               
+min             20.0
+u_min               
+n_min              G
+Epoch            NaN
+u_Epoch             
+l_Period            
+Period           NaN
+u_Period            
+Sp                  
+n_OID               
+[GaiaDR3vari I/358/vclassre r=4"] no match
+[VVVDR2 II/348/vvv2 r=4"] no match
+[GLIMPSE II/293/glimpse r=4"] no match
+[unWISE II/363/unwise r=4"] 1 rows
+                            0
+_r                      3.704
+objID        2858p015o0117462
+RAJ2000            286.035392
+DEJ2000                2.1417
+XposW1               1844.678
+XposW2               1844.567
+YposW1                824.692
+YposW2                 824.67
+FW1               7925.700195
+FW2               8258.099609
+e_XposW1                0.006
+e_XposW2                0.015
+e_YposW1                0.006
+e_YposW2                0.014
+e_FW1               29.148001
+e_FW2                  66.639
+q_W1                  0.91246
+q_W2                  0.90849
+rchi2W1            107.599998
+rchi2W2             25.129999
+fFW1                   0.3442
+fFW2                   0.3124
+FW1lbs            7928.200195
+FW2lbs            8144.899902
+e_FW1lbs               29.659
+e_FW2lbs               68.112
+fwhmW1                 2.6487
+fwhmW2                  2.867
+SpModW1             -0.000719
+SpModW2              -0.00043
+e_SpModW1            0.000144
+e_SpModW2            0.000314
+skyW1              -35.182999
+skyW2               91.719002
+RAW1deg            286.035392
+RAW2deg            286.035409
+DEW1deg                2.1417
+DEW2deg              2.141615
+coaddID              2858p015
+detIDW1    2858p015w1o0126452
+detIDW2    2858p015w2o0108833
+nmW1                      118
+nmW2                      116
+PrimW1                      1
+PrimW2                      1
+FlagsW1                    32
+FlagsW2                    33
+f_FlagsW1                   0
+f_FlagsW2                   0
+Prim                        1
+[CatWISE II/365/catwise r=4"] no match
+[Chandra CSC2 IX/57/csc2master r=15"] no match

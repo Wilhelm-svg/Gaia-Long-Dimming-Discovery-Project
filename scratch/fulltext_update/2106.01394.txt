@@ -1,0 +1,3007 @@
+  
+ 
+ 
+ Gaia Photometric Science Alerts 
+ 
+ 
+ 
+ 
+   
+ 
+ 
+  // Restore the saved color scheme preference, or
+  // enact the browser preference if "automatic", 
+  // without expecting DOM load to have completed.
+  //
+  // Also restore any saved readingmode and ToC display preferences.
+  function initializeReadingPreferences() {
+    let saved_theme = localStorage.getItem("ar5iv_theme") || "automatic";
+    if (saved_theme === "automatic") {
+      if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        saved_theme = "dark";
+      }
+    }
+    if (saved_theme == "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      document.documentElement.setAttribute("data-theme", "light");
+    }
+
+    const tocDisplay = localStorage.getItem('arxiv_html_paper_toc_display');
+    if (tocDisplay) {
+      document.documentElement.setAttribute("data-toc-display", tocDisplay);
+    }
+    const readingMode = localStorage.getItem('arxiv_html_paper_reading_mode');
+    if (readingMode) {
+      document.documentElement.setAttribute("data-reading-mode", readingMode);
+    }
+  }
+  // Run as soon as JS starts, to minimize repainting
+  initializeReadingPreferences();
+ 
+ 
+ 
+ 
+ 
+ 
+  
+  
+  /* Reading mode hides the chrome and the empty .arxiv-html-header marker: the pinned JS reads
+     the marker's display to know which way to toggle. The marker draws no box. */
+  .arxiv-html-header { display: contents; }
+  html[data-reading-mode="enabled"] :is(.arxiv-html-site-chrome, .arxiv-html-header, .ds-site-footer) { display: none; }
+  /* The paper controls' icons are blocks, so they sit centred (the pinned JS shows the theme
+     icon by making its span a block). */
+  .arxiv-html-site-chrome .ds-site-header-tools svg { display: block; width: 18px; height: 18px; flex-shrink: 0; fill: currentColor; }
+  /* ar5iv dims every image in dark mode and puts it on a white wash, for paper figures;
+     arXiv's own render as they are (the logo on the bar, the funder logos on their white
+     chips). Important: ar5iv's dark rules are unlayered, as specific as
+     :root:not([data-theme]) img:not(.ltx_no_dark_filter). */
+  :is(.ds-site-header, .ds-site-footer) img { filter: none !important; }
+  .ds-site-header img { background-color: transparent !important; }
+
+  /* Wide (the theme's 1280px): the theme lays the body out as a grid whose full-width top rows
+     were the band's and its sticky reader bar's. The band takes the first and scrolls away; the
+     header, the paper's bar (no site navigation, the paper's controls), takes the second and
+     stays in view, the one sticky bar, with the anchor clearance that requires (DESIGN-POLICIES).
+     The controls show their names. */
+  @media (min-width: 1280px) {
+    html { scroll-padding-top: 80px; }
+    .arxiv-html-site-chrome { display: contents; }
+    .arxiv-html-site-chrome > #ds-announcement { grid-area: announce; }
+    .arxiv-html-site-chrome > .ds-site-header { grid-area: header; position: sticky; top: 0; z-index: 3; }
+    .arxiv-html-site-chrome .tool-icon { display: none; }
+  }
+  /* Narrow: the header scrolls away, and the controls show icons (names kept for screen
+     readers; Why HTML? goes). The theme's contents panel is fixed below where its old sticky
+     bar was, and hidden only once the reader has closed it, so until then it is an invisible box
+     over the header and the paper: it shows only while open, under the chrome, in its place in
+     the page. The paper's footer (build logs, reporting instructions) keeps the text's side
+     inset; the theme gives it none, so it met the screen edges. */
+  @media (max-width: 1279px) {
+    .arxiv-html-site-chrome .tool-wide { display: none; }
+    .arxiv-html-site-chrome .tool-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    html:not([data-toc-display="block"]) .ltx_page_navbar { display: none; }
+    .ltx_page_navbar { position: absolute; top: auto; }
+    .arxiv-html-footer { padding-inline: 1rem; }
+  }
+  
+ 
+ Skip to main content 
+ 
+   
+     
+       Report GitHub Issue 
+       × 
+     
+
+     
+       Title: 
+       
+
+       Content selection saved. Describe the issue below: 
+
+       Description: 
+        
+     
+
+     
+       Submit without GitHub 
+       Submit in GitHub 
+     
+   
+  
+  
+  
+  
+ 
+    
+   
+     
+   
+   
+     
+         
+     
+   
+      Why HTML? 
+     
+          Report Issue 
+          
+           Back to Abstract 
+     
+     
+          Download PDF 
+          
+           Contents 
+     
+     
+          Reading mode 
+     
+     
+                         Colour theme 
+       
+  
+  
+ 
+ 
+   Abstract   
+    1  Introduction   
+    2  Data flow: From observation to alert  
+ 
+    2.1  Observations and data types used in alerts processing   
+    2.2  Downlinking of data   
+    2.3  Initial data treatment  
+ 
+    2.3.1  IDT new sources   
+    2.3.2  Cyclical processing and catalogue update   
+  
+    2.4   GSA  lightcurve processing   
+    2.5  Filtering of bad transits   
+    2.6  Alert detection algorithms  
+ 
+    2.6.1  New source detector   
+    2.6.2  Old source delta-magnitude detector   
+    2.6.3  Old source mean-rms detector   
+    2.6.4  Skewness/Von Neumann detector   
+  
+    2.7  Spurious alerts  
+ 
+    2.7.1  Environment: Alignments in AL/AC directions, Planets and Bright stars   
+    2.7.2  Big Dippers   
+    2.7.3  Attitude excursion: hits, clanks   
+    2.7.4  Prompt particle events and parasitics   
+    2.7.5  Solar System objects   
+    2.7.6  High amplitude variables: known and unknown   
+    2.7.7  Salvaged Alerts   
+  
+    2.8  Eyeballing   
+    2.9  Publication   
+  
+    3  Results  
+ 
+    3.1  Alert rate   
+    3.2  Alerts as a function of class   
+    3.3  Spatial distribution   
+    3.4  Astrometry   
+    3.5  Photometry   
+    3.6  Transient variability in the Hertzsprung-Russell diagram   
+  
+    4  Discussion  
+ 
+    4.1  Purity  
+ 
+    4.1.1  Purity: dependence on Galactic latitude   
+    4.1.2  Purity: investigation of alert environment   
+    4.1.3  Purity: NewSource  versus OldSource  alerts   
+    4.1.4  Purity: summary   
+  
+    4.2  Completeness  
+ 
+    4.2.1  Completeness: scanning law   
+    4.2.2  Completeness: magnitude   
+    4.2.3  Completeness: nuclear events   
+  
+  
+    5  Summary  
+ 
+   Acknowledgements   
+  
+   References   
+    A  Cyclic processing and catalogue changes   
+    B  Photometric One Day Calibration   
+    C  Computing arrangements   
+    D  Abbreviations used in this paper   
+  
+ 
+ 
+ 
+   
+    License: arXiv.org perpetual non-exclusive license
+   
+   
+arXiv:2106.01394v1 [astro-ph.IM] 02 Jun 2021 
+  
+ 
+  Gaia  Photometric Science Alerts 
+ 
+  
+ S. T. Hodgkin
+ 
+               
+   
+      
+ D. L. Harrison
+ 
+               
+    
+  Affiliation:  Kavli Institute for Cosmology, Institute of Astronomy, Madingley Road, Cambridge, CB3 0HA, UK
+    
+      
+ E. Breedt
+ 
+               
+   
+      
+ T. Wevers
+ 
+               
+    
+  Affiliation:  European Southern Observatory, Alonso de Córdova 3107, Vitacura, Casilla 19001, Santiago, Chile
+    
+      
+ G. Rixon
+ 
+               
+   
+     
+ A. Delgado
+   
+  Affiliation:  RHEA Group for ESA/ESAC, Camino bajo del Castillo s/n, Urbanización Villafranca del Castillo, Villanueva de la Cañada, 28692 Madrid, Spain
+    
+     
+ A. Yoldas
+  
+     
+ Z. Kostrzewa-Rutkowska
+   
+  Affiliation:  Leiden Observatory, Leiden University, PO Box 9513, NL-2300 RA Leiden, the Netherlands
+ 
+  Affiliation:  SRON, Netherlands Institute for Space Research, Sorbonnelaan 2, 3584 CA, Utrecht, The Netherlands
+    
+      
+ Ł. Wyrzykowski
+ 
+               
+    
+  Affiliation:  Warsaw University, Astronomical Observatory, Department of Physics, Al. Ujazdowskie 4, 00-478, Warszawa, Poland
+    
+     
+ M. van Leeuwen
+  
+     
+ N. Blagorodnova
+   
+  Affiliation:  Department of Astrophysics/IMAPP, Radboud University, P.O. Box 9010, 6500 GL Nijmegen, The Netherlands
+    
+     
+ H. Campbell
+   
+  Affiliation:  Department of Physics, Faculty of Engineering and Physical Sciences, University of Surrey, Guildford, Surrey, GU2 7XH, UK
+    
+     
+ D. Eappachen
+   
+  Affiliation:  SRON, Netherlands Institute for Space Research, Sorbonnelaan 2, 3584 CA, Utrecht, The Netherlands
+ 
+  Affiliation:  Department of Astrophysics/IMAPP, Radboud University, P.O. Box 9010, 6500 GL Nijmegen, The Netherlands
+    
+      
+ M. Fraser
+ 
+               
+    
+  Affiliation:  School of Physics, O’Brien Centre for Science North, University College Dublin, Belfield, Dublin 4, Ireland
+    
+     
+ N. Ihanec
+   
+  Affiliation:  Warsaw University, Astronomical Observatory, Department of Physics, Al. Ujazdowskie 4, 00-478, Warszawa, Poland
+ 
+  Affiliation:  Isaac Newton Group of Telescopes, Apdo. 321, E-38700 Santa Cruz de la Palma, Canary Islands, Spain
+    
+     
+ S. E. Koposov
+   
+  Affiliation:  Institute for Astronomy, University of Edinburgh, Royal Observatory, Blackford Hill, Edinburgh EH9 3HJ, UK
+    
+      
+ K. Kruszyńska
+ 
+               
+    
+  Affiliation:  Warsaw University, Astronomical Observatory, Department of Physics, Al. Ujazdowskie 4, 00-478, Warszawa, Poland
+    
+      
+ G. Marton
+ 
+               
+    
+  Affiliation:  Konkoly Observatory, Research Centre for Astronomy and Earth Sciences, Eötvös Loránd Research Network, Konkoly Thege 15-17, H-1121 Budapest, Hungary
+    
+      
+ K. A. Rybicki
+ 
+               
+    
+  Affiliation:  Warsaw University, Astronomical Observatory, Department of Physics, Al. Ujazdowskie 4, 00-478, Warszawa, Poland
+    
+      
+ A. G. A. Brown
+ 
+               
+    
+  Affiliation:  Leiden Observatory, Leiden University, PO Box 9513, NL-2300 RA Leiden, the Netherlands
+    
+     
+ P. W. Burgess
+  
+     
+ G. Busso
+  
+     
+ S. Cowell
+  
+      
+ F. De Angeli
+ 
+               
+   
+     
+ C. Diener
+  
+      
+ D. W. Evans
+ 
+               
+   
+      
+ G. Gilmore
+ 
+               
+   
+     
+ G. Holland
+  
+      
+ P. G. Jonker
+ 
+               
+    
+  Affiliation:  SRON, Netherlands Institute for Space Research, Sorbonnelaan 2, 3584 CA, Utrecht, The Netherlands
+ 
+  Affiliation:  Department of Astrophysics/IMAPP, Radboud University, P.O. Box 9010, 6500 GL Nijmegen, The Netherlands
+    
+     
+ F. van Leeuwen
+  
+     
+ F. Mignard
+   
+  Affiliation:  Université Côte d’Azur, Observatoire de la Côte d’Azur, CNRS, Laboratoire Lagrange, France
+    
+     
+ P. J. Osborne
+  
+      
+ J. Portell
+ 
+               
+    
+  Affiliation:  Departament de Física Quàntica i Astrofísica, Institut de Ciències del Cosmos (ICCUB), Universitat de Barcelona (IEEC-UB), Martí Franquès 1, 08028 Barcelona, Spain
+    
+      
+ T. Prusti
+ 
+               
+    
+  Affiliation:  European Space Agency (ESA), European Space Research and Technology Centre (ESTEC), Keplerlaan 1, 2201AZ, Noordwijk, The Netherlands
+    
+     
+ P. J. Richards
+   
+  Affiliation:  STFC, Rutherford Appleton Laboratory, Harwell, Didcot, OX11 0QX, UK
+    
+      
+ M. Riello
+ 
+               
+   
+      
+ G. M. Seabroke
+ 
+               
+    
+  Affiliation:  Mullard Space Science Laboratory, University College London, Holmbury St Mary, Dorking, Surrey RH5 6NT, UK
+    
+      
+ N. A. Walton
+ 
+               
+   
+      
+ Péter Ábrahám
+ 
+               
+    
+  Affiliation:  Konkoly Observatory, Research Centre for Astronomy and Earth Sciences, Eötvös Loránd Research Network, Konkoly Thege 15-17, H-1121 Budapest, Hungary
+ 
+  Affiliation:  ELTE Eötvös Loránd University, Institute of Physics, Pázmány Péter sétány 1/A, 1117 Budapest, Hungary
+    
+      
+ G. Altavilla
+ 
+               
+    
+  Affiliation:  INAF – Osservatorio Astronomico di Roma, Via Frascati 33, I-00078, Monte Porzio Catone (Roma), Italy
+ 
+  Affiliation:  Space Science Data Center – ASI, Via del Politecnico SNC, I-00133 Roma, Italy
+    
+      
+ S. G. Baker
+ 
+               
+    
+  Affiliation:  Mullard Space Science Laboratory, University College London, Holmbury St Mary, Dorking, Surrey RH5 6NT, UK
+    
+      
+ U. Bastian
+ 
+               
+    
+  Affiliation:  ARI/ZAH, Heidelberg University, Heidlelberg, Germany
+    
+     
+ P. O’Brien
+   
+  Affiliation:  School of Physics and Astronomy, University of Leicester, University Road, Leicester, LE1 7RH, UK
+    
+      
+ J. de Bruijne
+ 
+               
+    
+  Affiliation:  European Space Agency (ESA), European Space Research and Technology Centre (ESTEC), Keplerlaan 1, 2201AZ, Noordwijk, The Netherlands
+    
+      
+ T. Butterley
+ 
+               
+    
+  Affiliation:  Centre for Advanced Instrumentation, Department of Physics, University of Durham, South Road, Durham DH1 3LE, UK
+    
+      
+ J. M. Carrasco
+ 
+               
+    
+  Affiliation:  Departament de Física Quàntica i Astrofísica, Institut de Ciències del Cosmos (ICCUB), Universitat de Barcelona (IEEC-UB), Martí Franquès 1, 08028 Barcelona, Spain
+    
+      
+ J. Castañeda
+ 
+               
+    
+  Affiliation:  DAPCOM for Institut de Ciències del Cosmos, Universitat de Barcelona (IEEC-UB), Martí i Franquès 1, E-08028 Barcelona, Spain
+    
+     
+ J. S. Clark
+   
+  Affiliation:  School of Physical Sciences, The Open University, Walton Hall, Milton Keynes MK7 67AA, UK
+    
+      
+ G. Clementini
+ 
+               
+    
+  Affiliation:  INAF - Osservatorio di Astrofisica e Scienza dello Spazio di Bologna, via Piero Gobetti 93/3, 40129 Bologna, Italy
+    
+      
+ C. M. Copperwheat
+ 
+               
+    
+  Affiliation:  Astrophysics Research Institute, Liverpool John Moores University, 146 Brownlow Hill, Liverpool L3 5RF, UK
+    
+      
+ M. Cropper
+ 
+               
+    
+  Affiliation:  Mullard Space Science Laboratory, University College London, Holmbury St Mary, Dorking, Surrey RH5 6NT, UK
+    
+      
+ G. Damljanovic
+ 
+               
+    
+  Affiliation:  Astronomical Observatory (street Volgina 7, 11060 Belgrade, Serbia)
+    
+     
+ M. Davidson
+   
+  Affiliation:  Institute for Astronomy, University of Edinburgh, Royal Observatory, Blackford Hill, Edinburgh EH9 3HJ, UK
+    
+     
+ C. J. Davis
+   
+  Affiliation:  National Science Foundation
+    
+     
+ M. Dennefeld
+   
+  Affiliation:  Sorbonne Universités, UPMC Univ Paris 6 et CNRS, UMR 7095, Institut d’Astrophysique de Paris, IAP, F-75014 Paris, France
+    
+      
+ V.S. Dhillon
+ 
+               
+    
+  Affiliation:  Department of Physics and Astronomy, University of Sheffield, Sheffield S3 7RH, UK
+ 
+  Affiliation:  Instituto de Astrofísica de Canarias, E-38205 La Laguna, Tenerife, Spain
+
+    
+     
+ C. Dolding
+   
+  Affiliation:  Mullard Space Science Laboratory, University College London, Holmbury St Mary, Dorking, Surrey RH5 6NT, UK
+    
+      
+ M. Dominik
+ 
+               
+    
+  Affiliation:  SUPA, School of Physics &amp; Astronomy, University of St Andrews, North Haugh, St Andrews, KY16 9SS, UK
+    
+      
+ P. Esquej
+ 
+               
+    
+  Affiliation:  RHEA Group for ESA/ESAC, Camino bajo del Castillo s/n, Urbanización Villafranca del Castillo, Villanueva de la Cañada, 28692 Madrid, Spain
+    
+      
+ L. Eyer
+ 
+               
+    
+  Affiliation:  Department of Astronomy, University of Geneva, Chemin Pegasi 51, 1290 Versoix, Switzerland
+    
+      
+ C. Fabricius
+ 
+               
+    
+  Affiliation:  Departament de Física Quàntica i Astrofísica, Institut de Ciències del Cosmos (ICCUB), Universitat de Barcelona (IEEC-UB), Martí Franquès 1, 08028 Barcelona, Spain
+    
+      
+ M. Fridman
+ 
+               
+    
+  Affiliation:  Center for Astrophysics and Cosmology, University of Nova Gorica, Vipavska 13, 5000 Nova Gorica, Slovenia
+ 
+  Affiliation:  University of Lethbridge
+    
+      
+ D. Froebrich
+ 
+               
+    
+  Affiliation:  Centre for Astrophysics and Planetary Science, School of Physical Sciences, University of Kent, Canterbury CT2 7NH, UK
+    
+     
+ N. Garralda
+   
+  Affiliation:  Departament de Física Quàntica i Astrofísica, Institut de Ciències del Cosmos (ICCUB), Universitat de Barcelona (IEEC-UB), Martí Franquès 1, 08028 Barcelona, Spain
+    
+      
+ A. Gomboc
+ 
+               
+    
+  Affiliation:  Center for Astrophysics and Cosmology, University of Nova Gorica, Vipavska 13, 5000 Nova Gorica, Slovenia
+    
+     
+ J. J. González-Vidal
+   
+  Affiliation:  DAPCOM for Institut de Ciències del Cosmos, Universitat de Barcelona (IEEC-UB), Martí i Franquès 1, E-08028 Barcelona, Spain
+    
+      
+ R. Guerra
+ 
+               
+    
+  Affiliation:  ESA , ESAC, Camino Bajo del Castillo s/n, Urb. Villafranca del Castillo, 28692 Villanueva de la Cañada, Spain
+    
+      
+ N. C. Hambly
+ 
+               
+    
+  Affiliation:  Institute for Astronomy, University of Edinburgh, Royal Observatory, Blackford Hill, Edinburgh EH9 3HJ, UK
+    
+     
+ L. K. Hardy
+   
+  Affiliation:  Department of Physics and Astronomy, University of Sheffield, Sheffield S3 7RH, UK
+    
+      
+ B. Holl
+ 
+               
+    
+  Affiliation:  Department of Astronomy, University of Geneva, Chemin Pegasi 51, 1290 Versoix, Switzerland
+    
+     
+ A. Hourihane
+  
+      
+ J. Japelj
+ 
+               
+    
+  Affiliation:  Anton Pannekoek Institute for Astronomy, University of Amsterdam, Science Park 904, 1098 XH Amsterdam, The Netherlands
+    
+      
+ D. A. Kann
+ 
+               
+    
+  Affiliation:  Instituto de Astrofísica de Andalucía (IAA-CSIC), Glorieta de la Astronomía s/n, 18008 Granada, Spain
+    
+      
+ C. Kiss
+ 
+               
+    
+  Affiliation:  Konkoly Observatory, Research Centre for Astronomy and Earth Sciences, Eötvös Loránd Research Network, Konkoly Thege 15-17, H-1121 Budapest, Hungary
+    
+     
+ C. Knigge
+   
+  Affiliation:  School of Physics and Astronomy, University of Southampton, Southampton, SO17 1BJ, UK
+    
+      
+ U. Kolb
+ 
+               
+    
+  Affiliation:  School of Physical Sciences, The Open University, Walton Hall, Milton Keynes MK7 67AA, UK
+    
+     
+ S. Komossa
+   
+  Affiliation:  Max-Planck-Institut für Radioastronomie, Auf dem Hügel 69, 53111 Bonn, Germany
+    
+      
+ Á. Kóspál
+ 
+               
+    
+  Affiliation:  Konkoly Observatory, Research Centre for Astronomy and Earth Sciences, Eötvös Loránd Research Network, Konkoly Thege 15-17, H-1121 Budapest, Hungary
+ 
+  Affiliation:  ELTE Eötvös Loránd University, Institute of Physics, Pázmány Péter sétány 1/A, 1117 Budapest, Hungary
+ 
+  Affiliation:  Max Planck Institute for Astronomy, Königstuhl 17, 69117 Heidelberg, Germany
+    
+     
+ G. Kovács
+   
+  Affiliation:  DiRAC Institute, Department of Astronomy, University of Washington, Seattle, WA 98195, USA
+    
+     
+ M. Kun
+   
+  Affiliation:  Konkoly Observatory, Research Centre for Astronomy and Earth Sciences, Eötvös Loránd Research Network, Konkoly Thege 15-17, H-1121 Budapest, Hungary
+    
+      
+ G. Leto
+ 
+               
+    
+  Affiliation:  INAF-Osservatorio Astrofisico di Catania, via S. Sofia 78, 95123 Catania, Italia
+    
+      
+ F. Lewis
+ 
+               
+    
+  Affiliation:  Astrophysics Research Institute, Liverpool John Moores University, 146 Brownlow Hill, Liverpool L3 5RF, UK
+ 
+  Affiliation:  Faulkes Telescope Project, School of Physics and Astronomy, Cardiff University, The Parade, Cardiff, CF24 3AA, Wales
+    
+      
+ S. P. Littlefair
+ 
+               
+    
+  Affiliation:  Department of Physics and Astronomy, University of Sheffield, Sheffield S3 7RH, UK
+    
+      
+ A. A. Mahabal
+ 
+               
+    
+  Affiliation:  Division of Physics, Mathematics and Astronomy, California Institute of Technology, Pasadena, CA 91125, USA
+ 
+  Affiliation:  Center for Data Driven Discovery, California Institute of Technology, Pasadena, CA 91125, USA
+    
+      
+ C. G. Mundell
+ 
+               
+    
+  Affiliation:  Department of Physics, University of Bath, Claverton Down, Bath, BA2 7AY
+    
+      
+ Z. Nagy
+ 
+               
+    
+  Affiliation:  Konkoly Observatory, Research Centre for Astronomy and Earth Sciences, Eötvös Loránd Research Network, Konkoly Thege 15-17, H-1121 Budapest, Hungary
+    
+     
+ D. Padeletti
+   
+  Affiliation:  ZARM, Center of Applied Space Technology and Microgravity, Bremen University, Germany
+    
+     
+ L. Palaversa
+   
+  Affiliation:  Department of Astronomy, University of Geneva, Chemin Pegasi 51, 1290 Versoix, Switzerland
+ 
+  Affiliation:  Ruđer Bošković Institute, Bijenička cesta 54, Zagreb, Croatia
+    
+      
+ A. Pigulski
+ 
+               
+    
+  Affiliation:  Instytut Astronomiczny, Uniwersytet Wrocławski, Kopernika 11, 51-622 Wrocław, Poland
+    
+     
+ M. L. Pretorius
+   
+  Affiliation:  South African Astronomical Observatory, PO Box 9, Observatory 7935, South Africa
+    
+     
+ W. van Reeven
+   
+  Affiliation:  ESA , ESAC, Camino Bajo del Castillo s/n, Urb. Villafranca del Castillo, 28692 Villanueva de la Cañada, Spain
+    
+      
+ V. A. R. M. Ribeiro
+ 
+               
+    
+  Affiliation:  Department of Astrophysics/IMAPP, Radboud University, P.O. Box 9010, 6500 GL Nijmegen, The Netherlands
+ 
+  Affiliation:  Instituto de Telecomunicações, Campus Universitário de Santiago, 3810-193 Aveiro, Portugal
+ 
+  Affiliation:  Departamento de Física, Universidade de Aveiro, Campus Universitário de Santiago, 3810-193 Aveiro, Portugal
+    
+     
+ M. Roelens
+   
+  Affiliation:  Department of Astronomy, University of Geneva, Chemin Pegasi 51, 1290 Versoix, Switzerland
+    
+     
+ N. Rowell
+   
+  Affiliation:  Institute for Astronomy, University of Edinburgh, Royal Observatory, Blackford Hill, Edinburgh EH9 3HJ, UK
+    
+     
+ N. Schartel
+   
+  Affiliation:  ESA , ESAC, Camino Bajo del Castillo s/n, Urb. Villafranca del Castillo, 28692 Villanueva de la Cañada, Spain
+    
+      
+ A. Scholz
+ 
+               
+    
+  Affiliation:  SUPA, School of Physics &amp; Astronomy, University of St Andrews, North Haugh, St Andrews, KY16 9SS, UK
+    
+      
+ A. Schwope
+ 
+               
+    
+  Affiliation:  Leibniz-Institut für Astrophysik Potsdam (AIP), An der Sternwarte 16, 14482 Potsdam, Germany
+    
+      
+ B. M. Sipőcz
+ 
+               
+    
+  Affiliation:  DiRAC Institute, Department of Astronomy, University of Washington, Seattle, WA 98195, USA
+    
+     
+ S. J. Smartt
+   
+  Affiliation:  Astrophysics Research Centre, School of Mathematics and Physics, Queen’s University Belfast, Belfast BT7 1NN, UK
+    
+     
+ M. D. Smith
+   
+  Affiliation:  Centre for Astrophysics and Planetary Science, School of Physical Sciences, University of Kent, Canterbury CT2 7NH, UK
+    
+     
+ I. Serraller
+   
+  Affiliation:  Departament de Física Quàntica i Astrofísica, Institut de Ciències del Cosmos (ICCUB), Universitat de Barcelona (IEEC-UB), Martí Franquès 1, 08028 Barcelona, Spain
+    
+      
+ D. Steeghs
+ 
+               
+    
+  Affiliation:  Department of Physics, University of Warwick, Gibbet Hill Road, Coventry CV4 7AL, UK
+    
+      
+ M. Sullivan
+ 
+               
+    
+  Affiliation:  School of Physics and Astronomy, University of Southampton, Southampton, SO17 1BJ, UK
+    
+      
+ L. Szabados
+ 
+               
+    
+  Affiliation:  Konkoly Observatory, Research Centre for Astronomy and Earth Sciences, Eötvös Loránd Research Network, Konkoly Thege 15-17, H-1121 Budapest, Hungary
+    
+      
+ E. Szegedi-Elek
+ 
+               
+    
+  Affiliation:  Konkoly Observatory, Research Centre for Astronomy and Earth Sciences, Eötvös Loránd Research Network, Konkoly Thege 15-17, H-1121 Budapest, Hungary
+    
+      
+ P. Tisserand
+ 
+               
+    
+  Affiliation:  Sorbonne Universités, UPMC Univ Paris 6 et CNRS, UMR 7095, Institut d’Astrophysique de Paris, IAP, F-75014 Paris, France
+    
+      
+ L. Tomasella
+ 
+               
+    
+  Affiliation:  INAF Osservatorio Astronomico di Padova, Vicolo dell’Osservatorio 5, 35122 Padova, Italy
+    
+      
+ S. van Velzen
+ 
+               
+    
+  Affiliation:  Leiden Observatory, Leiden University, PO Box 9513, NL-2300 RA Leiden, the Netherlands
+    
+      
+ P. A Whitelock
+ 
+               
+    
+  Affiliation:  South African Astronomical Observatory, PO Box 9, Observatory 7935, South Africa
+ 
+  Affiliation:  Department of Astronomy, University of Cape Town, 7701 Rondebosch, South Africa
+    
+      
+ R. W. Wilson
+ 
+               
+    
+  Affiliation:  Centre for Advanced Instrumentation, Department of Physics, University of Durham, South Road, Durham DH1 3LE, UK
+    
+      
+ D. R. Young
+ 
+               
+    
+  Affiliation:  Astrophysics Research Centre, School of Mathematics and Physics, Queen’s University Belfast, Belfast BT7 1NN, UK
+    
+   
+  Affiliation:  Institute of Astronomy, Madingley Road, Cambridge, CB3 0HA, UK. 
+ 
+  Email:   sth@ast.cam.ac.uk, dlh@ast.cam.ac.uk 
+     
+ Received March 12, 2021; accepted May 20, 2021 
+
+  
+  Abstract 
+    
+  Context.  Since July 2014, the  Gaia  mission has been engaged in a high-spatial-resolution, time-resolved, precise, accurate astrometric, and photometric survey of the entire sky. 
+    
+  Aims.  We present the  Gaia  Science Alerts project, which has been in operation since 1 June 2016. We describe the system which has been developed to enable the discovery and publication of transient photometric events as seen by  Gaia . 
+    
+  Methods.  We outline the data handling, timings, and performances, and we describe the transient detection algorithms and filtering procedures needed to manage the high false alarm rate. We identify two classes of events: (1) sources which are new to  Gaia and (2)  Gaia  sources which have undergone a significant brightening or fading. Validation of the  Gaia  transit astrometry and photometry was performed, followed by testing of the source environment to minimise contamination from Solar System objects, bright stars, and fainter near-neighbours. 
+    
+  Results.  We show that the  Gaia  Science Alerts project suffers from very low contamination, that is there are very few false-positives. We find that the external completeness for supernovae,      C  E   =  0.46   C_{E}=0.46   , is dominated by the  Gaia  scanning law and the requirement of detections from both fields-of-view. Where we have two or more scans the internal completeness is      C  I   =  0.79   C_{I}=0.79    at 3 arcsec or larger from the centres of galaxies, but it drops closer in, especially within 1 arcsec. 
+    
+  Conclusions.  The per-transit photometry for  Gaia  transients is precise to 1 per cent at     G  =  13   G=13   , and 3 per cent at     G  =  19   G=19   . The per-transit astrometry is accurate to 55 milliarcseconds when compared to  Gaia  DR2. The  Gaia  Science Alerts project is one of the most homogeneous and productive transient surveys in operation, and it is the only survey which covers the whole sky at high spatial resolution (subarcsecond), including the Galactic plane and bulge. 
+  
+ 
+ 
+ Key Words.  Astronomical instrumentation, methods and techniques – Surveys – supernovae: general – quasars: general – Stars: variables: general 
+ 
+ 
+  1  Introduction 
+
+ 
+ On 19 December 2013, the European Space Agency (ESA) launched its  Gaia  satellite, which was the start of an ambitious project to measure the parallaxes of a billion stars in the Milky Way.  Gaia  started scientific operations in July 2014 and completed the 5-year nominal mission on 16 July 2019, but the spacecraft is in good health and the data collection and processing is still ongoing as an extended mission phase. Although the final data release of the nominal mission is still to come (DR4, the extended mission will be released as DR5), the survey has already had a transformational impact on a broad range of fields, including white dwarfs  ( Gentile Fusillo et al., 2019 ) , hypervelocity stars  ( Boubert et al., 2018 ) , cosmological gravitational lensing  ( Lemon et al., 2019 ) , and the merger history of the Galaxy  ( Belokurov et al., 2018 ) . 
+ 
+ 
+ In order to make the astrometric measurements,  Gaia  scans the full sky repeatedly. The exact number of observations and observing cadence of a given source depends on its location on sky, but each source will be observed    ∼  \sim   140 times over the lifetime of the survey  ( Boubert et al., 2020 , see e.g.) . Typically a pair of observations, separated by 106.5 minutes, is followed by another pair of observations two to four weeks later. Each observation consists of a 50-second long white-light (   G  G   -band) lightcurve, sampled every 5 s, which can also be used for variability detection on very short timescales  ( Wevers et al., 2018 ;  Roelens et al., 2017 ;  Roelens et al., 2018 ) . Hence  Gaia  samples the sky on a range of timescales, allowing us to search these time series observations for transient variables. The detected transients are published as a public alerts stream, known as  Gaia  Science Alerts (hereafter  GSA ). Throughout the lifetime of the survey so far,  GSA  has undergone several changes, in particular as more data became available, making it possible to introduce more reliable and efficient detection algorithms. This paper focuses on the current operational state, but it includes the details of important changes throughout the development. 
+ 
+ 
+  GSA  has been designed to produce notifications for transient phenomena, that is to say any event which would benefit from a timely reaction, and thus to avoid a potential science loss.  GSA  is an added-value science product to the main astrometric goals of the satellite mission; the survey is not optimised for transient detection or completeness of transient populations. Nevertheless,  Gaia  has numerous advantages compared to ground-based transient surveys. Its space-based location means that biases due to weather or variable seeing are eliminated. It also benefits from a high dynamic range, high spatial resolution (      ∼  0.1   \sim 0.1   ″), high photometric precision (1% at     G  =  13   G=13   ; 3% at     G  =  19   G=19   ), and all-sky coverage, including the Galactic plane which most ground-based surveys avoid because of crowding. Each observation also includes a low resolution (    R  ∼  100   R\sim 100   ) ‘blue photometer/red photometer’ (BP/RP) slitless spectrum, which provides colour information at every epoch. A comparison between  GSA  and a number of other existing and planned transient surveys is presented in Table   1  . 
+ 
+ 
+ Up to 31 December 2019, 10765 alerts have been published, covering the full sky (Figure   1  ). The alert detection is ongoing and currently alerts are published at a rate of 12 per day (see Section   3  ). We note that pulsating stars, regular variables, and eclipsing binary stars are excluded from this alert stream, as far as possible, as such variables are processed and published separately by the  Gaia  collaboration  ( Gaia Collaboration et al., 2019 , e.g.) . 
+ 
+ 
+ 
+ 
+ 
+ Survey 
+     Ω  fov   \Omega_{\rm fov}    
+ Platescale 
+ m lim  
+     Ω  ˙   \dot{\Omega}     
+ 
+ 
+ 
+  
+ (deg 2 ) 
+ (arcsec) 
+  
+ (deg 2  hr  -1  )  
+ 
+ Gaia (2 FOVs) 
+ 0.9 
+ 0.06   ×  \times   0.18 
+ 20.7 
+ 81.4  
+ 
+ ASAS-SN 
+ 73.0 
+ 7.8 
+ 17 
+ 1294  
+ 
+ ATLAS 
+ 60.0 
+ 1.9 
+ 20.0 
+ 5684  
+ 
+ CRTS-2 
+ 19.0 
+ 1.5 
+ 19.5 
+ 1628  
+ 
+ PS1 
+ 7.0 
+ 0.3 
+ 21.8 
+ 630  
+ 
+ ZTF 
+ 47 
+ 1.0 
+ 20.4 
+ 3760  
+ 
+ LSST 
+ 9.6 
+ 0.2 
+ 24.7 
+ 842  
+ 
+ 
+  Table 1:  Comparison between  Gaia  and other existing or planned transient surveys (  Bellm 2016  ). For each survey we list the instantaneous field-of-view (    Ω   f  ​  o  ​  v    \Omega_{fov}   ;  Gaia  has two fields-of-view), the size of the pixels, the limiting magnitude, and the areal survey rate (    Ω  ˙   \dot{\Omega}   ). We note that  Gaia  and ASAS-SN are the only surveys which cover the whole sky. We further note that all the other transient surveys employ difference-imaging techniques to identify transients, while  GSA  is a purely catalogue driven survey (see discussion in Section   2.7  ). 
+ 
+  
+  Figure 1:  Alerts detected by  Gaia  up to the end of 2019, plotted in Galactic coordinates. Alerts with unknown identifications are shown in grey, and spectroscopically confirmed alerts are highlighted in colour. The category ‘other’ includes microlensing events, galactic novae and X-ray binaries.
+ 
+ 
+ 
+ Approximately 25 per cent of the  Gaia   alerts have been classified (Section   3  ), including previously known objects. The majority of classifications are from ground-based spectroscopic observations, with a small sample classified mainly through photometry (e.g. microlensing event classification includes a model fit to the lightcurves). The alert stream is currently available in its entirety to the public ( http://gsaweb.ast.cam.ac.uk/alerts ), so that alerts can be followed up on by anyone interested. Currently, the majority of spectroscopically identified alerts are supernovae due to large-scale supernova follow-up by, for example, PESSTO  ( Smartt et al., 2015 , Public ESO Spectroscopic Survey of Transient Objects;) , NUTS (Nordic Optical Telescope Unbiased Transient Survey), and the Zwicky Transient Facility  ( Bellm et al., 2019 , ZTF;) . Among the large number of Type-I and Type-II supernovae observed so far,  Gaia   also discovered a number of unusual supernovae, such as the extremely UV-bright super-luminous supernova (SLSN) Gaia16apd  ( Kangas et al., 2016 ;  Nicholl et al., 2017 ) , Gaia17biu, which is a hydrogen-poor SLSN and by a factor of almost 3, the nearest SLSN known to date  ( Xiang et al., 2017 ;  Dong et al., 2017 ;  Bose et al., 2018 ) , and Gaia16bvd, the first example of a pair-instability supernova  ( Gomez et al., 2019 ) .  GSA  is currently the second-largest contributor of transients to the IAU Transient Name Server  1    1 
+             1 
+            
+            
+            
+          TNS; the official IAU mechanism for reporting new astronomical transients,  https://www.wis-tns.org/    . 
+ 
+ 
+ Other highlights so far include the discovery of the first fully-eclipsing AM CVn binary Gaia14aae  ( Rixon et al., 2014 ;  Campbell et al., 2015 ) , the fifth alert that was published by  GSA . The outburst that led to this discovery is the only outburst of this object that has been observed so far. Subsequent follow-up observations have resulted in high-precision measurements of the binary parameters that had not been possible for this class of object before  ( Green et al., 2018 ) . 
+ 
+ 
+ The high photometric and astrometric precision (   ∼  \sim   50 milli-arcseconds per transit) also makes  Gaia   sensitive to gravitational microlensing events, and several microlensing candidates have already been alerted on. Microlensing events occur when a star crosses our line of sight towards a distant background star and is observed as a temporary magnification of the background starlight. In 2016  Gaia   detected the first binary microlensing event in the Galactic disc, Gaia16aye. The  Gaia   data, along with subsequent time series follow-up observations, afforded a full solution of the binary parameters, showing that this is a K giant doubly lensed by a main sequence binary  ( Wyrzykowski et al., 2020 ) . The observations illustrate the potential for measuring the mass function of dark objects through microlensing. 
+ 
+ 
+ A unique feature of  GSA  is that it is also able to alert on sources that fade significantly. In this way, many new Young Stellar Objects (YSOs) and other ‘dipping’ sources, such as VY Scl stars, have been discovered or alerted on. Gaia17aeq is shown as an example in Figure   2  . This is an EXor variable — a YSO with a large proto-stellar accretion disc, characterised by large amplitude eruptive variability. It was originally discovered in outburst by the ASAS-SN survey as ASASSN-13db. A second, long-lasting outburst was underway when  Gaia ’s nominal observations started
+ ( Sicilia-Aguilar et al., 2017 , see)  and  GSA  detected the accretion state change when it started to fade again towards quiescence (star symbol in Fig.   2  ). The time-series BP/RP spectra clearly illustrate the dramatic colour and spectral changes that accompany the flux variation in accretion events like these. ASASSN-13db/Gaia17aeq is the lowest mass star known to show outbursts like these  ( Holoien et al., 2014 ) .   Kashi et al. (2019)   suggested that ASASSN-13db/Gaia17aeq may also be a luminous red nova, with the long-lasting outburst resulting from the disruption of the inner accretion disc or the accretion of a planet, but   Cieza et al. (2018)   confirmed its nature as an EXor variable, using ALMA observations of its dust disc. Several other YSO outbursts have been discovered as a result of the flaring activity observed by  Gaia   (e.g. Gaia18dvy –   Szegedi-Elek et al. 2020  , Gaia18dvz –   Hodapp et al. 2019   and Gaia19ajj –   Hillenbrand et al. 2019  ). A detailed study of Gaia17bpi  ( Hillenbrand et al., 2018 )  showed that this FU Ori-type outburst started in the mid-infrared, appearing at optical wavelengths approximately 1.5 year later. This is the first of these outbursts to be detected at both parts of the spectrum and it serves as direct tests of accretion disc models in these large discs. 
+ 
+ 
+ Finally,  Gaia   is making contributions to the growing field of transients occurring in the very centres of galaxies (in spite of incompleteness in these regions, see   Kostrzewa-Rutkowska et al. (2018)   and Section   4.2  ). One such event – Gaia16aax – has been detected in a galaxy hosting a known QSO where the centre brightened by about 1 mag over 1 year, before fading back to its pre-outburst state over more than two years. Both the photometric and spectroscopic variability show a dramatic change. The outburst of Gaia16aax can be explained by a change in the accretion flow onto the central black hole or could have been caused by a tidal disruption event  ( Cannizzaro et al., 2020 ) . 
+ 
+   
+  Figure 2:  Lightcurve (upper panel) and spectral variation (lower panel) of ASASSN-13db/Gaia17aeq. The points in the lightcurve for which the BP (lower left) and RP (lower right) spectra are shown are indicated with filled symbols in the same colour. The  Gaia   alert was issued when the target faded, at the point indicated by the star symbol.
+  
+ 
+ 
+ In this paper we describe the operational state of the  Gaia   Science Alerts survey. Section   2   gives a full technical description of the data flow including the ingestion of the main data, the alert detectors, filtering methods, eyeballing and publication. The main results are described in Section   3  , which includes a summary of the  GSA  event rate, the photometric and astrometric precision of the candidates, and their main properties. The purity and completeness of the survey is discussed in Section   4   and we summarise in Section   5  . We also include appendices with additional information on the cyclic processing of  Gaia  data and subsequent catalogue changes (Appendix   A  ), the photometric calibration of  GSA  (Appendix   B  ), details of the computing cluster (Appendix   C  ), and a complete list of abbreviations used in this paper (Appendix   D  ). 
+ 
+ 
+ Throughout the paper, where we have performed analysis of the  GSA  detection rates (and contamination rates), or considered the performance of the photometry or astrometry, we have set a fixed range of observational dates, encompassed in a fixed set of Initial Data Treatment (IDT,   Fabricius et al. 2016  ) runs. These runs and dates are: run 1046 (earliest data point: 2016-07-11 04:45:53) to run 4724 (latest data point: 2019-12-30 09:35:49). The starting point was set as the point in time when the largest part of our system had stabilised. 
+ 
+ 
+ 
+  2  Data flow: From observation to alert 
+
+ 
+  Gaia  is at heart a time-domain experiment, measuring exquisitely precise astrometry and photometry with a well-defined observational depth and cadence. However, the daily processing of  GSA  cannot accumulate, and iteratively calibrate, data in the same way that is used for the main  Gaia  data releases. In this section we discuss how  GSA  proceeds from the on-board measurements taken by the  Gaia  spacecraft to the eventual publication of transient astronomical phenomena. We pay attention to how we curate the large data flow, apply simple calibrations, and filter out spurious detections, resulting in a viable and scientifically useful stream of transient events. An overview of the principal steps is described here (see also Figure   3  ). Firstly, sources are detected and observed by  Gaia  as the spacecraft rotation and precession brings them through the fields of view (FOV, Section   2.1  ). Next, observations are downlinked and forwarded via the Mission Operations Centre (MOC) to ESA’s Science Operations Centre (SOC) for processing (Section   2.2  ). SOC collates the telemetry from  Gaia  and performs the Initial Data Treatment (IDT), extracting positions and fluxes of the sources from the pixel data. The results are copied to the various data-processing centres of the Data Processing and Analysis Consortium (DPAC,   Mignard et al. 2008  ), including the one at Institute of Astronomy Cambridge (known as DPCI) where alerts processing takes place (Section   2.3  ).  GSA  processes the data of the current IDT run  2    2 
+             2 
+            
+            
+            
+          Processing requires having all of the IDT output relating to a given source, but IDT’s output is not organised cleanly by source, because to do so would be expensive and inefficient. In practice, the alerts pipeline runs once per IDT run (typically one day of observation) and cannot begin until the last output for that run arrives at DPCI.   , filtering the observations by quality, applying an on-the-fly photometric calibration, detecting transient features in the lightcurves, and flagging events suspected to arise from specific instrumental effects, as well as transients of astrophysical sources that are not worthy of alerts (e.g. known periodic variable stars and Solar System objects). This stage produces a list of candidate alerts (see Section   2.4   and after for details). All data are handled by the  GSA  PostgreSQL database which make use of the Quad Tree Cube (Q3C) software  ( Koposov &amp; Bartunov, 2006 ) . Further filtering removes the alert candidates that are probably due to interference effects from neighbouring sources (Section   2.7  ). Human inspection (i.e. eyeballing) identifies those candidates suitable for publication (Section   2.8  ). Finally, the chosen alerts are published immediately to the World Wide Web via the Alerts Website, TNS entries and VOEvents (see Section   2.9  ). 
+ 
+   
+  Figure 3:  Schematic of the data flow and processing performed by the  GSA  project. Unfilled boxes indicate data, blue boxes (dark grey) show processes.  Wet Neural Network  refers to the eyeballing, voting and commenting process performed by humans. 
+ 
+ 
+ Each alert is published with a timestamp corresponding to the observation time by  Gaia  (in barycentric coordinate time, TCB) as well as the time of publication of the alert (in Coordinated Universal Time, UTC). The latency between the two timestamps is the sum of: (1) the time from observation until downlink of the data to MOC (commonly less than 12 hours, but significantly more in exceptional cases), (2) processing time at MOC and SOC, mainly in IDT (typically around 10 hours), (3) time for automatic processing at DPCI (typically from 3–6 hours, but rising to    ∼  \sim   24 hours for scans that run tangentially along the Galactic plane), and (4) time for human evaluation at DPCI (see Section   2.8  ). 
+ 
+ 
+ Alerts, therefore, typically appear between 24 and 96 hours after the triggering observations (median delay is 2.8 days, see Figure   4  ). There is also a long tail, which corresponds to the delay between detection in two different FOVs (up to 40 days), discussed in Section   2.6.1  . 
+ 
+   
+  Figure 4:  Histogram of the delay (in days) between the  Gaia  observation and the publication of an alert. The long tail is the result of allowing the two FOVs that we require the alert to be seen in, to be separated by up to 40 days. 12 per cent of the alerts have a publication delay longer than 10 days. The median delay is 2.8 days and is indicated by a dashed vertical line.
+ 
+ 
+ 
+  2.1  Observations and data types used in alerts processing 
+
+ 
+  Gaia  is a drift-scan survey with two telescopes whose FOVs are separated by 106.5 degrees. The closely controlled rotation of the spacecraft scans the two FOVs, which are both pointed perpendicular to the spin axis, across the sky once every six hours. Precession of the spin axis, and the satellite’s orbit around the Sun, varies the part of the sky observed on each rotation. 
+ 
+ 
+ Each pass of a source across a FOV is termed a ‘transit’, and this is the fundamental unit of observation. In a transit, a source crosses first the sky mapper (SM) CCD, then nine CCDs (except row 4 which has eight CCDs) of the astrometric field (AF), then the CCDs of the blue and red photometers (BP and RP) where the light is dispersed by prisms to obtain low-resolution spectra, then finally the grid of the Radial Velocity Spectrometer (RVS). The SM and AF measurements are in white light  ( Evans et al., 2018 , covering 330-1050nm, ) . 
+ 
+ 
+ The on-board algorithms responsible for the detection, selection and confirmation of sources are described in   de Bruijne et al. (2015)   and   Gaia Collaboration et al. (2016)  . The magnitude limit for retaining an observation is     G  =  20.7   G=20.7   . 
+ 
+ 
+ In alerts processing, use is made of the following IDT data: (1) fluxes measured on each AF CCD; (2) positions of the source on each AF CCD along and across the scan direction, extracted by means of a PSF/LSF fitting (Point/Line Spread Function,   Fabricius et al. 2016  ); (3) the calculated RA, Dec; (4) integrated fluxes for the transit in BP and RP, plus the colour derived from their combination; (5) individual pixels of the BP and RP measurements; (6) matching of transits to sources in the working catalogue; (7) status flags describing the reliability of the IDT results. 
+ 
+ 
+ Alerts processing does not use the SM data, the raw pixel values from the AF CCDs, or the RVS data (although RVS data were reported for a small number of alerts, for a limited time, see Section   2.9  ). 
+ 
+ 
+ 
+  2.2  Downlinking of data 
+
+ 
+ Typically, data from the  Gaia  spacecraft can be transmitted to three ground-stations (operated by ESA) at Malargüe (Argentina), Cebreros (Spain), and New Norcia (Australia). More recently, NASA Deep Space Network stations have also been used during some of the recent Galactic plane scans. The actual contact time is adjusted to match the predicted downlink data volume for the day, typically    ∼  {\sim}   8–10 h, covered by one of the three antennae (two are used if the data rate is very high). 
+ 
+ 
+ It is worth noting that the typical amount of (compressed) science data downlinked to the ground is some 40 gigabytes per day. Small onboard data losses (photometry and astrometry) can be caused by shortages of ground-station contact periods (e.g. in times when  Gaia  scans along the Galactic plane), amounting to zero for bright objects (    G  &lt;  16   G&lt;16    mag), a few per cent for     G  =   16  −  20    G=16-20    mag, around 10 per cent for     G  =   20  −  20.5    G=20-20.5    mag, and    ∼  \sim   25 per cent for fainter objects (see   Gaia Collaboration et al. 2016   for details). 
+ 
+ 
+ The MOC, located at the European Space Operations Centre (ESOC) in Darmstadt buffers the data packets and forwards them to the SOC near Madrid. SOC marshals the data into the standard formats of DPAC, and runs IDT. 
+ 
+ 
+ 
+  2.3  Initial data treatment 
+
+ 
+ The main role of IDT is to generate self-contained raw data records, extract the fluxes and centroids for SM, AF and BP/RP CCDs, and to match transits to catalogue sources  ( Fabricius et al., 2016 ) . These processes are done in a time-constrained computer system where fully consistent processing is foregone in favour of prompt delivery to other data processing centres; both are subject to data artefacts that can cause false alerts. IDT breaks its operations into runs, where a typical run contains roughly one mission day of data. 
+ 
+ 
+ IDT reconstructs the spacecraft attitude to enable generation of the first on-ground attitude (OGA1), and thus the computation of source positions in sky coordinates (RA, Dec), to a required accuracy of    ≤  \leq   100 milliarcseconds (  Fabricius et al. 2016  , but see Section   3.4   for a discussion of the  GSA  astrometric precision which we find to be       ∼  55   {\sim}55    milliarcseconds). These reasonably accurate coordinates are used in the cross-match between the transits in the current IDT run and the  Gaia  working catalogue of the current data reduction cycle  3    3 
+               3 
+              
+              
+              
+             Gaia  Data Release 3 (DR3) is based on Cycle 03 processing, while the  Gaia  alerts included in DR3 are based on the Cycle 01 and Cycle 02 IDT working catalogues   . 
+ 
+ 
+  2.3.1  IDT new sources 
+
+ 
+ A transit which can be associated with an IDT working catalogue source is assigned the appropriate sourceId (defined in   Bastian 2013  ), while one that cannot, triggers the generation of a new sourceId  (which is added into this catalogue). 
+ 
+ 
+ The magnitude limit for detection of a source by  Gaia  is     G  =  20.7   G=20.7   . Some 15–20 per cent of all  Gaia  detections are spurious detections on board (  Fabricius et al. 2016  ), and    ∼  \sim   80 per cent of these cases are flagged in IDT. The most common causes of spurious detection include: diffraction spikes, bright sources from the other FOV, major planets (especially Venus), diffuse objects, duplicated detections, cosmic rays and hot CCD columns (see   Fabricius et al. 2016   for a detailed description of the causes and mitigation strategies). Occasionally, large numbers of new sources can be generated when the OGA1 attitude solution for the spacecraft suffers an excursion. This can arise when the spacecraft suffers disturbances from external micro-meteoroid hits. Later processing, and in particular the Astrometric Global Iterative Solution (AGIS,   Lindegren et al. 2016  ) do a much better job of modelling these excursions, but these are beyond the timescale constraints of the IDT and  GSA  systems. Rarely,  Gaia  also detects very large numbers of prompt particle events, associated with Solar coronal mass ejections. The largest such event occurred on 10 September 2017  4    4 
+                 4 
+                
+                
+                
+              https://blogs.esa.int/rocketscience/2017/11/03/unexpected-view-from-gaia-the-galactic-surveyor/   , which resulted in our system flagging spacecraft revolutions 5651.4 to 5659 as bad. 
+ 
+ 
+ At the beginning of operations, the working catalogue was the Input  Gaia  Source List (IGSL,   Smart &amp; Nicastro 2014  ), and the maximum radius for cross-match was set to 2.0 arcseconds. During this first phase, large numbers (up to millions) of new sources were generated in each IDT run, due to incompletenesses and inaccuracies in the IGSL, as well as from spurious detections. Over time, as the working catalogue has been improved, this cross-match radius has been reduced to 1.0 arcsecond. The number of new sources arising via this channel has been significantly reduced. 
+ 
+ 
+ 
+  2.3.2  Cyclical processing and catalogue update 
+
+ 
+ IDT is a daily process using a working catalogue which is updated as new detections arise. The primary data-releases of  Gaia  are derived from cyclical reprocessing of the whole data set, in which a new catalogue is formed from consideration of all observations. When IDT replaces its working catalogue with the new, cyclical catalogue,  GSA  experiences disruption. This can lead to gaps in the alert lightcurves, or to lightcurves being the union of observations of several sources in the new catalogue. See Appendix   A   for details. 
+ 
+ 
+ 
+ 
+  2.4   GSA  lightcurve processing 
+
+ 
+ The data in an IDT run represent new observations of sources (identified by their sourceId) in the  Gaia  working catalogue, and observations of new sources.  GSA  processing starts with the building of lightcurves for all these sources. A full lightcurve is the union of all observations assigned to that sourceId by IDT over all runs, with photometric calibration applied on-the-fly, and precise to 3 per cent at     G  =  19   G=19    (see Appendix   B  ). A typical run contains on average 60 million observations (transits) arising from some 37 million sources, but the amount of data in each run varies widely according to the current direction of  Gaia ’s scanning across the Galactic disc (see Figure   5  ). 
+ 
+  
+  Figure 5:  Histograms showing the time evolution of four quantities (all are totals per-IDT run): (1) numbers of transits processed by AlertPipe (in grey), (2) numbers of automated alert detections from AlertPipe (in blue), (3) numbers of alerts presented to eyeballers after additional (mostly environmental) filtering (in red), (4) numbers of alerts published from each run (in black). A 7-day running median filter has been applied to all totals. Note that no records of eyeballing statistics were preserved for the first months of 2016. 
+ 
+ 
+ With the lightcurves formed,  GSA  processing proceeds to the evaluation of each source that has received new data in the current run. The principal steps for each lightcurve are: (1) Filtering to remove untrusted transits from the lightcurve (Section   2.5  ); (2) Detection of transients, using four different algorithms (see Section   2.6  ); (3) Automated classification of transients to flag possible artefacts from instrumental effects and astrophysical transients not suitable for an alert. These can include excursions in the spacecraft attitude from nominal pointing, proximity to minor planets, or already classified long period variable stars (from DR2   Gaia Collaboration et al. 2019  , see also Section   2.7  ). 
+ 
+ 
+ This gives a list of alert candidates for the run. A typical run produces a few thousand candidates (see Figure   5  ). Over the duration of the mission, the number of candidates detected by  GSA  processing has decreased, while the number of published candidates has increased, demonstrating a trend of increased efficiency. 
+ 
+ 
+ 
+  2.5  Filtering of bad transits 
+
+ 
+ An observed transit may be eliminated from a lightcurve for a number of reasons. For example, the details (flux, position) of the transit may be flagged by IDT as improperly extracted from the pixel data. Alternatively, the transit may have been observed when  Gaia  was not in a stable state, as when the mirrors were being heated to remove condensates. Sometimes, the readout parameters may be inconsistent with the magnitude of the source  5    5 
+               5 
+              
+              
+              
+             Gaia  may observe multiple sources simultaneously on the same TDI (time-delayed integration) line (  de Bruijne et al. 2015  ). The readout parameters are set to suit the brightest of such sources, and this may compromise observations of the fainter sources.   . Another example occurs when the scatter in the distribution of fluxes obtained from the individual CCDs is significantly higher than expected from photon statistics. This is evidence of interference from sources in the opposite FOV. 
+ 
+ 
+ Where a transit is filtered, its flux is not used in detecting transients. If an alert is published for that source, the transit appears in the published lightcurve with no stated magnitude. 
+ 
+ 
+ 
+  2.6  Alert detection algorithms 
+
+ 
+ Transients are detected in the lightcurves formed from the white light    G  G   -band fluxes measured by the AF CCDs. Four detection algorithms are applied to detect different kinds of events. 
+ 
+ 
+  2.6.1  New source detector 
+
+ 
+ This reacts to sources that brighten from below  Gaia ’s detection threshold. A source not previously seen and rising to     G  &lt;  19   G&lt;19    is considered as an alert candidate. 
+ 
+ 
+ To defeat the many sources of systematic noise, some other criteria must be met for the detector to report a candidate. The source must be seen in both FOVs; many effects result in a spurious detection in only one FOV (see e.g.   Wevers et al. 2018   and   Kostrzewa-Rutkowska et al. 2020   for more detailed discussions). The location of the source must have passed through  Gaia ’s FOV at least 10 times previously without detection (calculated using HEALpix with a resolution of    ∼  \sim   40 arcseconds). Due to instrumental and resource limits, not all transits of all sources are recorded, with fainter sources (in crowded regions in particular) more likely to be lost before transmission to Earth. 
+ 
+ 
+ Observations of a newly-visible source may be split between IDT runs, and this would cause the detector to miss them if no single run contains detections in both FOVs. To avoid this, the detector aggregates all observations of the source in the current IDT-run and in all previous runs. Any transits in the current run and in the preceding 40 days are potentially from a new source. Any older transits are taken to indicate a previously known source and the NewSource detector is not triggered. 
+ 
+ 
+ Requiring detection in both FOVs improves the cleanliness of the alert stream at the expense of completeness. An alternative approach  ( Kostrzewa-Rutkowska et al., 2020 )  would be to alert on each detection of a previously unknown source: one alert per FOV transit. This would be suited to finding brief, faint transients such as possible optical counterparts of gravitational wave events, but at the expense of increased contamination. Work on implementing this detector is ongoing. 
+ 
+ 
+ 
+  2.6.2  Old source delta-magnitude detector 
+
+ 
+ This detects gross changes in the brightness of sources already in the IDT working catalogue. It reacts to the more extreme events (e.g. cataclysmic variables) but can also detect supernovae that are not resolved spatially from the nuclei of their host galaxies (where the galaxy is in the  Gaia  catalogue, otherwise this would be a NewSource alert). 
+ 
+ 
+ Measurements in the lightcurve obtained within 40 days of the most recent measurement are analysed for transient behaviour, while the mean and standard deviation of older measurements are taken as a historic baseline for comparison. To become an alert candidate, the lightcurve must have at least two transits that differ from the historic mean by at least one magnitude and by three times the standard deviation of the baseline. 
+ 
+ 
+ The scatter of measured positions on the sky is used to rule out cases where transits of two separate (barely-resolved) sources have been mixed. To survive as an alert candidate, the source must have a standard deviation in position of less than 0.1 arcseconds. This may have a negative impact on transients arising in marginally resolved sources such as galaxies. 
+ 
+ 
+ 
+  2.6.3  Old source mean-rms detector 
+
+ 
+ This detector is similar to the old source delta-magnitude detector, above, but detects smaller changes in the quieter lightcurves. The minimum change in brightness is reduced to 0.15 magnitudes, but the deviating transits must change by at least six times the standard deviation of the baseline flux. 
+ 
+ 
+ 
+  2.6.4  Skewness/Von Neumann detector 
+
+ 
+ This detector, hereafter called OldSourceSkewVonN, exploits the available source history to search for slower photometric variability. It was designed to cover a parameter space that is complementary to the other detectors. It is based on slicing a parameter space consisting of the third moment of the distribution of magnitudes (the skewness) and the von Neumann statistic    η  \eta   . The latter is defined as the ratio of the mean square successive difference to the variance  ( von Neumann, 1941 )  : 
+ 
+ 
+ 
+
+  
+  
+      η  =    δ  2    s  2    =     1   n  −  1    ​    ∑   j  =  1    n  −  1      (    m   j  +  1    −   m  j    )   2      s  2     ,   \eta=\frac{\delta^{2}}{s^{2}}=\frac{\frac{1}{n-1}\sum\limits_{j=1}^{n-1}{(m_{j+1}-m_{j})^{2}}}{s^{2}},    
+  
+  (1)    
+ 
+ 
+ 
+ where    n  n    is the number of datapoints in each lightcurve,    s  s    is the standard deviation of the lightcurve, and     m  j   m_{j}    are measured magnitudes in the    G  G   -band.
+A strong positive serial correlation between datapoints leads to a low von Neumann statistic, which signifies smooth variability, as opposed to single outliers or non-variable lightcurves which result in large    η  \eta    values (see e.g.   Wevers et al. 2018  ,   Kostrzewa-Rutkowska et al. 2018   for an application to  Gaia  data). The skewness metric can be used to remove stochastic / periodic variability. 
+ 
+ 
+ One advantage of the OldSourceSkewVonN detector is that it is well suited to finding relatively low amplitude events with high fidelity, such as microlensing events, variable AGN, and YSOs. The need for a sustained upward/downward trend in the lightcurve makes this detector robust against artefacts and outliers. The downsides are that (i) it requires sufficient history – it was only brought into operation in May 2019 – and (ii) several outlying data points are required before detection can be triggered, thus there is a delay between the start of the event and its detection. 
+ 
+ 
+ 
+ 
+  2.7  Spurious alerts 
+
+ 
+ To all intents and purposes,  GSA  is a catalogue-driven transient survey, because two-dimensional AF pixel data are not available for the vast majority of sources. The strength of many of the extant ground-based transient surveys, including ZTF  ( Bellm et al., 2019 ) , ASAS-SN  ( Shappee et al., 2014 )  and PanSTARRS  ( Chambers et al., 2016 ) , is that they employ difference-imaging techniques, thus the operators and users can ultimately inspect the images, and decide on the veracity of each event. For  GSA  this lack of an image, and constraints on the release of  Gaia  data ahead of formal data releases, pushes us to deliver a high-purity alert stream, whereby a high degree of candidate vetting and rejection is performed in house. 
+ 
+ 
+ Some statistics for the processing of  GSA  are shown in Figure   5  . Each run of AlertPipe handles on average 60 million transits for 37 million sources (maximum values can reach in excess of 300 million transits for 200 million sources). The vast majority of these measurements are not unusual, or are easily identifiable as spurious (e.g. big dippers, attitude excursions etc, see below), leading to a median raw detection rate of       ∼  1000   {\sim}1000    alerts per run, thus about 30 per million sources show anomalous flux behaviour. More detailed filtering, particularly exploring the environment of the candidates (see Section   2.7.1  ) leads to a reduction in the median number of candidate alerts by a further factor of       ∼  50   {\sim}50   . Thus about 20 candidates per run survive to the phase of human eyeballing, and about half of these are published. 
+ 
+ 
+ Not everything which is found by the detectors is something we wish to alert on and publish. There are many types of false positives, some of which are the real behaviour of real sources (such as periodic variables and asteroids), some of which are spurious behaviour of real sources (such as an increase in flux due to a bright star or planet lying nearby in the along-scan (AL) or across-scan (AC) direction from the source), and some are completely spurious sources (such as apparent new sources reported during attitude excursions, which are in effect the misplaced detections of old sources). Here we describe the mitigations we have put in place for some of the leading causes of false positive alerts. It is worth noting that there has been significant evolution in the rates of the differing types of false positives throughout the  Gaia  mission. These have arisen from (i) changes to the on-board  Gaia  detection parameters, (ii) improved mitigations in IDT, combined with updates to the working catalogue, (iii) evolution in our own understanding of the data and identification of spurious events. As an example, in the first half of operations during 2016, we employed a source-density map of the sky to reject all transients found in the most crowded regions (the density map was constructed from the  GSA  database). Once more thorough environmental filters were developed and tested, the use of the density map was discontinued (i.e. by June 2016). 
+ 
+ 
+ In the following sections we detail the most common types of false positive, which are either trapped and rejected in AlertPipe, or in two cases, flagged for inspection by the eyeball team. The most common types of automatically rejected alerts are summarised in Figure   6  . The two classes of candidate false alert that require a human decision are (i) Solar System objects (SSO), and (ii) variable star in  Gaia  DR2 (Section   2.7.6  ). The first case is very rare, and almost always is unrelated to the alert (e.g. a faint SSO is reasonably close to a bright CV candidate). For the second case, the human almost always follows the flag, however due to occasional misclassifications in the variable catalogue, we do not automatically reject candidate alerts that are cross-matched to classified variable stars in Gaia DR2. 
+ 
+  
+  Figure 6:  Most common classes of spurious alert that are rejected automatically by the  GSA  system (Section   2.7  ).  Environ:  alert rejected after assessment of near neighbour(s) within 10 arcsec,  BigDipper:  alerting transit is in wing of bright star, which leads to a fainter measurement being associated with the star (i.e. the window is effectively misplaced, Section   2.7.2  ),  Planet/B*:   alert likely caused by influence of bright star or planet in vicinity,  AmpCol:  likely Mira-like variable on the basis of historic flux-scatter and extreme red colour,  FalseNew:  source was new to the  GSA  database, but not new to IDT. This could be due to missing or late arriving data for an IDT run which was not ingested into the database,  Parasitic:  second FOV source affecting flux within transit for alerting source. 
+ 
+ 
+  2.7.1  Environment: Alignments in AL/AC directions, Planets and Bright stars 
+
+ 
+ While planets and the very brightest of stars can induce spurious alert candidates over a large area (      ∼  2   {\sim}2    degree radius,   Fabricius et al. 2016  ), less bright stars still have an impact, albeit over a smaller area around their locations.
+A bright star can cause a spurious alert candidate as a result of flux from a diffraction spike entering into the window of the alert candidate, and producing an apparent increase in magnitude. The amount of additional flux depends on the magnitude of the bright star, the separation, and the alignment with respect to the orientation of the scanning direction (the spikes are asymmetric and aligned in AL and AC). 
+ 
+ 
+ Alignments in the AC direction between the bright star and the candidate are particularly difficult to deal with as there is no noticeable impact on the goodness-of-fit statistics of the candidate.
+A common arrangement which produces a large population of spurious OldSourceMeanRms candidates is a neighbour between 1 to 2 arcseconds away in the AC direction. This alignment can result in a significant amount of flux from the neighbouring source entering into the window of the alerting candidate source and producing artificial brightness variations.
+This arrangement and its effects is illustrated in Figure   7  . 
+ 
+  
+  Figure 7:  Transits of sources fainter than     G  =  13   G=13    are one-dimensional with the assigned window divided into different samples in the AL direction with each sample spanning the full length of the window in AC. We illustrate, above and below the acquisition window (left panel), the approximate shape of the LSF provided through these one-dimensional samples. If a near neighbour aligns with the source in the AC direction this can cause an enhancement in the flux recorded for the source without disturbing the goodness-of-fit statistics of the transit in question. This sketch shows the impact of this arrangement on the lightcurve of the source; how the rectangularly shaped windows can capture flux from neighbouring sources in preferential directions, and hence how this may generate a spurious alert. 
+ 
+ 
+ The environment of every alert candidate, therefore, must be examined to reject such artificial flux variations. This assessment is performed in sky coordinates, rather than  Gaia  detector coordinates.
+Although sources from both FOVs can be adjacent in pixel coordinates, their differential motion will vary their separation, and thus lead to a variation in flux across the AFs (i.e. within a transit). These alerts are weeded out.
+The amount of additional flux required to induce an alert candidate depends on the historical magnitude of the candidate and the detector type (faint OldSourceMeanRms alert candidates are the most vulnerable to this effect). Mitigation of this effect may then be expected to depend on the detector, the historical magnitude of the alert candidate and the magnitudes and angular separations to neighbouring stars which are as bright or brighter than the alert candidate. 
+ 
+ 
+ The exact implementation of the environmental assessment is based on empirically derived magnitudes and angular separation distances as well as computational considerations. Extending the environmental search out beyond 10 arcseconds for every alert candidate becomes infeasible in terms of CPU time.
+Instead for the brightest of sources (planets and the top 30 brightest stars) the environmental search is done in reverse by finding all the alert candidates near them.
+There is a subset of alert candidates caused by environmental effects, therefore, which could survive to the eyeballing stage (see Section   2.8  ) should there be a bright enough star beyond 10 arcseconds.
+However, these are sufficiently few in number to be dealt with at that stage. 
+ 
+ 
+ While not an every day occurrence, when the location of Jupiter, Saturn or Venus is near the scanning path of  Gaia  they can cause many spurious alert candidates by increasing the apparent fluxes of sources. The same is true for some of the brightest stars in the sky. Hence all alert candidates within 2 degrees of a planet or one of the top 30 brightest stars in the sky are assessed. 
+ 
+ 
+ The local (within 10 arcsecond) environmental assessment is performed as follows: 
+ 
+  •  
+ 
+ All alert candidates are rejected if they are not the brightest source by at least 1 magnitude in a 1.5 arcsecond radius about their median position. For OldSourceDeltaMag and OldSourceMeanRms alert candidates this radius is extended to 2 arcseconds. 
+  
+  •  
+ 
+ NewSource, OldSourceDeltaMag and OldSourceMeanRms alert candidates are rejected if there is a neighbouring source within 10 arcseconds which is brighter than     G  =  12   G=12    mag. 
+  
+  •  
+ 
+ NewSource alert candidates with a source in the AL or AC direction within 10 arcseconds and     G  &lt;  17   G&lt;17    may be rejected depending on the relative magnitudes of the two sources, as spurious non-blacklisted detections may still occur due to the AL/AC PSF spikes of these sources. 
+  
+  •  
+ 
+ The rejection criteria for OldSourceDeltaMag and OldSourceMeanRms alert candidates are stricter, as sources fainter than     G  =  17   G=17    in the AL/AC directions may still cause a brightening in an existing source even if they cannot cause an entirely spurious detection. For these alert candidates, if the alert is due to the brightening of the candidate, any source within 10 arcseconds in the AL/AC direction may lead to a rejection, again depending on the relative magnitudes of the two sources. 
+  
+  •  
+ 
+ Note that OldSourceSkewVonN candidates undergo less filtering as the detector is sensitive to long-term changes rather than short term ones produced by unfavourable alignments. 
+  
+ 
+ 
+ 
+ All OldSourceDeltaMag and OldSourceMeanRms alert candidates with an historic magnitude fainter than 19, and within 2 degrees of a planet or one of the top 30 brightest stars in the sky, are immediately discarded.
+For the remaining alert candidates, their positions in AL and AC with respect to the planet or bright star are evaluated, and any candidates in a predetermined box around the planet are rejected. The size of the box is determined by the area in which there is a clear excess of alerts.
+The size of the box is larger in area for OldSourceMeanRms candidates, than for OldSourceDeltaMag candidates, whereas OldSourceSkewVonN alert candidates use the same exclusion region as the OldSourceDeltaMag candidates if the change in magnitude from the historic magnitude is less than 0.5 magnitudes. If the change in magnitude is greater than this, they are not automatically discarded.
+The box size is always at least a degree wide in AL and always more than 1.5 degrees in AC. 
+ 
+ 
+ 
+  2.7.2  Big Dippers 
+
+ 
+ Early on it was noticed that there were large numbers of alert candidates which had alerted due to their associated source having dimmed by several magnitudes. These sources were predominately in the magnitude range     13  ≤  G  ≤  17   13\leq G\leq 17   . Further investigations revealed the position of the alerting transit to be offset from the median source position. It is thought that these observations are due to bright-star artefacts, where the on-board algorithm detects the spikes of the point-spread function, resulting in a fainter measurement for the same sourceId. 
+ 
+ 
+ For brighter stars (    G  &lt;  13   G&lt;13   ) these spurious offset transits are successfully blacklisted by IDT, at least in the vicinity of the star itself, and hence removed from the data-stream for AlertPipe. However, this proved not to be the case for fainter stars and additional processing was required to remove the resultant alerts from the list of candidates. This was done by evaluating the median position of the source and rejecting any alert caused by a drop in magnitude and a transit located more than 0.3 arcseconds from this position. Note a transit which brightens and is offset is not rejected, to allow the discovery of supernovae whose host galaxies are detected by  Gaia .
+This source of spurious alerts was significantly reduced once IDT updated their algorithm to include the region around fainter sources when blacklisting transits which are due to this effect. 
+ 
+ 
+ 
+  2.7.3  Attitude excursion: hits, clanks 
+
+ 
+ Large scale attitude excursions are rare events, but when they occur they can render the data unusable. In  GSA , an indicative measure of the reconstructed attitude is achieved per IDT run by accumulating the offsets in AL and AC of each transit of a NewSource alert candidate to the median position of the source in question (we recall that a NewSource alert must have at least two transits in order to be an alert candidate). The width of the distribution of the AL and AC offset may then be compared against that expected. These offsets may also be displayed as a function of time, highlighting periods of excess error. Diagnostic plots are created for each IDT run, and form part of the final verification process described in Section   2.8  .
+Additionally, as large scale attitude excursions generate many spurious NewSource alert candidates, any NewSource alert candidate which does not have at least two transits located within 0.3 arcseconds from the median position of the source, is rejected automatically.
+Smaller shorter-term attitude excursions rely on the final inspection step prior to publication for their rejection, where the location of the alerting transits are compared to those of the other transits belonging to the source. 
+ 
+ 
+ 
+  2.7.4  Prompt particle events and parasitics 
+
+ 
+ Prompt particle events (PPEs) are high-energy particles, such as cosmic rays or trapped protons from the Solar wind, which may cause noise in the signal read out from  Gaia ’s CCDs.
+Parasitics are instances where a source from the other FOV happens to be projected onto the same location on the AF CCDs  ( Wevers et al., 2018 ) . As the AC rate is different for the other FOV, and thus the star-path is not parallel, this projection only contributes to a few of the AF CCDs along the transit rather than all of them.
+It is for this reason that we require eight reliable (as defined using IDT’s flags) AF flux measurements per transit and take the median value (and its error computed by median absolute deviation statistics) for the value of the transit’s flux and its error. 
+ 
+ 
+ In addition, for the OldSourceMeanRms alert candidates, the goodness-of-fit (GoF) measures of the PSF/LSF to the transits are used as an additional means to reject suspicious candidates. The GoFs belonging to the alerting transits are compared against the expected GoF from the historical transits, and if there are too many significant outliers in the alerting transits the candidate is rejected.
+Note that the GoF has a magnitude dependence so this method is not applied to the OldSourceDeltaMag alert candidates. 
+ 
+ 
+ 
+  2.7.5  Solar System objects 
+
+ 
+ As part of the DPAC processing system, the predicted  Gaia  transits of SSOs are calculated roughly every year and shared with  GSA  (  Mignard 2016  ). The transit times are accurate to       &lt;  0.02   &lt;0.02    seconds and account for planned changes to the  Gaia  Nominal Scanning Law. 
+ 
+ 
+ If an alert candidate is found to be within 2 arcminutes of the expected location of a known SSO as seen by  Gaia  the candidate is flagged as a tentative match, if it is within 2 arcseconds then it is flagged as a probable match. An associated match probability is calculated, which depends not only on angular separation, but also on the magnitude difference between SSO and alert candidate.
+The flagging does not remove the candidate automatically, but this information is retained for the final verification step prior to publications, see Section   2.8  , where the likelihood that the alert candidate is due to the observation of the SSO may be assessed. 
+ 
+ 
+ 
+  2.7.6  High amplitude variables: known and unknown 
+
+ 
+  Gaia  DR2 included classifications for more than 550 000 variable stars, many of which are periodic (  Holl et al. 2018  ). From 2018, we began to compare the  GSA  candidates to these DR2 tables, and flag them if already classified (see Figure   6  ). But the DR2 candidates, drawn from 22 months of data, are not a complete sample, so additional strategies were devised to automatically identify the large numbers of high amplitude variables (such as Miras) which were still being seen in the OldSourceDeltaMag alert candidates. 
+ 
+ 
+ Searching for periodicity proved problematic given the poor and non-uniform sampling of the lightcurves, however cuts in the colours and in statistics which are indicative of a high scatter in the lightcurve have proved useful in removing many Miras prior to the final verification procedure (see Section   2.8  ).
+These cuts were empirically derived using the data itself, selecting cuts on parameters which would remove as many candidates previously rejected by the final verification step as possible without resulting in the loss of any published alerts.
+If the median colour (BP–RP) of the source is       &gt;  4.0   &gt;4.0    and the median absolute deviation (MAD) of the magnitude is       &gt;  0.3   &gt;0.3   , the alert candidate is rejected.
+Additionally, if the median colour is       &gt;  4.4   &gt;4.4    and the kurtosis of the magnitude       &gt;  0.4   &gt;0.4   , the alert candidate is rejected.
+This results in a reduction of the order of 40 per cent in the number of high amplitude long period variables surviving to the verification (eyeballing) stage. 
+ 
+ 
+ 
+  2.7.7  Salvaged Alerts 
+
+ 
+ Our filtering approach errs on the side of caution, to avoid placing excessive burden on the eyeballing process (see Section   2.8  ). This would suggest that we generate a pure sample of events, but with reduced completeness (see Sections   4.1   and   4.2   for more discussion). We know  ( Kostrzewa-Rutkowska et al., 2018 )  that an independent search for transients in galactic nuclei can find bona-fide events missed by  GSA , however the extra eyeballing required prohibits daily operation. 
+ 
+ 
+ To mitigate against some of these lost events, we introduced (27 June 2017) a method for salvaging alerts discovered by our detectors, but rejected by the filters. There are four scenarios which we include, and which are passed to the eyeballers: 
+ 
+ 
+ 
+  1.  
+ 
+ Transients which are near a known galaxy in the LEDA catalogue (  Makarov et al. 2014  ). 
+  
+  2.  
+ 
+ Transients which are spatially-coincident with externally reported events. We maintain a comprehensive list of events discovered in other surveys within the  GSA  database (see Section   2.8   for more details). 
+  
+  3.  
+ 
+ An additional and independent filter (LWfilter) was brought into operation in July 2018. LWfilter uses auxiliary data from other surveys to classify the source (star, galaxy, AGN). Additionally, each alerting lightcurve is fit with a microlensing model (  Paczynski 1996  ) in order to identify potential microlensing events. BP–RP colour is also used to identify blue flares (e.g. CVs and Be stars) and very red variables (e.g. long-period variables, such as Miras). Alerts are then inspected visually (by the Warsaw team) and added into the list for eyeballing. Until the end of 2019 (IDT run 4724, i.e. spanning 18 months) this filter added 323 alerts for Eyeballing, primarily (85 per cent) from the OldSourceSkewVonN detector. 
+  
+  4.  
+ 
+ We also salvage candidates that are spatially coincident with a bespoke set of catalogues of YSOs (compiled by some of the authors). These include: (1) a catalogue of optically selected YSOs, (2) a catalogue of YSOs based on Spitzer observations (compiled from published articles), (3) a catalogue of confirmed YSOs from the Spitzer c2d survey  ( Young et al., 2015 ) , (4) a catalogue of candidate YSOs from the Spitzer c2d survey, and (5) a list of candidate YSOs published by   Marton et al. (2019)  . 
+  
+ 
+ 
+ 
+ Salvaging does not make a large difference to the numbers of alerts we publish. In a 2 year period from 1-Jul-2018 to 30-Jun-2020 (IDT runs 4026–4956), we published a total of 7568 alerts, of which 945 (around 12 per cent) came through the salvaging route. The breakdown for the 4 channels listed above are:  1.  187 events,  2.  365 events,  3.  340 events,  4.  53 events. Over half of the candidates were rejected by the filters because there were nearby neighbour sources, or because the IDT cross-match split the event across multiple sourceIds (sometimes in error). 
+ 
+ 
+ 
+ 
+  2.8  Eyeballing 
+
+ 
+ After detection and filtering, surviving alert candidates are subject to human evaluation using a web application, the Eyeballing App. This presents team-members with a series of figures and charts displaying  Gaia  and ancillary data. These data are used by the eyeballer to rank the candidate with a score between -1 and +1. A comment box is provided for the eyeballer to describe the event for the community  6    6 
+               6 
+              
+              
+              
+            The comment is limited to 100 characters, and draws on the eyeballer’s experience to try to describe the event as succinctly as possible. The eyeballer may sometimes make an estimate of a possible classification.   , and a dialogue box enables internal discussion between eyeballers. Votes from a minimum of two eyeballers, with a net score of +2, are required for an alert to be deemed publishable. A total of 15 people have contributed to the eyeballing of  Gaia  Alerts over the duration. 
+ 
+ 
+ The  Gaia  data made available to the eyeballer include: The calibrated lightcurve, including the photometric scatter within a transit; The line spread function goodness-of-fit vs. time of the alerting source, derived from the image parameter determination in IDT  ( Fabricius et al., 2016 ) ; All near-neighbour  Gaia  transits within 10 arcsecs of the alert, projected in RA-Dec and AL-AC directions; Radial distribution of all neighbour transits out to 10 arcseconds (magnitude versus separation); Uncalibrated BP/RP spectra showing the evolution of the source before and after alert (if available); The probability of a known Solar System object crossing the FOV; A flag if the source is already classified as a long-period variable star in  Gaia  DR2 (  Holl et al. 2018  );  Gaia  DR2 parameters (including parallax, proper motion, BP/RP colour); HR diagram with the candidate superimposed (when possible). 
+ 
+ 
+ Between 2014 and August 2018 we also applied a classifier (GS-TEC,   Blagorodnova et al. 2014  ) to the raw BP/RP spectra, and shared the results with the eyeballers. GS-TEC takes a Bayesian approach to model observed spectra, using a constructed reference spectral library and literature-driven priors. GS-TEC can classify SN, AGN and stars down to    G  G   =19, however the classifier was disabled due to its significant execution time. 
+ 
+ 
+ Auxiliary data are parsed from a variety of sources, and presented to the eyeballers, to help understand the context of a  Gaia  transient detection. 
+ 
+ 
+ 
+  •  
+ 
+ To allow a visual inspection of the alert’s location, the Eyeballing App shows the Aladin Lite  ( Boch &amp; Fernique, 2014 )  and SDSS finding charts. 
+  
+  •  
+ 
+ Results of positional queries to the Simbad  ( Wenger et al., 2000 ) , NED and VSX databases  7    7 
+                     7 
+                    
+                    
+                    
+                  The NASA/IPAC Extragalactic Database (NED) is funded by the National Aeronautics and Space Administration and operated by the California Institute of Technology. VSX is the International Variable Star Index database, operated at AAVSO, Cambridge, Massachusetts, USA   , to determine whether it is an already-known transient or variable object. 
+  
+  •  
+ 
+ The list of YSOs described in Section   2.7.7  . 
+  
+  •  
+ 
+ To aid the rejection of spurious transients arising from contamination by Solar System objects, we also display data on nearby planets, their satellites, and minor planets. In the early phases of  GSA  we used SkyBot (Berthier et al. 2006), but we now exploit ephemerides shared within DPAC (see also Section   2.7.5  ). 
+  
+  •  
+ 
+ Results of positional cross-match against our own tables of transient events, assembled from the hourly parsing of a significant collection of other publicly available transient surveys. An ETL (Extract Transform Load) system gathers discoveries reported by the major transient survey websites: Transient Name Server (TNS), Catalina Real-Time Transients (  Drake et al. 2009  ), ASAS-SN (  Shappee et al. 2014  , Pan-STARRS1 (  Kaiser et al. 2010  ), OGLE IV (  Kozłowski et al. 2013  ,   Wyrzykowski et al. 2014  ), MASTER (  Lipunov et al. 2010  ), iPTF (  Law et al. 2009  ), La Silla Quest (  Baltay et al. 2013  ) and IAU Central Bureau for Astronomical Telegrams (CBAT  8    8 
+                     8 
+                    
+                    
+                    
+                   http://www.cbat.eps.harvard.edu/index.html    ). Every hour, a total of 27 websites are scraped for data that are transformed, cleaned, homogenised and stored in the  GSA  database. In a similar manner, Astronomer’s Telegrams are automatically parsed and stored in the database, accounting for the very diverse formats in the content of these HTML pages. The data stored in the  GSA  database for the external transient surveys is shown in Figure   8  . 
+  
+  •  
+ 
+ These data also contain classification information for large numbers of transient events which are shared with the eyeballer, and used at the point of publication. Classifications often arrive to the database after publication of an alert. As part of the publisher app, these can be viewed and the alert record updated (at the discretion of the operator). The bulk of classifications are reported via TNS (supernovae for the most part), but we also receive classifications on microlensing events from the Warsaw group through the publisher app (see   Wyrzykowski et al. 2020  ). 
+  
+ 
+ 
+  
+  Figure 8:  Circles are proportional in area to the unique numbers of objects/events (also shown in text), compiled for the  GSA  database, and colour-coded by the data source. The circle for  Gaia  is shown for comparison. References for the surveys are given in the text. The data are taken from a snapshot of our archive on 24 November 2020. 
+ 
+ 
+ 
+  2.9  Publication 
+
+ 
+ Once eyeballing is complete, successful alerts are made publicly available to the astronomical community in several formats: via a dedicated website in CSV, HTML and RSS formats with permanent URLs for every published alert  9    9 
+               9 
+              
+              
+              
+             http://gsaweb.ast.cam.ac.uk/alerts    ; via the IAU-Transient Name Server  10    10 
+               10 
+              
+              
+              
+             https://www.wis-tns.org/    ; as VOEvents using the 4 Pi Sky broker  11    11 
+               11 
+              
+              
+              
+             https://4pisky.org/voevents/    . The  GSA  web application (  Delgado et al. 2019b  ,   Delgado et al. 2019a  ) has a public facing side where a set of the information is published, and a restricted area for administration and bookkeeping. The  Gaia  alerts catalogue can also be visualised on an All-Sky interface developed using Aladin Lite  ( Boch &amp; Fernique, 2014 )  enabling the display of alerts by time or individually. 
+ 
+ 
+ For a limited time, the set of information published also included a small number of RVS transit spectra (27 spectra for 12 alerts: see   Seabroke et al. 2020  ). This number is small for several reasons: (1) most detected alerts are much fainter than the limiting magnitude of RVS (     G  RVS   =  16.2   G_{\mbox{RVS}}=16.2    mag, while     G  ∼  17   G\sim 17    mag for the alerts) see Figure   9  ; (2) RVS covers only four of the seven Gaia CCD rows; (3) RVS spectra have much lower signal-to-noise than the other Gaia measurements at the same magnitude; (4) the pipeline used to produce the RVS spectra of alerts did not process blended windows or take into account flux from sources without windows (an issue because the majority of alerts with RVS spectra are close to the Galactic plane). The RVS pipeline now treats these issues and all RVS transit spectra will be published in Gaia’s fourth data release. This should provide additional useful diagnostic information for the brightest alerts. 
+ 
+  
+  Figure 9:  Histogram showing the number of published alerts as a function of the alerting magnitude, covering the start of operations (September 2014) until the end of 2019. 
+ 
+ 
+ Once an alert is published for a source, the alert page is permanent. New data from  Gaia  concerning that source are added to its lightcurve as they become available. Hence, the published description of the source is mutable and represents the most recent information available. The state of the source at the time of the alert is preserved in the VOEvent document released to the 4 PI SKY event-broker  ( Staley &amp; Fender, 2016 )  at the time that the alert is first raised. Once an alert is raised on a source, no second alert can be raised on the same source, even when subsequent events occur, for example in the case of repeated outbursts. There are a handful of exceptions (e.g. Gaia16acr   ≡  \equiv   Gaia16adx and Gaia16ade   ≡  \equiv   Gaia16aey) where new events in the same source are attached to a new sourceId arising from the IDT cross-match algorithm (see Section   2.3  ). Note that these duplicated alerts will also be included in the DR3 data release. 
+ 
+ 
+ If an alert candidate does not pass the aforementioned filtering/eyeballing steps, future observations can raise another alert for the same source, which will then be re-evaluated, possibly leading to publication. Between the IDT runs 1046 and 4724 inclusive there were 556 published alerts which had previously alerted but were not published at that time (out of a total of 9969 alerts, i.e. 5.6 per cent). 
+ 
+ 
+ 
+ 
+  3  Results 
+
+ 
+  3.1  Alert rate 
+
+  
+  Figure 10:  Cumulative number of alerts detected as a function of publication date. Changes in the alert rate correspond to changes and improvements to AlertPipe, as described in this paper, which allowed us to identify alerts more reliably. Grey line shows the cumulative number of classified alerts, reaching almost 25 per cent of all alerts by the end of 2019 (see Section   3.2  ). Figure includes alerts published from the start of operations until the end of December 2019. 
+ 
+ 
+ The cumulative number of published alerts is shown in Figure   10   and shows a number of distinct phases (indicated with different colours in the figure): 
+ 
+ 
+ 
+  •  
+ 
+  From September 2014 – June 2015:  An initial commissioning phase, spanning almost 300 days, where we published alerts at a rate of about one event per day. 
+  
+  •  
+ 
+  From June 2015 – January 2016:  A pause in publication, where we developed most of the filters discussed in Section   2.7.1  , to minimise the rate of spurious detections. 
+  
+  •  
+ 
+  January 2016:  Restarting of operations for AlertPipe and Alert publication. A density map was implemented to ignore events arising in the most crowded regions of sky. 
+  
+  •  
+ 
+  June 2016:  Following further improvements to the filters, and removal of the density map restriction. 
+  
+  •  
+ 
+  April 2018:  Eyeballing App introduced. 
+  
+  •  
+ 
+  May 2019:  OldSourceSkewVonN detector introduced. 
+  
+ 
+ 
+ 
+ Figure   9   shows the magnitude distribution of alerts detected and published by  GSA . Some transients have alerting magnitudes fainter than G=19, our nominal threshold for detection. This can happen for a number of reasons: (1) the first detection of a brightening source is fainter than G=19, but subsequent measurements are brighter, (2) a source which was previously brighter than G=19, fades, (3) in earlier phases of operations we allowed publications of fainter transients. 
+ 
+ 
+ 
+  3.2  Alerts as a function of class 
+
+ 
+ A long-standing problem with transient surveys is the rate of classification compared to the (usually much higher) rate of discovery. For  GSA  we see that almost 25 per cent of alerts discovered up to the end of 2019 were classified. These classifications were obtained from numerous sources (including Simbad, ADS, TNS, and Astronomical Telegrams as described in Section   2.8  ) and may well be incomplete. The majority of classifications were obtained spectroscopically (and are dominated by SNe). However in the case of microlensing events, a classification could be derived from modelling of the lightcurve alone. An analysis of all events reported to the Transient Name Server in 2019  ( Kulkarni, 2020 ) , showed that only around 10 per cent of events were classified. This is typically limited by access to ground-based facilities, where the problem scales with magnitude as shown in Figure 4 of   Kulkarni (2020)  , that is fainter objects are less frequently classified (although they also note that there is a bright tail of events, dominated by  GSA , which remain unclassified and are likely stellar in origin). This is supported by Figure   14  , but see also Section   4.1  . 
+ 
+ 
+ For the classified  GSA  alerts, Figure   11   shows the most common transient classes. We see that supernovae are dominant amongst classified alerts, followed by AGN (this includes QSOs and BL Lac objects) and then CVs. A full list of these broad classifications is given in Table   2  , and some illustrative example lightcurves for 8 different classified alerts are shown in Figure   12  . 
+ 
+  
+  Figure 11:  Distribution of the most common classifications for alerts from  GSA . As discussed in the text, there is strong bias in the rate of follow-up and classification in favour of events which look like supernovae or other extragalactic transients.  
+ 
+  
+  Figure 12:   Gaia  lightcurves for 8 alerts spanning a range of classes.  Top Row:  type II supernova, cataclysmic variable, active galactic nucleus, nova.  Bottom row:  R CrB star, microlensing event, tidal disruption event, young stellar object. The red vertical line illustrates the alerting transit for the event. The y-axis gives the  Gaia  magnitude, and the shared x-axis spans mid-2015 to mid-2021. 
+ 
+ 
+  Table 2:   GSA  classifications by number and percentage (of classified alerts) 
+ 
+ 
+ 
+  Class  
+  Number  
+  % of Classified   
+ 
+ 
+ 
+ SN 
+ 2019 
+ 59.0  
+ 
+ AGN 
+ 717 
+ 20.1  
+ 
+ CV 
+ 442 
+ 12.4  
+ 
+ YSO 
+ 125 
+ 3.5  
+ 
+ Star 
+ 55 
+ 1.5  
+ 
+ Microlensing 
+ 37 
+ 1.0  
+ 
+ Nova 
+ 29 
+ 0.8  
+ 
+ SLSN 
+ 22 
+ 0.6  
+ 
+ TDE 
+ 9 
+ 0.2  
+ 
+ R CrB 
+ 9 
+ 0.2  
+ 
+ XRB 
+ 8 
+ 0.2  
+ 
+ Symbiotic 
+ 7 
+ 0.2  
+ 
+ SN Impostor 
+ 3 
+ 0.1  
+ 
+ SSO 
+ 2 
+ 0.1  
+ 
+ 
+ 
+ 
+ A large fraction of the classifications come from dedicated spectroscopic programmes such as PESSTO (  Smartt et al. 2015  ) and Spectral Energy Distribution Machine (SEDM,   Blagorodnova et al. 2018  ), and therefore they are heavily biased towards supernova discovery by design. Consequently, the class fractions derived from these classifications are not representative of the entire sample of  GSA  events. 
+ 
+ 
+ 
+  3.3  Spatial distribution 
+
+ 
+ In Figure   13   we show 9969  Gaia  alerts published from observations made between 11 June 2016 and 31 December 2019 inclusive. We compare the distribution on the sky (in Galactic coordinates) with three other ongoing transient surveys for the same time range: ASAS-SN (3120 events), Pan-STARRS1 (15 086 events), and ATLAS (7804 events). We note a number of interesting features in the distributions. Firstly, only the  Gaia  and ASAS-SN surveys sample the Galactic plane, while the majority of surveys, including Pan-STARRS1 and ATLAS avoid this crowded region. Secondly, only ASAS-SN and  GSA  are all-sky surveys, the others are based on data taken from a single ground-based observatory, and thus miss a significant fraction of the southern hemisphere. Finally we note that  Gaia  sees an excess of events in the Galactic plane which is not seen by ASAS-SN, perhaps because the latter uses bluer filters (which will be more affected by extinction), is shallower, and has lower spatial resolution. 
+ 
+ 
+ The overdensity in the plane is further explored in Figure   14   which shows in two panels the distribution of classified and unclassified  Gaia  alerts. The classified and unclassified alerts are anti-correlated with Galactic latitude. This is perhaps unsurprising, as the main follow-up campaigns (e.g. PESSTO, NUTS) are focused on extragalactic events (such as supernovae and tidal disruption flares), and so avoid the plane by design. We can infer from this that the majority of unclassified alerts are Galactic in origin, and thus the statistics presented in Table   2   are not reflective of the true breakdown of the  GSA  transient classes. 
+ 
+  
+  Figure 13:  Survey coverage for  GSA  (top-left), compared to three other transient surveys: ASAS-SN (top-right), ATLAS (bottom-right) and PanSTARRS (bottom-left). Data are presented in Galactic coordinates, with the centre of the Galaxy at the centre of each figure. Transients were all compiled using our local database as described in Section   2.8  , and reported during the date range June 11 2016 to December 31 2019 inclusive. 
+ 
+ 
+ 
+         
+  Figure 14:  Distribution on the sky for classified (upper panel) and unclassified (lower panel) alerts. The map is in Galactic coordinates, using a HEALpix grid with a resolution of about 1.8 degrees (level 5, NSIDE=32, 12288 pixels), and has been lightly smoothed.
+ 
+ 
+ 
+ 
+  3.4  Astrometry 
+
+ 
+ As discussed in Section   2    GSA  uses astrometry derived by IDT. Previously,   Wevers et al. (2019)   has shown that the median separation between the  Gaia  alert coordinates and  Gaia   DR2 is 62 milliarcseconds (with a standard deviation of 40 milliarcseconds). We independently compared the per-transit RA and Dec positions for 10 461 distinct alerts comprising just over 240 000 individual transits, measured between 15 January 2016 and 31 December 2019, with the positions published in  Gaia   DR2. We find the separations between the two coordinate systems are reasonably well described by a Rayleigh Distribution, albeit with a slight excess in the tail to larger separations, presumably arising from systematic differences between the actual and predicted  Gaia   spacecraft attitude (i.e. consistent with spacecraft hits,   Fabricius et al. 2016  ). The best fit model results in an average offset of 55 milliarcseconds, with no dependency on magnitude. 
+ 
+ 
+ We also note that   Yaron et al. (2019)   compared the transient positions between published  Gaia  alerts and a number of surveys, finding the following median separations (amongst others):  Gaia –ZTF: 0.12 arcsec;  Gaia –Pan-STARRS1: 0.12 arcsec;  Gaia –ASAS-SN: 1.17 arcsec. 
+ 
+ 
+ They conclude that  GSA  astrometric measurements will be treated as  ground truth , which is to say that the TNS coordinates will be updated to the  Gaia  positions if and when published. 
+ 
+ 
+ 
+  3.5  Photometry 
+
+ 
+ All transit photometry is calibrated on-the-fly via a database function. The parameters used by the function are derived from the Photometric One Day Calibration (PODC, see Appendix   B  ), and are generated with a one-day cadence. The operation to build the calibration is run roughly monthly, thus at the time of alert, the calibration can be a month out of date (and sometimes more). 
+ 
+ 
+ To test the precision of PODC, we selected a random sample of 184 000 sources which lie in the SDSS DR7 footprint (avoiding the most crowded regions of the Galactic plane). We required the sources to have a minimum of 10  Gaia   field-of-view transits, and we used the median of the per-CCD PODC calibrated fluxes as the per-transit CCD flux. We used the standard deviation of multiple transits for a source as a measurement of the precision of a single  Gaia   transit in the Alerts system. In Fig.   15   we show that the precision reaches 1 per cent for sources around     G  =  13   G=13   , falling to around 10 per cent near the limit of the survey (    G  =  20   G=20   ). Most alerting sources must reach     G  =  19   G=19   , where the median standard deviation is 0.031 mag. 
+ 
+  
+  Figure 15:  Standard deviation of the PODC per-transit photometry (in magnitudes), as a function of  Gaia  DR2 magnitude. We overlay a fourth-order polynomial model, fit to the median standard deviation as a function of     G  DR2   G_{\rm DR2}    magnitude. 
+ 
+ 
+ We note the features (steps) at     G  =  13   G=13    and at     G  =  16   G=16   , which are consistent with changes to the window-class (see Appendix   B   for more details). Sources which can swap window class between observations will end up with additional scatter in their photometry, because PODC does not attempt to homogenise the different calibration units. As an approximation, we fitted a model to the median standard deviation versus magnitude: 
+ 
+ 
+ 
+
+  
+  
+       S  ​  T  ​  D   =      3.44  −   0.879  ​  G    +   0.084  ​   G  2     −   0.0036  ​   G  3     +   0.00006  ​   G  4      ,   STD=3.44-0.879G+0.084G^{2}-0.0036G^{3}+0.00006G^{4},    
+  
+  (2)    
+ 
+ 
+ 
+ where    G  G    is from DR2, and the model is valid only for the range     13  &lt;  G  &lt;  21   13&lt;G&lt;21   . For brighter sources, we suggest using a conservative value of 0.02 mag. Discussion on the  accuracy  of the PODC calibration, and comparison with  Gaia  DR2 is included in Appendix   B  . 
+ 
+ 
+ 
+  3.6  Transient variability in the Hertzsprung-Russell diagram 
+
+ 
+  GSA  has a unique feature among other transient surveys: in addition to the G-magnitude, each datapoint (transit) in a Gaia transient lightcurve has simultaneous broad-band colour information delivered by the red and blue photometers. Although this colour is essentially uncalibrated for  GSA  (i.e. derived from the raw pixel samples), it can nevertheless be used to trace the colour evolution of transients as they evolve over time. 
+ 
+ 
+ Unlike the  Gaia  colours released as part of DR2, at the moment of processing  GSA  does not have available all the necessary information to accurately calibrate the BP/RP measurements (either in wavelength or in flux). For DR2, this calibration was derived from a large sample of spectrophotometric standard stars within a narrow spectral range, to accurately assess and correct for the relevant distortions  ( Evans et al., 2018 ) . Here we used uncalibrated colours derived by integrating the raw BP and RP spectra, uncorrected for any throughput variations or wavelength offsets that may have been present. Although this is an approximation, we show that the raw BP–RP colour provides a reasonable assessment of the transient properties. 
+ 
+ 
+ In order to mitigate the effects of cosmic rays, charge injections and other artefacts that artificially distort the colour, we used a 3    σ  \sigma    outlier rejection in the sample values of the spectra before we computed the integrated fluxes. Although this sometimes removed real features in exceptionally strong emission line sources, it significantly improved the overall consistency of the BP–RP colour. For a higher degree of consistency, we performed a median colour correction such that it agreed with the  Gaia  DR2 colour. 
+ 
+ 
+ For those alerts that have a parallax measurement in  Gaia   DR2 (which are therefore necessarily restricted to Galactic sources), these observed quantities can be combined to trace their evolution in a colour magnitude diagram (CMD). We used the distance estimates of   Bailer-Jones et al. (2018)   to calculate the absolute magnitude. Figure   16   shows the sample of CVs and YSOs to illustrate the typical parameter space covered in the CMD. Here we show the average DR2 colour of each, which already illustrates that while YSOs and CVs might be discriminated by colour to zeroth order, more information (e.g. parallax) is required to provide an accurate separation of the two classes. No correction was made for reddening. 
+ 
+ 
+ To illustrate the power of colour as well as parallax information, we created a binary classifier using a support vector machine (SVM). We used the standard radial basis function (RBF) kernel in the  scikit-learn  package in Python. Probabilistic output was obtained through 5-fold cross-validation. We used the classified sources as a training set and predicted classifications for 1815 unknown alerts that have a counterpart in DR2. Because we used DR2 colours and absolute magnitudes, the results should be valid more broadly for transients with a DR2 counterpart discovered by other surveys as well. The results are visualised in Figure   16  , where the colour map traces the (binary) classification probability. Blue regions indicate parameter space covered by CVs, while red regions indicate parameter space inhabited by YSOs. The white line indicates the decision boundary between the classes. We overplot a subset of newly classified sources as magenta circles to illustrate the high confidence (probability P   &gt;  &gt;   0.95) parameter space for each class. Using this simple algorithm,
+we classify 638 sources as CVs for P   &gt;  &gt;   0.95, while 202 new YSOs are classified. We include a table of these newly classified objects in the online-only material  12    12 
+               12 
+              
+              
+              
+            The table of classified CVs and YSOs is only available in electronic form at the CDS via anonymous ftp to cdsarc.u-strasbg.fr (130.79.128.5) or via http://cdsweb.u-strasbg.fr/cgi-bin/qcat?J/A+A, and contains the following information. Column 1: name of the  Gaia  alert, Column 2:  Gaia  DR2 sourceId, Column 3: Ra, Column 4: Dec, Column 5: parallax, Column 6: parallax error, Column 7: G-band magnitude, Column 8: BP-RP colour, Column 9: classification   . The remainder of the 1815 alerts were not classified with high enough confidence to be included. We caution that this is a very simplistic classifier which uses only the magnitude, colour and parallax of the transients, to show where CVs and YSOs are most likely to be found. Since the colour is available for all our transients, it is a very useful parameter, but the classification will not be perfect. This classifier also only considers two types of objects, so the list may be contaminated with a small number of other objects such as flare stars, variable stars or QSOs. Future  Gaia   data releases, based on more observations, will remove the apparent parallaxes of QSOs included in GDR2. 
+ 
+ 
+ 
+       
+  Figure 16:  Left: colour-magnitude diagram of  Gaia   DR2 counterparts to Gaia Alerts (stars), overlaid on a clean 100 pc sample (grey background) to illustrate the position relative to the main and white dwarf sequences. We colour-code CVs as blue and YSOs as red. Right: probability map of a binary SVM classifier (see text). Blue regions indicate CV parameter space, red regions YSOs. The white line is the decision boundary; training samples are shown as coloured stars, while new classifications (with P   &gt;  &gt;   0.95) are shown as magenta/pink circles. 
+ 
+ 
+ Another application of the alert colour information is demonstrated in Figure   17  , where we show a subsample of sources and follow their evolution through the diagram as their properties vary in time. A similar figure is shown in Figure 11 of   Gaia Collaboration et al. (2019)  , which includes a large sample of periodic and non-periodic variables. We have colour coded sources by classification. Note that some sources show a large spread in BP–RP, indicating that our simple data curation may be insufficient, and a proper spectral calibration is required for more detailed analysis; fully calibrated epoch BP and RP spectra will be released in DR4. Nevertheless, we note that CVs and XRBs have bluer colours in outburst, as expected. We can also see the reddening of emission that occurs in novae between 10 and 100 days post-peak (e.g.   Hachisu &amp; Kato 2014  ), when the wind ejecta expands while the photosphere recedes. 
+ 
+  
+  Figure 17:  Colour-magnitude diagram showing the colours per epoch derived from Gaia Alerts spectro-photometry, to show the evolution of a selected subsample of sources through the HRD. Orange filled circles mark the beginning of the lightcurve. 
+ 
+ 
+ 
+ 
+  4  Discussion 
+
+ 
+  4.1  Purity 
+
+  
+  Figure 18:  The minimum purity of the published alert stream as a function of Galactic latitude (see text for details). The behaviour as a function of Galactic latitude may be understood by considering the coverage of other transient surveys which generally avoid the plane, are not full sky and are biased towards northern skies (ASAS-SN is the only other all sky transient survey). Additionally, very few alerts towards the Galactic plane are followed up. The hatched regions show ranges in Galactic latitudes which are used in the purity analysis (Sections   4.1.1   and   4.1.3  ). The horizontal hatched region contains 1661 published alerts and has an overall minimum purity of 0.69. The diagonal hatched region covering     ±  8   \pm 8    degrees around the Galactic plane contains 1628 published alerts and has an overall minimum purity of 0.09. 
+ 
+ 
+ 
+       
+  Figure 19:  The number of neighbouring sources within     2  ′   2^{\prime}    of each published alert in the AL and AC directions at the time of the alert, accumulated for all alerts which are confirmed by ancillary data (Left), and for the remaining alerts (Right).
+Note that all sources within     0.2  ′′   0.2^{\prime\prime}    of the alert positions are excluded as they are deemed to belong to the alerts themselves.
+The distribution of sources around the alerts shows no excess in the AL and AC directions, as might be expected were there some residual contamination due to the PSF spikes of bright stars causing false detections.
+There is an excess in the number of sources at very close angular separations, but this is more pronounced for the confirmed alerts than those which are not confirmed by ancillary data. 
+ 
+ 
+ We would like to assess the fraction of the published alerts which are astrophysically real and not due to an artefact or systematic effect in the  Gaia  data. We define this fraction as the purity of our published alerts.
+While purity is not a quantity frequently reported by surveys, it is important in the context of any population studies based on the survey as well as telescope time spent in the follow up of alerts.
+As in the rest of this paper we consider those published alerts which were originally detected in or between IDT runs 1046 and 4724 (the last run of 2019, see Section   1  ). 
+ 
+ 
+ Firstly, we examined how many of our published alerts had been observed by another transient survey, using the Transient Name Server (TNS). This could be either before or after it was discovered by  Gaia . Given that a different survey should not be subject to the same artefacts, we can reliably class these alerts as astrophysically real. Additionally, we consider all alerts which have an ATEL or a spectroscopic classification to be real.
+The fraction of our published alerts which are real based on this analysis is 0.44. This gives an indication of the  minimum  level of purity in our sample, as not all alerts were followed up (i.e. had an ATEL or were classified) and most of the other transient surveys are not full sky (with the exception of ASAS-SN). 
+ 
+ 
+  4.1.1  Purity: dependence on Galactic latitude 
+
+ 
+ Figure   18   shows a strong dependence of the minimum purity level on Galactic latitude.
+This does not mean however, that our alerts are unreliable in the plane, but rather highlights the absence of coverage by other surveys, as shown in Figure   13  ,  13    13 
+                 13 
+                
+                
+                
+              To see the coverage footprints of the other surveys in TNS go to  https://www.wis-tns.org/stats-maps/maps     and a low rate of follow-up. 
+ 
+ 
+ Figure   18   also shows a bias towards northern skies. The purity for positive Galactic latitudes appears higher than for negatives ones, as the majority of ground-based transients surveys are based at northern latitutes.
+A strong dependence on the magnitude of the alert was also found, which is again unsurprising as brighter alerts are more likely to be followed up.
+It is worth noting that for     b  ≥   40  ∘    b\geq 40^{\circ}    and      G  mag   &lt;  17   G_{\rm mag}&lt;17    the fraction of our alerts confirmed by ancillary data is 0.93. 
+ 
+ 
+ 
+               
+  Figure 20:  Top: The number of neighbouring sources within     2  ′   2^{\prime}    of each published alert in the AL and AC directions at the time of the alert, accumulated for all NewSource  alerts (Left), and for all OldSource  alerts (Right).
+Again all sources within     0.2  ′′   0.2^{\prime\prime}    of the alert positions are excluded as they are deemed to belong to the alerts themselves.
+Bottom: The number of neighbouring sources as a function of angular separation out to     20  ′′   20^{\prime\prime}    around the published alert, accumulated for all NewSource  alerts (Left), and for all OldSource alerts (Right). The red dashed line is the expectation for the number of sources based on the assumption of the same number of sources per unit area.
+Here we can see that the excess in the number of sources at very close angular separations, is much more pronounced for NewSource  alerts than for OldSource  alerts. The range of angular separations in which there is an excess in the number of neighbouring source is more clearly seen in the bottom panels.
+A small excess is still visible around     2.5  ′′   2.5^{\prime\prime}    for OldSource  alerts. 
+ 
+ 
+ 
+  4.1.2  Purity: investigation of alert environment 
+
+ 
+ As described in Section   2.7   the majority of the causes of spurious alerts were found to be due to environmental effects.
+Therefore, we chose to study the environment in the vicinity of all the published alerts out to a larger angular separation distance than is possible (due to CPU and timely operation constraints) in our normal processing. The results of our analysis, aimed to detect possible differences between alerts with and without a confirmation in ancillary data, is shown in Figure   19  . Here we accumulated the relative locations in the AL and AC directions at the time of the alert, of any neighbouring sources in the vicinity out to an angular separation of     2  ′   2^{\prime}   .
+In the absence of any environmental effects we should expect a uniform distribution of sources around the location of the alerts. However, this is not what is seen in Figure   19   where we see an excess in the number of sources at narrow angular separations from the alert. While also visible for the unconfirmed alerts, this excess is more pronounced for the confirmed alerts meaning this environmental effect must be due to the nature of the alerts themselves rather than a spurious detection caused by an environmental effect. 
+ 
+ 
+ 
+  4.1.3  Purity: NewSource  versus OldSource  alerts 
+
+ 
+ In an effort to understand this, these plots were regenerated, but this time the alerts were divided between NewSource  and OldSource  alerts. These are shown in Figure   20  , where we see that this excess is barely visible for OldSource  alerts while being clearly visible for NewSource  alerts. In addition, in Figure   20  , we plot histograms of the number of sources as a function of angular separation out to     20  ′′   20^{\prime\prime}    to more easily see the location of the excess.
+As the majority of the NewSource  alerts are SNe, the reason for the excess becomes clear; these are sources associated with the host galaxy.
+The angular extent of many galaxies is such that the on-board detection may record multiple detections at various regions of brighter emission in the galaxy. It is these sources which are being found by the environmental search, and that result in the excess at narrow angular separations.
+As evidenced by Figure   20  , OldSource  alerts are not completely immune to this effect as SNe are occasionally detected via the OldSource  route as a brightening of a previously observed source associated with a galaxy.
+This also explains the difference in the size of this effect between the confirmed and unconfirmed alerts in Figure   19   as more SNe are followed-up and hence classified than other classes of transients leading to the more pronounced excess for the confirmed alerts. 
+ 
+ 
+ Importantly, this demonstrates the effectiveness of this technique, of searching in the vicinity of all the published alerts and accumulating their neighbouring sources as a function of their AL and AC positions at the time of the alert. It also demonstrates that there are no other visible environment effects.
+As an additional check we reproduced the plots of accumulated sources in the AL and AC directions for the alerts in the horizontal hatched and diagonal hatched regions in Figure   18  , corresponding to high (    b  ≥   40  ∘    b\geq 40^{\circ}   ) and low (     |  b  |   &lt;   8  ∘    |b|&lt;8^{\circ}   ) Galactic latitude regions. We find a completely uniform distribution of sources at low Galactic latitudes and that the excess is caused by the host galaxies at high Galactic latitudes.
+Finally, we split the alerts based on their magnitude at the time of detection, and see essentially the same behaviour for the bright and faint alerts. 
+ 
+ 
+ 
+  4.1.4  Purity: summary 
+
+ 
+ It is now possible to conclude that we find absolutely no evidence for any remaining environmentally induced spurious alerts in our sample of published alerts.
+There is no evidence that the published alerts in the Galactic plane are any less reliable than those at higher Galactic latitudes, nor that fainter alerts are any less reliable than brighter ones.
+We conclude that the overall purity of our published alerts is comparable to the subset where     b  ≥   40  ∘    b\geq 40^{\circ}    and      G  mag   &lt;  17   G_{\rm mag}&lt;17   , and the fraction of our alerts confirmed by ancillary data is 0.93. 
+ 
+ 
+ 
+ 
+  4.2  Completeness 
+
+ 
+ Completeness of a transient survey is a simple concept, but is hard to measure in practice. To be able to measure event rates, it is important to understand what fraction of transients we miss. We have demonstrated that  GSA  is a transient survey with high purity, however we may expect this to come at the price of completeness. 
+ 
+ 
+ To quantify this, we have considered a sample of reasonably long lived, bright and well understood transients which  Gaia  has had a good chance of detecting. Of course, we have imperfect knowledge of what the Universe really looks like, and comparisons with external transient surveys can only be as complete as the reference material. We also comment that this approach says little about  Gaia ’s completeness to short-lived transient events such as outbursts from Cataclysmic Variables, or flares from M dwarfs. These more complex selection functions are not considered in this paper. 
+ 
+ 
+ For our completeness study we use TNS as a starting point, which also records spectroscopic classifications for significant numbers of SNe. From 11 July 2016 until 31 December 2019, a period through which  GSA  has been operating in a stable mode, there were a total of 5367 classified SNe reported to TNS across all magnitudes. We restrict ourselves to a subset of 2826 SNe to which  GSA  should be sensitive, with a reported magnitude of     m  =  19   m=19    or brighter, noting that these come from a large variety of independent transient surveys, with observations made in different photometric systems. 
+ 
+ 
+ From this set, we note that 1314 were observed and reported by  GSA  (379 were reported first by  GSA , 39 per cent). A small number of  GSA  detections (six) came through our salvaging process (see Section   2.7.7  ), the rest were entirely independent detections. It may be that  GSA  would have detected them following another scan, however in this analysis we consider them to be non-detections by  Gaia , to be as conservative as possible. Our overall external completeness      C  E   =   1308  /  2826   =  0.46   C_{E}=1308/2826=0.46   . 
+ 
+ 
+  4.2.1  Completeness: scanning law 
+
+ 
+ We expect that the largest contributor to the  GSA  missing events will be the requirement to have two detections from distinct fields-of-view, and separated by less than 40 days. Figure    21   shows the distribution in the number of scans by Gaia of the selected 2826 SNe within 40 days of the event notification date, for both the events detected and missed by  GSA . This figure supports our expectations, and shows that the internal completeness      C  I   =  0.57   C_{I}=0.57    where we have exactly two scans. The median completeness for N(scans)       &gt;  2   &gt;2    is 0.8, implying that the  Gaia   scanning law, and the need to minimise the false alarm rate, dominates the completeness of  GSA . For all subsequent analysis, we only include SNe for which there are at least two  Gaia   scans within 40 days of the trigger. A total of 1073 SNe were detected in this subset, and 491 were not, thus our overall internal completeness      C  I   =  0.69   C_{I}=0.69    on average. 
+ 
+  
+  Figure 21:  Main panel: histograms of the numbers of SNe reported to TNS between 11 July 2016 and 31 December 2019, as a function of the number of times Gaia scanned the location of the event from the date of detection of the event until 40 days after. The histograms are divided into two samples:  blue  independently detected and published by  GSA ,  red  not detected and published by  GSA . Upper panel: fraction of the total number detected by  GSA . Note that some of the SNe were first detected by  Gaia   more than 40 days after the event was reported to TNS, thus the N(scans)=0,1 bins are occupied. 
+ 
+ 
+ 
+  4.2.2  Completeness: magnitude 
+
+ 
+ Figure   22   shows the dependence of  GSA  detection on SN magnitude. The apparent incompleteness for bright SNe is dominated by small number statistics. Moving towards fainter magnitudes, there does seem to be a roll-off in the completeness which falls from 0.75 (    ±  0.08   \pm 0.08   ,     G  =     G=   16–17) at peak, to 0.60 (    ±  0.03   \pm 0.03   ,     G  =     G=   18–19). This may be in part due to the distinct filters used by the surveys, but also because the SNe, in some cases, may already be declining at the time of announcement. 
+ 
+  
+  Figure 22:  Completeness as a function of magnitude for SNe with 2 or more  Gaia   scans. Main panel: histograms are divided into two samples:  blue  independently detected and published by  GSA ,  red  not detected and published by  GSA . Upper panel: fraction of the total number detected by  GSA .  
+ 
+ 
+ 
+  4.2.3  Completeness: nuclear events 
+
+ 
+ Finally, we explored completeness versus separation from the host galaxy, and this is shown in Figure   23  . The sample of ‘host’ galaxies was created by cross-matching the coordinates of the SN sample (again only those with       ≥  2   \geq 2    scans are considered) against the 2MASS extended source list. There is a cluster of datapoints at separations larger than       ∼   30  ′′    \sim 30^{\prime\prime}    at the bottom-right of Figure   23  . These are possibly mismatches and suggestive of incompleteness in the galaxy sample. There is also a very clear deficit of  GSA  SN discoveries within 3  ′′   of the centre of galaxies (between 3  ′′   and 80  ′′   the average completeness is 0.79). A similar deficit has previously been ascribed (at least in part) to source confusion in the cross-match phase of IDT for transients in the centres of galaxies.   Kostrzewa-Rutkowska et al. (2018)   found that around 45 per cent of nuclear transients were missed by  GSA  for this reason. Our completeness for SNe appears to be even lower than this in the nuclear region (though note the significant error bars). Our result also contrasts with simulations (  Blagorodnova et al. 2016  ), which predicted that 90 per cent of SNe would be resolved from their host galaxies by  Gaia , and detected as NewSources for separations larger than 0.3  ′′  , provided that the magnitude of the SN is comparable to the galaxy’s bulge. 
+ 
+ 
+ It is also worth comparing these results to the discussion on purity in Section   4.1  . Particularly in the bottom left-hand panel of Figure   20   we can see a significant excess of NewSources associated with neighbours. This is presumably dominated by SNe associated with galaxies, although there is likely a contribution from Cataclysmic Variables in crowded environments (the Galactic plane). This excess falls sharply at close separations, around 1  ′′  , indicative of a reduction in the sensitivity of the NewSource detector to complex environments. 
+ 
+  
+  Figure 23:  Main panel: 2MASS ‘host’ galaxy magnitude (K-band) versus distance to SN (arcseconds) for those events published by  GSA  (in blue), and those missed (in red). Upper panel: completeness as a function of separation. We also note the likely incorrect host identification for separations greater than 30  ′′  . 
+ 
+ 
+ 
+ 
+ 
+  5  Summary 
+
+ 
+ In this paper we have described the  Gaia  Photometric Science Alerts system covering the first 5 years of operations. Our ingestion and processing system handles upwards of 60 million transits per day, searching for new sources, and sources which change significantly in brightness (both upwards and downwards). The flux-change detectors work with the lightcurves, and thus are sensitive not only to sudden changes in brightness, but also to slowly varying sources. 
+ 
+ 
+ A series of (mostly environmental) filters is applied to reduce the detection rate from a few thousand provisional candidates to a shortlist of several tens of events per day. These checks also identify likely long-period variables (such as Miras) and known Solar System objects. Surviving candidates are subjected to human scrutiny before being published via our Alerts Website, TNS discovery reports and VOEvents. 
+ 
+ 
+ When an alert is published, all available internally calibrated  Gaia     G  G    band photometry, and uncalibrated BP/RP spectra, of that object becomes public. This includes subsequent measurements of the same object, with the data added to the alert webpages when processed. 
+ 
+ 
+ We currently publish alerts at a rate of approximately 12 events day  -1  , and almost 25 per cent of them are ultimately classified. The published classifications are dominated by SNe, but we show that this is biased by the extensive supernova follow-up campaigns. The bulk of our unclassified alerts reside in the Galactic plane, and are therefore likely to be Galactic in origin. As an experiment, we built a simple probabilistic alert classifier using uncalibrated BP–RP colour and  Gaia  DR2 parallax (where available), leading to the identification of 638 new candidate CVs and 202 new candidates YSOs. We also show that per-transit data (   G  G   -band and uncalibrated BP and RP colours) for alerting sources with available DR2 parallaxes can be used to trace the evolution of the transient’s position in the colour-magnitude diagram, revealing its nature without the need for spectroscopic confirmation. 
+ 
+ 
+ We investigated the astrometry of  GSA  and showed that the accuracy of individual alert detections is 55 milliarcseconds when compared to  Gaia  DR2, and is independent of source magnitude. The photometry of our alerts has a precision of 1 per cent for sources around     G  =  13   G=13   , falling to around 10 per cent at     G  =  20.7   G=20.7   . Most alerting sources must reach     G  =  19   G=19   , where the median standard deviation is 0.031 mag. 
+ 
+ 
+  GSA  suffers very low levels of contamination from false positives. We showed that the minimum purity of the survey in uncrowded regions for sources with     G  &lt;  17   G&lt;17    is 93 per cent. Ancillary data is harder to find in the Galactic plane, and for fainter sources, but we find no evidence of additional sources of contamination at faint magnitudes, or in crowded regions. 
+ 
+ 
+ We also investigated the completeness of the survey, by comparing  Gaia  discoveries to classified supernovae published via TNS (across all sub-types). We measure an overall completeness of 46 per cent, and find that the  Gaia  scanning law, combined with our requirement for two  Gaia  detections, dominates our ability to detect a supernova. Our completeness for supernovae with two or more scans is 79 per cent, unless within 3 arcseconds of the nucleus of the host galaxy, where it drops significantly. 
+ 
+ 
+ Finally, we note that a total of 2612 alerts spanning observations taken between 25 July 2014 and 28 May 2017 will be included in  Gaia   DR3 in a supplementary table. 
+ 
+ 
+ Acknowledgements. 
+We thank the anonymous referee for comments and suggestions that improved this article.
+This work has made use of data from the European Space Agency (ESA) mission  Gaia  ( https://www.cosmos.esa.int/gaia ), processed by the  Gaia  Data Processing and Analysis Consortium (DPAC,
+ https://www.cosmos.esa.int/web/gaia/dpac/consortium ). Funding for the DPAC has been provided by national institutions, in particular the institutions participating in the  Gaia  Multilateral Agreement. Further details of funding authorities and individuals contributing to the success of the mission is shown at  https://gea.esac.esa.int/archive/documentation/GEDR3/Miscellaneous/sec_acknowl/ .
+We thank the United Kingdom Particle Physics and Astronomy Research Council (PPARC), the United Kingdom Science and Technology Facilities Council (STFC), and the United Kingdom Space Agency (UKSA) through the following grants to the University of Bristol, the University of Cambridge, the University of Edinburgh, the University of Leicester, the Mullard Space Sciences Laboratory of University College London, and the United Kingdom Rutherford Appleton Laboratory (RAL): PP/D006511/1, PP/D006546/1, PP/D006570/1, ST/I000852/1, ST/J005045/1, ST/K00056X/1, ST/K000209/1, ST/K000756/1, ST/L006561/1, ST/N000595/1, ST/S000623/1, ST/N000641/1, ST/N000978/1, ST/N001117/1, ST/S000089/1, ST/S000976/1, ST/S001123/1, ST/S001948/1, ST/S002103/1, and ST/V000969/1.
+This paper made use of the Whole Sky Database (WSDB) created by Sergey Koposov and maintained at the Institute of Astronomy, Cambridge with financial support from the Science and Technology Facilities Council (STFC) and the European Research Council (ERC).
+We thank the William Herschel and Isaac Newton Telescopes on the Roque de los Muchachos Observatory, La Palma, Spain, as well as the Optical Infrared Coordination Network for Astronomy (OPTICON) for their support of this project through telescope time, especially during the commissioning and verification phases.
+We thank the Copernico 1.82m telescope (Mt. Ekar, Asiago Italy) operated by INAF Padova for supporting the project through telescope time (under the Large Programme Tomasella-SNe) during the verification phases.
+We acknowledge observations taken as part of the PESSTO project collected at the European Organisation for Astronomical Research in the Southern Hemisphere under ESO programme 199.D-0143.
+Authors at the ICCUB were supported by the Spanish Ministry of Science, Innovation and University (MICIU/FEDER, UE) through grant RTI2018-095076-B-C21, and the Institute of Cosmos Sciences University of Barcelona (ICCUB, Unidad de Excelencia ’María de Maeztu’) through grant CEX2019-000918-M.
+This work is supported by Polish NCN grants: Daina No. 2017/27/L/ST9/03221, Harmonia No. 2018/30/M/ST9/00311, Preludium No. 2017/25/N/ST9/01253 and MNiSW grant DIR/WK/2018/12 as well as the European Commission’s Horizon2020 OPTICON grant No. 730890. The Authors would like to thank the Warsaw University OGLE project for their continuous support in this work.
+AB acknowledges financial support from the Netherlands Research School for Astronomy (NOVA).
+AG acknowledges the financial support from the Slovenian Research Agency (grants P1-0031, I0-0033, J1-8136, J1-2460).
+AH was funded in part by the Leverhulme Trust through grant RPG-2012-541 and by the European Research Council grant 320360.
+AP acknowledges support from the NCN grant No. 2016/21/B/ST9/01126.
+CM acknowledges support from Jim and Hiroko Sherwin.
+DAK acknowledges support from the Spanish research projects AYA 2014-58381-P, AYA2017-89384-P, from Juan de la Cierva Incorporación fellowship IJCI-2015-26153, and from Spanish National Research Project RTI2018-098104-J-I00 (GRBPhot).
+EB and STH are funded by the Science and Technology Facilities Council grant ST/S000623/1. TW was funded in part by European Research Council grant 320360 and by European Commission grant 730980.
+GC acknowledges the Agenzia Spaziale Italiana (ASI) for its continuing support through contract 2018-24-HH.0 to the Italian Istituto Nazionale di Astrofisica (INAF).
+GD acknowledges the observing grant support from the Institute of Astronomy and Rozhen NAO BAS through the bilateral joint research project "Gaia Celestial Reference Frame (CRF) and fast variable astronomical objects" (during 2020-2022, leader is G.Damljanovic), and support by the Ministry of Education, Science and Technological Development of the Republic of Serbia (contract No 451-03-68/2020-14/200002).
+G. Marton acknowledges support from the EC Horizon 2020 project OPTICON (730890) and the ESA PRODEX contract nr. 4000129910.
+MF is supported by a Royal Society - Science Foundation Ireland University Research Fellowship
+NB acknowledges support from the research programme VENI, with project number 016.192.277, which is (partly) financed by the Netherlands Organisation for Scientific Research (NWO).
+NI is partially supported by Polish NCN DAINA grant No. 2017/27/L/ST9/03221.
+PAW acknowledges research funding from the South African National Research Foundation.
+RWW was funded by the Science and Technology Facilities Council grant ST/P000541/1.
+V.A.R.M.R. acknowledges financial support from Radboud Excellence Initiative, the Fundação para a Ciência e a Tecnologia (FCT) in the form of an exploratory project of reference IF/00498/2015/CP1302/CT0001, FCT and the Ministério da Ciência, Tecnologia e Ensino Superior (MCTES) through national funds and when applicable co-funded EU funds under the project UIDB/EEA/50008/2020, and supported by Enabling Green E-science for the Square Kilometre Array Research Infrastructure (ENGAGE-SKA), POCI-01-0145-FEDER-022217, and PHOBOS, POCI-01-0145-FEDER-029932, funded by Programa Operacional Competitividade e Internacionalização (COMPETE 2020) and FCT, Portugal.
+ZKR acknowledges funding from the Netherlands Research School for Astronomy (NOVA).
+ZN acknowledges support from the ESA PRODEX contract nr. 4000129910.
+
+ 
+ 
+ 
+ References 
+
+ 
+      
+  Bailer-Jones et al. (2018) 
+ 
+Bailer-Jones, C. A. L., Rybizki, J., Fouesneau, M., Mantelet, G., &amp;
+Andrae, R. 2018, AJ, 156, 58
+
+  
+      
+  Baltay et al. (2013) 
+ 
+Baltay, C., Rabinowitz, D., Hadjiyska, E., et al. 2013, PASP, 125, 683
+
+  
+      
+  Bastian (2013) 
+ 
+Bastian, U. 2013, GAIA-C3-TN-ARI-BAS-020
+
+  
+      
+  Bellm (2016) 
+ 
+Bellm, E. C. 2016, Publications of the Astronomical Society of the Pacific,
+128, 1
+
+  
+      
+  Bellm et al. (2019) 
+ 
+Bellm, E. C., Kulkarni, S. R., Graham, M. J., et al. 2019, PASP, 131,
+018002
+
+  
+      
+  Belokurov et al. (2018) 
+ 
+Belokurov, V., Erkal, D., Evans, N. W., Koposov, S. E., &amp; Deason,
+A. J. 2018, MNRAS, 478, 611
+
+  
+      
+  Blagorodnova et al. (2014) 
+ 
+Blagorodnova, N., Koposov, S. E., Wyrzykowski, Ł., Irwin, M., &amp;
+Walton, N. A. 2014, MNRAS, 442, 327
+
+  
+      
+  Blagorodnova et al. (2018) 
+ 
+Blagorodnova, N., Neill, J. D., Walters, R., et al. 2018, PASP, 130,
+035003
+
+  
+      
+  Blagorodnova et al. (2016) 
+ 
+Blagorodnova, N., Van Velzen, S., Harrison, D. L., et al. 2016, MNRAS,
+455, 603
+
+  
+      
+  Boch &amp; Fernique (2014) 
+ 
+Boch, T. &amp; Fernique, P. 2014, in Astronomical Society of the Pacific
+Conference Series, Vol. 485, Astronomical Data Analysis Software and Systems
+XXIII, ed. N. Manset &amp; P. Forshay, 277
+
+  
+      
+  Bose et al. (2018) 
+ 
+Bose, S., Dong, S., Pastorello, A., et al. 2018, ApJ, 853, 57
+
+  
+      
+  Boubert et al. (2020) 
+ 
+Boubert, D., Everall, A., &amp; Holl, B. 2020, MNRAS, 497, 1826
+
+  
+      
+  Boubert et al. (2018) 
+ 
+Boubert, D., Guillochon, J., Hawkins, K., et al. 2018, MNRAS, 479,
+2789
+
+  
+      
+  Campbell et al. (2015) 
+ 
+Campbell, H. C., Marsh, T. R., Fraser, M., et al. 2015, MNRAS, 452,
+1060
+
+  
+      
+  Cannizzaro et al. (2020) 
+ 
+Cannizzaro, G., Fraser, M., Jonker, P. G., et al. 2020, MNRAS, 493,
+477
+
+  
+      
+  Chambers et al. (2016) 
+ 
+Chambers, K. C., Magnier, E. A., Metcalfe, N., et al. 2016, arXiv
+e-prints, arXiv:1612.05560
+
+  
+      
+  Cieza et al. (2018) 
+ 
+Cieza, L. A., Ruíz-Rodríguez, D., Perez, S., et al. 2018,
+MNRAS, 474, 4347
+
+  
+      
+  de Bruijne et al. (2015) 
+ 
+de Bruijne, J. H. J., Allen, M., Azaz, S., et al. 2015, A&amp;A, 576, A74
+
+  
+      
+  Delgado et al. (2019a) 
+ 
+Delgado, A., Hodgkin, S., Evans, D. W., et al. 2019a, in
+Astronomical Society of the Pacific Conference Series, Vol. 523, Astronomical
+Data Analysis Software and Systems XXVII, ed. P. J. Teuben, M. W. Pound,
+B. A. Thomas, &amp; E. M. Warner, 261
+
+  
+      
+  Delgado et al. (2019b) 
+ 
+Delgado, A., Rixon, G., van Leeuwen, G., et al. 2019b, in
+Astronomical Society of the Pacific Conference Series, Vol. 521, Astronomical
+Data Analysis Software and Systems XXVI, ed. M. Molinaro, K. Shortridge,
+&amp; F. Pasian, 507
+
+  
+      
+  Dong et al. (2017) 
+ 
+Dong, S., Bose, S., Chen, P., et al. 2017, The Astronomer’s Telegram,
+10498, 1
+
+  
+      
+  Drake et al. (2009) 
+ 
+Drake, A. J., Djorgovski, S. G., Mahabal, A., et al. 2009, ApJ, 696,
+870
+
+  
+      
+  Evans et al. (2018) 
+ 
+Evans, D. W., Riello, M., De Angeli, F., et al. 2018, A&amp;A, 616, A4
+
+  
+      
+  Fabricius et al. (2016) 
+ 
+Fabricius, C., Bastian, U., Portell, J., et al. 2016, A&amp;A, 595, A3
+
+  
+      
+  Gaia Collaboration et al. (2019) 
+ 
+Gaia Collaboration, Eyer, L., Rimoldini, L., et al. 2019, A&amp;A, 623,
+A110
+
+  
+      
+  Gaia Collaboration et al. (2016) 
+ 
+Gaia Collaboration, Prusti, T., de Bruijne, J. H. J., et al. 2016,
+A&amp;A, 595, A1
+
+  
+      
+  Gentile Fusillo et al. (2019) 
+ 
+Gentile Fusillo, N. P., Tremblay, P.-E., Gänsicke, B. T., et al.
+2019, MNRAS, 482, 4570
+
+  
+      
+  Gomez et al. (2019) 
+ 
+Gomez, S., Berger, E., Nicholl, M., et al. 2019, ApJ, 881, 87
+
+  
+      
+  Green et al. (2018) 
+ 
+Green, M. J., Marsh, T. R., Steeghs, D. T. H., et al. 2018, MNRAS,
+476, 1663
+
+  
+      
+  Hachisu &amp; Kato (2014) 
+ 
+Hachisu, I. &amp; Kato, M. 2014, ApJ, 785, 97
+
+  
+      
+  Hillenbrand et al. (2018) 
+ 
+Hillenbrand, L. A., Contreras Peña, C., Morrell, S., et al. 2018,
+ApJ, 869, 146
+
+  
+      
+  Hillenbrand et al. (2019) 
+ 
+Hillenbrand, L. A., Reipurth, B., Connelley, M., Cutri, R. M., &amp;
+Isaacson, H. 2019, AJ, 158, 240
+
+  
+      
+  Hodapp et al. (2019) 
+ 
+Hodapp, K. W., Reipurth, B., Pettersson, B., et al. 2019, AJ, 158, 241
+
+  
+      
+  Holl et al. (2018) 
+ 
+Holl, B., Audard, M., Nienartowicz, K., et al. 2018, A&amp;A, 618, A30
+
+  
+      
+  Holoien et al. (2014) 
+ 
+Holoien, T. W. S., Prieto, J. L., Stanek, K. Z., et al. 2014, ApJ,
+785, L35
+
+  
+      
+  Kaiser et al. (2010) 
+ 
+Kaiser, N., Burgett, W., Chambers, K., et al. 2010, in Society of
+Photo-Optical Instrumentation Engineers (SPIE) Conference Series, Vol. 7733,
+Ground-based and Airborne Telescopes III, ed. L. M. Stepp, R. Gilmozzi,
+&amp; H. J. Hall, 77330E
+
+  
+      
+  Kangas et al. (2016) 
+ 
+Kangas, T., Elias-Rosa, N., Lundqvist, P., et al. 2016, The
+Astronomer’s Telegram, 9071, 1
+
+  
+      
+  Kashi et al. (2019) 
+ 
+Kashi, A., Michaelis, A. M., &amp; Feigin, L. 2019, arXiv e-prints,
+arXiv:1912.07305
+
+  
+      
+  Koposov &amp; Bartunov (2006) 
+ 
+Koposov, S. &amp; Bartunov, O. 2006, in Astronomical Society of the Pacific
+Conference Series, Vol. 351, Astronomical Data Analysis Software and Systems
+XV, ed. C. Gabriel, C. Arviset, D. Ponz, &amp; S. Enrique, 735
+
+  
+      
+  Kostrzewa-Rutkowska et al. (2020) 
+ 
+Kostrzewa-Rutkowska, Z., Jonker, P. G., Hodgkin, S. T., et al. 2020,
+MNRAS, 493, 3264
+
+  
+      
+  Kostrzewa-Rutkowska et al. (2018) 
+ 
+Kostrzewa-Rutkowska, Z., Jonker, P. G., Hodgkin, S. T., et al. 2018,
+MNRAS, 481, 307
+
+  
+      
+  Kozłowski et al. (2013) 
+ 
+Kozłowski, S., Udalski, A., Wyrzykowski, Ł., et al. 2013, Acta Astron.,
+63, 1
+
+  
+      
+  Kulkarni (2020) 
+ 
+Kulkarni, S. R. 2020, arXiv e-prints, arXiv:2004.03511
+
+  
+      
+  Law et al. (2009) 
+ 
+Law, N. M., Kulkarni, S. R., Dekany, R. G., et al. 2009, PASP, 121,
+1395
+
+  
+      
+  Lemon et al. (2019) 
+ 
+Lemon, C. A., Auger, M. W., &amp; McMahon, R. G. 2019, MNRAS, 483, 4242
+
+  
+      
+  Lindegren et al. (2018) 
+ 
+Lindegren, L., Hernández, J., Bombrun, A., et al. 2018, A&amp;A, 616,
+A2
+
+  
+      
+  Lindegren et al. (2016) 
+ 
+Lindegren, L., Lammers, U., Bastian, U., et al. 2016, A&amp;A, 595, A4
+
+  
+      
+  Lipunov et al. (2010) 
+ 
+Lipunov, V., Kornilov, V., Gorbovskoy, E., et al. 2010, Advances in
+Astronomy, 2010, 349171
+
+  
+      
+  Makarov et al. (2014) 
+ 
+Makarov, D., Prugniel, P., Terekhova, N., Courtois, H., &amp; Vauglin,
+I. 2014, A&amp;A, 570, A13
+
+  
+      
+  Marton et al. (2019) 
+ 
+Marton, G., Ábrahám, P., Szegedi-Elek, E., et al. 2019, MNRAS,
+487, 2522
+
+  
+      
+  Mignard (2016) 
+ 
+Mignard, F. 2016, Gaia Technical Note GAIA-C4-TN-OCA-FM-056-1
+
+  
+      
+  Mignard et al. (2008) 
+ 
+Mignard, F., Bailer-Jones, C., Bastian, U., et al. 2008, in A Giant
+Step: from Milli- to Micro-arcsecond Astrometry, ed. W. J. Jin,
+I. Platais, &amp; M. A. C. Perryman, Vol. 248, 224–230
+
+  
+      
+  Nicholl et al. (2017) 
+ 
+Nicholl, M., Berger, E., Margutti, R., et al. 2017, ApJ, 835, L8
+
+  
+      
+  Paczynski (1996) 
+ 
+Paczynski, B. 1996, ARA&amp;A, 34, 419
+
+  
+      
+  Riello et al. (2018) 
+ 
+Riello, M., De Angeli, F., Evans, D. W., et al. 2018, A&amp;A, 616, A3
+
+  
+      
+  Rixon et al. (2014) 
+ 
+Rixon, G., Fraser, M., Koposov, S., et al. 2014, The Astronomer’s
+Telegram, 6593, 1
+
+  
+      
+  Roelens et al. (2017) 
+ 
+Roelens, M., Eyer, L., Mowlavi, N., et al. 2017, MNRAS, 472, 3230
+
+  
+      
+  Roelens et al. (2018) 
+ 
+Roelens, M., Eyer, L., Mowlavi, N., et al. 2018, A&amp;A, 620, A197
+
+  
+      
+  Seabroke et al. (2020) 
+ 
+Seabroke, G., Cropper, M., Baker, S., et al. 2020, arXiv e-prints,
+arXiv:2010.16337
+
+  
+      
+  Shappee et al. (2014) 
+ 
+Shappee, B. J., Prieto, J. L., Grupe, D., et al. 2014, ApJ, 788, 48
+
+  
+      
+  Sicilia-Aguilar et al. (2017) 
+ 
+Sicilia-Aguilar, A., Oprandi, A., Froebrich, D., et al. 2017, A&amp;A,
+607, A127
+
+  
+      
+  Smart &amp; Nicastro (2014) 
+ 
+Smart, R. L. &amp; Nicastro, L. 2014, A&amp;A, 570, A87
+
+  
+      
+  Smartt et al. (2015) 
+ 
+Smartt, S. J., Valenti, S., Fraser, M., et al. 2015, A&amp;A, 579, A40
+
+  
+      
+  Staley &amp; Fender (2016) 
+ 
+Staley, T. D. &amp; Fender, R. 2016, arXiv e-prints, arXiv:1606.03735
+
+  
+      
+  Szegedi-Elek et al. (2020) 
+ 
+Szegedi-Elek, E., Ábrahám, P., Wyrzykowski, Ł., et al. 2020,
+ApJ, 899, 130
+
+  
+      
+  Torra et al. (2020) 
+ 
+Torra, F., Castañeda, J., Fabricius, C., et al. 2020, arXiv
+e-prints, arXiv:2012.06420
+
+  
+      
+  von Neumann (1941) 
+ 
+von Neumann, J. 1941, Ann. Math. Statist., 12, 367
+
+  
+      
+  Wenger et al. (2000) 
+ 
+Wenger, M., Ochsenbein, F., Egret, D., et al. 2000, A&amp;AS, 143, 9
+
+  
+      
+  Wevers et al. (2018) 
+ 
+Wevers, T., Jonker, P. G., Hodgkin, S. T., et al. 2018, MNRAS, 473,
+3854
+
+  
+      
+  Wevers et al. (2019) 
+ 
+Wevers, T., Pasham, D. R., van Velzen, S., et al. 2019, MNRAS, 488,
+4816
+
+  
+      
+  Wyrzykowski et al. (2014) 
+ 
+Wyrzykowski, Ł., Kostrzewa-Rutkowska, Z., Kozłowski, S., et al.
+2014, Acta Astron., 64, 197
+
+  
+      
+  Wyrzykowski et al. (2020) 
+ 
+Wyrzykowski, Ł., Mróz, P., Rybicki, K. A., et al. 2020, A&amp;A,
+633, A98
+
+  
+      
+  Xiang et al. (2017) 
+ 
+Xiang, D., Song, H., Wang, X., et al. 2017, The Astronomer’s Telegram,
+10442, 1
+
+  
+      
+  Yaron et al. (2019) 
+ 
+Yaron, O., Gal-Yam, A., Ofek, E., Sass, A., &amp; Knezevic, N. 2019,
+Transient Name Server AstroNote, 15, 1
+
+  
+      
+  Young et al. (2015) 
+ 
+Young, K. E., Young, C. H., Lai, S.-P., Dunham, M. M., &amp; Evans,
+Neal J., I. 2015, AJ, 150, 40
+
+  
+    
+ 
+ 
+ 
+  Appendix A  Cyclic processing and catalogue changes 
+
+ 
+ Cyclic processing is a reprocessing of all the  Gaia   data that occurs between IDT processing and the main data releases. It includes some of the same kinds of processing as IDT (but there are also many additional activities), but at greater leisure and with more computationally-expensive algorithms. In particular, cyclic processing repeats and revises the mapping of transits to sources, using an improved spatial cross-match with improved astrometry (see   Torra et al. 2020  ). Cyclic processing happens long after  GSA  transients have been raised and published from a given set of observations. The published alerts are not revised to reflect changes to flux measurement. 
+ 
+ 
+ Of necessity, alerts processing uses IDT’s working source-catalogue to build the lightcurves. Periodically (on exactly two occasions up to the end of 2020) IDT changes its working catalogue to the most-recent cyclic catalogue. To accommodate this, the alerts database has to be updated to the new catalogue, such that old and new observations may still be combined into lightcurves. 
+ 
+ 
+ There is never a one-to-one mapping between the old and new working catalogues: cyclic processing uses an improved astrometric solution, which can result in splits and mergers of IDT’s sources to best fit a new clustering analysis of the sky (see   Torra et al. 2020  ). And importantly for  GSA , a magnitude criterion was employed in the clustering algorithm to help disentangle valid and spurious detections into different clusters. This means that transits forming a lightcurve of a published alert could end up assigned to different sources in the new catalogue, especially for a highly variable (e.g. transient) source, where the bright and faint parts of a lightcurve may appear in the catalogue as distinct sources. An additional algorithm was later added to the cyclic processing in an attempt to improve matching for these variable sources. 
+ 
+ 
+ When IDT’s working catalogue is updated, then we map the transits of published alerts to their new sourceIds (if they have changed). Where the update results in multiple sourceIds associated with a single alert, the alert lightcurve is visually inspected including all positionally coincident transits, and if necessary additional sourceIds are assigned to the published alert (these are called  mixed-in sources ). In this event the published lightcurve will be updated with future transits belonging to any of the sources assigned to the published alert. 
+ 
+ 
+ 
+  Appendix B  Photometric One Day Calibration 
+
+ 
+ In  GSA  we store raw IDT fluxes in the database, and calibrate all transit photometry on-the-fly via a database function. The parameters used by the function are derived from the Photometric One Day Calibration (PODC). PODC is generated on an approximately monthly timescale by DPCI, but with a one-day cadence. Thus the  GSA  photometric calibration is always out-of-date, and relies on the generally stable and slowly varying throughput of the  Gaia  instruments. The PODC calibration is a simplified and non-iterative version of the calibration applied by DPCI for the production of the main  Gaia  data releases. We also note that PODC does not include a  link  calibration (  Evans et al. (2018)  ) to bring the distinct  Gaia  instrument configurations (gates and window classes) into agreement. Finally, although the PODC calibration includes colour terms, we decided to neglect these in implementation. This is because there are significant numbers of transits of alerting sources where we are missing BP and/or RP photometry (sometimes these data are delivered later). In Figure   24   we show the time evolution of the PODC derived calibration factors for the 110 calibration units corresponding to the ungated windows for the faintest sources (fainter than      G  mag   ∼  16   \rm{G_{mag}}\sim 16   ). 
+ 
+  
+  Figure 24:  Calibration factors returned by PODC for the 110 calibration units corresponding to the ungated windows for the faintest sources (fainter than      G  mag   ∼  16   \rm{G_{mag}}\sim 16   ). The calibration factors for the calibration unit corresponding to AF8, row 2 in the following field-of-view (FFoV) is shown in red. The time interval covers the range of IDT runs from 1046 to 4724 used in this paper, and is expressed in days in on-board mission time (OBMT).
+Excursions in the daily measured calibration factor can and do occur, these can result from large numbers of cosmic rays/charged particle events as well as micrometeroid hits.
+Insert lower left: (indicated by magenta arrow) excursion which occurred roughly 2 days after the CME X9.3 of September 2017.
+Insert lower right: close-up of the more typical stable behaviour of the calibration factor derived by PODC. We note the jump around OBMT 1861.9 is a refocusing of both FOVs.
+ 
+ 
+ 
+ We compared the PODC calibration to the iterative  Gaia   DR2    G  G   -band calibration  ( Evans et al. 2018 ;  Riello et al. 2018 )  for a set of 184 000 sources, which have been randomly selected to lie in the SDSS DR7 footprint (this avoids the most crowded regions of the Galactic plane). We required the sources to have a minimum of 10  Gaia   field-of-view transits, and we use the median of the per-CCD PODC calibrated fluxes as representative of the per-transit CCD flux. Because PODC was initialised twice, with two distinct magnitude zeropoints, we apply these internal zeropoints to transform from fluxes to magnitudes. For the DR2 fluxes we use the revised photometric zeropoints  14    14 
+             14 
+            
+            
+            
+           https://www.cosmos.esa.int/web/gaia/iow_20180316     published in March 2018. 
+ 
+ 
+ Some striking features can be seen in the difference between the PODC and the DR2 photometry (see Fig   25  ). The first is that there are two discontinuities (at the few per cent level) at    G  G   (DR2)   ∼  \sim   13 and    G  G   (DR2)   ∼  \sim   16. These both correspond to changes in the on-board window class allocated to a source, thus the size and binning of the readout window  ( de Bruijne et al. 2015 ) . At     G  =  13   G=13    the window changes from 2D (for brighter sources) to 1D (window Class=1), while at     G  =  16   G=16    the 1D window changes size from 18 to 12 pixels Along Scan (window Class=2). These steps are best explained by the lack of a  link  calibration in PODC (see earlier). 
+ 
+ 
+ The second feature visible in Fig.   25   is a clear non-linear trend between offset and magnitude for sources fainter than     G  =  16   G=16   . The model overlaid on the figure is a fit to the median offset between PODC and DR2 in discrete magnitude bins, ranging from     +  0.05   +0.05    at     G  =  16.2   G=16.2    to     −  0.025   -0.025    at     G  =  20.4   G=20.4   . We use a quadratic model fitted to the magnitude term: 
+ 
+ 
+ 
+
+  
+  
+       G  PODC   −   G  DR2    =     −  0.69   +   0.094  ​   G  DR2     −   0.003  ​   G  DR2  2      G_{\rm PODC}-G_{\rm DR2}=-0.69+0.094G_{\rm DR2}-0.003G_{\rm DR2}^{2}    
+  
+  (3)    
+ 
+ 
+ 
+ shown as a dashed red line in the same Figure. It is not clear where this apparent non-linearity arises, but we note that  Gaia  DR2 takes Intermediate Data Update fluxes as input, which have improved image parameter determination upon that implemented in IDT, as well as a better PSF/LSF model, better background treatment and other improvements (see   Lindegren et al. 2018  ). 
+ 
+  
+  Figure 25:  Offset between PODC and DR2 calibrated sources as a function of DR2    G  G    magnitude. Sources must have a minimum of 10  Gaia   transits for inclusion, and were selected to have overlaps with the SDSS footprint, hence avoiding regions of low Galactic latitude and high extinction. A simple quadratic model (shown as a dashed red line) shows the residual magnitude dependence for sources fainter than     G  =  16   G=16   . 
+ 
+ 
+ The third feature of note in Fig.   25   is the large scatter in      G   P  ​  O  ​  D  ​  C    −   G   D  ​  R  ​  2     G_{PODC}-G_{DR2}    at any    G  G   (DR2), and the sequence actually looks bimodal beyond    G  G   (DR2)      ∼  17   \sim 17   . In order to test the hypothesis that this is a colour effect (because we excluded the colour-term in our implementation of PODC), we show the residuals from the model for sources fainter than     G  =  16   G=16    in Fig.   26  . Indeed, there is a significant linear trend with BP–RP which explains most of the observed scatter. For completeness, the model fit to the data shown in the figure leads to an updated version of Equation   3  , such that: 
+ 
+ 
+ 
+
+  
+  
+       G  PODC   −   G  DR2    =     −  0.67   +   0.094  ​   G  DR2     −   0.003  ​   G  DR2  2    −   0.015  ​   (    B  ​  P   −   R  ​  P    )      G_{\rm PODC}-G_{\rm DR2}=-0.67+0.094G_{\rm DR2}-0.003G_{\rm DR2}^{2}-0.015(BP-RP)    
+  
+  (4)    
+ 
+ 
+  
+  Figure 26:  Difference between data and quadratic magnitude model (see Fig   25  ) as a function of  Gaia   BP–RP colour. 
+ 
+  
+ 
+ 
+  Appendix C  Computing arrangements 
+
+ 
+ The alerts cluster is co-located with, but distinct from, DPCI.
+Our cluster is built around a large, PostgreSQL Relational Database Management System (RDBMS). A dedicated, 32-core server holds the primary copies of the databases and an identical machine holds a secondary, read-only copy of each database, kept current by synchronous replication. These replica databases were originally installed as protection against data loss, a role that has never been exercised. They now serve to increase performance by spreading the query load across two servers. Each database server has 176 TB of bulk-data space, arranged as a RAID 6. The alerts computers are interconnected, and connected to DPCI, by an Infiniband network. 
+ 
+ 
+ The alerts pipeline is divided into: a batch application for ingestion of data, and primary data-reduction; a batch application for filtering of candidate alerts; a web application for human assessment of candidates surviving automatic filtering; and further web-applications for publishing selected alerts.
+The data reduction application, which handles the greatest volume of data in each run, is assigned its own 64-core server. An identical server is held in readiness to take over should the first one fail. In practice, this reserve server is used for testing, for exploration of new algorithms, and occasionally for large-scale rearrangements of the main database. Each data-reduction server has 22 TB of data space to receive new data from DPCI. This holds roughly six months of data and allows reprocessing to correct errors or improve results over this span of the mission. 
+ 
+ 
+ The other applications run in virtual machines hosted on a pair of smaller servers. There is also a disc-server for back-ups of the main databases, with a capacity of 284 TB. 
+ 
+ 
+ The main data-reduction application was written in Java, for performance and to conform to DPAC standards. The web applications were written in Python, using the Django framework, for ease of development. The batch-filtering application was also written in Python. 
+ 
+ 
+ The most notable feature of the computing design is that the bulk of the data is stored  in the PostgreSQL database . Compare this with the more common arrangement where only metadata are stored in the RDBMS, while the bulk is stored in flat files. Ingesting both the full input data-set, and the results of processing, reduces significantly the amount of code needed to simply move data, and allows extreme flexibility in writing the applications that consume, analyse and display the results. However, it is challenging to obtain sufficient throughput from the relational architecture. Many design choices in the database and applications are forced by the need to reduce a day’s data in six hours or less. 
+ 
+ 
+ At the time of writing, the PostgreSQL system occupies 110 TB of its storage (with some unknown and variable fraction of this reclaimable for new data), almost all of which space is taken up in ingesting and recording the transit data. This is exceptionally large for a database that is extended daily and in which roughly 5% of the contents must be scanned for daily processing. 
+ 
+ 
+ The data-set is far too large to fit comfortably into a single table for each record type, and is therefore partitioned by position of the sources into level-5 (    n   s  ​  i  ​  d  ​  e    n_{side}    = 32) HEALpixels; there are 12,288 tables for each record type that deals with individual transits or sources. This partitioning is much coarser than the level-12 mesh used elsewhere by DPAC to group Gaia sources into catalogues. The level-5 mesh was chosen because it is the closest match to the width of the Gaia field of view. Empirically, it is most efficient to query historic transit-data for a whole HEALpixel, selecting transits only for those sources that have received new data in current run, than to make one query per source with new data. The level-5 mesh minimises simultaneously the number of these expensive queries and the number of rows touched by a query that relate to sources outside the current scan. 
+ 
+ 
+ The queries to ingest and to raise data cannot be straightforward in such a highly-stressed system; they have to be highly tuned for performance. This precludes the use of generic, object-relational-mapping libraries to generate queries. Instead, the application code forms its queries directly.
+In order to achieve performance, much parallelism is needed, and the number of threads accessing the data has to be chosen carefully. We knew from pre-mission tests that the application was not the bottleneck and could be given sufficient threads of execution to saturate the database engine. Later experiments showed that the database performance, for this application, is limited by CPU power on the database server, not by I/O capacity; the complexity of the queries dominates. Therefore, the ideal arrangement is to have one application thread accessing the database per CPU core on the database server: 32 such threads in our system. The data-reduction servers have 64 CPU cores and to use these we run two second-level threads per HEALpixel to consume the raised data from the memory of the data-reduction server.
+We feel that we have reached a practical limit in the size of database that can be hosted on a single RDBMS-server. Any major expansion (beyond routine addition of daily data for the remaining mission) or rearrangement of the database would drive us to a multi-server solution with partitioning across computers. This would be massively more expensive and we are happy that we have managed to do the work with single servers. We note that while it is possible to tune the daily data-flow for acceptable performance, whole-database operations are uncomfortably slow. This includes data-model changes that add columns; weekly back-ups of the database; and especially changes to the IDT working-catalogue that force us to update the transit-source mapping for the whole data-set. The latter operation requires down-time of at least one week. When using PostgreSQL at this scale, any routine operation becomes a significant campaign that requires careful planning. 
+ 
+  
+ 
+ 
+  Appendix D  Abbreviations used in this paper 
+
+ 
+ 
+ 
+ 
+ AC 
+ – 
+ across-scan direction  
+ 
+ ADS 
+ – 
+ Astrophysics Data System  
+ 
+ AF 
+ – 
+ Astrometric Field  
+ 
+ AGIS 
+ – 
+ Astrometric Global Iterative Solution  
+ 
+ AL 
+ – 
+ along-scan direction  
+ 
+ ASAS 
+ – 
+ All-Sky Automated Survey  
+ 
+ ASAS-SN 
+ – 
+ The ASAS Supernova survey  
+ 
+ ATEL 
+ – 
+ Astronomer’s Telegram  
+ 
+ BP/RP 
+ – 
+ Blue Photometer/Red Photometer  
+ 
+ CBAT 
+ – 
+ Central Bureau for Astronomical  
+ 
+  
+  
+ Telegrams  
+ 
+ CCD 
+ – 
+ charge-coupled device (detector)  
+ 
+ CME 
+ – 
+ Coronal Mass Ejection  
+ 
+ CPU 
+ – 
+ Central Processing Unit  
+ 
+ csv 
+ – 
+ comma separated values (file type)  
+ 
+ CV 
+ – 
+ Cataclysmic Variable  
+ 
+ Dec 
+ – 
+ Declination  
+ 
+ DPAC 
+ – 
+ Data Processing and Analysis Consortium  
+ 
+ DPCI 
+ – 
+ Data Processing Centre in Cambridge  
+ 
+ DR2 
+ – 
+  Gaia ’s Data Release 2, 25 April 2018  
+ 
+ DR3 
+ – 
+  Gaia ’s Data Release 3, expected 2022  
+ 
+ ESA 
+ – 
+ European Space Agency  
+ 
+ ESO 
+ – 
+ European Southern Observatory  
+ 
+ ESOC 
+ – 
+ European Space Operations Centre  
+ 
+  
+  
+ (Darmstadt, Germany)  
+ 
+ ETL 
+ – 
+ Extract Transform Load  
+ 
+ FOV 
+ – 
+ Field of View  
+ 
+    G  G    
+ – 
+  Gaia ’s ‘white light’ photometric band  
+ 
+ GDR2 
+ – 
+  Gaia   Data Release 2  
+ 
+ GoF 
+ – 
+ Goodness-of-Fit  
+ 
+ GSA 
+ – 
+  Gaia   Science Alerts  
+ 
+ HEALpix 
+ – 
+ Hierarchical Equal Area  
+ 
+  
+  
+ isoLatitude Pixelisation  
+ 
+ HRD 
+ – 
+ Hertzsprung-Russell diagram  
+ 
+ IAU 
+ – 
+ International Astronomical Union  
+ 
+ IDT 
+ – 
+ Initial Data Treatment  
+ 
+ IGSL 
+ – 
+ Input  Gaia  Source List  
+ 
+ IoA 
+ – 
+ Institute of Astronomy, Cambridge  
+ 
+ IPAC 
+ – 
+ Infrared Processing and Analysis  
+ 
+  
+  
+ Center (NASA)  
+ 
+ iPTF 
+ – 
+ intermediate Palomar Transient Factory  
+ 
+ LSF 
+ – 
+ Line Spread Function  
+ 
+ MAD 
+ – 
+ Median Absolute Deviation  
+ 
+ MASTER 
+ – 
+ Mobile Astronomical System of  
+ 
+  
+  
+ Telescope-Robots  
+ 
+ MOC 
+ – 
+ Mission Operations Centre (Darmstadt,  
+ 
+  
+  
+ Germany)  
+ 
+ NASA 
+ – 
+ National Aeronautics and Space  
+ 
+  
+  
+ Administration  
+ 
+ NED 
+ – 
+ NASA/IPAC Extragalactic Database  
+ 
+ NUTS 
+ – 
+ Nordic Optical Telescope Unbiased  
+ 
+  
+  
+ Transient Survey  
+ 
+ OBMT 
+ – 
+ On Board Mission Time  
+ 
+ OGA 
+ – 
+ On-ground Attitude  
+ 
+ OGLE 
+ – 
+ Optical Gravitational Lensing Experiment  
+ 
+ PanSTARRS 
+ – 
+ Panoramic Survey Telescope and Rapid  
+ 
+  
+  
+ Response System  
+ 
+ PESSTO 
+ – 
+ Public ESO Spectroscopic Survey of  
+ 
+  
+  
+ Transient Objects  
+ 
+ PODC 
+ – 
+ Photometric One-day Calibration  
+ 
+ PPE 
+ – 
+ Prompt Particle Event  
+ 
+ PSF 
+ – 
+ Point Spread Function  
+ 
+ 
+ 
+  
+ 
+ 
+ 
+ 
+ QSO 
+ – 
+ Quasi Stellar Object  
+ 
+ RA 
+ – 
+ Right Ascension  
+ 
+ RAID 
+ – 
+ Redundant Array of Independent Discs  
+ 
+ RBF 
+ – 
+ Radial Basis Function  
+ 
+ RDBMS 
+ – 
+ Relational Database Management System  
+ 
+ RMS 
+ – 
+ root mean square  
+ 
+ RSS 
+ – 
+ Really Simple Syndication  
+ 
+ RVS 
+ – 
+ Radial Velocity Spectrograph ( Gaia )  
+ 
+ SDSS 
+ – 
+ Sloan Digital Sky Survey  
+ 
+ SEDM 
+ – 
+ Spectral Energy Distribution Machine  
+ 
+  
+ – 
+ (spectrograph)  
+ 
+ SLSN 
+ – 
+ Superluminous Supernova  
+ 
+ SM 
+ – 
+ Sky mapper ( Gaia )  
+ 
+ SN 
+ – 
+ Supernova  
+ 
+ SOC 
+ – 
+ Science Operations Centre (Madrid, Spain)  
+ 
+ SSO 
+ – 
+ Solar System object  
+ 
+ SVM 
+ – 
+ Support Vector Machine  
+ 
+ TCB 
+ – 
+ Barycentric Coordinate Time  
+ 
+ TNS 
+ – 
+ Transient Name Server  
+ 
+ URL 
+ – 
+ Uniform Resource Locator (web address)  
+ 
+ UTC 
+ – 
+ Coordinated Universal Time  
+ 
+ VOEvent 
+ – 
+ the Virtual Observatory Event language  
+ 
+ XP 
+ – 
+ shorthand for BP/RP  
+ 
+ XRB 
+ – 
+ X-ray binary star  
+ 
+ VSX 
+ – 
+ International Variable Star Index database  
+ 
+ YSO 
+ – 
+ Young Stellar Object  
+ 
+ ZTF 
+ – 
+ Zwicky Transient Facility  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+   
+    Experimental support, please
+     view the build logs 
+    for errors. Generated by
+     
+       
+        L
+         A 
+        T
+         E 
+       
+       xml 
+       
+     .
+   
+   
+     Instructions for reporting errors 
+     We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+      support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+      methods listed below: 
+     
+       Click the "Report Issue"  ( 
+             
+           )  button, located in the page header. 
+     
+      Tip:  You can select the relevant text first, to include it in your report. 
+     Our team has already identified  the following issues . We appreciate your time reviewing and reporting rendering errors we
+      may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+      should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+      all. 
+     Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a  list of packages that need conversion , and welcome  developer contributions . 
+   
+  
+   
+     
+       
+        We gratefully acknowledge support from our   major funders  ,
+          member institutions   ,    ,
+        and all contributors.
+       
+       
+         About   &middot; 
+         Help   &middot; 
+         Contact   &middot; 
+         Subscribe   &middot; 
+         Copyright   &middot; 
+         Privacy   &middot; 
+         Accessibility   &middot; 
+         Operational Status  (opens in new tab)  
+       
+     
+   
+  
+   
+      
+       
+     
+   
+  
+ 

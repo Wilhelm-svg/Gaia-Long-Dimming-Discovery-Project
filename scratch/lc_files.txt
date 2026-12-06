@@ -1,0 +1,5 @@
+C:\Users\wmull\src\Gaia-Long-Dimming-Discovery-Project\data\lc\1764224479021128576.parquet
+C:\Users\wmull\src\Gaia-Long-Dimming-Discovery-Project\data\lc\187051804337826944.parquet
+C:\Users\wmull\src\Gaia-Long-Dimming-Discovery-Project\data\lc\1872369827092404864.parquet
+C:\Users\wmull\src\Gaia-Long-Dimming-Discovery-Project\data\lc\1872553140606722304.parquet
+C:\Users\wmull\src\Gaia-Long-Dimming-Discovery-Project\data\lc\1873016138081889024.parquet

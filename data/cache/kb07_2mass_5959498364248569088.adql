@@ -1,0 +1,3 @@
+-- service: https://irsa.ipac.caltech.edu/TAP
+-- fetched: 2026-12-06 17:22:17
+SELECT designation, j_m, j_msigcom, h_m, h_msigcom, k_m, k_msigcom, ph_qual, cc_flg, jdate FROM fp_psc WHERE CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 260.52216, -42.45834, 0.0008333333333333334)) = 1

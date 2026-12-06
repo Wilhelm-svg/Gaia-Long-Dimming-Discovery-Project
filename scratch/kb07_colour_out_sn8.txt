@@ -1,0 +1,19 @@
+Gaia17akq: GSP-Phot A_G=2.316 A_BP=3.005 A_RP=1.796 A_BP/A_RP=1.673 E(BP-RP)/A_G=0.522 A_BP/A_G=1.297 A_RP/A_G=0.775
+  N epochs 53 -> 37 after S/N>8 and outlier cut (1 outliers); baseline G=17.98 BP-RP=1.915; max dG used=1.11
+  slope dE(BP-RP)/dG = 0.150 +- 0.231; slope dBP/dG=1.056 dRP/dG=0.906 +- 0.056
+  epochs with dG>0.6: N=2 median dG=0.98 median E(BP-RP)=0.169 median dBP/dRP=1.24
+Gaia19apf: GSP-Phot extinction unphysical (A_G=-0.088); no source-specific dust slope
+  N epochs 112 -> 109 after S/N>8 and outlier cut (3 outliers); baseline G=16.51 BP-RP=0.236; max dG used=2.15
+  slope dE(BP-RP)/dG = 0.137 +- 0.037; slope dBP/dG=1.055 dRP/dG=0.917 +- 0.027
+  epochs with dG>0.6: N=32 median dG=1.24 median E(BP-RP)=0.068 median dBP/dRP=1.06
+Gaia19dss: GSP-Phot A_G=0.461 A_BP=0.584 A_RP=0.349 A_BP/A_RP=1.675 E(BP-RP)/A_G=0.511 A_BP/A_G=1.268 A_RP/A_G=0.757
+  N epochs 65 -> 54 after S/N>8 and outlier cut (3 outliers); baseline G=18.36 BP-RP=1.238; max dG used=0.76
+  slope dE(BP-RP)/dG = 0.231 +- 0.129; slope dBP/dG=1.059 dRP/dG=0.829 +- 0.060
+  epochs with dG>0.6: N=2 median dG=0.68 median E(BP-RP)=-0.253 median dBP/dRP=0.62
+
+Gaia19dss ZTF oids: {(488104100010472, 'zg'): 236, (488204100085643, 'zr'): 369, (488304100163248, 'zi'): 3, (1481109100066872, 'zg'): 5, (1481209100148062, 'zr'): 13}
+                    n       r       g     gr     ge
+phase                                              
+low 2019-24        37  20.193  20.769  0.659  0.164
+pre-fade 2018-19   28  18.480  19.220  0.776  0.069
+recovered 2024-25  18  18.355  19.090  0.635  0.064

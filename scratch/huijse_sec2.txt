@@ -1,0 +1,135 @@
+﻿=== 4.3 A variability atlas at 50790 ===
+4.3 A variability atlas of the latent space 
+(a) 
+(b) 
+Figure 4 : Two-dimensional projection of the latent space for the bright ( 4(a) ) and faint ( 4(b) ) regimes. The colour scale indicates source density on a logarithmic scale. Sources with a combined visualisation coordinate uncertainty above the 99th percentile have been excluded.
+The labelled dashed rectangles mark the regions shown in Figs. 5 and 6 , respectively. 
+Figure 5 : Atlas of the visualisation space for the bright model. Each panel shows one of the regions marked by dashed rectangles in Fig. 4(a) . Grey shading gives the density of the full bright sample, coloured points are the sources with a reference label (Sect. 4.2 ), and only the classes with a significant presence in a given region are drawn. Class colours are consistent across all panels. 
+Figure 6 : As Fig. 5 , for the faint model. The regions are those marked in Fig. 4(b) . 
+Having established that the visualisation coordinates preserve the neighbourhood structure of the main variability classes, we use them to chart the latent space. Figure 4 shows the projections of both regimes, without the 1% of sources with the largest combined visualisation uncertainty (above 13.31 in the bright and 7.51 in the faint model); Listing F.2 gives the query for the bright data. Both projections are highly structured, with well-separated overdensities. Figures 5 and 6 show the regions marked in Fig. 4 , with the sources with a reference label (Sect. 4.2 ) coloured by class. 
+In the bright projection, each main class is concentrated in one region: ECL in A ( 92 % of the labelled ECL), SOLARLIKE ( 77 % ) and YSO ( 86 % ) in B, LPV in C ( 95 % ), RR in D ( 99.5 % ) and DSCT | SXPHE in E ( 97 % ).
+Small groups of ELL and SYST appear among the LPVs of region C.
+In region B the YSOs lie at the interface between SOLARLIKE and LPV, matching their confusion in Sect. 4.2.1 . Two thirds of the Cepheids also lie in this region, apart from those of region D, which border the RR Lyrae. They are much redder ( B ​ P − R ​ P = 2.07 ± 0.85 , mean and standard deviation, against 1.08 ± 0.31 in region D), consistent with stronger interstellar reddening.
+The RR Lyrae of region D split into two structures, which correspond to types ab and c (Fig. 11 ).
+In region E an arc of ACV, SOLARLIKE and CP sources lies above the DSCT | SXPHE structure, and the 38 GDOR with a reference label lie on top of its SOLARLIKE sources.
+Region F gathers the hot variables: BE | GCAS, with compact concentrations of α  Cygni stars (ACYG), SDB, BCEP and SPB at distinct locations, and a group of SYST whose variability is presumably dominated by the hot component. 
+The faint projection is organised in the same way. Region G holds the extragalactic variables, absent from the bright sample ( 89 % of the AGN and of the BLAZAR), with CV and MICROLENSING at the interface with SOLARLIKE. Region H is the counterpart of region B, with SOLARLIKE and YSO above the LPVs, ELL at the interface and a compact cluster of Cepheids; it hosts the reddest sources of the faint sample. Region I gathers the compact and hot variables WD, SDB and BE | GCAS (each above 95 % ), and region J the ECL ( 94 % ), with ELL embedded in them. Region K contains most of the DSCT | SXPHE and a mixture of SOLARLIKE and YSO bluer than that of region H, joined by an arm of sources with dominant frequencies near 12 d − 1 , a harmonic of the Gaia spin frequency (Sect. 4.2.3 ). In region L the RR Lyrae again split by pulsation mode (Fig. 11 ), but the Cepheids are embedded in their distribution rather than detached from it. 
+Overall, the latent spaces organise the classes into contiguous, astrophysically coherent territories, with overlaps localised at the interfaces expected from shared physical mechanisms. 
+4.4 Location in the colour-magnitude diagram 
+To validate the structures seen in the visualisation space of Fig. 4 , we examine where the sources fall in the colour-magnitude diagram (CMD), noting that the parallax, and hence the luminosity, was not available to the models at any stage. 
+We concentrate on the non-radial pulsators because they are potential targets for asteroseismology ( Aerts 2021 ) .
+The four classes considered here sample both mode types: pressure (p) modes dominate in BCEP and DSCT | SXPHE, gravity (g) modes in SPB and γ  Doradus stars (GDOR; Aerts et al. 2023 ), while both these modes occur in observed hybrid pulsators ( Uytterhoeven et al. 2011 ) .
+For the classical radial pulsators in Gaia DR4 we refer the reader to Clementini et al. (2026) ,
+Ripepi et al. (2026) and Gaia Collaboration et al. (2026b) .
+Unlike these radial pulsators, whose catalogues are close to complete, non-radial pulsators on the main sequence leave considerable room for new discoveries: within our selection we recover 1.7 times as many DSCT | SXPHE candidates as there are Gaia DR4 labelled ones, and far more GDOR. 
+For each class we define one or more rectangular regions in the visualisation
+=== 5 Conclusions at 63442 ===
+5 Conclusions 
+We have presented the neural network framework behind vari_unsupervised , a new Gaia DR4 product that provides an 18-dimensional latent representation, and a two-dimensional projection for more than 100 million variable source candidates. The framework compresses selected Gaia data products with dedicated autoencoders and fuses the resulting codes with a VaDE network. Two models were trained: VADE_BRIGHT , which uses the G band epoch photometry, the BP/RP and the RVS mean spectra, and VADE_FAINT , which drops the RVS modality. 
+The main result is that the synchronised photometric and spectroscopic coverage unique to Gaia , combined appropriately, carries enough information for the physical classes of variable sources to organise naturally, without labels.
+Known classes occupy coherent neighbourhoods, the assignments agree closely with those of the supervised classification pipeline of Chornay et al. (2026) , and where the two disagree they do so along astrophysically meaningful axes.
+Structure is preserved below the level of the class label as well, the RR Lyrae pulsation modes being separated in the projection. 
+The two published visualisation coordinates are sufficient for straightforward retrieval of the main classes: the non-radial pulsators recovered from simple rectangular selections fall in their expected loci in a CMD whose absolute magnitudes are computed from parallaxes, which were not available to the model. The same selections recover 79 % of an external sample of γ  Doradus stars identified from Gaia and TESS ( Hey and Aerts 2024 ) , a class the Gaia DR4 supervised classification largely assigns to the solar-like variables. In total the selections yield 54 906 γ  Doradus and 51 800 δ  Scuti candidates in the bright sample alone, available for follow-up. 
+The most promising extensions of this work concern the input data. Gaia delivers more than the three products used here: epoch BP/RP spectra would turn the spectral channel from a static description into a time-dependent one, and per-CCD photometry would extend the description to shorter timescales than the FoV transits.
+Astrometry would contribute differently: parallaxes add the luminosity that breaks degeneracies in variability behaviour, and excess noise flags unresolved binarity.
+A methodology that handles missing modalities natively, rather than training a separate model per subset, would probably be required. 
+Several design choices are also worth revisiting. The split at median G = 15  mag is a piecewise approximation to a dependence that is in reality continuous, both for the availability of RVS and for the behaviour of the scan-angle statistics.
+A single model conditioned on magnitude would be more principled, at the cost of the clean separation between two independently usable latent spaces that the present design provides. The number of mixture components is a fixed hyperparameter, set to 50 in both regimes and could instead be learned from data. Extending this analysis to secondary sources would enlarge the sample considerably, particularly in crowded regions, at the price of the more heterogeneous data quality. 
+Beyond the unsupervised setting, the latent variables could serve directly as input features for a supervised classifier such as that of Chornay et al. (2026) , testing whether a representation learned without labels improves on the hand-designed features currently in use. The sparsely populated regions of the latent space, and the sources that fall far from any labelled neighbour, are also a natural starting point for novelty detection. 
+Acknowledgements. 
+PH, JDR and CA acknowledge support from the BELgian Federal Science Policy Office (BELSPO) for the provision of financial support in the framework of the PRODEX Programme of the European Space Agency (ESA) under contract number 4000151081.
+PH and CA acknowledge funding from the Research Foundation Flanders (FWO) under grant agreement G051626N.
+CA and PH acknowledge financial support from the European Research Council (ERC) under the Horizon Europe programme (Synergy Grant agreement N°101071505: 4D-STAR).
+While partially funded by the European Union, views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the European Research Council. Neither the European Union nor the granting authority can be held responsible for them.
+CA acknowledges financial support from the Flemish Government under the long-term structural Methusalem funding program by means of the project SOUL: Stellar evOlution in fUll gLory, grant METH/24/012 at KU Leuven. We are grateful to Ana Núñez for designing the class colour scheme used consistently across Figs. 5 and 6 .
+This work presents results from the European Space Agency (ESA) space mission Gaia . Gaia data are being processed by the Gaia Data Processing and Analysis Consortium (DPAC). Funding for the DPAC is provided by national institutions, in particular t
+=== F ADQL queries at 124300 ===
+F ADQL queries for the Gaia archive 
+Listing F.1: Sources with primary photometry are identified by checking the following flag (bit 1). 
+⬇ 
+SELECT source_id 
+FROM gaiadr4 . all_source_photometry 
+WHERE MOD ( FLOOR ( phot_proc_flag /2), 2) = 1 
+Listing F.2: Visualisation coordinates of the sources in the bright sample ( G ≤ 15 ). The 13.31 threshold corresponds to the 99th percentile of the combined errors. The equivalent threshold for the faint sample ( model_name=VADE_FAINT ) is 7.51 . 
+⬇ 
+SELECT source_id , visualization_coordinate1 , visualization_coordinate2 
+FROM gaiadr4 . vari_unsupervised 
+WHERE model_name = ’ VADE_BRIGHT ’ 
+AND visualization_coordinate1_error * visualization_coordinate1_error 
++ visualization_coordinate2_error * visualization_coordinate2_error 
+&lt; 13.31 * 13.31 
+Listing F.3: Latent variables of the bright sources in the unsupervised table, with the best class predicted by the supervised classification for the sources outside its training set. The field classifier_name distinguishes the results of the one-versus-rest classifiers ( Ovr ) from their cross-validation results ( OvrCv ), which exist only for the training sources ( Chornay et al. 2026 ) . 
+⬇ 
+SELECT unsup . source_id , unsup . latent_coordinates , unsup . latent_coordinates_error , 
+sup . classifier_best_class_name 
+FROM ( 
+SELECT source_id , latent_coordinates , latent_coordinates_error 
+FROM gaiadr4 . vari_unsupervised 
+WHERE model_name = ’ VADE_BRIGHT ’ 
+) AS unsup 
+JOIN ( 
+SELECT source_id , classifier_best_class_name 
+FROM gaiadr4 . vari_classifier_result 
+WHERE classifier_name = ’ Ovr ’ AND used_in_training = ’ False ’ 
+AND classifier_best_class_name IS NOT NULL 
+) AS sup USING ( source_id ) 
+Listing F.4: Sample of 59 474 γ  Dor candidates recovered from the bright latent space. Includes the parameters required to place them in a colour-magnitude diagram as in Fig. 7 . Includes the cuts discussed in Sec. 4.4 , including the requirement that the hybrid and Lomb–Scargle frequencies coincide, but not the final colour cut. Only the spin-frequency cuts are omitted, as no harmonic falls within the frequency range of this class. 
+⬇ 
+SELECT source_id , phot_g_mean_mag , bp_rp , parallax , 
+ap_xp . ag_gspphot , ap_xp . ebpminrp_gspphot 
+FROM gaiadr4 . vari_unsupervised AS u 
+JOIN gaiadr4 . spurious_signal AS s USING ( source_id ) 
+JOIN gaiadr4 . vari_classifier_feature AS f USING ( source_id ) 
+JOIN gaiadr4 . gaia_source USING ( source_id ) 
+JOIN gaiadr4 . ap_xp USING ( source_id ) 
+WHERE u . model_name = ’ VADE_BRIGHT ’ AND parallax_over_error &gt; 5 
+AND u . visualization_coordinate1_error * u . visualization_coordinate1_error 
++ u . visualization_coordinate2_error * u . visualization_coordinate2_error &lt; 13.31 * 13.31 
+AND (( u . visualization_coordinate1 BETWEEN 9.45 AND 10.95 
+AND u . visualization_coordinate2 BETWEEN -19.50 AND -14.50) 
+OR ( u . visualization_coordinate1 BETWEEN 8.5 AND 9.5 
+AND u . visualization_coordinate2 BETWEEN -15.5 AND -14.50) 
+OR ( u . visualization_coordinate1 BETWEEN 8.0 AND 8.5 
+AND u . visualization_coordinate2 BETWEEN -14.5 AND -13.5)) 
+AND ( s . phot_g_scanangle_sig24 IS NULL OR NOT ( s . phot_g_scanangle_sig24 &gt; 7.984 
+OR ( s . phot_g_scanangle_sig24 BETWEEN 5.469 AND 7.984 
+AND s . astro_scanangle_sig35 IS NOT NULL AND s . astro_scanangle_sig35 &gt; 3.715))) 
+AND f . hybrid_frequency BETWEEN 0.7 AND 3.2 AND f . ls_frequency_fap_log10_g_fov &lt; -3 
+AND ABS ( f . hybrid_frequency - f . ls_frequency ) &lt; 0.0005 
+Experimental support, please
+view the build logs 
+for errors. Generated by
+L
+A 
+T
+E 
+xml 
+.
+Instructions for reporting errors 
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+methods listed below: 
+Click the "Report Issue" ( 
+) button, located in the page header. 
+Tip: You can select the relevant text first, to include it in your report. 
+Our team has already identified the following issues . We appreciate your time reviewing and reporting rendering errors we
+may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+all. 
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion , and welcome developer contributions . 
+We gratefully acknowledge support from our major funders ,
+member institutions , ,
+and all contributors.
+About &middot; 
+Help &middot; 
+Contact &middot; 
+Subscribe &middot; 
+Copyright &middot; 
+Privacy &middot; 
+Accessibility &middot; 
+Operational Status (opens in new tab) 
+
+D O N E  
+ 
+D O N E  
+ 

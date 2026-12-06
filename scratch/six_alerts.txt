@@ -1,0 +1,6 @@
+﻿Gaia19dss,2019-08-21 08:52:22,286.03471,2.14247,20.02,18.63,0.21,"unknown",2019-08-26 13:59:09,"long-term decline of ~1.6 mags in Galactic plane source",AT2019ory
+Gaia19cvt,2019-07-04 05:56:21,193.35731,-66.34838,20.47,16.11,0.41,"unknown",2019-07-07 12:19:16,"bright Galactic plane star fades by 4 mag over 2 years",AT2019krh
+Gaia19axx,2019-02-15 03:29:23,266.82742,-20.59192,19.45,18.36,0.15,"unknown",2019-03-12 17:24:50,"blue Galactic plane object fades by 1 mag over a year",AT2019bry
+Gaia19apf,2019-02-13 16:46:42,181.04791,-49.82992,17.91,16.78,0.21,"unknown",2019-02-18 17:26:07,"blue source fades by 1.7 mag over 7 months",AT2019ayf
+Gaia18dhi,2018-11-05 00:35:07,199.35980,-62.67686,20.18,18.99,0.11,"unknown",2018-11-06 15:33:38,"slow 4months >1mag decline in a red star in the galactic plane",AT2018hyd
+Gaia17akq,2017-02-12 19:50:59,260.52216,-42.45834,19.42,18.06,0.22,"unknown",2017-02-20 15:50:35,"nearly 2 mag smooth 200 d long drop in brightness of a source towards the galactic plane",AT2017ayg

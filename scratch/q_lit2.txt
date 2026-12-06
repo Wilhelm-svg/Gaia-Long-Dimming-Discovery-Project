@@ -1,0 +1,19 @@
+abs:"Gaia alerted"
+abs:"Gaia Alerts" AND abs:"young stellar"
+abs:"Gaia alerts" AND abs:classification
+abs:"Gaia Science Alerts" AND abs:"young stellar"
+abs:"Gaia science alerts" AND abs:"cataclysmic"
+abs:"Gaia science alerts" AND abs:"machine learning"
+au:Hillenbrand AND abs:Gaia AND abs:alert
+au:Contreras_Pena AND abs:Gaia
+abs:GLORIOUS AND abs:Gaia
+abs:"R Coronae Borealis" AND (abs:alert OR abs:"new candidates" OR abs:"declines")
+au:Tisserand AND abs:"R Coronae Borealis"
+abs:"long-term fading" AND abs:Gaia
+abs:Gaia AND abs:dippers AND abs:"light curves"
+abs:"Gaia DR3" AND abs:"epoch photometry" AND abs:anomal
+abs:"Gaia DR3" AND abs:"light curves" AND (abs:outlier OR abs:anomaly) AND abs:variable
+abs:"Gaia" AND abs:"long-duration dimming"
+abs:"Gaia" AND abs:"Boyajian"
+abs:"VVV" AND abs:"dipper" OR abs:"faders"
+abs:"faders" AND abs:"young stellar"

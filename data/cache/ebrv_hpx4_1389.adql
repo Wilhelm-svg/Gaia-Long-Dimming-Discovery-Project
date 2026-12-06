@@ -1,0 +1,15 @@
+-- service: https://gea.esac.esa.int/tap-server/tap
+-- fetched: 2026-12-06 11:31:40
+
+SELECT e.source_id, e.frequency, e.derived_primary_ecl_depth AS depth1, e.derived_secondary_ecl_depth AS depth2,
+       e.global_ranking, e.model_type, e.frequency_rv_consistency_flag AS f_rv_flag,
+       r.std_dev_rv, r.std_dev_over_rms_err_rv AS rv_snr, r.num_selected_rv AS n_rv, r.range_rv, r.median_rv,
+       g.ra, g.dec, g.l, g.b, g.pmra, g.pmdec, g.phot_g_mean_mag AS gmag, g.bp_rp, g.grvs_mag, g.parallax,
+       g.parallax_over_error AS plx_snr, g.ruwe, g.ipd_frac_multi_peak AS ipd_mp, g.vbroad, g.teff,
+       f.non_single_star AS nss_flag
+FROM gaiadr4.vari_eclipsing_binary AS e
+JOIN gaiadr4.vari_rad_vel_statistics AS r ON r.source_id = e.source_id
+JOIN gaiadr4.gaia_source AS g ON g.source_id = e.source_id
+LEFT OUTER JOIN gaiadr4.all_source_flags AS f ON f.source_id = e.source_id
+WHERE e.source_id BETWEEN 3127749941208809472 AND 3130001741022494719
+

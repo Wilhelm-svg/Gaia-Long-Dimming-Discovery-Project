@@ -1,0 +1,10 @@
+== ap_xp_epoch columns
+ew_espucd_halpha_uncertainty float :: Halpha pseudo-equivalent width uncertainty estimated from epoch RP spectrum
+solution_id long :: Solution Identifier
+observation_time double :: Barycentric light-travel time corrected timestamp for each observation
+transit_id long :: Transit Identifier
+teff_espucd float :: Effective temperature estimated from the epoch RP spectrum
+ew_espucd_halpha float :: Halpha pseudo-equivalent width estimated from epoch RP spectrum
+flags_espucd int :: Flag describing the quality of the epoch RP spectra
+source_id long :: Unique source identifier
+teff_espucd_uncertainty float :: Effective temperature uncertainty for the corresponding epoch RP spectrum

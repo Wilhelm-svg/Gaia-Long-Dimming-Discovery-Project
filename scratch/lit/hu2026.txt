@@ -1,0 +1,397 @@
+ Six New Circumbinary Disk Occultation (CBO) Candidates from the Zwicky Transient Facility Skip to main content Report GitHub Issue × Title: Content selection saved. Describe the issue below:
+Description: Submit without GitHub Submit in GitHub Why HTML? Report Issue Back to Abstract Download PDF Contents Reading mode Colour theme Abstract I Introduction II Candidate Search and Data
+Collection III Modeling III.1 Light Curve Model III.2 TESS Light Curve Model III.3 SED Model IV DISK-OCCULTATION SYSTEMS IV.1 ZTF-CBO-1 IV.2 ZTF-CBO-2 IV.3 ZTF-CBO-3 IV.4 ZTF-CBO-4 IV.5 ZTF-CBO-5 IV.6
+ZTF-CBO-6 V A Brief Overview of Periodic Long and Deep Eclipsing Objects VI Conclusion A Light curves of ZTF-CBO-3 to 6 References License: CC BY 4.0 arXiv:2601.16828v1 [astro-ph.SR] 23 Jan 2026 Six
+New Circumbinary Disk Occultation (CBO) Candidates from the Zwicky Transient Facility Facilities: ZTF, Gaia , 2MASS, Pan-STARRS, TESS , WISE astropy [ 6 , 4 , 5 ] , scipy [ 61 ] , emcee [ 24 ] ,
+isochrones [ 44 ] , tglc [ 34 ] Zhecheng Hu (胡哲程) Affiliation: Department of Astronomy, Tsinghua University, Beijing 10084, China Email: hzc22@mails.tsinghua.edu.cn Wei Zhu (祝伟) Affiliation:
+Department of Astronomy, Tsinghua University, Beijing 10084, China Email: weizhu@mail.tsinghua.edu.cn Shuming Wang (王书铭) Affiliation: Xingming Observatory, Urumqi 830011, Xinjiang, People’s Republic
+of China Sharon Xuesong Wang (王雪凇) Affiliation: Department of Astronomy, Tsinghua University, Beijing 10084, China Abstract Circumbinary disk occultation (CBO) systems, in which a misaligned
+circumbinary disk periodically obscures the central binary, provide unique probes of disk structure and dynamics. However, fewer than ten candidates with measured orbital periods were previously
+known. In this work, we identify six new CBO candidates, designated ZTF-CBO-1 through ZTF-CBO-6, through a systematic search of Zwicky Transient Facility (ZTF) photometry. These systems exhibit deep (
+$\gtrsim$ 1 mag) periodic dimming events with orbital periods ranging from $\sim$ 30 to $\sim$ 530 days and occultation durations spanning 32%–77% of their orbital periods. Such large duty cycles rule
+out the interpretation of circum-companion material occultation. Spectral energy distributions of ZTF-CBO-1 and ZTF-CBO-2 reveal infrared excess indicative of a dust component. TESS observations of
+ZTF-CBO-1 show no hours- to days-timescale variability during ingress and egress, indicating a smooth disk edge. These discoveries nearly double the known CBO sample, enabling meaningful population-
+level studies. Section I Introduction Periodic disk occultation events provide a unique probe of circumstellar and circumbinary material, yet remain poorly unified due to sample scarcity. While
+eclipses are widely used as a standard probe to study binary stars [ 1 , 58 , e.g.,] and exoplanets [ 13 , e.g.,] , periodic occultations by dusts are far less common. These dust occultations are
+typically divided into two classes: CircumStellar Occultations (CSOs), exemplified by $\epsilon$ Aur [ 11 ] , where a circumstellar disk eclipses its host star; and CircumBinary Occultations (CBOs),
+exemplified by KH 15D [ 37 , 63 , 15 ] , where a circumbinary disk periodically obscures the central binary 1 1 1 $\epsilon$ Aur-like and KH 15D-like do not account for all dippers, especially the
+quasi-periodic and non-periodic ones. . To date, only about a dozen CSO [ 25 ] and nine CBO candidates have known periods, preventing population-level studies of these phenomena. Large-scale
+photometric surveys have begun to expand this sample. The Optical Gravitational Lensing Experiment phase III [ 60 , OGLE-III;] and the ZTF [ 7 , 42 ] have discovered disk occultation events during
+searches for variable stars [ 31 , 14 , 67 , e.g.,] , yielding at least four CSO systems (OGLE-LMC-ECL-17782, OGLE-LMC-ECL-11893, OGLE-BLG182.1.162852, and ZTF J1852+1249; Graczyk et al. 31 , Dong et
+al. 19 , Rattenbury et al. 50 , Bernhard and Lloyd 9 ) and two CBO systems (Bernhard-1 and 2; Zhu et al. 67 , Hu et al. 35 ). Additionally, the VISTA Variables in the Via Lactea Survey [ 43 , VVV;]
+and the All-Sky Automated Survey for Supernovae [ 56 , 39 , ASAS-SN;] have conducted targeted searches for large-amplitude dimming events [ 40 , 32 , 36 ] , identifying one CSO candidate [ 65 , 25 ,
+ASASSN-24fw;] and one CBO candidate [ 40 , VVV J180502.29-242501.4;] . KH 15D remains the prototypical CBO system and demonstrates the scientific potential of such objects. In this system, a
+misaligned circumbinary disk periodically occults the binary stars, producing characteristic flux variations [ 15 , 63 ] . Decades of follow-up observations have yielded rich insights. Light curve
+modeling constrains the disk-binary mutual inclination of $\sim$ 15 ∘ and disk warping of $\sim$ 10 ∘ [ 63 , 49 ] . Multi-band photometry reveals clumpy structure at the disk edge composed of large
+dust grains [ 2 , 28 ] . Spectroscopic observations has made use of the occultation process to isolate the origin of different spectral features. These observations identified water ice and methane in
+the disk [ 3 ] , the potential [O I] emission from the gaseous disk surface [ 22 ] , bipolar jets [ 18 , 45 ] , and pulsed accretion near pericenter passage [ 33 ] . The recent discovery of two
+additional CBO systems, Bernhard-1 and Bernhard-2 [ 67 ] , demonstrates that KH 15D-like systems are not unique. Furthermore, they are later confirmed through joint radial velocity and photometric
+analysis [ 35 , Hu et al. in prep] . This motivates systematic searches for additional candidates to enable population-level studies. In this paper, we report six new CBO candidates identified through
+a systematic search of ZTF photometric data. These candidates exhibit periodic deep ( $\gtrsim$ one magitude), long-duration ( $\gtrsim$ 30% of the orbital periods) dimming events consistent with
+circumbinary disk occultation. Three candidates (ZTF-CBO-1, 3, and 4) were initially identified by co-author S.M. Wang through an independent search as an amateur astronomer, while subsequent vetting
+and complementary searches yielded the remaining three. This paper is organized as follows. Section II describes the search process and cross-matching with other observations. Section III presents the
+light curve and spectral energy distribution models. Section IV reports the detailed analysis of each system. Section V provides an overview of known periodic deep-and-long eclipsing events, and
+Section VI discusses our conclusions. Table 1: Basic and SED information of the six circumbinary disk occultation candidates. Parameter / Filter ZTF-CBO-1 ZTF-CBO-2 ZTF-CBO-3 ZTF-CBO-4 ZTF-CBO-5 ZTF-
+CBO-6 Gaia DR3 ID 3439543092062056576 4094461626879471616 4145750923747039104 2058213238096217600 4104926233160064128 3426641014604832128 RA J2000 $06^{\rm h}28^{\rm m}53\fs 10$ $18^{\rm h}16^{\rm
+m}27\fs 04$ $18^{\rm h}16^{\rm m}39\fs 94$ $20^{\rm h}05^{\rm m}10\fs 39$ $18^{\rm h}35^{\rm m}26\fs 56$ $06^{\rm h}04^{\rm m}07\fs 56$ Dec J2000 $+33\arcdeg 33\arcmin 56\farcs 6$ $-19\arcdeg
+47\arcmin 21\farcs 1$ $-15\arcdeg 44\arcmin 33\farcs 9$ $+33\arcdeg 42\arcmin 31\farcs 6$ $-12\arcdeg 51\arcmin 40\farcs 3$ $+25\arcdeg 35\arcmin 00\farcs 0$ Parallax (mas) $0.67\pm 0.04$ $0.56\pm
+0.21$ $0.64\pm 0.11$ $0.4\pm 0.6$ $0.41\pm 0.16$ $0.0\pm 0.6$ $P$ (days) $529.32\pm 0.03$ $74.454\pm 0.005$ $151.380\pm 0.005$ $30.2566\pm 0.0004$ $61.2764\pm 0.0022$ $149.615\pm 0.012$
+$t_{\mathrm{in}}$ (MJD) $58725.27\pm 0.07$ $59009.69\pm 0.09$ $58638.94\pm 0.05$ $58334.221\pm 0.017$ $59030.304\pm 0.022$ $59177.55\pm 0.06$ $t_{\mathrm{out}}$ (MJD) $58895.69\pm 0.04$ $59055.09\pm
+0.05$ $58693.254\pm 0.028$ $58351.652\pm 0.015$ $59055.22\pm 0.05$ $59295.14\pm 0.12$ $v_{\mathrm{in}}$ ( $R_{\star}$ /day) $0.0619\pm 0.0005$ $0.193\pm 0.006$ $0.0953\pm 0.0009$ $0.709\pm 0.018$
+$2.91\pm 0.11$ † $0.236\pm 0.008$ $v_{\mathrm{out}}$ ( $R_{\star}$ /day) $0.0852\pm 0.0009$ $0.205\pm 0.004$ $0.1126\pm 0.0007$ $1.46\pm 0.05$ $0.628\pm 0.024$ $0.240\pm 0.012$ SED magnitudes in out
+in out in out in out in out in out $g$ 16.692(5) 15.5156(28) … 19.89(5) 19.72(4) 17.525(8) … … 19.96(4) 19.006(19) 21.97(18) 20.32(6) $r$ 16.121(4) 15.0625(20) 20.49(7) 18.199(17) … 16.679(5) … …
+18.697(17) 18.080(12) 20.64(6) … $i$ … 14.8678(19) 19.56(3) 17.085(7) 17.606(8) 16.120(3) 20.53(12) 19.084(25) 18.107(12) 17.249(7) 19.68(4) 18.569(15) $z$ 16.00(3) 14.7653(29) 19.05(4) 16.392(8)
+17.205(11) 15.837(7) 19.78(6) 18.036(21) … 17.298(11) 19.33(5) 18.056(16) $y$ 15.88(3) 14.695(5) 18.87(11) 15.957(13) 16.851(12) 15.622(11) 19.42(14) 17.78(6) … 16.453(21) 18.95(8) … $J$ 14.96(4) … …
+14.312(19) … 14.39(13) … … … … … … $H$ 14.51(5) … … 13.232(20) … … … … … … … … $K_{s}$ 14.43(7) … … 12.825(19) … … … … … … … … $W_{1}$ … 13.19(5) 15.0(5) 12.85(10) … … … … … … 16.0(3) 15.59(18)
+$W_{2}$ … 13.06(8) … 13.20(22) … … … … … … 15.2(4) 15.2(4) $W_{3}$ … 11.0(4) … 7.95(17) … … … … … … … … $W_{4}$ … 7.07(28) … 5.27(13) … … … … … … … … Note. — † : The inferred $v_{\mathrm{in}}$ for
+ZTF-CBO-5 may be affected by systematics and lies near the upper bound of the adopted sampling range (3 $R_{\star}\,\mathrm{day}^{-1}$ ). Section II Candidate Search and Data Collection We applied a
+specialized search for CBO signatures. When the primary star is periodcially occulted, CBO systems typically exhibit deep ( $\gtrsim 1$ mag) and long ( $\gtrsim 30\%$ of the orbital period) periodic
+dimmings, while the photometric baseline typically remains stable. Though long-term secular variability is also observed in KH 15D and Bernhard-2 [ 63 , 67 , 35 ] , we do not expect this to affect our
+search considering the sparse sampling of ZTF observations. Our multi-stage search process combined catalog pre-selection, periodic occultation detection, and visual vetting, inspired by the strategy
+of S.M. Wang and Zhu et al. [67] . We begin by pre-selecting variable stars from the Automatic Learning for the Rapid Classification of Events [ 26 , ALeRCE;] alert broker. Using the ALeRCE Light
+Curve classifier [ 55 ] , we queried sources classified as periodic variables or young stellar objects (YSOs) with the highest probability. CBO systems are periodic and typically occur in YSOs, making
+these catalogs a natural starting point. This selection includes over 1.5 million periodic variables and 0.5 million YSOs. This sample is approximately twice the size of that analyzed by Zhu et al.
+[67] , enabling the discovery of additional CBO candidates. For each source, we retrieved ZTF DR23 $g$ -, $r$ -, and $i$ -band light curves within 1.5 arcsec using SNAD [ 41 ] . We retained only
+observations with good quality flag, i.e., catflags $<32678$ [ 42 ] , and applied three cuts: (1) at least 100 total observations; (2) a baseline exceeding 100 days; and (3) a peak-to-dip amplitude
+greater than 1 mag in at least one band. Fewer than 0.5 million targets passed these cuts. We then searched for long-duration periodic occultations using the box least-squares (BLS) periodogram in
+astropy [ 6 , 4 , 5 ] . We scanned periods from 10 to 1000 days in 0.5-day steps, with occultation durations spanning 5% to 50% of the period. We considered a periodic signal significant if it
+satisfied the following empirical criteria: (1) maximum BLS power $>10^{4}$ ; (2) a maximum-to-median power ratio $>2$ ; (3) the best period $>15$ days to fliter eclipsing binaries; and (4) the best
+period outside the one-year alias window ( $|P-365.25|>10$ days). To distinguish occultations from smooth variability, we compared a periodic box model to a third-order polynomial model. Both models
+were fitted by minimizing $\chi^{2}$ using the Nelder–Mead algorithm in scipy [ 61 ] . We renormalized uncertainties to yield $\chi^{2}_{\rm box}/{\rm dof}=1$ for the box model and required the
+polynomial model to have reduced $\chi^{2}>11$ . This procedure yielded 470 candidates. We refined periods using phase-dispersion minimization (PDM) over 10–1000 days with 0.1-day steps, then phase-
+folded and visually inspected each candidate. We verified stable photometry both outside and during occultation, and checked for consistent occultation depth and shape across cycles to exclude long-
+period variables (LPV). This search identified eight CBO candidates: the previously reported Bernhard-1 and Bernhard-2, plus six new systems designated ZTF-CBO-1 through ZTF-CBO-6. KH 15D was not
+recovered because ALeRCE classifies it as neither a periodic variable nor a YSO, and therefore its ZTF data were not retrieved. We cross-matched the six new candidates with Pan-STARRS [ 12 , 23 , PS
+$g$ , $r$ , $i$ , $z$ , $y$ ;] , 2MASS [ 57 , $J$ , $H$ , $K_{s}$ ;] , and WISE [ 64 , $W$ 1–4;] within $1.5^{\prime\prime}$ to characterize their spectral energy distributions (SED). Additionally, we
+searched Gaia DR3 [ 17 , 27 ] within $3^{\prime\prime}$ to verify that the brightness variations originate from the intended targets rather than nearby contaminating sources. Detailed analysis of
+these properties are discussed case by case in Section IV . ZTF-CBO-1, the brightest candidate, falls within the TESS [ 51 ] detectable range. TESS observed it in sectors 20, 43–45, 60, and 71–73.
+Most of these sectors sample only the outside or during occultation phases, but sector 60 captured part of the egress and sector 73 captured part of the ingress. We extracted light curves from the
+full-frame images using the TESS-Gaia Light Curve pipeline [ 34 , tglc ;] . A $90\times 90$ pixel cutout is applied to estimate the empirical point-spread function and correct for background
+contamination. We did not apply detrending, as recommended by Han and Brandt [34] for long-term variables. Section III Modeling Figure 1: Schematic diagram of an eccentric binary system with a
+misaligned circumbinary disk. The shaded region represents the disk, which obscures part of the orbit of the primary star. When the primary star passes behind the disk once per orbital period, the
+system brightness drops significantly. We model ZTF-CBO-1 to 6 as binaries periodically occulted by their circumbinary disks. We assume the secondary star remains visible throughout the orbit. A
+schematic of this model is shown in Figure 1 . Figure 2: Three views of the ZTF-CBO-1 light curve. Panel (a): original ZTF light curve spanning multiple years. Panel (b): phase-folded light curve
+binned to 0.1 day per point, repeated for two periods to show both the full baseline and the complete occultation. Panel (c): phase-folded PS light curve. Light curves in each band are shifted
+vertically to align with the $r$ and $i$ bands for ZTF and PS, respectively. Grey regions in panels (b) and (c) mark the model predicted ingress and egress phases. III.1 Light Curve Model We adopt the
+opaque screen model from Zhu et al. [67] to characterize the occultation events. This model assumes a sharp, opaque disk edge and no limb darkening accross the stellar photospehere. The occultation is
+then fully characterized by the motion of the star relative to the disk edge. The visible fraction $\eta(t)$ of the primary star depends on five geometric parameters: the orbital period $P$ , the
+ingress and egress mid-times, i.e., $t_{\rm in}$ and $t_{\rm out}$ , and the projected crossing velocities for ingress ( $v_{\rm in}$ ) and egress ( $v_{\rm out}$ ). The $\eta(t)$ is given by
+$\eta(t)=\begin{cases}1&,x\leq-1\\ \frac{1}{2}-\frac{1}{\pi}\left[x\sqrt{1-x^{2}}+\arcsin x\right]&,-1<x<1\\ 0&,x\geq 1\end{cases}$ (1) where the position $x$ encodes the location of the star relative
+to the disk edge in unit of the stellar radius: $x=\begin{cases}v_{\text{in}}(t-t_{\text{in}})&,\text{ingress}\\ v_{\text{out}}(t_{\text{out}}-t)&,\text{egress}\end{cases}.$ (2) Let $F_{1}$ and
+$F_{2}$ denote the flux contributions from the primary and secondary stars, respectively. Since the secondary remains visible, the total observed flux is $F(t)=F_{1}\cdot\eta(t)+F_{2}.$ (3) The
+primary star visible fraction $\eta$ is a dimensionless quantity determined solely by the occultation process. By normalizing the measured flux with $F_{1}$ and $F_{2}$ , we isolate $\eta$ from the
+individual stellar contributions. This normalization enables a direct comparison of occultation profiles observed with different instruments and filters. We fit the ZTF photometry using a two-stage
+approach. For each trial set of geometric parameters $(P,t_{\rm in},t_{\rm out},v_{\rm in},v_{\rm out})$ , we solve for $F_{1}$ and $F_{2}$ via linear regression and evaluate the likelihood. We then
+sample the posterior with the emcee Markov chain Monte Carlo (MCMC) sampler [ 24 ] . The best-fit parameters are reported in Table 1 . Figure 3: Visible fraction $\eta$ of the primary star in ZTF-
+CBO-1, combining ZTF and TESS observations. The light curve from phase 1.0 to 1.4 repeats the segment from phase 0.0 to 0.4 to show both the full outside and during occultation baseline. Inset panels
+highlight the light curve covered by TESS , which are labeled by sector and dataset number. No significant fluctuations are detected on timescales from hours to days. After egress, the source first
+reaches a maximum, followed with a fading by $\approx 0.07$ mag, then returns to a second maximum near phase 1.0. This baseline modulation appears symmetric about phase 1.0. III.2 TESS Light Curve
+Model The TESS data for ZTF-CBO-1 requires a special treatment. Due to the low resolution of TESS and the faintness of the source, the flux calibration varies between sectors. Since TESS communicates
+with Earth once per sector and the calibration may change afterward, we divide the data into datasets based on observation continuity. The calibration variations prevent us from directly fitting the
+model on the combined TESS data. Our primary goal is thus to detect short-term variability with TESS . The observed TESS flux variations differ from ZTF predictions due to contamination. During egress
+in sector 60, the TESS flux increased by $\sim$ 75%, which is substantially smaller than the $\sim$ 190% predicted from the ZTF $r$ -band model. During ingress in sector 73, the flux decreased by
+$\sim$ 30%, consistent with the ZTF prediction. Despite the contamination, these variations confirm that ZTF-CBO-1 contributes significantly to the total PSF flux. We restrict our analysis to datasets
+that overlap with the ingress or egress phases. Both datasets in sector 60 cover part of the egress and the second dataset in sector 73 captures part of the ingress. For each dataset, we fix the
+geometric parameters at their ZTF best-fit values and fit only $F_{1}$ and $F_{2}$ as defined in Equation 3 . Here $F_{1}$ and $F_{2}$ account for contamination rather than intrinsic stellar flux. We
+use these parameters to convert TESS flux into the primary star visible fraction $\eta(t)$ . A detailed analysis of the TESS data is shown in Section IV.1 . III.3 SED Model To measure the individual
+stellar fluxes, we extract phase-resolved SEDs from PS, 2MASS, and WISE photometry. Observations are grouped into three phases: during occultation, outside occultation, and ingress/egress. The median
+magnitudes from the outside and during occultations represent the total binary flux and secondary flux, respectively. We include a maximum photometric accuracy of 0.03 mag to account for potential
+systematics between different surveys, which is added in quadrature to the reported photometric uncertainty. The SED measurements are listed in Table 1 . We model the SEDs based on the isochrones
+package [ 44 ] , which interpolates on MIST [ 16 , 20 ] to determine stellar parameters. The magnitude in a certain band $B$ for a single star is given by $m_{\rm B}=f({\rm EEP},\log{\rm age},[{\rm
+Fe/H}],d,A_{V})$ (4) where EEP is the equivalent evolutionary phase [ 20 ] , $d$ is the distance, and $A_{V}$ is the extinction. We adopt the standard Cardelli et al. [10] extinction law with
+$R_{V}=3.1$ . The two stars share all parameters except EEP to allow for different masses and evolutionary states. We simultaneously model the SEDs measured outside and during occultation as the total
+and secondary fluxes. We apply this analysis to ZTF-CBO-1 and ZTF-CBO-2, which have both the 2MASS and WISE data available. We use Gaia parallax shown in Table 1 as a distance prior. The W3 and W4
+bands are excluded as they are affected by infrared excess. The best-fit model is obtained by optimizing the total log-likelihood of all measurements, the emcee sampler [ 24 ] is used to sample the
+posterior. However, the SED modeling for both sources suffers from multimodal degeneracy, so we do not report detailed stellar properties. Section IV DISK-OCCULTATION SYSTEMS Figure 4: SEDs and best-
+fit stellar models for ZTF-CBO-1 (left) and ZTF-CBO-2 (right). Photometric measurements from PS, 2MASS, and WISE are shown, with circles and squares indicating observations obtained outside of and
+during occultation, respectively. Orange and green curves show the primary and secondary stellar components, respectively, and the blue curve shows the combined model. ZTF-CBO-1 and ZTF-CBO-2 are the
+only targets in our sample with an infrared excess detected in WISE W3 and W4 bands. Observations in these two bands are not used in the fitting process, as indicated by the cross on the marker. IV.1
+ZTF-CBO-1 ZTF-CBO-1, the brightest candidate and the only one with TESS coverage, is also the best-characterized object in our sample. The system has an orbital period of $\sim$ 530 days and an
+occultation duration of $\sim$ 170 days ( $\sim$ 32% of the period). Figure 2 shows the ZTF and PS light curves. To examine the occultation morphology in detail using multiple datasets, we convert
+both ZTF and TESS light curves to the primary star visible fraction $\eta$ , as detailed in Section III.2 . Figure 3 displays the phase-folded $\eta$ curves and their residuals. The out-of-occultation
+baseline has a repeatable, roughly symmetric modulation around phase 1.0, as shown in Figure 3 . After egress, the system brightens to a maximum near phase 0.75, followed with a fading by $\sim$ 0.07
+mag toward phase 0.9, and then rises to a second maximum near phase 1.0. This pattern is mirrored after phase 1.0, with a dip near phase 1.1 followed by rebrightening to another maximum near phase
+1.25. A single-edge opaque-screen model cannot fully explain this behavior. As the phase approaches 1, the primary star is near pericenter and farthest from the occulting edge, as shown in Figure 1 .
+Simultaneously, the secondary star is closest to the edge and may be partially obscured, creating a dip in the out-of-occultation baseline as seen in KH 15D [ 63 , e.g.,] . However, the subsequent
+return to maximum brightness near phase 1.0 is difficult to reproduce with a single edge. A more complex structure, such as a second dust lane, might explain the modulation, but more observations are
+needed to further motivate this. The TESS data show no short-timescale variability down to $\sim 10\%$ from hours to several days during ingress and egress, as shown in Figure 3 . This supports an
+smooth occulting edge without small dust clumps. Assuming an eccentricity of $\sim$ 0.5, and a euqal solar-mass binary as suggested by the SED fitting, the transverse velocity near apocenter is
+approximately one solar radius per day. The absence of rapid variability in $\eta(t)$ implies that any substructures near the disk edge are significantly larger than the stellar radii. Phase-resolved
+SED fitting reveals two possible evolutionary scenarios. Using PS, 2MASS, and WISE photometry, we modeled the SEDs inside and outside of occultation, as shown in the left panel of Figure 4 . The
+fitting identifies a young-star solution with an age of $\sim 50$ Myr, although alternative solutions cannot be firmly excluded. Future spectroscopic observations are needed to confirm its young
+nature. Figure 5: Same as Figure 2 , but for ZTF-CBO-2. Figure 6: The primary star visible fraction $\eta$ for ZTF-CBO-3, with data points color-coded and vertically shifted according to period
+number. The best-fit model is shown as black lines, and the predicted ingress and egress phases are marked by grey bands. Observations in the first six periods generally follow the model, while
+observations from periods 7 to 16 exhibit greater scatter. This scatter is especially significant during ingress and egress. The occultation depth in period 16 is likely shallower than that in the
+other periods. IV.2 ZTF-CBO-2 ZTF-CBO-2 exhibits the strongest photometric variability in our sample, with a peak-to-dip amplitude exceeding 2.5 mag in both ZTF and Pan-STARRS $i$ bands. The system
+has an orbital period of $\sim$ 74 days and an occultation duration of $\sim$ 46 days ( $\sim$ 63% of the cycle), as shown in Figure 5 . SED modeling suggests a distant, evolved binary with a dusty
+disk. A two-component stellar model favors an evolved binary at $\gtrsim$ 10 kpc, composed of a red giant and a subgiant. No young-star solution with age $\lesssim$ 100 Myr provides a comparably good
+fit. The broadband SED reveals an infrared excess indicative of circumstellar dust, as shown in Figure 4 . We also tested a single-star model, motivated by the deep occultation suggesting that the
+primary dominates the out-of-occultation flux. This yields a solution of a very young ( $\sim 0.1$ Myr), low-mass ( $\sim 0.3$ ) star with high extinction ( $A_{V}\approx 3.6$ ). However, models at
+such early evolutionary phases are generally less reliable. Despite the SED modeling ambiguities, Gaia and 2MASS provide two key constraints. First, the Gaia parallax places the source beyond 800 pc
+with 3-sigma significance. Second, the out-of-occultation 2MASS photometry shows the SED peaking near 1.5 $\mu$ m, implying an effective temperature of $\sim$ 3000 K assuming negligible reddening.
+Together, these constraints favor a distant giant. Future spectroscopy to measure $\log g$ will be essential to determine the true nature of ZTF-CBO-2. IV.3 ZTF-CBO-3 ZTF-CBO-3 has significant
+variability in its occultation profile. The system has an orbital period of $\sim$ 151 days and an occultation duration of $\sim$ 54 days (36% of the cycle). The phase-folded light curves preserve the
+overall occultation shape, but the ingress and egress phases exhibit considerably larger scatter than the other five candidates. A dip of varying depth also appears on the out-of-occultation baseline
+near phase 1. The ZTF and PS light curves presented in Appendix A display these variations, which suggest that the occulting structure evolves over time. The ingress and egress morphology evolves
+significantly across observing seasons. Figure 6 presents the primary star visible fraction $\eta$ , color-coded and shifted by period number to illustrate these variations. Observations from the
+first six periods (blue and orange points) are stable and generally follow the best-fit model indicated by the black line. In contrast, observations from periods 7–16 show significant deviations. The
+ingress timing changes rapidly between periods 10 and 12 (red points), and the occultation in period 16 (brown points) appears shallower than expected. These variations likely result from a dynamic
+disk edge involving both disk precession and structural inhomogeneities. The cycle-to-cycle changes resemble the precession-induced evolution observed in KH 15D and Bernhard-2 [ 63 , 67 , 35 ] .
+However, the precession alone cannot explain the rapid variations from periods 10 to 12. These fast changes may instead be linked to non-uniformities, such as dust clumps or spirals, at the inner edge
+of the circumbinary disk. Such structures would orbit at the local Keplerian velocity, potentially causing the observed short-term variations in ingress timing and depth. ZTF-CBO-3, ZTF-CBO-4, and
+ZTF-CBO-6 exhibit a symmetric dip near the center of the out-of-occultation baseline at phase 1, where the $r$ -band flux drops by 5%–7%. These dips likely arise from the orbital motion of the
+secondary star. At phase 1.0, the binary components are near pericenter, bringing the secondary closest to the occulting disk edge as shown in Figure 1 . This proximity may cause a partial
+occultation, which is observed in KH 15D [ 63 ] . Future photometric monitoring is necessary to fully characterize the dip and the variation of the main occultation profile. IV.4 ZTF-CBO-4 ZTF-CBO-4
+is the shortest-period system in our sample, with an orbital period of $\sim$ 30 days and an occultation duration of $\sim$ 17 days (57% of the period). The ZTF and PS light curves are shown in
+Appendix A . The source displays deep flux variations exceeding 2 mag in both ZTF $r$ and $i$ bands. The flux variations in $g$ band remains unknown, as the source falls below the ZTF detection limit
+in $g$ band during the dark phase, leaving no $g$ -band data available there. We also observe a symmetric dip of approximately 6% near the center of the out-of-occultation baseline. Figure 7: Spatial
+distribution of ZTF $r$ -band observations within 1.5 $\arcsec$ of the centroid of ZTF-CBO-5, color-coded by magnitude. Nearby Gaia sources are marked by black circles, while the position of ZTF-CBO-5
+is indicated by a red star. The spatial distribution of the observations correlates with $r$ -band magnitude, where fainter detections tend to lie closer to the nearby contamination. Figure 8:
+Occultation duration versus orbital period for currently known CBO and CSO systems and candidates. Blue circles represent CBO systems: filled circles denote the six new candidates from this work,
+while solid and dashed circles correspond to confirmed and previously reported candidates, respectively. Orange squares indicate CSO systems, where occultation arises from material surrounding a
+companion. For KH 15D, we adopt a representative occultation duration of half the orbital period. The black dashed line indicates the theoretical maximum duration for an occultation induced by a
+Roche-lobe-filling disk around an equal-mass companion in a circular orbit (Equation 5 ). The shaded region indicates the unphysical regime where the occultation duration exceeds the orbital period.
+All CBO and CSO systems lie above and below the threshold, with a median orbital period of $\sim$ 74 days and $\sim 1277$ days, respectively. IV.5 ZTF-CBO-5 ZTF-CBO-5 exhibits the smallest amplitude
+among our candidates, with an out-of-occultation to occultation flux ratio of only $\sim$ 2 in ZTF $r$ -band, as shown in Appendix A . The system has an orbital period of $\sim$ 61 days and an
+occultation duration of $\sim$ 25 days (42% of the cycle). The shallow depth is likely due to flux dilution from a nearby contaminating source located 1.5 $\arcsec$ away, which is only 0.6 mag fainter
+than ZTF-CBO-5 in the G band. This proximity introduces systematic effects in ZTF photometry, which has a resolution of $\sim$ 2 $\arcsec$ . During the bright phase, ZTF centroids lie closer to ZTF-
+CBO-5, while during the dark phase, they shift toward the contaminating source, as shown in Figure 7 . This could be understood as the blended point spread function follows the dominant flux
+contributor. The ZTF $r$ -band magnitude during the bright phase ( $\sim$ 17 mag) is roughly one magnitude brighter than concurrent PS observations, confirming that ZTF captures blended flux from both
+sources. The resulting blending introduces short timescale systematic flux variations with amplitudes comparable to the occultation depth, which significantly complicates the identification of the
+ingress. Consequently, the ingress crossing velocity $v_{\rm in}$ remains unconstrained in the light curve model posterior. Despite this blending, independent PS observations confirm the occultation
+signature. With an angular resolution of $\sim$ 0.6 $\arcsec$ [ 12 , 23 ] , PS is able to resolve the two sources. Panel c in Figure 11 shows that PS detects periodic flux variations with roughly the
+same period and duration as the ZTF data, verifying that the occultation originates from ZTF-CBO-5. IV.6 ZTF-CBO-6 ZTF-CBO-6 exhibits the largest occultation to period ratio in our sample. The system
+has an orbital period of $\sim$ 150 days and an occultation duration of $\sim$ 118 days (77% of the cycle). The ZTF and PS light curves are shown in Appendix A . A symmetric dip of approximately 7% is
+also present near the center of the out-of-occultation baseline. Similar to ZTF-CBO-5, a nearby contaminating source 1.8 $\arcsec$ away introduces systematic effects in ZTF observations, though less
+severe. Both spatially filtered ZTF observations and independent PS data confirm the occultation signature. When restricting ZTF observations to within 0.5 $\arcsec$ of the target coordinates, the
+periodic signature persists with consistent period and depth. The signature is also independently detected in the PS light curve. Table 2: Summary of CBO and CSO candidates System Name Classification
+Period (days) Occultation Duration (days) Reference CHS 7797 CBO 17.79(3) $\sim$ 12 (1) ZTF-CBO-4 CBO 30.2566(4) 17.43 This work ZTF J070412.91-112403.2 CBO $\sim$ 34.6 $\sim$ 12 (2) KH 15D CBO
+48.3777(2) Variable, from zero to nearly full period (3), (4) VVV J180502.29-242501.4 CBO $\sim$ 59.35 $\sim$ 41 (5), (6) ZTF-CBO-5 CBO 61.276(2) 24.92 This work Bernhard-2 CBO 63.358(3) Variable,
+around 20 (7), (8) ZTF-CBO-2 CBO 74.454(5) 45.40 This work YLW 16A CBO 92.62(84) $\sim$ 80 (9) WL 4 CBO 130.9(4) $\sim$ 70 (10) ZTF-CBO-6 CBO 149.62(1) 117.59 This work ZTF-CBO-3 CBO 151.380(5) 54.31
+This work Bernhard-1 CBO 192.10(2) Variable, abround 100 (7), (11) ZTF-CBO-1 CBO 529.32(3) 170.42 This work VSSP J060413.69+300728.8 CBO $\sim$ 831 $\sim$ 282 VSX website OGLE-LMC-ECL-17782 CSO $\sim$
+13.35 $\sim$ 2.7 (12) MWC 882 CSO $\sim$ 72 12.96 (13) ELHC 10 CSO 219.9(24) 28.59 (14) ZTF J1852+1249 CSO 289.57(9) Variable, around 40 (15) OGLE-LMC-ECL-11893 CSO $\sim$ 468 $\sim$ 15 (16) PDS 110
+CSO 808(2) $\sim$ 25 (17) OGLE-BLG182.1.162852 CSO $\sim$ 1277 $\sim$ 100 (18) EE Cep CSO 2049.94 $\sim$ 17 (19) eta Geminorum CSO $\sim$ 2993 $\sim$ 150 (20) V773 Tau CSO $\sim$ 9672 $\sim$ 150 (21)
+eps Aur CSO 9896.0(16) $\sim$ 668 (22) ASASSN-24fw CSO $\sim$ 15987 $\sim$ 261 (23), (24) TYC 2505-672-1 CSO $\sim$ 25221 $\sim$ 1260 (25) Note. — Systems are sorted by orbital period within the CBO
+and CSO categories. Uncertainties on occultation duration are omitted due to variability and inconsistent definitions across the literature. References: (1) Rodríguez-Ledesma et al. [53] , (2)
+Bernhard et al. [8] , (3) Kearns and Herbst [37] , (4) Winn et al. [63] , (5) Lucas et al. [40] , (6) Rodríguez-Ledesma et al. [54] , (7) Zhu et al. [67] , (8) Hu et al. [35] , (9) Plavchan et al.
+[47] , (10) Plavchan et al. [48] , (11) Hu et al. (in prep), (12) Graczyk et al. [31] , (13) Zhou et al. [66] , (14) Garrido et al. [29] , (15) Bernhard and Lloyd [9] , (16) Dong et al. [19] , (17)
+Osborn et al. [46] , (18) Rattenbury et al. [50] , (19) Gałan et al. [30] , (20) Torres and Sakano [59] , (21) Kenworthy et al. [38] , (22) Carroll et al. [11] , (23) Zakamska et al. [65] , (24)
+Forés-Toribio et al. [25] , (25) Rodriguez et al. [52] Section V A Brief Overview of Periodic Long and Deep Eclipsing Objects The six new candidates reported here nearly double the known CBO sample,
+enabling meaningful population-level comparisons between CBO and CSO systems. We compiled periodic disk occultation candidates from Table 6 of Forés-Toribio et al. [25] , the VSX catalog of E-DO
+systems 2 2 2 https://vsx.aavso.org [ 62 ] , and a targeted literature search. After verifying reported properties against original publications and restricting to systems with at least two observed
+occultations, we identified 9 CBO and 13 CSO candidates with measured orbital periods (Table 2 ). The primary physical discriminant between CBO and CSO systems is the maximum occultation duration
+permitted by Roche lobe geometry. In the limiting case where circumstellar material fills the Roche lobe, the ratio of occultation duration to orbital period is $\frac{\tau_{\rm occult.}}{P_{\rm
+orb}}=\frac{\arcsin(R_{\rm L}/a_{2})}{\pi}$ (5) which yields $\approx 0.27$ for an equal-mass circular binary using Eggleton’s approximation for Roche radius [ 21 ] . As shown in Figure 8 , all
+current CBO candidates lie above this threshold, while all CSO candidates fall below it. All six new candidates exceed this limit, ruling out the model of the companion circumstellar materials
+eclipsing, and supporting their classification as CBO systems. The median orbital period differs by an order of magnitude between CBO ( $\sim$ 74 days) and CSO ( $\sim$ 1277 days) systems, likely
+reflecting a detection bias. CBO systems have comparable durations for their dark and bright phases. When orbital periods approach the survey baseline on the order of $10^{3}$ days, only partial
+ingress or egress of the CBO systems may be captured, complicating period determination across surveys. CSO systems, with their brief occultations relative to orbital period, allow complete events to
+be observed and matched across surveys even at longer periods. Other photometric properties, such as occultation depth, show no clear systematic trends between CBO and CSO populations. This is
+expected, as depth depends on both the central binary and the occulting material, which couples multiple physical effects that are difficult to disentangle from light curves alone. Future time-domain
+surveys will likely expand this sample dramatically. For example, Vera C. Rubin Observatory (LSST) will monitor approximately ten times more stars than ZTF; given that ZTF has identified roughly ten
+CBO candidates, LSST could discover on the order of one hundred such systems. This wll provide unprecedented opportunities to probe misaligned disk physics and evolution. Section VI Conclusion We
+report six new CBO candidates, namely ZTF-CBO-1 through ZTF-CBO-6, identified from a systematic search of ZTF photometry. These candidates display periodic brightness variations with substantial depth
+( $\gtrsim$ 1 mag) and long durations ( $\gtrsim$ 30% of their orbital periods). Their occultation-to-period ratios is large enough to rule out circumstellar disk interpretations and support their
+classification as CBO systems similar to KH 15D [ 37 , 63 ] , Bernhard-1, and Bernhard-2 [ 67 , 35 , Hu et al. in prep] . The SEDs of ZTF-CBO-1 and ZTF-CBO-2 exhibit infrared excess, providing
+additional evidence for the presence of circumstellar dust. A simple opaque-screen model reproduces the primary occultation features reasonably well, but failed to explain the photometric baseline
+modulation in ZTF-CBO-1 or the rapid ingress/egress variations in ZTF-CBO-3. Detailed modeling is limited by the lack of orbital constraints and sparse photometric sampling. Additional spectroscopic
+radial velocity follow-up and photometric monitoring are needed to fully characterize these systems. These six candidates nearly double the known CBO sample, enabling population-level studies of
+misaligned circumbinary disks. Future surveys such as LSST, with $\sim$ 10 times more monitored stars, may discover on the order of one hundred such systems, providing unprecedented opportunities to
+probe disk-binary interactions and inner disk structure through occultation events. acknowledgements We thank Zhen Guo for useful discussions. Work by Z.H. and W.Z. is supported by the National
+Natural Science Foundation of China (grant Nos. 12173021 and 12133005). Based on observations obtained with the Samuel Oschin Telescope 48-inch and the 60-inch Telescope at the Palomar Observatory as
+part of the Zwicky Transient Facility project. ZTF is supported by the National Science Foundation under Grants No. AST-1440341 and AST2034437 and a collaboration including current partners Caltech,
+IPAC, the Weizmann Institute for Science, the Oskar Klein Center at Stockholm University, the University of Maryland, Deutsches Elektronen-Synchrotron and Humboldt University, the TANGO Consortium of
+Taiwan, the University of Wisconsin at Milwaukee, Trinity College Dublin, Lawrence Livermore National Laboratories, IN2P3, University of Warwick, Ruhr University Bochum, Northwestern University and
+former partners the University of Washington, Los Alamos National Laboratories, and Lawrence Berkeley National Laboratories. Operations are conducted by COO, IPAC, and UW. This publication makes use
+of data products from the Two Micron All Sky Survey, which is a joint project of the University of Massachusetts and the Infrared Processing and Analysis Center/California Institute of Technology,
+funded by the National Aeronautics and Space Administration and the National Science Foundation. This publication makes use of data products from the Wide-field Infrared Survey Explorer, which is a
+joint project of the University of California, Los Angeles, and the Jet Propulsion Laboratory/California Institute of Technology, funded by the National Aeronautics and Space Administration. Some of
+the data presented herein were obtained at the W. M. Keck Observatory, which is operated as a scientific partnership among the California Institute of Technology, the University of California and the
+National Aeronautics and Space Administration. The Observatory was made possible by the generous financial support of the W. M. Keck Foundation. The Pan-STARRS1 Surveys (PS1) and the PS1 public
+science archive have been made possible through contributions by the Institute for Astronomy, the University of Hawaii, the Pan-STARRS Project Office, the Max-Planck Society and its participating
+institutes, the Max Planck Institute for Astronomy, Heidelberg and the Max Planck Institute for Extraterrestrial Physics, Garching, The Johns Hopkins University, Durham University, the University of
+Edinburgh, the Queen’s University Belfast, the Harvard-Smithsonian Center for Astrophysics, the Las Cumbres Observatory Global Telescope Network Incorporated, the National Central University of
+Taiwan, the Space Telescope Science Institute, the National Aeronautics and Space Administration under Grant No. NNX08AR22G issued through the Planetary Science Division of the NASA Science Mission
+Directorate, the National Science Foundation Grant No. AST–1238877, the University of Maryland, Eotvos Lorand University (ELTE), the Los Alamos National Laboratory, and the Gordon and Betty Moore
+Foundation. This paper includes data collected with the TESS mission, obtained from the MAST data archive at the Space Telescope Science Institute (STScI). Funding for the TESS mission is provided by
+the NASA Explorer Program. STScI is operated by the Association of Universities for Research in Astronomy, Inc., under NASA contract NAS 5–26555. This work has made use of data from the European Space
+Agency (ESA) mission Gaia (https://www.cosmos.esa.int/gaia), processed by the Gaia Data Processing and Analysis Consortium (DPAC, https://www.cosmos.esa.int/web/gaia/dpac/consortium). Funding for the
+DPAC has been provided by national institutions, in particular the institutions participating in the Gaia Multilateral Agreement. Appendix A Light curves of ZTF-CBO-3 to 6 Here we show the original
+ZTF light curve, phase folded ZTF light curve, and phase folded PS light curve for ZTF-CBO-3, 4, 5, and 6, in Figure 9 , 10 , 11 , and 12 , respectively. Figure 9: Same as Figure 2 , but for ZTF-
+CBO-3. Figure 10: Same as Figure 2 , but for ZTF-CBO-4. Figure 11: Same as Figure 2 , but for ZTF-CBO-5. From panel b, we can see that there are many outliers above the average brightness of the
+bright and the dark phase. We cannot rule out the possibility that these observations are biased by systematics. Figure 12: Same as Figure 2 , but for ZTF-CBO-6. References [1] J. Andersen (1991)
+Accurate masses and radii of normal stars . The Astronomy and Astrophysics Review 3 ( 2 ), pp. 91–126 . External Links: ISSN 1432-0754 , Document Cited by: §I . [2] N. A. Arulanantham, W. Herbst, A.
+M. Cody, J. R. Stauffer, L. M. Rebull, E. Agol, D. Windemuth, M. Marengo, J. N. Winn, C. M. Hamilton, R. Mundt, C. M. Johns-Krull, and R. A. Gutermuth (2016) SEEING THROUGH THE RING: NEAR-INFRARED
+PHOTOMETRY OF V582 MON (KH 15D) . The Astronomical Journal 151 ( 4 ), pp. 90 . External Links: ISSN 0004-6256, 1538-3881 , Document Cited by: §I . [3] N. A. Arulanantham, W. Herbst, M. S. Gilmore, P.
+W. Cauley, and S. K. Leggett (2017) Untangling the Near-IR Spectral Features in the Protoplanetary Environment of KH 15D . The Astrophysical Journal 834 , pp. 119 . External Links: ISSN 0004-637X ,
+Document Cited by: §I . [4] Astropy Collaboration, A. M. Price-Whelan, B. M. Sipőcz, H. M. Günther, P. L. Lim, S. M. Crawford, S. Conseil, D. L. Shupe, M. W. Craig, N. Dencheva, A. Ginsburg, J. T.
+Vand erPlas, L. D. Bradley, D. Pérez-Suárez, M. de Val-Borro, T. L. Aldcroft, K. L. Cruz, T. P. Robitaille, E. J. Tollerud, C. Ardelean, T. Babej, Y. P. Bach, M. Bachetti, A. V. Bakanov, S. P.
+Bamford, G. Barentsen, P. Barmby, A. Baumbach, K. L. Berry, F. Biscani, M. Boquien, K. A. Bostroem, L. G. Bouma, G. B. Brammer, E. M. Bray, H. Breytenbach, H. Buddelmeijer, D. J. Burke, G. Calderone,
+J. L. Cano Rodríguez, M. Cara, J. V. M. Cardoso, S. Cheedella, Y. Copin, L. Corrales, D. Crichton, D. D’Avella, C. Deil, É. Depagne, J. P. Dietrich, A. Donath, M. Droettboom, N. Earl, T. Erben, S.
+Fabbro, L. A. Ferreira, T. Finethy, R. T. Fox, L. H. Garrison, S. L. J. Gibbons, D. A. Goldstein, R. Gommers, J. P. Greco, P. Greenfield, A. M. Groener, F. Grollier, A. Hagen, P. Hirst, D. Homeier, A.
+J. Horton, G. Hosseinzadeh, L. Hu, J. S. Hunkeler, Ž. Ivezić, A. Jain, T. Jenness, G. Kanarek, S. Kendrew, N. S. Kern, W. E. Kerzendorf, A. Khvalko, J. King, D. Kirkby, A. M. Kulkarni, A. Kumar, A.
+Lee, D. Lenz, S. P. Littlefair, Z. Ma, D. M. Macleod, M. Mastropietro, C. McCully, S. Montagnac, B. M. Morris, M. Mueller, S. J. Mumford, D. Muna, N. A. Murphy, S. Nelson, G. H. Nguyen, J. P. Ninan,
+M. Nöthe, S. Ogaz, S. Oh, J. K. Parejko, N. Parley, S. Pascual, R. Patil, A. A. Patil, A. L. Plunkett, J. X. Prochaska, T. Rastogi, V. Reddy Janga, J. Sabater, P. Sakurikar, M. Seifert, L. E.
+Sherbert, H. Sherwood-Taylor, A. Y. Shih, J. Sick, M. T. Silbiger, S. Singanamalla, L. P. Singer, P. H. Sladen, K. A. Sooley, S. Sornarajah, O. Streicher, P. Teuben, S. W. Thomas, G. R. Tremblay, J.
+E. H. Turner, V. Terrón, M. H. van Kerkwijk, A. de la Vega, L. L. Watkins, B. A. Weaver, J. B. Whitmore, J. Woillez, V. Zabalza, and Astropy Contributors (2018) The Astropy Project: Building an Open-
+science Project and Status of the v2.0 Core Package . AJ 156 ( 3 ), pp. 123 . External Links: Document , 1801.02634 Cited by: Six New Circumbinary Disk Occultation (CBO) Candidates from the Zwicky
+Transient Facility , §II . [5] Astropy Collaboration, A. M. Price-Whelan, P. L. Lim, N. Earl, N. Starkman, L. Bradley, D. L. Shupe, A. A. Patil, L. Corrales, C. E. Brasseur, M. N”othe, A. Donath, E.
+Tollerud, B. M. Morris, A. Ginsburg, E. Vaher, B. A. Weaver, J. Tocknell, W. Jamieson, M. H. van Kerkwijk, T. P. Robitaille, B. Merry, M. Bachetti, H. M. G”unther, T. L. Aldcroft, J. A. Alvarado-
+Montes, A. M. Archibald, A. B’odi, S. Bapat, G. Barentsen, J. Baz’an, M. Biswas, M. Boquien, D. J. Burke, D. Cara, M. Cara, K. E. Conroy, S. Conseil, M. W. Craig, R. M. Cross, K. L. Cruz, F.
+D’Eugenio, N. Dencheva, H. A. R. Devillepoix, J. P. Dietrich, A. D. Eigenbrot, T. Erben, L. Ferreira, D. Foreman-Mackey, R. Fox, N. Freij, S. Garg, R. Geda, L. Glattly, Y. Gondhalekar, K. D. Gordon,
+D. Grant, P. Greenfield, A. M. Groener, S. Guest, S. Gurovich, R. Handberg, A. Hart, Z. Hatfield-Dodds, D. Homeier, G. Hosseinzadeh, T. Jenness, C. K. Jones, P. Joseph, J. B. Kalmbach, E.
+Karamehmetoglu, M. Kaluszy’nski, M. S. P. Kelley, N. Kern, W. E. Kerzendorf, E. W. Koch, S. Kulumani, A. Lee, C. Ly, Z. Ma, C. MacBride, J. M. Maljaars, D. Muna, N. A. Murphy, H. Norman, R. O’Steen,
+K. A. Oman, C. Pacifici, S. Pascual, J. Pascual-Granado, R. R. Patil, G. I. Perren, T. E. Pickering, T. Rastogi, B. R. Roulston, D. F. Ryan, E. S. Rykoff, J. Sabater, P. Sakurikar, J. Salgado, A.
+Sanghi, N. Saunders, V. Savchenko, L. Schwardt, M. Seifert-Eckert, A. Y. Shih, A. S. Jain, G. Shukla, J. Sick, C. Simpson, S. Singanamalla, L. P. Singer, J. Singhal, M. Sinha, B. M. SipHocz, L. R.
+Spitler, D. Stansby, O. Streicher, J. ﬀSumak, J. D. Swinbank, D. S. Taranu, N. Tewary, G. R. Tremblay, M. d. Val-Borro, S. J. Van Kooten, Z. Vasovi’c, S. Verma, J. V. de Miranda Cardoso, P. K. G.
+Williams, T. J. Wilson, B. Winkel, W. M. Wood-Vasey, R. Xue, P. Yoachim, C. Zhang, A. Zonca, and Astropy Project Contributors (2022) The Astropy Project: Sustaining and Growing a Community-oriented
+Open-source Project and the Latest Major Release (v5.0) of the Core Package . ApJ 935 ( 2 ), pp. 167 . External Links: Document , 2206.14220 Cited by: Six New Circumbinary Disk Occultation (CBO)
+Candidates from the Zwicky Transient Facility , §II . [6] Astropy Collaboration, T. P. Robitaille, E. J. Tollerud, P. Greenfield, M. Droettboom, E. Bray, T. Aldcroft, M. Davis, A. Ginsburg, A. M.
+Price-Whelan, W. E. Kerzendorf, A. Conley, N. Crighton, K. Barbary, D. Muna, H. Ferguson, F. Grollier, M. M. Parikh, P. H. Nair, H. M. Unther, C. Deil, J. Woillez, S. Conseil, R. Kramer, J. E. H.
+Turner, L. Singer, R. Fox, B. A. Weaver, V. Zabalza, Z. I. Edwards, K. Azalee Bostroem, D. J. Burke, A. R. Casey, S. M. Crawford, N. Dencheva, J. Ely, T. Jenness, K. Labrie, P. L. Lim, F.
+Pierfederici, A. Pontzen, A. Ptak, B. Refsdal, M. Servillat, and O. Streicher (2013) Astropy: A community Python package for astronomy . A&A 558 , pp. A33 . External Links: Document , 1307.6212 Cited
+by: Six New Circumbinary Disk Occultation (CBO) Candidates from the Zwicky Transient Facility , §II . [7] E. C. Bellm, S. R. Kulkarni, M. J. Graham, R. Dekany, R. M. Smith, R. Riddle, F. J. Masci, G.
+Helou, T. A. Prince, S. M. Adams, C. Barbarino, T. Barlow, J. Bauer, R. Beck, J. Belicki, R. Biswas, N. Blagorodnova, D. Bodewits, B. Bolin, V. Brinnel, T. Brooke, B. Bue, M. Bulla, R. Burruss, S. B.
+Cenko, C. Chang, A. Connolly, M. Coughlin, J. Cromer, V. Cunningham, K. De, A. Delacroix, V. Desai, D. A. Duev, G. Eadie, T. L. Farnham, M. Feeney, U. Feindt, D. Flynn, A. Franckowiak, S. Frederick,
+C. Fremling, A. Gal-Yam, S. Gezari, M. Giomi, D. A. Goldstein, V. Z. Golkhou, A. Goobar, S. Groom, E. Hacopians, D. Hale, J. Henning, A. Y. Q. Ho, D. Hover, J. Howell, T. Hung, D. Huppenkothen, D.
+Imel, W. Ip, Ž. Ivezić, E. Jackson, L. Jones, M. Juric, M. M. Kasliwal, S. Kaspi, S. Kaye, M. S. P. Kelley, M. Kowalski, E. Kramer, T. Kupfer, W. Landry, R. R. Laher, C. Lee, H. W. Lin, Z. Lin, R.
+Lunnan, M. Giomi, A. Mahabal, P. Mao, A. A. Miller, S. Monkewitz, P. Murphy, C. Ngeow, J. Nordin, P. Nugent, E. Ofek, M. T. Patterson, B. Penprase, M. Porter, L. Rauch, U. Rebbapragada, D. Reiley, M.
+Rigault, H. Rodriguez, J. van Roestel, B. Rusholme, J. van Santen, S. Schulze, D. L. Shupe, L. P. Singer, M. T. Soumagnac, R. Stein, J. Surace, J. Sollerman, P. Szkody, F. Taddia, S. Terek, A. Van
+Sistine, S. van Velzen, W. T. Vestrand, R. Walters, C. Ward, Q. Ye, P. Yu, L. Yan, and J. Zolkower (2018) The Zwicky Transient Facility: System Overview, Performance, and First Results . Publications
+of the Astronomical Society of the Pacific 131 ( 995 ), pp. 018002 . External Links: ISSN 1538-3873 , Document Cited by: §I . [8] K. Bernhard, P. Frank, W. Moschner, and U. Reffke (2024)
+ZTFJ070412.91-112403.2: A KH 15D like object with additional variability? . BAV Journal 092 , pp. 1 . Cited by: Table 2 . [9] K. Bernhard and C. Lloyd (2024) ZTF J185259.31+124955.2: A new evolved
+disc-eclipsing binary system . arXiv . External Links: 2405.15555 , Document Cited by: §I , Table 2 . [10] J. A. Cardelli, G. C. Clayton, and J. S. Mathis (1989) The Relationship between Infrared,
+Optical, and Ultraviolet Extinction . ApJ 345 , pp. 245 . External Links: Document Cited by: §III.3 . [11] S. M. Carroll, E. F. Guinan, G. P. McCook, and R. A. Donahue (1991) Interpreting Epsilon
+Aurigae . The Astrophysical Journal 367 , pp. 278 . External Links: ISSN 0004-637X , Document Cited by: §I , Table 2 . [12] K. C. Chambers, E. A. Magnier, N. Metcalfe, H. A. Flewelling, M. E. Huber,
+C. Z. Waters, L. Denneau, P. W. Draper, D. Farrow, D. P. Finkbeiner, C. Holmberg, J. Koppenhoefer, P. A. Price, A. Rest, R. P. Saglia, E. F. Schlafly, S. J. Smartt, W. Sweeney, R. J. Wainscoat, W. S.
+Burgett, S. Chastel, T. Grav, J. N. Heasley, K. W. Hodapp, R. Jedicke, N. Kaiser, R. -P. Kudritzki, G. A. Luppino, R. H. Lupton, D. G. Monet, J. S. Morgan, P. M. Onaka, B. Shiao, C. W. Stubbs, J. L.
+Tonry, R. White, E. Bañados, E. F. Bell, R. Bender, E. J. Bernard, M. Boegner, F. Boffi, M. T. Botticella, A. Calamida, S. Casertano, W. -P. Chen, X. Chen, S. Cole, N. Deacon, C. Frenk, A.
+Fitzsimmons, S. Gezari, V. Gibbs, C. Goessl, T. Goggia, R. Gourgue, B. Goldman, P. Grant, E. K. Grebel, N. C. Hambly, G. Hasinger, A. F. Heavens, T. M. Heckman, R. Henderson, T. Henning, M. Holman, U.
+Hopp, W. -H. Ip, S. Isani, M. Jackson, C. D. Keyes, A. M. Koekemoer, R. Kotak, D. Le, D. Liska, K. S. Long, J. R. Lucey, M. Liu, N. F. Martin, G. Masci, B. McLean, E. Mindel, P. Misra, E. Morganson,
+D. N. A. Murphy, A. Obaika, G. Narayan, M. A. Nieto-Santisteban, P. Norberg, J. A. Peacock, E. A. Pier, M. Postman, N. Primak, C. Rae, A. Rai, A. Riess, A. Riffeser, H. W. Rix, S. Röser, R. Russel, L.
+Rutz, E. Schilbach, A. S. B. Schultz, D. Scolnic, L. Strolger, A. Szalay, S. Seitz, E. Small, K. W. Smith, D. R. Soderblom, P. Taylor, R. Thomson, A. N. Taylor, A. R. Thakar, J. Thiel, D. Thilker, D.
+Unger, Y. Urata, J. Valenti, J. Wagner, T. Walder, F. Walter, S. P. Watters, S. Werner, W. M. Wood-Vasey, and R. Wyse (2016) The Pan-STARRS1 Surveys . arXiv e-prints , pp. arXiv:1612.05560 . External
+Links: Document , 1612.05560 Cited by: §II , §IV.5 . [13] D. Charbonneau, T. M. Brown, D. W. Latham, and M. Mayor (2000) Detection of Planetary Transits Across a Sun-like Star . The Astrophysical
+Journal 529 , pp. L45–L48 . External Links: ISSN 0004-637X , Document Cited by: §I . [14] X. Chen, S. Wang, L. Deng, R. de Grijs, M. Yang, and H. Tian (2020) The Zwicky Transient Facility Catalog of
+Periodic Variable Stars . The Astrophysical Journal Supplement Series 249 , pp. 18 . External Links: ISSN 0067-0049 , Document Cited by: §I . [15] E. I. Chiang and R. A. Murray-Clay (2004) The
+Circumbinary Ring of KH 15D . ApJ 607 ( 2 ), pp. 913–920 . External Links: Document , astro-ph/0312515 Cited by: §I , §I . [16] J. Choi, A. Dotter, C. Conroy, M. Cantiello, B. Paxton, and B. D.
+Johnson (2016) Mesa Isochrones and Stellar Tracks (MIST). I. Solar-scaled Models . ApJ 823 ( 2 ), pp. 102 . External Links: Document , 1604.08592 Cited by: §III.3 . [17] G. Collaboration (2016) The
+Gaia mission . Astronomy & Astrophysics 595 , pp. A1 . External Links: 1609.04153 , ISSN 0004-6361, 1432-0746 , Document Cited by: §II . [18] D. Deming, D. Charbonneau, and J. Harrington (2004)
+Spectroscopy of Molecular Hydrogen Emission from KH 15D . The Astrophysical Journal 601 , pp. L87–L90 . External Links: ISSN 0004-637X , Document Cited by: §I . [19] S. Dong, B. Katz, J. L. Prieto, A.
+Udalski, S. Kozlowski, R. A. Street, D. M. Bramich, Y. Tsapras, M. Hundertmark, C. Snodgrass, K. Horne, M. Dominik, and R. F. Jaimes (2014) OGLE-LMC-ECL-11893: THE DISCOVERY OF A LONG-PERIOD ECLIPSING
+BINARY WITH A CIRCUMSTELLAR DISK . The Astrophysical Journal 788 ( 1 ), pp. 41 . External Links: ISSN 0004-637X, 1538-4357 , Document Cited by: §I , Table 2 . [20] A. Dotter (2016) MESA Isochrones and
+Stellar Tracks (MIST) 0: Methods for the Construction of Stellar Isochrones . ApJS 222 ( 1 ), pp. 8 . External Links: Document , 1601.05144 Cited by: §III.3 , §III.3 . [21] P. P. Eggleton (1983)
+Aproximations to the radii of Roche lobes. . ApJ 268 , pp. 368–369 . External Links: Document Cited by: §V . [22] M. Fang, I. Pascucci, J. S. Kim, and S. Edwards (2019) Double-peaked [O i] Profile: A
+Likely Signature of the Gaseous Ring around KH 15D . The Astrophysical Journal Letters 879 ( 1 ), pp. L10 . External Links: ISSN 2041-8205, 2041-8213 , Document Cited by: §I . [23] H. A. Flewelling,
+E. A. Magnier, K. C. Chambers, J. N. Heasley, C. Holmberg, M. E. Huber, W. Sweeney, C. Z. Waters, A. Calamida, S. Casertano, X. Chen, D. Farrow, G. Hasinger, R. Henderson, K. S. Long, N. Metcalfe, G.
+Narayan, M. A. Nieto-Santisteban, P. Norberg, A. Rest, R. P. Saglia, A. Szalay, A. R. Thakar, J. L. Tonry, J. Valenti, S. Werner, R. White, L. Denneau, P. W. Draper, K. W. Hodapp, R. Jedicke, N.
+Kaiser, R. P. Kudritzki, P. A. Price, R. J. Wainscoat, S. Chastel, B. McLean, M. Postman, and B. Shiao (2020) The Pan-STARRS1 Database and Data Products . The Astrophysical Journal Supplement Series
+251 ( 1 ), pp. 7 . External Links: ISSN 0067-0049 , Document Cited by: §II , §IV.5 . [24] D. Foreman-Mackey, D. W. Hogg, D. Lang, and J. Goodman (2013) Emcee: The MCMC Hammer . Publications of the
+Astronomical Society of the Pacific 125 , pp. 306 . External Links: ISSN 0004-6280 , Document Cited by: Six New Circumbinary Disk Occultation (CBO) Candidates from the Zwicky Transient Facility ,
+§III.1 , §III.3 . [25] R. Forés-Toribio, B. JoHantgen, C. S. Kochanek, S. G. Jorstad, J. J. Hermes, J. D. Armstrong, C. Ashall, C. R. Burns, E. Gaidos, W. B. Hoogendam, E. Y. Hsiao, K. Medler, N.
+Morrell, C. Pfeffer, B. J. Shappee, K. Stanek, M. A. Tucker, H. Xiao, K. Auchettl, L. Lu, D. M. Rowan, T. Vaccaro, and J. P. Williams (2025) ASASSN-24fw: An 8-month long, 4.1 mag, optically achromatic
+and polarized dimming event . The Open Journal of Astrophysics 8 , pp. 114 . External Links: Document , 2507.03080 Cited by: §I , §I , Table 2 , §V . [26] F. Förster, G. Cabrera-Vives, E. Castillo-
+Navarrete, P. A. Estévez, P. Sánchez-Sáez, J. Arredondo, F. E. Bauer, R. Carrasco-Davis, M. Catelan, F. Elorrieta, S. Eyheramendy, P. Huijse, G. Pignata, E. Reyes, I. Reyes, D. Rodríguez-Mancini, D.
+Ruz-Mieres, C. Valenzuela, I. Álvarez-Maldonado, N. Astorga, J. Borissova, A. Clocchiatti, D. De Cicco, C. Donoso-Oliva, L. Hernández-García, M. J. Graham, A. Jordán, R. Kurtev, A. Mahabal, J. C.
+Maureira, A. Muñoz-Arancibia, R. Molina-Ferreiro, A. Moya, W. Palma, M. Pérez-Carrasco, P. Protopapas, M. Romero, L. Sabatini-Gacitua, A. Sánchez, J. San Martín, C. Sepúlveda-Cobo, E. Vera, and J. R.
+Vergara (2021) The Automatic Learning for the Rapid Classification of Events (ALeRCE) Alert Broker . The Astronomical Journal 161 , pp. 242 . External Links: ISSN 0004-6256 , Document Cited by: §II .
+[27] Gaia Collaboration, A. Vallenari, A. G. A. Brown, T. Prusti, J. H. J. de Bruijne, F. Arenou, C. Babusiaux, M. Biermann, O. L. Creevey, C. Ducourant, and et al. (2023) Gaia Data Release 3. Summary
+of the content and survey properties . A&A 674 , pp. A1 . External Links: Document , 2208.00211 Cited by: §II . [28] A. García Soto, A. Ali, A. Newmark, W. Herbst, D. Windemuth, and J. N. Winn (2020)
+Evidence for Transparency and Clumps in the Circumbinary Ring of the T Tauri Star V582 Mon (KH 15D) . AJ 159 ( 4 ), pp. 135 . External Links: Document Cited by: §I . [29] H. E. Garrido, R. E.
+Mennickent, G. Djurasevic, L. Schmitdtobreick, D. Graczyk, S. Villanova, and D. Barría (2016) On the eclipsing binary ELHC 10 with occulting dark disc in the Large Magellanic Cloud . Monthly Notices
+of the Royal Astronomical Society 457 ( 2 ), pp. 1675–1689 . External Links: ISSN 0035-8711, 1365-2966 , Document Cited by: Table 2 . [30] C. Gałan, M. Mikołajewski, T. Tomov, D. Graczyk, G.
+Apostolovska, I. Barzova, I. Bellas-Velidis, B. Bilkina, R. M. Blake, C. T. Bolton, A. Bondar, L. Brát, T. Brożek, B. Budzisz, M. Cikała, B. Csák, A. Dapergolas, D. Dimitrov, P. Dobierski, M. Drahus,
+M. Dróżdż, S. Dvorak, L. Elder, S. Frąckowiak, G. Galazutdinov, K. Gazeas, L. Georgiev, B. Gere, K. Goździewski, V. P. Grinin, M. Gromadzki, M. Hajduk, T. A. Heras, J. Hopkins, I. Iliev, J. Janowski,
+R. Kocián, Z. Kołaczkowski, D. Kolev, G. Kopacki, J. Krzesiński, H. Kučáková, E. Kuligowska, T. Kundera, M. Kurpińska-Winiarska, A. Kuźmicz, A. Liakos, T. A. Lister, G. Maciejewski, A. Majcher, A.
+Majewska, P. M. Marrese, G. Michalska, C. Migaszewski, I. Miller, U. Munari, F. Musaev, G. Myers, A. Narwid, P. Németh, P. Niarchos, E. Niemczura, W. Ogłoza, Y. Öǧmen, A. Oksanen, J. Osiwała, S.
+Peneva, A. Pigulski, V. Popov, W. Pych, J. Pye, E. Ragan, B. F. Roukema, P. T. Różański, E. Semkov, M. Siwak, B. Staels, I. Stateva, H. C. Stempels, M. Stȩślicki, E. Świerczyński, T. Szymański, N.
+Tomov, W. Waniak, M. Wiȩcek, M. Winiarski, P. Wychudzki, A. Zajczyk, S. Zoła, and T. Zwitter (2012) International observational campaigns of the last two eclipses in EE Cephei: 2003 and 2008/9 .
+Astronomy & Astrophysics 544 , pp. A53 . External Links: ISSN 0004-6361, 1432-0746 , Document Cited by: Table 2 . [31] D. Graczyk, I. Soszyński, R. Poleski, G. Pietrzyński, A. Udalski, M. K.
+Szymański, M. Kubiak, Ł. Wyrzykowski, and K. Ulaczyk (2011) The Optical Gravitational Lensing Experiment. The OGLE-III Catalog of Variable Stars. XII. Eclipsing Binary Stars in the Large Magellanic
+Cloud . arXiv . External Links: 1108.0446 , Document Cited by: §I , Table 2 . [32] Z. Guo, P. W. Lucas, R. Kurtev, J. Borissova, C. Contreras Peña, S. N. Yurchenko, L. C. Smith, D. Minniti, R. K.
+Saito, A. Bayo, M. Catelan, J. Alonso-García, A. Caratti o Garatti, C. Morris, D. Froebrich, J. Tennyson, K. Maucó, A. Aguayo, N. Miller, and H. D. S. Muthu (2024) Spectroscopic confirmation of high-
+amplitude eruptive YSOs and dipping giants from the VVV survey . Monthly Notices of the Royal Astronomical Society 528 ( 2 ), pp. 1769–1788 . External Links: ISSN 0035-8711 , Document Cited by: §I .
+[33] C. M. Hamilton, C. M. Johns-Krull, R. Mundt, W. Herbst, and J. N. Winn (2012) Complex Variability of the H $\alpha$ Emission Line Profile of the T Tauri Binary System KH 15D: The Influence of
+Orbital Phase, Occultation by the Circumbinary Disk, and Accretion Phenomena . The Astrophysical Journal 751 , pp. 147 . External Links: ISSN 0004-637X , Document Cited by: §I . [34] T. Han and T. D.
+Brandt (2023) TESS-Gaia Light Curve: A PSF-based TESS FFI Light-curve Product . The Astronomical Journal 165 , pp. 71 . External Links: ISSN 0004-6256 , Document Cited by: Six New Circumbinary Disk
+Occultation (CBO) Candidates from the Zwicky Transient Facility , §II . [35] Z. Hu, W. Zhu, F. Dai, P. Chen, Y. Huang, M. Fang, and R. S. Post (2024) An Eccentric Binary with a Misaligned Circumbinary
+Disk . ApJ 977 ( 1 ), pp. L28 . External Links: Document , 2409.18296 Cited by: §I , §I , §II , §IV.3 , Table 2 , §VI . [36] B. JoHantgen, D. M. Rowan, R. Forés-Toribio, C. S. Kochanek, K. Z. Stanek,
+B. J. Shappee, S. Dong, J. L. Prieto, and T. A. Thompson (2025) A Systematic Search for Big Dippers in ASAS-SN . arXiv e-prints , pp. arXiv:2507.19594 . External Links: Document , 2507.19594 Cited by:
+§I . [37] K. E. Kearns and W. Herbst (1998) Additional Periodic Variables in NGC 2264 . AJ 116 ( 1 ), pp. 261–265 . External Links: Document Cited by: §I , Table 2 , §VI . [38] M. A. Kenworthy, D. G.
+Picos, E. Elizondo, R. G. Martin, D. M. van Dam, J. E. Rodriguez, G. M. Kennedy, C. Ginski, M. Mugrauer, N. Vogt, C. Adam, and R. J. Oelkers (2022) Eclipse of the V773 Tau B circumbinary disc .
+Astronomy & Astrophysics 666 , pp. A61 . External Links: ISSN 0004-6361, 1432-0746 , Document Cited by: Table 2 . [39] C. S. Kochanek, B. J. Shappee, K. Z. Stanek, T. W.-S. Holoien, T. A. Thompson, J.
+L. Prieto, S. Dong, J. V. Shields, D. Will, C. Britt, D. Perzanowski, and G. Pojmański (2017) The All-Sky Automated Survey for Supernovae (ASAS-SN) Light Curve Server v1.0 . Publications of the
+Astronomical Society of the Pacific 129 ( 980 ), pp. 104502 . External Links: ISSN 1538-3873 , Document Cited by: §I . [40] P. W. Lucas, L. C. Smith, Z. Guo, C. Contreras Peña, D. Minniti, N. Miller,
+J. Alonso-García, M. Catelan, J. Borissova, R. K. Saito, R. Kurtev, M. G. Navarro, C. Morris, H. Muthu, D. Froebrich, V. D. Ivanov, A. Bayo, A. Caratti o Garatti, and J. L. Sanders (2024) The most
+variable VVV sources: eruptive protostars, dipping giants in the nuclear disc and others . Monthly Notices of the Royal Astronomical Society 528 ( 2 ), pp. 1789–1822 . External Links: ISSN 0035-8711 ,
+Document Cited by: §I , Table 2 . [41] K. Malanchev, M. V. Kornilov, M. V. Pruzhinskaya, E. E. O. Ishida, P. D. Aleo, V. S. Korolev, A. Lavrukhina, E. Russeil, S. Sreejith, A. A. Volnova, A.
+Voloshina, and A. Krone-Martins (2023) The SNAD Viewer: Everything You Want to Know about Your Favorite ZTF Object . PASP 135 ( 1044 ), pp. 024503 . External Links: Document , 2211.07605 Cited by: §II
+. [42] F. J. Masci, R. R. Laher, B. Rusholme, D. L. Shupe, S. Groom, J. Surace, E. Jackson, S. Monkewitz, R. Beck, D. Flynn, S. Terek, W. Landry, E. Hacopians, V. Desai, J. Howell, T. Brooke, D. Imel,
+S. Wachter, Q. Ye, H. Lin, S. B. Cenko, V. Cunningham, U. Rebbapragada, B. Bue, A. A. Miller, A. Mahabal, E. C. Bellm, M. T. Patterson, M. Jurić, V. Z. Golkhou, E. O. Ofek, R. Walters, M. Graham, M.
+M. Kasliwal, R. G. Dekany, T. Kupfer, K. Burdge, C. B. Cannella, T. Barlow, A. Van Sistine, M. Giomi, C. Fremling, N. Blagorodnova, D. Levitan, R. Riddle, R. M. Smith, G. Helou, T. A. Prince, and S.
+R. Kulkarni (2019) The Zwicky Transient Facility: Data Processing, Products, and Archive . PASP 131 ( 995 ), pp. 018003 . External Links: Document , 1902.01872 Cited by: §I , §II . [43] D. Minniti, P.
+W. Lucas, J. P. Emerson, R. K. Saito, M. Hempel, P. Pietrukowicz, A. V. Ahumada, M. V. Alonso, J. Alonso-Garcia, J. I. Arias, R. M. Bandyopadhyay, R. H. Barbá, B. Barbuy, L. R. Bedin, E. Bica, J.
+Borissova, L. Bronfman, G. Carraro, M. Catelan, J. J. Clariá, N. Cross, R. de Grijs, I. Dékány, J. E. Drew, C. Fariña, C. Feinstein, E. Fernández Lajús, R. C. Gamen, D. Geisler, W. Gieren, B. Goldman,
+O. A. Gonzalez, G. Gunthardt, S. Gurovich, N. C. Hambly, M. J. Irwin, V. D. Ivanov, A. Jordán, E. Kerins, K. Kinemuchi, R. Kurtev, M. López-Corredoira, T. Maccarone, N. Masetti, D. Merlo, M. Messineo,
+I. F. Mirabel, L. Monaco, L. Morelli, N. Padilla, T. Palma, M. C. Parisi, G. Pignata, M. Rejkuba, A. Roman-Lopes, S. E. Sale, M. R. Schreiber, A. C. Schröder, M. Smith, L. Sodré, M. Soto, M. Tamura,
+C. Tappert, M. A. Thompson, I. Toledo, M. Zoccali, and G. Pietrzynski (2010) VISTA Variables in the Via Lactea (VVV): The public ESO near-IR variability survey of the Milky Way . New A 15 ( 5 ), pp.
+433–443 . External Links: Document , 0912.1056 Cited by: §I . [44] isochrones: Stellar model grid package Note: Astrophysics Source Code Library, record ascl:1503.010 Cited by: Six New Circumbinary
+Disk Occultation (CBO) Candidates from the Zwicky Transient Facility , §III.3 . [45] R. Mundt, C. M. Hamilton, W. Herbst, C. M. Johns-Krull, and J. N. Winn (2010) Bipolar Jets Produced by a
+Spectroscopic Binary . The Astrophysical Journal 708 , pp. L5–L8 . External Links: ISSN 0004-637X , Document Cited by: §I . [46] H. P. Osborn, J. E. Rodriguez, M. A. Kenworthy, G. M. Kennedy, E. E.
+Mamajek, C. E. Robinson, C. C. Espaillat, D. J. Armstrong, B. J. Shappee, A. Bieryla, D. W. Latham, D. R. Anderson, T. G. Beatty, P. Berlind, M. L. Calkins, G. A. Esquerdo, B. S. Gaudi, C. Hellier, T.
+W.-S. Holoien, D. James, C. S. Kochanek, R. B. Kuhn, M. B. Lund, J. Pepper, D. L. Pollacco, J. L. Prieto, R. J. Siverd, K. G. Stassun, D. J. Stevens, K. Z. Stanek, and R. G. West (2017) Periodic
+eclipses of the young star PDS 110 discovered with WASP and KELT photometry . Monthly Notices of the Royal Astronomical Society 471 ( 1 ), pp. 740–749 . External Links: ISSN 0035-8711, 1365-2966 ,
+Document Cited by: Table 2 . [47] P. Plavchan, T. Güth, N. Laohakunakorn, and J. R. Parks (2013) The identification of 93 day periodic photometric variability for YSO YLW 16A . Astronomy and
+Astrophysics 554 , pp. A110 . External Links: ISSN 0004-6361 , Document Cited by: Table 2 . [48] P. Plavchan, A. H. Gee, K. Stapelfeldt, and A. Becker (2008) The Peculiar Periodic YSO WL 4 in $\rho$
+Ophiuchus . The Astrophysical Journal 684 , pp. L37 . External Links: ISSN 0004-637X , Document Cited by: Table 2 . [49] M. Poon, J. J. Zanazzi, and W. Zhu (2021) Constraining the circumbinary disc
+tilt in the KH 15D system . Monthly Notices of the Royal Astronomical Society 503 ( 2 ), pp. 1599–1614 . External Links: ISSN 0035-8711 , Document Cited by: §I . [50] N. J. Rattenbury, Ł. Wyrzykowski,
+Z. Kostrzewa-Rutkowska, A. Udalski, S. Kozłowski, M. K. Szymański, G. Pietrzyński, I. Soszyński, R. Poleski, K. Ulaczyk, J. Skowron, P. Pietrukowicz, P. Mróz, and D. Skowron (2015) OGLE-
+BLG182.1.162852: an eclipsing binary with a circumstellar disc . Monthly Notices of the Royal Astronomical Society: Letters 447 ( 1 ), pp. L31–L34 . External Links: ISSN 1745-3933, 1745-3925 ,
+Document Cited by: §I , Table 2 . [51] G. R. Ricker, J. N. Winn, R. Vanderspek, D. W. Latham, G. Á. Bakos, J. L. Bean, Z. K. Berta-Thompson, T. M. Brown, L. Buchhave, N. R. Butler, R. P. Butler, W. J.
+Chaplin, D. Charbonneau, J. Christensen-Dalsgaard, M. Clampin, D. Deming, J. Doty, N. De Lee, C. Dressing, E. W. Dunham, M. Endl, F. Fressin, J. Ge, T. Henning, M. J. Holman, A. W. Howard, S. Ida, J.
+M. Jenkins, G. Jernigan, J. A. Johnson, L. Kaltenegger, N. Kawai, H. Kjeldsen, G. Laughlin, A. M. Levine, D. Lin, J. J. Lissauer, P. MacQueen, G. Marcy, P. R. McCullough, T. D. Morton, N. Narita, M.
+Paegert, E. Palle, F. Pepe, J. Pepper, A. Quirrenbach, S. A. Rinehart, D. Sasselov, B. Sato, S. Seager, A. Sozzetti, K. G. Stassun, P. Sullivan, A. Szentgyorgyi, G. Torres, S. Udry, and J. Villasenor
+(2015) Transiting Exoplanet Survey Satellite (TESS) . Journal of Astronomical Telescopes, Instruments, and Systems 1 , pp. 014003 . External Links: Document Cited by: §II . [52] J. E. Rodriguez, K. G.
+Stassun, M. B. Lund, R. J. Siverd, J. Pepper, S. Tang, S. Kafka, B. S. Gaudi, K. E. Conroy, T. G. Beatty, D. J. Stevens, B. J. Shappee, and C. S. Kochanek (2016) An Extreme Analogue of $\varepsilon$
+Aurigae: An M-giant Eclipsed Every 69 Years by a Large Opaque Disk Surrounding a Small Hot Source . The Astronomical Journal 151 , pp. 123 . External Links: ISSN 0004-6256 , Document Cited by: Table 2
+. [53] M. V. Rodríguez-Ledesma, R. Mundt, M. Ibrahimov, S. Messina, P. Parihar, F. V. Hessman, C. Alves de Oliveira, and W. Herbst (2012) An unusual very low-mass high-amplitude pre-main sequence
+periodic variable . Astronomy and Astrophysics 544 , pp. A112 . External Links: ISSN 0004-6361 , Document Cited by: Table 2 . [54] M. V. Rodríguez-Ledesma, R. Mundt, O. Pintado, S. Boudreault, F.
+Hessman, and W. Herbst (2013) The spectral type of CHS 7797 - an intriguing very low mass periodic variable in the Orion Nebula Cluster . A&A 551 , pp. A44 . External Links: Document , 1301.5913 Cited
+by: Table 2 . [55] P. Sánchez-Sáez, I. Reyes, C. Valenzuela, F. Förster, S. Eyheramendy, F. Elorrieta, F. E. Bauer, G. Cabrera-Vives, P. A. Estévez, M. Catelan, G. Pignata, P. Huijse, D. De Cicco, P.
+Arévalo, R. Carrasco-Davis, J. Abril, R. Kurtev, J. Borissova, J. Arredondo, E. Castillo-Navarrete, D. Rodriguez, D. Ruz-Mieres, A. Moya, L. Sabatini-Gacitúa, C. Sepúlveda-Cobo, and E. Camacho-Iñiguez
+(2021) Alert Classification for the ALeRCE Broker System: The Light Curve Classifier . The Astronomical Journal 161 , pp. 141 . External Links: ISSN 0004-6256 , Document Cited by: §II . [56] B. J.
+Shappee, J. L. Prieto, D. Grupe, C. S. Kochanek, K. Z. Stanek, G. De Rosa, S. Mathur, Y. Zu, B. M. Peterson, R. W. Pogge, S. Komossa, M. Im, J. Jencson, T.W-S. Holoien, U. Basu, J. F. Beacom, D. M.
+Szczygieł, J. Brimacombe, S. Adams, A. Campillay, C. Choi, C. Contreras, M. Dietrich, M. Dubberley, M. Elphick, S. Foale, M. Giustini, C. Gonzalez, E. Hawkins, D. A. Howell, E. Y. Hsiao, M. Koss, K.
+M. Leighly, N. Morrell, D. Mudd, D. Mullins, J. M. Nugent, J. Parrent, M. M. Phillips, G. Pojmanski, W. Rosing, R. Ross, D. Sand, D. M. Terndrup, S. Valenti, Z. Walker, and Y. Yoon (2014) THE MAN
+BEHIND THE CURTAIN: X-RAYS DRIVE THE UV THROUGH NIR VARIABILITY IN THE 2013 ACTIVE GALACTIC NUCLEUS OUTBURST IN NGC 2617 . The Astrophysical Journal 788 ( 1 ), pp. 48 . External Links: ISSN 0004-637X
+, Document Cited by: §I . [57] M. F. Skrutskie, R. M. Cutri, R. Stiening, M. D. Weinberg, S. Schneider, J. M. Carpenter, C. Beichman, R. Capps, T. Chester, J. Elias, J. Huchra, J. Liebert, C.
+Lonsdale, D. G. Monet, S. Price, P. Seitzer, T. Jarrett, J. D. Kirkpatrick, J. E. Gizis, E. Howard, T. Evans, J. Fowler, L. Fullmer, R. Hurt, R. Light, E. L. Kopan, K. A. Marsh, H. L. McCallon, R.
+Tam, S. Van Dyk, and S. Wheelock (2006) The Two Micron All Sky Survey (2MASS) . AJ 131 ( 2 ), pp. 1163–1183 . External Links: Document Cited by: §II . [58] G. Torres, J. Andersen, and A. Gimenez
+(2010) Accurate masses and radii of normal stars: modern results and applications . The Astronomy and Astrophysics Review 18 ( 1-2 ), pp. 67–126 . External Links: 0908.2624 , ISSN 0935-4956, 1432-0754
+, Document Cited by: §I . [59] G. Torres and K. Sakano (2022) $\eta$ Geminorum: an eclipsing semiregular variable star orbited by a companion surrounded by an extended disc . Monthly Notices of the
+Royal Astronomical Society 516 ( 2 ), pp. 2514–2521 . External Links: ISSN 0035-8711 , Document Cited by: Table 2 . [60] A. Udalski (2003) The Optical Gravitational Lensing Experiment. Real Time Data
+Analysis Systems in the OGLE-III Survey . Acta Astronomica 53 , pp. 291–305 . External Links: ISSN 0001-5237 , Document Cited by: §I . [61] P. Virtanen, R. Gommers, T. E. Oliphant, M. Haberland, T.
+Reddy, D. Cournapeau, E. Burovski, P. Peterson, W. Weckesser, J. Bright, S. J. van der Walt, M. Brett, J. Wilson, K. J. Millman, N. Mayorov, A. R. J. Nelson, E. Jones, R. Kern, E. Larson, C. J. Carey,
+İ. Polat, Y. Feng, E. W. Moore, J. VanderPlas, D. Laxalde, J. Perktold, R. Cimrman, I. Henriksen, E. A. Quintero, C. R. Harris, A. M. Archibald, A. H. Ribeiro, F. Pedregosa, P. van Mulbregt, and SciPy
+1.0 Contributors (2020) SciPy 1.0: Fundamental Algorithms for Scientific Computing in Python . Nature Methods 17 , pp. 261–272 . External Links: Document Cited by: Six New Circumbinary Disk
+Occultation (CBO) Candidates from the Zwicky Transient Facility , §II . [62] C. L. Watson, A. A. Henden, and A. Price (2006) The International Variable Star Index (VSX) . Society for Astronomical
+Sciences Annual Symposium 25 , pp. 47 . Cited by: §V . [63] J. N. Winn, M. J. Holman, J. A. Johnson, K. Z. Stanek, and P. M. Garnavich (2004) KH 15D: Gradual Occultation of a Pre-Main-Sequence Binary
+. ApJ 603 ( 1 ), pp. L45–L48 . External Links: Document , astro-ph/0312458 Cited by: §I , §I , §II , §IV.1 , §IV.3 , §IV.3 , Table 2 , §VI . [64] E. L. Wright, P. R. M. Eisenhardt, A. K. Mainzer, M.
+E. Ressler, R. M. Cutri, T. Jarrett, J. D. Kirkpatrick, D. Padgett, R. S. McMillan, M. Skrutskie, S. A. Stanford, M. Cohen, R. G. Walker, J. C. Mather, D. Leisawitz, I. Gautier, I. McLean, D. Benford,
+C. J. Lonsdale, A. Blain, B. Mendez, W. R. Irace, V. Duval, F. Liu, D. Royer, I. Heinrichsen, J. Howard, M. Shannon, M. Kendall, A. L. Walsh, M. Larsen, J. G. Cardon, S. Schick, M. Schwalm, M. Abid,
+B. Fabinsky, L. Naes, and C. Tsai (2010) The Wide-field Infrared Survey Explorer (WISE): Mission Description and Initial On-orbit Performance . AJ 140 ( 6 ), pp. 1868–1881 . External Links: Document ,
+1008.0031 Cited by: §II . [65] N. L. Zakamska, G. Adamane Pallathadka, D. Bizyaev, J. Merc, J. E. Owen, H. Reggiani, K. C. Schlaufman, K. Bąkowska, S. Bednarz, K. Bernacki, A. Gurgul, K. R. Hall, F.
+Hambsch, B. Joachimczyk, K. Kotysz, S. Kurowski, A. Liakos, P. J. Mikołajczyk, E. Pakštienė, G. Pojmański, A. Popowicz, D. E. Reichart, Ł. Wyrzykowski, J. Zdanavičius, M. Żejmo, P. Zieliński, and S.
+Zola (2025) ASASSN-24fw: Candidate circumplanetary disk occultation of a main-sequence star . arXiv e-prints , pp. arXiv:2507.05367 . External Links: Document , 2507.05367 Cited by: §I , Table 2 .
+[66] G. Zhou, S. Rappaport, L. Nelson, C. X. Huang, A. Senhadji, J. E. Rodriguez, A. Vanderburg, S. Quinn, C. I. Johnson, D. W. Latham, G. Torres, B. L. Gary, T. G. Tan, M. C. Johnson, J. Burt, M. H.
+Kristiansen, T. L. Jacobs, D. LaCourse, H. M. Schwengeler, I. Terentev, A. Bieryla, G. A. Esquerdo, P. Berlind, M. L. Calkins, J. Bento, W. D. Cochran, M. Karjalainen, A. P. Hatzes, R. Karjalainen, B.
+Holden, and R. P. Butler (2018) Occultations from an Active Accretion Disk in a 72-day Detached Post-Algol System Detected by K2 . The Astrophysical Journal 854 , pp. 109 . External Links: ISSN
+0004-637X , Document Cited by: Table 2 . [67] W. Zhu, K. Bernhard, F. Dai, M. Fang, J. J. Zanazzi, W. Zang, S. Dong, F. Hambsch, T. Gan, Z. Wu, and M. Poon (2022) Two Candidate KH 15D-like Systems
+from the Zwicky Transient Facility . The Astrophysical Journal Letters 933 ( 1 ), pp. L21 . External Links: 2206.00813 , ISSN 2041-8205, 2041-8213 , Document Cited by: §I , §I , §II , §II , §III.1 ,
+§IV.3 , Table 2 , §VI . Experimental support, please view the build logs for errors. Generated by L A T E xml . Instructions for reporting errors We are continuing to improve HTML versions of papers,
+and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below: Click the
+"Report Issue" ( ) button, located in the page header. Tip: You can select the relevant text first, to include it in your report. Our team has already identified the following issues . We appreciate
+your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to
+accessing research. Thank you for your continued support in championing open access for all. Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a
+list of packages that need conversion , and welcome developer contributions . We gratefully acknowledge support from our major funders , member institutions , , and all contributors. About · Help ·
+Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab)

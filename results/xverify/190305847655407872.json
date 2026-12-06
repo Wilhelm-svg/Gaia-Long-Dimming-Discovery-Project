@@ -1,0 +1,94 @@
+{
+ "source_id": 190305847655407872,
+ "ztf": {
+  "zg": {
+   "nobs": 514,
+   "median": 15.617,
+   "rms": 0.024,
+   "err": 0.016,
+   "min": 15.51,
+   "max": 15.82,
+   "skew": 1.0,
+   "n_faint_3sig": 0,
+   "n_faint_5sig": 0,
+   "consec_faint_3sig": 0,
+   "sep": 0.13,
+   "variable": false
+  },
+  "zi": {
+   "nobs": 54,
+   "median": 14.078,
+   "rms": 0.009,
+   "err": 0.009,
+   "min": 14.06,
+   "max": 14.1,
+   "skew": 0.19,
+   "n_faint_3sig": 0,
+   "n_faint_5sig": 0,
+   "consec_faint_3sig": 0,
+   "sep": 0.06,
+   "variable": false
+  },
+  "zr": {
+   "nobs": 1106,
+   "median": 14.622,
+   "rms": 0.02,
+   "err": 0.012,
+   "min": 14.52,
+   "max": 14.87,
+   "skew": 2.72,
+   "n_faint_3sig": 0,
+   "n_faint_5sig": 0,
+   "consec_faint_3sig": 0,
+   "sep": 0.19,
+   "variable": false
+  }
+ },
+ "ps1": {
+  "g": {
+   "n": 8,
+   "median": 15.559,
+   "range": 0.029,
+   "mjd_span": [
+    55911.3,
+    56631.5
+   ]
+  },
+  "r": {
+   "n": 11,
+   "median": 14.717,
+   "range": 0.044,
+   "mjd_span": [
+    55811.6,
+    56623.5
+   ]
+  },
+  "i": {
+   "n": 2,
+   "median": 14.192,
+   "range": 0.001,
+   "mjd_span": [
+    56238.5,
+    56238.5
+   ]
+  },
+  "z": {
+   "n": 11,
+   "median": 13.839,
+   "range": 0.229,
+   "mjd_span": [
+    55253.4,
+    56911.6
+   ]
+  },
+  "y": {
+   "n": 12,
+   "median": 13.544,
+   "range": 0.023,
+   "mjd_span": [
+    55233.2,
+    56912.6
+   ]
+  }
+ }
+}

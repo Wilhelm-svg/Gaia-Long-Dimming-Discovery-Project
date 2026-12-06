@@ -1,0 +1,180 @@
+﻿=== dr4 ===
+2026-12-03 | CLS-Gaia. II. Mutual Inclinations of Giant Planets | http://arxiv.org/abs/2612.06266v1
+2026-12-03 | The vertex deviation of young giants with Gaia DR4: Two types of spiral arm in the Milky Way disc? | http://arxiv.org/abs/2612.06229v1
+2026-12-03 | Microlensing black holes from Gaia Data Release 4 | http://arxiv.org/abs/2612.06217v1
+2026-12-03 | Gaia Data Release 4. Content and Properties | http://arxiv.org/abs/2612.06191v1
+2026-12-03 | Gaia Data Release 4 : Exploring the brown-dwarf desert and the architectures of multiple systems from stellar companions down to giant planets | http://arxiv.org/abs/2612.06171v1
+2026-12-03 | Gaia Data Release 4: Global patterns in the quasar proper motions | http://arxiv.org/abs/2612.06165v1
+2026-12-03 | Beas: A Stellar Stream Discovered in Gaia DR4 | http://arxiv.org/abs/2612.06135v1
+2026-12-03 | Gaia Data Release 4: Deblending the RVS spectra | http://arxiv.org/abs/2612.06128v1
+2026-12-03 | Gaia Data Release 4: The third Gaia catalogue of Long-Period Variable candidates | http://arxiv.org/abs/2612.06074v1
+2026-12-03 | Gaia Data Release 4: General variability detection | http://arxiv.org/abs/2612.05842v1
+2026-12-03 | Gaia Data Release 4: A catalogue of sources around quasars to search for strongly lensed quasars | http://arxiv.org/abs/2612.05683v1
+2026-12-03 | A magnetic white dwarf merger product orbiting the nearest known black hole | http://arxiv.org/abs/2612.05617v1
+2026-12-03 | Gaia Data Release 4: Processing and validation of Gaia photometry of Solar System Objects | http://arxiv.org/abs/2612.05482v1
+2026-12-03 | Gaia Data Release 4: Synthetic photometry from Gaia BP/RP spectra and the Gaia-DR4 Synthetic Photometry Catalogue | http://arxiv.org/abs/2612.05304v1
+2026-12-03 | Gaia Data Release 4: MACCHININOS: MAchine-learning Cascade Classification via HIerarchical Nested INference On variable Stars | http://arxiv.org/abs/2612.05281v1
+2026-12-03 | Gaia Data Release 4. Derivation and publication of the RVS data products | http://arxiv.org/abs/2612.05093v1
+2026-12-03 | Testing the temporal stability of the optical--radio celestial reference frame tie with Gaia DR4 and VLBI time series | http://arxiv.org/abs/2612.04810v1
+2026-12-02 | A potential massive black hole in AS 386 | http://arxiv.org/abs/2612.04725v1
+2026-12-02 | Revisiting the Orbit and Companion Mass of LB-1 with Gaia DR4 Epoch Astrometry | http://arxiv.org/abs/2612.04724v1
+2026-12-02 | Testing the Gaia DR3 and DR4 Celestial Reference Frame at Bright and Faint Magnitudes with Radio Astrometry | http://arxiv.org/abs/2612.04723v1
+2026-12-02 | Gaia Data Release 4: Dynamical and physical properties of small bodies from epoch astrometry | http://arxiv.org/abs/2612.04628v1
+2026-12-02 | Gaia Data Release 4: Asteroid families as seen by Gaia | http://arxiv.org/abs/2612.04578v1
+2026-12-02 | Hunt for a robust kinematic diagnostic to constrain the bar properties in the Milky Way | http://arxiv.org/abs/2612.04516v1
+2026-12-02 | Identifying a large asteroseismic sample of new slowly pulsating B stars from Gaia Data Release 4 and TESS | http://arxiv.org/abs/2612.04329v1
+2026-12-02 | Gaia Data Release 4: The multiplicity of massive and intermediate-mass stars | http://arxiv.org/abs/2612.04293v1
+2026-12-02 | Gaia Data Release 4: Dormant black holes discovered in binaries | http://arxiv.org/abs/2612.04279v1
+2026-12-02 | Gaia Data Release 4. Microlensing events from all over the sky with photometry, astrometry, and lens masses | http://arxiv.org/abs/2612.04044v1
+2026-12-02 | Gaia Data Release 4: Epoch Radial Velocity Spectrometer spectra and radial velocities | http://arxiv.org/abs/2612.04042v1
+2026-12-02 | Gaia Data Release 4: From the Magellanic Clouds to M31 and M33 | http://arxiv.org/abs/2612.04025v1
+2026-12-02 | Gaia Data Release 4: Specific processing and validation of pre-main sequence oscillators | http://arxiv.org/abs/2612.03994v1
+2026-12-02 | Gaia Data Release 4: Diffuse light imaging | http://arxiv.org/abs/2612.03891v1
+2026-12-02 | Gaia Data Release 4: External calibration of BP/RP low-resolution spectroscopic data | http://arxiv.org/abs/2612.03817v1
+2026-12-02 | Gaia Data Release 4: Star clusters: Detection, dynamics, and stellar variability | http://arxiv.org/abs/2612.03738v1
+2026-12-02 | Gaia Data Release 4: The General Stellar Parametriser from Spectroscopy (GSP-Spec) | http://arxiv.org/abs/2612.03724v1
+2026-12-02 | Gaia Data Release 4 : Mass-luminosity relation | http://arxiv.org/abs/2612.03650v1
+2026-12-02 | Gaia Data Release 4: A neural network's view on organising 100 million variable sources using photometry and spectroscopy | http://arxiv.org/abs/2612.03624v1
+2026-12-02 | Low-frequency stochastic gravitational-wave background searches with Gaia DR4: astrometric systematics and sensitivity | http://arxiv.org/abs/2612.03621v1
+2026-12-02 | Gaia Data Release 4: High-accuracy dynamics of the nearest stars | http://arxiv.org/abs/2612.03619v1
+2026-12-02 | Gaia Data Release 4 - Specific processing and validation of all-sky RR Lyrae and Cepheid stars - The Cepheid sample | http://arxiv.org/abs/2612.03559v1
+2026-12-02 | Gaia Data Release 4: Classical pulsating stars, a gold mine for exploring the Milky Way in Space and Time | http://arxiv.org/abs/2612.03531v1
+2026-12-02 | Gaia Data Release 4: Processing and validation of symbiotic star candidates | http://arxiv.org/abs/2612.03528v1
+2026-12-02 | Gaia Data Release 4: Specific processing and validation of all-sky RR Lyrae and Cepheid stars - The RR Lyrae sample | http://arxiv.org/abs/2612.03525v1
+2026-12-02 | Gaia Data Release 4: Characterising the variability of young stellar objects | http://arxiv.org/abs/2612.03491v1
+2026-12-02 | Gaia Data Release 4: Crowded-field image analysis | http://arxiv.org/abs/2612.03488v1
+2026-12-02 | Gaia Data Release 4: The bottom of the main sequence | http://arxiv.org/abs/2612.03434v1
+2026-12-02 | Gaia Data Release 4: The astrometric solution | http://arxiv.org/abs/2612.03167v1
+2026-12-01 | Gaia Data Release 4: Supervised Classification of Variable Sources | http://arxiv.org/abs/2612.02893v1
+2026-12-01 | Gaia Data Release 4: Statistical parameters for radial velocity, line broadening, and RVS magnitude time series | http://arxiv.org/abs/2612.02866v1
+2026-12-01 | Gaia Data Release 4: Astrometric orbit determination for exoplanet discovery | http://arxiv.org/abs/2612.02820v1
+2026-12-01 | Gaia Data Release 4: The Gaia ESA archive | http://arxiv.org/abs/2612.02808v1
+2026-12-01 | Gaia Data Release 4: Spectroscopic characterisation of astrometric binaries via a line integral analysis of Gaia RVS spectra | http://arxiv.org/abs/2612.02782v1
+2026-12-01 | Gaia Data Release 4: A galactic census of stellar magnetic activity | http://arxiv.org/abs/2612.02744v1
+2026-12-01 | Gaia Data Release 4: The second Gaia catalogue of variable active galactic nuclei | http://arxiv.org/abs/2612.02681v1
+2026-12-01 | Gaia Data Release 4: Time delays in lensed quasars | http://arxiv.org/abs/2612.02659v1
+2026-12-01 | Conservative dark-companion mass limits from partial astrometric orbits: a calibrated search strategy for Gaia DR4 | http://arxiv.org/abs/2612.02630v1
+2026-11-30 | A bound on the nanohertz gravitational-wave background from Gaia DR3 quasar proper motions, and a forecast for DR4 | http://arxiv.org/abs/2612.00258v2
+2026-11-30 | Epoch Astrometry and Radial Velocities Jointly Resolve the Resoeccentric Degeneracy in Gaia-4: A Case Study and Forecast for Gaia DR4 | http://arxiv.org/abs/2611.41873v1
+2026-11-30 | Mapping Giant Planet Occurrence with Stellar Mass and Orbital Separation: Implications for Gaia | http://arxiv.org/abs/2611.40732v1
+2026-11-30 | Love Is in The Air: CARMENES meets Gaia DR3 and its babies. Confirmation of five Gaia DR3 substellar candidates with CARMENES | http://arxiv.org/abs/2611.40213v1
+2026-11-29 | Photometry-constrained fitting of astrometric microlensing: Parameter and lens property recovery in Gaia DR4 simulations | http://arxiv.org/abs/2611.40017v1
+=== dr4b ===
+2026-12-03 | Microlensing black holes from Gaia Data Release 4 | http://arxiv.org/abs/2612.06217v1
+2026-12-03 | Gaia Data Release 4. Content and Properties | http://arxiv.org/abs/2612.06191v1
+2026-12-03 | Gaia Data Release 4 : Exploring the brown-dwarf desert and the architectures of multiple systems from stellar companions down to giant planets | http://arxiv.org/abs/2612.06171v1
+2026-12-03 | Gaia Data Release 4: Global patterns in the quasar proper motions | http://arxiv.org/abs/2612.06165v1
+2026-12-03 | Gaia Data Release 4: Deblending the RVS spectra | http://arxiv.org/abs/2612.06128v1
+2026-12-03 | Gaia Data Release 4: Processing of emission-line stars by the RVS and Apsis pipelines | http://arxiv.org/abs/2612.06096v1
+2026-12-03 | Gaia Data Release 4: The third Gaia catalogue of Long-Period Variable candidates | http://arxiv.org/abs/2612.06074v1
+2026-12-03 | Gaia Data Release 4: General variability detection | http://arxiv.org/abs/2612.05842v1
+2026-12-03 | Gaia Data Release 4: A catalogue of sources around quasars to search for strongly lensed quasars | http://arxiv.org/abs/2612.05683v1
+2026-12-03 | Gaia Data Release 4: Processing and validation of Gaia photometry of Solar System Objects | http://arxiv.org/abs/2612.05482v1
+2026-12-03 | Gaia Data Release 4: Synthetic photometry from Gaia BP/RP spectra and the Gaia-DR4 Synthetic Photometry Catalogue | http://arxiv.org/abs/2612.05304v1
+2026-12-03 | Gaia Data Release 4: MACCHININOS: MAchine-learning Cascade Classification via HIerarchical Nested INference On variable Stars | http://arxiv.org/abs/2612.05281v1
+2026-12-03 | Gaia Data Release 4. Derivation and publication of the RVS data products | http://arxiv.org/abs/2612.05093v1
+2026-12-03 | Gaia Data Release 4: The astrophysical parameters | http://arxiv.org/abs/2612.04802v1
+2026-12-02 | Gaia Data Release 4: Dynamical and physical properties of small bodies from epoch astrometry | http://arxiv.org/abs/2612.04628v1
+2026-12-02 | Gaia Data Release 4: Asteroid families as seen by Gaia | http://arxiv.org/abs/2612.04578v1
+2026-12-02 | Identifying a large asteroseismic sample of new slowly pulsating B stars from Gaia Data Release 4 and TESS | http://arxiv.org/abs/2612.04329v1
+2026-12-02 | Gaia Data Release 4: The multiplicity of massive and intermediate-mass stars | http://arxiv.org/abs/2612.04293v1
+2026-12-02 | Gaia Data Release 4: Dormant black holes discovered in binaries | http://arxiv.org/abs/2612.04279v1
+2026-12-02 | Gaia Data Release 4: Scientific validation of the astrophysical parameters | http://arxiv.org/abs/2612.04247v1
+2026-12-02 | Gaia Data Release 4. Microlensing events from all over the sky with photometry, astrometry, and lens masses | http://arxiv.org/abs/2612.04044v1
+2026-12-02 | Gaia Data Release 4: Epoch Radial Velocity Spectrometer spectra and radial velocities | http://arxiv.org/abs/2612.04042v1
+2026-12-02 | Gaia Data Release 4: From the Magellanic Clouds to M31 and M33 | http://arxiv.org/abs/2612.04025v1
+2026-12-02 | Gaia Data Release 4: Specific processing and validation of pre-main sequence oscillators | http://arxiv.org/abs/2612.03994v1
+2026-12-02 | Gaia Data Release 4: Diffuse light imaging | http://arxiv.org/abs/2612.03891v1
+2026-12-02 | Gaia Data Release 4: External calibration of BP/RP low-resolution spectroscopic data | http://arxiv.org/abs/2612.03817v1
+2026-12-02 | Gaia Data Release 4: Source environment analysis | http://arxiv.org/abs/2612.03779v1
+2026-12-02 | Gaia Data Release 4: Star clusters: Detection, dynamics, and stellar variability | http://arxiv.org/abs/2612.03738v1
+2026-12-02 | Gaia Data Release 4: The General Stellar Parametriser from Spectroscopy (GSP-Spec) | http://arxiv.org/abs/2612.03724v1
+2026-12-02 | Gaia Data Release 4 : Mass-luminosity relation | http://arxiv.org/abs/2612.03650v1
+2026-12-02 | Gaia Data Release 4: A neural network's view on organising 100 million variable sources using photometry and spectroscopy | http://arxiv.org/abs/2612.03624v1
+2026-12-02 | Gaia Data Release 4: High-accuracy dynamics of the nearest stars | http://arxiv.org/abs/2612.03619v1
+2026-12-02 | Gaia Data Release 4: AVU/BAM in the first 66 months of Gaia operations | http://arxiv.org/abs/2612.03612v1
+2026-12-02 | Gaia Data Release 4 - Specific processing and validation of all-sky RR Lyrae and Cepheid stars - The Cepheid sample | http://arxiv.org/abs/2612.03559v1
+2026-12-02 | Gaia Data Release 4: Classical pulsating stars, a gold mine for exploring the Milky Way in Space and Time | http://arxiv.org/abs/2612.03531v1
+2026-12-02 | Gaia Data Release 4: Processing and validation of symbiotic star candidates | http://arxiv.org/abs/2612.03528v1
+2026-12-02 | Gaia Data Release 4: Specific processing and validation of all-sky RR Lyrae and Cepheid stars - The RR Lyrae sample | http://arxiv.org/abs/2612.03525v1
+2026-12-02 | Gaia Data Release 4: Characterising the variability of young stellar objects | http://arxiv.org/abs/2612.03491v1
+2026-12-02 | Gaia Data Release 4: Crowded-field image analysis | http://arxiv.org/abs/2612.03488v1
+2026-12-02 | Gaia Data Release 4: The bottom of the main sequence | http://arxiv.org/abs/2612.03434v1
+2026-12-02 | Gaia Data Release 4: New transiting planet candidates and Gaia's view of known exoplanets | http://arxiv.org/abs/2612.03385v1
+2026-12-02 | Gaia Data Release 4: The astrometric solution | http://arxiv.org/abs/2612.03167v1
+2026-12-01 | Gaia Data Release 4: Supervised Classification of Variable Sources | http://arxiv.org/abs/2612.02893v1
+2026-12-01 | Gaia Data Release 4: Statistical parameters for radial velocity, line broadening, and RVS magnitude time series | http://arxiv.org/abs/2612.02866v1
+2026-12-01 | Gaia Data Release 4: Astrometric orbit determination for exoplanet discovery | http://arxiv.org/abs/2612.02820v1
+2026-12-01 | Gaia Data Release 4: The Gaia ESA archive | http://arxiv.org/abs/2612.02808v1
+2026-12-01 | Gaia Data Release 4 Catalogue validation | http://arxiv.org/abs/2612.02792v1
+2026-12-01 | Gaia Data Release 4: Spectroscopic characterisation of astrometric binaries via a line integral analysis of Gaia RVS spectra | http://arxiv.org/abs/2612.02782v1
+2026-12-01 | Gaia Data Release 4: A galactic census of stellar magnetic activity | http://arxiv.org/abs/2612.02744v1
+2026-12-01 | Gaia Data Release 4: The second Gaia catalogue of variable active galactic nuclei | http://arxiv.org/abs/2612.02681v1
+2026-12-01 | Gaia Data Release 4: Time delays in lensed quasars | http://arxiv.org/abs/2612.02659v1
+2026-11-18 | Gaia Science Alerts microlensing events with mass estimates verifiable in Gaia Data Release 4 | http://arxiv.org/abs/2611.24561v1
+2026-06-30 | Stellar masses and ages in Gaia Data Release 4 from the Final Luminosity Age Mass Estimator algorithm | http://arxiv.org/abs/2607.00264v1
+2026-05-22 | Performance analysis of extragalactic classifications in Gaia Data Release 4 | http://arxiv.org/abs/2605.23388v2
+2026-02-24 | Gaia Data Release 4: Modelling of drift-scan related effects in Gaia's point spread function | http://arxiv.org/abs/2602.20906v1
+=== dimming ===
+2026-12-02 | Gaia Data Release 4: New transiting planet candidates and Gaia's view of known exoplanets | http://arxiv.org/abs/2612.03385v1
+2026-10-23 | ExoVetter and a TESS Exoplanet Transit Search of Kepler Stars as Ground Truth | http://arxiv.org/abs/2610.32949v1
+2026-10-20 | A sub-Earth-sized TESS planet candidate in the nearby M-dwarf binary GJ 774, most likely orbiting GJ 774 A (TIC 351339274) | http://arxiv.org/abs/2610.28575v2
+2026-09-23 | A comprehensive multi-wavelength study of two X-ray emitting Be stars | http://arxiv.org/abs/2609.28719v1
+2026-08-22 | WISE J005128.08+645651.7: An enigmatic R Coronae Borealis star | http://arxiv.org/abs/2608.21923v1
+2026-07-03 | Star Formation in the NE-Circinus Molecular Cloud Complex | http://arxiv.org/abs/2607.02965v1
+2026-06-24 | Can giant impacts be directly detected in other star systems? | http://arxiv.org/abs/2606.26026v1
+2026-05-27 | Compact near infrared sources in the center of the extraordinary galaxy IC 860 | http://arxiv.org/abs/2605.29149v3
+2026-03-11 | Gaia-GIC-1: An Evolving Catastrophic Planetesimal Collision Candidate | http://arxiv.org/abs/2603.10952v1
+2026-01-12 | Cosmoglobe DR2. IV. Modelling starlight in DIRBE with Gaia and WISE | http://arxiv.org/abs/2601.07831v1
+2025-09-11 | Good things come to those who wait: Watching donor stars evolve towards a mass-transfer instability | http://arxiv.org/abs/2509.09492v1
+2025-08-05 | A Systematic Search for Main-Sequence Dipper Stars Using the Zwicky Transient Facility | http://arxiv.org/abs/2508.03964v1
+2025-07-07 | ASASSN-24fw: Candidate circumplanetary disk occultation of a main-sequence star | http://arxiv.org/abs/2507.05367v3
+2024-05-20 | Verification of astrometrically accelerating stars from Hipparcos and Gaia: I. Methodology and application to HIP 44842 | http://arxiv.org/abs/2405.12315v1
+2024-05-17 | Episodic mass loss in the very luminous red supergiant [W60] B90 in the Large Magellanic Cloud | http://arxiv.org/abs/2405.11019v2
+2024-01-22 | Cataclysmic Variables and the disc instability model in the Gaia DR3 colour-magnitude diagram | http://arxiv.org/abs/2401.12206v1
+2023-12-19 | Pulsation modelling of the Cepheid Y Ophiuchi with RSP/MESA. Impact of the circumstellar envelope and a high projection factor on Baade-Wesselink method | http://arxiv.org/abs/2312.12046v1
+2023-09-21 | On the origin of accretion bursts in FUORs | http://arxiv.org/abs/2309.12072v1
+2023-08-08 | The Q Branch Cooling Anomaly Can Be Explained by Mergers of White Dwarfs and Subgiant Stars | http://arxiv.org/abs/2308.04559v2
+2023-07-10 | The Great Dimming of the hypergiant star RW Cephei: CHARA Array images and spectral analysis | http://arxiv.org/abs/2307.04926v1
+2023-04-05 | Discovery of the lensed quasar eRASS1 J050129.5-073309 with $\textit{SRG}/$eROSITA and ${\it Gaia}$ | http://arxiv.org/abs/2304.02499v2
+2023-01-10 | Barium and related stars, and their white-dwarf companions. III. The masses of the white dwarfs | http://arxiv.org/abs/2301.04232v2
+2022-09-13 | Gaia-TESS synergy: Improving the identification of transit candidates | http://arxiv.org/abs/2209.05845v1
+2022-08-08 | Differential proper motion spin of the Hipparcos and Gaia celestial reference frames | http://arxiv.org/abs/2208.04430v1
+2022-08-08 | A Method of Improving Standard Stellar Luminosities with Multiband Standard Bolometric Corrections | http://arxiv.org/abs/2208.04110v1
+2022-06-03 | Learning about AGB stars by studying the stars polluted by their outflows | http://arxiv.org/abs/2206.01712v1
+2022-04-29 | Planetesimals Around Stars with TESS (PAST): II. An M Dwarf "Dipper" Star with a Long-Lived Disk in the TESS Continuous Viewing Zone | http://arxiv.org/abs/2204.14163v1
+2022-01-28 | YETI follow-up observations of the T Tauri star CVSO30 with transit-like dips | http://arxiv.org/abs/2201.12405v1
+2021-12-08 | Recurrent strong outbursts of an EXor-like young eruptive star Gaia20eae | http://arxiv.org/abs/2112.04140v1
+2021-04-07 | S stars and s-process in the Gaia era II. Constraining the luminosity of the third dredge-up with Tc-rich S stars | http://arxiv.org/abs/2104.03161v1
+2021-03-25 | Hubble spectroscopy of LB-1: comparison with B+black-hole and Be+stripped-star models | http://arxiv.org/abs/2103.14069v3
+2020-10-06 | Revealing the spectroscopic variations of FU Orionis object V960 Mon with high-resolution spectroscopy | http://arxiv.org/abs/2010.02403v1
+2018-07-12 | Understanding Fundamental Properties and Atmospheric Features of Subdwarfs via a Case Study of SDSS J125637.13-022452.4 | http://arxiv.org/abs/1807.04794v1
+2017-06-13 | Predicting Gravitational Lensing by Stellar Remnants | http://arxiv.org/abs/1706.04204v1
+2016-02-29 | The Search for Extraterrestrial Intelligence in Earth's Solar Transit Zone | http://arxiv.org/abs/1603.00776v2
+2001-10-29 | Astrometry Survey Missions Beyond the Magnitude Limit | http://arxiv.org/abs/astro-ph/0110628v2
+=== koen ===
+2016-11-25 | Structure of Herbig AeBe disks at the milliarcsecond scale A statistical survey in the H band using PIONIER-VLTI | http://arxiv.org/abs/1611.08428v1
+=== anomaly ===
+2026-10-22 | Listening to the Standard Candles: A Survey-Scale Search for Phase-Coded Beacons in Cepheids, RR~Lyrae and $β$~Cephei Stars | http://arxiv.org/abs/2610.31860v1
+2026-10-12 | A Quest for Changing-State AGNs | http://arxiv.org/abs/2610.16982v1
+2026-10-09 | TESS Pulsation Timing Reveals the JWST Calibration Star HD 158485 as a Double-pulsator Binary | http://arxiv.org/abs/2610.14371v1
+2026-06-09 | Rogue Ones: Orbital census of Galactic Cepheids and their Anomalies | http://arxiv.org/abs/2606.10623v2
+2024-04-11 | SNAD catalogue of M-dwarf flares from the Zwicky Transient Facility | http://arxiv.org/abs/2404.07812v2
+2021-12-29 | A 38 Million Year Old Neptune-Sized Planet in the Kepler Field | http://arxiv.org/abs/2112.14776v1
+2021-06-23 | The Deeper, Wider, Faster Program: Exploring stellar flare activity with deep, fast cadenced DECam imaging via machine learning | http://arxiv.org/abs/2106.13026v1
+2020-12-11 | Gaia Early Data Release 3 -- Catalogue validation | http://arxiv.org/abs/2012.06242v1
+2020-09-14 | A method for finding anomalous astronomical light curves and their analogs | http://arxiv.org/abs/2009.06760v2
+2020-04-20 | OGLE-2017-BLG-0406: ${\it Spitzer}$ Microlens Parallax Reveals Saturn-mass Planet orbiting M-dwarf Host in the Inner Galactic Disk | http://arxiv.org/abs/2004.09067v2
+2005-06-06 | Evaluating Gaia performances on eclipsing binaries. IV. Orbits and stellar parameters for SV Cam, BS Dra and HP Dra | http://arxiv.org/abs/astro-ph/0506106v1
+=== dippers ===
+2026-07-26 | Disc Candidates in IC 2395: A WISE Survey of the Kinematically Confirmed Membership | http://arxiv.org/abs/2607.23612v1
+2026-07-03 | Star Formation in the NE-Circinus Molecular Cloud Complex | http://arxiv.org/abs/2607.02965v1
+2026-03-11 | Gaia-GIC-1: An Evolving Catastrophic Planetesimal Collision Candidate | http://arxiv.org/abs/2603.10952v1
+2025-12-15 | Challenging historical novae: AT Cnc (1645), Te-11 (483), and M22 (BC 48) revisited | http://arxiv.org/abs/2512.13277v1
+2025-11-28 | Astrometric view of companions in the inner dust cavities of protoplanetary disks | http://arxiv.org/abs/2512.00157v2
+2025-10-30 | The dance of dust: Investigating young stellar object dipper variability | http://arxiv.org/abs/2510.26449v1
+2025-08-05 | A Systematic Search for Main-Sequence Dipper Stars Using the Zwicky Transient Facility | http://arxiv.org/abs/2508.03964v1
+2021-03-18 | Dipper-like variability of the Gaia alerted young star V555 Ori | http://arxiv.org/abs/2103.10313v2
+2020-05-20 | PTFO 8-8695: Two Stars, Two Signals, No Planet | http://arxiv.org/abs/2005.10253v1
+D O N E  
+ 

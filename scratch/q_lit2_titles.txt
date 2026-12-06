@@ -1,0 +1,66 @@
+﻿
+# 21 hits: abs:"Gaia alerted"
+2605.19413v1 2026-05-19 Ádám Mátéfy +14 | Gaia21bja: pre-main sequence star with quasi-periodic bursts
+2601.16826v1 2026-01-23 Patrik E. Németh +12 | Gaia20dsk: A new MNor discovered by the GLORIOUS collaboration
+2601.14932v1 2026-01-21 M. Dennefeld +13 | AGN in Gaia Alerts: from flares to Changing Look Quasars
+2504.11546v2 2025-04-15 U. Pylypenko +59 | Constraining Lens Masses in Moderately to Highly Magnified Microlensing Events from Gaia
+2502.09523v1 2025-02-13 Adolfo S. Carvalho +1 | Rosette Nebula Outburst Gaia 24djk from the Young Stellar Object V557 Mon
+2403.08698v1 2024-03-13 Eleonora Fiorellino +30 | The Enigma of Gaia18cjb: a Rare Hybrid of FUor and EXor?
+2211.02137v1 2022-11-03 Sunkyung Park +21 | Photometric and spectroscopic study of the EXor-like eruptive young star Gaia19fct
+2201.12209v3 2022-01-28 I. Gezer +8 | Early recognition of Microlensing Events from Archival Photometry with Machine Learning Methods
+2112.04140v1 2021-12-08 Fernando Cruz-Sáenz de Miera +23 | Recurrent strong outbursts of an EXor-like young eruptive star Gaia20eae
+2112.01717v1 2021-12-03 Arpan Ghosh +20 | Gaia 20eae: A newly discovered episodically accreting young star
+2103.10313v2 2021-03-18 Zsófia Nagy +28 | Dipper-like variability of the Gaia alerted young star V555 Ori
+2006.08078v1 2020-06-15 John R. Thorstensen +4 | Optical Studies of 8 AM Herculis-Type Cataclysmic Variable Stars
+2005.11537v2 2020-05-23 E. Szegedi-Elek +61 | Gaia 18dvy: a new FUor in the Cygnus OB3 association
+2005.09911v1 2020-05-20 Z. Huo +4 | Characterizing Some Gaia Alerts with LAMOST and SDSS
+2001.07446v1 2020-01-21 G. Cannizzaro +14 | Extreme variability in an active galactic nucleus: Gaia16aax
+1909.10636v1 2019-09-23 Klaus W. Hodapp +13 | The New EXor Outburst of ESO-H-alpha~99 observed by Gaia ATLAS and TESS
+1905.03063v1 2019-05-08 G. Marton +10 | Identification of Young Stellar Object candidates in the $Gaia$ DR2 x AllWISE catalogue with machine learning methods
+1809.04479v2 2018-09-12 T. Willamo +4 | Light Curve for Type Ia Supernova Candidate AT 2018we
+1808.03984v2 2018-08-12 Z. Kostrzewa-Rutkowska +11 | Gaia transients in galactic nuclei
+1601.02827v2 2016-01-12 Łukasz Wyrzykowski | First year of the Gaia Science Alerts
+1210.5007v2 2012-10-18 Lukasz Wyrzykowski +4 | Photometric Science Alerts from Gaia
+
+# 8 hits: abs:"Gaia Alerts" AND abs:"young stellar"
+2605.19413v1 2026-05-19 Ádám Mátéfy +14 | Gaia21bja: pre-main sequence star with quasi-periodic bursts
+2601.16826v1 2026-01-23 Patrik E. Németh +12 | Gaia20dsk: A new MNor discovered by the GLORIOUS collaboration
+2502.09523v1 2025-02-13 Adolfo S. Carvalho +1 | Rosette Nebula Outburst Gaia 24djk from the Young Stellar Object V557 Mon
+2403.08698v1 2024-03-13 Eleonora Fiorellino +30 | The Enigma of Gaia18cjb: a Rare Hybrid of FUor and EXor?
+2211.02137v1 2022-11-03 Sunkyung Park +21 | Photometric and spectroscopic study of the EXor-like eruptive young star Gaia19fct
+2201.12209v3 2022-01-28 I. Gezer +8 | Early recognition of Microlensing Events from Archival Photometry with Machine Learning Methods
+1909.10636v1 2019-09-23 Klaus W. Hodapp +13 | The New EXor Outburst of ESO-H-alpha~99 observed by Gaia ATLAS and TESS
+1905.03063v1 2019-05-08 G. Marton +10 | Identification of Young Stellar Object candidates in the $Gaia$ DR2 x AllWISE catalogue with machine learning methods
+
+# 4 hits: abs:"Gaia alerts" AND abs:classification
+2601.16826v1 2026-01-23 Patrik E. Németh +12 | Gaia20dsk: A new MNor discovered by the GLORIOUS collaboration
+2201.12209v3 2022-01-28 I. Gezer +8 | Early recognition of Microlensing Events from Archival Photometry with Machine Learning Methods
+1809.04479v2 2018-09-12 T. Willamo +4 | Light Curve for Type Ia Supernova Candidate AT 2018we
+1210.5007v2 2012-10-18 Lukasz Wyrzykowski +4 | Photometric Science Alerts from Gaia
+
+# 4 hits: abs:"Gaia Science Alerts" AND abs:"young stellar"
+2307.01629v1 2023-07-04 Zsófia Nagy +28 | The Gaia alerted fading of the FUor-type star Gaia21elv
+2210.01431v1 2022-10-04 D. Mistry +3 | Machine Learning based search for Cataclysmic Variables within Gaia Science Alerts
+2201.12209v3 2022-01-28 I. Gezer +8 | Early recognition of Microlensing Events from Archival Photometry with Machine Learning Methods
+1905.03063v1 2019-05-08 G. Marton +10 | Identification of Young Stellar Object candidates in the $Gaia$ DR2 x AllWISE catalogue with machine learning methods
+
+# 1 hits: abs:"Gaia science alerts" AND abs:"cataclysmic"
+2210.01431v1 2022-10-04 D. Mistry +3 | Machine Learning based search for Cataclysmic Variables within Gaia Science Alerts
+
+# 3 hits: abs:"Gaia science alerts" AND abs:"machine learning"
+2210.01431v1 2022-10-04 D. Mistry +3 | Machine Learning based search for Cataclysmic Variables within Gaia Science Alerts
+2201.12209v3 2022-01-28 I. Gezer +8 | Early recognition of Microlensing Events from Archival Photometry with Machine Learning Methods
+1905.03063v1 2019-05-08 G. Marton +10 | Identification of Young Stellar Object candidates in the $Gaia$ DR2 x AllWISE catalogue with machine learning methods
+# FAIL au:Hillenbrand AND abs:Gaia AND abs:alert: HTTP Error 429: Unknown Error
+# FAIL au:Contreras_Pena AND abs:Gaia: HTTP Error 429: Unknown Error
+# FAIL abs:GLORIOUS AND abs:Gaia: HTTP Error 429: Unknown Error
+# FAIL abs:"R Coronae Borealis" AND (abs:alert OR abs:"new candidates" OR abs:"declines"): HTTP Error 429: Unknown Error
+# FAIL au:Tisserand AND abs:"R Coronae Borealis": HTTP Error 429: Unknown Error
+# FAIL abs:"long-term fading" AND abs:Gaia: HTTP Error 429: Unknown Error
+# FAIL abs:Gaia AND abs:dippers AND abs:"light curves": HTTP Error 429: Unknown Error
+# FAIL abs:"Gaia DR3" AND abs:"epoch photometry" AND abs:anomal: HTTP Error 429: Unknown Error
+# FAIL abs:"Gaia DR3" AND abs:"light curves" AND (abs:outlier OR abs:anomaly) AND abs:variable: HTTP Error 429: Unknown Error
+# FAIL abs:"Gaia" AND abs:"long-duration dimming": HTTP Error 429: Unknown Error
+# FAIL abs:"Gaia" AND abs:"Boyajian": HTTP Error 429: Unknown Error
+# FAIL abs:"VVV" AND abs:"dipper" OR abs:"faders": HTTP Error 429: Unknown Error
+# FAIL abs:"faders" AND abs:"young stellar": HTTP Error 429: Unknown Error

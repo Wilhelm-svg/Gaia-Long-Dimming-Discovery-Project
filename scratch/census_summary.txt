@@ -1,0 +1,59 @@
+﻿---
+rows 277
+triage
+REPEATER         169
+LONG_STATE        46
+SINGLE_EVENT      30
+SYMMETRIC_VAR     26
+NO_DR4_FADE        6
+Class          CV  LBV  RCrB  YSO  dM  star  unknown
+triage                                              
+LONG_STATE      0    1     0    5   0     0       40
+NO_DR4_FADE     0    0     0    1   0     0        5
+REPEATER        2    0     1   23   1     1      141
+SINGLE_EVENT    0    0     0    3   0     0       27
+SYMMETRIC_VAR   1    0     0    1   0     0       24
+colour        DUST_LIKE  GREY  PARTIAL
+triage                                
+LONG_STATE            0     3        1
+REPEATER              0     5        5
+SINGLE_EVENT          1     1        1
+
+Sanity checks (expected from manual vetting / kb07):
+  Gaia17akq  expected SINGLE_EVENT (one 2.5-yr event)               got {'triage': 'SINGLE_EVENT', 'colour': 'PARTIAL', 'depth': 1.73, 'faint_span_d': 566.7, 'n_episodes': 1, 'asym_m': 1.413, 'starts_faint': False, 'ends_faint': False, 'n_g': 98}
+  Gaia19apf  expected REPEATER (several low states)                 got {'triage': 'REPEATER', 'colour': 'GREY', 'depth': 3.11, 'faint_span_d': 2480.9, 'n_episodes': 6, 'asym_m': 1.103, 'starts_faint': False, 'ends_faint': False, 'n_g': 203}
+  Gaia19dss  expected LONG_STATE (5-yr low state, recovers 2024-25) got {'triage': 'LONG_STATE', 'colour': 'GREY', 'depth': 1.88, 'faint_span_d': 1679.5, 'n_episodes': 3, 'asym_m': 0.698, 'starts_faint': False, 'ends_faint': True, 'n_g': 93}
+  Gaia17bpp  expected LONG_STATE (> DR4 baseline)                   got NOT IN CENSUS
+  Gaia19cvt  expected ?                                             got {'triage': 'SINGLE_EVENT', 'colour': nan, 'depth': 4.51, 'faint_span_d': 1485.1, 'n_episodes': 1, 'asym_m': 1.111, 'starts_faint': False, 'ends_faint': False, 'n_g': 123}
+  Gaia18dhi  expected ?                                             got {'triage': 'NO_DR4_FADE', 'colour': nan, 'depth': 1.082, 'faint_span_d': 0.1, 'n_episodes': 1, 'asym_m': 0.478, 'starts_faint': False, 'ends_faint': False, 'n_g': 180}
+  Gaia19axx  expected REPEATER (fades 2018-19 and 2020-22)          got {'triage': 'REPEATER', 'colour': nan, 'depth': 1.19, 'faint_span_d': 2773.3, 'n_episodes': 4, 'asym_m': 0.335, 'starts_faint': False, 'ends_faint': False, 'n_g': 91}
+
+SINGLE_EVENT, depth >= 1, not CV-like: 24
+     Name   Class best_class      gmag    bp_rp     abs_g        dec          b  depth  faint_span_d    colour                                                                                           Comment
+Gaia19cvt unknown        NaN 16.616438 1.520566  1.827309 -66.348412  -3.477436  4.510        1485.1       NaN                                            bright Galactic plane star fades by 4 mag over 2 years
+Gaia19edi unknown        LPV 13.537697 4.439746 -3.540576 -29.228147   3.082814  3.550         707.3       NaN                                                 >3 mag dimming event in red Galactic bulge source
+Gaia19epi unknown       SYST 16.148031 5.513492  2.572216 -27.500438   3.146484  3.348        1717.4       NaN                        nearly 3 mag slow drop in a very red bulge star - candidate RCrB-type star
+Gaia19evw unknown        LPV 13.812109 3.503903       NaN -50.285971   6.279697  2.774         690.6      GREY                                                                       slow decline in bright star
+Gaia19drn unknown        YSO 15.704061 3.352623  1.732534  10.622729   0.317519  2.120        1430.6       NaN              Gaia source associated with reflection nebula Steine GN J0630.8+1037 fades by >1 mag
+Gaia19avq     YSO        YSO 13.220103 3.025490 -0.679001  -3.836403   3.527278  2.026          50.9       NaN                                                known YSO 2MASS J18273854-0350108 fades by 1.5 mag
+Gaia18cdk unknown        NaN 18.957457 2.406671       NaN  30.857682  -1.634276  1.770         612.6       NaN                                                     long-term decline of ~1.5 mags in Gaia source
+Gaia17akq unknown        NaN 18.341946 2.026232       NaN -42.458342  -3.340245  1.730         566.7   PARTIAL          nearly 2 mag smooth 200 d long drop in brightness of a source towards the galactic plane
+Gaia19dpy unknown        LPV 18.629238      NaN       NaN  -0.202593   1.528326  1.700         845.2       NaN                                             Faint red source gets dimmer by ~2mag over 2.5 years.
+Gaia19aow unknown  SOLARLIKE 17.612175 1.554707  4.382778  13.369442   1.217881  1.680          97.6       NaN                                                          Gaia source fades by 1.5 mag over 1 year
+Gaia19bua unknown        LPV 16.766077 6.901603       NaN   9.759478   1.373010  1.646         200.3       NaN                                                Galactic plane source fades by 2 mag over 8 months
+Gaia19dpn unknown  SOLARLIKE 17.413021 2.209395  8.050616 -44.891537  14.689610  1.620         184.4       NaN                                                      red dwarf star dims by 1.5 mag over 7 months
+Gaia17bml unknown        LPV 18.950400 2.639172       NaN  58.137449  -0.897351  1.568         378.0       NaN long term decline in gaia source near star forming region (~1.4 mags in ~160 days), candidate YSO
+Gaia18cgo unknown        LPV 17.530552 5.210003  1.728472 -27.636431  -1.295504  1.542         375.6       NaN                                                       >1 mag decline in red Galactic plane source
+Gaia19ave     YSO        YSO 17.550896 2.749346  7.453326   9.990502   2.058361  1.470         203.3       NaN                                                known YSO 2MASS J06400842+0959259 fades by 1.6 mag
+Gaia19dsa unknown        YSO 18.699776 2.571327  8.112515 -33.616823   2.831380  1.450          52.4       NaN                                                   red star in the Galactic plane fades by 1.5 mag
+Gaia17afi unknown        YSO 17.828796 4.022392  3.472690  -6.195908 -19.633783  1.350          86.7       NaN   slow deep (>1 mag) decline in red star 0.27 arcsec from V1757 Ori (Variable Star of Orion Type)
+Gaia19bsk unknown        LPV 12.934220 5.003026 -3.079480 -27.964065  -4.266386  1.310         300.4       NaN                                  red bright star dims by 1.3 mag over 8 months, strong NIR source
+Gaia19fir unknown        AGN 19.833883 0.653776       NaN -68.594886 -34.534532  1.264         800.9       NaN                                                        long-term decline of ~1 mag in Gaia source
+Gaia19dre unknown        YSO 13.962349 1.119987  1.520885 -15.850835   0.530643  1.240         424.2 DUST_LIKE                                          dimming event with erratic substructure in YSO candidate
+Gaia20adj unknown        YSO 18.545305 4.038675  2.722145  62.547527   2.129032  1.222          29.3       NaN                                                             candidate YSO dims by more than 1 mag
+Gaia19bne unknown        LPV 13.364423 2.588140 -7.158280 -64.089150  -1.845144  1.210          23.3       NaN                             bright red galactic plane star fades slowly by 1 mag - candidate RCrB
+Gaia19ddq     YSO        NaN 16.459463 1.936279  6.763003  47.213607  -5.469818  1.188         555.8       NaN                                                                 long term decline in YSO by 1 mag
+Gaia19ddg unknown        AGN 18.873888 0.506907       NaN  77.319081  39.808121  1.140         851.8       NaN                                                            long-term decline ~1mag in Gaia source
+
+LONG_STATE, depth >= 1: 44
+DONE

@@ -1,0 +1,688 @@
+## gaia_source
+                                                          0                             1                             2
+solution_id                             1636464728270176263           1636464728270176263           1636464728270176263
+designation                    Gaia DR4 6129723521808742656  Gaia DR4 5959498364248569088  Gaia DR4 4268452092069152000
+source_id                               6129723521808742656           5959498364248569088           4268452092069152000
+winning_source_id_astro                 6129723521808742656           5959498364248569088           4268452092069152000
+winning_source_id_phot                  6129723521808742656           5959498364248569088           4268452092069152000
+random_index                                     1575973904                     744282351                     802996443
+astrometry_origin                     all_source_astrometry         all_source_astrometry         all_source_astrometry
+unreliable_astrometry                                 False                         False                         False
+unreliable_g_photometry                               False                         False                         False
+ref_epoch                                            2017.5                        2017.5                        2017.5
+ra                                               181.047935                    260.522165                    286.034707
+ra_error                                           0.026704                      0.104638                      0.107057
+dec                                              -49.829927                    -42.458342                      2.142474
+dec_error                                          0.031647                      0.086133                      0.091563
+parallax                                           0.318321                      0.264279                      0.721357
+parallax_error                                     0.039594                      0.119216                      0.135258
+parallax_over_error                                8.039623                      2.216804                      5.333207
+pm                                                 7.186557                      6.225138                      3.018139
+pmra                                              -7.052191                     -1.056432                     -0.983642
+pmra_error                                         0.018678                      0.057414                      0.081385
+pmdec                                              1.383191                     -6.134842                     -2.853351
+pmdec_error                                        0.020808                      0.050513                      0.066758
+pseudocolour                                       1.708694                      1.361255                      1.459336
+pseudocolour_error                                 0.007071                      0.022804                      0.027721
+astrometric_params                                       95                            95                            95
+tentative_parallax_bias                           -0.052802                     -0.037643                     -0.034397
+blended                                                   0                             0                             0
+ra_dec_corr                                        0.215456                      0.147208                      0.073104
+ra_parallax_corr                                   0.016519                     -0.254175                      0.066738
+ra_pmra_corr                                        0.40126                      0.088353                      0.121461
+ra_pmdec_corr                                      0.057681                     -0.202308                      0.074847
+dec_parallax_corr                                 -0.121375                     -0.167129                     -0.269211
+dec_pmra_corr                                      0.043863                     -0.225765                      0.086029
+dec_pmdec_corr                                      0.46551                      0.480177                     -0.187888
+parallax_pmra_corr                                 0.099888                      0.142156                     -0.111285
+parallax_pmdec_corr                               -0.022718                      0.123678                      0.192367
+pmra_pmdec_corr                                    0.325499                       0.03376                       0.07326
+ra_pseudocolour_corr                              -0.036881                     -0.003182                     -0.090721
+dec_pseudocolour_corr                              0.003744                     -0.111808                      0.112002
+parallax_pseudocolour_corr                        -0.020297                       0.13593                     -0.044183
+pmra_pseudocolour_corr                             -0.05421                      0.064887                      0.018109
+pmdec_pseudocolour_corr                           -0.002427                      0.026012                     -0.110236
+astrometric_n_obs_al                                    969                           491                           570
+astrometric_n_obs_ac                                      0                             0                             0
+astrometric_n_good_obs_al                               964                           489                           570
+astrometric_gof_al                                 -0.55577                     -0.270129                      1.827128
+astrometric_chi2_al                                955.4362                      500.5591                      647.9925
+astrometric_excess_noise                                0.0                           0.0                      0.157944
+astrometric_primary_flag                              False                         False                         False
+rv_used_in_astrometry                                   0.0                           0.0                           0.0
+nu_eff_used_in_astrometry                          1.684232                      1.348347                      1.477588
+astrometric_matched_transits                            110                            56                            65
+visibility_periods_used                                  43                            26                            31
+astrometric_sigma5d_max                            0.062269                      0.154379                      0.216771
+ipd_gof_harmonic_amplitude                         0.044325                      0.143734                      0.021541
+ipd_gof_harmonic_phase                           115.877144                      175.2934                      87.66526
+ipd_frac_multi_peak                                       0                             0                             0
+ipd_frac_odd_win                                          0                             0                             0
+ipd_frac_high_gof                                         2                             0                             0
+ruwe                                               0.986984                      0.990633                      1.054291
+g_photometry_origin                   all_source_photometry         all_source_photometry         all_source_photometry
+phot_g_n_obs                                            998                           464                           607
+phot_g_mean_flux                                2530.401703                    817.914457                     509.18026
+phot_g_mean_flux_error                            44.024067                     16.127851                      9.870729
+phot_g_mean_flux_over_error                        57.47769                      50.71441                     51.584873
+phot_g_mean_mag                                   17.115742                     18.341946                     18.856537
+colour_origin                         all_source_photometry         all_source_photometry         all_source_photometry
+phot_bp_n_obs                                           102                            38                            60
+phot_bp_mean_flux                               1884.542472                    239.861328                    279.674141
+phot_bp_mean_flux_error                            99.63343                     22.097696                     12.527034
+phot_bp_mean_flux_over_error                       18.91476                     10.854586                     22.325647
+phot_bp_mean_mag                                  17.143324                     19.381437                     19.214708
+phot_rp_n_obs                                            97                            35                            61
+phot_rp_mean_flux                               1565.804327                    928.497719                    545.703424
+phot_rp_mean_flux_error                            72.37383                      76.44778                     24.410429
+phot_rp_mean_flux_over_error                       21.63495                     12.145516                      22.35534
+phot_rp_mean_mag                                  16.787813                     17.355206                     17.932264
+phot_proc_flag                                            6                             6                             6
+bp_rp                                              0.355511                      2.026232                      1.282444
+radial_velocity_origin                       all_source_rvs                           NaN                           NaN
+radial_velocity                                         NaN                           NaN                           NaN
+radial_velocity_error                                   NaN                           NaN                           NaN
+rv_nb_transits                                          NaN                           NaN                           NaN
+rv_expected_sig_to_noise                           0.463954                           NaN                           NaN
+rv_renormalised_gof                                     NaN                           NaN                           NaN
+rv_invalid_reason                                 8388640.0                           NaN                           NaN
+rv_single_outlier_probability                           NaN                           NaN                           NaN
+has_systemic_rv                                       False                          None                          None
+vbroad_origin                                           NaN                           NaN                           NaN
+vbroad                                                  NaN                           NaN                           NaN
+vbroad_error                                            NaN                           NaN                           NaN
+vbroad_nb_transits                                      NaN                           NaN                           NaN
+vbroad_invalid_reason                                   0.0                           NaN                           NaN
+grvs_mag                                                NaN                           NaN                           NaN
+grvs_mag_error                                          NaN                           NaN                           NaN
+grvs_mag_nb_transits                                    NaN                           NaN                           NaN
+grvs_mag_invalid_reason                                66.0                           NaN                           NaN
+rvs_spec_sig_to_noise                              0.551335                           NaN                           NaN
+rv_assumed_sb2                                        False                          None                          None
+fraction_double_lined                                   NaN                           NaN                           NaN
+fraction_emission_lines                                 0.0                           NaN                           NaN
+external_apparent_grvs                            16.387506                           NaN                           NaN
+external_apparent_grvs_origin                           4.0                           NaN                           NaN
+phot_variable_flag                                 VARIABLE                      VARIABLE                      VARIABLE
+phot_variable_score                                0.999994                      0.999991                      0.999985
+phot_variable_best_class                                  S                           NaN                             S
+classprob_dsc_combmod_quasar                       0.675004                           0.0                       0.00006
+classprob_dsc_combmod_galaxy                            0.0                           0.0                      0.000022
+classprob_dsc_combmod_star                         0.324996                           1.0                      0.999918
+distance_gspphot                                  3729.3047                     3412.6409                     1797.9305
+ap_origin                                             ap_xp                         ap_xp                         ap_xp
+teff                                              6863.4443                     5528.4126                      4956.645
+logg                                                 4.5976                        3.8279                        4.7844
+mh                                                  -2.1433                       -0.5102                       -1.6109
+extinction_origin                                     ap_xp                         ap_xp                         ap_xp
+ag                                                  -0.0884                        2.3161                        0.4605
+ebpminrp                                            -0.0451                        1.2075                        0.2365
+l                                                  295.1643                    346.055111                     36.288011
+b                                                 12.327919                     -3.340245                     -1.846107
+ecl_lon                                          206.015436                    262.606145                    287.673297
+ecl_lat                                          -44.137737                     -19.26202                     24.603331
+healpix_id                                    A220202103202                 A111220302012                 7121321023102
+healpix29                               3064861761532913124           2979749194470142878           2134226050554587820
+## ap_class
+                                                     0                    1                    2
+solution_id                        1636464728270176260  1636464728270176260  1636464728270176259
+source_id                          5959498364248569088  6129723521808742656  4268452092069152000
+classprob_dsc_combmod_quasar                       0.0             0.675004              0.00006
+classprob_dsc_combmod_galaxy                       0.0                  0.0             0.000022
+classprob_dsc_combmod_star                         1.0             0.324996             0.999918
+classprob_dsc_specmod_quasar                  0.000007             0.999461             0.010195
+classprob_dsc_specmod_galaxy                       0.0                  0.0             0.000004
+classprob_dsc_specmod_star                    0.999993             0.000539             0.989801
+classprob_dsc_allosmod_quasar                      0.0             0.000001             0.000006
+classprob_dsc_allosmod_galaxy                      0.0                  0.0             0.001121
+classprob_dsc_allosmod_star                        1.0             0.999999             0.998873
+classprob_dsc_combmodalpha_quasar             0.000001             0.249666              0.00103
+classprob_dsc_combmodalpha_galaxy                  0.0                  0.0             0.000903
+classprob_dsc_combmodalpha_star               0.999999             0.750334             0.998067
+classprob_dsc_specmodsupp_quasar                   0.0             0.051949             0.000908
+classprob_dsc_specmodsupp_galaxy               0.00009                  0.0             0.104822
+classprob_dsc_specmodsupp_star                0.999909             0.948051              0.89427
+classprob_dsc_combmodsupp_quasar                   0.0             0.051949             0.000908
+classprob_dsc_combmodsupp_galaxy               0.00009                  0.0             0.104822
+classprob_dsc_combmodsupp_star                0.999909             0.948051              0.89427
+classlabel_dsc_joint                      unclassified         unclassified         unclassified
+flags_dsc                                    10x00x0x2            11x33x2x2            11x01x3x2
+classlabel_oa                                  UNKNOWN             STAR_OBA               STAR_K
+neuron_oa_id                                       NaN   2025080521450838.0   2025080521450408.0
+neuron_oa_dist                                     NaN             0.000051             0.000045
+neuron_oa_dist_percentile_rank                     NaN                 95.0                 75.0
+flags_oa                                           NaN                  3.0                 12.0
+classlabel_uca                            STAR_M_EARLY              OUTLIER              OUTLIER
+som_uca_id                           200202507170005.0                  NaN                  NaN
+neuron_uca_id                       2025071700050238.0                  NaN                  NaN
+neuron_uca_dist                               0.000131                  NaN                  NaN
+flags_uca                                        201.0                  NaN                  NaN
+## ap_xp
+                                                   0                    1                    2
+solution_id                      1636464728270176259  1636464728270176260  1636464728270176260
+source_id                        4268452092069152000  6129723521808742656  5959498364248569088
+teff_espucd                                      NaN                  NaN                  NaN
+teff_espucd_uncertainty                          NaN                  NaN                  NaN
+flags_espucd                                     NaN                  NaN                  NaN
+youthindex_espucd                                NaN                  NaN                  NaN
+spectraltype_espels                              NaN                  NaN                  NaN
+flags_espels_spectraltype                        NaN                  NaN                  NaN
+spectraltype_espels_processmode                  NaN                  NaN                  NaN
+ew_espels_halpha                                 NaN                  NaN                  NaN
+ew_espels_halpha_uncertainty                     NaN                  NaN                  NaN
+flags_espels_halpha                              NaN                  NaN                  NaN
+ew_espels_halpha_model                           NaN                  NaN                  NaN
+ew_espels_halpha_probability                     NaN                  NaN                  NaN
+teff_gspphot                                4956.645            6863.4443            5528.4126
+teff_gspphot_lower                         4835.9478             6822.902            5230.5557
+teff_gspphot_upper                         5121.5776            6902.3374            5913.0977
+logg_gspphot                                  4.7844               4.5976               3.8279
+logg_gspphot_lower                             4.742               4.5923               3.7238
+logg_gspphot_upper                            4.8243               4.6024                3.949
+mh_gspphot                                   -1.6109              -2.1433              -0.5102
+mh_gspphot_lower                             -1.8122              -2.2154              -0.7223
+mh_gspphot_upper                             -1.4016              -2.0594              -0.3197
+feh_gspphot                                  -1.9042              -2.4366              -0.7123
+feh_gspphot_upper                            -1.6949              -2.3527              -0.4405
+feh_gspphot_lower                            -2.1055              -2.5087              -1.0156
+distance_gspphot                           1797.9305            3729.3047            3412.6409
+distance_gspphot_lower                     1665.0963            3659.1562             3077.929
+distance_gspphot_upper                      1959.074            3800.7227             3753.119
+azero_gspphot                                 0.5693              -0.0977               2.9785
+azero_gspphot_lower                           0.4585              -0.0995               2.7926
+azero_gspphot_upper                           0.7254              -0.0934               3.2016
+ag_gspphot                                    0.4605              -0.0884               2.3161
+ag_gspphot_lower                              0.3693                -0.09               2.1527
+ag_gspphot_upper                              0.5915              -0.0844               2.5133
+abp_gspphot                                    0.584              -0.1067               3.0049
+abp_gspphot_lower                             0.4689              -0.1086               2.7961
+abp_gspphot_upper                             0.7477               -0.102               3.2518
+arp_gspphot                                   0.3486              -0.0616                1.796
+arp_gspphot_lower                             0.2805              -0.0627               1.6819
+arp_gspphot_upper                             0.4447              -0.0588               1.9349
+av_gspphot                                    0.5622              -0.0976               2.9329
+av_gspphot_lower                              0.4526              -0.0994               2.7468
+av_gspphot_upper                              0.7171              -0.0932                3.156
+aj_gspphot                                    0.1681              -0.0293                0.878
+aj_gspphot_lower                              0.1355              -0.0299               0.8227
+aj_gspphot_upper                              0.2144               -0.028               0.9445
+ah_gspphot                                    0.1042              -0.0176               0.5431
+ah_gspphot_lower                              0.0835               -0.018               0.5095
+ah_gspphot_upper                              0.1326              -0.0168               0.5843
+aks_gspphot                                   0.0653              -0.0117               0.3425
+aks_gspphot_lower                             0.0524               -0.012               0.3211
+aks_gspphot_upper                             0.0831              -0.0112               0.3682
+aw1_gspphot                                   0.0305              -0.0049               0.1609
+aw1_gspphot_lower                             0.0249               -0.005               0.1515
+aw1_gspphot_upper                             0.0393              -0.0046               0.1731
+aw2_gspphot                                   0.0191              -0.0029               0.1012
+aw2_gspphot_lower                             0.0157               -0.003               0.0949
+aw2_gspphot_upper                             0.0248              -0.0028               0.1091
+ebpminrp_gspphot                              0.2365              -0.0451               1.2075
+ebpminrp_gspphot_lower                        0.1883               -0.046               1.1163
+ebpminrp_gspphot_upper                        0.3035              -0.0431               1.3167
+ebminv_gspphot                                0.1619              -0.0289               0.8377
+ebminv_gspphot_lower                          0.1293              -0.0294               0.7755
+ebminv_gspphot_upper                          0.2068              -0.0276               0.9104
+absmag_g_gspphot                              6.9523                4.505               3.4875
+absmag_g_gspphot_lower                        6.6358               4.4626               3.2537
+absmag_g_gspphot_upper                        7.2225               4.5467               3.6659
+absmag_j_gspphot                              5.5942               3.8275               2.3651
+absmag_j_gspphot_lower                        5.3564               3.7952               2.1514
+absmag_j_gspphot_upper                        5.8074               3.8579               2.5574
+absmag_h_gspphot                               5.148                 3.63               1.9916
+absmag_h_gspphot_lower                        4.9403               3.6041               1.7757
+absmag_h_gspphot_upper                        5.3523               3.6582               2.2292
+absmag_ks_gspphot                             5.0475               3.6128               1.9306
+absmag_ks_gspphot_lower                       4.8501               3.5874               1.7134
+absmag_ks_gspphot_upper                       5.2426               3.6407               2.1857
+absmag_w1_gspphot                             4.9723               3.6084               1.9046
+absmag_w1_gspphot_lower                       4.7834               3.5833               1.6866
+absmag_w1_gspphot_upper                       5.1577               3.6349               2.1646
+absmag_w2_gspphot                             4.9576               3.6039               1.9237
+absmag_w2_gspphot_lower                       4.7689               3.5784               1.7069
+absmag_w2_gspphot_upper                       5.1319               3.6301                2.171
+radius_gspphot                                0.4997               0.7976               1.9207
+radius_gspphot_lower                          0.4633               0.7905                1.662
+radius_gspphot_upper                          0.5363               0.8054               2.1716
+mass_gspphot                                  0.5545               0.9246               0.9015
+mass_gspphot_lower                            0.5266               0.9171               0.8568
+mass_gspphot_upper                             0.595                0.933               0.9575
+age_gspphot                                 6.584148              0.23206             11.02807
+age_gspphot_lower                            3.38065             0.200032             8.721685
+age_gspphot_upper                          10.616956             0.348899            12.525649
+logposterior_gspphot                      -37.237022           -186.09697            -10.01033
+loglikelihood_gspphot                      -53.87182           -193.32481            -21.72571
+logpost_spread_gspphot                      9.741176            14.414607             9.633167
+mcmcaccept_gspphot                           0.11437             0.201681             0.467983
+libname_gspphot                                MARCS                MARCS                MARCS
+radius_flame                                0.468133             0.869809             2.092066
+radius_flame_lower                          0.422737              0.85502             1.765005
+radius_flame_upper                          0.512804             0.883177             2.351311
+lum_flame                                   0.118549             1.519632             3.426233
+lum_flame_lower                             0.086833             1.406599              2.82846
+lum_flame_upper                             0.170842             1.636623             4.068588
+mass_flame                                  0.537357             0.952315             1.086863
+mass_flame_lower                             0.51258             0.934062             1.006733
+mass_flame_upper                            0.565131             0.967775             1.175009
+age_flame                                   6.800703             0.296276             7.186102
+age_flame_lower                               2.1831             0.102187             5.474065
+age_flame_upper                            11.517539             0.633333             9.573737
+flags_flame                                     2000                 2100                 3010
+evolstage_flame                            157.40158            116.61684             465.3158
+evolstage_flame_lower                      119.74092           104.956215            412.13455
+evolstage_flame_upper                      193.19739            135.62123             513.1042
+gravredshift_flame                          0.659139             0.796587             0.311731
+gravredshift_flame_lower                    0.640983             0.787126             0.269695
+gravredshift_flame_upper                    0.682142              0.80096             0.361724
+bc_flame                                   -0.066477            -0.061891              0.00679
+bc_flame_lower                             -0.092728            -0.064921            -0.021771
+bc_flame_upper                             -0.038544            -0.057345              0.02799
+mh_flame_model                             -1.517568            -2.111424            -0.084485
+mh_flame_model_lower                       -1.760906            -2.251361            -0.196801
+mh_flame_model_upper                        -1.27423            -1.971487             0.027831
+logg_flame_model                            4.782553             4.585313             3.887243
+logg_flame_model_lower                      4.754664             4.577855             3.738979
+logg_flame_model_upper                      4.811684             4.592768             4.011342
+teff_flame_model                            4713.552            7007.4346            5584.6836
+teff_flame_model_lower                     4552.2246            6925.5884             5129.104
+teff_flame_model_upper                       4896.33              7083.04             6014.717
+lum_flame_model                             0.108419             1.472808             3.393161
+lum_flame_model_lower                       0.086242             1.374973             2.920792
+lum_flame_model_upper                        0.13719             1.569398             3.985364
+logposterior_flame                         -5.459927            -6.857487            -2.736722
+## ap_emission
+Empty DataFrame
+Columns: []
+Index: [solution_id, source_id, classlabel_espels, flags_espels_classlabel, classlabel_espels_mode, classprob_espels_wcstar, classprob_espels_wnstar, classprob_espels_bestar, classprob_espels_ttauristar, classprob_espels_herbigstar, classprob_espels_dmestar, classprob_espels_pne, activityindex, activityindex_uncertainty, activityindex_input, activityindex_t1_spec, activityindex_t1_spec_uncertainty, activityindex_t2_spec, activityindex_t2_spec_uncertainty, activityindex_t3_spec, activityindex_t3_spec_uncertainty, activityindex_t1_phot, activityindex_t1_phot_uncertainty, activityindex_t2_phot, activityindex_t2_phot_uncertainty, activityindex_t3_phot, activityindex_t3_phot_uncertainty, activityindex_t1_espcs, activityindex_t1_espcs_uncertainty, activityindex_t2_espcs, activityindex_t2_espcs_uncertainty, activityindex_t3_espcs, activityindex_t3_espcs_uncertainty, activityflux, activityflux_uncertainty, activityflux_t1_spec, activityflux_t1_spec_uncertainty, activityflux_t2_spec, activityflux_t2_spec_uncertainty, activityflux_t3_spec, activityflux_t3_spec_uncertainty, activityflux_t1_phot, activityflux_t1_phot_uncertainty, activityflux_t2_phot, activityflux_t2_phot_uncertainty, activityflux_t3_phot, activityflux_t3_phot_uncertainty, activityflux_t1_espcs, activityflux_t1_espcs_uncertainty, activityflux_t2_espcs, activityflux_t2_espcs_uncertainty, activityflux_t3_espcs, activityflux_t3_espcs_uncertainty, teff_espcs, teff_espcs_lower, teff_espcs_upper, logg_espcs, logg_espcs_lower, logg_espcs_upper, feh_espcs, feh_espcs_lower, feh_espcs_upper, azero_espcs, azero_espcs_lower, azero_espcs_upper, accrfillfactor_espcs, accrfillfactor_espcs_lower, accrfillfactor_espcs_upper, massaccrrate_espcs, massaccrrate_espcs_lower, massaccrrate_espcs_upper]
+## vari_summary ERROR query kb07_vari_summary failed after 4 tries: 408 Client Error: 408 for url: https://gea.esac.esa.int/tap-server/tap/sync
+## vari_classifier_result
+                                              0                    1                    2
+solution_id                  375733909536726933   375733909536726933   375733909536726933
+source_id                   6129723521808742656  4268452092069152000  5959498364248569088
+classifier_name                             Ovr                  Ovr                  Ovr
+classifier_best_class_name                  NaN                  NaN                  NaN
+classifier_best_class_prob                  NaN                  NaN                  NaN
+used_in_training                          False                False                False
+prob_acep                              0.000019             0.000003             0.000001
+prob_acv                               0.000009             0.000004              0.00001
+prob_acyg                              0.000002             0.000001             0.000001
+prob_agn                               0.000004             0.000002             0.000002
+prob_arrd                              0.000022             0.000023             0.000006
+prob_bcep                              0.000004             0.000002             0.000002
+prob_be_gcas                           0.000057             0.000006             0.000003
+prob_blap                              0.000004             0.000023             0.000008
+prob_blazar                            0.000006             0.000005             0.000005
+prob_cep                               0.000037             0.000063             0.003505
+prob_cp                                0.000004             0.000003             0.000003
+prob_cv                                0.002882             0.000161             0.000004
+prob_dcep                              0.000001             0.000007             0.000001
+prob_dsct_sxphe                        0.000011             0.000016             0.000019
+prob_ea_eb                             0.000443             0.001484             0.000473
+prob_ecl                               0.022598              0.00725             0.000618
+prob_ell                               0.000019             0.000005             0.000012
+prob_ep                                0.000002             0.000002             0.000002
+prob_ew                                0.001666             0.000647             0.000082
+prob_galaxy                            0.000002             0.000002             0.000001
+prob_gdor                              0.000023             0.000002             0.000002
+prob_hb                                0.000012             0.000007             0.000007
+prob_l                                 0.000007             0.000008             0.000247
+prob_lpv                                0.00005             0.000024             0.000927
+prob_m                                 0.000037             0.000015              0.00017
+prob_microlensing                      0.000001             0.000004             0.000985
+prob_n                                 0.000003             0.000002             0.000008
+prob_other                             0.001408             0.000498             0.015813
+prob_rcb                               0.000474             0.000009             0.001608
+prob_rr                                0.000013             0.000057             0.000007
+prob_rrab                              0.000009             0.000019             0.000006
+prob_rrc                               0.000001             0.000001             0.000001
+prob_rrd                               0.000013             0.000004             0.000003
+prob_rs                                0.000005             0.000007             0.000018
+prob_rv                                0.000035             0.000025             0.002707
+prob_s                                 0.016179             0.042438              0.01581
+prob_sdb                               0.000874             0.000003             0.000001
+prob_sdor                              0.000003             0.000003             0.000002
+prob_sn                                0.000005             0.000012             0.000006
+prob_solarlike                         0.347926             0.002692             0.000662
+prob_spb                               0.000002             0.000002             0.000002
+prob_sxari                             0.000001                  0.0             0.000001
+prob_syst                              0.000005             0.000017             0.000077
+prob_t2cep                             0.000023             0.000005             0.000073
+prob_wd                                     0.0                  0.0                  0.0
+prob_wr                                0.000002             0.000015             0.000012
+prob_yso                               0.003425             0.003249             0.002923
+prob_zzlep                             0.000002             0.000001             0.000002
+## all_source_flags
+                                                      0                             1                             2
+solution_id                         1636464728270176265           1636464728270176265           1636464728270176265
+source_id                           4268452092069152000           6129723521808742656           5959498364248569088
+designation                Gaia DR4 4268452092069152000  Gaia DR4 6129723521808742656  Gaia DR4 5959498364248569088
+random_index_as                              2165178068                    1822366451                    2719176653
+in_gaia_source                                     True                          True                          True
+phot_variable_flag                             VARIABLE                      VARIABLE                      VARIABLE
+phot_variable_score                            0.999985                      0.999994                      0.999991
+phot_variable_best_class                              S                             S                           NaN
+in_qso_candidates                                 False                          True                         False
+in_galaxy_candidates                              False                         False                         False
+lens_num_components                                   0                             0                             0
+non_single_star                                       0                             0                             0
+sea_env_flag                                          0                             0                             0
+has_xp                                             True                          True                          True
+has_all_source_rvs_rv                             False                          True                         False
+has_all_source_rvs_vbroad                         False                         False                         False
+has_rvs                                               0                             1                             0
+has_epoch_astrometry                               True                          True                          True
+has_epoch_image                                    True                          True                          True
+has_epoch_photometry                               True                          True                          True
+has_epoch_rv                                      False                          True                         False
+has_epoch_xp                                       True                          True                          True
+has_epoch_rvs                                         0                             1                             0
+has_mcmc_gspphot                                   True                          True                          True
+in_ap_class                                        True                          True                          True
+in_ap_class_ir                                    False                          True                         False
+in_ap_xp                                           True                          True                          True
+in_ap_xp_supp                                      True                          True                          True
+in_ap_rvs                                         False                         False                         False
+in_ap_chem                                        False                         False                         False
+in_ap_emission                                    False                         False                         False
+in_ap_hot                                         False                         False                         False
+in_ap_rvs_epoch                                   False                         False                         False
+in_ap_xp_epoch                                    False                         False                         False
+has_residual_image                                False                         False                         False
+## science_alerts
+                               0                    1                    2
+source_id    6129723521808742656  4268452092069152000  5959498364248569088
+transit_id    106934364114788653   117366977274991519    66520318014411805
+name                   Gaia19apf            Gaia19dss            Gaia17akq
+solution_id  4662853370292211923  4662870962478256599  4662457546106209562
+## Gaia17akq neighbours 6as
+                             0             1             2             3             4
+source_id         5.959498e+18  5.959498e+18  5.959498e+18  5.959498e+18  5.959498e+18
+ra                2.605202e+02  2.605214e+02  2.605222e+02  2.605239e+02  2.605208e+02
+dec              -4.245890e+01 -4.245850e+01 -4.245834e+01 -4.245844e+01 -4.245741e+01
+phot_g_mean_mag   2.077666e+01  2.109279e+01  1.834195e+01  2.036407e+01  2.110300e+01
+phot_bp_mean_mag  2.141611e+01  2.184324e+01  1.938144e+01  2.163187e+01           NaN
+phot_rp_mean_mag  1.947584e+01  2.192954e+01  1.735521e+01  1.886408e+01  2.041454e+01
+sep               5.598581e+00  2.221381e+00  1.608210e-02  4.648030e+00  4.947772e+00
+## Gaia17akq allwise
+{}
+## Gaia17akq 2mass
+                            0
+designation  17220531-4227300
+j_m                    15.758
+j_msigcom               0.074
+h_m                    15.166
+h_msigcom               0.104
+k_m                    14.878
+k_msigcom               0.103
+ph_qual                   AAA
+cc_flg                    ppp
+jdate            2451374.6197
+## Gaia17akq neowise visits
+Empty DataFrame
+Columns: [mjd, n, w1, w1sd, w2, w1w2, date]
+Index: []
+## Gaia17akq vsx
+{"VSXObjects":{"VSXObject":[{"Name":"Gaia17akq","AUID":"000-BMF-838","RA2000":"260.52217","Declination2000":"-42.45833","VariabilityType":"VAR","MaxMag":"17.9 G","MinMag":"19.5 G","Discoverer":"Gaia","Category":"Variable","OID":"477382","Constellation":"Sco"}]}}
+## Gaia17akq alert lc
+rows=116 cols=['2014-09-07 06:46:36', '2456907.78236', 'untrusted']
+## Gaia17akq simbad 10as
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f8fafc">
+  <title>Page unavailable â CDS</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-synthesis: none;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      background: #f8fafc;
+      color: #172b45;
+    }
+    .topline {
+      height: 5px;
+      background: linear-gradient(90deg, #1c4e83, #3c9db6);
+    }
+    .site-header {
+      padding: 34px clamp(24px, 7vw, 110px);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 700;
+      color: #54718f;
+    }
+    main {
+      width: min(1180px, 100%);
+      margin: auto;
+      padding: 48px clamp(24px, 7vw, 110px) 90px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(220px, 1fr);
+      align-items: center;
+      gap: clamp(40px, 7vw, 110px);
+    }
+    .status {
+      color: #2a7898;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      font-weight: 700;
+      margin: 0 0 18px;
+    }
+    .status::before {
+      content: "";
+      display: inline-block;
+    
+## Gaia19apf neighbours 6as
+                             0
+source_id         6.129724e+18
+ra                1.810479e+02
+dec              -4.982993e+01
+phot_g_mean_mag   1.711574e+01
+phot_bp_mean_mag  1.714332e+01
+phot_rp_mean_mag  1.678781e+01
+sep               6.328632e-02
+## Gaia19apf allwise
+{}
+## Gaia19apf 2mass
+                            0
+designation  12041151-4949480
+j_m                    16.311
+j_msigcom                0.09
+h_m                    15.932
+h_msigcom                 NaN
+k_m                    15.711
+k_msigcom               0.241
+ph_qual                   AUD
+cc_flg                      0
+jdate            2451309.5564
+## Gaia19apf neowise visits
+             mjd  n      w1  w1sd      w2   w1w2     date
+visit                                                    
+975    58500.105  1  16.321   NaN  14.762  1.559  2019-01
+## Gaia19apf vsx
+{"VSXObjects":{"VSXObject":[{"Name":"Gaia19apf","RA2000":"181.04791","Declination2000":"-49.82992","VariabilityType":"VAR","MaxMag":"16.4 G","MinMag":"18.2 G","Discoverer":"Gaia","Category":"Variable","OID":"686546","Constellation":"Cen"}]}}
+## Gaia19apf alert lc
+rows=300 cols=['2014-08-25 04:49:45', '2456894.70122', '16.90']
+## Gaia19apf simbad 10as
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f8fafc">
+  <title>Page unavailable â CDS</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-synthesis: none;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      background: #f8fafc;
+      color: #172b45;
+    }
+    .topline {
+      height: 5px;
+      background: linear-gradient(90deg, #1c4e83, #3c9db6);
+    }
+    .site-header {
+      padding: 34px clamp(24px, 7vw, 110px);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 700;
+      color: #54718f;
+    }
+    main {
+      width: min(1180px, 100%);
+      margin: auto;
+      padding: 48px clamp(24px, 7vw, 110px) 90px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(220px, 1fr);
+      align-items: center;
+      gap: clamp(40px, 7vw, 110px);
+    }
+    .status {
+      color: #2a7898;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      font-weight: 700;
+      margin: 0 0 18px;
+    }
+    .status::before {
+      content: "";
+      display: inline-block;
+    
+## Gaia19dss neighbours 6as
+                             0             1             2             3
+source_id         4.268452e+18  4.268452e+18  4.268452e+18  4.268452e+18
+ra                2.860347e+02  2.860342e+02  2.860354e+02  2.860334e+02
+dec               2.142474e+00  2.141984e+00  2.141777e+00  2.141639e+00
+phot_g_mean_mag   1.885654e+01  2.089015e+01  1.915109e+01  2.118751e+01
+phot_bp_mean_mag  1.921471e+01  2.136385e+01  2.152758e+01  2.286550e+01
+phot_rp_mean_mag  1.793226e+01  1.984502e+01  1.776091e+01  1.954880e+01
+sep               1.771015e-02  2.581599e+00  3.637891e+00  5.707369e+00
+## Gaia19dss allwise
+{}
+## Gaia19dss 2mass
+Empty DataFrame
+Columns: []
+Index: [designation, j_m, j_msigcom, h_m, h_msigcom, k_m, k_msigcom, ph_qual, cc_flg]
+## Gaia19dss neowise visits
+Empty DataFrame
+Columns: [mjd, n, w1, w1sd, w2, w1w2, date]
+Index: []
+## Gaia19dss vsx
+{"VSXObjects":{"VSXObject":[{"Name":"ZTF J190408.09+020844.7","RA2000":"286.03375","Declination2000":"2.14576","VariabilityType":"SR","Period":"33.8131667","Epoch":"2458268.8637","MaxMag":"16.015 r","MinMag":"(0.144) r","Discoverer":"Zwicky Transient Facility (ZTF)","Category":"Variable","OID":"1821397","Constellation":"Aql"},{"Name":"Gaia19dss","AUID":"000-BNG-453","RA2000":"286.03471","Declination2000":"2.14250","VariabilityType":"NL\/VY:","MaxMag":"18.0 G","MinMag":"20.0 G","Discoverer":"Gaia; B. Sesar et al.","Category":"Variable","OID":"844620","Constellation":"Aql"}]}}
+## Gaia19dss alert lc
+rows=127 cols=['2014-09-19 07:16:21', '2456919.80302', 'untrusted']
+## Gaia19dss simbad 10as
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f8fafc">
+  <title>Page unavailable â CDS</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-synthesis: none;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      background: #f8fafc;
+      color: #172b45;
+    }
+    .topline {
+      height: 5px;
+      background: linear-gradient(90deg, #1c4e83, #3c9db6);
+    }
+    .site-header {
+      padding: 34px clamp(24px, 7vw, 110px);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 700;
+      color: #54718f;
+    }
+    main {
+      width: min(1180px, 100%);
+      margin: auto;
+      padding: 48px clamp(24px, 7vw, 110px) 90px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(220px, 1fr);
+      align-items: center;
+      gap: clamp(40px, 7vw, 110px);
+    }
+    .status {
+      color: #2a7898;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      font-weight: 700;
+      margin: 0 0 18px;
+    }
+    .status::before {
+      content: "";
+      display: inline-block;
+    
+## Gaia19apf ASAS-SN
+cols=['bjd', 'mag', 'mag_err', 'limit', 'flux', 'flux_err', 'quality', 'detected', 'camera', 'image_num', 'curve', 'field', 'band', 'aperture', 'v3_star_id', 'v3_sep_arcsec', 'v3_mag', 'yr']
+            bjd        mag   mag_err      limit      flux  flux_err  quality  detected camera  image_num  curve          field band  aperture  v3_star_id  v3_sep_arcsec     v3_mag    yr
+0  2.458283e+06  16.355340  0.117240  17.024593  1.042054  0.112523        0         1     bl      92374      0  F1151-50_2478    g         1   149656973       0.063328  16.960745  None
+1  2.458283e+06  16.417213  0.120372  17.057846  0.984330  0.109129        0         1     bl      92375      0  F1151-50_2478    g         1   149656973       0.063328  16.960745  None
+2  2.458283e+06  16.171375  0.105261  16.957664  1.234457  0.119680        0         1     bl      92376      0  F1151-50_2478    g         1   149656973       0.063328  16.960745  None
+3  2.458283e+06  16.344067  0.114297  17.040901  1.052931  0.110844        0         1     bp      56396      0  F1151-50_2478    g         1   149656973       0.063328  16.960745  None
+4  2.458283e+06  16.262663  0.110040  17.000721  1.134910  0.115023        0         1     bp      56397      0  F1151-50_2478    g         1   149656973       0.063328  16.960745  None
+## Gaia19dss ZTF
+                                  size  median    min    max
+oid              filtercode yr                              
+488104100010472  zg         2018    73   19.28  18.88  19.87
+                            2019    30   19.78  19.25  20.74
+                            2020    12   20.95  20.05  21.96
+                            2021    22   21.06  20.33  21.62
+                            2022    16   20.91  20.71  21.65
+                            2023    12   21.05  20.21  21.65
+                            2024    24   20.75  19.31  21.42
+                            2025    47   19.09  18.68  20.10
+488204100085643  zr         2018   125   18.40  18.02  18.92
+                            2019    67   19.10  18.60  20.19
+                            2020    24   20.16  19.76  20.99
+                            2021    66   20.08  19.58  21.21
+                            2022    27   19.22  18.88  20.63
+                            2023    14   20.26  19.49  20.42
+                            2024    20   19.86  18.84  20.50
+                            2025    26   18.37  17.99  19.45
+488304100163248  zi         2020     3   19.55  19.42  19.86
+1481109100066872 zg         2022     5   20.76  20.45  20.99
+1481209100148062 zr         2021     2   20.20  20.18  20.23
+                            2022     7   20.54  20.32  21.10
+                            2025     4   19.05  18.91  19.55

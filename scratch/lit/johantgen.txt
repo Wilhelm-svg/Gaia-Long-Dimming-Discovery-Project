@@ -1,0 +1,355 @@
+ A systematic search for big dippers in ASAS-SN Skip to main content Report GitHub Issue × Title: Content selection saved. Describe the issue below: Description: Submit without GitHub Submit in GitHub
+Why HTML? Report Issue Back to Abstract Download PDF Contents Reading mode Colour theme Abstract 1 Introduction 2 Methods 3 Discussion of each target 3.1 Single-Dip Eclipsing Binaries 3.2 Multi-Dip
+Eclipsing Binaries 3.3 Dippers 4 Discussion References License: CC BY 4.0 arXiv:2507.19594v1 [astro-ph.SR] 25 Jul 2025 A systematic search for big dippers in ASAS-SN B. JoHantgen 1 D. M. Rowan 1,2 R.
+Forés-Toribio 1,2 C. S. Kochanek 1,2 K. Z. Stanek 1,2 B. J. Shappee 3 Subo Dong 4,5,6 J. L. Prieto 7,8 and Todd A. Thompson 1,2,9 Affiliation: 1 Department of Astronomy, The Ohio State University, 140
+W. 18th Avenue, Columbus, OH 43210, USA 2 Center for Cosmology and Astroparticle Physics, The Ohio State University, 191 W. Woodruff Avenue, Columbus, OH 43210, USA 3 Institute for Astronomy,
+University of Hawaii, 2680 Woodlawn Drive, Honolulu, HI 96822, USA 4 Department of Astronomy, School of Physics, Peking University, 5 Yiheyuan Road, Haidian District, Beijing 100871, People’s Republic
+of China 5 The Kavli Institute for Astronomy and Astrophysics, Peking University, 5 Yiheyuan Road, Haidian District, Beijing 100871, People’s Republic of China 6 National Astronomical Observatories,
+Chinese Academy of Science, Beijing 100101, People’s Republic of China 7 Instituto de Estudios Astrfísicos, Facultad de Ingeniería y Ciencias, Universidad Diego Portales, Avenida Ejercito Libertador
+441, Santiago, Chile 8 Millennium Institute of Astrophysics MAS, Nuncio Monseñor Sotero Sanz 100, Off. 104, Providencia, Santiago, Chile 9 Department of Physics, Ohio State University, 191 W. Woodruff
+Ave., Columbus, OH 43210, USA Abstract Dipper stars are extrinsically variable stars with deep dimming events due to extended, often dusty, structures produced by a wide range of mechanisms such as
+collisions, protoplanetary evolution or stellar winds. ASAS-SN has discovered 12 dipper-like objects as part of its normal operations. Here we systematically search the $\sim 5.1$ million ASAS-SN
+targets with $13<g<14$ mag for dippers with $\Delta g\geq 0.3$ mag to identify 4 new candidates. We also discover 15 long-period eclipsing binary candidates. We characterized the 19 new and 12
+previously discovered objects using the ASAS-SN light curves and archival multi-wavelength data. We divide them into three categories: long-period eclipsing binaries with a single eclipse (13 total),
+long-period eclipsing binaries with multiple eclipses (7 total) and dipper stars with dust or disk occultations (11 total). keywords Time domain astronomy (2109), Variable stars (1761), Eclipses (442)
+1. Introduction Variable stars offer a valuable opportunity to study the structure and evolution of stars and stellar populations. For example, intrinsic variables, like RR Lyrae and Cepheid
+pulsators, are used to study the internal structure of the stars ( Marconi et al., 2015 ; Caputo et al., 2000 ) . Extrinsic variables, like rotational variables and eclipsing binaries, are stars that
+are variable due to occultaions from other objects or features on the star. Eclipsing binaries are important tools for measuring the masses and radii of stars ( Andersen, 1991 ; Torres et al., 2010 ;
+Rowan et al., 2025 ) , and rotational variables can inform models of chromospheric activity and magnetic fields ( Cheng et al., 1986 ) , as well as can be used in gyrochronology to determine the age
+of stellar systems ( Barnes, 2007 ) . Transient surveys generally look for rapidly brightening sources such as supernovae, and variability surveys look for continuously variable sources such as
+eclipsing binaries, pulsators, and rotational variables. There are few systematic searches for "occasionally" dimming sources. Young stellar objects (YSOs) like T Tauri stars ( Bredall et al., 2020 )
+and R Coronae Borealis stars ( Crawford et al., 2025 , R Cor Bor stars,) can show dramatic fading events; however, these events are recurrent. One class of occasionally dimming sources show long,
+deep, dimming events caused by disks. These objects are often discussed in the context of $\epsilon$ Aurigae ( Carroll et al., 1991 ) and KH 15D ( Kearns & Herbst, 1998 ) . $\epsilon$ Aurigae has a
+period of 27.1 years, with dips that reach a depth of $\Delta V\sim 0.75$ mag and last for about 2 years due to an occultaion by a companion B star with a disk ( Stefanik et al., 2010 ) . KH 15D has a
+period of 48 days, but has variable eclipses because of the inclination of its circumbinary disk ( Winn et al., 2006 ; Poon et al., 2021 ) . However, this classification seems to be insufficient to
+explain the wealth of configurations that can lead to such long and deep events ( Forés-Toribio et al., 2025 , see ) . OGLE-LMC-ECL-11893 is another object that features eclipses caused by a disk;
+however, the eclipses have the same shape over many periods, which is not typical for disk eclipsing systems ( Dong et al., 2014 ) . Boyajian’s star ( Boyajian et al., 2016 ; Simon et al., 2018 ) and
+Zachy’s star ( Way et al., 2019 ) are more examples of objects that have long and deep dimming events. The Via Lactea (VVV) Survey ( Minniti et al., 2010 ) carried out a search for objects with large
+amplitude dimming and continuous variability in Lucas et al. (2024) . Their search discovered 40 YSOs and 21 dipping giant star candidates. These objects are further categorized and characterized in
+Guo et al. (2024) . The All-Sky Automated Survey for SuperNovae ( Shappee et al., 2014 ; Kochanek et al., 2017 ; Hart et al., 2023 , ASAS-SN, ) is a transient survey that can also be used to search
+for long period EBs and dipper stars. It has a baseline of roughly 10 years and, in its current configuration of 20 telescopes on 5 mounts across 4 sites (Chile, Hawaii, South Africa, and Texas), and
+it achieves a sub-daily cadence across the visible sky in good conditions. ASAS-SN has discovered several "occasional" dimming events. Examples include ASASSN-21co, an eclipsing binary with a period
+of 11.9 years ( Rowan et al., 2021 ) , and ASASSN-23ht, an object with one deep dimming event in the ASAS-SN photometry ( Miller et al., 2023 ) . A second class, which we refer to as "big dipper
+stars", show deep ( $\Delta g\geq 0.3$ mag) dimming events that can last tens to hundreds of days. These objects are distinct from the dippers defined by Ansdell et al. (2016) . In the context of this
+work, dippers are objects with non-recurrent, non-symmetric dimming events that can be long-lasting and have a wide variety of features. These events are likely caused by occultations by extended
+dusty structures that are produced in a variety of different mechanisms. Examples include ASASSN-24fw, an object with a deep dimming event caused by a cloud of dust ( Forés-Toribio et al., 2025 ;
+Zakamska et al., 2025 ) , and ASASSN-21qj, a star with a deep, long-lasting event that is thought to be caused by dust formed in a collision of objects orbiting the star ( Kenworthy et al., 2023 ;
+Marshall et al., 2023 ) . Here we carry out a systematic search in ASAS-SN for stars that have "occasional" dimming events. Section § 2 describes our search strategy and the types of false positives.
+We characterize the serendipitously found and detected targets in Section § 3 using additional broadband photometry, large spectroscopic surveys, and X-ray catalogs. Finally, Section § 4 summarizes
+how this search can be expanded using other photometric surveys and machine learning methods. 2. Methods (a) (b) (c) (d) (e) (f) (g) Fig. 1:: Examples of false positives that were rejected during the
+visual inspection of possible candidates and objects rejected by our search labeled by their rejection reason. Some of the rejections are due to other types of variability, some are caused by a few
+bad points, and some effects are environmental. The vertical lines correspond to the detection of a dimming event by our pipeline. The different colors correspond to different cameras. In panels (e)
+and (g), the light curves are phase-folded using the period from a Lomb-Scargle periodogram ( Lomb, 1976 ; Scargle, 1982 ) . We obtained the ASAS-SN light curves of the 5.1 million sources with
+$13<g<14$ mag using SkyPatrol v2 ( Hart et al., 2023 ) . We use the $g$ -band light curves to search for candidates, but include the $V$ -band photometry to characterize some of the detected
+candidates. We improve the calibrations between the ASAS-SN cameras using a damped random walk Gaussian process for interpolation to optimize the camera offsets ( Kozłowski et al., 2010 , see, e.g.,)
+. We then designed a pipeline to find all objects that had been serendipitously discovered by ASAS-SN. We searched the light curves for variations with $\Delta g\geq 0.3$ mag. A detected dip was
+defined as at least one point that satisfied the depth condition. We then removed all stars with light curve dispersions $\sigma>0.15$ mag. This removes many common variables with high amplitude,
+(quasi-) continuous variability (e.g., shorter period EBs, YSOs, R Cor Bor stars). This left us with $\sim 13{,}500$ candidates that we visually inspected to identify the strongest candidates and
+remove false positives. We drop candidates if the dip is only seen in one ASAS-SN camera. Figure 1 shows examples of false positives rejected during visual inspection. Systematic false positives can
+be seen in panels (a) through (d) and astrophysical false positives can be seen in panels (e) through (h). Some show continuous variability, but not "occasional" events. Figure 1 a shows the light
+curve of a star next to a nearby bright star. In Figure 1 b there is a group of low quality measurements from a specific camera that triggered its selection. This is the problem leading to the
+requirement of detections in multiple cameras. Figure 1 c shows an example of a failure mode that only occurs near the poles. A source almost always appears in only one field for a given camera, so
+the light curve intercalibration procedure assumes a single offset for each camera. However, very close to the poles, field rotations can allow a source to appear in two fields for the same camera,
+leading to problems if the fields need different offsets. Panels (d) through (g) of Figure 1 are variable stars. Panel (d) is an R Coronae Borealis variable and panels (e) through (g) are more common
+contaminates (contact binaries, semi-regular variables, and YSOs, respectively). In total, we found 19 new candidates and recover 11 of the 12 previously known systems. J114712 $-$ 621037 was not
+recovered because the dipping event is shallower than $0.3$ mag and had a very long time scale ( $\sim$ 1000 days). While we could lower the required magnitude change threshold of $\Delta g>0.3$ ,
+this would have significantly increased the number of targets that would need to be visually inspected. Both the previously known objects and the newly discovered objects are shown on a Gaia color-
+magnitude diagram (CMD) in Figure 2 ( Gaia Collaboration et al., 2016 ; Gaia Collaboration et al., 2023a ) and Table 1 lists the sources, labeled by whether they were discovered earlier as a part of
+daily ASAS-SN transient search or using our pipeline, along with the Gaia absolute magnitude and colors. We compute extinctions using the mwdust 3-dimensional dust map ( Bovy et al., 2016 , which is
+based on, Marshall et al. 2006 , Green et al. 2015 , and Drimmel et al. 2003 ) , and use distances from Bailer-Jones et al. (2021) . Table 2 lists the number of dips found, the maximum dip duration,
+the epoch of the most recent dip and the maximum dip depth in the $g$ -band. The two tables divide the sources into three categories: probable EBs with only a single eclipse, probable EBs with
+multiple eclipses, and dipper stars. We checked the $V$ -band ASAS-SN data for each of our targets to look for additional events that were missed by our search, as we only applied our automated search
+to the $g$ -band ASAS-SN data. For each of the candidates, we checked the ALLWISE/NEOWISE ( Wright et al., 2010 ; Mainzer et al., 2011 ) light curves, extracted using tools from Hwang & Zakamska
+(2020) . One source, J183210 $-$ 173432, lacked WISE data due to the proximity of a bright star. We searched VizieR ( Ochsenbein et al., 2000 ) for archival data on each source, in particular for
+reports of X-ray detections, infrared excesses, and prior variability. We examined LAMOST ( Luo et al., 2015 ) and APOGEE ( Eisenstein et al., 2011 ) spectra when available to search for Balmer (or
+other) emission lines. We used WISE , 2MASS ( Cutri et al., 2003 ) , GALEX ( Bianchi et al., 2011 ) , and Gaia ( Gaia Collaboration et al., 2023b ) photometry to examine the source spectral energy
+distributions (SEDs), in particular to look for mid-IR emission excesses indicating the presence of circumstellar dust. We visually inspect the SEDs and compare the photometry to stellar models using
+Castelli & Kurucz (2003) model atmospheres from pystellibs 1 1 1 https://github.com/mfouesneau/pystellibs to identify targets with IR excesses. Finally, for targets flagged as variable stars in other
+catalogs, we use a Lomb-Scargle periodogram ( Lomb, 1976 ; Scargle, 1982 ) to determine the period. We also looked for indications of binarity using Gaia . We used two Gaia statistics to search for
+evidence of binarity. The Gaia parameter RUWE (renormalized unit weight error) is related to the astrometric goodness of fit and a value higher than 1.4 is a good indicator of binarity ( Gaia
+Collaboration et al., 2016 ; Gaia Collaboration et al., 2023a ) . The Gaia parameter rv_amplitude_robust ( $RV_{amp}$ ), is the peak-to-peak amplitude of the Gaia RV measurements after outlier
+rejection. It can be used to identify binaries without orbital solutions, with systems having $RV_{amp}>20$ km/s very likely to be binaries ( Gaia Collaboration et al., 2016 ; Gaia Collaboration et
+al., 2023a ) . Fig. 2:: The Gaia CMD with the known sources and the new sources. The targets on the CMD are sorted into the categories of single-dip eclipsing binaries (SDE binaries) candidates,
+multi-dip eclipsing binaries (MDE binaries) candidates, and dipper candidates. The grey background stars show the first $\sim 100{,}000$ stars run through our pipeline. 3. Discussion of each target We
+divide our candidates into three categories; single-dip eclipsing binary candidates, multi-dip eclipsing binary candidates, and big dippers. For each category, we first summarize the objects
+discovered in ASAS-SN. For systems in the first two classes, we can also crudely estimate the period with a Gaia measurement of $RV_{amp}$ . In an equal mass binary, the observed peak-to-peak velocity
+amplitude of an edge-on, circular orbit is $V_{p}=\frac{2\pi a}{P}=\left(\frac{2\pi GM_{T}}{P}\right)^{1/3}=213M_{T\odot}^{1/3}P_{d}^{-1/3}~\hbox{km/s}$ (1) where $a$ is the semimajor axis and $M_{T}$
+( $M_{T\odot}$ ) is the total system mass (in solar masses) and $P$ ( $P_{d}$ ) is the period (in days). We would observe $V_{p}\sin i$ , where $i$ is the inclination, but for wide eclipsing binaries
+with $\sin i\simeq 1$ , we can estimate a minimum system mass by comparing $V_{p}$ and $RV_{amp}$ . Assuming the RVs are measured for the more massive star (i.e., the most luminous), $V_{p}$ can be
+reduced by increasing the mass ratio and ellipticity can increase it by at most $(1-e^{2})^{-1/2}$ . The amplitude can also be underestimated because the RV measurements do not fully sample orbits
+longer than the roughly 1000 day (2.8 years) span of the data in Gaia DR3. This also means that once $RV_{amp}\lesssim 20$ km/s, the Gaia data are no longer sampling the full orbit and Eqn. 1 will
+begin to increasingly overestimate periods. 3.1 Single-Dip Eclipsing Binaries Fig. 3:: The single-dip eclipsing binaries discussed in Section 3.1. The serendipitously found targets are shown first,
+followed by the targets found in this search, both ordered by right ascension. The first known target shows the light curve zoomed in on the dip, while the rest of the known targets show the full
+ASAS-SN light curves. The first three new targets show the light curves, zoomed in on the dips while the remaining new targets show the full ASAS-SN light curves. The zoomed in cases are to better
+show the shape of the events. Each different color in the light curve represents a different ASAS-SN camera. The single-dip eclipsing binaries are objects that have a single symmetric dip in their
+light curves. The symmetric shape of the dip implies that the occulting object has a regular shape, like a star, rather than an asymmetric, non-uniform, dusty occulter. As only one dip is seen in the
+light curve, any other eclipses either occur in observational gaps, or the period of the binary is longer than the operational time of ASAS-SN ( $\sim 10$ years). The deepest of these single eclipses
+may be dippers, rather than EBs, but they are symmetric and within the limits of EB discoveries. Deeper dips and longer periods become increasingly unlikely to be EBs. J073234 $-$ 200049 ( Miller et
+al., 2023 , ASASSN-23ht, Figure 3 ,) is an upper main sequence star with a single dimming event that began on 09/29/2023 and lasted for about 114 days. It reached a depth of $\Delta g\simeq 1.2$ mag.
+This eclipse depth and duration combination is possible for an EB, and the eclipse is close to being symmetric, but it could plausibly be a dipper star instead of an EB. J175602 $+$ 013135
+(ASASSN-24cf, ASAS-SN Transient Page 2 2 2 https://www.astronomy.ohio-state.edu/asassn/transients.html ) is on the giant branch and has a single dimming event that began on 22/02/2024 and lasted for
+about 95 days with a maximum depth of $\Delta g\simeq 2.3$ mag. This object is identified as a RS Canum Venaticorum (RS CVn) variable in Gaia ( Gaia Collaboration et al., 2016 ; Gaia Collaboration et
+al., 2023a ) . It is difficult for EBs to have this combination of depth and duration, but not impossible. J223332 $+$ 565552 (ASASSN-23ik, ASAS-SN Transient Page 2 2 footnotemark: 2 ) is a lower main
+sequence star with a single dimming event that began 15/11/2023 and lasted for about 20 days with a maximum depth of $\Delta g\simeq 0.7$ mag. It has been classified as a $\beta$ Persei-type (Algol)
+eclipsing system, however, there is no reported period ( Watson et al., 2006 ) . With an $RV_{amp}=22.29$ km/s, we can estimate a period of $P=873M_{T\odot}$ days, using Eqn. 1 and assuming an edge-on
+circular orbit. However, we see no other events in either the $g$ or $V$ band light curves. J073924 $-$ 272916 had a single, $\Delta g\simeq 0.3$ mag dimming event that began on 25/02/2023 and lasted
+for about 27 days. It is a red giant and the event is similar to the event seen in J181752 $-$ 580749 below. ATLAS reports this target as a "dubious" binary with $P=2.01$ days ( Heinze et al., 2018 )
+. With an $RV_{amp}=23.91$ km/s, the period estimate using Eqn. 1 is $P=707M_{T\odot}$ days. J074007 $-$ 161608 had a single, $\Delta g\simeq 0.3$ mag dimming event on 21/09/2022 that lasted about 4
+days. It is a luminous star in the Hertzsprung Gap. Its CMD position is uncertain because its Gaia parallax uncertainty is large ( $\varpi=0.0742\pm 0.0321$ mas), which also affects the extinction
+estimate. The events are similar to those in J181752 $-$ 580749 and J223332 $+$ 565552. We do not see any additional events. J094848 $-$ 545959 had a single, $\Delta g\simeq 0.3$ mag dimming event on
+20/03/2019 that lasted for about 8 days. We do not see any additional events; the features near $\rm{JD}=2458000$ days and $2459700$ days both consist of a few points from one camera. It is on the
+upper main sequence and it has a significant IR-excess (Figure 4 c) in the 2MASS and WISE photometry compared to an SED model fit to the optical photometry. J094848 $-$ 545959 is similar to J223332
+$+$ 565552. Kuhn et al. (2021) use Spitzer photometry to classify this star as a YSO candidate with a disk. (a) (b) (c) (d) Fig. 4:: Spectral energy distributions of the dippers that have significant
+IR excesses. The black lines are single star SED models fit to the optical part of the SED. The effective temperature and radius of the model is reported in the upper right corner of each panel.
+J162209 $-$ 444247 had a single, deep $\Delta g\simeq 0.6$ mag dimming event on 25/04/2023 that lasted for about 3 days. It is located in the red clump. The ASAS-SN light curve also shows evidence for
+variability on long timescales, similar to the spotted giants in Petz & Kochanek (2025) . After masking the dimming event, we used a Lomb-Scargle periodogram to identify an 11.4 day period, presumably
+corresponding to the rotation period of the giant. J162209 $-$ 444247 has also been identified as a coronal line emitter in eROSITA ( Merloni et al., 2024 ) , with an X-ray luminosity of $(2.32\pm
+0.89)\times 10^{31}$ erg s -1 . There is no Gaia orbital solution, but the large RV amplitude ( $RV_{amp}=94$ km/s) suggests that the system is most likely a long-period, chromospherically active,
+eclipsing binary. The large $RV_{amp}$ also implies $P=12M_{T\odot}$ days (Eqn. 1 ), which means that the observed Gaia RV variability does not correspond to the long-period binary orbit. J183210 $-$
+173432 had a single, $\Delta g\simeq 0.3$ mag dimming event on 02/09/2018 that lasted for about 41 days. It is located on the giant branch. J183210 $-$ 173432 is similar to J223332 $+$ 565552 in
+shape. J183606 $-$ 314826 had a single, $\Delta g\simeq 0.4$ mag dimming event on 10/03/2022 that lasted for about 11 days. It is located on the giant branch and is similar to J181752 $-$ 580749.
+AAVSO and ASAS-SN report J183606 $-$ 314826 as a semi-regular variable with $P=191$ days ( Henden et al., 2015 ; Christy et al., 2023 ) . The amplitude of the periodic variability at $P=191$ days is
+smaller than that of the dip. There is a group of bad points from one camera, creating a cloud below the baseline light curve shortly after the event. This is likely due to an intercalibration issue
+between the fields for that camera. As discussed above, the $RV_{amp}=4.14$ km/s implies an orbit long compared to the $\sim 1{,}000$ day span of the Gaia data. J190316 $-$ 195739 had a single,
+$\Delta g\simeq 0.4$ mag dimming event on 19/08/2019 that lasted for about 15 days. It is located on the giant branch and is similar to J181752 $-$ 580749. This target has a spectrum from the Radial
+Velocity Experiment (RAVE) survey ( Steinmetz et al., 2020 ) that is consistent with a red clump star at an effective temperature $T_{\rm{eff}}=4500$ K and with a surface gravity of $\log g=1.53$ .
+The measured velocity difference between RAVE and Gaia DR3 is $\Delta\rm{RV}=3.9$ km/s, which is slightly larger than the reported Gaia RV amplitude, $RV_{amp}=3.4$ km/s. This $RV_{amp}$ implies a
+long orbit compared to the $1{,}000$ day span of the Gaia data. There are no other indicators of binarity ( $\rm{RUWE}=1.09$ , $\texttt{ipd\_frac\_multi\_peak}=0$ ). J205245 $-$ 713514 had a single,
+$\Delta g\simeq 0.4$ mag dimming event on 14/04/2023 that lasted for about 2 days. It is located on the upper main sequence and is similar to J223332 $+$ 565552. J212132 $+$ 480140 had a single,
+$\Delta g\simeq 0.4$ mag dimming event on 09/09/2021 that lasted for about 58 days. It is located on the giant branch and is similar to J181752 $-$ 580749. Gaia Collaboration et al. (2016) ; Gaia
+Collaboration et al. (2023a) reports the detection of short-period variability ( $P=0.0153$ days) for this star, but we do not recover this signal in the ASAS-SN data. The RV amplitude of
+$RV_{amp}=1.13$ km/s suggests a long orbit compared to the $1{,}000$ day span of the Gaia data. Fig. 5:: The multi-dip eclipsing binaries. They are organized in the same way as in Figure 3 and are
+discussed in Section 3.2. J225702 $+$ 562312 had a single, $\Delta g\simeq 0.4$ mag dimming event on 08/06/2019 that lasted for about 6 days. It is located in the red clump and is similar to J175602
+$+$ 013135. Gaia reports J225702 $+$ 562312 as a $\beta$ Persei (Algol) eclipsing binary with $P=0.608$ days ( Gaia Collaboration et al., 2016 ; Gaia Collaboration et al., 2023a ) . The low
+$RV_{amp}=13.63$ km/s implies a long orbit compared to the $1{,}000$ day span of Gaia . 3.2 Multi-Dip Eclipsing Binaries The multi-dip eclipsing binaries are objects that feature several symmetric
+dimming events in their ASAS-SN light curves. Similar to the single dip eclipsing binaries, the symmetric shape suggests that a star is the occulting object. J005437 $+$ 644347 (ASASSN-20nq, Figure 5
+, ASAS-SN Transient Page 2 2 footnotemark: 2 ) is on the giant branch and has four distinct dimming events that are identical to each other. The dips all reach a depth of $\Delta g\simeq 0.6$ mag and
+last for about 8 days. We found a period of $P=752.3$ days using a Lomb-Scargle periodogram ( Lomb, 1976 ; Scargle, 1982 ) . The system has $RV_{amp}=48.8$ km/s and is classified by Gaia as a single
+lined spectroscopic binary with $P=754.9$ days, $K=23.9\pm 0.4$ km/s, consistent with the value of $RV_{amp}\simeq 2K$ , and $e=0.373$ ( Gaia Collaboration et al., 2016 ; Gaia Collaboration et al.,
+2023a ) . Bashi et al. (2022) uses archival RVs and the Gaia RV statistics to predict a score $0\leq S\leq$ for each SB1 orbit. They report a score of $\mathcal{S}=0.86$ for this orbital solution,
+which is above their recommended minimum of $\mathcal{S}=0.587$ for a good binary solution. For the Gaia orbit, the binary mass function $f(M)=\frac{PK^{3}}{2\pi
+G}(1-e^{2})^{3/2}=\frac{M_{2}^{3}\sin^{3}i}{(M_{1}+M_{2})^{2}}=0.85M_{\odot}$ (2) and the photometric primary must be at least $M_{1}\simeq 3.4\ M_{\odot}$ in order for it to be more massive (i.e.
+more luminous) than the secondary ( $M_{1}>M_{2}$ ). J005437 $+$ 644347 sits high on the giant branch, likely implying a high mass. We used the Gaia orbital solution to predict the times of superior,
+$T_{\rm{sup}}$ , and inferior, $T_{\rm{inf}}$ , conjunctions. Figure 6 shows the Gaia SB1 orbit and the times of superior and inferior conjunction predicted by the Gaia orbit compared to the ASAS-SN
+light curve. While the uncertainties on the predicted conjunction times are small ( $\lesssim 10$ days), we find that they do not correspond to the observed eclipses in ASAS-SN. If we adjust the Gaia
+periastron time by $\sim 65$ days to align the inferior conjunction times with the observed ASAS-SN eclipses, the superior conjunctions lie in the seasonal gaps of the ASAS-SN data. Fig. 6:: Top: the
+Gaia RV orbit solution for J005437 $+$ 644347. The black curve corresponds to the median of the reported posteriors, and the red curves show random samples drawn using the covariance matrix of the
+solution. The vertical lines mark the conjunction times determined using the Gaia orbital solution. Bottom: ASAS-SN light curve of J005437 $+$ 644347. The vertical lines and shaded regions mark the
+conjunction times extrapolated to the time of the ASAS-SN observations. J181752 $-$ 580749 ( Rowan et al., 2021 , ASASSN-21co,) is on the giant branch and has a single dipping event that began on
+10/02/2021 and lasted for about 87 days with a maximum depth of $\Delta g\simeq 0.6$ mag. Way et al. (2021) found an earlier eclipse in ASAS in April 2009 which corresponds to a period of 11.9 years.
+We later observed a secondary eclipse that began on 11/08/2024 and lasted for about 54 days with a maximum depth of $\Delta g\simeq 0.2$ mag. Based on the orbital period, the previous secondary
+eclipse would have been deepest on 14/10/2012, which is before the first observations of ASAS-SN and after the last observations of ASAS-3 ( Pojmański, 2001 ) . The low value of $RV_{amp}=1.3$ km/s is
+consistent with Gaia poorly sampling such a long orbit. J005255 $+$ 633515 shows two dimming events (Figure 5 ). The first event began on 11/08/2019 and lasted for 11 days, with a maximum depth of
+$\Delta g\simeq 0.4$ mag. The second event began on 08/08/2020 and lasted for 8 days, with a maximum depth of $\Delta g\simeq 0.2$ mag. A dip in the WISE light curve (Figure 7 e, $\Delta W1\simeq 0.2$
+mag) coincides with the second eclipse. About 986 days before the first event in the $g$ -band data, there is the beginning of an eclipse in the $V$ -band data on 28/11/2016, with the remainder
+falling in a seasonal gap. We are inclined to believe these are eclipses, due to the shape of the feature and its detection in multiple cameras. For $P=986$ days, $V_{p}=21M_{T\odot}^{1/3}$ km/s, so
+the period seems consistent with Gaia radial velocity amplitude of $RV_{amp}=26.55$ km/s. J005255 $+$ 633515 is on the giant branch and is similar to J181752 $-$ 580749. (a) (b) (c) (d) (e) Fig. 7::
+The WISE light curves of the new dippers with J005255 $+$ 633515. The top panel is the ASAS-SN light curve. The middle panel shows the WISE $W1$ and $W2$ light curves and the bottom panel shows the
+WISE color. The full ASAS-SN light curve of J005255 $+$ 633515 can be seen in Figure 5 . The ASAS-SN light curves of the dippers can be seen in Figure 8 . J062510 $-$ 075341 had two deep dimming
+events and the first began on 14/08/2019 and lasted for about 4 days, with a depth of $\Delta g\simeq 0.7$ mag. The second event began on 30/10/2024 and lasted for 3 days, with a depth of $\Delta
+g\simeq 0.5$ mag. The minima of the two events are separated by about 1905 days. The target is a red giant and the event is similar to the event seen in J005437 $+$ 644347 above. Gaia reports a
+single-lined spectroscopic binary (SB1) orbit solution with an orbital period of $P=1134\pm 285$ days, a velocity semi-amplitude of $K=23.4\pm 4.7$ km/s, and an eccentricity of $e=0.32\pm 0.20$ ( Gaia
+Collaboration et al., 2016 ; Gaia Collaboration et al., 2023a ) . This target has a binary orbit score of $\mathcal{S}=0.66$ , which is above the minimum recommended for a good orbital solution by
+Bashi et al. (2022) . Note that the period of $P=278M_{T\odot}$ days, estimated from Eqn 1 and $RV_{amp}=23.67$ km/s is consistent with the SB1 period, as well as the period seen in the ASAS-SN light
+curve, if the mass is fairly high. J062510 $-$ 075341 sits on the giant branch above the red clump, but it is hard to determine the masses for giants. We use the Gaia model to predict the times of
+superior and inferior conjunctions are $T_{\rm{sup}}=2457070^{+60}_{-70}$ and $T_{\rm{inf}}=2456730^{+100}_{-200}$ . However, because the Gaia RVs were taken $>2$ years prior to the observed ASAS-SN
+event, and the Gaia period uncertainty is $\sigma_{P}=285$ days, we cannot make a meaningful comparison between the conjunction times predicted by Gaia and the observed eclipse. The next Gaia data
+release is expected to include epoch radial velocity measurements, and a simultaneous fit to the Gaia RVs and the ASAS-SN light curve will allow the orbital elements to be better constrained. J124745
+$-$ 622756 shows two deep, dimming events. The first event begins on 10/05/2021 and lasts for about 7 days with a maximum depth of $\Delta g\simeq 0.4$ mag. The second event begins on 14/05/2024 and
+also lasts for about 7 days with the same maximum depth. The two dips are separated by about 1096 days. This target is similar to the Gaia single lined spectroscopic binary J005437 $+$ 644347 (Figure
+5 ). J124745 $-$ 622756 is in the Hertzsprung Gap, but the star is in the Galactic plane ( $b=0.403$ deg) and the 3-dimensional dust maps predict a high extinction ( $A_{G}=3.61$ mag), so the CMD
+position is uncertain. It has a radial velocity amplitude of $RV_{amp}=54.89$ km/s in Gaia ( Gaia Collaboration et al., 2016 ; Gaia Collaboration et al., 2023a ) , while for a 1096 day period,
+$V_{p}=21M_{T\odot}^{1/3}$ km/s. The high velocity amplitude $RV_{amp}$ implies a high mass or eccentricity. J160757 $-$ 574540 is a red clump star with three distinct deep, dimming events in the $g$
+-band, with one proceeding $V$ -band. The first dimming event began on 26/08/2018, with a depth of $\Delta V\simeq 0.3$ mag, and lasting for about 3 days. The second dimming event began on 20/06/2021,
+reached a depth of $\Delta g\simeq 0.3$ mag, and lasted for about 4 days. The third dimming event began on 04/05/2023, had a depth of $\Delta g\simeq 0.3$ mag, and lasted for about 8 days. The fourth
+dimming event began on 17/04/2024, reached a maximum depth of $\Delta g\simeq 0.3$ mag and lasted for about 2 days. The minima of the first and second event are separated by about 1031 days. The
+minima of the second and third events are separated by about 706 days, while the minima of the primary eclipses (second and fourth events) are separated by about 1030 days. In total there are four
+dimming events, but the primary and secondary eclipses are not separated by 515 days, indicating that the binary has a non-zero eccentricity. This target has a radial velocity amplitude of
+$RV_{amp}=36.67$ km/s in Gaia ( Gaia Collaboration et al., 2016 ; Gaia Collaboration et al., 2023a ) which suggests binarity. A 1030 day period implies $V_{p}=21M_{T\odot}^{1/3}$ km/s which requires
+the source to have either a high mass or eccentricity to have the significantly larger $RV_{amp}$ . J160757 $-$ 574540 sits on the giant branch above the red clump, but is difficult to infer the
+masses for giants. J175912 $-$ 120956 features two deep, dimming events. The first event takes place on 06/05/2021 with a maximum depth of $\Delta g\simeq 0.5$ mag and lasts for less than a day. The
+second event takes place on 12/05/2022 with a maximum depth of $\Delta g\simeq 0.4$ mag and, also lasts for less than a day. The minima of the dips are separated by about 371 days. There was also a
+dimming event in the V-band that began on 12/04/2017 with a maximum depth of $\Delta V\simeq 0.4$ mag and also lasting less than a day. The minima of the $V$ -band event and the first $g$ -band event
+are separated by about 1485 days. This is 4 times 371, so this is a likely eclipsing binary that has a period of $P=371$ days. Even though the duration of the eclipses is short, we detect the eclipses
+in multiple cameras. The first $g$ -band event has two points from different cameras. The second $g$ -band event has six points from two different cameras. This target has a radial velocity amplitude
+of $RV_{amp}=204.92$ km/s in Gaia ( Gaia Collaboration et al., 2016 ; Gaia Collaboration et al., 2023a ) . With a period of $P=371$ days, $V_{p}=30M_{T\odot}^{1/3}$ km/s. The large $RV_{amp}$ cannot
+be due to the long-period orbit, but it is possible that this system is instead a hierarchical triple, with the $RV_{amp}$ corresponding to an inner binary and the eclipses being due to the more
+distant companion. However, J175912 $-$ 120956 is on the upper main sequence, and since Gaia RVs can be poorly measured for hot stars, it is also possible that the RV amplitude estimate is biased. 3.3
+Dippers Fig. 8:: The dippers discussed in Section 3.3, organized in the same way as Figures 3 and 5 . Table 2 reports the number of detected peaks and the properties of the events. Dipper objects are
+a wide category of extrinsic stellar variables, some of which can exhibit long and deep events. They are usually classified into two classes ( $\epsilon$ Aurigae and KH 15D) although there are other
+configurations capable of producing dips with many different types of features such as occulations produced by debris fragments ( Boyajian et al., 2016 ; Simon et al., 2018 , see, e.g., Boyajian’s
+Star,) or ring like structures ( Mamajek et al., 2012 , see, e.g.,) . Many of the dippers found serendipitously and through our search are caused by dust, as can be seen from the IR-excesses of some
+of the objects. J070519 $+$ 061219 ( JoHantgen et al., 2024b ; Forés-Toribio et al., 2025 ; Zakamska et al., 2025 , ASASSN-24fw, Figure 8 ,) is an upper main sequence star with an 8 month long, deep (
+$\Delta g=4.1$ mag), dimming event that began on 16/09/2024 and ended in early June 2025. This event was the subject of an extensive follow-up campaign and is characterized in detail in Forés-Toribio
+et al. (2025) and Zakamska et al. (2025) . It was caused by dust obscuring the object, and it has a period of 43.8 years ( Nair & Denisenko, 2024 ; Forés-Toribio et al., 2025 ; Zakamska et al., 2025 )
+. J081523 $-$ 385923 ( Rizzo Smith et al., 2021b ; Kenworthy et al., 2023 ; Marshall et al., 2023 , ASASSN-21qj,) is a lower main sequence star with a deep, long-lasting dimming event that began on
+30/03/2021 and lasted for about 608 days. The dip reached a maximum depth of $\Delta g\simeq 2.0$ mag. Kenworthy et al. (2023) and Marshall et al. (2023) both explain the event as the obscuration due
+to a dust cloud created in a recent collision based on the mid-IR brightening observed in the period before the dimming event begins. J085816 $-$ 430955 ( JoHantgen et al., 2025a , ASASSN-25bv,) is an
+upper main sequence star with two deep dimming events that are separated by about 29 days. The first dip began on 14/02/2025, lasted for roughly 27 days and reached a maximum depth of $\Delta g\simeq
+0.9$ mag. The shape of this event was not symmetric, and the egress was also captured in TESS Sector 89. After the minimum, there is a slow rise in flux until 06/04/2025, when it began to fade again
+and plateaued at a depth of $\Delta g\simeq 0.6$ mag from 10/04/2025 to 16/04/2025 before fading by an additional 0.3 mag. The event is still ongoing. This star has a RUWE = 5.44, and the Gaia
+$RV_{amp}=24.85$ km/s, suggesting it is a part of a binary system ( Gaia Collaboration et al., 2016 ; Gaia Collaboration et al., 2023a ) . The $RV_{amp}$ , suggests a possible period of
+$P=630M_{T\odot}$ days. The shape of the light curve is qualitatively similar to massive stars occulted by disks, such as TT Nor ( Rowan et al., 2023 ) , but the system would have a much longer
+period. We looked at the DASCH light curve ( Laycock et al., 2010 ; Grindlay et al., 2012 ; Tang et al., 2013 ) to try to constrain the period, but there is too much scatter to search for earlier
+events. J114712 $-$ 621037 ( Pramono et al., 2024 , ASASSN-21js,) is an upper main sequence star with an ongoing, large, deep dimming event that began on 20/11/2020. The maximum depth so far $\Delta
+g\simeq 0.3$ mag. Pramono et al. (2024) explained the event as being due to a large dust ring occulting the star and predicted the event will end in January 2027. J181707 $-$ 164819 (ASASSN-25cy,
+ASAS-SN Transient Page 2 2 footnotemark: 2 ) is an upper main sequence star with several, irregularly spaced, deep dimming events. The most recent event began on 11/05/2025 and it has faded to a
+maximum depth of $\Delta g\simeq 1.4$ mag. This object appears in Be star catalogs ( Vioque et al., 2020 ) and is a YSO candidate ( Marton et al., 2016 ) . J183153 $-$ 284827 ( JoHantgen et al., 2025b
+, ASASSN-25cd,) is a red giant star with a deep dimming event that began on 30/03/2025 and is still fading. It had reached a depth of $\Delta g\simeq 1.9$ mag as of 11/07/2025. The current minimum was
+not detected by our pipeline, because the event is ongoing. Broadband photometry of this target before the dimming is consistent with a $L=40L_{\odot}$ K-giant ( McCollum & Laine, 2025 ) . As
+discussed above, the $RV_{amp}=2.85$ km/s implies an orbit long compared to the $1{,}000$ day span of the Gaia data. J184916 $-$ 473251 ( Rizzo Smith et al., 2021a , ASASSN-21nn,) is on the giant
+branch and has a complex light curve with a single deep dimming event that reached a depth of $\Delta g\simeq 0.3$ mag. The event began on 08/07/2021 and lasted for about 75 days. The star also shows
+periodic variability with a period of about $P=232$ days. Buckley (2021) reports a double peaked H $\alpha$ "shell line" where a rotationally broadened photospheric line is observed in the presence of
+an edge on disk around the star ( Rivinius et al., 2006 , see, e.g.,) . The $RV_{amp}=6.29$ km/s implies an orbit long compared to the $1{,}000$ day span of the Gaia data. J042214 $+$ 152530 shows
+several dimming events that are irregularly spaced in time. The deepest event begins on 20/07/2022 and lasts for about 135 days. It reaches a maximum depth of $\Delta g\simeq 1$ mag. This target is
+similar to J005437 $+$ 644347 (ASASSN-20nq). J042214 $+$ 152530 was classified as a YSO by ASAS-SN ( Jayasinghe et al., 2018 ) , a "dubious" variable by ATLAS with a period of $P=433.6$ days ( Heinze
+et al., 2018 ) , and a rotational variable by ZTF ( Qiao et al., 2024 ) . There are two archival LAMOST spectra, taken in on 2016-02-05 and 2017-01-28, with similar RVs ( $17\pm 8$ km/s and $15\pm 7$
+km/s, respectively). The extinction corrected color, $B_{\rm{P}}-R_{\rm{P}}=1.17$ mag and absolute magnitude, $M_{G}=3.5$ , places it just below the giant branch (Figure 2 ). The SED (Figure 4 d) has
+an IR excess in the 2MASS and WISE filters and the target is brighter in the $W4$ band than in the $W3$ band. The target has also gotten brighter in the $W1$ and $W2$ filters over the past $\sim 13$
+years with $\Delta W1\simeq 0.8$ mag, followed by a dip ( $\Delta W1\simeq 0.7$ mag) coinciding with the optical dip (Figure 7 d). Chandra ( Evans et al., 2024 ) reports an X-ray detection with a
+luminosity of $(3.96\pm 2.36)\times 10^{28}$ erg $s^{-1}$ using the Gaia distance, which is typical of YSOs ( Forbrich et al., 2011 ) . The $RV_{amp}=54.18$ km/s, which suggests a period of
+$P=61M_{T\odot}$ days. J080327 $-$ 261620 ( JoHantgen et al., 2024a , ASASSN-24fa,) shows a long-lasting, deep dimming event that began on 31/01/2021 and reached a maximum depth of $\Delta g\simeq
+0.5$ mag on 07/03/2023. Since then the flux has been slowly recovering. We do not see any earlier events. J080327 $-$ 261620 is on the upper main sequence and is similar to J114712 $-$ 621037. J080327
+$-$ 261620 is reported by Gaia as a short period variable ( Gaia Collaboration et al., 2016 ; Gaia Collaboration et al., 2023a , $P=0.461$ days,) , while ATLAS assigns it a low confidence period of
+$P=0.921$ days ( Heinze et al., 2018 ) , which is roughly twice as long as the Gaia period. AAVSO identifies it as $\gamma$ Cassiopeiae or a $\lambda$ Eri type variable with the Gaia period. There is
+also a mid-IR excess (Figure 7 a) that begins when the optical light fades and is steadily increasing ( $\Delta W2\simeq 1$ mag). The WISE color also gets redder as the event progresses, suggesting
+that this event is caused by newly formed dust. J174328 $+$ 343315 shows several deep, dimming events around 22/09/2017 and they continue in both the $g$ -band data and $V$ -band data for about 1000
+days. These dimming events share some similarities with J184916 $-$ 473251 (ASASSN-21nn, Figure 8 ). This star was classified as a YSO in ASAS-SN ( Jayasinghe et al., 2018 ) , a “dubious” variable in
+ATLAS ( Heinze et al., 2018 ) , a suspected variable star in ZTF ( Chen et al., 2020 ) , and as an RS CVn variable in Gaia ( Gaia Collaboration et al., 2016 ; Gaia Collaboration et al., 2023a ) . Its
+CMD position in the Hertzsprung Gap is atypical for RS CVn stars. Its parallax uncertainty is small ( $\varpi=0.5140\pm 0.0177$ mas) and the extinction is only $A_{G}=0.19$ mag, suggesting the CMD
+position is correct. It was observed by LAMOST ( Cui et al., 2012 , LAMOST-LRS) , and the spectrum shows a double-peaked H $\alpha$ emission line (Figure 9 ). This, combined with the WISE infrared
+excess and variability seen in Figures 4 a and 7 c, suggest that there is an accretion disk obscuring the star and producing irregular variability ( Carroll et al., 1991 ) . In WISE , both the W1 and
+W2 light curves fade by $\simeq 0.2$ mag following the most recent event. The source has an $RV_{amp}=84.84$ km/s, implying a period of $P=16M_{T\odot}$ days. Fig. 9:: The LAMOST H $\alpha$ line
+showing its double-peaked H $\alpha$ emission. J202402 $+$ 383938 has a long-lasting, deep, dimming event. The light curve began fading on 14/04/2018 and reached a maximum depth ( $\Delta g\simeq 0.8$
+mag) on 14/07/2020. The flux has been slowly recovering since then. The event is asymmetric and includes a number of sharp features which were separately identified by our search. The first sharp
+feature appears to be a smaller dipping event beginning on 16/10/2019 and reached a maximum depth ( $\Delta g\simeq 0.4$ mag) on 22/10/2019. There was an earlier deep, dipping event in the ASAS-SN $V$
+-band data (top panel of Figure 10 ). The minima of the two events are separated by about 1,470 days. J202402 $+$ 383938 is classified in ATLAS as a long-period variable with $P=986$ days ( Heinze et
+al., 2018 ) . J202402 $+$ 383938 is in the Hertzsprung Gap. The spectral energy distribution shows an infrared excess in W1 – W4 (Figure 4 b) and the WISE fluxes also drop by $\Delta W1\simeq 1.4$ mag
+( $\Delta W2\simeq 1.3$ mag) during the event (Figure 7 b). This suggests the event is an eclipse by a circumstellar disk composed of large particles. J202402 $+$ 383938 was classified as a Brackett-
+emission line star in APOGEE ( Campbell et al., 2023 ) . One of the three APOGEE spectra is shown in the middle panel of Figure 10 . It has many broad, double-peaked Brackett emission lines. The first
+two spectra were taken as the star dimmed and the third spectrum was taken as it brightened (top panel of Figure 10 ). The bottom panel zooms in on the Brackett transitions of the spectra
+corresponding to $n=11$ , $15$ , and $19$ . The first two spectra show broad, double-peaked emission lines consistent with the infrared spectra of Be stars ( Huang, 1972 ) . In the third spectra, the
+emission lines are replaced by absorption lines, similar to those seen in the spectra of shell stars ( Rivinius et al., 2006 ) . The emission lines of the first two spectra match that of a disk seen
+edge-on ( Waters & Marlborough, 1992 ) . The emission lines likely come from the inner disk, the magnetosphere of the star and the disk wind region of the star ( Tambovtseva et al., 2016 ; Tambovtseva
+et al., 2017 ) . Fig. 10:: Rest frame spectra of J202402+383938. The top panel shows the full ASAS-SN light curve of J202402+383938, with vertical lines at the epochs of the near-IR spectra. The
+middle panel shows the full spectrum at the first (black line) epoch on 03/06/2019. It is dominated by Hydrogen Brackett emission lines. The lower panels show the n = 19 (left), 15 (middle), and 11
+(right) Brackett lines at the three spectral epochs with the same color coding as in the upper panel. The lines change from broad double peaked emission lines in the first two epochs to an absorption
+dominated profile in the last epoch. 4. Discussion The "occasionally" dimming objects found by ASAS-SN are long-period eclipsing binaries (e.g. ASASSN-23ht and ASASSN-20nq), or occultations by dusty
+material (e.g. ASASSN-24fw). Long-period eclipsing binaries, specifically those on the red giant branch, can be used to make precise mass and radius measurements ( Rowan et al., 2025 , see, ) . Dust
+occulters, like ASASSN-21qj, are probes of dusty disks and collisional dust formation events in stellar systems ( Kenworthy et al., 2023 ; Marshall et al., 2023 , see, ) . Here, we carried out a
+systematic search for drops in flux $\Delta g>0.3$ mag that were detected in multiple ASAS-SN cameras for stars with $13<g<14$ and light curve dispersions $<0.15$ mag. The main sources of false
+positives were stars affected by nearby saturated stars and higher amplitude variable stars (Figure 1 ). Of the previously known systems in ASAS-SN only J114712 $-$ 621037 is missed because it is
+below our amplitude threshold ( $\Delta g<0.3$ mag) and spans a long time period ( Pramono et al., 2024 , $1{,}000$ days,) . After visually inspecting the candidates, we were left with 15 new (5
+known) long period EBs (Figures 3 and 5 ) and 4 new (7 known) dippers (Figure 8 ). There is some ambiguity in the objects we classified as single dimming-event long period EBs as compared to dippers.
+For the 7 EBs where we could estimate periods, we found periods ranging from 371 days to 11.9 years. The dippers are a combination of YSOs, a Be star, and disk occultations. The most striking example
+of a dipper is J070519 $+$ 061219 (ASASSN-24fw), which had an 8 month long, 4 mag deep occultation due to dusty structures and is analyzed in detail in Forés-Toribio et al. (2025) and Zakamska et al.
+(2025) . The light curves of several of these targets are compared on a Gaia CMD in Figure 11 , which shows the dramatic variation in light curve shape and CMD position of these objects. Here, we only
+searched for long-period binaries and dipper stars within the magnitude range of $13<g<14$ mag. Additional searches across the entire ASAS-SN magnitude range ( $11<g<16$ mag) would certainly detect
+many more sources. This search is also complementary to the search for slowly varying ASAS-SN stars in Petz & Kochanek (2025) and Petz et al. (2025) . There, seasonal medians were used to eliminate
+shorter time scale variability and then linear and quadratic fits to the medians were used to identify sources slowly varying in brightness. Of the sources here, J080327-261620 (ASASSN-24fa) was also
+flagged in Petz & Kochanek (2025) . There are multiple improvements that can be made to our approach. First, we can identify stars affected by nearby saturated stars in a more automated manner so that
+fewer sources require visual inspection. Second, we could flag out known variables with well defined types (e.g. EBs). Here we did not do so in order to get a better sense of what our search would
+find. In any new search, we would simply remove these automatically. Third, we can improve the method to filter out typical stellar variability. Our simple light curve dispersion limit ( $\sigma>0.15$
+) can eliminate longer, deeper events because they are large enough to affect the dispersion while also not eliminating high amplitude variable stars that trigger our simple approach to flagging
+candidates. One improvement would be to look for both upward and downward dips about the median of the light curve. Variable stars would show both brightening and dimming features, while our desired
+targets would primarily feature dimming events. We can also better automate the identification of bad data points (see Figure 1 ), and remove them before beginning the search. These approaches should
+then allow searches with a lower threshold on $\Delta g$ across a wider range of apparent magnitudes. Fig. 11:: CMDs of each the new and known sources. The light curves are overlaid to compare the
+various different types of events. Some light curves are omitted to properly display the shown light curves without overlaying them upon each other. The CMD locations of these light curves are
+indicated by the squares touching the light curve. The rest of the sources are presented similarly to Figure 2 , the SDEs are red, the MDEs are blue, and the dippers are green. Table 1: The objects
+sorted by discovery and as single-dip eclipsing binaries, multi-dip eclipsing binaries, and dippers. Each target has the source id, the right ascension, the declination, the mean apparent $g$
+-magnitude, the mean extinction-corrected Gaia absolute $G$ -magnitude and color, the radial velocity amplitude ( $RV_{amp}$ ), the RUWE value, and the distances from Bailer-Jones et al. (2021) .
+Source RA DEC Search Method Mean $g$ Mean Absolute $G$ $G_{\rm{BP}}-G_{\rm{RP}}$ $RV_{amp}$ RUWE Distance [deg] [deg] [mag] [mag] [mag] [km/s] [pc] Single Eclipse Binaries J073234 $-$ 200049
+$113.142375$ $-20.01358333$ Known $14.48$ $0.01$ $0.32$ $1.065$ $3646$ ${}^{+254}_{-284}$ J175602 $+$ 013135 $269.0079973$ $1.52628966$ Known $14.53$ $0.08$ $1.30$ $1.026$ $3361$ ${}^{+176}_{-188}$
+J223332 $+$ 565552 $338.384125$ $56.93108333$ Known $12.74$ $4.49$ $0.83$ $22.29$ $0.879$ $354$ ${}^{+1}_{-1}$ J073924 $-$ 272916 $114.8503576$ $-27.48776143$ Pipeline $13.003$ $-2.838$ $1.521$
+$23.91$ $1.178$ $5192$ ${}^{+398}_{-332}$ J074007 $-$ 161608 $115.0276126$ $-16.26896725$ Pipeline $13.104$ $-2.712$ $0.666$ $2.284$ $8202$ ${}^{+1484}_{-1391}$ J094848 $-$ 545959 $147.1987289$
+$-54.99963893$ Pipeline $13.065$ $0.826$ $0.284$ $1.048$ $1711$ ${}^{+43}_{-38}$ J162209 $-$ 444247 $245.5357562$ $-44.71308061$ Pipeline $13.957$ $0.128$ $1.250$ $93.90$ $0.965$ $1772$
+${}^{+51}_{-63}$ J183210 $-$ 173432 $278.0424857$ $-17.57545433$ Pipeline $12.722$ $-1.783$ $2.268$ $0.953$ $1942$ ${}^{+123}_{-85}$ J183606 $-$ 314826 $279.0252466$ $-31.80714478$ Pipeline $13.866$
+$-1.825$ $1.766$ $4.14$ $0.896$ $6261$ ${}^{+565}_{-619}$ J190316 $-$ 195739 $285.8184954$ $-19.9609327$ Pipeline $13.608$ $-0.4437$ $1.512$ $3.4$ $1.088$ $2931$ ${}^{+84}_{-111}$ J205245 $-$ 713514
+$313.1890422$ $-71.58708665$ Pipeline $13.410$ $2.431$ $0.823$ $1.346$ $1224$ ${}^{+33}_{-30}$ J212132 $+$ 480140 $320.3840472$ $48.02785275$ Pipeline $13.147$ $-1.5386$ $2.193$ $1.13$ $0.854$ $1528$
+${}^{+65}_{-59}$ J225702 $+$ 562312 $344.2585271$ $56.38663345$ Pipeline $13.827$ $0.3645$ $1.124$ $13.63$ $1.139$ $2249$ ${}^{+67}_{-80}$ Multiple Eclipse Binaries J005437 $+$ 644347 $13.652625$
+$64.72975$ Known $13.45$ $-1.515$ $1.1979$ $48.78$ $1.541$ $2290$ ${}^{+109}_{-97}$ J181752 $-$ 580749 $274.4647083$ $-58.13033333$ Known $12.45$ $-1.52$ $2.07$ $1.32$ $0.927$ $2656$
+${}^{+135}_{-110}$ J005255 $+$ 633515 $13.22923194$ $63.58755732$ Pipeline $13.60$ $-0.6458$ $1.39221773$ $26.55$ $1.229$ $2180$ ${}^{+51}_{-57}$ J062510 $-$ 075341 $96.29314956$ $-7.89464499$
+Pipeline $13.678$ $0.1687$ $1.173$ $23.68$ $1.444$ $1904$ ${}^{+66}_{-52}$ J124745 $-$ 622756 $191.9366145$ $-62.4654549$ Pipeline $13.543$ $-4.633$ $0.397$ $54.89$ $1.143$ $3866$ ${}^{+202}_{-246}$
+J160757 $-$ 574540 $241.9885247$ $-57.76106277$ Pipeline $13.902$ $-0.098$ $1.083$ $36.67$ $0.858$ $2557$ ${}^{+80}_{-75}$ J175912 $-$ 120956 $269.7994218$ $-12.16566391$ Pipeline $13.474$ $0.54444$
+$0.488$ $204.92$ $0.946$ $1386$ ${}^{+35}_{-26}$ Dippers J070519 $+$ 061219 $106.328990$ $6.205306$ Known $13.73$ $2.65$ $0.559$ $0.971$ $1010$ ${}^{+15}_{-23}$ J081523 $-$ 385923 $123.8475$
+$-38.98980556$ Known $13.94$ $3.773$ $0.36$ $1.104$ $556$ ${}^{+3}_{-3}$ J085816 $-$ 430955 $134.564850$ $-43.165320$ Known $12.31$ $-0.601$ $-0.18$ $24.85$ $5.440$ $1031$ ${}^{+73}_{-68}$ J114712 $-$
+621057 $176.7999167$ $-62.17702778$ Known $13.04$ $-0.186$ $-0.05$ $0.903$ $2607$ ${}^{+103}_{-85}$ J181707 $-$ 164819 $274.27809$ $-16.80539$ Known $13.6192$ $0.9869$ $0.1424$ $1.02$ $1515$
+${}^{+39}_{-38}$ J183153 $-$ 284827 $277.96999$ $-28.80754$ Known $13.6566$ $0.52797$ $1.105$ $2.85$ $0.844$ $2002$ ${}^{+50}_{-68}$ J184916 $-$ 473251 $282.31475$ $-47.54741667$ Known $13.23$
+$-2.2339$ $1.65$ $6.29$ $1.597$ $6778$ ${}^{+541}_{-541}$ J042214 $+$ 152530 $65.55736276$ $15.42493885$ Pipeline $13.346$ $3.466$ $1.170$ $54.18$ $1.305$ $288$ ${}^{+2}_{-2}$ J080327 $-$ 261620
+$120.8622157$ $-26.27215412$ Pipeline $13.315$ $-0.67$ $0.016$ $0.977$ $4760$ ${}^{+300}_{-328}$ J174328 $+$ 343315 $265.8684124$ $34.55405423$ Pipeline $13.369$ $1.2388$ $0.946$ $84.84$ $1.087$
+$1904$ ${}^{+46}_{-42}$ J202402 $+$ 383938 $306.0094122$ $38.66055087$ Pipeline $13.114$ $-0.81$ $0.883$ $1.459$ $1827$ ${}^{+52}_{-46}$ Table 2: The objects are sorted as in Table 1 . Each target has
+a source id, the right ascension, the declination, the number of dips recovered by our pipeline, the maximum dip duration, the start date of the most recent dip, and the maximum dip depth. Source RA
+DEC Search Method Number of Dips Maximum Duration Start of Most Recent Dip Maximum Depth [deg] [deg] [days] [mag] Single Eclipse Binaries J073234 $-$ 200049 $113.142375$ $-20.01358333$ Known $1$
+$113.83$ 07/10/2023 $1.375$ J175602 $+$ 013135 $269.0079973$ $1.52628966$ Known $1$ $94.83808$ 22/02/2024 $2.28201$ J223332 $+$ 565552 $338.384125$ $56.93108333$ Known $1$ $19.93267$ 15/11/2023
+$0.65241$ J073924 $-$ 272916 $114.8503576$ $-27.48776143$ Pipeline $1$ $26.92225$ 25/02/2023 $0.33792$ J074007 $-$ 161608 $115.0276126$ $-16.26896725$ Pipeline $1$ $4.00953$ 21/09/2022 $0.3275$
+J094848 $-$ 545959 $147.1987289$ $-54.99963893$ Pipeline $1$ $7.69147$ 20/03/2019 $0.31774$ J162209 $-$ 444247 $245.5357562$ $-44.71308061$ Pipeline $1$ $3.09037$ 25/04/2023 $0.60564$ J183210 $-$
+173432 $278.0424857$ $-17.57545433$ Pipeline $1$ $40.96346$ 02/09/2018 $0.30911$ J183606 $-$ 314826 $279.0252466$ $-31.80714478$ Pipeline $1$ $10.73962$ 10/03/2022 $0.38631$ J190316 $-$ 195739
+$285.8184954$ $-19.9609327$ Pipeline $1$ $15.29589$ 19/08/2019 $0.39416$ J205245 $-$ 713514 $313.1890422$ $-71.58708665$ Pipeline $1$ $2.01817$ 14/04/2023 $0.3801$ J212132 $+$ 480140 $320.3840472$
+$48.02785275$ Pipeline $1$ $57.76661$ 09/09/2021 $0.37429$ J225702 $+$ 562312 $344.2585271$ $56.38663345$ Pipeline $1$ $5.9869$ 08/06/2019 $0.39525$ Multiple Eclipse Binaries J005437 $+$ 644347
+$13.652625$ $64.72975$ Known $5$ $10.93966$ 01/12/2024 $0.58511$ J181752 $-$ 580749 $274.4647083$ $-58.13033333$ Known $1$ $86.78413$ 07/08/2024 $0.6334$ J005355 $+$ 633515 $13.22923194$ $63.58755732$
+Pipeline $3$ $10.09713$ 06/08/2020 $0.48852$ J062510 $-$ 075341 $96.29314956$ $-7.89464499$ Pipeline $1$ $4.2637$ 14/08/2019 $0.6737$ J124745 $-$ 622756 $191.9366145$ $-62.4654549$ Pipeline $2$
+$7.18959$ 14/05/2024 $0.37694$ J160757 $-$ 574540 $241.9885247$ $-57.76106277$ Pipeline $2$ $8.28472$ 17/04/2024 $0.30637$ J175912 $-$ 120956 $269.7994218$ $-12.16566391$ Pipeline $2$ $0.00247$
+12/05/2022 $0.477$ Dippers J070519 $+$ 061219 $106.328990$ $6.205306$ Known $16$ $274.79925$ 23/08/2024 $3.8379698$ J081523 $-$ 385923 $123.8475$ $-38.98980556$ Known $5$ $608.1497$ 30/03/2021
+$2.03064$ J085816 $-$ 430955 $134.564850$ $-43.165320$ Known $1$ Ongoing 06/04/2025 $0.98509$ J114712 $-$ 621057 $176.7999167$ $-62.17702778$ Known $0$ $1282.77412$ 20/11/2020 $0.32485$ J181707 $-$
+164819 $274.27809$ $-16.80539$ Known $5$ Ongoing 11/05/2025 $1.437668$ J183153 $-$ 284827 $277.96999$ $-28.80754$ Known $2$ Ongoing 06/03/2025 $1.651382$ J184916 $-$ 473251 $282.31475$ $-47.54741667$
+Known $1$ $273.08122$ 08/07/2021 $0.32731$ J042214 $+$ 152530 $65.55736276$ $15.42493885$ Pipeline $6$ $44.20684$ 04/10/2022 $1.02054$ J080327 $-$ 261620 $120.8622157$ $-26.27215412$ Pipeline $11$
+Ongoing 31/01/2022 $0.48963$ J174328 $+$ 343315 $265.8684124$ $34.55405423$ Pipeline $4$ $22.0712687$ 25/02/2020 $0.323697$ J202402 $+$ 383938 $306.0094122$ $38.66055087$ Pipeline $7$ $1709.64589$
+15/04/2018 $0.75821$ Acknowledgements DMR acknowledges support from the OSU Presidential Fellowship. CSK, KZS, and DMR are supported by NSF grants AST-2307385 and 2407206. B.J.S is supported with
+funds from NSF (grant AST-2407205) and NASA (grants HST-GO-17087, 80NSSC24K0521, 80NSSC24K0490, 80NSSC23K1431). S.D. acknowledges the National Natural Science Foundation of China (Grant No. 12133005)
+and the New Cornerstone Science Foundation through the XPLORER PRIZE. We thank Las Cumbres Observatory and its staff for their continued support of ASAS-SN. ASAS-SN is funded by Gordon and Betty Moore
+Foundation grants GBMF5490 and GBMF10501 and the Alfred P. Sloan Foundation grant G-2021-14192. This work presents results from the European Space Agency space mission Gaia. Gaia data are being
+processed by the Gaia Data Processing and Analysis Consortium (DPAC). Funding for the DPAC is provided by national institutions, in particular the institutions participating in the Gaia MultiLateral
+Agreement. This work included the use of the VizieR catalogue access tool, CDS, Strasbourg, France ( Ochsenbein et al., 2000 ) . References Andersen (1991) Andersen J., 1991, A&A Rev. , 3, 91 Ansdell
+et al. (2016) Ansdell M., et al., 2016, ApJ , 816, 69 Bailer-Jones et al. (2021) Bailer-Jones C. A. L., Rybizki J., Fouesneau M., Demleitner M., Andrae R., 2021, AJ , 161, 147 Barnes (2007) Barnes S.
+A., 2007, ApJ , 669, 1167 Bashi et al. (2022) Bashi D., Shahaf S., Mazeh T., Faigler S., Dong S., El-Badry K., Rix H. W., Jorissen A., 2022, MNRAS , 517, 3888 Bianchi et al. (2011) Bianchi L., Herald
+J., Efremova B., Girardi L., Zabot A., Marigo P., Conti A., Shiao B., 2011, Ap&SS , 335, 161 Bovy et al. (2016) Bovy J., Rix H.-W., Green G. M., Schlafly E. F., Finkbeiner D. P., 2016, ApJ , 818, 130
+Boyajian et al. (2016) Boyajian T. S., et al., 2016, MNRAS , 457, 3988 Bredall et al. (2020) Bredall J. W., et al., 2020, MNRAS , 496, 3257 Buckley (2021) Buckley D. A. H., 2021, The Astronomer’s
+Telegram, 14810, 1 Campbell et al. (2023) Campbell H., et al., 2023, ApJ , 942, 22 Caputo et al. (2000) Caputo F., Marconi M., Musella I., Santolamazza P., 2000, A&A , 359, 1059 Carroll et al. (1991)
+Carroll S. M., Guinan E. F., McCook G. P., Donahue R. A., 1991, ApJ , 367, 278 Castelli & Kurucz (2003) Castelli F., Kurucz R. L., 2003, in Piskunov N., Weiss W. W., Gray D. F., eds, IAU Symposium
+Vol. 210, Modelling of Stellar Atmospheres. p. A20 ( arXiv:astro-ph/0405087 ), doi:10.48550/arXiv.astro-ph/0405087 Chen et al. (2020) Chen X., Wang S., Deng L., de Grijs R., Yang M., Tian H., 2020,
+ApJS , 249, 18 Cheng et al. (1986) Cheng K. S., Ho C., Ruderman M., 1986, ApJ , 300, 500 Christy et al. (2023) Christy C. T., et al., 2023, MNRAS , 519, 5271 Crawford et al. (2025) Crawford C. L.,
+Soon J., Clayton G. C., Tisserand P., Bedding T. R., Clark C. J., Lee C.-U., 2025, MNRAS , 537, 2635 Cui et al. (2012) Cui X.-Q., et al., 2012, Research in Astronomy and Astrophysics , 12, 1197 Cutri
+et al. (2003) Cutri R. M., et al., 2003, VizieR Online Data Catalog: 2MASS All-Sky Catalog of Point Sources (Cutri+ 2003), VizieR On-line Data Catalog: II/246. Originally published in:
+2003yCat.2246….0C Dong et al. (2014) Dong S., et al., 2014, ApJ , 788, 41 Drimmel et al. (2003) Drimmel R., Cabrera-Lavers A., López-Corredoira M., 2003, A&A , 409, 205 Eisenstein et al. (2011)
+Eisenstein D. J., et al., 2011, AJ , 142, 72 Evans et al. (2024) Evans I. N., et al., 2024, VizieR Online Data Catalog: Chandra Source Catalog Release 2 (CSC 2.1) (Evans+, 2024), VizieR On-line Data
+Catalog: IX/70. Originally published in: 2024ApJS..274…22E Forbrich et al. (2011) Forbrich J., Osten R. A., Wolk S. J., 2011, ApJ , 736, 25 Forés-Toribio et al. (2025) Forés-Toribio R., et al., 2025,
+arXiv e-prints , p. arXiv:2507.03080 Gaia Collaboration et al. (2016) Gaia Collaboration et al., 2016, A&A , 595, A1 Gaia Collaboration et al. (2023a) Gaia Collaboration et al., 2023a, A&A , 674, A1
+Gaia Collaboration et al. (2023b) Gaia Collaboration et al., 2023b, A&A , 674, A33 Green et al. (2015) Green G. M., et al., 2015, ApJ , 810, 25 Grindlay et al. (2012) Grindlay J., Tang S., Los E.,
+Servillat M., 2012, in Griffin E., Hanisch R., Seaman R., eds, IAU Symposium Vol. 285, New Horizons in Time Domain Astronomy. pp 29–34 ( arXiv:1211.1051 ), doi:10.1017/S1743921312000166 Guo et al.
+(2024) Guo Z., et al., 2024, MNRAS , 528, 1769 Hart et al. (2023) Hart K., et al., 2023, arXiv e-prints , p. arXiv:2304.03791 Heinze et al. (2018) Heinze A. N., et al., 2018, AJ , 156, 241 Henden et
+al. (2015) Henden A. A., Levine S., Terrell D., Welch D. L., 2015, in American Astronomical Society Meeting Abstracts #225. p. 336.16 Huang (1972) Huang S.-S., 1972, ApJ , 171, 549 Hwang & Zakamska
+(2020) Hwang H.-C., Zakamska N. L., 2020, MNRAS , 493, 2271 Jayasinghe et al. (2018) Jayasinghe T., et al., 2018, MNRAS , 477, 3145 JoHantgen et al. (2024a) JoHantgen B., Rowan D. M., Stanek K. Z.,
+Kochanek C. S., Petz S. A., 2024a, The Astronomer’s Telegram, 16715, 1 JoHantgen et al. (2024b) JoHantgen B., Rowan D. M., Stanek K. Z., Callahan J., Kochanek C. S., Petz S. A., Shappee B. J., 2024b,
+The Astronomer’s Telegram, 16833, 1 JoHantgen et al. (2025a) JoHantgen B., Rowan D. M., Stanek K. Z., Kochanek C. S., Callahan J., Petz S. A., Shappee B. J., 2025a, The Astronomer’s Telegram, 17196, 1
+JoHantgen et al. (2025b) JoHantgen B., Rowan D. M., Stanek K. Z., Kochanek C. S., Callahan J., Petz S. A., Shappee B. J., 2025b, The Astronomer’s Telegram, 17211, 1 Kearns & Herbst (1998) Kearns K.
+E., Herbst W., 1998, AJ , 116, 261 Kenworthy et al. (2023) Kenworthy M., et al., 2023, Nature , 622, 251 Kochanek et al. (2017) Kochanek C. S., et al., 2017, PASP , 129, 104502 Kozłowski et al. (2010)
+Kozłowski S., et al., 2010, ApJ , 708, 927 Kuhn et al. (2021) Kuhn M. A., de Souza R. S., Krone-Martins A., Castro-Ginard A., Ishida E. E. O., Povich M. S., Hillenbrand L. A., COIN Collaboration 2021,
+ApJS , 254, 33 Laycock et al. (2010) Laycock S., Tang S., Grindlay J., Los E., Simcoe R., Mink D., 2010, AJ , 140, 1062 Lomb (1976) Lomb N. R., 1976, Ap&SS , 39, 447 Lucas et al. (2024) Lucas P. W.,
+et al., 2024, MNRAS , 528, 1789 Luo et al. (2015) Luo A. L., et al., 2015, Research in Astronomy and Astrophysics , 15, 1095 Mainzer et al. (2011) Mainzer A., et al., 2011, ApJ , 731, 53 Mamajek et
+al. (2012) Mamajek E. E., Quillen A. C., Pecaut M. J., Moolekamp F., Scott E. L., Kenworthy M. A., Collier Cameron A., Parley N. R., 2012, AJ , 143, 72 Marconi et al. (2015) Marconi M., et al., 2015,
+ApJ , 808, 50 Marshall et al. (2006) Marshall D. J., Robin A. C., Reylé C., Schultheis M., Picaud S., 2006, A&A , 453, 635 Marshall et al. (2023) Marshall J. P., et al., 2023, ApJ , 954, 140 Marton et
+al. (2016) Marton G., Tóth L. V., Paladini R., Kun M., Zahorecz S., McGehee P., Kiss C., 2016, MNRAS , 458, 3479 McCollum & Laine (2025) McCollum B., Laine S., 2025, The Astronomer’s Telegram, 17220,
+1 Merloni et al. (2024) Merloni A., et al., 2024, A&A , 682, A34 Miller et al. (2023) Miller A. M., et al., 2023, The Astronomer’s Telegram, 16328, 1 Minniti et al. (2010) Minniti D., et al., 2010,
+New A , 15, 433 Nair & Denisenko (2024) Nair V. R. B., Denisenko D., 2024, The Astronomer’s Telegram, 16919, 1 Ochsenbein et al. (2000) Ochsenbein F., Bauer P., Marcout J., 2000, A&AS , 143, 23 Petz &
+Kochanek (2025) Petz S., Kochanek C. S., 2025, MNRAS , 539, 1065 Petz et al. (2025) Petz S., Kochanek C. S., Stanek K. Z., Shappee B. J., Dong S., Prieto J. L., Thompson T. A., 2025, arXiv e-prints ,
+p. arXiv:2507.07174 Pojmański (2001) Pojmański G., 2001, in Paczynski B., Chen W.-P., Lemme C., eds, Astronomical Society of the Pacific Conference Series Vol. 246, IAU Colloq. 183: Small Telescope
+Astronomy on Global Scales. p. 53 Poon et al. (2021) Poon M., Zanazzi J. J., Zhu W., 2021, MNRAS , 503, 1599 Pramono et al. (2024) Pramono T. H., Kenworthy M. A., van Boekel R., 2024, A&A , 688, L11
+Qiao et al. (2024) Qiao P., Xu T., Wang F., Mei Y., Deng H., Tan L., Liu C., 2024, ApJS , 272, 1 Rivinius et al. (2006) Rivinius T., Štefl S., Baade D., 2006, A&A , 459, 137 Rizzo Smith et al. (2021a)
+Rizzo Smith M., et al., 2021a, The Astronomer’s Telegram, 14803, 1 Rizzo Smith et al. (2021b) Rizzo Smith M., et al., 2021b, The Astronomer’s Telegram, 14879, 1 Rowan et al. (2021) Rowan D. M., et
+al., 2021, Research Notes of the American Astronomical Society , 5, 147 Rowan et al. (2023) Rowan D. M., et al., 2023, MNRAS , 520, 2386 Rowan et al. (2025) Rowan D. M., et al., 2025, The Open Journal
+of Astrophysics , 8, 18 Scargle (1982) Scargle J. D., 1982, ApJ , 263, 835 Shappee et al. (2014) Shappee B. J., et al., 2014, ApJ , 788, 48 Simon et al. (2018) Simon J. D., Shappee B. J., Pojmański
+G., Montet B. T., Kochanek C. S., van Saders J., Holoien T. W. S., Henden A. A., 2018, ApJ , 853, 77 Stefanik et al. (2010) Stefanik R. P., Torres G., Lovegrove J., Pera V. E., Latham D. W., Zajac J.,
+Mazeh T., 2010, AJ , 139, 1254 Steinmetz et al. (2020) Steinmetz M., et al., 2020, AJ , 160, 82 Tambovtseva et al. (2016) Tambovtseva L. V., Grinin V. P., Weigelt G., 2016, A&A , 590, A97 Tambovtseva
+et al. (2017) Tambovtseva L. V., Grinin V. P., Weigelt G., Schertl D., Hofmann K. H., Caratti o Garatti A., Garcia Lopez R., 2017, in Miroshnichenko A., Zharikov S., Korčáková D., Wolf M., eds,
+Astronomical Society of the Pacific Conference Series Vol. 508, The B[e] Phenomenon: Forty Years of Studies. p. 67 Tang et al. (2013) Tang S., Sasselov D., Grindlay J., Los E., Servillat M., 2013,
+PASP , 125, 793 Torres et al. (2010) Torres G., Andersen J., Giménez A., 2010, A&A Rev. , 18, 67 Vioque et al. (2020) Vioque M., Oudmaijer R. D., Schreiner M., Mendigutía I., Baines D., Mowlavi N.,
+Pérez-Martínez R., 2020, A&A , 638, A21 Waters & Marlborough (1992) Waters L. B. F. M., Marlborough J. M., 1992, A&A, 253, L25 Watson et al. (2006) Watson C. L., Henden A. A., Price A., 2006, Society
+for Astronomical Sciences Annual Symposium, 25, 47 Way et al. (2019) Way Z., et al., 2019, The Astronomer’s Telegram, 13346, 1 Way et al. (2021) Way Z., et al., 2021, The Astronomer’s Telegram, 14436,
+1 Winn et al. (2006) Winn J. N., Hamilton C. M., Herbst W. J., Hoffman J. L., Holman M. J., Johnson J. A., Kuchner M. J., 2006, ApJ , 644, 510 Wright et al. (2010) Wright E. L., et al., 2010, The
+Astronomical Journal , 140, 1868 Zakamska et al. (2025) Zakamska N. L., et al., 2025, arXiv e-prints , p. arXiv:2507.05367 Experimental support, please view the build logs for errors. Generated by L A
+T E xml . Instructions for reporting errors We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that
+will help us improve conversion and rendering, choose any of the methods listed below: Click the "Report Issue" ( ) button, located in the page header. Tip: You can select the relevant text first, to
+include it in your report. Our team has already identified the following issues . We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us
+improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all. Have a free
+development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion , and welcome developer contributions . We gratefully acknowledge
+support from our major funders , member institutions , , and all contributors. About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab)

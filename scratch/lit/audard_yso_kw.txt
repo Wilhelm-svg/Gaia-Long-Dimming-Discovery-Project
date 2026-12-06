@@ -1,0 +1,25 @@
+1: Back to Abstract Download PDF Contents Reading mode Colour theme Abstract 1 Introduction 2 Input data 2.1 Sample selection 2.2 Input time series 3 Pipeline 3.1 Periodicity and asymmetry analysis 3.1.1
+30: asymmetry, timescale, amplitude, and morphological class. The second one uses the $G$ and $G_{\rm RP}$ time series to determine the evolution in the $G$ and $G-G_{\rm RP}$ plane, providing a sub-
+33: The morphological classes based on periodicity and asymmetry indices exhibit a variety of behaviours, with quasi-periodic sources dominating ( $26.1\%$ , while several other classes (from dippers to
+34: bursters) range from $11.1-19.4\%$ , with small contributions from aperiod dippers ( $8.4\%$ ), strictly periodic sources ( $2.1\%$ ), or eclipsing binaries ( $0.6\%$ ). Categories based on colour-
+52: et al. 1999 ; Bouvier et al. 2013 ) can produce periodic or aperiodic extinction events, commonly referred to as dippers, and changes in the disk geometry can modify the optical and infrared light
+54: phenomenologically using their periodicity, asymmetry, amplitude, and characteristic timescale ( Cody et al., 2014 ) . Coordinated optical and infrared observations of NGC 2264 demonstrated that
+55: dippers, bursters, stochastic variables, quasi-periodic sources, and rotationally modulated stars occupy different regions of this parameter space; however, the correspondence between a light-curve
+68: and asymmetry of the variability and to derive characteristic timescales and amplitudes. The second part used the $G$ and $G_{\rm RP}$ time series to study the trajectory of each source in the $G$
+89: series served as the direct input for the periodicity and asymmetry analysis described in Sect. 3.1 . The slope analysis (Sect. 3.2 ) requires simultaneous $G$ , $G_{\rm RP}$ , and $G-G_{\rm RP}$
+97: asymmetry of the $G$ light curve using the $Q$ and $M$ variability indices (see below) introduced by Cody et al. (2014) , building on the adaptation for Gaia sparse time series developed in the DR3
+100: quality filters are then applied to define the final published sample (see Sect. 3.3 ). 3.1 Periodicity and asymmetry analysis The analysis presented here characterises the $G$ light curve of each
+104: definitions The established $Q$ / $M$ framework ( Cody et al., 2014 ) characterises a light curve along two axes. The asymmetry index $M$ ( asymmetry_index_g ) measures how the brightness extremes
+105: deviate from the median via $M=\frac{\langle m_{10\%}\rangle-m_{50\%}}{\sigma_{m}},$ (1) where $\langle m_{10\%}\rangle$ is the mean of the upper and lower deciles of the light curve, $m_{50\%}$ is
+149: variability classes. 1 1 1 Notes. Classification thresholds on the periodicity index $Q$ and asymmetry index $M$ as defined by Cody et al. (2014) . Class Name $Q$ range $M$ range P Strictly periodic
+150: $<0.11$ $|M|\leq 0.25$ EB Eclipsing binary $<0.11$ $M>0.25$ QPS Quasi-per. symmetric $0.11-0.61$ $|M|\leq 0.25$ QPD Quasi-per. dipper $0.11-0.61$ $M>0.25$ APD Aperiodic dipper $>0.61$ $M>0.25$ B
+154: summarised in Table 1 , with the assigned class stored as periodicity_asymmetry_class_g . An eighth class was added when the timescale was longer than 250 days (see above). 3.2 Magnitude-slope
+166: corresponds to the 99.97th percentile of the $\chi^{2}(2)$ distribution, retaining all but the most extreme outliers (see Sect. 15.18 of Audard et al. (2026) for an example of the outlier rejection
+229: morphological variability class. Figure 4 : Periodicity ( $Q$ ) vs asymmetry ( $M$ ) distribution density log scale) for the SOS YSOs. The contours are for the GLS (red) and for the SF origins
+251: few extremes up to several magnitudes mainly in bursters and aperiodic dippers. We recall that this amplitude is measured as the range (in absolute value) between the minimum and maximum magnitudes in
+263: at 0.4 d is the lower bound of the SF fitting range. Figure 7 : Amplitude vs periodicity (Q; top) and asymmetry (M; bottom) in a density log scale. Figure 7 shows the amplitudes versus the indices $Q$
+267: amplitudes, suggesting that bursters in our sample show amplitudes up to 1 mag, while dippers show amplitudes from about 0.3 mag up to 4 mag. This is consistent with the overall picture in Fischer et
+319: preferentially assigned to them. In particular, EB shares the periodicity requirement of P , but demands an asymmetry that noise does not produce and is correspondingly more reliable. Figure 9 :
+339: periodic behaviour, accretion still plays a significant role in the shape of time series. The CI label is dominated by aperiodic dippers, followed by quasi-periodic dippers, although the quasi-
+368: table vari_yso contains 218,341 YSO candidate sources. The pipeline follows two different analysis paths: the first is based on the periodicity-asymmetry analysis introduced by Cody et al. (2014) ,
+371: by quasi-periodic sources, and including classical YSO variability types such as dippers, bursts, and so on. Long-term variability ( $\tau>250$ d) was also identified. The second path involves the

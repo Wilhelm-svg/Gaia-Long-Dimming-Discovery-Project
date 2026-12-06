@@ -1,0 +1,49 @@
+
+Name                                    Length LastWriteTime      
+----                                    ------ -------------      
+ztf_423817344029845632.png               44313 2026/12/06 12:13:45
+ebrv_flagged.parquet                     20141 2026/12/06 11:52:18
+mm_train_joint_candidates.md              6034 2026/12/06 11:47:40
+mm_train_joint_candidates.csv            35954 2026/12/06 11:47:40
+mm_pool_joint_candidates.md               6023 2026/12/06 11:46:02
+mm_pool_joint_candidates.csv             35960 2026/12/06 11:46:02
+mm_pool_astro_high_candidates.md          6179 2026/12/06 11:40:42
+mm_pool_astro_high_candidates.csv        36151 2026/12/06 11:40:42
+dimming_review_pool_candidates_lc.csv    34399 2026/12/06 11:38:13
+bright_n40_s12_candidates_lc.csv         43156 2026/12/06 11:38:11
+mm_pool_rv_low_candidates.md              6123 2026/12/06 11:35:16
+mm_pool_rv_low_candidates.csv            35116 2026/12/06 11:35:16
+mm_pool_rv_high_candidates.md             5895 2026/12/06 11:31:19
+mm_pool_rv_high_candidates.csv           35257 2026/12/06 11:31:19
+mm_train_rv_low_candidates.md             6124 2026/12/06 11:24:30
+mm_train_rv_low_candidates.csv           35116 2026/12/06 11:24:30
+mm_bright_n40_s1_mm_report.json           1281 2026/12/06 11:22:43
+mm_bright_n40_s1_mm_scored.parquet    28781991 2026/12/06 11:22:43
+mm_pool_joint.parquet                    73899 2026/12/06 11:22:43
+mm_pool_astro_high.parquet             1489254 2026/12/06 11:22:43
+mm_pool_rv_high.parquet                 770722 2026/12/06 11:22:43
+mm_pool_rv_low.parquet                   83759 2026/12/06 11:22:43
+mm_bright_n20_s2_mm_scored.parquet    15162980 2026/12/06 11:22:43
+dimming_review_pool_candidates.md         9747 2026/12/06 11:19:52
+dimming_review_pool_candidates.csv       30409 2026/12/06 11:19:52
+bright_n40_s12_candidates.csv            40363 2026/12/06 11:19:39
+bright_n40_s12_candidates.md              9222 2026/12/06 11:19:39
+mm_train_joint.parquet                   73899 2026/12/06 11:05:47
+mm_train_rv_low.parquet                  83759 2026/12/06 11:05:47
+bright_n40_s1_scored2_report.json          418 2026/12/06 10:55:39
+bright_n40_s1_scored2.parquet         24632053 2026/12/06 10:55:39
+mm_bright_n1_s7_mm_report.json             715 2026/12/06 10:54:51
+mm_bright_n1_s7_mm_scored.parquet       124171 2026/12/06 10:54:51
+competition.csv                           1937 2026/12/06 10:30:51
+recovery_test.csv                         2817 2026/12/06 10:18:06
+dimming_stars_s1_candidates.csv           4963 2026/12/06 08:52:10
+dimming_stars_s1_candidates.md            2097 2026/12/06 08:52:10
+bright_n40_s1_report.json                 1675 2026/12/06 08:28:49
+bright_n40_s1_scored.parquet          23187526 2026/12/06 08:28:49
+partial_bright_candidates.csv             8218 2026/12/06 00:50:18
+partial_bright_candidates.md              1716 2026/12/06 00:50:18
+partial_bright_report.json                1387 2026/12/06 00:44:05
+partial_bright_scored.parquet          2128983 2026/12/06 00:44:05
+
+
+

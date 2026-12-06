@@ -1,0 +1,8 @@
+ti:"large-amplitude variables" AND abs:Gaia
+ti:"Gaia Data Release 3" AND ti:"young stellar"
+au:Tzanidakis
+ti:"Can Gaia help us find dippers"
+abs:Gaia AND abs:"R Coronae Borealis" AND abs:"Gaia DR3" AND abs:candidates
+abs:"Gaia" AND abs:"eclipsing disc" OR abs:"disk-eclipsing"
+abs:"Gaia21bcv"
+abs:"long-period eclipsing" AND abs:"disk" AND abs:Gaia

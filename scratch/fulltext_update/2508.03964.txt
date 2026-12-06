@@ -1,0 +1,2667 @@
+  
+ 
+ 
+ A Systematic Search for Main-Sequence Dipper Stars Using the Zwicky Transient Facility 
+ 
+ 
+ 
+   
+ 
+ 
+  // Restore the saved color scheme preference, or
+  // enact the browser preference if "automatic", 
+  // without expecting DOM load to have completed.
+  //
+  // Also restore any saved readingmode and ToC display preferences.
+  function initializeReadingPreferences() {
+    let saved_theme = localStorage.getItem("ar5iv_theme") || "automatic";
+    if (saved_theme === "automatic") {
+      if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        saved_theme = "dark";
+      }
+    }
+    if (saved_theme == "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      document.documentElement.setAttribute("data-theme", "light");
+    }
+
+    const tocDisplay = localStorage.getItem('arxiv_html_paper_toc_display');
+    if (tocDisplay) {
+      document.documentElement.setAttribute("data-toc-display", tocDisplay);
+    }
+    const readingMode = localStorage.getItem('arxiv_html_paper_reading_mode');
+    if (readingMode) {
+      document.documentElement.setAttribute("data-reading-mode", readingMode);
+    }
+  }
+  // Run as soon as JS starts, to minimize repainting
+  initializeReadingPreferences();
+ 
+ 
+ 
+ 
+ 
+ 
+  
+  
+  /* Reading mode hides the chrome and the empty .arxiv-html-header marker: the pinned JS reads
+     the marker's display to know which way to toggle. The marker draws no box. */
+  .arxiv-html-header { display: contents; }
+  html[data-reading-mode="enabled"] :is(.arxiv-html-site-chrome, .arxiv-html-header, .ds-site-footer) { display: none; }
+  /* The paper controls' icons are blocks, so they sit centred (the pinned JS shows the theme
+     icon by making its span a block). */
+  .arxiv-html-site-chrome .ds-site-header-tools svg { display: block; width: 18px; height: 18px; flex-shrink: 0; fill: currentColor; }
+  /* ar5iv dims every image in dark mode and puts it on a white wash, for paper figures;
+     arXiv's own render as they are (the logo on the bar, the funder logos on their white
+     chips). Important: ar5iv's dark rules are unlayered, as specific as
+     :root:not([data-theme]) img:not(.ltx_no_dark_filter). */
+  :is(.ds-site-header, .ds-site-footer) img { filter: none !important; }
+  .ds-site-header img { background-color: transparent !important; }
+
+  /* Wide (the theme's 1280px): the theme lays the body out as a grid whose full-width top rows
+     were the band's and its sticky reader bar's. The band takes the first and scrolls away; the
+     header, the paper's bar (no site navigation, the paper's controls), takes the second and
+     stays in view, the one sticky bar, with the anchor clearance that requires (DESIGN-POLICIES).
+     The controls show their names. */
+  @media (min-width: 1280px) {
+    html { scroll-padding-top: 80px; }
+    .arxiv-html-site-chrome { display: contents; }
+    .arxiv-html-site-chrome > #ds-announcement { grid-area: announce; }
+    .arxiv-html-site-chrome > .ds-site-header { grid-area: header; position: sticky; top: 0; z-index: 3; }
+    .arxiv-html-site-chrome .tool-icon { display: none; }
+  }
+  /* Narrow: the header scrolls away, and the controls show icons (names kept for screen
+     readers; Why HTML? goes). The theme's contents panel is fixed below where its old sticky
+     bar was, and hidden only once the reader has closed it, so until then it is an invisible box
+     over the header and the paper: it shows only while open, under the chrome, in its place in
+     the page. The paper's footer (build logs, reporting instructions) keeps the text's side
+     inset; the theme gives it none, so it met the screen edges. */
+  @media (max-width: 1279px) {
+    .arxiv-html-site-chrome .tool-wide { display: none; }
+    .arxiv-html-site-chrome .tool-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    html:not([data-toc-display="block"]) .ltx_page_navbar { display: none; }
+    .ltx_page_navbar { position: absolute; top: auto; }
+    .arxiv-html-footer { padding-inline: 1rem; }
+  }
+  
+ 
+ Skip to main content 
+ 
+   
+     
+       Report GitHub Issue 
+       × 
+     
+
+     
+       Title: 
+       
+
+       Content selection saved. Describe the issue below: 
+
+       Description: 
+        
+     
+
+     
+       Submit without GitHub 
+       Submit in GitHub 
+     
+   
+  
+  
+  
+  
+ 
+    
+   
+     
+   
+   
+     
+         
+     
+   
+      Why HTML? 
+     
+          Report Issue 
+          
+           Back to Abstract 
+     
+     
+          Download PDF 
+          
+           Contents 
+     
+     
+          Reading mode 
+     
+     
+                         Colour theme 
+       
+  
+  
+ 
+ 
+   Abstract   
+    I  Introduction   
+    II  Photometric Data  
+ 
+    II.1  ZTF Ubercalibrated   
+  
+    III  Methods  
+ 
+    III.1  Gaia FGK Dwarf Selection   
+    III.2  Finding Dips   
+    III.3  Dipper Scoring Metric   
+    III.4  Addressing ZTF Systematics   
+    III.5  Injection-Recovery Simulations   
+    III.6  Discovery Process   
+  
+    IV  Properties  
+ 
+    IV.1  Timescales and Depths   
+    IV.2  Light Curve Shapes   
+    IV.3  Light Color Evolution Properties   
+    IV.4  Demographics   
+    IV.5  Periodicity   
+    IV.6  Infrared Properties   
+    IV.7  Auxiliary Surveys   
+  
+    V  Discussion  
+ 
+    V.1  Classification Scenarios  
+ 
+    V.1.1  Eclipsing Binaries   
+    V.1.2  Cataclysmic Variables   
+    V.1.3  Starspots   
+    V.1.4  Intervening ISM   
+    V.1.5  Young Stellar Objects   
+    V.1.6  Circumstellar Material   
+    V.1.7  Disk Occultation   
+  
+  
+    VI  Conclusion   
+    VII  Acknowledgments   
+   References   
+  
+ 
+ 
+ 
+   
+    License: CC BY 4.0
+   
+   
+arXiv:2508.03964v1 [astro-ph.SR] 05 Aug 2025 
+  
+ 
+ A Systematic Search for Main-Sequence Dipper Stars Using the Zwicky Transient Facility 
+    Astropy   [ 6 ,  7 ,  8 ] ,  IPython   [ 115 ] ,  Matplotlib   [ 73 ] ,  NumPy   [ 67 ] ,  SciPy   [ 163 ]    
+ 
+  
+ Anastasios Tzanidakis
+ 
+               
+    
+  Thanks:  Corresponding author: A. Tzanidakis,  atzanida@uw.edu 
+ 
+  Affiliation:  Department of Astronomy and the DiRAC Institute, University of Washington, 3910 15th Avenue NE, Seattle, WA 98195, USA
+    
+     
+ James R. A. Davenport
+   
+  Affiliation:  Department of Astronomy and the DiRAC Institute, University of Washington, 3910 15th Avenue NE, Seattle, WA 98195, USA
+    
+      
+ Neven Caplar
+ 
+               
+    
+  Affiliation:  Department of Astronomy and the DiRAC Institute, University of Washington, 3910 15th Avenue NE, Seattle, WA 98195, USA
+    
+      
+ Eric C. Bellm
+ 
+               
+    
+  Affiliation:  Department of Astronomy and the DiRAC Institute, University of Washington, 3910 15th Avenue NE, Seattle, WA 98195, USA
+    
+      
+ Wilson Beebe
+ 
+               
+    
+  Affiliation:  Department of Astronomy and the DiRAC Institute, University of Washington, 3910 15th Avenue NE, Seattle, WA 98195, USA
+    
+      
+ Doug Branton
+ 
+               
+    
+  Affiliation:  Department of Astronomy and the DiRAC Institute, University of Washington, 3910 15th Avenue NE, Seattle, WA 98195, USA
+    
+      
+ Sandro Campos
+ 
+               
+    
+  Affiliation:  McWilliams Center for Cosmology and Astrophysics, Department of Physics, Carnegie Mellon University, Pittsburgh, PA 15213, USA
+    
+      
+ Andrew J. Connolly
+ 
+               
+    
+  Affiliation:  Department of Astronomy and the DiRAC Institute, University of Washington, 3910 15th Avenue NE, Seattle, WA 98195, USA
+ 
+  Affiliation:  eScience Institute, University of Washington, Seattle, WA 98195, USA
+    
+      
+ Melissa DeLucchi
+ 
+               
+    
+  Affiliation:  McWilliams Center for Cosmology and Astrophysics, Department of Physics, Carnegie Mellon University, Pittsburgh, PA 15213, USA
+    
+      
+ Konstantin Malanchev
+ 
+               
+    
+  Affiliation:  McWilliams Center for Cosmology and Astrophysics, Department of Physics, Carnegie Mellon University, Pittsburgh, PA 15213, USA
+    
+      
+ Sean McGuire
+ 
+               
+    
+  Affiliation:  McWilliams Center for Cosmology and Astrophysics, Department of Physics, Carnegie Mellon University, Pittsburgh, PA 15213, USA
+     
+
+  Abstract 
+    
+ Main-sequence dipper stars, characterized by irregular and often aperiodic luminosity dimming events, offer a unique opportunity to explore the variability of circumstellar material and its potential links to planet formation, debris disks, and broadly star-planet interactions. The advent of all-sky time-domain surveys has enabled the rapid discovery of these unique systems. We present the results of a large systematic search for main-sequence dipper stars, conducted across a sample of 63 million FGK main-sequence stars using data from Gaia eDR3 and the Zwicky Transient Facility (ZTF) survey. Using a novel light curve scoring algorithm and a scalable workflow tailored for analyzing millions of light curves, we have identified 81 new dipper star candidates. Our sample reveals a diverse phenomenology of light curve dimming shapes, such as skewed and symmetric dimmings with timescales spanning days to years, some of which closely resemble exaggerated versions of KIC 8462852. Our sample reveals no clear periodicity patterns sensitive to ZTF in many of these dippers and no infrared excess or irregular variability. Using archival data collated for this study, we thoroughly investigate several classification scenarios and hypothesize that the mechanisms of such dimming events are either driven by circumstellar clumps or occultations by stellar/sub-stellar companions with disks. Our study marks a significant step forward in understanding main-sequence dipper stars. 
+  
+ 
+ 
+ Keywords:  Circumstellar dust (236), Main sequence stars (1000), Young stellar objects (1834), Sky surveys (1464)
+ 
+  
+ 
+  I  Introduction 
+
+ 
+ The era of synoptic time-domain surveys has revolutionized the taxonomy of variable stars. Among these variables is an emerging new class of main-sequence stars, dubbed as “main-sequence dippers” that can exhibit non-periodic variations in their luminosity and whose origin is still largely debated in the community. The most well-known system is KIC 8462852 (hereafter “Boyajian’s star”)  [ 20 ] , a seemingly ordinary F3V dwarf star that underwent irregular photometric deep dimming events, including a long-term secular dimming  [ 107 ]  during the primary Kepler survey  [ 16 ] . The four main observed features to be interpreted of the Boyajian star system are the aperiodic dimming events during the Kepler mission, the transit shape of the dimming events, a secular dimming on the timescale of years to centuries  [ 139 ,  107 ] , and the lack of infrared excess indicating the presence of warm dust  [ 97 ] .   Kiefer et al. [84]   showed that two dimming events in the Boyajian star system showed similarities, occurring 928.25 days apart, suggesting a potential repeated transit of a large ring system or a string of exocomets. Despite extensive follow-up studies, pinpointing any periodicity in the dimming events remains unconfirmed  [ 21 ] , but follow-up multiband photometry shows the dimming events show the reddening of non-grey extinction of sub-micron dust. The interpretation of the observable dimming events and lack of infrared excess continues to spark debate in the literature, with possible explanations including transiting exocomets  [ 20 ] , comet swarms  [ 93 ,  14 ] , large ringed planets with Trojan asteroid swarms  [ 10 ] , the consumption of a planet  [ 105 ] , the tidal disruption of orphan exomoons  [ 100 ] , or the presence of a potential technosignature of a transiting megastructure  [ 174 ] . A comprehensive review of these competing theories, including an analysis of their advantages and disadvantages, is provided by   Wright &amp; Sigurdsson [175]   and references therein. 
+ 
+ 
+ More recently, ASASSN-21qj  [ 127 ] , a G dwarf, underwent a dramatic dimming event that was later attributed to either the collision of two planetesimals producing a debris field  [ 79 ]  or the breakup of exocometary bodies  [ 98 ] . Unlike the Boyajian star, ASASSN-21qj exhibited an optical dimming event while the infrared data from the  Wide-field Infrared Survey Explorer  (WISE;   Wright et al. [172] ,  Wright et al. [173]  ) showed a brightening that lagged behind the optical dimming. The infrared excess observed was constrained to originate between 2 and 16 AU from the star, suggesting that the debris was warm enough (   ∼  \sim   1000 Kelvin) to emit significant infrared radiation that is hypothesized to be involved in the collision of two Earth-size planets  [ 79 ] . Findings from   Marshall et al. [98]   suggest the occulting material consists of submicron-sized dust grains at much smaller semimajor axes of    ∼  \sim   0.2 AU, with a minimum total circumstellar dust mass of 10  -6  M  ⊕  , alluding to a different origin and timescale for the dust production. No additional large amplitude dimming events have been reported from this system to date. Although both ASASSN-21qj and the Boyajian star exhibit aperiodic and complex dimming events, ASASSN-21qj shows an infrared excess from warm dust, indicating more recent and possibly close-in material. In contrast, no infrared excess has been detected around the Boyajian star, suggesting that the dust production mechanisms differ in timescale, mass, orbital geometry, and other parameters. 
+ 
+ 
+ Another class of poorly understood variable stars exhibiting similar dimming behavior involves rare occultations by large and or opaque disks, typically associated with both young and evolved stars.   Mamajek et al. [96]   suggests that a survey of young (   ∼  \sim   10 Myr) post-accretion pre-main sequence (PMS) stars should yield a handful of deep eclipses caused by circumplanetary disks and disks surrounding low-mass companion stars, due to the high frequency of binary systems in young clusters, many of which can likely host circumplanetary or circumsecondary disks (e.g.,   Prato &amp; Weinberger [120]  ).   Mamajek et al. [96]   presented one such candidate, 1SWASP J140747.93-394542.6 (hereafter J1407) which was a nearby young (   ∼  \sim   16Myr) weak-lined T Tauri star that underwent a series of complex eclipses that lasted for two months and is believed to be caused by an unseen secondary companion, J1407b, with a giant ring system with gaps with an unconfirmed orbital period  [ 81 ,  80 ] . In contrast, PDS 110 a    ∼  \sim   10 Myr star with large infrared excess in the Ori OB1a association was found to be eclipsed by a low-mass (   &lt;  &lt;   70 M      Jup   {}_{\text{Jup}}   ) companion, PDS 110b, on an    ∼  \sim    800-day orbital period, with a circum-secondary disk around a low-mass planet or brown dwarf of diameter    ∼  \sim   0.3 AU  [ 112 ] . The shared characteristics of J1407b and PDS 110b are both located in regions of ongoing star formation, suggesting stellar youth. In more extreme cases involving more evolved primary stars, systems such as    ϵ  \epsilon    Aurigae and other analog systems  [ 51 ,  178 ,  119 ,  156 ,  135 ,  131 ,  86 ]  are believed to result from occultations by large opaque disks on extremely long orbital periods. The dipper phenomenon is more common among Young Stellar Objects (YSO) that have been found to exhibit periodic, quasiperiodic, or aperiodic dimming events from timescales of hours to years  [ 47 ,  31 ] , attributed to line-of-sight effects of magnetospheric accretion disk columns and dust around PMS stars  [ 15 ] . Large-scale monitoring campaigns, such as the CSI-2265 project, have shown that over 20   %  \%    of disk-bearing stars exhibit discrete fading events proposed to be circumstellar obscurations or changes in the inner disk. Similar detection rates of YSO dipper stars have been reported among young stellar associations in high-precision photometric missions, Kepler/K2 and the Transiting Exoplanet Survey Satellite  [ 126 ] ,  [ 24 ,  69 ] . 
+ 
+ 
+ Resolving the main-sequence dipper phenomenon requires careful systematic investigations into analog systems and shared properties. Previous limited sample studies have been deficient in key aspects such as samples of main-sequence stars, thorough completeness measures in search techniques, and a comprehensive understanding of systematic effects and contamination.  [ 90 ]  reported an absence of Boyajian star analogs among 315,000 stars in the Kepler/K2 fields, despite the large presence of known systematics that must be carefully removed  [ 5 ] . The largest search to date was done by  [ 142 ]  who conducted a blind search for Boyajian star analogs using the Northern Sky Variable Survey (NSVS;   Woźniak et al. [171]  ) and the All Sky Automated Survey for Supernovae (ASAS-SN;   Kochanek et al. [87]  ) looking through 2.3 million stars. From 200 initial candidates, they identified 21 dipper stars across the main-sequence and red giant branch, with varying dimming timescales classified as ”rapid” and ”slow”. The largest challenge in interpreting the  [ 142 ]  results lies in determining whether these identified main-sequence dippers are true analogs to the Boyajian star. Several critical factors remain unaddressed, including: searches for infrared excess measurements that would indicate warm circumstellar material, detailed characterization of dip durations and amplitudes comparable to Boyajian’s star, rigorous vetting of photometric data for systematic effects, and analysis of any underlying periodic signals that might distinguish these events from the complex aperiodic dimming characteristic of Boyajian’s star. Without comprehensive assessments, the classification of the candidates reported as true Boyajian’s star analogs remains uncertain. Other variables such as R Coronae Borealis Stars  [ 77 ] , massive stars with mass-loss events  [ 106 ] , and planetary debris around white dwarfs (e.g.,  [ 159 ] ), can also exhibit stochastic dimming events. Thus, careful attention is needed to systematically select regions in the color-magnitude diagram to conduct careful searches and understand the underlying selected stellar population. While uncertainties remain about NSVS sample completeness, contamination, and other possible camera systematic artifacts, their work demonstrated that such dimming phenomena are rare, with a similar occurrence rate of    ∼  \sim   1 in a million  [ 142 ]  for main-sequence solar-like stars. As investigated on a case-by-case basis, searching the origins of such dimming phenomena around main-sequence stars is still a big challenge, and requires extensive multi-wavelength observational campaigns to place meaningful interpretations on what drives their variability. The increasing discovery rate of stochastic dimming events seen among main-sequence stars calls to action for a systematic search to possibly shed more insight into the underlying mechanisms. 
+ 
+ 
+ In this study, we present a systematic search for main-sequence dipper stars using multiwavelength photometric surveys. Our analysis is based on a carefully selected sample of high-cadence light curves from the Zwicky Transient Facility, combined with infrared archival data to characterize the long-term variability of these systems. We investigate the underlying physical mechanisms driving the observed dimming events and assess their potential classifications. This paper is organized as follows. In Section   II  , we describe the data acquisition process, including the selection criteria and crossmatching with auxiliary surveys. Section   III   outlines our dipper search pipeline, detailing the methods used for event identification, classification, and the mitigation of systematics. Next, in Section   IV  , we analyze the properties of our identified dipper candidates, such as timescales, depths, color properties, and other auxiliary infrared/H   α  \alpha    data. Section   V   provides a discussion of the potential classification scenarios, including eclipsing binaries, young stellar objects, cataclysmic variables, and occultations by circumstellar material, including disks. Finally, in Section   VI  , we summarize our findings and discuss future directions of our study. 
+ 
+ 
+ 
+  II  Photometric Data 
+
+ 
+  II.1  ZTF Ubercalibrated 
+
+ 
+ The Zwicky Transient Facility (ZTF) is a wide-field time-domain survey utilizing the 48-inch Schmidt telescope at Palomar Observatory. It covers the northern sky in g, r, and i bands with a 47 square-degree field of view, achieving median 5   σ  \sigma    limiting magnitudes of g   ∼  \sim   20.8, r   ∼  \sim   20.6, and i   ∼  \sim   19.9 mag in 30-second exposures  [ 40 ,  62 ,  12 ,  101 ] . For our dipper detection pipeline, we use the ZTF Ubercalibration (Zubercal) DR16 photometry that spans observations from March 2018 to March 2023. Zubercal is a new set of photometry based on a detailed recalibration of the ZTF PSF photometry that achieves 1   %  \%    or better photometric accuracy. The current ZTF PSF calibration is based on the comparison of each quadrant image with a set of calibration stars selected from Pan-STARRS1 (PS1;   Chambers et al. [26]  ). However, certain limitations arise, such as the crowding, available PS1 calibration stars, and Galactic reddening at the line of sight, which will overall reduce the accuracy of the estimated zero points and thus the photometric accuracy. The Zubercal pipeline also corrects for varying spatial, chromatic, and temporal structures in the photometry that are inherent due to the CCD inhomogeneities  [ 43 ] . Zubercal works to our advantage for performing such large photometric searches since it achieves significantly higher accuracy photometry compared to the reported nominal ZTF PSF photometry  [ 43 ] . In addition, Zubercal comes with more photometry from the ZTF CCD edges since it does not require a ZTF reference frame and compensates for areas with little to no reference frames. Due to the high accuracy, removal of temporal systematics, and additional detections, Zubercal is a well-suited data product to help us achieve a systematic search for dipper main-sequence stars. All dipper candidates investigated in this work are compared against the standardized NASA/IPAC Infrared Science Archive  1    1 
+               1 
+              
+              
+              
+             https://irsa.ipac.caltech.edu     ZTF photometry and ZTF science images  [ 74 ]  to ensure that no other unwanted systematics are present. 
+ 
+ 
+ 
+ 
+  III  Methods 
+
+ 
+  III.1  Gaia FGK Dwarf Selection 
+
+ 
+ The selection of FGK dwarfs represents optimal targets for detecting main-sequence dipping events due to their relatively stable photometric behavior compared to more active variable stellar populations. Using early Kepler data,   Ciardi et al. [29]   demonstrated that G dwarfs exhibit the lower photometric scatter, with a dispersion floor near 0.04 mmag, while F and K dwarfs show somewhat higher variability, typically a few mmag on the timescale of weeks due to rotational modulation, magnetic activity, and stellar pulsation. On longer timescales of years, studies of magnetic activity cycles of FGK dwarfs have found typical variability amplitudes of 10-30 mmag with an average timescale of 6-8 years  [ 151 ] . 
+ 
+ 
+ In this work, we utilize  StarHorse 2022   [ 3 ] , a Bayesian isochrone-fitting framework developed to derive robust stellar astrophysical parameters, including distances and extinction values. Using a Bayesian statistical framework,  StarHorse 2022  combines observational data with prior information about Galactic metallicity, geometry, and interstellar extinction.  StarHorse 2022  delivers a catalog of 362 million stars from Gaia EDR3  [ 53 ] , cross-matched with photometric surveys like PS1, SkyMapper  [ 111 ] , Two Micron All Sky Survey (2MASS;   Skrutskie et al. [145]  ), and WISE. The derived stellar parameters of  StarHorse 2022  are validated through comparisons with other similar works such as   Bailer-Jones et al. [9]  ,   Andrae et al. [4]  ,   Queiroz et al. [123]  , as well as through open cluster data, astroseismic measurements, and spectroscopic observations. Findings suggest systematic errors are smaller than the nominal uncertainties for the majority of objects, making it a well-suited catalog to select most of our FGK main-sequence stars. 
+ 
+ 
+ First, we selected all  StarHorse 2022  sources with declination above -30 degrees to match the footprint of the ZTF survey. Next, we select  StarHorse 2022  sources with log(   g  g   ) between 4 and 5, and T      eff   {}_{\text{eff}}    between 4000 Kelvin and 7220 Kelvin  [ 114 ] . In addition, we impose an astrometric criterion to be  fidelity     &gt;  &gt;   0.9 from  StarHorse 2022  to ensure that our sample excludes sources with unreliable astrometric solutions (see Figure 15   Rybizki et al. [134]  ). We apply this cut to significantly reduce the contamination from objects whose positions in the color-magnitude diagram are compromised due to poor Gaia astrometric measurements and thus increase the reliability of our FGK stellar selection. The query yielded    ∼  \sim   106 million stars. Next, we crossmatched these stars to the Pan-STARRS1 survey, assuming a 1-arcsecond nearest neighbor crossmatch that resulted in    ∼  \sim   70 million stars. To further ensure we have selected a strict sample of stars on the stellar locus, we have selected sources that only fell within 2   σ  \sigma    of the PS1 color-color stellar locus in the     (   g  −  r   )   (g-r)    and     (   r  −  i   )   (r-i)   , as any outliers in the PS1 stellar locus were likely due to unwanted systematics. Our selected stellar locus was visually compared to the stellar locus of   Covey et al. [35]  , and found strong agreement, although we raise the possibility of a few contaminating M-dwarfs at the redder (g-r)   ∼  \sim   1.2 colors  [ 37 ] . In   Appendix B  , we present our stellar locus selection compared to the work of   Covey et al. [35]  . The final resulting catalog contains 63 million candidate FGK main-sequence stars that are to be used for this analysis. In Figure   1  , we present the color-magnitude diagram of our final selected sample of FGK main-sequence stars. 
+ 
+  
+  Figure 1:  Gaia DR3 color-magnitude diagram (in gray) for the nearby Gaia DR3 sample  [ 55 ]  shaded by the number of stars per bin. Overplotted in the orange contours is the color-magnitude diagram selection of the FGK main-sequence stars using  StarHorse 2022   [ 3 ]  used for this study. 
+ 
+ 
+ 
+  III.2  Finding Dips 
+
+ 
+ Here we describe how we conduct our systematic search for main-sequence dipper stars. First, we match our selected FGK dwarfs object catalog (see Section   III.1  ) to the Zubercal photometric catalog to access the photometry for each source. We reject all sources with fewer than 50 detections in each ZTF     g  ​  r   gr    photometric filter. Crossmatching is conducted using the Large Survey Database  2    2 
+               2 
+              
+              
+              
+             lsdb.io     ( LSDB )  [ 25 ]  framework that enables rapid crossmatch on large astronomical catalogs leveraging Hierarchical Adaptive Tiling Scheme (HATS) data format for survey structure  3    3 
+               3 
+              
+              
+              
+             hats.readthedocs.io    . To scale our computations of all Zubercal light curves, we utilize the  Nested Pandas   4    4 
+               4 
+              
+              
+              
+             https://nested-pandas.readthedocs.io/     package for large-scale time-series computations. We used  Dask   5    5 
+               5 
+              
+              
+              
+             https://docs.dask.org/     to implement a CPU-bound parallelization of the computing tasks using 25 cores. 
+ 
+ 
+ For each star, we compute the biweight magnitude deviation of their ZTF     g  ​  r   gr    light curves defined as: 
+ 
+
+  
+  
+       δ  i   =     m  i   −  R      σ   m  i   2   +   S  2       ,   \delta_{i}=\frac{m_{i}-R}{\sqrt{\sigma_{m_{i}}^{2}+S^{2}}},    
+  
+  (1)    
+ 
+ where R and S are the robust biweight location and standard deviation of each light curve, respectively, using the  astropy  implementation. Since we are looking for large amplitude deviations in our time series data, the selection of the biweight is intentional, as it is more robust against outliers than traditional measures such as the mean and standard deviation, which can be strongly influenced by outliers. 
+ 
+ 
+ Next, using the magnitude deviation of the ZTF r-band light curves, we search for peaks above a threshold     δ  &gt;  3   \delta&gt;3   
+using the SciPy  find_peaks  utility, which finds local minima by comparing neighboring values of a given array  [ 162 ] . To avoid the detection of redundant peaks in our running deviation metric, we enforce a minimum separation of 50 ZTF detections, which corresponds to a time interval of approximately 100-150 days, assuming a typical ZTF cadence of 2-3 days. This criterion is designed to reduce false positives from unnecessary detections of structured dips with multiple minima within the    ∼  \sim   150 day interval. In a few cases, our criterion may result in sources being flagged to contain simply one dip as compared to more; however, it should not affect the identification of at least one dip. The peak-finding algorithm returns the times at each identified peak. To eliminate spurious dips from systematic effects, we enforce that a corresponding dip must also be present in the g-band data within two days of the r-band magnitude deviation peak. To identify significant dips, we compare the deviation at the median time of the r-band dip with the corresponding g-band detections within the defined dipper window, and calculate the z-score statistic between the two deviation estimates measured for the g and r light curves. A dip is considered significant if the z-score exceeds     1  ​  σ   1\sigma   . While we acknowledge that this threshold is relatively low, through trial and error, we found that it best minimizes bias against events with moderate color dependence. Finally, each identified peak in the ZTF-r band is fitted using a Gaussian function with mean (   μ  \mu   ) and standard deviation (   σ  \sigma   ). 
+ 
+ 
+ 
+  III.3  Dipper Scoring Metric 
+
+ 
+ Various dipper score metrics have been carried out throughout the literature to identify dips in time-series data. For example,   Cody et al. [31]   introduced the flux asymmetry score that measures the asymmetry in flux fractions of a given light curve. Asymmetry flux-related metrics have been used successfully to identify YSO variability, some of which have stochastic variability, such as the signal this study wishes to address. Other more sophisticated machine learning techniques have been utilized before to find anomalous ZTF light curves using a series of machine learning outlier techniques  [ 95 ]  that have been successful in the past in identifying anomalous light curves. Such workflows have previously benefited from the computationally cheap time-series metrics capable of identifying interesting light curves. We found that previous methods do not take into account the frequency of dips, duration, and the number of available data points at the signal of interest. Such parameters are key in deriving a robust metric that will allow the identification of good candidate main-sequence dipper stars in sparse and noisy light curves such as ZTF. In this work, our aimed scope is not necessarily to discover “anomalous” light curves but instead to build a metric that quantifies the number of dips that occur in each light curve as a function of amplitude, duration, and available data (i.e., data quality) over the full light curve history. We introduce a novel light curve dipper score metric as: 
+ 
+
+  
+  
+      𝒮  =    1   l  ​  n  ​    (   N  +  1   )   N     ​    ∑   n  =  i   N    (     δ  i   2   ×   Φ  i   ×   N    d  ​  e  ​  t   ,  i    ×   1   χ  i  2     )      ,   \mathcal{S}=\frac{1}{ln(N+1)^{N}}\sum_{n=i}^{N}\bigg(\frac{\delta_{i}}{2}\times\Phi_{i}\times N_{det,i}\times\frac{1}{\chi_{i}^{2}}\bigg),    
+  
+  (2)    
+ 
+ where we define the number of dips (N), the deviation at the peak of the dip (    δ  i   \delta_{i}   ) as defined in eqn (1), the full-width half-maximum (FWHM) at each peak (    Φ  i   \Phi_{i}   ), number of r-band detections within the dip window (N  det  ), and the measured chi-square statistic of our Gaussian fit (    χ  2   \chi^{2}   ). We define the dip edges (i.e., window) by locating the nearest points before and after the dip center where the light curve magnitude first returns to within half a standard deviation below the mean magnitude. We note this metric is for the entire ZTF light curve. Our heuristic scoring metric is designed to capture the full dipper history of a given light curve and rewards light curves with an overall small number of dips conditioned on the quality of the data (i.e., number of data available, and duration of the event). Our light curve scoring metric has a complicated selection function, in nature, due to the noisy ZTF light curves. It is possible that a deep-short dipper can be scored similarly with a shallow-long dip, depending on the amplitude, duration, and number of available points in the duration of the dip. Since we also impose a chi-square penalty on the Gaussian fit, systems that are asymmetric will generally have slightly smaller scores compared to those with symmetric light curves. Throughout the analysis, we discovered events with very small     χ  2   \chi^{2}    fits are likely bogus outliers with only one detection that has good agreement with a Gaussian; we penalized these events by implementing criteria that reduce or negate their score contribution when they exhibit narrow profiles (FWHM    &lt;  &lt;    1.5 days), minimal deviation from the mean magnitude, or suspiciously perfect model fits. To test our light curve score metric in Section    III.5  , we perform an injection-recovery analysis to understand the limitations and biases of our scoring system. 
+ 
+ 
+ 
+  III.4  Addressing ZTF Systematics 
+
+ 
+ ZTF photometry exhibits notable and known systematic effects, particularly near the CCD edges, where vignetting and other edge-related issues degrade the photometric accuracy across the  gri  filters, for example, see   Malanchev et al. [95]  . Additionally, columns with known defects or objects near saturated sources may cause spurious variability and can result in the misidentification of dipper-like candidate stars. Current bulk data releases of ZTF light curves, including Zubercal, do not provide PSF catalog-level information for individual detections nor any spatial constraints relative to the CCD edges. The absence of key parameters in the ZTF bulk release light curves, to assess the quality of the PSF of each source, including its position on the CCD, complicates the application of a straightforward spatial-photometric cut. In the ZTF Science Data System Advisories and Cautionary Notes  6    6 
+               6 
+              
+              
+              
+             ZTF Science Data System (ZSDS) Advisories and Cautionary Notes    , for instance, the PSF chi, and sharp parameters can be used to remove further spurious photometry, however, they are only available via the time-costly IRSA light curve GUI service query and not the bulk data release. In Figure   2  , we display the ZTF-r band light curve of two commonly identified systematic effects via the light curves and ZTF Science images before and after we apply PSF-level queries from IRSA. We note that similar effects take place in the g-band filter with similar durations. Based on their light curves alone, such spurious detections that cause “dips” at first inspection can look convincing; however, stricter PSF requirements and inspection of the images provide more important context to reject such spurious events. 
+ 
+  
+  Figure 2:  Examples of the two most common types of spurious dips in the ZTF r-band photometry: (top) OID 744211200016789 and (bottom) OID 736206200012619. The first column highlights the prominent dip-like directions with letters A-C, using only the catflags=0 condition. The central column shows the corresponding ZTF science image of each dip detection, where image artifacts are visible. The right column shows the light curve using constraint detections based on catalog-level PSF photometry, which is only available through IRSA. 
+ 
+ 
+ We investigated the distribution of dip times with the highest amplitude dip that occurred in each r-band light curve shown in Figure   3  . Figure   3   reveals, there are several nights throughout the survey where large overdensities (on the order of 10 4  stars) of dips occur within the same night, and have a seasonal pattern. We suspect that this issue specifically arises during the warmest ambient temperature months at the Palomar Observatory, or can generally be attributed to bad weather conditions that cause spurious dips. In the final scoring distribution seen in Figure   4  , we removed all dips that were within    ±  \pm   0.5 days from the identified overdensity (   &gt;  &gt;   10 4 ) of stars that we have deemed likely bogus. 
+ 
+   
+  Figure 3:  Modified Julian Date time of the highest magnitude deviations for each light curve, binned by a 1-day cadence. The systematics presented are temporary and spatially correlated. 
+ 
+ 
+ To assess and mitigate the impact of false dipper signals, we analyzed a subsample of 1,000 potential dipper candidates, uniformly sampled from the raw score distribution without filtering for spurious dips. For each candidate, we retrieved IRSA-level photometry and applied more stringent PSF cuts, following the guidelines outlined in the ZTF Science Data System Advisories and Cautionary Notes (see right panel of Figure   2  ). After reprocessing the light curves through our scoring pipeline, we found that    ∼  \sim   90   %  \%    of the sample failed to meet the scoring threshold, as spurious dimming events were effectively removed. The remaining light curves, however, exhibited subtle systematic effects not captured by our PSF cuts, requiring visual inspection to confirm their validity. We conclude that without more specific PSF-level parameters for each detection, we are currently unable to eliminate spurious signals without manual inspection of the science images. While this limitation does not preclude the discovery of our main-sequence dipper stars, we caution that the initial light curve scoring distribution includes a high contamination rate alongside bona fide events. 
+ 
+   
+  Figure 4:  Histogram of the light curve dipper scores after removing bulk systematic errors from the sample. The orange line represents the total score distribution with minimal quality cuts, requiring each dip to have at least one detection at its minimum. The colored histograms, distinguished by the number of significant dips, apply more stringent criteria such that each dip has at least three detections during the dimming phase. 
+ 
+ 
+ 
+  III.5  Injection-Recovery Simulations 
+
+ 
+ To evaluate the efficiency of our light curve scoring pipeline, we conducted a basic injection-recovery test using simulated dipper events with the characteristics of the ZTF light curves. We selected a uniform sample of 10,000 stars across the sky footprint and magnitude range from the original 63 million sources that did not meet the initial     δ  &gt;  3   \delta&gt;3    criterion to select an unbiased control set for our injection-recovery analysis, and avoiding sources that may exhibit significant photometric dips. We modeled each dipper-like event using a skew-normal distribution characterized by parameters for the mean (   μ  \mu   ), standard deviation (   σ  \sigma   ), skewness (   α  \alpha   ), and offset term (C 0 ). To introduce variability and mimic observational noise, we perturbed the model as follows: 
+ 
+
+  
+  
+       f  ⁡   (  μ  ,  σ  ,  α  ,   C  0   )    +   𝒩  ⁡   (  0  ,   σ   m  ​  a  ​  g    )    +   𝒩  ⁡   (  0  ,   σ   σ   m  ​  a  ​  g     )     ,   f(\mu,\sigma,\alpha,C_{0})+\mathcal{N}(0,\sigma_{mag})+\mathcal{N}(0,\sigma_{\sigma_{mag}}),    
+  
+  (3)    
+ 
+ where     σ  mag   \sigma_{\text{mag}}    represents the standard deviation of the light curve, and     σ   σ  mag    \sigma_{\sigma_{\text{mag}}}    is the standard deviation of the magnitude errors. To account for the dependency of magnitude errors on brightness, we estimated a 5th-order polynomial to approximate the average uncertainty as a function of magnitude for all 10,000 of our initial ZTF light curves. The modeled dimming event was then added to the observed data to produce the final simulated light curve. For simplicity, we assumed the dimming event amplitude to be identical in the  gr  bands. 
+ 
+ 
+ We acknowledge that our simple skew-normal injection model does not physically simulate the underlying mechanisms driving the optical dimming events. This reflects the broader challenge that, to date, no study has conducted (i) a systematic search or (ii) a comprehensive characterization of light curve dimming profile shapes, which are likely influenced by complex and competing processes. For example, Boyajian’s star and ASASSN-21qj have exhibited complex dimming profiles that deviate significantly from symmetric Gaussian shapes, while other dipper stars such as HD 166191  [ 149 ]  show Gaussian-like symmetric dimming events in their optical light curves. Other optical dimming events have been characterized by the sum of multiple superimposed Gaussians with an underlying Poissonian component  [ 138 ] . Given the diversity in optical light curve phenomenology, the true functional form of the dimming profile remains uncertain. Thus, we recognize that the skew-normal distribution represented in our injection-recovery modeling is only an approximation for these events. 
+ 
+ 
+ To evaluate our pipeline’s performance, we simulated a grid of 100,000 amplitudes and durations to generate synthetic light curves by randomly sampling from the initial 10,000-star dataset. The mean time of the dimming event was randomly sampled from the time axis of the ZTF-r band light curve. For each synthetic light curve, we also drew a skewness parameter value randomly between -0.5 to 0.5 to simulate both symmetric and asymmetric dimming. Each light curve was injected with a single simulated dip. We processed these simulated light curves through our scoring pipeline and assessed the fraction of events that met our scoring criteria. Candidates were considered “detected” if they had     log  10   \log_{10}   (score)   &gt;  &gt;   3 and at least three detections during the dimming phase. To match observations, we translate each injected light curve by computing its fractional transit depth and timescale in Figure   5   and estimate a grid of the detection efficiency. Demonstrated in Figure   5  , we found that our scoring pipeline is most sensitive (   ∼  \sim   100   %  \%    completeness) for events over 50 days with fractional transit depths above 40   %  \%   . For shorter timescales around 10 days or less, we found that our detection efficiency varies between 20-60   %  \%   . 
+ 
+  
+  Figure 5:  Simulated dipper star amplitude versus duration of the dimming event for our injection-recovery simulations. The color scale represents the median detection efficiency fraction, defined as the ratio of successfully detected events that pass our minimum light curve score criteria to the total number of simulated events per bin. The detection efficiency decreases for shallower and longer-duration dips, reflecting the limitations of our selection criteria and survey cadence. 
+ 
+ 
+ Besides the detection efficiency, we also investigated the score distribution of our synthetic dipper light curves and other key summary statistics. For example, from the above example, we found the score distribution to be tightly marginalized between 8   &gt;  &gt;   log  10  (score)   &gt;  &gt;   3, which all contained a minimum of three detections in the dimming phase in the ZTF-r band light curve. The marginalized bounds of the light curve score ultimately reflect the cadence and noise properties of the ZTF light curves. In addition, we computed other auxiliary time-series statistics, such as the skewness, Von Neumann Ratio  [ 164 ,  165 ]  that measures the correlated variance and variance of each light curve that can inform our quality cuts based on the real ZTF light curves. 
+ 
+ 
+ 
+  III.6  Discovery Process 
+
+ 
+ As discussed in the previous section, our first pass at removing ZTF systematics is presented in the light curve log  10  (score) distribution presented in the orange histogram of Figure   4  . Based on our findings from the injection-recovery testing, we restrict our sample to consider potential candidates as those with log  10  (score)   &gt;  &gt;   3, must contain at least three detections within the identified dip, and have a skewness value above 0.6. With these first cuts, our sample is cut down to 57,729 candidates to investigate (23,185 one dip, 25,153 two dips, 9,391 three dips). We expect that these candidates remain dominated by false dips due to systematics (Section   III.4  ). Taking our estimated contamination rate of    ∼  \sim   90   %  \%    would yield approximately 5,773 stars to investigate as true candidates that deserve more attention. We noticed that in our 57,729 candidate sample, there was still correlated temporal and positional structure across the sky, likely reflected by the untreated systematic effects present in the light curves. To further remove any systematic errors that are temporally and positionally correlated, we computed a spherical sky distance between each pairwise star  7    7 
+               7 
+              
+              
+              
+            We define the distance as 
+ 
+
+  
+  
+     𝔻  =    r     2   +  r      ′    2    −  2  r  r     ′   (  sin  δ  sin  δ     ′   cos  (  α  −  α     ′   )  +  cos  δ  cos  δ     ′   )     \mathbb{D}=\sqrt{r^{2}+r^{\prime 2}-2rr^{\prime}\left(\sin\delta\sin\delta^{\prime}\cos(\alpha-\alpha^{\prime})+\cos\delta\cos\delta^{\prime}\right)}    
+    
+ , where  r  and  r’  are the dip times of each source, multiplied by the speed of light (i.e.,     r  =    c  0   ⋅   t   d  ​  i  ​  p      r=c_{0}\cdot t_{dip}   ), resulting in a sky distance that accounts for the temporal distance between each dip. The terms     α  ,   α  ′    \alpha,\alpha^{\prime}    and     δ  ,   δ  ′    \delta,\delta^{\prime}    refer to the sky coordinates of each pair of sources.    in our sample. We used the closest pairwise distance in this distribution as a threshold, removing sources that were unusually close in this 3D space that we believe are temporally and spatially correlated. 
+ 
+ 
+ The remaining 21,607 candidates were visually inspected to check for dipper signals and any unwanted systematic errors. Each source was inspected with the SNAD Viewer tool  [ 94 ]  to investigate each candidate. The SNAD Viewer provides interactive access to ZTF light curves, science images, and complementary data from other surveys. We visually inspected the dimming events in both ZTF  gr  science images found throughout our search and flagged sources that appeared as bona fide candidates. We repeated this process for events with up to three identified dips. Out of the    ∼  \sim   20,000 candidates, we have identified 81 promising candidates that we deem as main-sequence dippers. 
+ 
+ 
+ We are aware of the shortcomings of this approach in combining both quality cuts and visual inspection, which may yield inconsistencies and biases toward certain variability signals. It is beyond the scope of this study to understand the complex selection function at play since we are dominated by systematic effects, as has been found in other studies  [ 95 ] . For example,   Malanchev et al. [95]   showed a simple rule to potentially identify systematics in the ZTF light curves by noticing that they generally have higher reduced     χ  2   \chi^{2}    and low period amplitudes. Future studies should consider prior treatment of the ZTF light curves to identify common light curve trends per ZTF field via techniques such as Cotrending Basis Vectors  [ 116 ] . 
+ 
+ 
+ 
+ 
+  IV  Properties 
+
+ 
+ For the analysis of our 81 newly identified main-sequence dipper stars, we downloaded the most recent ZTF gr-band  8    8 
+             8 
+            
+            
+            
+          We exclude the ZTF i-band data since none of our dips contained any i-band detections.    ZTF 22 photometry directly from IRSA. To remove any spurious photometry, we applied the standard photometric quality criteria (i.e.     chi  &gt;  4   \texttt{chi}&gt;4   ,     |  sharp   |  &lt;  0.25    \lvert\texttt{sharp}\lvert&lt;0.25   , and     catflags  =  0   \texttt{catflags}=0   ) recommended by the ZSDS as discussed in detail in Section   III.4  . We provide Table   2   that contains the associated coordinates, magnitudes, distance, time of dip, and number of dips in the ZTF light curves. 
+ 
+ 
+  IV.1  Timescales and Depths 
+
+   
+  Figure 6:  Fractional transit depth versus dimming timescale for main-sequence dipper stars. The fractional transit depth is defined as one minus the minimum normalized flux. Black points represent data from this work, and error bars indicate the range of dimming durations and depths for sources with multiple dimming events. The dashed lines indicate the timescale of days, months, and years. For comparison, data from analogous dipper-like phenomena reported in the literature are included: VVV-WIT-07  [ 135 ] , ASASSN-21qj  [ 79 ,  98 ] , J1407  [ 96 ] , HD 166191  [ 149 ] , KIC 11084727  [ 124 ] , EPIC 204376071  [ 125 ] , EPIC 204278916  [ 138 ] , and KIC 8462852  [ 20 ] . 
+ 
+ 
+ The photometric behavior of our main-sequence dipper sample exhibits diverse light curve morphologies that provide important clues into the underlying occulting mechanisms. Through systematic analysis of the ZTF light curves, we identify several distinct categories of dimming events characterized by their temporal evolution, amplitude, and shape symmetry. Complex and irregular stellar dimming events have been observed across various systems, including VVV-WIT-07  [ 135 ] , ASASSN-21qj  [ 79 ,  98 ] , J1407  [ 96 ] , EPIC 204278916  [ 138 ] , and KIC 8462852  [ 20 ] . These events have revealed diverse occulting phenomena, including giant ring systems  [ 80 ] , tidally disrupted circumstellar disks  [ 130 ] , dust clumps in YSO accretion disks  [ 19 ,  15 ] , and planetesimal interactions  [ 64 ] . Our search yielded a total of 81 dipper candidates, which we categorized based on the frequency of observed dipping events: 62 candidates (76.5   %  \%   ) exhibited a single dip, 11 candidates (13.6   %  \%   ) showed two distinct dips, and 8 candidates (9.9   %  \%   ) displayed three dipping events during the photometric baseline conducted for this study. Table   1   summarizes the number of light curves classified as symmetric, asymmetric, and erratic, determined through visual inspection of their ZTF light curves. In this work, we present ZTF  gr -band normalized flux light curves from our newly identified main-sequence dipper stars presented in the   Appendix A  , Figures   24  –  28  . The normalized flux is computed as f=10  m-M/-2.5   where M is the estimated biweight mean of the baseline quiescent light curve. 
+ 
+ 
+ 
+ 
+  Morphology Type  
+  Count  
+  Fraction   
+ 
+ Symmetric 
+ 20 
+ 0.25  
+ 
+ Asymmetric 
+ 35 
+ 0.43  
+ 
+ Erratic 
+ 26 
+ 0.32  
+ 
+  Table 1:  Light curve morphology classification based on visual inspection. 
+ 
+ 
+ Our analysis reveals two distinct populations: systems exhibiting single isolated high-amplitude dimming events and those showing multiple dimming episodes. Figure   6   presents the normalized fractional depth versus event timescale for our sample, with fractional depth defined  9    9 
+               9 
+              
+              
+              
+            Normalized fractional depth is defined relative to the baseline flux level normalized to 1.    at the baseline quiescence of the star. Event durations were determined through visual inspection, marking the start and end time on the epochs of the onset of the ingress and egress of each dip. This deliberate choice was due to ZTF’s relatively sparse sampling and the irregular morphology of the dimming events. For context, we include previously reported dipper-like phenomena from the literature. Our light curve timescales span from 3-2000 days, with an average of 100-day duration, with typical fractional depths of    ∼  \sim   35   %  \%   . A small subset (   ∼  \sim   6%) exhibits more extreme characteristics, with fraction depths exceeding 60% with an average duration of 120 days, suggesting these events are intrinsically rare compared to the low-amplitude-long-duration events. Notably, three of these sources, ZTF18aaypgug  [ 41 ] , ZTF18acebnyy, and ZTF18aboksfn exhibit transit-like features, with fractional transit depths exceeding 90%. Our findings support the bimodality in event timescales previously suggested by  [ 142 ] , with distinct populations of fast and slow dimming events. The sample displays diverse morphologies, including symmetric, asymmetric, and erratic dimming profiles, as demonstrated more carefully in a selected subset of ZTF light curves shown in Figure   7  . 
+ 
+   
+  Figure 7:  Example trimmed light curves of four identified main-sequence dipper candidates, focused on the identified dips. Each panel represents a different dipper star, showing distinct dimming events with varying depths, durations, and structures. The dips exhibit a range of morphologies and timescales. 
+ 
+   
+  Figure 8:  (Top) Normalized Kepler light curve of the Boyajian star (D1500 Dip 9) over a    ±  \pm   10-day interval. (Bottom) Normalized ZTF-    g  ​  r   gr    light curve of ZTF18acqbwiz for comparison, shown over a    ±  \pm   500-day interval. We note the striking resemblance in light curve morphology, though the dip in ZTF18acqbwiz is significantly deeper and longer in duration. Each light curve is shown with its original time baseline to maintain the observed temporal structure. 
+ 
+ 
+ Our sample exhibits clear selection effects favoring week-to-month timescale events, primarily driven by two factors: our light curve scoring criteria and ZTF’s optimal sensitivity window, which is better suited for detecting longer-duration events compared to those approaching the sampling cadence. Nevertheless, the observed distribution of timescales and depths reveals a population of dimming stars spanning broad ranges in both parameters. Notably, extreme dimming events with depths    &gt;  &gt;   80   %  \%    are rare, comprising only 3.7   %  \%    of our main-sequence dipper sample. The absence of distinct clustering in the timescale-depth parameter space (Figure   6  ) suggests these phenomena occur across a wide temporal range. We found at least 5 candidates that are close to the timescales and depths seen in one of the Boyajian star dips (Dip 8 D1500), and a surprising resemblance in light curve morphology, however, with substantially higher amplitude and duration, for example, shown in Figure   8  . The apparent absence of events with depths    &lt;  &lt;   10   %  \%    reflects ZTF’s noise floor, particularly at timescales below 3 days, which are constrained by the survey’s average two-night cadence. 
+ 
+ 
+ 
+  IV.2  Light Curve Shapes 
+
+ 
+ Understanding the light curve shape of the dimming events could help constrain the physical structure and motion of the obscuring material. For instance, asymmetric dimming profiles like those seen example candidate, Figure   7  , could be attributed to extended dust tails, warped disks, and circumstellar material on non-circular orbits. We therefore assess the degree of symmetry in each light curve dip to identify potential patterns in our newly discovered main-sequence dipper stars. For each main-sequence dipper light curve dimming event, we measure the light curve dipper symmetry score defined as follows: 
+ 
+
+  
+  
+       ℐ   i  ,  j    =     ∑   n  =  i   j    (    R  m   −   f  n    )    ⋅     t   n  +  1    −   t   n  −  1     2     ,   \mathcal{I}_{i,j}=\sum_{n=i}^{j}(R_{m}-f_{n})\cdot\frac{t_{n+1}-t_{n-1}}{2},    
+  
+  (4)    
+ 
+ where     t  n   t_{n}    is the time and     f  n   f_{n}    the normalized flux at which observation    n  n    was taken, and R  m   is the robust biweight mean of the normalized flux ZTF-r light curve, which we assume to be the quiescent baseline of the light curve. To measure the symmetry score of a dip, we compare the integrals from a point in the center of the dip at index    c  c    to the start and end of the dip window at indices    s  s    and    e  e   , respectively. We calculate the asymmetry score as: 
+ 
+
+  
+  
+      Symmetry Score  =     ℐ   s  ,  c    −   ℐ   c  ,  e        σ   ℐ   s  ,  c    2   +   σ   ℐ   c  ,  e    2       ,   \text{Symmetry Score}=\frac{\mathcal{I}_{s,c}-\mathcal{I}_{c,e}}{\sqrt{\sigma_{\mathcal{I}_{s,c}}^{2}+\sigma_{\mathcal{I}_{c,e}}^{2}}}\ ,    
+  
+  (5)    
+ 
+ where we combine the normalized flux of each  gr  light curve, linearly interpolate them, and estimate the asymmetry score as defined from above. In Figure   9  , we present the light curve dipper symmetry scores against the identified dipper timescales. Events close to zero are generally considered to be symmetric dimming events, while those with positive or negative values will have skewed dimming profiles, such as longer ingress or longer egress, respectively. We find no strong correlation between the light curve symmetry score and dip timescale. However, the overall distribution of symmetry scores (top panel of Figure    9  ) shows a modest negative skew of     −  0.3   -0.3   , with a median of     −  0.7   -0.7   , suggesting a small preference for dips with shorter ingress and longer ingress timescales. Since ZTF’s irregular cadence can lead to poor sampling, we assess whether this asymmetry could arise purely from sampling effects. Using the simulated light curves in Section    III.5  , we simulated 1,000 dipper light curves with symmetric dimming (i.e., skewness parameter     a  =  0   a=0   ) with varying amplitude and time of dip, while keeping the duration constant. Following the same light curve symmetry score calculation, we ran a Monte Carlo simulation sampling our synthetic symmetric dimming and sampling them without replacement, and recorded the number of events with negative values. We find that the number of negative symmetry scores in the real data lies       ∼   3  ​  σ    \sim 3\sigma    above the expected mean from our simulations, indicating that the observed negative skewness is moderately unlikely to result from sampling noise. Our tests indicate a statistically significant excess of dips with faster ingress and longer egress, perhaps consistent with the scenario where trailing structures, such as dust clumps with extended trails, can cause leading edge occultations, as we will further explore in Section    V.1.6  . 
+ 
+   
+  Figure 9:  (Bottom) Dipper timescale versus light curve dipper symmetry score. The symmetry score quantifies the temporal structure of each dimming event, where values near zero represent symmetry dimming events. Positive values indicate longer ingress phases, while negative values denote longer egress phases. (Top) Normalized density histogram of light curve dipper symmetry score. Solid colored lines are simulated distributions of dipper light curves with symmetric dimmings (blue;     a  =  0   a=0   ), positive skew (orange;     a  &gt;  0   a&gt;0   ), and negative skew (red;     a  &lt;  0   a&lt;0   ). 
+ 
+ 
+ 
+  IV.3  Light Color Evolution Properties 
+
+ 
+ Beyond the amplitude, temporal, and shape variations alone, the temporal color behavior of our main-sequence dippers provides additional constraints on the nature of the obscuring material. Here, we analyze the ZTF- gr  color evolution of our sample to determine whether significant chromatic changes accompany any dips, and if those changes support reddening scenarios or point to alternative scenarios. 
+ 
+ 
+ We analyze the ZTF  gr  color properties of dippers through multiple approaches. First, we examine the color difference between quiescent baseline and dimming events for all the observed dips in their ZTF light curves. Figure   10   shows the distribution of ZTF     (   g  −  r   )   (g-r)    color differences between the stellar baseline (measured as the median magnitude outside the dimming events) and during dimming episodes (computed as the mean magnitude during the dip defined in Section   III.3  ). The median color difference is -0.01 mag, with a 2.3 standard deviation that extends to both redder (   &lt;  &lt;   0) and bluer (   &gt;  &gt;   0) color changes. We found     77  %   77\%    and     23  %   23\%    of the dips were below and above zero, respectively, suggesting that most dimming exhibited moderate levels of reddening compared to their quiescent baseline. Interestingly, we discovered a significant negative correlation between color change and dip amplitude, with higher amplitude events generally exhibiting redder colors, which likely reflects the extinction effects from the occulting material. 
+ 
+   
+  Figure 10:  (Bottom) Histogram of the ZTF     (   g  −  r   )   (g-r)    colors for the identified main-sequence dippers. The color excess, defined as       (   g  −  r   )   0   −    (   g  −  r   )   d    (g-r)_{0}-(g-r)_{d}   , represents the deviation from the mean of the quiescent phase of each light curve, where      (   g  −  r   )   d   (g-r)_{d}    is the median color near the centroid of the dimming event. The black dashed line marks the median of the distribution. (Top) A box plot of the color excess is shown at the top of the histogram, illustrating the interquartile range. 
+ 
+   
+  Figure 11:  Example of ZTF19aawfjbq ZTF color-magnitude slope. The dashed red line represents the best-fit line. 
+ 
+ 
+ Next, to investigate the color magnitude diagram (CMD) across our entire observation period, we implemented a modified 3-day running median on the combined light curves. Standard running median methods were found to underestimate the true color behavior. To estimate as closely as possible the true color properties of our light curves, we developed an adaptive binning approach where the maximum magnitude within each 3-day window was selected when the light curve showed excursions exceeding 0.3 mag from the baseline. Following the methods outlined in   Poppenhaeger et al. [118]  , for each source, we constructed CMD and quantified their slopes using Orthogonal Distance Regression via  scipy.odr , which employs a Levenberg–Marquardt algorithm that accounts for uncertainties in both axes. The slope angles, defined as the inverse tangent of the linear regression coefficients, were compared against typical interstellar medium (ISM) reddening laws  [ 49 ,  50 ] . We show a typical fit to the CMD in Figure   11  . To ensure our results were not an artifact of the temporal binning, we repeated the analysis with bin widths of 0.5, 1, and 3 days, obtaining consistent results across all trials. Our analysis reveals that the majority of sources exhibit shallower slopes than those predicted by high-R   V  V    ISM extinction curves, where roughly 10% of our sources are within the margin of typical RSM reddening slopes. The median slope angle in our sample is 54.7 degrees, substantially lower than typical ISM slope angles between 74.1 and 79.2 degrees for R   v  {v}    values of 3.1 and 5, respectively  [ 70 ] . The distribution of CMD slopes is presented in Figure   12  . The observed slope angles suggest that if extinction is responsible for the dimming, the occulting material likely has small R  v   values (   &lt;  &lt;   2), indicating grain sizes smaller than or comparable to the observed wavelength (      ∼   0.4  ​  μ    \sim 0.4\mu   m), though based on CMD slopes, our results seem to indicate that are shallower than other anticipated effects such as hot spots, cool spots, accretion or scattering   Poppenhaeger et al. [118]  . We interpret the skewed     (   g  −  r   )   (g-r)    slope angle away from ISM reddening slopes as potential evidence for localized and non-symmetric obscuration events with different geometry or grain properties than typical ISM values.
+We detect a moderate but statistically significant correlation (Pearson-R = 0.46,     p  &lt;     p&lt;   0.0001) between event timescale and color-magnitude slope, as shown in Figure   13  . The global color properties and temporal correlation could indicate an intrinsic relationship between event duration and the dimming properties, though we note that longer-duration events inherently provide a better sampling of color evolution, potentially introducing a measuring bias. 
+ 
+   
+  Figure 12:  Histogram of the fitted ZTF     (   g  −  r   )   (g-r)    slope angle in degrees, including their standard errors and median slope angle errors. We denote in the gray region, where typical ISM reddening slope values occur between     3  &lt;   R  ​  v   &lt;  5   3&lt;Rv&lt;5   . 
+ 
+   
+  Figure 13:  Correlation between event timescale and     (   g  −  r   )   (g-r)    color slope. The obtained data suggest that longer-timescale dimming events generally exhibit steeper     (   g  −  r   )   (g-r)    slopes compared to shorter-timescale events. The black line represents the best-fit line using a least-squares optimization. 
+ 
+ 
+ 
+  IV.4  Demographics 
+
+ 
+ The current work contains one of the largest samples of main-sequence dipper stars in a confined color-locus and marginalized stellar parameter phase space. At the moment, it remains unclear if all discovered systems in our sample are indeed driven by the same mechanism of variability (i.e., intrinsic or extrinsic). For simplicity, we will assume that broadly most of our discovered systems belong to the same class of variable stars, for example, systems with one versus multiple dips, or characteristic timescales. 
+ 
+  
+  Figure 14:  Color-magnitude diagram (blue) for the nearby Gaia DR3 sample  [ 55 ] , shaded by the number of stars per bin. The positions of our identified main-sequence dipper stars, corrected for extinction using estimates from   Anders et al. [3]  , are overplotted. The top panel shows the 50th percentile of the effective temperature posterior distribution for our main-sequence dipper stars obtained by the  StarHorse 2022  catalog. 
+ 
+   
+  Figure 15:  Histogram of the distances to our main-sequence dipper stars, as measured in three separate catalogs: Bailer-Jones  [ 9 ] , parallax  [ 55 ] , and  StarHorse 2022 . The dashed lines indicate the median distance for each distribution. 
+ 
+ 
+ First, we investigate the position of our discovered main-sequence dipper sample on the Gaia color-magnitude diagram. In Figure   14  , we display a sample of the Gaia color-magnitude diagram (background blue density) and overplot the positions of the main-sequence dippers using distances estimated by  StarHorse 2022  that have also been corrected for the inferred line-of-sight extinction in the Gaia-G band (    A  G   A_{G}   ). As expected, our sample lies along a tight locus near where we expect most FGK dwarfs to be found. On the top panel of Figure   14  , we show the 50  th   percentile effective temperature of the stellar parameter and notice a slight overdensity of events above    &gt;  &gt;   5,500 Kelvin. We went back to our initial sample and ran a Kolmogorov-Smirnov (KS) test on the two distributions to investigate if the overdensity in hotter stars was real. We found strong agreement with the two distributions, with p-value    &gt;  &gt;   0.05, thus not able to reject the null hypothesis and therefore conclude that our bias temperature likely comes from our sample selection criteria. The median distance is 1.2 kpc with an average uncertainty at      G   m  ​  a  ​  g    &lt;  18   G_{mag}&lt;18    around     30  %   30\%   , confirmed by the Bailer-Jones  [ 9 ] , Parallax  [ 55 ] , and  StarHorse 2022  measurements, shown in Figure   15  . 
+ 
+  
+  Figure 16:  Sky positions of the identified main-sequence dipper candidates (orange points) in Galactic coordinates. The background color map represents the number of Gaia DR3 sources per bin, highlighting the density of stars across the sky. 
+ 
+   
+  Figure 17:  Cumulative distribution function (CDF) of the absolute Galactic scale height for main-sequence dipper candidates, compared with low-alpha and high-alpha disk populations of single stars. The dashed and dotted lines represent the distributions for dipper candidates based on distance estimates from Bailer-Jones  [ 9 ]  and the Gaia DR3 parallax measurements, respectively. The solid orange and blue lines correspond to the low-alpha and high-alpha disk populations. 
+ 
+ 
+ The sky distribution of our main-sequence sample is biased toward the Galactic disk (see Figure   16  ), where the stellar density is the highest. The median proper motions reported by Gaia DR3     μ  α   \mu_{\alpha}   =-0.09 mas yr  -1  ,     μ  δ   \mu_{\delta}   =-3.0 mas yr  -1   with standard deviation 6.7, 5.8 for each vector, respectively. These values are well within the average velocity dispersion for field stars, although without the full 6D (i.e., missing radial velocity measurements), we cannot confidently rule out this scenario. 
+ 
+ 
+ Given the positions and distance of our main-sequence dippers, we investigated whether any are associated with young stellar associations or star-forming regions. First, we used the BANYAN    Σ  \Sigma    code  [ 52 ]  that estimates the Bayesian probability of members of young stellar associations within 150 pc of the Sun. We used the reported Gaia DR3 proper motion, parallax, and coordinates of each candidate to assess the BANYAN    Σ  \Sigma    probabilities. For each star in our sample, we found the probability of being a field star is       &gt;   99  %    &gt;99\%   . We note that the majority of our sources do not contain any radial velocity measurements  10    10 
+               10 
+              
+              
+              
+            As noted in   Gagné et al. [52]  , typically the missing quantities (i.e., radial velocity) are marginalized over using Bayesian inference, integrating across the full range of plausible radial velocities at the given position. This approach accounts for the uncertainty introduced by the missing data while still enabling robust membership probability estimates.    Next, we searched using a 1-arcsecond cone search in a homogeneous catalog of 1867 well-characterized stellar clusters using Gaia DR2 astrometry and photometry with cluster distances and ages  [ 23 ]  and identified two candidates with well-matched distances. ZTF18abbvemu, which is a member of the ASCC 114 open cluster  [ 83 ]  with an estimated age of 7 Myr  [ 46 ] , and ZTF18aboksfn, which is part of the RSG-5 cluster with an estimated age of    ∼  \sim   40 Myr  [ 17 ,  133 ] . We conducted another cone search centered on known star-forming regions and clusters listed in Table 1 of   Prisinzano et al. [121]   within    &lt;  &lt;   1.5 kpc, chosen to approximately match the radius that contains half of the identified members. While 10 of our sources are colocated in proximity to known SFRs, only one appears to be located at a distance consistent with the associated region. This source has been flagged as a potential YSO, ZTF19aayvizm, and may be associated with the Cygnus X star-forming complex, which has an estimated age up to    ∼  \sim   10 Myr. At least two other candidates have been identified to belong to open clusters, though with low probability, as discussed in   Appendix C   Table   4  . Future spectroscopic follow-up programs could fill in missing radial-velocity data to check more concretely for membership probabilities. Stellar age is a particularly interesting proxy for contextualizing the classification observed in stellar variability. For example, young stars can exhibit a spread in photometric morphology  [ 30 ]  across many timescales and amplitudes  [ 47 ] . The stellar age of our discovered systems has significant constraints on the progenitor material that must produce a large portion of the occulting material. Stars younger than 20 Myr, for example, may still have evidence of prominent bursts or dust occultation due to accretion and substructure of circumstellar material  [ 24 ] . We performed another KS test to compare our sample’s distribution with the low and high alpha disk populations of the Milky Way within 1 kpc using  Cogsworth   [ 166 ]  code. Our results show a strong agreement with the low-alpha disk, with a p-value of 0.59, suggesting that our sample is dominated by younger, low-alpha stars. In contrast, the high-alpha disk comparison yielded a lower p-value of 0.036, indicating a statistically significant deviation from this older stellar population. 
+ 
+ 
+ 
+  IV.5  Periodicity 
+
+ 
+ In this section, we discuss the potential implications of discovering periodic sources. To assess the presence of any periodic signal in our discovered systems using a Lomb-Scargle Periodogram (LSP)  [ 92 ,  136 ] . We used the  AstroML  LSP implementation  [ 160 ] . We run this implementation for the ZTF-r band light curves. To estimate the significance of each LSP iteration, we used a bootstrap simulation of 1,000 simulations by re-drawing from the original light curve with replacement, and computed the 1   %  \%    and 5   %  \%    significance level of each periodogram. For each computed periodogram, we investigated all peaks that were above the 1   %  \%    significance level as potential periodic signals in our data. To exclude possible systematic cadence effects from ZTF light curves, we removed any significant periods that were within a few hours of known alias frequencies and their harmonics close to the sidereal day and cadence of ZTF  [ 34 ] . For the remaining period candidates that were above the 1   %  \%    level and are not near known alias periods, we then took each light curve and phase-folded each at the period to investigate the overall scatter in the light curve. We identified at least one candidate (ZTF19adgqwvh; coordinates (ra, dec)=144.75644, -20.05037, seen in the second column of Figure   28  ) that appears to be strongly periodic close to an orbital period of 0.992 days, and we suspect it to be an eclipsing binary close to the ZTF average cadence. For a few candidates, we identified a    ∼  \sim   0.1 mag periodic modulation at approximately 29.6 days that could well be within the anticipated nominal stellar rotation of main-sequence stars (e.g.,   Nielsen et al. [109]  ), though we caution that this period is also very close to the lunar phase period. The majority of our candidates appeared to have no obvious periodic signals that coincide with the observed dips. For additional validation, we conducted a conesearch around a ZTF periodic catalog by   Chen et al. [28]  . We found 14 crossmatches from their catalog and visually inspected the phase-folded ZTF light curves at the reported periods by   Chen et al. [28]  . In our investigation, we identified one compelling source (ZTFJ213811.15+535115.4), which appears to have a low-duty cycle    ∼  \sim   0.1 mag variability at 2.57 day period and has been flagged as a BY Draconis-like variable. The remaining sources appeared to have no coherent structure in their phase-folded light curves. We also inspected the Renormalized Unit Weight Error (RUWE) from Gaia DR3 to infer the likelihood of a companion leading to astrometric excess noise. Generally, systems with an RUWE score of    ∼  \sim   1 are consistent with single stars, while thresholds above 1.4 can indicate the presence of a companion  [ 180 ,  13 ] . Out of the 81 candidates, we found 5 stars with RUWE above 1.4 (ZTF18absdnwk, ZTF18actxeox, ZTF18actxeox, Gaia DR3 380715251262643200, Gaia DR3 1084506523872363008) that could potentially host companions. Although   Fitton et al. [48]   has suggested that large RUWE scores can also be associated with young stars with circumstellar disks, these 5 systems do not seem to have any particular infrared excess in the 2MASS and WISE bandpasses. However, further high-resolution imaging or radial velocity observations are still required to determine the presence of a potential companion and its properties. 
+ 
+ 
+ 
+  IV.6  Infrared Properties 
+
+ 
+ To characterize the infrared properties of our main-sequence dipper stars, we analyzed archival data from 2MASS and WISE. We utilized the unWISE catalog  [ 140 ]  for the WISE data, which is particularly valuable for our candidates located in crowded Galactic fields. The unWISE catalog combines approximately 25 million single-frame WISE images into a deep coadd, enabling more accurate modeling of heavily blended sources in the WISE 3-5    μ  ​  m   \mu m    W  1   and W  2   bandpasses. To measure the infrared magnitudes with unWISE, we utilized the time-domain data from the unTimely data  [ 103 ] . Using the ZTF coordinates, we crossmatched to the 2MASS and unTimely catalogs, assuming a 1-arcsecond radius. We found 69 such sources, making up 85   %  \%    of our initial sample. To measure the W  1   and W  2   magnitudes we took all source detections from unTimely and enforced that the fraction of flux in this object’s PSF that comes from this object is above 50   %  \%   , the quality factor above 90   %  \%   , and target distance is less than 3-arcseconds from the initial query coordinates, and take the median of all epochs W  1   and W  2   measurements. In Figure   18  , we show the color-color diagram of our identified stars, including the Z-score variability of the W  1   unTimely light curves of each star. For comparison, we included the 2MASS-WISE color-color positions of known Class I and Class II, and transition disk young stellar objects discovered in the Sh2-112 Filamentary Cloud Complex   Panja et al. [113]  . We marked the boundary separations for Class I, II, and traditional disks following the separation boundary described by  [ 88 ] . In Figure   18  , we found that all 69 sources are well within the main-sequence stellar locus, though we interpret the small W  1  -W  2   spread for the stellar locus to be due to the effects of metallicity  [ 36 ] . Our search resulted in no obvious sources with bright infrared magnitudes, or any large amounts of time-domain infrared W  1   variability less than       &lt;   3  ​  σ    &lt;3\sigma   . Within the 2MASS-WISE CMD, it appears that all 69 sources are within the color-color regime of either the main-sequence locus or transitional disks. In addition, we visually inspected the unTimely W  1   and W  2   light curves. We did not find any peculiar sources that exhibited infrared brightening or dimming within the identified times of our main-sequence dipper stars within the average 187-day unTimely light curve cadence. It remains unclear if the remaining 12 main-sequence dipper sources have infrared excess or large amounts of variability, and we encourage follow-up. 
+ 
+  
+  Figure 18:  2MASS and WISE color-color diagram of our identified main-sequence dippers, color-coded by the WISE W  1   variability Z-score indicated in the color bar. The dashed lines indicate the typical boundaries for Class I and Class II young stellar objects, following  [ 88 ] . For comparison, we include the 2MASS/WISE colors obtained by   Panja et al. [113]  . 
+ 
+ 
+ 
+  IV.7  Auxiliary Surveys 
+
+  
+  Figure 19:  IPHAS color-color diagram showing (r–i) versus (r–H  α  ) for our identified dipper candidates. The pink dots represent the identified main-sequence (MS) dippers, including a bona fide H   α  \alpha    emitter (star symbol) in the top right corner. The black solid and dashed lines indicate the main-sequence stellar locus for extinction values of E(B–V) = 0 and E(B–V) = 1, respectively. The square-colored markers represent the predicted color evolution of a G2V star, color-coded by the logarithm of the H   α  \alpha    equivalent width (in Å), with separate tracks corresponding to E(B–V) = 0 and E(B–V) = 1. Out of our 81 identified dipper candidates, 33 are found in the IPHAS DR2 catalog. 
+ 
+ 
+ The identification of H  α   excess emission can be a telltale sign of the type of variable star that can be driving such anomalous dips. Since most of our sources are in the Galactic plane, we searched to find our sources in the INT/WFC Photometric H  α   Survey of the Northern Galactic Plane (IPHAS) Data-Release 2 catalog  [ 11 ] . We crossmatched our stars to the IPHAS DR2 survey with a 1-arcsecond cone search and found 33 sources. In Figure   19   we demonstrate the IPHAS color-color diagram of our identified sources with the IPHAS     (   r  −   H  α    )   (r-H_{\alpha})    and     (   r  −  i   )   (r-i)    photometry. The majority of our stars lie on a locus that is consistent with the predictions of the SED stellar locus of main-sequence stars seen in the solid and dashed line obtained by   Drew et al. [45]  . Using the relationship between the color-color locus, we show in Figure   19   the anticipated equivalent width (EW). Based on the reported IPHAS photometry, only one source was found to have moderate levels of H  α   emission. As we mentioned, we found one of our systems to have a high excess in the IPHAS     (   r  −   H  α    )   (r-H_{\alpha})    color, which is interpreted to have the presence of H  α   emission. We have identified the candidate ZTF18aaypgug (also reported as Gaia19aow   41  ). Upon closer inspection of the ZTF-    g  ​  r   gr    light curve of ZTF18aaypgug near the start of 2019, the identified source exhibited a    &gt;  &gt;   1.5 mag dimming event that lasted for several months. After the 2019 dimming event, the light curve has a significant scatter outside of the dimming event of 0.1 mag in each band. We inspected the ZTF science images and ruled out contaminating neighboring sources (the closest star is    &gt;  &gt;   5 arcseconds away). We ran several iterations of the LS periodogram on the data by sampling various timelines of the ZTF-r light curve and were unable to find any significant periods between a few hours to 150 days that minimized the initial intrinsic scatter of the phase-folded light curve. By comparing the color-color location of ZTF18aaypgug, we note that these colors are within the range of typical S-type Symbiotic binaries (Sb). S-type Sb systems are interacting long-period binaries composed of a compact hot white dwarf accreting wind from a cool Red Giant Branch (RGB) star companion  [ 33 ] . The majority of these systems are known for large orbital periods between 200 to 6000 days  [ 32 ]  and can exhibit complex light curve behavior that involves ellipsoidal variability connected with orbital motion (S-type), radial pulsations, and semi-regular variation of the cool component  [ 65 ]  due to dust (D-type). D-type Sb are known to have larger orbital periods on the order of at least    &gt;  &gt;   20 years. Based on the position of ZTF18aaypgug on the IPHAS color-color diagram, such a system is likely to have an H  α   EW emission of at least    ∼  \sim   1000 Å. Assuming the D-type Sb classification is a reasonable classification, this would be in line with why our LS periodogram attempts were unable to recover any meaningful period constraints from the relatively short baseline of such unique systems. We conclude that while ZTF18aaypgug is not our targeted main-sequence dipper candidate, we encourage follow-up and source characterization. 
+ 
+ 
+ 
+ 
+  V  Discussion 
+
+ 
+  V.1  Classification Scenarios 
+
+ 
+ In the following sections, we examine potential classification scenarios for our identified population on a case-by-case basis, considering common distinguishing characteristics and underlying physical mechanisms. 
+ 
+ 
+  V.1.1  Eclipsing Binaries 
+
+ 
+ In this section, we examine the possibility that some fraction of our light curve sample may be canonical eclipsing binaries (EB) as potential sources of contamination. Stellar multiplicity is ubiquitous across both low- and high-mass stars, with studies incorporating theory and observations suggesting a multiplicity fraction of FGK stars in the order of 40–50%  [ 110 ] . The wide-binary fraction for FGK stars within 100 pc is on the order of 10   %  \%     [ 54 ] . 
+ 
+ 
+ Our light curve analysis revealed multiple lines of evidence against EB contamination in our main-sequence sample. Most compelling are the distinctive morphological characteristics of our light curves. First, in Section   IV.2  , we demonstrated that many of our light curves show asymmetric single erratic dimming profiles rather than multiple symmetric occultations expected from EBs. Second, highlighted in Section   IV.5  , we do not find any periodic light curves in our sample, except for one. While ZTF’s sparse sampling could potentially mask some features, the consistent pattern of asymmetric and non-periodic dimmings argues against the case of canonical EB. 
+ 
+ 
+ Next, the timescale of our main-sequence dippers is not compatible with those of typical stellar EBs. To estimate the expected eclipse durations, we assume simple Keplerian circular orbits. While we acknowledge that eccentricity tends to increase with orbital period  [ 153 ] , which could lead to longer eclipses at periastron, the overall duration of an eclipse is still constrained by the companion’s transverse velocity and primary/secondary radii, given by: 
+ 
+
+  
+  
+       t   d  ​  i  ​  p    =    2  ​   (    R  1   +   R  2    )    v    ,   t_{dip}=\frac{2(R_{1}+R_{2})}{v},    
+  
+  (6)    
+ 
+ where     R  1   R_{1}    and     R  2   R_{2}    are the radii of the primary and companion, and    v  v    is the transverse velocity of the companion across the stellar equator. 
+ 
+ 
+ As shown in Figure   6  , the median timescales of our events range from weeks to months. Assuming a solar-mass primary star with a negligible mass companion in a circular orbit (semi-major axis    ∼  \sim   1.8 AU) and a single eclipse within a    ∼  \sim   2.5-year ZTF baseline (roughly half of the full ZTF light curve duration), we would expect an eclipse duration of only    ∼  \sim   1.5 days (tangential velocity of 21 km/s).On the contrary, producing eclipses lasting weeks to months, comparable to the observed timescales of our main-sequence dippers, would require semimajor axes to be between 10 and 10,000 AU. The probability of a transit occurring for such a wide binary is given by: 
+ 
+
+  
+  
+       P   t  ​  r  ​  a  ​  n  ​  s  ​  i  ​  t    ∝     (    R  1   +   R  2    )   ​   (   1  +  e   )     α  ⁡   (   1  −   e  2    )      ,   P_{transit}\propto\frac{(R_{1}+R_{2})(1+e)}{\alpha(1-e^{2})},    
+  
+  (7)    
+ 
+ where    e  e    is the eccentricity,    α  \alpha    is the semi-major axis, and      R  1   ,   R  2    R_{1},R_{2}    are the radii of the stars. For wide binaries at separations of 10–10,000 AU, the transit probability is on the order of     10   −  4    10^{-4}    to     10   −  7    10^{-7}    assuming an eclipse between a solar and sub-solar companion with circular orbit (   e  e   =0), making such chance alignments remarkably rare. While these low transit probabilities could account for the rarity of such events, they fail to explain the complexity of the observed transit shapes. One possible alternative is the simultaneous transit of multiple stars, but the probability of such a rare alignment is increasingly improbable. 
+ 
+ 
+ If such wide binaries were the cause of our observed dips, we would expect a considerable fraction of our sample within 1 kpc to be resolved as binaries with separations greater than 1000 AU due to  Gaia ’s superb    ∼  \sim   1-arcsecond angular resolution, though, at epochs of transit, the semimajor axis might not be the largest depending on if this is a bounded orbit. Given the observed light curve morphologies and timescales, it is more plausible that some sources are wide binaries with companions enshrouded by circumstellar material, as we will discuss in later sections. Furthermore, a search through known ZTF eclipsing binary catalogs yielded no matches to our sources. We therefore conclude that the vast majority of our main-sequence dipper candidates are unlikely to be due to canonical eclipsing binary systems. 
+ 
+ 
+ 
+  V.1.2  Cataclysmic Variables 
+
+ 
+ Cataclysmic Variables (CVs) exhibit complex photometric variability across timescales ranging from minutes to years, with these binary systems consisting of a primary white dwarf accreting material from a secondary high-mass donor star  [ 128 ] . The observed variability manifests through multiple mechanisms: periodic optical variations on hour-long timescales corresponding to orbital dynamics, and state transitions in the accretion disk producing high-energy outbursts. Nova-like variables display stochastic large-amplitude variability driven by fluctuations in mass-transfer rates, transitioning between high and low accretion states on year-long timescales  [ 137 ] , while certain geometric configurations where the accretion disk occults the donor star can generate large-amplitude dips over hours  [ 22 ] . 
+ 
+ 
+ As discussed in Section   IV.7  , 33 stars were identified in the IPHAS catalog, one of which showed a clear excess in H   α  \alpha   , while the remaining had H   α  \alpha    and broad colors consistent with the MS locus. Many subtypes of CVs display H   α  \alpha    emission, which can often be found in photometric H   α  \alpha    surveys  [ 170 ]  that have equivalent widths upward of 10 Å. Though this eliminates the interpretation for the scenario of those 32 stars, the remaining MS stars could be potential candidates since we do not have H   α  \alpha    constraints. 
+ 
+ 
+ The broadband optical photometry collated in this study also disfavors the scenario of a CV interpretation. By taking a catalog of known CVs from   Abrahams et al. [1]  , we crossmatched all sources to the PS1 catalog to obtain broadband  grizy  photometry. We then used  isochrones   11    11 
+                 11 
+                
+                
+                
+               https://isochrones.readthedocs.io/en/latest     to simulate the stellar FGKM main-sequence locus for stars between ages of 7-10 Gyr, assuming a uniform metallicity prior and maximum distance of 10 kpc. We used a Gaussian Kernel Density Estimator (KDE), assuming an adaptive bandwidth using the Silverman approximation  [ 144 ] , to model the shape of the stellar locus. To statistically validate if any given main-sequence dipper color locus is consistent with either the CV or main-sequence locus, we implemented Bayes’ theorem: 
+ 
+
+  
+  
+       P  ⁡   (   C  ​  l  ​  a  ​  s  ​  s   |  X  )    =     P  ⁡   (  X  |   C  ​  l  ​  a  ​  s  ​  s   )    ​  P  ​   (   C  ​  l  ​  a  ​  s  ​  s   )     P  ⁡   (  X  )      ,   P(Class|X)=\frac{P(X|Class)P(Class)}{P(X)},    
+  
+  (8)    
+ 
+ where the class is either a main-sequence or cataclysmic variable. The evidence term can be written analytically, assuming that the product of the prior and the likelihood function over all alternative hypotheses: 
+ 
+
+  
+  
+      P  ⁡   (  X  )    =   ∑    P  ⁡   (   H  i   )    ​  P  ​   (  X  |   H  i   )      P(X)=\sum P(H_{i})P(X|H_{i})    
+  
+  (9)    
+ 
+ 
+ 
+ For each of our candidate stars, using its corresponding PS1  grizy  photometry, we computed the posterior distribution that it belongs to either the main-sequence or CV, assuming a uniform prior. In all 81 cases, no candidate exceeds a 50% probability of belonging to the CV population. Based on the 4-dimensional color-color locus of the PS1 photometry, we have considered this study. We conclude that all of our sources are consistent with the stellar main-sequence locus and are likely not CVs. In addition, the lack of any detections from the Galaxy Evolution Explorer (GALEX;   Martin et al. [99]  ) prevents firm conclusions about the excess UV emission. However, all our candidates have redder and brighter Gaia colors compared to canonical CV’s, which typically lie between the main-sequence and the white dwarf cooling sequence in the Gaia CMD  [ 129 ] . In future follow-up studies, if any undetected CV did not meet our search criteria, low to medium-resolution spectroscopy can easily reveal telltale spectroscopic features of emission lines that could test our hypothesis and rule out with higher fidelity. 
+ 
+ 
+ 
+  V.1.3  Starspots 
+
+ 
+ Low-mass cool stars with convective envelopes exhibit dark regions where the local magnetic field suppresses convection, forming starspots that can cover a significant fraction of the stellar surface and yield a few percent change in flux (  Strassmeier [147]  , and references therein). Pre-Main-Sequence (PMS) stars are characterized by rapid rotation and strong surface magnetic activity, leading to heightened chromospheric emission  [ 155 ] . We explored whether starspot activity could explain the observed variability in our main-sequence dipper sample and found multiple inconsistencies that argue against this interpretation. While the timescales of our observed dimming events (weeks to months) overlap with typical starspot lifetimes  [ 59 , e.g.] , the morphology of the light curves appears highly incompatible with rotational modulation of spot groups. The amplitude of the observed dimming events substantially exceeds expectations for starspot-induced variability. Typical starspot contrasts produce photometric variations of only a few percent, well below our observed dimming depths and below the ZTF detection threshold. The light curve amplitudes, morphologies, and timescales do not well match the interpretation of starspots. 
+ 
+ 
+ 
+  V.1.4  Intervening ISM 
+
+ 
+ It has been proposed that a significant fraction of Galactic baryonic dark matter may reside in cold, dense clouds of gas and dust  [ 38 ,  58 ] . Observations from the Submillimetre Common-User Bolometer Array (SCUBA) have identified cool, compact clumps with temperatures of    ∼  \sim   10K, suggesting such cold structures could be Galactic in origin  [ 91 ] .   Kerins et al. [82]   proposed that these dense clouds could produce transient dimming events of background stars with timescales ranging from 10 to 1000 days, and extinction levels reaching 5 magnitudes, leading to sharp cutoffs in stellar light curves. These hypothesized clumps bear similarities to one class of solutions proposed by   Wright &amp; Sigurdsson [175]   for the dimming events of the Boyajian star, in which localized interstellar dust structures on sub-AU scales in the Interstellar Medium (ISM) obscure a background star. 
+ 
+ 
+ A full investigation of this scenario is beyond the scope of this study for several reasons. First, testing the hypothesis that dark interstellar clouds occult our sources requires precise knowledge of the full kinematics for our stars, which is currently unavailable. This explanation would likely only be viable for sources exhibiting a single discrete dimming event, as multiple photometric dips make the scenario highly improbable.   Drake &amp; Cook [44]   conducted a search for such events across 4.8 million stars and found no viable candidates with masses in the range of within the 10  -4  –10  -2   M  ⊙   under any extinction exceeding      A  V   &gt;     A_{V}&gt;    0.2 mag. Our observed rate of main-sequence dippers is therefore inconsistent with the expected event rate for occulting dark clouds, which is predicted to be    &gt;  &gt;   100 events per year per million stars  [ 82 ] . Finally, we find no evidence that neighboring sources exhibit similar photometric dips, though one could argue that intervening material might be highly localized. 
+ 
+ 
+ 
+  V.1.5  Young Stellar Objects 
+
+ 
+ Our main-sequence dipper stars exhibit variability possibly resembling YSO “dipper” stars, which show quasi-periodic or stochastic flux drops lasting days to years. YSO dippers are attributed to dusty disk structures, including wraps, clumps, and accretion streams  [ 102 ,  31 ,  108 ,  19 ] . In the magnetospheric-accretion paradigm, the elevated inner-disk material briefly crosses our line of sight, occulting the stellar photosphere on the timescale of days  [ 15 ,  68 ] . Beyond short-term events, some YSOs show extreme variability with dips    &gt;  &gt;   2 magnitudes over months to years. The AA Tau 2011 dimming episode was attributed to increased circumstellar disk density beyond 7.7 AU  [ 18 ] . These prolonged dimming episodes typically result from non-axisymmetric density waves and scale height perturbations, possibly induced by planetary-mass companions  [ 85 ,  132 ] . 
+ 
+ 
+ As noted in Section   IV.1  , 75   %  \%    of our sample exhibits single isolated dimming episodes over the 5.5-year ZTF baseline, unlike typical YSO dippers, which characteristically show quasi-periodic variability with multiple dips  [ 70 ] . In some rare circumstances, such as the case of EPIC 204376071, a    ∼  \sim   10Myr system in the Upper Scorpius Association  [ 125 ] , which exhibited an 80   %  \%    dip that lasted for one day. Similarly, a handful of main-sequence dipper stars with prolonged dimming deep events (      &gt;  100   &gt;100    days) pose a light curve resemblance with AA-Tau analogs. It is conceivable that the remaining 25   %  \%    of our main-sequence stars with multiple dips could fit with canonical YSO variability. We found that our main-sequence dippers do not share the ZTF     (   g  −  r   )   (g-r)    color properties of YSO studies  [ 70 ] , which are dominated by extinction and accretion effects. Instead, Figure   10   shows that some of these stars become redder during their dips, indicating sub-micron dust. 
+ 
+ 
+ YSO classification relies on infrared and H   α  \alpha    properties. Classical T-Tauri stars (CTTs) show H   α  \alpha    equivalent widths       &gt;  10   &gt;10    Å and strong IR excess from inner disks, whereas weak-line T-Tauri stars (WTTs) have equivalent widths       &lt;  10   &lt;10    Å with little excess, indicating WTTs are more evolved  [ 56 ] . In Figure   18  , we show the 2MASS/WISE color-color diagram for our main-sequence dippers and Type I, II, and Transition Disks identified in the Sh2-112 Filamentary Cloud Complex, including their associated photometric boundaries determined by   Koenig &amp; Leisawitz [88]  . We also overlay the unWISE W  1   Z-score variability at the color-color position of each star, but do not find any obvious trends. The 2MASS-WISE color-color diagram shows that almost all of our main-sequence dipper stars are bluer than the transition region between class II and transitional disks, and the class I disk. Table   4   presents the case of 8 of our main-sequence dippers stars that have been flagged as class II YSO; however, their indicated probability is    ∼  \sim   0. The narrow IR occupied region of our main-sequence dippers could be consistent with either the WWT or the main-sequence stellar locus. Similarly, the color-color IR diagram highlighted in Figure   19  , shows that for the fraction of sources that have been observed by IPHAS, show no signs of H   α  \alpha    excess. 
+ 
+ 
+ To evaluate the possibility of a disk, in Figure   20   we present stellar disk models and compare them to the WISE upper limits. We use the BT-NextGen stellar photospheric model grid  [ 2 ] , assuming emission from a Sun-like star. Our model includes an excess disk component with temperature (T  d  ) and radius (R  d  =250 AU) using  Species   [ 146 ] . By varying disk temperature and stellar distance, we integrated the spectral energy distribution to obtain theoretical W  3   and W  4   bandpasses. In Figure   20   we show the color-magnitude diagram of the hypothetical disk excess with varied dust temperatures between 150-800 Kevlin, and distances between 500-2000 pc. Our models predict that the hotter disk    ≳  \gtrsim   500 Kelvin at all three distances would most likely preclude being bright enough to be detected with WISE. Based on our models, we find that a 250 AU disk with T  s     &gt;  &gt;   500 Kelvin can be eliminated. This can be further argued by the fact that disks of YSO dipper stars near the co-rotational radius of the star are at least    ∼  \sim   915 Kelvin (see Table 1 in   Bodman et al. [15]  ). Out of the 81 candidates, only two sources have a    &gt;  &gt;   2    σ  \sigma    W  3   and W  4   detections. Namely, we have identified one of those stars to be, ZTF18actxeox, which exhibits one    ∼  \sim   0.23 mag dip and is located near the H-II LBN 140.77-1.42 and W5 and star-forming regions  [ 78 ,  39 ]  though its distance seems to be closer    ∼  \sim   500 pc compared to the estimated 2kpc predicted distance of these H-II regions and its W  3  -W  4   color has been estimated to be 3.8. The other star has been identified as ZTF19abtaugz with W  3  -W  4   3.2; however, we did not find any nearby neighboring sources to determine if it is part of any obvious H-II regions. 
+ 
+ 
+ Under the assumption of circular orbits, depths, duration, and lack of periodicity of the dimming events, the transiting material must be located at large separations from the host star, and clump sizes would thus be comparable to the star. However, without deeper IR observations, we cannot rule out that some systems may harbor cool disks responsible for the observed dimmings. Inspection of a low-resolution optical spectrum obtained by the Palomar 200-inch reveals, at least for one of these sources, typical photospheric line FGK absorption lines without the presence of any emission lines, shown in Figure   21  . 
+ 
+  
+  Figure 20:  WISE color-magnitude diagram displaying the upper limits of our identified main-sequence dipper stars with SNR    &lt;  &lt;   2   σ  \sigma    (gold markers). The lined models represent BT-NextGen SED models, incorporating an additional disk emission component with a radius of 250 AU. The color bar indicates the variation in disk temperature, while the different models are explored across multiple distances. 
+ 
+   
+  Figure 21:  Example of a low-resolution optical spectrum obtained by the P200 for one of our dipper candidates, ZTF18abbtykf. Dashed vertical lines mark the identified absorption features. 
+ 
+ 
+ 
+  V.1.6  Circumstellar Material 
+
+ 
+ Circumstellar disks evolve from primordial gas-rich protoplanetary disks into dust-dominated debris disks as gas dissipates and planets form  [ 176 ] . Debris disks are continuously replenished by planetesimal collisions, producing dust observable as IR sources and potentially causing optical stochastic dips  [ 150 ,  149 ] . Among older low-mass field main-sequence stars with    &gt;  &gt;   1 Gyr, are found with extreme mid-IR excesses, which may result from frequent planetary collisions  [ 152 ] . 
+ 
+  
+  Figure 22:  Timescale versus maximum transit depth (   τ  \tau   ), defined as     1  −   1-    minimum normalized flux. The background color contours represent the estimated semimajor axis of the occulting bodies, assuming simple Keplerian circular orbits. The sample is divided into two stellar mass bins: stars with       R  ⊙   ≤  0.8   ,   M  ⊙    R_{\odot}\leq 0.8,M_{\odot}    (right) and those with       R  ⊙   ≥  1   ,   M  ⊙    R_{\odot}\geq 1,M_{\odot}    (left). The dashed vertical white line marks the ZTF cadence sensitivity limit. White points indicate the identified dipper candidates. 
+ 
+ 
+ The deep and prolonged brightness dips observed in our main-sequence dippers could hint at distant, substantial dust clouds orbiting the star. Assuming this material is bound to the star, we attempt to constrain its semimajor axes. We start with the assumption that the occulting material is completely opaque on a circular equatorial transit, then the fractional depth will be: 
+ 
+
+  
+  
+       max  ⁡   (  τ  )    ≈    2  ​   (    R  ∗   +  S   )     Δ  ​  t     ,   \max(\tau)\approx\frac{2(R_{*}+S)}{\Delta t},    
+  
+  (10)    
+ 
+ where    τ  \tau    is the fractional normalized transit depth,    Δ  \Delta   t is the timescale of the occultation, and the occulting size S. Under this assumption, we can estimate the upper limit to the semi-major axis of such a clump, assuming that it has a mass much less than the primary star and is on a circular orbit with an equatorial transit, then the semimajor axis upper limit will be: 
+ 
+
+  
+  
+      a  circ   ≈   M  ∗     (    S  −   R  ∗     Δ  ​  t    )    −  1  /  2    ,   a_{\rm circ}\approx M_{*}\bigg(\frac{S-R_{*}}{\Delta t}\bigg)^{-1/2},    
+  
+  (11)    
+ 
+ where a  circ   will be the semimajor axis, M ∗  will be in solar masses. In Figure   22  , we separated sources near 0.8 solar radii and masses from the  StarHorse 2022  parameters, which include a mass estimate derived from the isochrone fitting. In both mass regime scenarios presented in Figure   22   we note that the median is    ∼  \sim   10 AU, which makes sense since the bulk of our dippers have long timescales. We caution against the interpretability of such results and suggest they be understood as upper limits, given competing effects such as observational selection biases (favoring longer-timescale events), circular orbits, and the assumption that the transiting material is optically thick. The presence of transiting dust clumps at large semimajor axes is compelling, as it naturally explains the complex light curve morphology, extended timescales, and lack of infrared excess observed in many main-sequence dippers. This interpretation fits well with the data at our disposal, namely, that collisional evolution of planetesimals at    ≥  \geq    10 AU can generate long-lived, asymmetric dust structures without necessarily producing detectable near-IR signatures (  177   and references therein). As suggested in our light curve shape analysis in Section   IV.2  , many of our discoveries have clear asymmetric shapes that can support the theory of transiting dust structures. It is plausible that structures that persist over Myr timescales provide a mechanism for transient dimming events in systems where circumstellar material periodically obscures the star on such large timescales. We also note in Section   IV.4   that at least three of our main-sequence candidates appear to be in open clusters, are appropriate ages where planetesimal collision and formation are expected, and thus can be the origin of the circumstellar material. Interestingly, material near    ∼  \sim   2 AU under Keplerian velocity would have an orbital period on the order of    ∼  \sim   3 years, assuming negligible mass compared to its corresponding solar mass, which would suggest that with the 5.5-year-long ZTF baseline to see at least one more transit of such occulting material. 
+ 
+ 
+ 
+  V.1.7  Disk Occultation 
+
+ 
+ Circumstellar and circumplanetary disks represent important evolutionary stages in stellar and planetary systems, and are considered a ubiquitous feature among young stars  [ 72 ] . Stellar eclipses by disks provide rare opportunities to study their structure, composition, and dynamics. The transits of such disks around their primary stars are thought to be rare. For example, it has been found that the fraction of detached EBs that host disks in the Large Magellanic Cloud (LMC) is approximately 1/1000, and mostly biased toward young systems  [ 104 ] , while   Mamajek et al. [96]   estimated that transiting events around a weak-line T-Tauri star with a secondary low mass companion with a disk to be at least 1/100. 
+ 
+ 
+ In a handful of instances, there have been reports of transiting disks around young stars  [ 119 ,  71 ,  80 ,  125 ]  that could be intriguing laboratories for understanding disk structures and perhaps the formation sites of disk formation around stars, exomoon formation  [ 80 ]  and planetary interior structure  [ 141 ] . However, these confirmed candidates exhibit a diverse range of light curve morphologies, timescales, ages, and color properties that complicate the identification of disk occultation events solely on photometry. Some events show highly symmetric profiles, while others display complex dimming events with multiple minima that can be attributed to disk substructure  [ 80 ] . Asymmetric light curve ingress and egress profiles have also been reported, potentially resulting from projection effects of inclined disks creating elliptical occulters  [ 157 ] . 
+ 
+ 
+ As discussed in Section   V.1.6  , due to the large timescales and depths of our observed dips, the occulting material must be at large semimajor axes. If we interpret the results from Figure   22   such that many of our systems have large semimajor axes, then the Hill sphere of a 1 M  ⊕   orbiting a sun-like star would have a    ∼  \sim   21.5     R  ⊙   R_{\odot}    hill radius at       ∼  5   \sim 5   AU, well enough to replicate the occultation size ratios observed in some instances of this sample though at the moment the formation mechanisms of such disks remain unclear. 
+ 
+ 
+ Detailed radial velocity follow-up is needed to confirm the presence of another body that could contain such rings or disks. Assuming circular orbits, periods must be on the order of    &gt;  &gt;   5.5 years to explain the lack of recurring transits. 
+ 
+ 
+ 
+ 
+ 
+  VI  Conclusion 
+
+ 
+ This work presents the results from the first comprehensive search for main-sequence dippers among 63 million FGK main-sequence stars using ZTF Zubercal photometry. Our statistical light curve scoring framework has successfully identified 81 new dipper candidates exhibiting a diverse set of photometric behaviors, some reminiscent of KIC 8462852, others, such as those seen among occultations by disks. Our findings represent a significant expansion of the known population of main-sequence stars experiencing dimming episodes, some of which we hypothesize to be true analogs of Boyajian’s star, and analogous stellar systems being occulted by dusty clumps of circumstellar material whose origin remains undetermined. Our conclusions are as follows: 
+ 
+ 
+ 
+  •  
+ 
+ We developed and implemented a novel statistical light curve scoring framework, enabling efficient analysis of 63 million stellar light curves. Our novel search has revealed 81 new dipper candidates. 76.5   %  \%    of these candidates have only one dip within the ZTF photometric baseline of 5.5 years, while the remaining have fewer than 23.5   %  \%       &lt;  &lt;   3 dips. Due to systematic errors present in the ZTF data, visual inspection is still fundamental in identifying bona fide candidates. 
+  
+  •  
+ 
+ Our sample reveals a large spread in dipper light curve morphologies, with timescales spanning 3 days to    ∼  \sim   3 years, and depth amplitudes spanning from 1-99   %  \%   . We find a marginally statistically significant excess of main-sequence dippers with asymmetric dimmings, with a slight excess with longer egress profiles, which is highly compatible with the scenario of transiting circumstellar dust debris. 
+  
+  •  
+ 
+ We investigated the ZTF     (   g  −  r   )   (g-r)    color evolution across the light curves of our main-sequence dippers and found a spread of colors, though marginally, with more events that typically reddened by 0.2 mag. Through an analysis of the ZTF-    g  ​  r   gr    CMD, we found their slopes to be below the typical grain sizes of the ISM, possibly pointing to either smaller particle size or different particle properties. We find several statistically significant correlations, such as dip amplitude and     (   g  −  r   )   (g-r)    color, and timescale versus the ZTF-    g  ​  r   gr    CMD slope. 
+  
+  •  
+ 
+ An analysis of auxiliary infrared and H   α  \alpha    photometric datasets was conducted. The temporal variability of WISE W  1,2   data did not reveal any variability beyond a       &gt;   3  ​  σ    &gt;3\sigma    level on a    ∼  \sim   4 month timescale. The position of the 2MASS-WISE and IPHAS CMD indicates nominal positions where the stellar main-sequence locus, suggesting that the majority of our stars have no infrared excess within wavelengths       &lt;   4  ​  μ  ​  m    &lt;4\mu\text{m}   , and no H   α  \alpha    emission. 
+  
+  •  
+ 
+ At least 4 of our main-sequence dipper stars are coincident and members of known open clusters and star-forming regions at ages consistent with planetary impacts. Based on their absolute scale height distributions, we propose that most stars are consistent with a low-alpha Galactic disk, indicating their relative youth. 
+  
+  •  
+ 
+ Based on the dip timescale, depth, frequency, lack of periodicity, and infrared excess, we propose that the majority of discovered main-sequence dipper stars are the result of transiting circumstellar dust clumps. Under the assumption of circular orbits, the observed timescales suggest typical semimajor axes of    ∼  \sim   5-10 AU. If true, such main-sequence dipper stars may be one-of-a-kind laboratories for understanding the origins of circumstellar dust features at large semimajor axes, intimately tied to planet formation and evolution. 
+  
+ 
+ 
+ 
+ Given the discovery of these puzzling dipper stars, it becomes evident that more auxiliary data is necessary to perform a more robust classification and remove any potential outliers. Namely, deeper IR imaging and high-resolution R   ∼  \sim   10000 Å spectroscopy will be required to provide more concrete clues to robust classification scenarios. The upcoming Vera C. Rubin Observatory Legacy Survey of Space and Time  [ 75 , LSST;]  will provide crucial measurements through high-precision photometry across the  ugrizy  bandpasses. Additionally, the Nancy Grace Roman Space Telescope and follow-up observations from  JWST  will extend our sensitivity beyond 1    μ  \mu   m, potentially revealing new populations of such systems and providing critical constraints on the nature of the occulting material. 
+ 
+ 
+ 
+  VII  Acknowledgments 
+
+ 
+ We are grateful to the anonymous referee for useful comments during the review process. We thank Ann Marie Cody, Andrew Drake, Tobin Wainer, and Ishan Ghosh-Coutinho for their insightful discussions related to this paper. Additionally, we thank Christoffer Fremling for obtaining spectra for us using the Palomar 200-inch telescope. AT and JRAD acknowledge support from Breakthrough Listen. The Breakthrough Prize Foundation funds the Breakthrough Initiatives, which manage Breakthrough Listen. AT acknowledges the generosity of Eric and Wendy Schmidt, by recommendation of the Schmidt Futures program through the LSST Discovery Alliance (LSST-DA), is building an LSST Interdisciplinary Network for Collaboration and Computing (LINCC) program. LINCC Frameworks is supported by Schmidt Sciences. A.T. also acknowledges the support from the DiRAC Institute in the Department of Astronomy at the University of Washington. The DiRAC Institute is supported through generous gifts from the Charles and Lisa Simonyi Fund for Arts and Sciences and the Washington Research Foundation. This publication makes use of data products from the Wide-field Infrared Survey Explorer and NASA/IPAC Infrared Science Archive, which is a joint project of the University of California, Los Angeles, and the Jet Propulsion Laboratory/California Institute of Technology, funded by the National Aeronautics and Space Administration. 
+ 
+  
+ 
+ 
+ References 
+
+ 
+      
+  [1] 
+ 
+Abrahams, E. S., Bloom, J. S., Szkody, P., Rix, H.-W., &amp; Mowlavi, N. 2022, ApJ, 938, 46, doi:   10.3847/1538-4357/ac87ab  
+
+  
+      
+  [2] 
+ 
+Allard, F., Homeier, D., &amp; Freytag, B. 2012, Philosophical Transactions of the Royal Society of London Series A, 370, 2765, doi:   10.1098/rsta.2011.0269  
+
+  
+      
+  [3] 
+ 
+Anders, F., Khalatyan, A., Queiroz, A. B. A., et al. 2022, A&amp;A, 658, A91, doi:   10.1051/0004-6361/202142369  
+
+  
+      
+  [4] 
+ 
+Andrae, R., Fouesneau, M., Creevey, O., et al. 2018, A&amp;A, 616, A8, doi:   10.1051/0004-6361/201732516  
+
+  
+      
+  [5] 
+ 
+Angus, R., Foreman-Mackey, D., &amp; Johnson, J. A. 2016, ApJ, 818, 109, doi:   10.3847/0004-637X/818/2/109  
+
+  
+      
+  [6] 
+ 
+Astropy Collaboration, Robitaille, T. P., Tollerud, E. J., et al. 2013, A&amp;A, 558, A33, doi:   10.1051/0004-6361/201322068  
+
+  
+      
+  [7] 
+ 
+Astropy Collaboration, Price-Whelan, A. M., Sipőcz, B. M., et al. 2018, AJ, 156, 123, doi:   10.3847/1538-3881/aabc4f  
+
+  
+      
+  [8] 
+ 
+Astropy Collaboration, Price-Whelan, A. M., Lim, P. L., et al. 2022, apj, 935, 167, doi:   10.3847/1538-4357/ac7c74  
+
+  
+      
+  [9] 
+ 
+Bailer-Jones, C. A. L., Rybizki, J., Fouesneau, M., Demleitner, M., &amp; Andrae, R. 2021, AJ, 161, 147, doi:   10.3847/1538-3881/abd806  
+
+  
+      
+  [10] 
+ 
+Ballesteros, F. J., Arnalte-Mur, P., Fernandez-Soto, A., &amp; Martínez, V. J. 2018, MNRAS, 473, L21, doi:   10.1093/mnrasl/slx105  
+
+  
+      
+  [11] 
+ 
+Barentsen, G., Farnhill, H. J., Drew, J. E., et al. 2014, MNRAS, 444, 3230, doi:   10.1093/mnras/stu1651  
+
+  
+      
+  [12] 
+ 
+Bellm, E. C., Kulkarni, S. R., Graham, M. J., et al. 2019, PASP, 131, 018002.
+
+ 
+   https://arxiv.org/abs/1902.01932  
+
+  
+      
+  [13] 
+ 
+Belokurov, V., Penoyre, Z., Oh, S., et al. 2020, MNRAS, 496, 1922, doi:   10.1093/mnras/staa1522  
+
+  
+      
+  [14] 
+ 
+Bodman, E. H. L., &amp; Quillen, A. 2016, ApJ, 819, L34, doi:   10.3847/2041-8205/819/2/L34  
+
+  
+      
+  [15] 
+ 
+Bodman, E. H. L., Quillen, A. C., Ansdell, M., et al. 2017, MNRAS, 470, 202, doi:   10.1093/mnras/stx1034  
+
+  
+      
+  [16] 
+ 
+Borucki, W. J., Koch, D., Basri, G., et al. 2010, Science, 327, 977, doi:   10.1126/science.1185402  
+
+  
+      
+  [17] 
+ 
+Bouma, L. G., Hillenbrand, L. A., Howard, A. W., et al. 2024, ApJ, 976, 234, doi:   10.3847/1538-4357/ad855f  
+
+  
+      
+  [18] 
+ 
+Bouvier, J., Grankin, K., Ellerbroek, L. E., Bouy, H., &amp; Barrado, D. 2013, A&amp;A, 557, A77, doi:   10.1051/0004-6361/201321389  
+
+  
+      
+  [19] 
+ 
+Bouvier, J., Grankin, K. N., Alencar, S. H. P., et al. 2003, A&amp;A, 409, 169, doi:   10.1051/0004-6361:20030938  
+
+  
+      
+  [20] 
+ 
+Boyajian, T. S., LaCourse, D. M., Rappaport, S. A., et al. 2016, MNRAS, 457, 3988
+
+  
+      
+  [21] 
+ 
+Boyajian, T. S., Alonso, R., Ammerman, A., et al. 2018, ApJ, 853, L8
+
+  
+      
+  [22] 
+ 
+Campbell, H. C., Marsh, T. R., Fraser, M., et al. 2015, MNRAS, 452, 1060, doi:   10.1093/mnras/stv1224  
+
+  
+      
+  [23] 
+ 
+Cantat-Gaudin, T., Anders, F., Castro-Ginard, A., et al. 2020, A&amp;A, 640, A1, doi:   10.1051/0004-6361/202038192  
+
+  
+      
+  [24] 
+ 
+Capistrant, B. K., Soares-Furtado, M., Vanderburg, A., et al. 2022, ApJS, 263, 14, doi:   10.3847/1538-4365/ac9125  
+
+  
+      
+  [25] 
+ 
+Caplar, N., Beebe, W., Branton, D., et al. 2025, arXiv e-prints, arXiv:2501.02103, doi:   10.48550/arXiv.2501.02103  
+
+  
+      
+  [26] 
+ 
+Chambers, K. C., Magnier, E. A., Metcalfe, N., et al. 2016, arXiv e-prints, arXiv:1612.05560, doi:   10.48550/arXiv.1612.05560  
+
+  
+      
+  [27] 
+ 
+Chan, H.-S., Villar, V. A., Cheung, S.-H., et al. 2022, ApJ, 932, 118, doi:   10.3847/1538-4357/ac69d4  
+
+  
+      
+  [28] 
+ 
+Chen, X., Wang, S., Deng, L., et al. 2020, ApJS, 249, 18, doi:   10.3847/1538-4365/ab9cae  
+
+  
+      
+  [29] 
+ 
+Ciardi, D. R., von Braun, K., Bryden, G., et al. 2011, AJ, 141, 108, doi:   10.1088/0004-6256/141/4/108  
+
+  
+      
+  [30] 
+ 
+Cody, A. M., &amp; Hillenbrand, L. A. 2018, AJ, 156, 71, doi:   10.3847/1538-3881/aacead  
+
+  
+      
+  [31] 
+ 
+Cody, A. M., Stauffer, J., Baglin, A., et al. 2014, AJ, 147, 82, doi:   10.1088/0004-6256/147/4/82  
+
+  
+      
+  [32] 
+ 
+Corradi, R. L. M., Mikolajewska, J., &amp; Mahoney, T. J., eds. 2003, Astronomical Society of the Pacific Conference Series, Vol. 303, Symbiotic Stars Probing Stellar Evolution
+
+  
+      
+  [33] 
+ 
+Corradi, R. L. M., Rodríguez-Flores, E. R., Mampaso, A., et al. 2008, A&amp;A, 480, 409, doi:   10.1051/0004-6361:20078989  
+
+  
+      
+  [34] 
+ 
+Coughlin, M. W., Burdge, K., Duev, D. A., et al. 2021, MNRAS, 505, 2954, doi:   10.1093/mnras/stab1502  
+
+  
+      
+  [35] 
+ 
+Covey, K. R., Ivezić, Ž., Schlegel, D., et al. 2007, AJ, 134, 2398, doi:   10.1086/522052  
+
+  
+      
+  [36] 
+ 
+Davenport, J. R. A., &amp; Dorn-Wallenstein, T. Z. 2019, Research Notes of the American Astronomical Society, 3, 54, doi:   10.3847/2515-5172/ab11c9  
+
+  
+      
+  [37] 
+ 
+Davenport, J. R. A., Ivezić, Ž., Becker, A. C., et al. 2014, MNRAS, 440, 3430, doi:   10.1093/mnras/stu466  
+
+  
+      
+  [38] 
+ 
+De Paolis, F., Ingrosso, G., &amp; Qadir, A. 1995, Ap&amp;SS, 234, 57, doi:   10.1007/BF00627282  
+
+  
+      
+  [39] 
+ 
+Deharveng, L., Zavagno, A., Anderson, L. D., et al. 2012, A&amp;A, 546, A74, doi:   10.1051/0004-6361/201219131  
+
+  
+      
+  [40] 
+ 
+Dekany, R., Smith, R. M., Riddle, R., et al. 2020, PASP, 132, 038001, doi:   10.1088/1538-3873/ab4ca2  
+
+  
+      
+  [41] 
+ 
+Delgado, A., Harrison, D., Hodgkin, S., et al. 2019, Transient Name Server Discovery Report, 2019-246, 1
+
+  
+      
+  [42] 
+ 
+Dias, W. S., Monteiro, H., Caetano, T. C., et al. 2014, A&amp;A, 564, A79, doi:   10.1051/0004-6361/201323226  
+
+  
+      
+  [43] 
+ 
+Drake, A. J. 2023, ZTF Science Data System Explanations: Zubercal,  http://atua.caltech.edu/ZTF/Zubercal.html 
+
+  
+      
+  [44] 
+ 
+Drake, A. J., &amp; Cook, K. H. 2003, ApJ, 589, 281, doi:   10.1086/374640  
+
+  
+      
+  [45] 
+ 
+Drew, J. E., Greimel, R., Irwin, M. J., et al. 2005, MNRAS, 362, 753, doi:   10.1111/j.1365-2966.2005.09330.x  
+
+  
+      
+  [46] 
+ 
+Elias, F., Alfaro, E. J., &amp; Cabrera-Caño, J. 2009, MNRAS, 397, 2, doi:   10.1111/j.1365-2966.2009.14465.x  
+
+  
+      
+  [47] 
+ 
+Fischer, W. J., Hillenbrand, L. A., Herczeg, G. J., et al. 2023, in Astronomical Society of the Pacific Conference Series, Vol. 534, Protostars and Planets VII, ed. S. Inutsuka, Y. Aikawa, T. Muto, K. Tomida, &amp; M. Tamura, 355, doi:   10.48550/arXiv.2203.11257  
+
+  
+      
+  [48] 
+ 
+Fitton, S., Tofflemire, B. M., &amp; Kraus, A. L. 2022, Research Notes of the American Astronomical Society, 6, 18, doi:   10.3847/2515-5172/ac4bb7  
+
+  
+      
+  [49] 
+ 
+Fitzpatrick, E. L. 1999, PASP, 111, 63, doi:   10.1086/316293  
+
+  
+      
+  [50] 
+ 
+Fitzpatrick, E. L., &amp; Massa, D. 1990, ApJS, 72, 163, doi:   10.1086/191413  
+
+  
+      
+  [51] 
+ 
+Forés-Toribio, R., JoHantgen, B., Kochanek, C. S., et al. 2025, arXiv e-prints, arXiv:2507.03080, doi:   10.48550/arXiv.2507.03080  
+
+  
+      
+  [52] 
+ 
+Gagné, J., Mamajek, E. E., Malo, L., et al. 2018, ApJ, 856, 23, doi:   10.3847/1538-4357/aaae09  
+
+  
+      
+  [53] 
+ 
+Gaia Collaboration, Brown, A. G. A., Vallenari, A., et al. 2021a, A&amp;A, 649, A1, doi:   10.1051/0004-6361/202039657  
+
+  
+      
+  [54] 
+ 
+Gaia Collaboration, Smart, R. L., Sarro, L. M., et al. 2021b, A&amp;A, 649, A6, doi:   10.1051/0004-6361/202039498  
+
+  
+      
+  [55] 
+ 
+Gaia Collaboration, Vallenari, A., Brown, A. G. A., et al. 2022, arXiv e-prints, arXiv:2208.00211, doi:   10.48550/arXiv.2208.00211  
+
+  
+      
+  [56] 
+ 
+Galli, P. A. B., Bertout, C., Teixeira, R., &amp; Ducourant, C. 2015, A&amp;A, 580, A26, doi:   10.1051/0004-6361/201525804  
+
+  
+      
+  [57] 
+ 
+Gavras, P., Rimoldini, L., Nienartowicz, K., et al. 2023, A&amp;A, 674, A22, doi:   10.1051/0004-6361/202244367  
+
+  
+      
+  [58] 
+ 
+Gerhard, O., &amp; Silk, J. 1996, ApJ, 472, 34, doi:   10.1086/178039  
+
+  
+      
+  [59] 
+ 
+Giles, H. A. C., Collier Cameron, A., &amp; Haywood, R. D. 2017, MNRAS, 472, 1618, doi:   10.1093/mnras/stx1931  
+
+  
+      
+  [60] 
+ 
+Gómez-Muñoz, M. A., Bianchi, L., &amp; Manchado, A. 2023, ApJS, 266, 34, doi:   10.3847/1538-4365/acca77  
+
+  
+      
+  [61] 
+ 
+Gorbikov, E., &amp; Brosch, N. 2014, MNRAS, 443, 725, doi:   10.1093/mnras/stu1183  
+
+  
+      
+  [62] 
+ 
+Graham, M. J., Kulkarni, S. R., Bellm, E. C., et al. 2019, PASP, 131, 078001, doi:   10.1088/1538-3873/ab006c  
+
+  
+      
+  [63] 
+ 
+Green, M. J., Maoz, D., Mazeh, T., et al. 2023, MNRAS, 522, 29, doi:   10.1093/mnras/stad915  
+
+  
+      
+  [64] 
+ 
+Grinin, V. P., Potravnov, I. S., &amp; Musaev, F. A. 2010, A&amp;A, 524, A8, doi:   10.1051/0004-6361/201014889  
+
+  
+      
+  [65] 
+ 
+Gromadzki, M., Mikołajewska, J., &amp; Soszyński, I. 2013, Acta Astron., 63, 405, doi:   10.48550/arXiv.1312.6063  
+
+  
+      
+  [66] 
+ 
+Gupta, S., Jose, J., More, S., et al. 2021, MNRAS, 508, 3388, doi:   10.1093/mnras/stab2751  
+
+  
+      
+  [67] 
+ 
+Harris, C. R., Millman, K. J., van der Walt, S. J., et al. 2020, Nature, 585, 357, doi:   10.1038/s41586-020-2649-2  
+
+  
+      
+  [68] 
+ 
+Hartmann, L., Hewett, R., &amp; Calvet, N. 1994, ApJ, 426, 669, doi:   10.1086/174104  
+
+  
+      
+  [69] 
+ 
+Hedges, C., Hodgkin, S., &amp; Kennedy, G. 2018, MNRAS, 476, 2968, doi:   10.1093/mnras/sty328  
+
+  
+      
+  [70] 
+ 
+Hillenbrand, L. A., Kiker, T. J., Gee, M., et al. 2022, AJ, 163, 263, doi:   10.3847/1538-3881/ac62d8  
+
+  
+      
+  [71] 
+ 
+Hodapp, K. W., Gaidos, E., Kenworthy, M. A., et al. 2024, AJ, 167, 85, doi:   10.3847/1538-3881/ad1931  
+
+  
+      
+  [72] 
+ 
+Hughes, A. M., Duchêne, G., &amp; Matthews, B. C. 2018, ARA&amp;A, 56, 541
+
+  
+      
+  [73] 
+ 
+Hunter, J. D. 2007, Computing in Science &amp; Engineering, 9, 90, doi:   10.1109/MCSE.2007.55  
+
+  
+      
+  [74] 
+ 
+IRSA. 2022, Time Series Tool, IPAC, doi:   10.26131/IRSA538  
+
+  
+      
+  [75] 
+ 
+Ivezić, Ž., Kahn, S. M., Tyson, J. A., et al. 2019, ApJ, 873, 111
+
+  
+      
+  [76] 
+ 
+Johnson, O. A., Gajjar, V., Keane, E. F., et al. 2023, AJ, 166, 193, doi:   10.3847/1538-3881/acf9f5  
+
+  
+      
+  [77] 
+ 
+Karambelkar, V. R., Kasliwal, M. M., Tisserand, P., et al. 2021, ApJ, 910, 132, doi:   10.3847/1538-4357/abe5aa  
+
+  
+      
+  [78] 
+ 
+Karr, J. L., &amp; Martin, P. G. 2003, ApJ, 595, 880, doi:   10.1086/376895  
+
+  
+      
+  [79] 
+ 
+Kenworthy, M., Lock, S., Kennedy, G., et al. 2023, Nature, 622, 251
+
+  
+      
+  [80] 
+ 
+Kenworthy, M. A., &amp; Mamajek, E. E. 2015, ApJ, 800, 126, doi:   10.1088/0004-637X/800/2/126  
+
+  
+      
+  [81] 
+ 
+Kenworthy, M. A., Lacour, S., Kraus, A., et al. 2015, MNRAS, 446, 411, doi:   10.1093/mnras/stu2067  
+
+  
+      
+  [82] 
+ 
+Kerins, E., Binney, J., &amp; Silk, J. 2002, MNRAS, 332, L29, doi:   10.1046/j.1365-8711.2002.05463.x  
+
+  
+      
+  [83] 
+ 
+Kharchenko, N. V., Piskunov, A. E., Röser, S., Schilbach, E., &amp; Scholz, R.-D. 2005, A&amp;A, 440, 403, doi:   10.1051/0004-6361:20052740  
+
+  
+      
+  [84] 
+ 
+Kiefer, F., Lecavelier des Étangs, A., Vidal-Madjar, A., et al. 2017, A&amp;A, 608, A132, doi:   10.1051/0004-6361/201731306  
+
+  
+      
+  [85] 
+ 
+Kley, W., &amp; Nelson, R. P. 2012, ARA&amp;A, 50, 211, doi:   10.1146/annurev-astro-081811-125523  
+
+  
+      
+  [86] 
+ 
+Kloppenborg, B., Stencel, R., Monnier, J. D., et al. 2010, Nature, 464, 870, doi:   10.1038/nature08968  
+
+  
+      
+  [87] 
+ 
+Kochanek, C. S., Shappee, B. J., Stanek, K. Z., et al. 2017, PASP, 129, 104502, doi:   10.1088/1538-3873/aa80d9  
+
+  
+      
+  [88] 
+ 
+Koenig, X. P., &amp; Leisawitz, D. T. 2014, ApJ, 791, 131, doi:   10.1088/0004-637X/791/2/131  
+
+  
+      
+  [89] 
+ 
+Kos, J. 2024, A&amp;A, 691, A28, doi:   10.1051/0004-6361/202449828  
+
+  
+      
+  [90] 
+ 
+LaCourse, D. 2016, The NASA K2 Mission has yet to observe an analog of Tabby’s Star, Zenodo
+
+  
+      
+  [91] 
+ 
+Lawrence, A. 2001, MNRAS, 323, 147, doi:   10.1046/j.1365-8711.2001.04116.x  
+
+  
+      
+  [92] 
+ 
+Lomb, N. R. 1976, Ap&amp;SS, 39, 447, doi:   10.1007/BF00648343  
+
+  
+      
+  [93] 
+ 
+Makarov, V. V., &amp; Goldin, A. 2016, ApJ, 833, 78, doi:   10.3847/1538-4357/833/1/78  
+
+  
+      
+  [94] 
+ 
+Malanchev, K., Kornilov, M. V., Pruzhinskaya, M. V., et al. 2023, PASP, 135, 024503, doi:   10.1088/1538-3873/acb292  
+
+  
+      
+  [95] 
+ 
+Malanchev, K. L., Pruzhinskaya, M. V., Korolev, V. S., et al. 2021, MNRAS, 502, 5147, doi:   10.1093/mnras/stab316  
+
+  
+      
+  [96] 
+ 
+Mamajek, E. E., Quillen, A. C., Pecaut, M. J., et al. 2012, AJ, 143, 72, doi:   10.1088/0004-6256/143/3/72  
+
+  
+      
+  [97] 
+ 
+Marengo, M., Hulsebus, A., &amp; Willis, S. 2015, ApJ, 814, L15, doi:   10.1088/2041-8205/814/1/L15  
+
+  
+      
+  [98] 
+ 
+Marshall, J. P., Ertel, S., Kemper, F., et al. 2023, ApJ, 954, 140, doi:   10.3847/1538-4357/ace629  
+
+  
+      
+  [99] 
+ 
+Martin, D. C., Fanson, J., Schiminovich, D., et al. 2005, ApJ, 619, L1, doi:   10.1086/426387  
+
+  
+      
+  [100] 
+ 
+Martinez, M. A. S., Stone, N. C., &amp; Metzger, B. D. 2019, MNRAS, 489, 5119, doi:   10.1093/mnras/stz2464  
+
+  
+      
+  [101] 
+ 
+Masci, F. J., Laher, R. R., Rusholme, B., et al. 2019, PASP, 131, 018003, doi:   10.1088/1538-3873/aae8ac  
+
+  
+      
+  [102] 
+ 
+McGinnis, P. T., Alencar, S. H. P., Guimarães, M. M., et al. 2015, A&amp;A, 577, A11, doi:   10.1051/0004-6361/201425475  
+
+  
+      
+  [103] 
+ 
+Meisner, A. M., Caselden, D., Schlafly, E. F., &amp; Kiwy, F. 2023, AJ, 165, 36, doi:   10.3847/1538-3881/aca2ab  
+
+  
+      
+  [104] 
+ 
+Meng, Z., Quillen, A. C., Bell, C. P. M., et al. 2014, MNRAS, 441, 3733, doi:   10.1093/mnras/stu854  
+
+  
+      
+  [105] 
+ 
+Metzger, B. D., Shen, K. J., &amp; Stone, N. 2017, MNRAS, 468, 4399, doi:   10.1093/mnras/stx823  
+
+  
+      
+  [106] 
+ 
+Montargès, M., Cannon, E., Lagadec, E., et al. 2021, Nature, 594, 365, doi:   10.1038/s41586-021-03546-8  
+
+  
+      
+  [107] 
+ 
+Montet, B. T., &amp; Simon, J. D. 2016, ApJ, 830, L39, doi:   10.3847/2041-8205/830/2/L39  
+
+  
+      
+  [108] 
+ 
+Morales-Calderón, M., Stauffer, J. R., Hillenbrand, L. A., et al. 2011, ApJ, 733, 50, doi:   10.1088/0004-637X/733/1/50  
+
+  
+      
+  [109] 
+ 
+Nielsen, M. B., Gizon, L., Schunker, H., &amp; Karoff, C. 2013, A&amp;A, 557, L10, doi:   10.1051/0004-6361/201321912  
+
+  
+      
+  [110] 
+ 
+Offner, S. S. R., Moe, M., Kratter, K. M., et al. 2023, in Astronomical Society of the Pacific Conference Series, Vol. 534, Protostars and Planets VII, ed. S. Inutsuka, Y. Aikawa, T. Muto, K. Tomida, &amp; M. Tamura, 275, doi:   10.48550/arXiv.2203.10066  
+
+  
+      
+  [111] 
+ 
+Onken, C. A., Wolf, C., Bessell, M. S., et al. 2019, PASA, 36, e033, doi:   10.1017/pasa.2019.27  
+
+  
+      
+  [112] 
+ 
+Osborn, H. P., Rodriguez, J. E., Kenworthy, M. A., et al. 2017, MNRAS, 471, 740, doi:   10.1093/mnras/stx1249  
+
+  
+      
+  [113] 
+ 
+Panja, A., Sun, Y., Chen, W. P., &amp; Mondal, S. 2022, ApJ, 939, 46, doi:   10.3847/1538-4357/ac940f  
+
+  
+      
+  [114] 
+ 
+Pecaut, M. J., &amp; Mamajek, E. E. 2013, ApJS, 208, 9, doi:   10.1088/0067-0049/208/1/9  
+
+  
+      
+  [115] 
+ 
+Pérez, F., &amp; Granger, B. E. 2007, Computing in Science and Engineering, 9, 21, doi:   10.1109/MCSE.2007.53  
+
+  
+      
+  [116] 
+ 
+Petigura, E. A., &amp; Marcy, G. W. 2012, PASP, 124, 1073, doi:   10.1086/668291  
+
+  
+      
+  [117] 
+ 
+Petrosky, E., Hwang, H.-C., Zakamska, N. L., Chandra, V., &amp; Hill, M. J. 2021, MNRAS, 503, 3975, doi:   10.1093/mnras/stab592  
+
+  
+      
+  [118] 
+ 
+Poppenhaeger, K., Cody, A. M., Covey, K. R., et al. 2015, AJ, 150, 118, doi:   10.1088/0004-6256/150/4/118  
+
+  
+      
+  [119] 
+ 
+Pramono, T. H., Kenworthy, M. A., &amp; van Boekel, R. 2024, A&amp;A, 688, L11, doi:   10.1051/0004-6361/202450288  
+
+  
+      
+  [120] 
+ 
+Prato, L., &amp; Weinberger, A. J. 2007, arXiv e-prints, arXiv:0705.3258, doi:   10.48550/arXiv.0705.3258  
+
+  
+      
+  [121] 
+ 
+Prisinzano, L., Damiani, F., Sciortino, S., et al. 2022, A&amp;A, 664, A175, doi:   10.1051/0004-6361/202243580  
+
+  
+      
+  [122] 
+ 
+Qian, S.-B., Shi, X.-D., Zhu, L.-Y., et al. 2019, Research in Astronomy and Astrophysics, 19, 064, doi:   10.1088/1674-4527/19/5/64  
+
+  
+      
+  [123] 
+ 
+Queiroz, A. B. A., Anders, F., Chiappini, C., et al. 2020, A&amp;A, 638, A76, doi:   10.1051/0004-6361/201937364  
+
+  
+      
+  [124] 
+ 
+Rappaport, S., Vanderburg, A., Jacobs, T., et al. 2018, MNRAS, 474, 1453, doi:   10.1093/mnras/stx2735  
+
+  
+      
+  [125] 
+ 
+Rappaport, S., Zhou, G., Vanderburg, A., et al. 2019, MNRAS, 485, 2681, doi:   10.1093/mnras/stz537  
+
+  
+      
+  [126] 
+ 
+Ricker, G. R., Winn, J. N., Vanderspek, R., et al. 2015, Journal of Astronomical Telescopes, Instruments, and Systems, 1, 014003, doi:   10.1117/1.JATIS.1.1.014003  
+
+  
+      
+  [127] 
+ 
+Rizzo Smith, M., Jayasinghe, T., Stanek, K. Z., et al. 2021, The Astronomer’s Telegram, 14879, 1
+
+  
+      
+  [128] 
+ 
+Robinson, E. L. 1976, ARA&amp;A, 14, 119, doi:   10.1146/annurev.aa.14.090176.001003  
+
+  
+      
+  [129] 
+ 
+Rodriguez, A. C., El-Badry, K., Suleimanov, V., et al. 2025, PASP, 137, 014201, doi:   10.1088/1538-3873/ada185  
+
+  
+      
+  [130] 
+ 
+Rodriguez, J. E., Pepper, J., Stassun, K. G., et al. 2013, AJ, 146, 112, doi:   10.1088/0004-6256/146/5/112  
+
+  
+      
+  [131] 
+ 
+Rodriguez, J. E., Stassun, K. G., Lund, M. B., et al. 2016, AJ, 151, 123, doi:   10.3847/0004-6256/151/5/123  
+
+  
+      
+  [132] 
+ 
+Rodriguez, J. E., Zhou, G., Cargile, P. A., et al. 2017, ApJ, 836, 209, doi:   10.3847/1538-4357/aa5da5  
+
+  
+      
+  [133] 
+ 
+Röser, S., Schilbach, E., &amp; Goldman, B. 2016, A&amp;A, 595, A22, doi:   10.1051/0004-6361/201629158  
+
+  
+      
+  [134] 
+ 
+Rybizki, J., Green, G. M., Rix, H.-W., et al. 2022, MNRAS, 510, 2597, doi:   10.1093/mnras/stab3588  
+
+  
+      
+  [135] 
+ 
+Saito, R. K., Minniti, D., Ivanov, V. D., et al. 2019, MNRAS, 482, 5000, doi:   10.1093/mnras/sty3004  
+
+  
+      
+  [136] 
+ 
+Scargle, J. D. 1982, ApJ, 263, 835, doi:   10.1086/160554  
+
+  
+      
+  [137] 
+ 
+Scaringi, S., Maccarone, T. J., D’Angelo, C., Knigge, C., &amp; Groot, P. J. 2017, Nature, 552, 210, doi:   10.1038/nature24653  
+
+  
+      
+  [138] 
+ 
+Scaringi, S., Manara, C. F., Barenfeld, S. A., et al. 2016, MNRAS, 463, 2265, doi:   10.1093/mnras/stw2155  
+
+  
+      
+  [139] 
+ 
+Schaefer, B. E. 2016, ApJ, 822, L34, doi:   10.3847/2041-8205/822/2/L34  
+
+  
+      
+  [140] 
+ 
+Schlafly, E. F., Meisner, A. M., &amp; Green, G. M. 2019, ApJS, 240, 30, doi:   10.3847/1538-4365/aafbea  
+
+  
+      
+  [141] 
+ 
+Schlichting, H. E., &amp; Chang, P. 2011, ApJ, 734, 117, doi:   10.1088/0004-637X/734/2/117  
+
+  
+      
+  [142] 
+ 
+Schmidt, E. G. 2019, ApJ, 880, L7, doi:   10.3847/2041-8213/ab2e77  
+
+  
+      
+  [143] 
+ 
+Sesar, B., Hernitschek, N., Mitrović, S., et al. 2017, AJ, 153, 204, doi:   10.3847/1538-3881/aa661b  
+
+  
+      
+  [144] 
+ 
+Silverman, B. W. 1986, Density estimation for statistics and data analysis
+
+  
+      
+  [145] 
+ 
+Skrutskie, M. F., Cutri, R. M., Stiening, R., et al. 2006, AJ, 131, 1163, doi:   10.1086/498708  
+
+  
+      
+  [146] 
+ 
+Stolker, T., Quanz, S. P., Todorov, K. O., et al. 2020, A&amp;A, 635, A182, doi:   10.1051/0004-6361/201937159  
+
+  
+      
+  [147] 
+ 
+Strassmeier, K. G. 2009, A&amp;A Rev., 17, 251, doi:   10.1007/s00159-009-0020-6  
+
+  
+      
+  [148] 
+ 
+Stringer, K. M., Long, J. P., Macri, L. M., et al. 2019, AJ, 158, 16, doi:   10.3847/1538-3881/ab1f46  
+
+  
+      
+  [149] 
+ 
+Su, K. Y. L., Kennedy, G. M., Schlawin, E., Jackson, A. P., &amp; Rieke, G. H. 2022, ApJ, 927, 135, doi:   10.3847/1538-4357/ac4bbb  
+
+  
+      
+  [150] 
+ 
+Su, K. Y. L., Rieke, G. H., Melis, C., et al. 2020, The Astrophysical Journal, 898, 21, doi:   10.3847/1538-4357/ab9c9b  
+
+  
+      
+  [151] 
+ 
+Suárez Mascareño, A., Rebolo, R., &amp; González Hernández, J. I. 2016, A&amp;A, 595, A12, doi:   10.1051/0004-6361/201628586  
+
+  
+      
+  [152] 
+ 
+Theissen, C. A., &amp; West, A. A. 2017, AJ, 153, 165, doi:   10.3847/1538-3881/aa6343  
+
+  
+      
+  [153] 
+ 
+Tokovinin, A., &amp; Kiyaeva, O. 2016, MNRAS, 456, 2070, doi:   10.1093/mnras/stv2825  
+
+  
+      
+  [154] 
+ 
+Tonry, J. L., Stubbs, C. W., Lykke, K. R., et al. 2012, ApJ, 750, 99, doi:   10.1088/0004-637X/750/2/99  
+
+  
+      
+  [155] 
+ 
+Toriumi, S., &amp; Wang, H. 2019, Living Reviews in Solar Physics, 16, 3, doi:   10.1007/s41116-019-0019-7  
+
+  
+      
+  [156] 
+ 
+Tzanidakis, A., Davenport, J. R. A., Bellm, E. C., &amp; Wang, Y. 2023, ApJ, 955, 69, doi:   10.3847/1538-4357/aceda7  
+
+  
+      
+  [157] 
+ 
+van Dam, D. M., &amp; Kenworthy, M. A. 2024, A&amp;A, 687, A11, doi:   10.1051/0004-6361/202245620  
+
+  
+      
+  [158] 
+ 
+van Groeningen, M. G. J., Castro-Ginard, A., Brown, A. G. A., Casamiquela, L., &amp; Jordi, C. 2023, A&amp;A, 675, A68, doi:   10.1051/0004-6361/202345952  
+
+  
+      
+  [159] 
+ 
+Vanderbosch, Z. P., Rappaport, S., Guidry, J. A., et al. 2021, ApJ, 917, 41, doi:   10.3847/1538-4357/ac0822  
+
+  
+      
+  [160] 
+ 
+Vanderplas, J., Connolly, A., Ivezić, Ž., &amp; Gray, A. 2012, in Conference on Intelligent Data Understanding (CIDU), 47 –54, doi:   10.1109/CIDU.2012.6382200  
+
+  
+      
+  [161] 
+ 
+Vioque, M., Oudmaijer, R. D., Schreiner, M., et al. 2020, A&amp;A, 638, A21, doi:   10.1051/0004-6361/202037731  
+
+  
+      
+  [162] 
+ 
+Virtanen, P., Gommers, R., Oliphant, T. E., et al. 2020a, Nature Methods, 17, 261, doi:   10.1038/s41592-019-0686-2  
+
+  
+      
+  [163] 
+ 
+—. 2020b, Nature Methods, 17, 261, doi:   10.1038/s41592-019-0686-2  
+
+  
+      
+  [164] 
+ 
+von Neumann, J. 1941a, The Annals of Mathematical Statistics, 12, 367 , doi:   10.1214/aoms/1177731677  
+
+  
+      
+  [165] 
+ 
+—. 1941b, The Annals of Mathematical Statistics, 12, 367 , doi:   10.1214/aoms/1177731677  
+
+  
+      
+  [166] 
+ 
+Wagg, T., Breivik, K., Renzo, M., &amp; Price-Whelan, A. M. 2025, The Astrophysical Journal Supplement Series, 276, 16, doi:   10.3847/1538-4365/ad8b1f  
+
+  
+      
+  [167] 
+ 
+Watkins, L. L., Evans, N. W., Belokurov, V., et al. 2009, MNRAS, 398, 1757, doi:   10.1111/j.1365-2966.2009.15242.x  
+
+  
+      
+  [168] 
+ 
+Watson, C. L., Henden, A. A., &amp; Price, A. 2006, Society for Astronomical Sciences Annual Symposium, 25, 47
+
+  
+      
+  [169] 
+ 
+Wilson, A. J., Lakeland, B. S., Wilson, T. J., &amp; Naylor, T. 2023, MNRAS, 521, 354, doi:   10.1093/mnras/stad301  
+
+  
+      
+  [170] 
+ 
+Witham, A. R., Knigge, C., Gänsicke, B. T., et al. 2006, MNRAS, 369, 581, doi:   10.1111/j.1365-2966.2006.10395.x  
+
+  
+      
+  [171] 
+ 
+Woźniak, P. R., Vestrand, W. T., Akerlof, C. W., et al. 2004, AJ, 127, 2436, doi:   10.1086/382719  
+
+  
+      
+  [172] 
+ 
+Wright, E. L., Eisenhardt, P. R. M., Mainzer, A. K., et al. 2010, AJ, 140, 1868, doi:   10.1088/0004-6256/140/6/1868  
+
+  
+      
+  [173] 
+ 
+—. 2019, AllWISE Source Catalog, IPAC, doi:   10.26131/IRSA1  
+
+  
+      
+  [174] 
+ 
+Wright, J. T., Cartier, K. M. S., Zhao, M., Jontof-Hutter, D., &amp; Ford, E. B. 2016, ApJ, 816, 17, doi:   10.3847/0004-637X/816/1/17  
+
+  
+      
+  [175] 
+ 
+Wright, J. T., &amp; Sigurdsson, S. 2016, ApJ, 829, L3, doi:   10.3847/2041-8205/829/1/L3  
+
+  
+      
+  [176] 
+ 
+Wyatt, M. C. 2008, ARA&amp;A, 46, 339, doi:   10.1146/annurev.astro.45.051806.110525  
+
+  
+      
+  [177] 
+ 
+—. 2018, in Handbook of Exoplanets, ed. H. J. Deeg &amp; J. A. Belmonte (Springer Nature), 146, doi:   10.1007/978-3-319-55333-7_146  
+
+  
+      
+  [178] 
+ 
+Zakamska, N. L., Adamane Pallathadka, G., Bizyaev, D., et al. 2025, arXiv e-prints, arXiv:2507.05367, doi:   10.48550/arXiv.2507.05367  
+
+  
+      
+  [179] 
+ 
+Zhang, J., Xiang, M., Yu, J., et al. 2024, ApJS, 272, 40, doi:   10.3847/1538-4365/ad41b6  
+
+  
+      
+  [180] 
+ 
+Ziegler, C., Tokovinin, A., Briceño, C., et al. 2020, AJ, 159, 19, doi:   10.3847/1538-3881/ab55e9  
+
+  
+    
+ 
+ 
+  
+ 
+ Appendix A 
+
+ 
+ Here we present a compilation of all our identified main-sequence dipper ZTF light curves in the    g  g    and    r  r    bandpasses. The data have been collated from IRSA Data Release 22. Figures   24  -  23   show light curves exhibiting a single identified dipping event, while Figures   27  -  28   display systems with multiple dimming events detected during our observational baseline. At the top of each light curve, we list the ZTF coordinates for each identified star. 
+ 
+  
+  Figure 23:  Normalized flux ZTF     g  ​  r   gr    light curves identified with one unique dip. The black shaded line indicates the time of the photometric dip identified in this study. 
+ 
+  
+ 
+ 
+ 
+ Gaia DR3 ID 
+ R.A 
+ Dec 
+ G 0    12    12 
+                 12 
+                
+                
+                
+               StarHorse 2022  absolute magnitude corrected from extinction.    
+ G  BP   - G  RP    13    13 
+                 13 
+                
+                
+                
+               StarHorse 2022  dereddened BP-RP Gaia color.    
+ Distance  14    14 
+                 14 
+                
+                
+                
+              50  ith   percentile distances derived from  StarHorse 2022.     
+ t      dip   {}_{\text{dip}}     15    15 
+                 15 
+                
+                
+                
+              Mean time of the deepest dip.    
+ N      Dips   {}_{\text{Dips}}     
+ 
+  
+  
+  
+ (mag) 
+ (mag) 
+ (kpc) 
+ (MJD) 
+   
+ 
+ 4319330107178019200 
+ 288.43875 
+ 13.36944 
+ 4.288 
+ 0.678 
+ 2.091 
+ 58643.299 
+ 1.0  
+ 
+ 3121854222422204544 
+ 93.59962 
+ -0.25528 
+ 7.026 
+ 1.243 
+ 0.86 
+ 58787.517 
+ 1.0  
+ 
+ 446400591305341056 
+ 49.02593 
+ 54.09025 
+ 3.696 
+ 0.781 
+ 1.104 
+ 59055.467 
+ 1.0  
+ 
+ 2285460370033812864 
+ 327.52656 
+ 80.14685 
+ 5.313 
+ 1.01 
+ 1.274 
+ 59779.271 
+ 1.0  
+ 
+ 198430753251200128 
+ 73.67696 
+ 37.70347 
+ 4.931 
+ 0.838 
+ 1.084 
+ 58540.282 
+ 1.0  
+ 
+ 2082534881979041280 
+ 303.76791 
+ 46.45553 
+ 5.867 
+ 1.101 
+ 0.33 
+ 58252.489 
+ 1.0  
+ 
+ 2079894366138598656 
+ 294.41874 
+ 44.81552 
+ 4.957 
+ 0.79 
+ 4.301 
+ 59484.241 
+ 1.0  
+ 
+ 2174227726473890176 
+ 324.54651 
+ 53.85427 
+ 5.047 
+ 0.865 
+ 0.899 
+ 58799.222 
+ 1.0  
+ 
+ 428654920313727744 
+ 7.68843 
+ 60.64189 
+ 5.561 
+ 0.929 
+ 1.851 
+ 58333.34 
+ 1.0  
+ 
+ 508972801614364032 
+ 24.37886 
+ 58.27367 
+ 4.658 
+ 0.824 
+ 1.793 
+ 58877.125 
+ 1.0  
+ 
+ 512103523536262144 
+ 25.53477 
+ 63.66452 
+ 4.328 
+ 0.844 
+ 0.643 
+ 59065.39 
+ 1.0  
+ 
+ 2126217688671428864 
+ 290.79236 
+ 44.36126 
+ 4.734 
+ 0.796 
+ 0.987 
+ 58257.476 
+ 1.0  
+ 
+ 1989462803234296832 
+ 345.37488 
+ 52.66552 
+ 6.91 
+ 1.361 
+ 0.496 
+ 59816.387 
+ 1.0  
+ 
+ 4208785414254570368 
+ 295.93436 
+ -6.18203 
+ 4.582 
+ 0.791 
+ 1.673 
+ 58318.334 
+ 1.0  
+ 
+ 4165810383809607808 
+ 267.36017 
+ -7.41839 
+ 3.868 
+ 0.765 
+ 1.473 
+ 58291.272 
+ 1.0  
+ 
+ 166212073259272832 
+ 65.34766 
+ 30.73762 
+ 5.994 
+ 1.083 
+ 0.432 
+ 59922.367 
+ 1.0  
+ 
+ 2686018434626245888 
+ 321.69203 
+ -1.25194 
+ 5.269 
+ 1.064 
+ 1.145 
+ 58326.377 
+ 1.0  
+ 
+ 2168271294020636800 
+ 311.1466 
+ 49.98304 
+ 4.31 
+ 0.806 
+ 1.581 
+ 58271.453 
+ 1.0  
+ 
+ 1956436050910998784 
+ 333.13294 
+ 40.09462 
+ 6.713 
+ 1.303 
+ 0.878 
+ 59126.323 
+ 1.0  
+ 
+ 2067746141339717120 
+ 307.91981 
+ 40.76595 
+ 3.941 
+ 0.701 
+ 1.295 
+ 58646.477 
+ 1.0  
+ 
+ 1862110906882967552 
+ 306.6495 
+ 31.67113 
+ 6.091 
+ 1.11 
+ 1.069 
+ 59525.134 
+ 1.0  
+ 
+ 2279847496317770240 
+ 339.21377 
+ 75.91337 
+ 5.282 
+ 0.911 
+ 2.673 
+ 58771.335 
+ 1.0  
+ 
+ 425286325927143936 
+ 11.79256 
+ 59.35174 
+ 4.606 
+ 0.775 
+ 1.43 
+ 59453.343 
+ 1.0  
+ 
+ 184965210441328896 
+ 75.62383 
+ 33.96783 
+ 4.972 
+ 0.89 
+ 1.414 
+ 59426.487 
+ 1.0  
+ 
+ 200936780769225088 
+ 75.61856 
+ 41.33001 
+ 6.059 
+ 1.016 
+ 0.832 
+ 59542.202 
+ 1.0  
+ 
+ … 
+ … 
+ … 
+ … 
+ … 
+ … 
+ … 
+ …  
+ 
+ 1132318104107576064 
+ 149.50826 
+ 79.7546 
+ 6.564 
+ 1.218 
+ 0.865 
+ 58364.507 
+ 2.0  
+ 
+ 5677433705699331328 
+ 144.75644 
+ -20.05037 
+ 5.684 
+ 0.935 
+ 1.231 
+ 59198.439 
+ 2.0  
+ 
+ 4898717140928169344 
+ 69.11309 
+ -21.21456 
+ 6.502 
+ 1.067 
+ 2.094 
+ 59260.149 
+ 2.0  
+ 
+ 2072562856964901760 
+ 299.20706 
+ 38.80473 
+ 5.698 
+ 1.002 
+ 2.231 
+ 59689.447 
+ 2.0  
+ 
+  Table 2:  Main sequence dipper candidates including their observed properties. This table will be provided in its entirety in machine-readable form in the online journal.  
+ 
+  
+  Figure 24:  Continued, normalized flux ZTF     g  ​  r   gr    light curves identified with one unique dip. The black shaded line indicates the time of the photometric dip identified in this study. 
+ 
+  
+  
+  Figure 25:  Continued, normalized flux ZTF     g  ​  r   gr    light curves identified with one unique dip. The black shaded line indicates the time of the photometric dip identified in this study. 
+ 
+  
+  
+  Figure 26:  Continued, normalized flux ZTF     g  ​  r   gr    light curves identified with one unique dip. The black shaded line indicates the time of the photometric dip identified in this study. 
+ 
+  
+  
+  Figure 27:  Normalized flux ZTF     g  ​  r   gr    light curves identified with multiple dips. The black shaded line indicates the time of the photometric dip identified in this study. 
+ 
+  
+  
+  Figure 28:  Continued, normalized flux ZTF     g  ​  r   gr    light curves identified with multiple dips. The black shaded line indicates the time of the photometric dip identified in this study. 
+ 
+  
+ 
+ 
+ Appendix B 
+
+ 
+ For direct comparison to our final stellar locus selection, in Figure   29   we present the Pan-STARRS1 color-color     (   r  −  i   )   (r-i)    versus     (   g  −  r   )   (g-r)    diagram compared to the work of   Covey et al. [35]   and Table   3   with our color-color stellar locus values. Since the original color values of   Covey et al. [35]   were reported in the SDSS filters, we applied the appropriate photometric corrections to convert them to the PS1 system  [ 154 ] . 
+ 
+ 
+ 
+ 
+      (   r  −  i   )   PS1   (r-i)_{\textit{PS1}}    
+      (   g  −  r   )    P  ​  S  ​  1    (g-r)_{PS1}     
+ 
+ -0.03 
+ 0.10  
+ 
+ 0.07 
+ 0.25  
+ 
+ 0.14 
+ 0.39  
+ 
+ 0.21 
+ 0.53  
+ 
+ 0.30 
+ 0.68  
+ 
+ 0.39 
+ 0.84  
+ 
+ 0.48 
+ 0.99  
+ 
+ 0.56 
+ 1.11  
+ 
+ 0.64 
+ 1.16  
+ 
+ 0.72 
+ 1.18  
+ 
+ 0.81 
+ 1.18  
+ 
+  Table 3:  Pan-STARRS1 color-color locus presented in this work. 
+ 
+  
+  Figure 29:  Comparison of the Pan-STARRS1 color-color diagram between this work and   Covey et al. [35]  . 
+ 
+  
+ 
+ 
+ Appendix C 
+
+ 
+ We conduct a 1-arcsecond cone search in VizieR around every main-sequence dipper candidate in search of potential classification of contaminating sources. Table   4   presents all objects returned that have been potentially flagged to belong to another variable star classification (e.g.,  YSO, AGN, RR Lyrae, BYDRa) or belong to a star-forming and open cluster. For each identification, we provide a brief comment on the classification of the source. We note that these sources remained in the working sample, but we mark them here for cautious interpretation of true main-sequence dippers. 
+ 
+ 
+  Table 4:  Summary table of potential contaminant candidates. 
+ 
+ 
+ 
+ RA (deg) 
+ Dec (deg) 
+ Reference 
+ Comments  
+ 
+ 
+ 
+ 288.43875 
+     +  13.36945   +13.36945    
+  [ 60 ]  
+ 
+ 
+ Possible planetary nebulae. Marked with H   α  \alpha    excess emission discussed in Section   IV.7  . 
+   
+ 
+ 49.02592 
+     +  54.09026   +54.09026    
+  [ 169 ]  
+ 
+ 
+ Flagged as potential class II YSO. However, the posterior probability of belonging to this class is very close to 0. 
+   
+ 
+ 327.52655 
+     +  80.14685   +80.14685    
+  [ 61 ]  
+ 
+ 
+ Flagged as potential AGN, though Gaia astrometry indicates the source is stellar. 
+   
+ 
+ 73.67696 
+     +  37.70348   +37.70348    
+  [ 169 ,  89 ]  
+ 
+ 
+ Flagged as potential class II YSO (posterior probability       ≃  0   \simeq 0   ). Possibly associated with the open cluster COIN-Gaia-15 with 12% membership probability. 
+   
+ 
+ 303.76791 
+     +  46.45554   +46.45554    
+  [ 63 ]  
+ 
+ 
+ Flagged as potential ellipsoidal binary candidate with a 3.07 day period; quality score is zero. 
+   
+ 
+ 324.54651 
+     +  53.85428   +53.85428    
+  [ 27 ]  
+ 
+ 
+ Flagged as BYDra like variable with score 0.3. 
+   
+ 
+ 7.68842 
+     +  60.64190   +60.64190    
+  [ 158 ]  
+ 
+ 
+ Flagged as member of open cluster NGC 129 with 0.1 membership probability. 
+   
+ 
+ 24.37885 
+     +  58.27367   +58.27367    
+  [ 161 ]  
+ 
+ 
+ Flagged as Herbig Ae/Be star with 0.96 probability of belonging to another class. 
+   
+ 
+ 25.53476 
+     +  63.66453   +63.66453    
+  [ 169 ]  
+ 
+ 
+ Flagged as potential class II YSO; posterior probability       ≃  0   \simeq 0   . 
+   
+ 
+ 319.35297 
+     +  57.53858   +57.53858    
+  [ 143 ]  
+ 
+ 
+ Flagged as potential RR Lyrae class with    ∼  \sim   0 RRab/RRc classification score. 
+   
+ 
+ 321.69202 
+     −  01.25193   -01.25193    
+  [ 57 ,  167 ]  
+ 
+ 
+ Flagged as BY Dra like variable and RR Lyrae with ‘no valid period/score. 
+   
+ 
+ 333.13293 
+     +  40.09462   +40.09462    
+  [ 168 ]  
+ 
+ 
+ Flagged as rotational variable in the Variable Star IndeX. 
+   
+ 
+ 307.91980 
+     +  40.76595   +40.76595    
+  [ 66 ,  169 ]  
+ 
+ 
+ Near the Cygnus OB2 complex (Subaru/HSC). Also flagged as potential class II YSO (posterior probability       ≃  0   \simeq 0   ). 
+   
+ 
+ 306.64951 
+     +  31.67113   +31.67113    
+  [ 169 ]  
+ 
+ 
+ Flagged as potential class II YSO; posterior probability       ≃  0   \simeq 0   . 
+   
+ 
+ 11.79259 
+     +  59.35175   +59.35175    
+  [ 169 ]  
+ 
+ 
+ Flagged as potential class II YSO; posterior probability       ≃  0   \simeq 0   . 
+   
+ 
+ 75.61857 
+     +  41.33002   +41.33002    
+  [ 27 ]  
+ 
+ 
+ Flagged as BYDra like variable with score 0.2. 
+   
+ 
+ 78.79917 
+     +  32.23527   +32.23527    
+  [ 169 ]  
+ 
+ 
+ Flagged as potential class II YSO; posterior probability       ≃  0   \simeq 0   . 
+   
+ 
+ 3.19585 
+     +  19.50401   +19.50401    
+  [ 122 ,  179 ]  
+ 
+ 
+ Spectroscopic binary and variable star with 22 km s  -1   RV amplitude; no validity score. Possible active star (reported    S  S   –index). 
+   
+ 
+ 329.29440 
+     +  56.26047   +56.26047    
+  [ 89 ]  
+ 
+ 
+ Possibly associated with open cluster UBC 155 (16% membership probability). 
+   
+ 
+ 49.64246 
+     +  60.55436   +60.55436    
+  [ 161 ]  
+ 
+ 
+ Flagged as Herbig Ae/Be star with 0.97 probability of belonging to another class. 
+   
+ 
+ 267.68390 
+     −  00.37390   -00.37390    
+  [ 168 ]  
+ 
+ 
+ Flagged as rotational variable in the Variable Star IndeX. 
+   
+ 
+ 13.84079 
+     +  78.90650   +78.90650    
+  [ 76 ]  
+ 
+ 
+ Reported counts from LOFAR. 
+   
+ 
+ 350.72440 
+     +  49.54533   +49.54533    
+  [ 117 ]  
+ 
+ 
+ Listed in variable/periodic and contact‐binary catalogues, but internal flags indicate it is neither EB nor variable. 
+   
+ 
+ 43.15890 
+     +  72.34585   +72.34585    
+  [ 76 ]  
+ 
+ 
+ Reported counts from LOFAR. 
+   
+ 
+ 84.77379 
+     −  01.48112   -01.48112    
+  [ 42 ]  
+ 
+ 
+ Flagged with 89% probability of membership in the Collinder 70 open cluster. 
+   
+ 
+ 69.11308 
+     −  21.21455   -21.21455    
+  [ 148 ]  
+ 
+ 
+ Flagged as RR Lyrae with RRab probability 0.0001. 
+   
+ 
+ 303.02484 
+     +  31.29017   +31.29017    
+  [ 169 ]  
+ 
+ 
+ Flagged as potential class II YSO; posterior probability       ≃  0   \simeq 0   . 
+   
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+   
+    Experimental support, please
+     view the build logs 
+    for errors. Generated by
+     
+       
+        L
+         A 
+        T
+         E 
+       
+       xml 
+       
+     .
+   
+   
+     Instructions for reporting errors 
+     We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+      support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+      methods listed below: 
+     
+       Click the "Report Issue"  ( 
+             
+           )  button, located in the page header. 
+     
+      Tip:  You can select the relevant text first, to include it in your report. 
+     Our team has already identified  the following issues . We appreciate your time reviewing and reporting rendering errors we
+      may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+      should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+      all. 
+     Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a  list of packages that need conversion , and welcome  developer contributions . 
+   
+  
+   
+     
+       
+        We gratefully acknowledge support from our   major funders  ,
+          member institutions   ,    ,
+        and all contributors.
+       
+       
+         About   &middot; 
+         Help   &middot; 
+         Contact   &middot; 
+         Subscribe   &middot; 
+         Copyright   &middot; 
+         Privacy   &middot; 
+         Accessibility   &middot; 
+         Operational Status  (opens in new tab)  
+       
+     
+   
+  
+   
+      
+       
+     
+   
+  
+ 

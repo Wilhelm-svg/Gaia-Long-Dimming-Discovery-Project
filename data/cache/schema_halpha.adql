@@ -1,0 +1,3 @@
+-- service: https://gea.esac.esa.int/tap-server/tap
+-- fetched: 2026-12-06 12:30:12
+SELECT table_name, column_name, description FROM tap_schema.columns WHERE table_name LIKE 'gaiadr4.%' AND (column_name LIKE '%alpha%' OR description LIKE '%H-alpha%' OR description LIKE '%Halpha%' OR description LIKE '%H alpha%')

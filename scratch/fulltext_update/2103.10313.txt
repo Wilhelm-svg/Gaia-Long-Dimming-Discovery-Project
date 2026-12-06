@@ -1,0 +1,2128 @@
+  
+ 
+ 
+ Dipper-like variability of the Gaia alerted young star V555 Ori 
+ 
+ 
+ 
+ 
+   
+ 
+ 
+  // Restore the saved color scheme preference, or
+  // enact the browser preference if "automatic", 
+  // without expecting DOM load to have completed.
+  //
+  // Also restore any saved readingmode and ToC display preferences.
+  function initializeReadingPreferences() {
+    let saved_theme = localStorage.getItem("ar5iv_theme") || "automatic";
+    if (saved_theme === "automatic") {
+      if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        saved_theme = "dark";
+      }
+    }
+    if (saved_theme == "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      document.documentElement.setAttribute("data-theme", "light");
+    }
+
+    const tocDisplay = localStorage.getItem('arxiv_html_paper_toc_display');
+    if (tocDisplay) {
+      document.documentElement.setAttribute("data-toc-display", tocDisplay);
+    }
+    const readingMode = localStorage.getItem('arxiv_html_paper_reading_mode');
+    if (readingMode) {
+      document.documentElement.setAttribute("data-reading-mode", readingMode);
+    }
+  }
+  // Run as soon as JS starts, to minimize repainting
+  initializeReadingPreferences();
+ 
+ 
+ 
+ 
+ 
+ 
+  
+  
+  /* Reading mode hides the chrome and the empty .arxiv-html-header marker: the pinned JS reads
+     the marker's display to know which way to toggle. The marker draws no box. */
+  .arxiv-html-header { display: contents; }
+  html[data-reading-mode="enabled"] :is(.arxiv-html-site-chrome, .arxiv-html-header, .ds-site-footer) { display: none; }
+  /* The paper controls' icons are blocks, so they sit centred (the pinned JS shows the theme
+     icon by making its span a block). */
+  .arxiv-html-site-chrome .ds-site-header-tools svg { display: block; width: 18px; height: 18px; flex-shrink: 0; fill: currentColor; }
+  /* ar5iv dims every image in dark mode and puts it on a white wash, for paper figures;
+     arXiv's own render as they are (the logo on the bar, the funder logos on their white
+     chips). Important: ar5iv's dark rules are unlayered, as specific as
+     :root:not([data-theme]) img:not(.ltx_no_dark_filter). */
+  :is(.ds-site-header, .ds-site-footer) img { filter: none !important; }
+  .ds-site-header img { background-color: transparent !important; }
+
+  /* Wide (the theme's 1280px): the theme lays the body out as a grid whose full-width top rows
+     were the band's and its sticky reader bar's. The band takes the first and scrolls away; the
+     header, the paper's bar (no site navigation, the paper's controls), takes the second and
+     stays in view, the one sticky bar, with the anchor clearance that requires (DESIGN-POLICIES).
+     The controls show their names. */
+  @media (min-width: 1280px) {
+    html { scroll-padding-top: 80px; }
+    .arxiv-html-site-chrome { display: contents; }
+    .arxiv-html-site-chrome > #ds-announcement { grid-area: announce; }
+    .arxiv-html-site-chrome > .ds-site-header { grid-area: header; position: sticky; top: 0; z-index: 3; }
+    .arxiv-html-site-chrome .tool-icon { display: none; }
+  }
+  /* Narrow: the header scrolls away, and the controls show icons (names kept for screen
+     readers; Why HTML? goes). The theme's contents panel is fixed below where its old sticky
+     bar was, and hidden only once the reader has closed it, so until then it is an invisible box
+     over the header and the paper: it shows only while open, under the chrome, in its place in
+     the page. The paper's footer (build logs, reporting instructions) keeps the text's side
+     inset; the theme gives it none, so it met the screen edges. */
+  @media (max-width: 1279px) {
+    .arxiv-html-site-chrome .tool-wide { display: none; }
+    .arxiv-html-site-chrome .tool-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    html:not([data-toc-display="block"]) .ltx_page_navbar { display: none; }
+    .ltx_page_navbar { position: absolute; top: auto; }
+    .arxiv-html-footer { padding-inline: 1rem; }
+  }
+  
+ 
+ Skip to main content 
+ 
+   
+     
+       Report GitHub Issue 
+       × 
+     
+
+     
+       Title: 
+       
+
+       Content selection saved. Describe the issue below: 
+
+       Description: 
+        
+     
+
+     
+       Submit without GitHub 
+       Submit in GitHub 
+     
+   
+  
+  
+  
+  
+ 
+    
+   
+     
+   
+   
+     
+         
+     
+   
+      Why HTML? 
+     
+          Report Issue 
+          
+           Back to Abstract 
+     
+     
+          Download PDF 
+          
+           Contents 
+     
+     
+          Reading mode 
+     
+     
+                         Colour theme 
+       
+  
+  
+ 
+ 
+   Abstract   
+    1  Introduction   
+    2  Observations and data reduction  
+ 
+    2.1  Follow-up optical photometry   
+    2.2  Follow-up infrared photometry   
+    2.3  Publicly available photometric observations   
+    2.4  Optical spectroscopy   
+  
+    3  Results  
+ 
+    3.1  Light curves   
+    3.2  Colour variations   
+    3.3  Frequency analysis   
+    3.4  Optical spectra   
+  
+    4  Discussion  
+ 
+    4.1  Long-term variability: obscuration or outburst?   
+    4.2  The circumstellar structure of V555 Ori   
+    4.3  The origin of the short-term variability   
+    4.4  A twin of AA Tau?   
+  
+    5  Summary   
+   References   
+    A  Photometry for V555 Ori   
+  
+ 
+ 
+ 
+   
+    License: arXiv.org perpetual non-exclusive license
+   
+   
+arXiv:2103.10313v2 [astro-ph.SR] 24 Mar 2021 
+  
+ 
+ Dipper-like variability of the Gaia alerted young star V555 Ori 
+   2021    Dipper-like variability of the Gaia alerted young star V555 Ori  –  4     
+ 
+ 
+ Zsófia Nagy
+  
+     
+ Elza Szegedi-Elek
+   †    †  thanks:  E-mail: nagy.zsofia@csfk.org     
+  Affiliation:  Konkoly Observatory, Research Centre for Astronomy and Earth Sciences, Eötvös Loránd Research Network (ELKH)H-1121 Budapest, Konkoly Thege Miklós út 15-17., Hungary
+    
+     
+ Péter Ábrahám
+   
+  Affiliation:  Konkoly Observatory, Research Centre for Astronomy and Earth Sciences, Eötvös Loránd Research Network (ELKH)H-1121 Budapest, Konkoly Thege Miklós út 15-17., Hungary
+    
+     
+ Ágnes Kóspál
+   
+  Affiliation:  Konkoly Observatory, Research Centre for Astronomy and Earth Sciences, Eötvös Loránd Research Network (ELKH)H-1121 Budapest, Konkoly Thege Miklós út 15-17., Hungary
+ 
+  Affiliation:  ELTE Eötvös Loránd University, Institute of Physics, Pázmány Péter sétány 1/A, H-1117 Budapest, Hungary
+    
+     
+ Attila Bódi
+   
+  Affiliation:  Konkoly Observatory, Research Centre for Astronomy and Earth Sciences, Eötvös Loránd Research Network (ELKH)H-1121 Budapest, Konkoly Thege Miklós út 15-17., Hungary
+ 
+  Affiliation:  ELTE Eötvös Loránd University, Institute of Physics, Pázmány Péter sétány 1/A, H-1117 Budapest, Hungary
+ 
+  Affiliation:  Max Planck Institute for Astronomy, Königstuhl 17, D-69117 Heidelberg, Germany
+    
+     
+ Jérôme Bouvier
+   
+  Affiliation:  Konkoly Observatory, Research Centre for Astronomy and Earth Sciences, Eötvös Loránd Research Network (ELKH)H-1121 Budapest, Konkoly Thege Miklós út 15-17., Hungary
+ 
+  Affiliation:  ELTE Eötvös Loránd University, Institute of Physics, Pázmány Péter sétány 1/A, H-1117 Budapest, Hungary
+ 
+  Affiliation:  MTA CSFK Lendület Near-Field Cosmology Research Group
+    
+     
+ Mária Kun
+   
+  Affiliation:  Univ. Grenoble Alpes, CNRS, IPAG, F-38000 Grenoble, France
+    
+     
+ Attila Moór
+   
+  Affiliation:  Konkoly Observatory, Research Centre for Astronomy and Earth Sciences, Eötvös Loránd Research Network (ELKH)H-1121 Budapest, Konkoly Thege Miklós út 15-17., Hungary
+    
+     
+ Borbála Cseh
+   
+  Affiliation:  Konkoly Observatory, Research Centre for Astronomy and Earth Sciences, Eötvös Loránd Research Network (ELKH)H-1121 Budapest, Konkoly Thege Miklós út 15-17., Hungary
+ 
+  Affiliation:  ELTE Eötvös Loránd University, Institute of Physics, Pázmány Péter sétány 1/A, H-1117 Budapest, Hungary
+    
+     
+ Anikó Farkas-Takács
+   
+  Affiliation:  Konkoly Observatory, Research Centre for Astronomy and Earth Sciences, Eötvös Loránd Research Network (ELKH)H-1121 Budapest, Konkoly Thege Miklós út 15-17., Hungary
+    
+     
+ Ottó Hanyecz
+   
+  Affiliation:  Konkoly Observatory, Research Centre for Astronomy and Earth Sciences, Eötvös Loránd Research Network (ELKH)H-1121 Budapest, Konkoly Thege Miklós út 15-17., Hungary
+    
+     
+ Simon Hodgkin
+   
+  Affiliation:  Konkoly Observatory, Research Centre for Astronomy and Earth Sciences, Eötvös Loránd Research Network (ELKH)H-1121 Budapest, Konkoly Thege Miklós út 15-17., Hungary
+    
+     
+ Bernadett Ignácz
+   
+  Affiliation:  Institute of Astronomy, Madingley Road, Cambridge CB3 0HA, UK
+    
+     
+ Csaba Kiss
+   
+  Affiliation:  Konkoly Observatory, Research Centre for Astronomy and Earth Sciences, Eötvös Loránd Research Network (ELKH)H-1121 Budapest, Konkoly Thege Miklós út 15-17., Hungary
+    
+     
+ Réka Könyves-Tóth
+   
+  Affiliation:  Konkoly Observatory, Research Centre for Astronomy and Earth Sciences, Eötvös Loránd Research Network (ELKH)H-1121 Budapest, Konkoly Thege Miklós út 15-17., Hungary
+ 
+  Affiliation:  ELTE Eötvös Loránd University, Institute of Physics, Pázmány Péter sétány 1/A, H-1117 Budapest, Hungary
+    
+     
+ Levente Kriskovics
+   
+  Affiliation:  Konkoly Observatory, Research Centre for Astronomy and Earth Sciences, Eötvös Loránd Research Network (ELKH)H-1121 Budapest, Konkoly Thege Miklós út 15-17., Hungary
+    
+     
+ Gábor Marton
+   
+  Affiliation:  Konkoly Observatory, Research Centre for Astronomy and Earth Sciences, Eötvös Loránd Research Network (ELKH)H-1121 Budapest, Konkoly Thege Miklós út 15-17., Hungary
+ 
+  Affiliation:  ELTE Eötvös Loránd University, Institute of Physics, Pázmány Péter sétány 1/A, H-1117 Budapest, Hungary
+    
+     
+ László Mészáros
+   
+  Affiliation:  Konkoly Observatory, Research Centre for Astronomy and Earth Sciences, Eötvös Loránd Research Network (ELKH)H-1121 Budapest, Konkoly Thege Miklós út 15-17., Hungary
+ 
+  Affiliation:  ELTE Eötvös Loránd University, Institute of Physics, Pázmány Péter sétány 1/A, H-1117 Budapest, Hungary
+    
+     
+ András Ordasi
+   
+  Affiliation:  Konkoly Observatory, Research Centre for Astronomy and Earth Sciences, Eötvös Loránd Research Network (ELKH)H-1121 Budapest, Konkoly Thege Miklós út 15-17., Hungary
+    
+     
+ András Pál
+   
+  Affiliation:  Konkoly Observatory, Research Centre for Astronomy and Earth Sciences, Eötvös Loránd Research Network (ELKH)H-1121 Budapest, Konkoly Thege Miklós út 15-17., Hungary
+    
+     
+ Paula Sarkis
+   
+  Affiliation:  Konkoly Observatory, Research Centre for Astronomy and Earth Sciences, Eötvös Loránd Research Network (ELKH)H-1121 Budapest, Konkoly Thege Miklós út 15-17., Hungary
+    
+     
+ Krisztián Sárneczky
+   
+  Affiliation:  Max Planck Institute for Astronomy, Königstuhl 17, D-69117 Heidelberg, Germany
+    
+     
+ Ádám Sódor
+   
+  Affiliation:  Konkoly Observatory, Research Centre for Astronomy and Earth Sciences, Eötvös Loránd Research Network (ELKH)H-1121 Budapest, Konkoly Thege Miklós út 15-17., Hungary
+    
+     
+ László Szabados
+   
+  Affiliation:  Konkoly Observatory, Research Centre for Astronomy and Earth Sciences, Eötvös Loránd Research Network (ELKH)H-1121 Budapest, Konkoly Thege Miklós út 15-17., Hungary
+    
+     
+ Zsófia Marianna Szabó
+   
+  Affiliation:  Konkoly Observatory, Research Centre for Astronomy and Earth Sciences, Eötvös Loránd Research Network (ELKH)H-1121 Budapest, Konkoly Thege Miklós út 15-17., Hungary
+    
+     
+ Róbert Szakáts
+   
+  Affiliation:  Konkoly Observatory, Research Centre for Astronomy and Earth Sciences, Eötvös Loránd Research Network (ELKH)H-1121 Budapest, Konkoly Thege Miklós út 15-17., Hungary
+ 
+  Affiliation:  Eötvös Loránd University, Department of Astronomy, Pázmány Péter sétány 1/A, H-1117 Budapest, Hungary
+    
+     
+ Dóra Tarczay-Nehéz
+   
+  Affiliation:  Konkoly Observatory, Research Centre for Astronomy and Earth Sciences, Eötvös Loránd Research Network (ELKH)H-1121 Budapest, Konkoly Thege Miklós út 15-17., Hungary
+    
+     
+ Krisztián Vida
+   
+  Affiliation:  Konkoly Observatory, Research Centre for Astronomy and Earth Sciences, Eötvös Loránd Research Network (ELKH)H-1121 Budapest, Konkoly Thege Miklós út 15-17., Hungary
+ 
+  Affiliation:  MTA CSFK Lendület Near-Field Cosmology Research Group
+    
+     
+ Gabriella Zsidi
+   
+  Affiliation:  Konkoly Observatory, Research Centre for Astronomy and Earth Sciences, Eötvös Loránd Research Network (ELKH)H-1121 Budapest, Konkoly Thege Miklós út 15-17., Hungary
+     
+ Accepted XXX. Received YYY; in original form ZZZ 
+
+  Abstract 
+    
+ V555 Ori is a T Tauri star, whose 1.5 mag brightening was published as a  Gaia  science alert in 2017. We carried out optical and near-infrared photometric, and optical spectroscopic observations to understand the light variations. The light curves show that V555 Ori was faint before 2017, entered a high state for about a year, and returned to the faint state by mid-2018. In addition to the long-term flux evolution, quasi-periodic brightness oscillations were also evident, with a period of about 5 days. At optical wavelengths both the long-term and short-term variations exhibited colourless changes, while in the near-infrared they were consistent with changing extinction. We explain the brightness variations as the consequence of changing extinction. The object has a low accretion rate whose variation in itself would not be enough to reproduce the optical flux changes. This behaviour makes V555 Ori similar to the pre-main sequence star AA Tau, where the light changes are interpreted as periodic eclipses of the star by a rotating inner disc warp. The brightness maximum of V555 Ori was a moderately obscured (    A  V   A_{V}   =2.3 mag) state, while the extinction in the low state was     A  V   A_{V}   =6.4 mag. We found that while the  Gaia  alert hinted at an accretion burst, V555 Ori is a standard dipper, similar to the prototype AA Tau. However, unlike in AA Tau, the periodic behaviour was also detectable in the faint phase, implying that the inner disc warp remained stable in both the high and low states of the system. 
+  
+ 
+ 
+ Keywords:  Stars: variables: T Tauri – stars: pre-main sequence – Individual: V555 Ori
+
+ 
+ 
+  1  Introduction 
+
+ 
+ Classical T Tauri stars are low-mass pre-main sequence objects surrounded by a circumstellar disc. These stars are still accreting material from the disc via magnetic field lines. Variability is a characteristic of young stars. Flux changes of a few tenth of a magnitude are typically caused either by rotating stellar spots or fluctuating accretion, producing periodic or irregular light curves, respectively. 
+ 
+ 
+ Large amplitude brightening may also be present in the light curves when the accretion rate increases by several orders of magnitude due to thermal or gravitational instabilities in the disc, or perturbations by planets or close companions. This enhanced accretion rate causes outbursts in the optical light curve (  Herbig, 1977  ;   Hartmann &amp;
+Kenyon, 1996  ). Based on observations, these eruptive stars are traditionally divided into two classes: FU Orionis objects (FUors; several decades long outburst, absorption spectrum), and EX Lupi type objects (EXors, several months long repetitive outbursts, emission line dominated spectrum). 
+ 
+ 
+ Deep fadings are also detected in light-curves of pre-main sequence variables.
+The intermediate-mass UX Orionis stars (UXors) show days to weeks long eclipse-like dimming at optical wavelengths, which are likely due to discs, where dense dust clumps within an orbiting rim at the inner edge of the disc may cross the line of sight and occult the star temporarily  ( Dullemond et al., 2003 ) . Similar eclipse phenomena were identified among low-mass T Tauri stars, too. The AA Tau-like variables, or dippers, show periodic dips in their light curves, caused by eclipses of an inner disc warp maintained by a tilted magnetic field (  Bouvier
+et al., 1999  ,   Bouvier et al., 2013  ). Since the brightness variations in young stars are related to the disc, infrared variability is also seen. Understanding the cause of the optical-infrared brightness variations provides unique information on the innermost part of the system. 
+ 
+ 
+ One of the most efficient monitoring programmes to discover stars (including pre-main sequence stars) with large brightness variations is the  Gaia  alerts system. In 2017 January a  Gaia  alert was published for the pre-main sequence star V555 Ori, whose brightness increased by 1.5 mag. The source is in the Orion star forming region, at a  Gaia -based distance of     388  ±  12   388\pm 12    pc  ( Bailer-Jones et al., 2018 ) . Near-infrared photometric and spectroscopic measurements imply an effective temperature of     4300  ±  480   4300\pm 480    K (K4 spectral type), and a significant line-of-sight extinction of      A  V   =  7.98   A_{V}=7.98    mag  ( Da Rio
+et al., 2016 ) . With a K4 spectral type and broad H   α  \alpha    lines as a tracer of accretion (Table   1  ), it is a classical T Tauri star. 
+ 
+ 
+ Following-up the  Gaia  alert, we carried out a comprehensive optical and near-infrared photometric monitoring of V555 Ori. In this paper we combine these data with archival near- and mid-infrared data to better understand the nature of V555 Ori and the nature of physical processes which affect its brightness. We explain the observations and data reduction in Sect.   2  , present results on the light curves, colour variations, and the detected spectral lines in Sect.   3  , discuss the results in Sect.   4  , and summarise them in Sect.   5  . 
+ 
+ 
+ 
+  2  Observations and data reduction 
+
+ 
+ The  Gaia  alert  1    1 
+             1 
+            
+            
+            
+          http://gsaweb.ast.cam.ac.uk/alerts/alert/Gaia17afn/    reported a 1.5 mag brightening of V555 Ori (or Gaia17afn, RA(J2000)=05:35:08.71, Dec(J2000)=   −  -   04:46:52.32) on 2017 January 24. The timescale and the amplitude of the brightening suggested a potential EXor outburst.
+We downloaded multi-epoch  Gaia  G-band photometry from the alerts service webpage.
+Figure   1   shows the
+ Gaia  light curve, covering with irregular cadence the time interval between 2015 February and 2020 October.
+We supplemented these data with measurements available in public databases, and with our own new observations. 
+ 
+ 
+  2.1  Follow-up optical photometry 
+
+ 
+ Photometric observations in the     B  ​  V  ​   R  C   ​   I  C    BVR_{\rm C}I_{\rm C}    bands spanning the time interval between 2017 January and 2020 January were performed. We obtained optical imaging observations using the 60/90/180 cm Schmidt telescope at Konkoly Observatory (Hungary), starting from about a week after the  Gaia  alert. The Schmidt telescope is equipped with a 4096    ×  \times    4096 pixel Apogee Alta U16 CCD camera (pixel scale: 1.03  ′′  ).
+Images were obtained in blocks of three frames per filter, and were reduced in IRAF.  2    2 
+               2 
+              
+              
+              
+            IRAF is distributed by the National Optical Astronomy Observatories, which are operated by the Association of Universities for Research in Astronomy, Inc., under cooperative agreement with the National Science Foundation.    After bias-, dark subtraction, and flat-fielding, aperture photometry was performed on each image using the IRAF ’phot’ task. The instrumental magnitudes were transformed into the standard system using the Fourth U.S. Naval Observatory CCD Astrograph Catalog (UCAC4)  ( Zacharias et al., 2013 ) . The photometric errors were derived from quadratic sums of the formal errors of the instrumental magnitudes and the coefficients of the transformation equations. The results are shown in Table   3  . 
+ 
+ 
+ V555 Ori was also observed in the    V  V   ,     R  C   R_{\rm{C}}   , and     I  C   I_{\rm{C}}    bands with A Novel Dual Imaging CAMera (ANDICAM) installed on the SMARTS 1.3 m telescope at Cerro-Tololo Inter-American Observatory (CTIO), in Chile. The CCD for the ANDICAM is a Fairchild 447 2k    ×  \times    2k chip. Bias and flat correction for the optical images were made by the Yale SMARTS team. The measured    V  V   ,     R  C   R_{\rm{C}}   , and     I  C   I_{\rm{C}}    brightnesses are presented in Table   4  .
+The photometric errors were derived from quadratic sums of the formal errors of the instrumental magnitudes of the comparison stars and those of the coefficients of the transformation equations. 
+ 
+ 
+ 
+  2.2  Follow-up infrared photometry 
+
+ 
+ Near-infrared,     J  ​  H  ​   K  S    JHK_{S}    measurements of V555 Ori were obtained using the ANDICAM dual-channel imager on SMARTS. The infrared (IR) detector was a Rockwell 1k   ×  \times   1k HgCdTe “Hawaii” array, used with 2   ×  \times   2 binning, with     0   .  ′′   276   0\aas@@fstack{\prime\prime}276   /pixel binned scale and     2   .  ′   4  ×  2   .  ′    2\aas@@fstack{\prime}4\times 2\aas@@fstack{\prime}   4 field of view. We used the CIT/CTIO     J  ​  H  ​   K  S    JHK_{S}    IR filters. A five-point dithering was made to enable bad pixel removal and sky subtraction in the IR images. Calibration was performed using the 2MASS magnitudes of 2–3 bright stars in the field of view. The typical photometric accuracy was about 0.02–0.03 mag in all three bands. These numbers were computed as the error of the mean of the distribution of the individual calibration factors, derived for the different comparison stars at different dither positions. The results are presented in Table   4  . 
+ 
+   
+  Figure 1:  A combined    R  R   -band optical light curve of V555 Ori between 2014 and 2020. Purple circles show magnitudes obtained in the  Gaia     G  G    filter, whose spectral response is close to that of the Cousins     R  C   R_{C}   -band. The black triangle shows an average     R  C   R_{\rm{C}}    value obtained from the Pan-STARRS survey, after converting from    r  r    and    g  g    magnitudes. Light blue and green symbols show the     R  C   R_{\rm{C}}    data points measured with the SMARTS and Schmidt telescopes, respectively. Data points from the ZTF survey displayed with orange symbols were converted to     R  C   R_{\rm{C}}    magnitudes from the original    g  g    and    r  r    values. To show the behaviour of the source at mid-infrared wavelengths, we overplotted the WISE data with blue and red diamonds. These data points are shifted as marked in the figure. Vertical dashed lines mark the epochs when the optical spectra were taken. The arrow marks the  Gaia  alert. 
+ 
+ 
+ 
+  2.3  Publicly available photometric observations 
+
+ 
+ To reconstruct the light curve of V555 Ori before and after the  Gaia  alert we supplemented our data with photometric data available in public databases. 
+ 
+ 
+ We used data from the Zwicky Transient Facility (ZTF), which is a time-domain survey that had first light at Palomar Observatory in 2017. ZTF uses a camera with a 47 square degree field of view mounted on the Samuel Oschin 48-inch Schmidt telescope.
+We downloaded    g  g    and    r  r    magnitude series of V555 Ori from the ZTF archive.  3    3 
+               3 
+              
+              
+              
+            https://irsa.ipac.caltech.edu/Missions/ztf.html    
+ 
+ 
+ V555 Ori was observed by the Transiting Exoplanet Survey Satellite (TESS,   Ricker
+et al., 2015  ), for 23 days between 2018 mid-December and 2019 early January, as a part of the Sector 6 observing run. The uninterrupted light curve had a cadence of 30 minutes. We retrieved the full-frame images from the Mikulski Archive for Space Telescopes (MAST) and analysed them using a FITSH-based pipeline  ( Pál, 2012 )  providing convolution-based differential imaging algorithms and subsequent photometry on the residual images. Because the spectral sensitivity of the TESS detectors are close to the     I  C   I_{\rm{C}}    band filter, we used our contemporaneous Schmidt     I  C   I_{\rm{C}}    band data for the absolute calibration of the TESS photometry. 
+ 
+ 
+ We used near-infrared JHK observations of V555 Ori obtained in 2000 March with the 2MASS telescope in Cerro Tololo. While the average value and the dispersion of the photometric measurements were published in   Carpenter et al. (2001)  , we could also obtain the single epoch data points (J. Carpenter, private communication). 
+ 
+ 
+ V555 Ori was monitored with the  Spitzer  space telescope in the IRAC1 (3.6   μ  \mu   m) and IRAC2 (4.5   μ  \mu   m) bands, in the framework of the YSOVAR programme  ( Morales-Calderón et al., 2011 ) . The observations were performed between 2009 Oct 23 and Dec 1, in the post-cryogenic phase of the mission. 
+ 
+ 
+ NASA’s Wide-field Infrared Survey Explorer (WISE,   Wright
+et al., 2010  ) mapped the whole sky at 3.4, 4.6, 12, and 22    µm  \micron    (W1, W2, W3, W4) in 2010 with an angular resolution of 6.1   ″  ″   , 6.4   ″  ″   , 6.5   ″  ″   , and 12.0   ″  ″   , respectively.
+After the depletion of the frozen hydrogen the survey continued as NEOWISE, later as NEOWISE-Reactivated period using the two shortest wavelength detectors. For each WISE epoch, we downloaded all time resolved observations from the AllWISE Multiepoch Photometry Table and from the NEOWISE-R Single Exposure Source Table in the W1 (3.4    µm  \micron   ) and W2 (4.6    µm  \micron   ) photometric bands, and computed their seasonal average after removing outlier data points. 
+ 
+ 
+ 
+  2.4  Optical spectroscopy 
+
+ 
+ We observed V555 Ori using the Fiber-fed Extended Range Optical Spectrograph (FEROS) mounted at MPG/ESO 2.2m telescope at the European Southern Observatory (ESO) in La Silla, Chile. FEROS is a cross-dispersed échelle spectrograph that works in a fixed configuration and delivers continuous spectral coverage in the       ∼   3500  −   9200  ​  Å     \sim 3500-9200\,{\AA}    wavelength range with a spectral resolution of     R  =  48 000   R=48\,000     ( Kaufer
+et al., 1999 ) . Two spectra were taken on 2017 December 17 in object–sky mode (i.e., the two fibers simultaneously recorded the science target and the sky background), and two spectra were taken on 2019 March 6 and 9 in object–calibration mode (when the two fibers simultaneously recorded the science target and the signal from a ThAr+Ne lamp). All four spectra were taken with 1800 s exposure time. 
+ 
+   
+  Figure 2:  Subsets of the light curve measured in    V  V    , R C , I C ,    J  J   ,    H  H   ,  and  K S   colours using the SMARTS telescope.
+The dotted lines mark the epochs of our optical spectroscopic observations.
+ 
+ 
+ 
+ 
+           
+  Figure 3:  Subsets of the light curve measured in  B, V, R C  , and  I C   colours using the Schmidt telescope. 
+ 
+   
+  Figure 4:  TESS light curve of V555 Ori. 
+ 
+ 
+ We reduced the FEROS spectra using a modified version of the  ferospipe  pipeline  ( Brahm
+et al., 2017 )  in  python . The original pipeline has been developed to precisely measure the radial velocity of stars using cross correlation technique. To do so, it traces and extracts all the 33 available échelle orders, but calibrates only 25 of them, excluding eight orders that cover the       ∼   6730  −  8230    \sim 6730-8230    Å range. As this range contains several useful spectral features to study the accretion processes, we modified the code to expand the wavelength coverage. We identified the emission lines in the corresponding ThAr spectra, which are used to carry out the new wavelength calibration. The pipeline fits polynomials to the previously identified pixel value–wavelength pairs in each order to iteratively sigma clip the outliers. Then, these cleaned orders are fitted simultaneously using Chebyshev functions to improve the precision of the wavelength solution. To fit the pixel value–wavelength pairs in the newly added orders, we tested a wide range of coefficients and picked the ones where the standard deviation of the residual was approximately the same as if only the last 25 orders were used. Unfortunately, in the first 2 orders the low number of features in the ThAr spectra prevented us from a reliable line identification, thus we still had to exclude the       ∼   8230  −  9000    \sim 8230-9000    Å range. 
+ 
+ 
+ 
+            
+  Figure 5:   Left and middle panels:  Colour   −  -   magnitude diagrams based on the optical and near-infrared data. Squares and circles show data measured with the SMARTS and Schmidt telescopes, respectively. The extinction paths correspond to      R  V   =  5.5   R_{V}=5.5    and      A  V   =  2   A_{V}=2    mag.
+ Right panel:  Colour   −  -   magnitude diagram based on the  Spitzer  IRAC1 and IRAC2 colours from the YSOVAR  ( Morales-Calderón et al., 2011 )  programme.
+The extinction path corresponds to      R  V   =  5.5   R_{V}=5.5    and      A  V   =  2   A_{V}=2    mag. A linear fit to the data points is shown with a dashed line.
+ 
+ 
+   
+  Figure 6:  
+J–H vs K S  colour–magnitude diagrams and the extinction paths corresponding to      R  V   =  5.5   R_{V}=5.5    and      A  V   =  3   A_{V}=3    mag for the SMARTS data shown in Fig.   2  , and for earlier data from   Carpenter et al. (2001)   and from 2MASS.
+ 
+ 
+ 
+ 
+ 
+  3  Results 
+
+ 
+  3.1  Light curves 
+
+ 
+ Figure   1   shows a combined long-term R-band light curve of V555 Ori, using  Gaia  G, Pan-STARRS, Schmidt     R  C   R_{\rm{C}}   , SMARTS     R  C   R_{\rm{C}}   , and ZTF     R  C   R_{\rm{C}}    data. The Pan-STARRS and ZTF     R  C   R_{\rm{C}}    magnitudes were converted from the original    g  g    and    r  r    magnitudes, using the formulae from   Tonry
+et al. (2012)  . The optical light curve is supplemented by mid-infrared WISE photometry. 
+ 
+ 
+ Figure   1   shows that already before the  Gaia  alert in 2017 January, V555 Ori showed optical light variations, as typical for young stars. The source brightened about one magnitude during the year preceding the alert, and stayed in a bright state for about 200 days.
+During 2018, the brightness of V555 Ori showed a decreasing trend, while continuously producing light variations.
+In early 2019 a second brightening started, almost as high as in 2017, but somewhat shorter in time, and, according to the latest  Gaia  points, by mid 2020 V555 Ori became faint again.
+Interestingly, the mid-infrared light curves do not follow the optical trends, e.g. during the optical dimming in 2018 the WISE fluxes increased. The amplitude of the infrared variability is significantly lower than in the R-band. 
+ 
+ 
+ Some limited parts of the light curve were sampled with an almost daily cadence. Photometry in the  V, R C , I C , J, H, K S   bands within these 2–3 weeks long periods between 2017 December and 2019 March are shown in Fig.   2  . Similar plots for additional periods when only optical data were available, are displayed in Fig.   3  . Finally, Fig.   4   shows the light curve obtained by TESS in 2018 December for a period of about 3 weeks. All these figures strongly suggest short term variability on the scale of a few days. The light curves also hint at a quasi-periodic behaviour, which will be further analysed in Sect.   3.3  . Remarkably, the amplitude of the short-term variations is comparable to the amplitude of the long term trends. 
+ 
+ 
+ 
+  3.2  Colour variations 
+
+ 
+ In Figure   5   we show the colour–magnitude diagrams based on our new optical and near-infrared data, as well as on  Spitzer  IRAC1 (3.6    μ  \mu   m) and IRAC2 (4.5    μ  \mu   m) archival data from 2009. The epoch of the observations is colour-coded. In the optical (left panels), while the V vs. B–V plot exhibits relatively large scatter, which is probably due to measurement uncertainties in the B-band, the V vs. V–R and V vs. R–I figures reveal invariable colours over the whole    ∼  \sim   2 mag brightness range. These constant colours do not seem to depend on the measurement date either. 
+ 
+ 
+ At near-IR wavelengths (middle panel) there is a linear trend in the distribution of the data points that is approximately parallel to the extinction path. However, a cloud of points is also present above the main trend. In order to investigate them, Fig.   6   presents separate plots for the shorter periods displayed in Fig.   2  . In general, the variability within each period is consistent with the reddening path based on   Cardelli
+et al. (1989)  . They seem, however, to be slightly displaced from each other by various magnitudes either in the K  S   brightness or in the J–H colour, suggesting that additional physical processes may also contribute to the light variability. For comparison, we also plotted earlier data from 1998–2000 (left panel), which seem to be consistent with our new observations, and imply that during the 2MASS measurement the source was in an intermediate brightness state, while later, during the campaign of   Carpenter et al. (2001)  , there were epochs when the system was as faint in the K  S   band as the minimum state in our observations in 2018 November. The  Spitzer  IRAC data are shown in Fig.   5   (right panel). Due to the scatter seen in the data, we applied a linear fit to compare it to the extinction path. The slope of the line which fits the data is 3.6   ±  \pm   0.9, while the slope of the extinction path at the IRAC1 and IRAC2 wavelengths is 3.2, therefore the data are also consistent with changing extinction toward the source. 
+ 
+ 
+ The presented optical–infrared colour–magnitude diagrams revealed different trends of V555 Ori in different spectral domains: gray flux changes in the optical and extinction-like variations in the infrared. The possible explanation for this behaviour will be discussed in Sect.   4  . 
+ 
+ 
+ 
+  3.3  Frequency analysis 
+
+ 
+ As seen in Fig.   2  , the light curves in the different photometric bands are very similar, and they all show light variations on a time-scale of a few days. In order to characterise the virtually periodic nature of this variability, we performed a Lomb-Scargle periodogram analysis, using the public tools at the NASA Exoplanet Archive Periodogram Service  4    4 
+               4 
+              
+              
+              
+            https://exoplanetarchive.ipac.caltech.edu/cgi-bin/Pgram/nph-pgram   . First we used the     V  −   V-   band photometric sequence, obtained with the SMARTS instrument and shown in Fig.   2  , to derive the most significant periods in the datasets for three epochs: 2017 Dec 5 to 2018 Jan 8; 2018 Nov 11 to 2018 Nov 25; and 2019 Mar 2 to 2019 Mar 13. Based on the periodogram results, the most significant periods in these datasets are close to 5 days, yielding 5.0   ±  \pm   1.2 days and 4.8   ±  \pm   1.4 days for the second and third SMARTS epochs, respectively.
+The periodogram corresponding to the first SMARTS epoch exhibits multiple periods, including a 4.7   ±  \pm   0.3 day one. The difference between the periodogram results from first epoch compared to those from the other two may be related to the different time sampling of the data: the other two epochs were typically sampled with a daily cadence, while the 2017 Dec / 2018 Jan epoch was typically sampled with a 2-3 day cadence.
+We also calculated Lomb-Scargle periodogram for the TESS lightcurve (Fig.   4  ). The most significant period is 5.3   ±  \pm   0.8 days, which is close to the result obtained from the SMARTS data.
+The errors of the periods were calculated by fitting Gaussian profiles to the peaks of the periodograms, and using half of the full width at half maximum (FWHM) values of the fitted Gaussians as the errors of the periods.
+The results are summarized in Fig.   7   and show the presence of a significant period around 5 days in both the TESS and SMARTS data. The light curves used for the frequency analysis folded in phase with a period of 5 days are shown in Fig.   8  . 
+ 
+   
+  Figure 7:  Lomb-Scargle periodograms based on the TESS data shown in Fig.   4   (black solid line), and the SMARTS V-band magnitudes observed in 2017 December - 2018 January (black dashed line), November 2018 (blue line), and March 2019 (red line). 
+ 
+   
+  Figure 8:  The light curves used for the frequency analysis folded in phase with a period of 5 days. 
+ 
+ 
+ 
+  3.4  Optical spectra 
+
+ 
+ The optical spectra analysed in this section represent the bright state (2017) and the faint state (2019) of V555 Ori.
+As mentioned before in Sect.   2.4  , V555 Ori was measured in object–sky mode in 2017, but in object–calibration mode in 2019.
+The consequence of this is that the object spectra taken in 2019 are contaminated by thorium, argon, and neon lines from the calibration lamp. Therefore, when searching for emission lines in the spectra of V555 Ori, we only accepted as secure detection those lines that were present in the spectra both in 2017 and in 2019.
+Considering emission lines, we detected the H   α  \alpha   , H   β  \beta   , H   γ  \gamma   , and H   δ  \delta    lines of the hydrogen Balmer series, two forbidden ionized sulphur lines ([ S  ii  ] 671.8 nm and [ S  ii  ] 673.3 nm), two forbidden ionized nitrogen lines ([ N  ii  ] 655.0 nm and [ N  ii  ] 658.5 nm), and two forbidden neutral oxygen lines ([ O  i  ] 630.2 nm and 636.5 nm). We also detected one absorption line, that of  Li  i   at 670.8 nm. 
+ 
+ 
+ In order to flux-calibrate the spectra, we used optical photometry taken with the SMARTS or Piszkéstető Schmidt telescope on the same night as the spectrum in question. For the calibration of the spectra, we estimated the continuum flux of V555 Ori at each wavelength by interpolating in wavelength between the observed broad-band photometric points. Once the spectrum was in physical units, we fitted a linear continuum to the line-free channels on both sides of each line and subtracted it. The two spectra taken with a half hour difference in 2017 and the two spectra taken with three days difference in 2019 agreed within the uncertainties, therefore we averaged the two spectra for each year to increase the signal-to-noise ratio. The calibrated, continuum-subtracted, averaged spectra for the emission lines detected in V555 Ori can be seen in Fig.   9  .
+The difference between the noise levels at the two epochs, i.e., higher signal-to-noise ratio in 2019 than in 2017, is due to different weather conditions. During the 2017 observations, the humidity was close to 60%, the seeing was somewhat worse than 1 arcsec, while during the 2019 observations, the humidity was about 40%, seeing slightly below 1 arcsec. 
+ 
+ 
+ We used standard IRAF routines to measure the center location (or peak location for H   α  \alpha   ), equivalent width, flux, and FWHM of the lines. These parameters, shown in Tab.   2  , indicate that while the equivalent widths were typically larger in 2019 than in 2017, the lines fluxes decreased from 2017 to 2019. The explanation for this is that the continuum flux also decreased from 2017 to 2019, but with a larger factor than the line fluxes did. The equivalent width of the Li line did not vary noticeably, suggesting that the veiling did not change significantly between these two epochs. 
+ 
+ 
+ Most emission lines we detected display simple Gaussian profiles. The only exception is H   α  \alpha   , which is more complex. In Fig.   10   we fitted the observed H   α  \alpha    profiles with the sum of two Gaussians, a narrow and a broad component (NC and BC). Tab.   1   shows the fitted parameters of the Gaussians in 2017 and 2019. The two Gaussians reproduce the profiles quite well, except for some extra absorption apparent between    −  -   85 km s  -1   and     −  25   -25    km s  -1   in 2017 and between    −  -   150 km s  -1   and    −  -   25 km s  -1   in 2019. The Gaussian width (   σ  \sigma   ) is on the order of 20 km s  -1   for the NC and 100 km s  -1   for the BC. There is about 6 times more flux in the BC. While the NC appears at around the systemic velocity, the BC is blueshifted by    −  -   25 to    −  -   35 km s  -1  .
+The narrow component may be related to postshock gas and the broad component to the accretion flow (  Hartmann
+et al., 2016   and references therein). 
+ 
+   
+  Figure 9:  Emission lines detected in the FEROS optical spectra of V555 Ori in 2017 December (red) and in 2019 March (blue). 
+ 
+ 
+ Fig.   9   and Tab.   2   show that the metallic emission lines became weaker in 2019 compared to 2017, but there are no discernible differences in the line profiles. We used the CHIANTI Database V 9.0  5    5 
+               5 
+              
+              
+              
+            http://chiantidatabase.org/    to calculate model line ratios for our observed lines for different     n  e   n_{e}    electron densities and     T  e   T_{e}    electron temperatures  ( Dere et al., 1997 ;  Dere et al., 2019 ) .
+For the observed [ O  i  ] and [ N  ii  ] lines, the line ratios do not depend on     n  e   n_{e}    or     T  e   T_{e}   , given that their upper levels are the same  ( Storey &amp;
+Zeippen, 2000 ) , therefore we can simply compare the theoretical line ratio with the observed one.
+The theoretical line ratio for [ O  i  ] 630.2 nm / [ O  i  ] 636.5 nm is 3.13, while the measured ratios are 5.18   ±  \pm   0.16 and 4.77   ±  \pm   0.78 in 2017 and in 2019, respectively.
+The theoretical line ratio for [ N  ii  ] 655.0 nm / [ N  ii  ] 658.5 nm is 0.34, while the measured ratios are 0.29   ±  \pm   0.03 and 0.25   ±  \pm   0.01 in 2017 and in 2019, respectively. Based on the observed ratios the lines are not saturated, i.e. they are optically thin, as otherwise the ratios would be closer to 1.
+The good agreement between the theoretical and observed line ratios for [ N  ii  ] also suggests that they are formed in low-density gas, because the theoretical line ratios are valid in the low-density limit, otherwise collisional de-excitation would suppress these forbidden transitions.
+The discrepancy for [ O  i  ] may be because of the uncertainty of the observed line ratio due to very low signal-to-noise detection of the [ O  i  ] 636.5 nm line.
+The [ S  ii  ] 671.8  nm / [ S  ii  ] 673.3 nm ratio depends both on     n  e   n_{e}    and     T  e   T_{e}   , given that the upper levels of the two transitions are different  ( Canto et al., 1980 ) . The measured ratios are 1.30   ±  \pm   0.02 and 1.70   ±  \pm   0.04 in 2017 and in 2019, respectively. The model values typically give ratios above one for log(    n  e   n_{e}   )&lt;2.5, while the ratio is below one for higher electron densities. We found no parameter combination to give a ratio larger than about 1.47. The largest ratios can be obtained for temperatures around 6000 K. The observed ratios suggest that the [ S  ii  ] lines are emitted by gas that has an electron density of 100 cm  -3   or less and temperature probably close to 6000 K.
+These values imply low ionization fraction and low temperature compared to typical values in jets of young stellar objects (     N  e   ∼   10  4    N_{\rm{e}}\sim 10^{4}    cm  -3   and      T  e   ∼   1.1  −   1.5  ×   10  4      T_{\rm{e}}\sim 1.1-1.5\times 10^{4}    K,   Gomez de
+Castro &amp; Pudritz, 1993  ). On the other hand, the values of V555 Ori are higher compared to characteristic values of photodissociation regions (few cm  -3   and    ∼  \sim   1000 K,   Hollenbach &amp;
+Tielens, 1997  ). These may point to a weak disc wind in V555 Ori, with C-shocks rather than J-shocks  ( Hollenbach, 1997 ) . 
+ 
+ 
+  Table 1:  Parameters of Gaussian components fitted to the H   α  \alpha    lines of V555 Ori. 
+ 
+ 
+ 
+ Parameter 
+ Value in 2017 
+ Value in 2019  
+ 
+ NC  
+ 
+ Height (    10   −  15    10^{-15}    erg s  -1   cm  -2   Å  -1  ) 
+ 19.25    ±  \pm    0.23 
+ 16.65    ±  \pm    0.45  
+ 
+ Position (km s  -1  ) 
+ 0.14    ±  \pm    0.01 
+    −  -   0.03    ±  \pm    0.01  
+ 
+    σ  \sigma    (km s  -1  ) 
+ 8.89    ±  \pm    0.05 
+ 10.29    ±  \pm    0.19  
+ 
+ BC  
+ 
+ Height (    10   −  15    10^{-15}    erg s  -1   cm  -2   Å  -1  ) 
+ 11.91    ±  \pm    0.20 
+ 9.34    ±  \pm   0.21  
+ 
+ Position (km s  -1  ) 
+    −  -   34.7    ±  \pm    0.2 
+    −  -   24.3    ±  \pm    0.38  
+ 
+    σ  \sigma    (km s  -1  ) 
+ 90.0    ±  \pm    0.32 
+ 109.7    ±  \pm    1.1  
+ 
+ 
+ 
+   
+  Figure 10:  Profiles of the H   α  \alpha    line and Gaussian fits. 
+ 
+ 
+  Table 2:  Parameters of the lines detected in V555 Ori. The FWHM values are uncorrected for the instrumental line broadening. 
+ 
+ 
+ 
+ Line 
+ Year 
+ Center 
+ Eqv. width 
+ Flux 
+ Corrected flux 
+ FWHM  
+ 
+  
+  
+ (Å) 
+ (Å) 
+ (    10   −  15    10^{-15}    erg s  -1   cm  -2  ) 
+ (    10   −  15    10^{-15}    erg s  -1   cm  -2  ) 
+ (Å)  
+ 
+ H   α  \alpha    656.5 nm 
+ 2017 
+ 6564.66    ±  \pm    0.01 
+    −  -   39.5    ±  \pm    1.0 
+ 67.8    ±  \pm    0.5 
+ 417    ±  \pm    3 
+ 0.53    ±  \pm    0.01  a    
+ 
+ H   α  \alpha    656.5 nm 
+ 2019 
+ 6564.64    ±  \pm    0.01 
+    −  -   75.1    ±  \pm    3.0 
+ 55.7    ±  \pm    0.5 
+ 1030    ±  \pm    10 
+ 0.46    ±  \pm    0.01  a    
+ 
+ H   β  \beta    486.3 nm 
+ 2017 
+ 4862.74    ±  \pm    0.01 
+    −  -   5.45    ±  \pm    0.33 
+ 3.79    ±  \pm    0.16 
+ 38.9    ±  \pm    1.6 
+ 0.38    ±  \pm    0.03  
+ 
+ H   β  \beta    486.3 nm 
+ 2019 
+ 4862.70    ±  \pm    0.01 
+    −  -   12.7    ±  \pm    1.7 
+ 2.73    ±  \pm    0.13 
+ 76.8    ±  \pm    3.7 
+ 0.46    ±  \pm    0.05  
+ 
+ H   γ  \gamma    434.2 nm 
+ 2017 
+ 4341.73    ±  \pm    0.01 
+    −  -   2.79    ±  \pm    0.01 
+ 1.07    ±  \pm    0.01 
+ 13.4    ±  \pm    0.1 
+ 0.36    ±  \pm    0.03  
+ 
+ H   γ  \gamma    434.2 nm 
+ 2019 
+ 4341.71    ±  \pm    0.01 
+    −  -   2.41    ±  \pm    0.29 
+ 0.26    ±  \pm    0.05 
+ 8.6    ±  \pm    1.6 
+ 0.30    ±  \pm    0.02  
+ 
+ H   δ  \delta    410.3 nm 
+ 2017 
+ 4102.91    ±  \pm    0.01 
+    −  -   0.45    ±  \pm    0.10 
+ 0.18    ±  \pm    0.06 
+ 2.5    ±  \pm    0.8 
+ 0.20    ±  \pm    0.05  
+ 
+ H   δ  \delta    410.3 nm 
+ 2019 
+ 4102.97    ±  \pm    0.01 
+    −  -   1.85    ±  \pm    0.30 
+ 0.23    ±  \pm    0.11 
+ 8.1    ±  \pm    3.9 
+ 0.38    ±  \pm    0.10  
+ 
+ [ O  i  ] 630.2 nm 
+ 2017 
+ 6301.97    ±  \pm    0.02 
+    −  -   2.26    ±  \pm    0.04 
+ 4.77    ±  \pm    0.09 
+ 31.5    ±  \pm    0.6 
+ 1.20    ±  \pm    0.13  
+ 
+ [ O  i  ] 630.2 nm 
+ 2019 
+ 6302.06    ±  \pm    0.02 
+    −  -   3.75    ±  \pm    0.04 
+ 2.58    ±  \pm    0.09 
+ 50.6    ±  \pm    1.8 
+ 1.24    ±  \pm    0.10  
+ 
+ [ O  i  ] 636.6 nm 
+ 2017 
+ 6365.78    ±  \pm    0.02 
+    −  -   0.50    ±  \pm    0.01 
+ 0.92    ±  \pm    0.01 
+ 6.0    ±  \pm    0.1 
+ 0.76    ±  \pm    0.15  
+ 
+ [ O  i  ] 636.6 nm 
+ 2019 
+ 6365.54    ±  \pm    0.04 
+    −  -   1.47    ±  \pm    0.17 
+ 0.54    ±  \pm    0.06 
+ 10.4    ±  \pm    1.2 
+ 1.16    ±  \pm    0.25  
+ 
+ [ N  ii  ] 655.0 nm 
+ 2017 
+ 6549.91    ±  \pm    0.01 
+    −  -   0.83    ±  \pm    0.03 
+ 1.38    ±  \pm    0.04 
+ 8.5    ±  \pm    0.2 
+ 0.31    ±  \pm    0.03  
+ 
+ [ N  ii  ] 655.0 nm 
+ 2019 
+ 6549.93    ±  \pm    0.01 
+    −  -   1.67    ±  \pm    0.07 
+ 0.84    ±  \pm    0.01 
+ 15.6    ±  \pm    0.2 
+ 0.24    ±  \pm    0.02  
+ 
+ [ N  ii  ] 658.5 nm 
+ 2017 
+ 6585.31    ±  \pm    0.01 
+    −  -   2.24    ±  \pm    0.07 
+ 4.61    ±  \pm    0.25 
+ 28.2    ±  \pm    1.5 
+ 0.28    ±  \pm    0.03  
+ 
+ [ N  ii  ] 658.5 nm 
+ 2019 
+ 6585.29    ±  \pm    0.01 
+    −  -   4.35    ±  \pm    0.29 
+ 3.35    ±  \pm    0.07 
+ 61.5    ±  \pm    1.3 
+ 0.29    ±  \pm    0.02  
+ 
+ [ S  ii  ] 671.8 nm 
+ 2017 
+ 6718.36    ±  \pm    0.01 
+    −  -   1.50    ±  \pm    0.04 
+ 3.23    ±  \pm    0.02 
+ 19.0    ±  \pm    0.1 
+ 0.28    ±  \pm    0.01  
+ 
+ [ S  ii  ] 671.8 nm 
+ 2019 
+ 6718.38    ±  \pm    0.01 
+    −  -   2.63    ±  \pm    0.17 
+ 1.65    ±  \pm    0.05 
+ 29.4    ±  \pm    0.9 
+ 0.27    ±  \pm    0.01  
+ 
+ [ S  ii  ] 673.3 nm 
+ 2017 
+ 6732.73    ±  \pm    0.01 
+    −  -   1.13    ±  \pm    0.01 
+ 2.48    ±  \pm    0.04 
+ 14.6    ±  \pm    0.2 
+ 0.25    ±  \pm    0.01  
+ 
+ [ S  ii  ] 673.3 nm 
+ 2019 
+ 6732.76    ±  \pm    0.01 
+    −  -   1.29    ±  \pm    0.06 
+ 0.97    ±  \pm    0.02 
+ 17.2    ±  \pm    0.4 
+ 0.26    ±  \pm    0.01  
+ 
+  Li  i   671.0 nm 
+ 2017 
+ 6709.95    ±  \pm    0.03 
+ 0.47    ±  \pm    0.04 
+ … 
+ … 
+ 0.85    ±  \pm    0.20  
+ 
+  Li  i   671.0 nm 
+ 2019 
+ 6709.95    ±  \pm    0.02 
+ 0.42    ±  \pm    0.05 
+ … 
+ … 
+ 0.56    ±  \pm    0.10  
+ 
+   a   FWHM of the narrow component.  
+   
+ 
+ 
+ 
+ 
+ 
+ 
+  4  Discussion 
+
+ 
+  4.1  Long-term variability: obscuration or outburst? 
+
+ 
+ Fig.   1   demonstrates that V555 Ori underwent long-term brightness variations, including the    ∼  \sim   1.5 magnitude brightening corresponding to the  Gaia  alert in early 2017, followed by a high state of    ∼  \sim   200 days, a dimming to reach a minimum around late 2018 - early 2019, and a rise again in early 2020. These flux changes may be caused by variable circumstellar extinction and/or fluctuations in the accretion rate. In the following, we will quantify the changes in visual extinction based on the photometric data, then in the accretion rate based on our spectroscopic data. 
+ 
+ 
+ To measure the visual extinction in different brightness states of the long-term evolution, we analysed the location of the source in the near-infrared colour–colour diagram (Fig.   11  ). In order to separate the long-term trends from short-term quasi-periodic variability, we scrutinised the light curves in Fig.   2  , and visually identified all epochs corresponding to maximum brightness of the    ∼  \sim   5 day periodicity. We assume that at these phases no extinction component related to the short-term variability affects the system’s apparent magnitude. Among these peak epochs, we found that at infrared wavelengths V555 Ori was brightest on 2017 December 19, and faintest on 2018 November 19. 
+ 
+ 
+ Using the expression from   Cardelli
+et al. (1989)  , we measured the visual extinction of the source in the brightest epoch by projecting its location in Fig.   11   to the line representing the locus of unreddened T Tau stars  ( Meyer
+et al., 1997 )  along the extinction path. This method gives     A  V   A_{V}   =2.3 mag, which may largely be the interstellar reddening in the direction of the source. To determine the extinction in the faintest state, we measured the J–H difference magnitude between the brightest and faintest data points in Fig.   11   (black and red asterisks, respectively), and converted it to A  V   using the extinction law of   Cardelli
+et al. (1989)  . We assumed an     R  V   R_{V}    of 5.5, as suggested by   Da Rio
+et al. (2016)   as an average value for the Orion A cloud. Adding to this value the bright state extinction of 2.3 mag, this approach resulted in 6.4 mag for 2018 November 19. Thus, we conclude that the long-term infrared variations of V555 Ori can be explained by changing extinction along the line-of-sight, whose value varies between A  V  =2.3 mag and 6.4 mag. The extinction-based interpretation is also supported by the the middle and right panels of Fig.   5  . 
+ 
+ 
+ Note, that at optical wavelengths the flux changes do not follow what would be expected from changing obscuration, whose possible explanations will be discussed in Sect.   4.3  . Our A  V   value of 6.4 mag, obtained for the faintest state, is not far from the    ∼  \sim   8.0 mag derived by   Da Rio
+et al. (2016)   for V555 Ori using the (J–H) colour.
+In Fig.   11  , V555 Ori appears as a moderately reddened T Tau star, whereas in the faint state its near-infrared colours move to the right, beyond the area occupied by reddened Class II young stellar objects  ( Meyer
+et al., 1997 ) . 
+ 
+  
+  Figure 11:  (J   −  -   H) vs. (H   −  -   K  S  ) colour–colour diagram. The solid curve shows the colours of the zero-age main sequence, and the dotted line represents the giant branch  ( Bessell &amp;
+Brett, 1988 ) . The long-dashed lines delimit the area occupied by the reddened normal stars  ( Cardelli
+et al., 1989 ) . The dash-dotted line is the locus of unreddened T Tau stars  ( Meyer
+et al., 1997 )  and the gray shaded band borders the area of the reddened K  S  -excess stars.
+The coloured filled circles are SMARTS data, with their colours representing the date of the observations. 
+ 
+   
+  Figure 12:  
+Magnitude differences between the minimum and maximum of the    ∼  \sim   5 day brightness variations in 2017 Dec (black), in 2018 Nov (green), and in 2019 Mar (red). The blue symbols show the difference between the brightness during outburst (2017 Dec) and quiescence (2018 Nov), and both correspond to the same phase (maximum) of the 5-day brightness variations. The visual extinctions corresponding to the    J  J   ,    H  H   , and     K  S   K_{\rm{S}}    data and the extinction curves calculated using the formulae from   Cardelli
+et al. (1989)   are also shown.
+ 
+ 
+   
+  Figure 13:  Excitation diagram for hydrogen. The linear fits only use the H   α  \alpha   , H   β  \beta   , and H   γ  \gamma    lines. 
+ 
+ 
+ In addition to extinction, mass accretion from the circumstellar disc onto the star may also cause brightness variations. Based on our optical spectra obtained close in time to the brightest and the faintest epochs, we derived accretion rates from the flux of the H   α  \alpha    line, taking its broad components as accretion tracer. The measured line flux values are presented in Tab.   2  , but for our analysis they need to be corrected for extinction. Based on our previous result, for the 2017 December 17 spectrum (bright state) we adopted A  V  =2.3 mag and used the standard extinction law of   Cardelli
+et al. (1989)  . This calculation resulted in 4.2   ×  \times   10  -13   erg cm  -2   s  -1  . Correcting the line fluxes in the faint state is less straightforward, since at these wavelengths the measured variability amplitude is lower than predicted by the extinction law, as seen in Fig.   12  .
+Thus, using the A  V  =6.4 mag and the   Cardelli
+et al. (1989)   extinction law would over-predict the extinction corrected line flux of the H   α  \alpha    line.
+Instead, we will assume that the H   α  \alpha    line flux and the neighbouring continuum changed, due to extinction, by the same amount between the bright and faint epochs.
+Taking advantage that our spectra are flux calibrated (Sect.   3.4  ), we determined a ratio of 3.0 between the continuum fluxes in the bright and faint spectra around 656 nm, and scaled up the H   α  \alpha    line flux measured in 2019 by this ratio. It yielded 1.0   ×  \times   10  -12   erg cm  -2   s  -1  . Then we used the equations of   Alcalá
+et al. (2014)   to transform L line  to L acc , and finally to Ṁ acc  (adopting M       star   =  1.1   {}_{\rm star}=1.1    M  ⊙  , and R star =3R  ⊙  ). The results are Ṁ acc  = 3.3   ×  \times   10  -9   M  ⊙  yr  -1   and 8.8   ×  \times   10  -9   M  ⊙  yr  -1   in 2017 December and in 2019 March, respectively. 
+ 
+ 
+ Detecting several lines of the Balmer series (Sect.   3.4  ) allows us to determine the excitation temperature of the gas that emits these lines. First, we corrected the line fluxes in both the bright and faint states, following the procedure applied for the H   α  \alpha    line above.
+Then in Fig.   13   we plotted the relative level populations calculated in LTE approximation divided by the statistical weights of the energy levels in question in logarithmic scale as a function of the energy of the levels. The data point for H   δ  \delta    is quite uncertain, so we fitted only three data points, H   α  \alpha   , H   β  \beta   , and H   γ  \gamma   , with a straight line. The inverse of the slope of this line gave an excitation temperature of 5800 K in 2017 and 4600 K in 2019. These values are higher than the photospheric temperature of a K4-type star, indicating that the detected hydrogen lines originate from gas participating in the accretion process, located close to the magnetospheric hot spot, or residing in the accretion column.
+The excitation temperatures calculated above are similar to those calculated by   Muzerolle et al. (1998b)   in their magnetospheric accretion models.
+We also used Eqn. 9 from   Hartmann
+et al. (2016)   to calculate the effective temperature of the heated photosphere of V555 Ori. Assuming the average value of the derived accretion rates, and the result is    ∼  \sim   5500 K. 
+ 
+ 
+ The calculated accretion rate change would imply a change in the optical veiling, as these two quantities are expected to correlate well  ( Muzerolle et al., 1998a , e.g.,) . However, the equivalent width of the Li absorption line was constant within the measurement uncertainties, suggesting constant veiling. This apparent contradiction can be resolved if we consider that the accretion luminosities calculated for 2017 Dec and 2019 Mar (L acc =0.03 L  ⊙   and 0.08 L  ⊙  , respectively) are so low compared to the luminosity of the star, that the resulting veiling (and its change) would remain below our detection limit (cf. Fig. 4 of   Muzerolle et al. 1998a  ). Also, the luminosity changes caused by accretion variability would not be enough to explain the observed brightness variations of V555 Ori, leaving us with the most plausible interpretation that the light curves in Fig.   1   are related to changing obscuration along the line of sight rather than to accretion changes. 
+ 
+ 
+ 
+  4.2  The circumstellar structure of V555 Ori 
+
+ 
+ Based on the available photometric data and the reddening values determined in the previous subsection, we constructed the spectral energy distribution (SED) of V555 Ori over the 0.36   −  -   24    µm  \micron    wavelength range, as seen in Fig.   14  . In addition to data collected from the literature, we also plotted the optical–infrared fluxes obtained by us at the date of the maximum brightness on 2017 December 19. The large scatter in the optical and near-infrared parts is consistent with the large-amplitude variability analysed in this work. While the optical part is dominated by the reddened star, the shape of the SED at infrared wavelengths suggests the presence of a circumstellar disc. The  Spitzer  IRS spectrum also reveals broad 10    μ  \mu   m and 20    μ  \mu   m spectral features attributed to small silicate grains in the surface layer of the disc. In the figure we overplotted the “Taurus median”, which is based on the SEDs of T Tauri stars in the Taurus region (  D’Alessio et al., 1999  ,   Furlan
+et al., 2006  ). We reddened the Taurus median by     A  V   A_{V}   =2.3 mag, as derived above for the bright state, and normalized it to the H-band flux of V555 Ori. The figure shows that the Taurus median is very similar to the measured SED, indicating that V555 Ori possesses a rather typical, average protoplanetary disc. While such discs are usually passive, i.e. powered mainly by irradiation from the central T Tauri star, a smaller contribution from the accretion process may also present. 
+ 
+   
+  Figure 14:  Spectral energy distribution of V555 Ori. The shaded area shows the ‘Taurus’ median SED reddened by the extinction of     A  V   A_{V}   =2.3 mag determined for the bright state and normalised to the H-band flux measured with SMARTS in the bright state (black circles).
+The data points below 1.25    μ  \mu   m and above 34    μ  \mu   m are from   D’Alessio et al. (1999)  ; otherwise from   Furlan
+et al. (2006)  .
+The spectrum, obtained with the Infrared Spectrograph (IRS) of  Spitzer  was downloaded from the Combined Atlas of Sources with  Spitzer  IRS Spectra.
+ 
+ 
+ 
+ 
+  4.3  The origin of the short-term variability 
+
+ 
+ Based on observations carried out with SMARTS and TESS, we identified brightness variations with an amplitude of    ∼  \sim   1 mag in V band on a time-scale of    ∼  \sim   5 days. In order to determine the physical origin of this variability, in Fig.   12   we compared the multicolour magnitude differences corresponding to the short-term (   ∼  \sim   5-day) and long term brightness variations, based on our SMARTS data in the    V  V   ,     R  C   R_{C}   ,     I  C   I_{C}   ,    J  J   ,    H  H   , and K  S   bands. The short-term brightness differences represent the magnitude change between the maximum and minimum of a selected    ∼  \sim   5-day cycle. The plotted long-term variation corresponds to the difference between the brightest state (2017 December 19) and the faintest state (2018 November 19), and both correspond to the maximum phase of the 5-day brightness variations. The figure clearly demonstrates that the wavelength dependence of the short-term and long-term variations are indistinguishable. They differ only in their amplitudes, the short-term amplitudes being somewhat smaller. In all cases, the    J  J   ,    H  H   , and     K  S   K_{S}    magnitude differences closely follow the standard extinction curve (overplotted in the figure). The optical magnitude differences, however, always smaller than predicted from the extinction curve matching the near-IR data points of the same date. Moreover, the optical changes show little wavelength dependence, as was already implied by the left panel of Fig. 5. One possible reason of the lower optical magnitude differences could be a significant scattered light contribution that originates from the outer disc regions. The presence of an invariable optical component would render any changes related to obscuration of a part of the system smaller on the magnitude scale. Our result strongly suggests that the brightness variations on both short and long time-scales are related to changing extinction.
+Given that the accretion luminosities are low (0.03-0.08     L  ⊙   L_{\odot}   ) compared to the luminosity of V555 Ori (3.39     L  ⊙   L_{\odot}   ), the short-term brightness variations of 1 mag - equivalent to a factor of 2.5 change in the luminosity - are unlikely to be affected by the accretion. 
+ 
+ 
+ 
+  4.4  A twin of AA Tau? 
+
+ 
+ Quasi-periodic variability, caused by changing extinction, is a defining characteristics of the dipper class of variable low-mass young stellar objects. Brightness variations, similar to those observed in V555 Ori, were found earlier for AA Tau, the prototypical member of the dipper class:   Bouvier
+et al. (1999)   observed a    ∼  \sim   8.5 day,    ∼  \sim   1.4 mag quasi-periodic variability in the    U  U   ,   B  B   ,   V  V   ,   R  R   , and    I  I    filters. The behavior of AA Tau was interpreted as periodic occultations of the star by an inner disc warp, and are likely driven by a misalignment between the stellar magnetic dipole and rotation axes  ( Bouvier
+et al., 1999 ) . By now a large sample of AA Tau-type stars were identified, e.g.   Rice et al. (2015)   discovered 73 periodic AA Tau type variables in the Orion Nebula Cluster, based on    J  J   ,    H  H   , and    K  K    colours. In a sample of 83 T Tau stars,   Alencar
+et al. (2010)   found that at least    ∼  \sim   28% of them show light variations similar to AA Tau. 
+ 
+ 
+ The extinction-related brightness variations suggest that V555 Ori is an AA Tau-like star, and its short-term periodic variability can be explained in terms of the dipper model. While this scenario would not account for the long-term changes, we recall that in 2011 AA Tau underwent a sudden dimming, which was likely a result of a density perturbation in the disc at a somewhat larger radius than the inner disc warp  ( Bouvier et al., 2013 ) . The optical colours of AA Tau were wavelength-independent, also during the dimming (  Bouvier
+et al., 1999  ,   Bouvier
+et al., 2003  ), similar to the case of V555 Ori (e.g. Fig.   12  ), which can be explained as the emission at these wavelengths is dominated by scattered light. 
+ 
+ 
+ Similarities between the optical spectra of V555 Ori and AA Tau further support that V555 Ori is an AA Tau-type star. Based on   Bouvier et al. (2013)  , several lines were detected toward both stars in emission, such as the hydrogen Balmer lines from H   α  \alpha    to H   δ  \delta   , the [OI] 630.0/636.4 nm lines, the [NII] 658.3 nm line, and the [SII] 673.1 nm line. Some additional lines were detected toward AA Tau, but not toward V555 Ori, such as HeI and CaII lines. 
+ 
+ 
+ While V555 Ori shows strong evidences to be an AA Tau-like star, there are also a few interesting differences. In AA Tau, no quasi-periodic brightness variations can be seen in the long-term deep state, although they were present for 20 years before  ( Bouvier et al., 2013 ) . Such periodic changes, however, are continuously apparent in our observations of V555 Ori, even in the faint state. 
+ 
+ 
+ The other difference is that in V555 Ori the eclipses, both the periodic ones caused by the warp and the long-term ones caused by a more distant density enhancement in the disc, are associated with surprisingly invariable optical colours. It may suggest that the obscuring material is more optically thick than in AA Tau, and also that the transition from optically thin and optically thick regions (the edge of the obscuring structure) is very sharp. 
+ 
+ 
+ If the interpretation of the variability of V555 Ori by the dipper model is correct, then part of the disc periodically (    P  ∼     P\sim   5 days) intercepts the line of sight to the star, and causes the fading episodes. Assuming Keplerian rotation, we can estimate the radial distance (    r  c   r_{c}   ) of the clump which causes the 5-day brightness variations using 
+ 
+
+  
+  
+      r  c   =     (    P  /  2   ​  π   )    2  /  3    ​    (   G  ​   M  ⋆    )    1  /  3     =   12.7  ​   R  ⊙    =   3.9  ​   R  ⋆     r_{c}=(P/2\pi)^{2/3}(GM_{\star})^{1/3}=12.7R_{\odot}=3.9R_{\star}    
+    
+ 
+ with      M  ⋆   ∼     M_{\star}\sim   1.1     M  ⊙   M_{\odot}     ( Da Rio
+et al., 2016 )  and      R  ⋆   ∼   3.3  ​   R  ⊙     R_{\star}\sim 3.3R_{\odot}    (based on its effective temperature of    ∼  \sim   4300 K and its luminosity of      L  ⋆   =   3.39  ​   L  ⊙     L_{\star}=3.39L_{\odot}    reported by   Da Rio
+et al., 2016  ). Similar to   Bouvier
+et al. (1999)   we can calculate the dust temperature at the derived distance from the star as 
+ 
+
+  
+  
+       T  d   =    (    L  ⋆    16  ​  π  ​  σ  ​   r  c  2     )    1  /  4    ∼   1500  ​  K    .   T_{d}=\left(\frac{L_{\star}}{16\pi\sigma r_{c}^{2}}\right)^{1/4}\sim 1500~{\rm{K}}.    
+    
+ 
+ This is consistent with the sublimation temperature of      T  S   ∼  1550   T_{S}\sim 1550    K at the derived     r  c   r_{c}    (e.g.   Monnier &amp;
+Millan-Gabet, 2002  ).
+The duration of the dips in the light curve is approximately half the photometric period of 5 days. This is similar to the case of AA Tau  ( Bouvier
+et al., 1999 ) , and implies, that the obscuring material is elongated azimuthally, as it extends over    π  \pi    radians around the central star. 
+ 
+   
+  Figure 15:  The normalized average  Li  i   line profile with a Gaussian fit. 
+ 
+ 
+ Dippers are generally seen at high inclination, close to edge-on orientation  ( Alencar
+et al., 2010 ) , including AA Tau with an inclination of 75 ∘   ( Bouvier
+et al., 1999 ) . There are indirect tracers which may suggest a high inclination for V555 Ori as well.
+In T Tau stars, the [ O  i  ] line has a low-velocity component, and a strongly blue-shifted component which originates in a high velocity jet. The lack of such a high velocity [ O  i  ] component toward AA Tau led to the conclusion that it is due to a close to edge-on orientation, where the jet lies in the plane of the sky  ( Bouvier
+et al., 1999 ) . The lack of a high velocity [ O  i  ] component is also seen for V555 Ori, and might be a result of a close to edge-on orientation.
+A more direct approach to estimate the inclination is using a measurement of vsin   i  i   .
+The vsin   i  i    measured for V555 Ori by   Da Rio
+et al. (2016)   is 26.70   ±  \pm   22.01 km s  -1  . Assuming a rotational period of 5 days, the vsin   i  i    value of 26.70 km s  -1   results in an inclination of    ∼  \sim   53 ∘ . We can also use our FEROS measurement of the  Li  i   absorption line to measure the vsin   i  i    (Fig.   15  ). To convert the measured FWHM line width of the average  Li  i   line (30.1   ±  \pm   2.5 km/s) to vsin   i  i   , we compared it to FWHM line widths of the same line toward other young stars also measured with FEROS, which have already derived vsin   i  i    values  ( Weise et al., 2010 ) . Based on this comparison, the vsin   i  i    was found to be     18.2   −  5.6    +  8.7    18.2^{+8.7}_{-5.6}    km s  -1  , where the best fit value corresponds to the average  Li  i   line profile, and the error bars were derived based on the range defined by fitting the measured individual spectra. Assuming a rotational period of 5 days, these values suggest an inclination of     33.4   −  11.2    +  20.3    33.4^{+20.3}_{-11.2}    degrees, therefore V555 Ori might be a dipper seen at a lower inclination. 
+ 
+ 
+ The formation of warps in the discs of T Tau stars was also confirmed by magnetohydrodynamic (MHD) simulations. The MHD simulations of   Romanova et al. (2013)   were able to reproduce the warp properties suggested for AA Tau with a simulation run that forms a large amplitude warp that rotates with the frequency of the star in their model FW   μ  \mu   1.5 (for the details of this model see   Romanova et al., 2013  ). Fig. 4 of   Romanova et al. (2013)   shows warps at various radial distances from the star, including one at    ∼  \sim   4.3     R  ⋆   R_{\star}   , which is close to the value of 3.9     R  ⋆   R_{\star}    derived above for V555 Ori. 
+ 
+ 
+ 
+ 
+  5  Summary 
+
+ 
+ We analysed photometric and spectroscopic data of the  Gaia  alerted T Tau star V555 Ori. The main results can be summarized as follows. 
+ 
+ 
+ 
+  -  
+ 
+ We found both long-term (on a time-scale of months / years) and short-term quasi-periodic (with a period of    ∼  \sim   5 days) brightness variations.
+At optical wavelengths both the long-term and short-term variations exhibited colourless changes over the whole measured brightness range, while in the near-infrared they were consistent with changing extinction. This behaviour makes V555 Ori similar to the pre-main sequence star AA Tau, the prototype of the ’dipper’ variable class, where the light changes are interpreted as periodic eclipses of the star by a rotating inner disc warp. 
+  
+  -  
+ 
+ Unlikely in AA Tau, the 5 days periodic behaviour was also continuously detectable in the faint phase,
+implying that the inner disc warp remained stable in both the high and low states of the system. 
+  
+  -  
+ 
+ The long-term variability was probably also due to
+extinction. At the brightness maximum seen in 2017, V555 Ori was in a moderately obscured (     A  V   =  2.3   A_{V}=2.3    mag) state, while in the low state the extinction in the V band was as high as 6.4 mag. 
+  
+  -  
+ 
+ Several emission lines were detected in the optical spectra (measured in 2017 and 2019) of V555 Ori: lines of the hydrogen Balmer series from H   α  \alpha    to H   δ  \delta   , two forbidden ionized sulphur lines, two forbidden ionized nitrogen lines, and two forbidden neutral oxygen lines.
+The changes in the accretion rate derived from the H   α  \alpha    line revealed temporary changes, but its magnitude is insufficient to explain the observed optical flux changes. 
+  
+  -  
+ 
+ Based on archive data and the data obtained with SMARTS, the SED of V555 Ori is typical of other T Tau stars, based on a comparison to the ‘Taurus median’ SED. 
+  
+ 
+ 
+ 
+ 
+ Acknowledgements 
+
+ 
+ We thank the referee for comments which helped to improve our manuscript.
+This project has received funding from the European Research Council (ERC) under the European Union’s Horizon 2020 research and innovation programme under grant agreement No 716155 (SACCRED).
+The project has also received funding from the ERC under grant agreement No 742095 (SPIDI).
+This project has been supported by the Lendület Program of the Hungarian Academy of Sciences, project No. LP2018-7.
+ESA PRODEX contract nr. 4000129910.
+This project has been supported by the GINOP-2.3.2-15-2016-00003 grant of the Hungarian National Research, Development and Innovation Office (NKFIH).
+ZsMSz is supported by the ÚNKP-20-2 New National Excellence Program of the Ministry for Innovation and Technology from the source of the National Research, Development and Innovation Fund.
+LK is supported by the Bolyai János Research Scholarship of the Hungarian Academy of Sciences.
+The authors acknowledge the Hungarian National Research, Development and Innovation Office grants OTKA KH-130526, K-131508, PD-134784, and 119993.
+This paper includes data collected by the TESS mission. Funding for the TESS
+mission is provided by the NASA Explorer Program.
+We thank John Carpenter for     J  ​  H  ​  K   JHK    data of V555 Ori. 
+ 
+ 
+ 
+ Data availability 
+
+ 
+ The data underlying this article will be shared on reasonable request to the corresponding author. 
+ 
+ 
+ 
+ References 
+
+ 
+      
+  Alcalá
+et al. (2014) 
+ 
+Alcalá J. M., et al., 2014,  A&amp;A ,  561, A2 
+
+  
+      
+  Alencar
+et al. (2010) 
+ 
+Alencar S. H. P., et al., 2010,  A&amp;A ,  519, A88 
+
+  
+      
+  Bailer-Jones et al. (2018) 
+ 
+Bailer-Jones C. A. L., Rybizki J., Fouesneau M., Mantelet G.,
+Andrae R., 2018,  AJ ,  156, 58 
+
+  
+      
+  Bessell &amp;
+Brett (1988) 
+ 
+Bessell M. S., Brett J. M., 1988,  PASP ,  100, 1134 
+
+  
+      
+  Bouvier
+et al. (1999) 
+ 
+Bouvier J., et al., 1999, A&amp;A,  349, 619 
+
+  
+      
+  Bouvier
+et al. (2003) 
+ 
+Bouvier J., et al., 2003,  A&amp;A ,  409, 169 
+
+  
+      
+  Bouvier et al. (2013) 
+ 
+Bouvier J., Grankin K., Ellerbroek L. E., Bouy H., Barrado D.,
+2013,  A&amp;A ,  557, A77 
+
+  
+      
+  Brahm
+et al. (2017) 
+ 
+Brahm R., Jordán A., Espinoza N., 2017,  PASP ,  129, 034002 
+
+  
+      
+  Canto et al. (1980) 
+ 
+Canto J., Meaburn J., Theokas A. C., Elliott K. H., 1980,  MNRAS ,  193, 911 
+
+  
+      
+  Cardelli
+et al. (1989) 
+ 
+Cardelli J. A., Clayton G. C., Mathis J. S., 1989,  ApJ ,  345, 245 
+
+  
+      
+  Carpenter et al. (2001) 
+ 
+Carpenter J. M., Hillenbrand L. A., Skrutskie M. F., 2001,  AJ ,  121, 3160 
+
+  
+      
+  D’Alessio et al. (1999) 
+ 
+D’Alessio P., Calvet N., Hartmann L., Lizano S., Cantó J.,
+1999,  ApJ ,  527, 893 
+
+  
+      
+  Da Rio
+et al. (2016) 
+ 
+Da Rio N., et al., 2016,  ApJ ,  818, 59 
+
+  
+      
+  Dere et al. (1997) 
+ 
+Dere K. P., Landi E., Mason H. E., Monsignori Fossi B. C., Young
+P. R., 1997,  A&amp;AS ,  125, 149 
+
+  
+      
+  Dere et al. (2019) 
+ 
+Dere K. P., Del Zanna G., Young P. R., Landi E., Sutherland
+R. S., 2019,  ApJS ,  241, 22 
+
+  
+      
+  Dullemond et al. (2003) 
+ 
+Dullemond C. P., van den Ancker M. E., Acke B., van Boekel R.,
+2003,  ApJ ,  594, L47 
+
+  
+      
+  Furlan
+et al. (2006) 
+ 
+Furlan E., et al., 2006,  ApJS ,  165, 568 
+
+  
+      
+  Gomez de
+Castro &amp; Pudritz (1993) 
+ 
+Gomez de Castro A. I., Pudritz R. E., 1993,  ApJ ,  409, 748 
+
+  
+      
+  Hartmann &amp;
+Kenyon (1996) 
+ 
+Hartmann L., Kenyon S. J., 1996,  ARA&amp;A ,  34, 207 
+
+  
+      
+  Hartmann
+et al. (2016) 
+ 
+Hartmann L., Herczeg G., Calvet N., 2016,  ARA&amp;A ,  54, 135 
+
+  
+      
+  Herbig (1977) 
+ 
+Herbig G. H., 1977,  ApJ ,  217, 693 
+
+  
+      
+  Hollenbach (1997) 
+ 
+Hollenbach D., 1997, in Reipurth B., Bertout C., eds,   Vol. 182,
+Herbig-Haro Flows and the Birth of Stars. pp 181–198
+
+  
+      
+  Hollenbach &amp;
+Tielens (1997) 
+ 
+Hollenbach D. J., Tielens A. G. G. M., 1997,  ARA&amp;A ,  35, 179 
+
+  
+      
+  Kaufer
+et al. (1999) 
+ 
+Kaufer A., Stahl O., Tubbesing S., Nørregaard P., Avila G.,
+Francois P., Pasquini L., Pizzella A., 1999, The Messenger,  95, 8 
+
+  
+      
+  Meyer
+et al. (1997) 
+ 
+Meyer M. R., Calvet N., Hillenbrand L. A., 1997,  AJ ,  114, 288 
+
+  
+      
+  Monnier &amp;
+Millan-Gabet (2002) 
+ 
+Monnier J. D., Millan-Gabet R., 2002,  ApJ ,
+ 579, 694 
+
+  
+      
+  Morales-Calderón et al. (2011) 
+ 
+Morales-Calderón M., et al., 2011,  ApJ ,  733, 50 
+
+  
+      
+  Muzerolle et al. (1998a) 
+ 
+Muzerolle J., Hartmann L., Calvet N., 1998a,  AJ ,  116, 455 
+
+  
+      
+  Muzerolle et al. (1998b) 
+ 
+Muzerolle J., Calvet N., Hartmann L., 1998b,  ApJ ,  492, 743 
+
+  
+      
+  Pál (2012) 
+ 
+Pál A., 2012,  MNRAS ,  421, 1825 
+
+  
+      
+  Rice et al. (2015) 
+ 
+Rice T. S., Reipurth B., Wolk S. J., Vaz L. P., Cross N. J. G.,
+2015,  AJ ,  150, 132 
+
+  
+      
+  Ricker
+et al. (2015) 
+ 
+Ricker G. R., et al., 2015,  Journal of Astronomical Telescopes,
+Instruments, and Systems ,  1, 014003 
+
+  
+      
+  Romanova et al. (2013) 
+ 
+Romanova M. M., Ustyugova G. V., Koldoba A. V., Lovelace R. V. E.,
+2013,  MNRAS ,  430, 699 
+
+  
+      
+  Storey &amp;
+Zeippen (2000) 
+ 
+Storey P. J., Zeippen C. J., 2000,  MNRAS ,  312, 813 
+
+  
+      
+  Tonry
+et al. (2012) 
+ 
+Tonry J. L., et al., 2012,  ApJ ,
+ 750, 99 
+
+  
+      
+  Weise et al. (2010) 
+ 
+Weise P., Launhardt R., Setiawan J., Henning T., 2010,  A&amp;A ,  517, A88 
+
+  
+      
+  Wright
+et al. (2010) 
+ 
+Wright E. L., et al., 2010,  AJ ,
+ 140, 1868 
+
+  
+      
+  Zacharias et al. (2013) 
+ 
+Zacharias N., Finch C. T., Girard T. M., Henden A., Bartlett
+J. L., Monet D. G., Zacharias M. I., 2013,  AJ ,  145, 44 
+
+  
+    
+ 
+ 
+ 
+  Appendix A  Photometry for V555 Ori 
+
+ 
+  Table 3:  Photometry data measured with the Schmidt telescope. 
+ 
+ 
+ 
+ Date 
+ MJD 
+  B  
+  V  
+  R c   
+  I c    
+ 
+ 
+ 
+ 2017 Jan 28 
+ 57781.88 
+ 18.07    ±  \pm    0.14 
+ 16.32    ±  \pm    0.05 
+ 15.62    ±  \pm    0.04 
+ 14.62    ±  \pm    0.03  
+ 
+ 2017 Feb 05 
+ 57789.78 
+ 17.47    ±  \pm    0.15 
+ 16.38    ±  \pm    0.10 
+ 15.50    ±  \pm    0.06 
+ 14.70    ±  \pm    0.08  
+ 
+ 2017 Feb 10 
+ 57794.85 
+ 17.73    ±  \pm    0.18 
+ 16.55    ±  \pm    0.10 
+ 15.70    ±  \pm    0.08 
+ 14.86    ±  \pm    0.07  
+ 
+ 2017 Mar 02 
+ 57814.81 
+ 17.97    ±  \pm    0.17 
+ 16.59    ±  \pm    0.11 
+ 15.85    ±  \pm    0.09 
+ 14.99    ±  \pm    0.08  
+ 
+ 2017 Oct 12 
+ 58038.10 
+ 16.54    ±  \pm    0.24 
+ 15.08    ±  \pm    0.14 
+ 14.07    ±  \pm    0.10 
+ 13.12    ±  \pm    0.08  
+ 
+ 2017 Oct 14 
+ 58040.06 
+ 17.73    ±  \pm    0.25 
+ 16.29    ±  \pm    0.12 
+ 15.25    ±  \pm    0.09 
+ 14.22    ±  \pm    0.09  
+ 
+ 2017 Oct 15 
+ 58041.07 
+ 17.62    ±  \pm    0.26 
+ 16.16    ±  \pm    0.15 
+ 15.12    ±  \pm    0.10 
+ 14.10    ±  \pm    0.09  
+ 
+ 2017 Oct 19 
+ 58045.10 
+ 18.18    ±  \pm    0.23 
+ 16.62    ±  \pm    0.15 
+ 15.47    ±  \pm    0.11 
+ 14.40    ±  \pm    0.10  
+ 
+ 2017 Nov 04 
+ 58061.02 
+ 16.49    ±  \pm    0.08 
+ 15.10    ±  \pm    0.04 
+ 14.23    ±  \pm    0.05 
+ 13.32    ±  \pm    0.01  
+ 
+ 2017 Nov 06 
+ 58063.99 
+ 18.27    ±  \pm    0.08 
+ 16.61    ±  \pm    0.03 
+ 15.59    ±  \pm    0.06 
+ 14.69    ±  \pm    0.02  
+ 
+ 2017 Nov 07 
+ 58064.98 
+ 19.41    ±  \pm    0.14 
+ 17.30    ±  \pm    0.04 
+ 16.10    ±  \pm    0.04 
+ 15.00    ±  \pm    0.03  
+ 
+ 2017 Nov 25 
+ 58082.02 
+ 17.82    ±  \pm    0.23 
+ 16.27    ±  \pm    0.10 
+ 15.25    ±  \pm    0.10 
+ 14.28    ±  \pm    0.04  
+ 
+ 2017 Nov 27 
+ 58084.97 
+ 17.99    ±  \pm    0.06 
+ 16.63    ±  \pm    0.02 
+ 15.71    ±  \pm    0.03 
+ 14.82    ±  \pm    0.01  
+ 
+ 2017 Dec 05 
+ 58092.04 
+ 17.69    ±  \pm    0.06 
+ 15.80    ±  \pm    0.03 
+ 14.86    ±  \pm    0.03 
+ 13.82    ±  \pm    0.01  
+ 
+ 2017 Dec 07 
+ 58094.91 
+ 17.78    ±  \pm    0.13 
+ 16.12    ±  \pm    0.05 
+ 15.30    ±  \pm    0.04 
+ 14.27    ±  \pm    0.02  
+ 
+ 2017 Dec 16 
+ 58103.95 
+ 17.24    ±  \pm    0.05 
+ 15.82    ±  \pm    0.03 
+ 14.81    ±  \pm    0.02 
+ 13.87    ±  \pm    0.02  
+ 
+ 2018 Jan 07 
+ 58125.88 
+ 17.79    ±  \pm    0.06 
+ 16.25    ±  \pm    0.03 
+ 15.27    ±  \pm    0.05 
+ 14.23    ±  \pm    0.02  
+ 
+ 2018 Jan 14 
+ 58132.91 
+ 17.79    ±  \pm    0.09 
+ 16.06    ±  \pm    0.01 
+ 15.20    ±  \pm    0.01 
+ 14.12    ±  \pm    0.01  
+ 
+ 2018 Jan 25 
+ 58143.82 
+ 17.39    ±  \pm    0.11 
+ 16.00    ±  \pm    0.01 
+ 15.12    ±  \pm    0.01 
+ 14.02    ±  \pm    0.01  
+ 
+ 2018 Feb 18 
+ 58167.79 
+ 17.86    ±  \pm    0.09 
+ 16.39    ±  \pm    0.03 
+ 15.58    ±  \pm    0.05 
+ 14.63    ±  \pm    0.01  
+ 
+ 2018 Feb 25 
+ 58174.80 
+ 18.15    ±  \pm    0.05 
+ 16.16    ±  \pm    0.03 
+ 15.46    ±  \pm    0.04 
+ 14.61    ±  \pm    0.02  
+ 
+ 2018 Sep 25 
+ 58386.06 
+ 18.36    ±  \pm    0.15 
+ 16.82    ±  \pm    0.04 
+ 15.84    ±  \pm    0.01 
+ 14.92    ±  \pm    0.01  
+ 
+ 2018 Sep 26 
+ 58387.10 
+ 17.68    ±  \pm    0.07 
+ 16.18    ±  \pm    0.02 
+ 15.40    ±  \pm    0.03 
+ 14.36    ±  \pm    0.01  
+ 
+ 2018 Sep 28 
+ 58389.08 
+ 18.30    ±  \pm    0.05 
+ 16.73    ±  \pm    0.02 
+ 15.93    ±  \pm    0.02 
+ 14.91    ±  \pm    0.02  
+ 
+ 2018 Sep 30 
+ 58391.10 
+ 17.73    ±  \pm    0.10 
+ 16.12    ±  \pm    0.02 
+ 15.33    ±  \pm    0.03 
+ 14.34    ±  \pm    0.01  
+ 
+ 2018 Oct 04 
+ 58395.10 
+ 18.49    ±  \pm    0.04 
+ 17.26    ±  \pm    0.01 
+ 16.45    ±  \pm    0.02 
+ 15.63    ±  \pm    0.02  
+ 
+ 2018 Oct 05 
+ 58396.13 
+ 18.27    ±  \pm    0.06 
+ 17.06    ±  \pm    0.03 
+ 16.26    ±  \pm    0.06 
+ 15.49    ±  \pm    0.02  
+ 
+ 2018 Oct 06 
+ 58397.12 
+ 18.04    ±  \pm    0.09 
+ 16.51    ±  \pm    0.02 
+ 15.61    ±  \pm    0.02 
+ 14.51    ±  \pm    0.02  
+ 
+ 2018 Oct 09 
+ 58400.13 
+ 18.83    ±  \pm    0.09 
+ 17.44    ±  \pm    0.01 
+ 16.65    ±  \pm    0.01 
+ 15.81    ±  \pm    0.01  
+ 
+ 2018 Oct 10 
+ 58401.14 
+ 18.30    ±  \pm    0.06 
+ 16.93    ±  \pm    0.01 
+ 16.07    ±  \pm    0.02 
+ 15.10    ±  \pm    0.01  
+ 
+ 2018 Oct 25 
+ 58416.09 
+ 19.02    ±  \pm    0.14 
+ 17.04    ±  \pm    0.01 
+ 16.03    ±  \pm    0.01 
+ 14.98    ±  \pm    0.01  
+ 
+ 2019 Feb 22 
+ 58536.83 
+ 19.36    ±  \pm    0.11 
+ 17.45    ±  \pm    0.09 
+ 16.50    ±  \pm    0.08 
+ 15.46    ±  \pm    0.05  
+ 
+ 2019 Dec 26 
+ 58843.98 
+ 17.22    ±  \pm    0.08 
+ 15.60    ±  \pm    0.07 
+ 14.73    ±  \pm    0.06 
+ 13.72    ±  \pm    0.04  
+ 
+ 2019 Dec 29 
+ 58846.88 
+ 18.22    ±  \pm    0.04 
+ 16.55    ±  \pm    0.07 
+ 15.69    ±  \pm    0.06 
+ 14.63    ±  \pm    0.04  
+ 
+ 2020 Jan 05 
+ 58853.94 
+ 17.38    ±  \pm    0.17 
+ 16.08    ±  \pm    0.11 
+ 15.15    ±  \pm    0.12 
+ 14.11    ±  \pm    0.06  
+ 
+ 
+ 
+ 
+  Table 4:  Photometry data measured with the SMARTS telescope. 
+ 
+ 
+ 
+ Date 
+ MJD 
+  V  
+  R c   
+  I c   
+  J  
+  H  
+  K S    
+ 
+ 
+ 
+ 2017 Dec 07 
+ 58094.23 
+ 16.72    ±  \pm    0.01 
+ 15.74    ±  \pm    0.03 
+ 14.76    ±  \pm    0.01 
+ 12.365    ±  \pm    0.02 
+ 10.959    ±  \pm    0.02 
+ 9.905    ±  \pm    0.02  
+ 
+ 2017 Dec 10 
+ 58097.22 
+ 15.86    ±  \pm    0.02 
+ 14.87    ±  \pm    0.04 
+ 13.84    ±  \pm    0.02 
+ 11.767    ±  \pm    0.02 
+ 10.568    ±  \pm    0.02 
+ 9.755    ±  \pm    0.03  
+ 
+ 2017 Dec 12 
+ 58099.26 
+ 16.12    ±  \pm    0.05 
+ 15.19    ±  \pm    0.06 
+ 14.39    ±  \pm    0.09 
+ 12.095    ±  \pm    0.02 
+ 10.820    ±  \pm    0.02 
+ 9.884    ±  \pm    0.02  
+ 
+ 2017 Dec 14 
+ 58101.22 
+ 15.80    ±  \pm    0.02 
+ 14.86    ±  \pm    0.03 
+ 13.88    ±  \pm    0.01 
+ 11.830    ±  \pm    0.02 
+ 10.642    ±  \pm    0.02 
+ 9.789    ±  \pm    0.02  
+ 
+ 2017 Dec 16 
+ 58103.16 
+ 15.65    ±  \pm    0.02 
+ 14.74    ±  \pm    0.02 
+ 13.81    ±  \pm    0.01 
+ 11.817    ±  \pm    0.02 
+ 10.622    ±  \pm    0.02 
+ 9.763    ±  \pm    0.03  
+ 
+ 2017 Dec 17 
+ 58104.23 
+ 15.80    ±  \pm    0.02 
+ 14.92    ±  \pm    0.03 
+ 14.03    ±  \pm    0.01 
+ 12.027    ±  \pm    0.02 
+ 10.785    ±  \pm    0.02 
+ 9.900    ±  \pm    0.02  
+ 
+ 2017 Dec 19 
+ 58106.22 
+ 15.54    ±  \pm    0.03 
+ 14.65    ±  \pm    0.02 
+ 13.70    ±  \pm    0.02 
+ 11.650    ±  \pm    0.02 
+ 10.503    ±  \pm    0.02 
+ 9.702    ±  \pm    0.02  
+ 
+ 2017 Dec 21 
+ 58108.17 
+ 16.45    ±  \pm    0.02 
+ 15.50    ±  \pm    0.04 
+ 14.57    ±  \pm    0.01 
+ 12.329    ±  \pm    0.02 
+ 10.969    ±  \pm    0.02 
+ 9.965    ±  \pm    0.02  
+ 
+ 2017 Dec 23 
+ 58110.21 
+ 15.66    ±  \pm    0.02 
+ 14.72    ±  \pm    0.04 
+ 13.80    ±  \pm    0.01 
+ 11.794    ±  \pm    0.02 
+ 10.648    ±  \pm    0.02 
+ 9.825    ±  \pm    0.02  
+ 
+ 2017 Dec 25 
+ 58112.26 
+ 16.44    ±  \pm    0.03 
+ 15.44    ±  \pm    0.03 
+ 14.50    ±  \pm    0.02 
+ 12.165    ±  \pm    0.02 
+ 10.842    ±  \pm    0.02 
+ 9.920    ±  \pm    0.02  
+ 
+ 2017 Dec 27 
+ 58114.22 
+ 16.46    ±  \pm    0.03 
+ 15.60    ±  \pm    0.04 
+ 14.67    ±  \pm    0.01 
+ 12.354    ±  \pm    0.02 
+ 10.972    ±  \pm    0.02 
+ 9.995    ±  \pm    0.02  
+ 
+ 2017 Dec 29 
+ 58116.18 
+ 15.82    ±  \pm    0.02 
+ 14.86    ±  \pm    0.02 
+ 13.90    ±  \pm    0.01 
+ 11.821    ±  \pm    0.02 
+ 10.623    ±  \pm    0.02 
+ 9.775    ±  \pm    0.02  
+ 
+ 2017 Dec 31 
+ 58118.19 
+ 16.25    ±  \pm    0.03 
+ 15.42    ±  \pm    0.05 
+ 14.40    ±  \pm    0.03 
+ 12.303    ±  \pm    0.02 
+ 10.945    ±  \pm    0.03 
+ 9.978    ±  \pm    0.03  
+ 
+ 2018 Jan 06 
+ 58124.21 
+ 15.75    ±  \pm    0.02 
+ 14.76    ±  \pm    0.02 
+ 13.78    ±  \pm    0.01 
+ 11.712    ±  \pm    0.02 
+ 10.556    ±  \pm    0.02 
+ 9.744    ±  \pm    0.02  
+ 
+ 2018 Jan 08 
+ 58126.10 
+ 16.21    ±  \pm    0.03 
+ 15.28    ±  \pm    0.05 
+ 14.30    ±  \pm    0.02 
+ 12.040    ±  \pm    0.02 
+ 10.757    ±  \pm    0.02 
+ 9.821    ±  \pm    0.04  
+ 
+ 2018 Feb 03 
+ 58152.12 
+ 15.86    ±  \pm    0.02 
+ 14.94    ±  \pm    0.06 
+ 13.95    ±  \pm    0.03 
+ 11.829    ±  \pm    0.02 
+ 10.659    ±  \pm    0.02 
+ 9.823    ±  \pm    0.03  
+ 
+ 2018 Feb 04 
+ 58153.10 
+ 16.33    ±  \pm    0.01 
+ 15.40    ±  \pm    0.03 
+ 14.40    ±  \pm    0.01 
+ 12.180    ±  \pm    0.02 
+ 10.866    ±  \pm    0.02 
+ 9.963    ±  \pm    0.02  
+ 
+ 2018 Feb 05 
+ 58154.08 
+ 16.35    ±  \pm    0.02 
+ 15.32    ±  \pm    0.03 
+ 14.30    ±  \pm    0.01 
+ 11.991    ±  \pm    0.02 
+ 10.746    ±  \pm    0.02 
+ 9.855    ±  \pm    0.02  
+ 
+ 2018 Feb 06 
+ 58155.10 
+ 15.87    ±  \pm    0.02 
+ 14.92    ±  \pm    0.03 
+ 13.89    ±  \pm    0.01 
+ 11.821    ±  \pm    0.02 
+ 10.638    ±  \pm    0.02 
+ 9.823    ±  \pm    0.02  
+ 
+ 2018 Mar 03 
+ 58180.11 
+ 16.52    ±  \pm    0.02 
+ 15.63    ±  \pm    0.04 
+ 14.73    ±  \pm    0.01 
+ 12.358    ±  \pm    0.02 
+ 10.953    ±  \pm    0.02 
+ 9.985    ±  \pm    0.02  
+ 
+ 2018 Mar 04 
+ 58181.06 
+ 16.61    ±  \pm    0.01 
+ 15.82    ±  \pm    0.02 
+ 15.04    ±  \pm    0.01 
+ 12.716    ±  \pm    0.02 
+ 11.188    ±  \pm    0.02 
+ 10.036    ±  \pm    0.02  
+ 
+ 2018 Mar 05 
+ 58182.05 
+ 16.64    ±  \pm    0.03 
+ 15.87    ±  \pm    0.03 
+ 15.14    ±  \pm    0.01 
+ 12.806    ±  \pm    0.02 
+ 11.278    ±  \pm    0.02 
+ 10.106    ±  \pm    0.02  
+ 
+ 2018 Mar 06 
+ 58183.04 
+ 16.52    ±  \pm    0.03 
+ 15.65    ±  \pm    0.06 
+ 14.79    ±  \pm    0.02 
+ 12.447    ±  \pm    0.02 
+ 11.021    ±  \pm    0.02 
+ 9.965    ±  \pm    0.02  
+ 
+ 2018 Apr 03 
+ 58211.02 
+ 16.32    ±  \pm    0.03 
+ 15.50    ±  \pm    0.05 
+ 14.65    ±  \pm    0.01 
+ 12.291    ±  \pm    0.02 
+ 10.878    ±  \pm    0.02 
+ 9.793    ±  \pm    0.02  
+ 
+ 2018 Apr 04 
+ 58212.00 
+ 15.98    ±  \pm    0.02 
+ 15.08    ±  \pm    0.03 
+ 14.11    ±  \pm    0.01 
+ 11.940    ±  \pm    0.02 
+ 10.664    ±  \pm    0.02 
+ 9.744    ±  \pm    0.02  
+ 
+ 2018 Apr 05 
+ 58213.00 
+ 15.45    ±  \pm    0.07 
+ 14.56    ±  \pm    0.11 
+ 13.67    ±  \pm    0.03 
+ 11.678    ±  \pm    0.02 
+ 10.504    ±  \pm    0.02 
+ 9.664    ±  \pm    0.02  
+ 
+ 2018 Apr 06 
+ 58214.00 
+ 16.12    ±  \pm    0.03 
+ 15.22    ±  \pm    0.04 
+ 14.20    ±  \pm    0.01 
+ 11.989    ±  \pm    0.02 
+ 10.720    ±  \pm    0.02 
+ 9.788    ±  \pm    0.02  
+ 
+ 2018 Nov 12 
+ 58434.26 
+ 17.16    ±  \pm    0.02 
+ 16.28    ±  \pm    0.03 
+ 15.41    ±  \pm    0.01 
+ 12.990    ±  \pm    0.02 
+ 11.386    ±  \pm    0.02 
+ 10.129    ±  \pm    0.02  
+ 
+ 2018 Nov 13 
+ 58435.26 
+ 16.97    ±  \pm    0.01 
+ 16.10    ±  \pm    0.04 
+ 15.19    ±  \pm    0.01 
+ 12.838    ±  \pm    0.02 
+ 11.272    ±  \pm    0.02 
+ 10.049    ±  \pm    0.02  
+ 
+ 2018 Nov 14 
+ 58436.27 
+ 17.03    ±  \pm    0.01 
+ 16.07    ±  \pm    0.02 
+ 15.14    ±  \pm    0.01 
+ 12.754    ±  \pm    0.02 
+ 11.226    ±  \pm    0.02 
+ 10.034    ±  \pm    0.02  
+ 
+ 2018 Nov 15 
+ 58437.25 
+ 17.31    ±  \pm    0.01 
+ 16.45    ±  \pm    0.03 
+ 15.61    ±  \pm    0.01 
+ 13.169    ±  \pm    0.02 
+ 11.512    ±  \pm    0.02 
+ 10.167    ±  \pm    0.02  
+ 
+ 2018 Nov 16 
+ 58438.23 
+ 17.47    ±  \pm    0.01 
+ 16.53    ±  \pm    0.03 
+ 15.60    ±  \pm    0.01 
+ 13.137    ±  \pm    0.02 
+ 11.493    ±  \pm    0.02 
+ 10.192    ±  \pm    0.02  
+ 
+ 2018 Nov 17 
+ 58439.25 
+ 17.25    ±  \pm    0.01 
+ 16.32    ±  \pm    0.03 
+ 15.40    ±  \pm    0.01 
+ 13.013    ±  \pm    0.02 
+ 11.416    ±  \pm    0.02 
+ 10.151    ±  \pm    0.02  
+ 
+ 2018 Nov 18 
+ 58440.23 
+ 17.00    ±  \pm    0.02 
+ 16.12    ±  \pm    0.02 
+ 15.26    ±  \pm    0.01 
+ 13.085    ±  \pm    0.02 
+ 11.483    ±  \pm    0.02 
+ 10.186    ±  \pm    0.02  
+ 
+ 2018 Nov 19 
+ 58441.27 
+ 17.02    ±  \pm    0.01 
+ 16.13    ±  \pm    0.02 
+ 15.26    ±  \pm    0.01 
+ 13.020    ±  \pm    0.02 
+ 11.425    ±  \pm    0.02 
+ 10.139    ±  \pm    0.02  
+ 
+ 2018 Nov 20 
+ 58442.25 
+ 17.44    ±  \pm    0.01 
+ 16.53    ±  \pm    0.01 
+ 15.64    ±  \pm    0.01 
+ 13.313    ±  \pm    0.02 
+ 11.643    ±  \pm    0.02 
+ 10.259    ±  \pm    0.02  
+ 
+ 2018 Nov 22 
+ 58444.21 
+ 17.34    ±  \pm    0.01 
+ 16.37    ±  \pm    0.01 
+ 15.38    ±  \pm    0.01 
+ 12.836    ±  \pm    0.02 
+ 11.275    ±  \pm    0.02 
+ 10.085    ±  \pm    0.03  
+ 
+ 2018 Nov 24 
+ 58446.24 
+ 17.13    ±  \pm    0.01 
+ 16.13    ±  \pm    0.01 
+ 15.11    ±  \pm    0.01 
+ 12.578    ±  \pm    0.02 
+ 11.084    ±  \pm    0.02 
+ 9.962    ±  \pm    0.02  
+ 
+ 2018 Nov 25 
+ 58447.26 
+ 17.37    ±  \pm    0.01 
+ 16.39    ±  \pm    0.02 
+ 15.40    ±  \pm    0.01 
+ 12.807    ±  \pm    0.02 
+ 11.248    ±  \pm    0.02 
+ 10.066    ±  \pm    0.02  
+ 
+ 2019 Mar 02 
+ 58544.04 
+ 17.19    ±  \pm    0.02 
+ 16.20    ±  \pm    0.03 
+ 15.21    ±  \pm    0.01 
+ 12.542    ±  \pm    0.02 
+ 10.998    ±  \pm    0.02 
+ 9.827    ±  \pm    0.02  
+ 
+ 2019 Mar 03 
+ 58545.04 
+ 17.32    ±  \pm    0.02 
+ 16.34    ±  \pm    0.03 
+ 15.37    ±  \pm    0.01 
+ 12.594    ±  \pm    0.02 
+ 11.029    ±  \pm    0.02 
+ 9.798    ±  \pm    0.02  
+ 
+ 2019 Mar 04 
+ 58546.08 
+ 16.78    ±  \pm    0.02 
+ 15.68    ±  \pm    0.03 
+ 14.90    ±  \pm    0.01 
+ 12.323    ±  \pm    0.02 
+ 10.811    ±  \pm    0.02 
+ 9.663    ±  \pm    0.02  
+ 
+ 2019 Mar 05 
+ 58547.04 
+ 16.22    ±  \pm    0.01 
+ 15.29    ±  \pm    0.02 
+ 14.3    ±  \pm    0.01 
+ 11.927    ±  \pm    0.02 
+ 10.593    ±  \pm    0.02 
+ 9.574    ±  \pm    0.02  
+ 
+ 2019 Mar 06 
+ 58548.06 
+ 17.09    ±  \pm    0.04 
+ 16.21    ±  \pm    0.06 
+ 15.29    ±  \pm    0.02 
+ 12.623    ±  \pm    0.02 
+ 11.048    ±  \pm    0.02 
+ 9.825    ±  \pm    0.02  
+ 
+ 2019 Mar 07 
+ 58549.07 
+ 17.41    ±  \pm    0.05 
+ 16.54    ±  \pm    0.05 
+ 15.73    ±  \pm    0.02 
+ 12.955    ±  \pm    0.02 
+ 11.270    ±  \pm    0.02 
+ 9.963    ±  \pm    0.02  
+ 
+ 2019 Mar 08 
+ 58550.05 
+ 17.07    ±  \pm    0.02 
+ 16.12    ±  \pm    0.02 
+ 15.2    ±  \pm    0.01 
+ 12.440    ±  \pm    0.02 
+ 10.882    ±  \pm    0.02 
+ 9.721    ±  \pm    0.02  
+ 
+ 2019 Mar 09 
+ 58551.04 
+ 16.80    ±  \pm    0.03 
+ 15.97    ±  \pm    0.03 
+ 15.15    ±  \pm    0.01 
+ 12.469    ±  \pm    0.02 
+ 10.901    ±  \pm    0.02 
+ 9.697    ±  \pm    0.02  
+ 
+ 2019 Mar 10 
+ 58552.04 
+ 16.67    ±  \pm    0.01 
+ 15.79    ±  \pm    0.02 
+ 14.86    ±  \pm    0.01 
+ 12.281    ±  \pm    0.02 
+ 10.837    ±  \pm    0.02 
+ 9.716    ±  \pm    0.02  
+ 
+ 2019 Mar 11 
+ 58553.04 
+ 17.17    ±  \pm    0.02 
+ 16.39    ±  \pm    0.04 
+ 15.65    ±  \pm    0.01 
+ 12.957    ±  \pm    0.02 
+ 11.271    ±  \pm    0.02 
+ 9.978    ±  \pm    0.02  
+ 
+ 2019 Mar 12 
+ 58554.02 
+ 17.46    ±  \pm    0.01 
+ 16.56    ±  \pm    0.03 
+ 15.93    ±  \pm    0.01 
+ 13.234    ±  \pm    0.02 
+ 11.470    ±  \pm    0.02 
+ 10.079    ±  \pm    0.02  
+ 
+ 2019 Mar 13 
+ 58555.05 
+ 17.17    ±  \pm    0.02 
+ 16.32    ±  \pm    0.03 
+ 15.55    ±  \pm    0.01 
+ 12.830    ±  \pm    0.02 
+ 11.200    ±  \pm    0.02 
+ 9.946    ±  \pm    0.02  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+   
+    Experimental support, please
+     view the build logs 
+    for errors. Generated by
+     
+       
+        L
+         A 
+        T
+         E 
+       
+       xml 
+       
+     .
+   
+   
+     Instructions for reporting errors 
+     We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+      support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+      methods listed below: 
+     
+       Click the "Report Issue"  ( 
+             
+           )  button, located in the page header. 
+     
+      Tip:  You can select the relevant text first, to include it in your report. 
+     Our team has already identified  the following issues . We appreciate your time reviewing and reporting rendering errors we
+      may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+      should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+      all. 
+     Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a  list of packages that need conversion , and welcome  developer contributions . 
+   
+  
+   
+     
+       
+        We gratefully acknowledge support from our   major funders  ,
+          member institutions   ,    ,
+        and all contributors.
+       
+       
+         About   &middot; 
+         Help   &middot; 
+         Contact   &middot; 
+         Subscribe   &middot; 
+         Copyright   &middot; 
+         Privacy   &middot; 
+         Accessibility   &middot; 
+         Operational Status  (opens in new tab)  
+       
+     
+   
+  
+   
+      
+       
+     
+   
+  
+ 

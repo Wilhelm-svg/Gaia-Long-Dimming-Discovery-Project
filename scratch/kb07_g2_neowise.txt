@@ -1,0 +1,12 @@
+## Gaia17akq
+Empty DataFrame
+Columns: [mjd, n, w1, w1sd, w2, w2sd, w1w2, date]
+Index: []
+## Gaia19apf
+             mjd  n      w1  w1sd      w2  w2sd   w1w2     date
+visit                                                          
+975    58500.105  1  16.321   NaN  14.762   NaN  1.559  2019-01
+## Gaia19dss
+Empty DataFrame
+Columns: [mjd, n, w1, w1sd, w2, w2sd, w1w2, date]
+Index: []

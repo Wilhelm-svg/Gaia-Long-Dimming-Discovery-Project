@@ -1,0 +1,73 @@
+21: variable sources, and sources dominated by spurious signals, which subsequent modules address separately. Variability probabilities are provided for about 2 billion sources. The variability detection
+54: specific forms of variability, such as skewness, which is particularly useful for identifying eclipsing binaries and microlensing events, and the Abbe parameter ( Abbe, 1863 ; von Neumann et al., 1941
+73: effects and removes numerous spurious observations, residual artefacts may still be present in the data, including scan-angle-dependent signals ( Holl et al., 2023 ) that could induce spurious
+75: neighbours or in crowded environments (especially when their genuine periods fall within the same range as the spurious ones), tend to be among the most affected sources, among which galaxies, long-
+78: Using the field names in the gaiadr4.spurious_signal table, these spurious signals are typically filtered out using upper thresholds between 0.5 and 0.8 for $\mid$ phot_g_corr_ipd $\mid$ and
+84: manifest as a change in the slope of the tails, or as long, flat tails. Figure 2 shows the distribution of the abbe_mag_g_fov variability metric for 1 million randomly selected sources within the
+85: range $16.0<G<16.1$ mag and covering the whole sky. The distribution peaks at $\sim$ 0.9 and shows a clear excess of sources in the tails, most evident at small Abbe values. Figure 2: Distribution of
+86: Abbe values for 1 million randomly selected sources with $16.0<G<16.1$ FoV magnitudes, and their VARIABLE subsample. To fit distribution tails more generally and reduce the artificial discreteness
+87: introduced by binning the values of a given metric into a histogram, each distribution was fitted with a generic parametric function $a\exp\{-[|x-\mbox{mode}(x)|/b]^{c}\}$ (except for the Abbe
+101: with a quasi-uniform distribution of these medians, containing up to 6k sources per 0.1 mag bin (referred to as 6k catalogues in the text). (a) (b) Figure 5: Fit of the flux skewness for P (a) and S
+106: (b) sources in the 6k catalogues over the same magnitude range for skewness_flux_g_fov , illustrating the resulting difference in fit quality. In particular, the number of Secondary sources is much
+107: smaller than that of Primary sources, as seen from the magnitude distribution in Fig. 4 , leading to a noisier distribution of skewness_flux_g_fov for Secondary sources, which is also broader and
+115: as the reduced chi-squared, where larger variability corresponds to larger parameter values), or in both tails of the distribution (i.e. two-tailed, as with skewness, where eclipses and eruptions
+117: corresponding to the mode of the distribution. Figure 6 presents the distributions of Abbe and skewness values for a selection of variability types, illustrating how these types separate between the
+118: left and right sides of each metric’s distribution. For this reason, we use two features for metrics such as Abbe, skewness, and kurtosis. For a given source, only the p -value corresponding to its
+119: relevant side (left or right) was populated. (a) (b) Figure 6: Density distribution of Abbe (a) and skewness (b) values using sources cross-matched with literature classifications, for a selection of
+123: stetson_mag_g_fov_pval : the right-tailed p -value of the single-band Stetson index ( Stetson, 1996 ) using FoV transit magnitudes in the $G$ band, pairing measurements within 0.1 days; 3.
+124: stetson_mag_bp_rp_pval : the right-tailed p -value of the two-band Stetson index ( Stetson, 1996 ) , pairing measurements in the $G_{\rm BP}$ and $G_{\rm RP}$ bands within 0.01 days (within the same
+125: FoV transit); 4. outlier_median_g_fov_pval : the right-tailed p -value of the outlier median, defined as the greatest absolute deviation from the median normalised by the uncertainty of the transit
+126: corresponding to the maximum absolute deviation, using FoV transit magnitudes in the $G$ band; 5. outlier_median_bp_rp_pval , outlier_median_g_rp_pval : the same as item 4 but calculated from the FoV
+129: not significantly skewed, for example based on outliers such as Algol-type eclipses and microlensing events); 7. spearman_bp_rp_pval : the right-tailed p -value of the Spearman correlation between the
+130: $G_{\rm BP}$ and $G_{\rm RP}$ magnitudes; 8. abbe_mag_g_fov_left_pval : the left-tailed p -value of the Abbe value using FoV transit magnitudes in the $G$ band; 9. abbe_mag_g_fov_right_pval : the same
+131: as item 8 but right-tailed p -value; 10. skewness_mag_g_fov_left_pval : the left-tailed p -value of the sample-size unbiased unweighted skewness moment of FoV transit magnitudes in the $G$ band,
+132: standardised by their sample-size unbiased unweighted variance; 11. skewness_mag_g_fov_right_pval : the same as item 10 but right-tailed p -value; 12. skewness_flux_g_fov_left_pval : the same as item
+133: 10 but computed in flux, in order to boost the value of the positive skewness in flux with respect to the (negative) counterpart computed in magnitude, as shown in Fig. 7 ; 13.
+135: unweighted variance; 14. kurtosis_mag_g_fov_right_pval : the same as item 13 but right-tailed p -value. Figure 7: Comparison of skewness computed with magnitude (abscissa) vs flux (ordinate) FoV
+137: sign). Positive and negative skewness values computed in flux are more and less discriminative, respectively, than their counterparts computed in magnitude. While some parameters simply depend on the
+138: variation amplitude (such as the reduced chi-squared and Stetson’s variability index), others are sensitive to the shape of the variability signal (such as Abbe, skewness, kurtosis, and IQR), making
+164: between the $G$ -band epoch photometry and the model of the Image Parameter Determination ( Holl et al., 2023 ) ; 13. abbe_folded_mag_g_fov : the Abbe value of the $G$ -band FoV transit magnitudes
+183: each source, the 5th-to-95th percentile (trimmed) range of $G$ -band magnitudes, the smallest and largest such ranges found across the sample are 1 mmag and 11.6 mag, respectively (see query 3 in
+185: trimmed range remain unchanged. The distributions of p -values and other features for the processed sources are illustrated in Figs. 19 – 21 . These plots show the distributions for all sources, split
+191: iqr_mag_g_fov , and outlier_median_mag_g_fov , appear to be the most significant in the VARIABLE category. This reflects not only the training set derived from the literature, but also the
+194: variable sources can also be detected via their periodicity. Figure 10 shows the area-normalised distribution of abbe_folded_mag_g_fov for a few variability types, as defined in the cross-match
+195: catalogue ( Gavras et al., 2023 , Gaia DR4 version of the CDS data, 2026) . The abbe_folded_mag_g_fov feature measures the smoothness of the folded time series, where lower values correspond to
+198: and thus the value of abbe_folded_mag_g_fov , for EA time series depends on the number of points within the eclipse phase (the fewer points in eclipse, the larger the folded Abbe value). All three
+200: abbe_folded_mag_g_fov values for various periodic and non-periodic sources from the cross-match catalogue: RR Lyrae stars (RR), Algol-type (EA), and W Ursae Majoris (EW) eclipsing binaries, galaxies
+203: already shown the distributions of abbe_mag_g_fov and abbe_folded_mag_g_fov , respectively, for a sample of non-periodic variables (AGN, GALAXY, and a set of eruptive stars), in addition to constant
+204: objects. In Fig. 6 , despite the stochastic nature of AGN variations, they generally vary on long timescales, leading to recognisable light-curve patterns characterised by low Abbe values. For similar
+205: reasons, even periodic stars like Long Period Variables (LPVs) do not need to be folded to exhibit smooth light curves. While longer periods and a higher number of measurements lead to smaller Abbe
+206: values, fewer measurements, multi-periodicity, semi-regular behaviour, and small amplitudes tend to produce larger Abbe values. The eruptive types shown in Fig. 10 include a few different classes: S
+208: detected is typically insignificant or spurious, which leads to larger abbe_folded_mag_g_fov values. As expected, these sources show a distribution similar to that of constant (CST) sources. Galaxies
+209: (GAL, in Fig. 10 ) are not periodic, but their values peak around 0.4 as a consequence of spurious variability ( Holl et al., 2023 ) , which, on the other hand, eases their identification ( Gaia
+210: Collaboration et al. 2023 ). Sources with spurious periods originating from scan-angle-dependent signals were not eliminated, but the spearman_g_ipd feature can help identify them. Query 2 in Appendix
+211: A returns 3756 galaxies identified by GVD as variable, with abbe_folded_mag_g_fov $<0.1$ . Since spearman_g_ipd in GVD is used as a feature only in the Secondary-source classifier, we extracted its
+212: value from the spurious_signal table, where it is stored as phot_g_corr_ipd . Figure 11 shows the normalised cumulative distribution of spearman_g_ipd ; 3069 ( $\sim$ 82 per cent) of these have $|$
+213: spearman_g_ipd $|\!\geq$ 0.8, revealing the spurious signal. For reference, a 5″cross-match of the 3756 galaxies with the Simbad database ( Wenger et al. 2000 ) returns 1482 known sources, with
+215: correctly estimated and spurious sources are eliminated using spearman_g_ipd (see sect. 15.19 in Audard et al., 2026a , where this field is named phot_g_corr_ipd ) . Figure 11: Normalised cumulative
+217: classifier_best_class_name in the supervised classification table vari_classifier_result with the highest ratio of sources having abbe_mag_g_fov_left_pval $<0.01$ relative to the total number of
+219: ordered by the fraction of sources with abbe_mag_g_fov_left_pval $<0.01$ . 4 4 4 Notes. Class labels include blazars (BLAZAR), supernovae (SN), active galactic nuclei (AGN), novae (N), R Coronae
+231: skewed towards larger values than in our random 6k training catalogues. This shift is consistent with the large number of variables detected: about $\sim$ 82 per cent of the Primary sources and $\sim$
+235: size reveals that these correspond to the most crowded regions. The increased number of Secondary sources reflects the degradation of the photometric quality causing an increment of spurious
+260: flagged as VARIABLE ( $\sim$ 3.2k) are associated with more than one class in the literature. A fraction of them ( $\sim$ 12 per cent) have |spearman_g_ipd| $>0.8$ , indicating possible spurious
+265: Table 4 for the top-5 classes). Figure 18 presents the area-normalised distribution of trimmed_range_mag_g_fov for sources flagged as POSSIBLE or VARIABLE . The trimmed_range_mag_g_fov is an indicator
+267: not remove sources suspected of spurious variability, as this facilitates the selection of galaxies during classification, and because the presence of a spurious signal does not exclude a source from
+269: POSSIBLE . Among the VARIABLE sources with a spurious signal, about $\sim$ 3 million have a phot_variable_best_class assigned. Table 5 presents the top-5 classes with a spurious signal, generated
+271: spurious variable sources and should be treated with caution. Table 2: Distribution of phot_variable_flag for the sources in the cross-match catalogue ( Gavras et al., 2023 , DR4 version in CDS) .
+277: corresponding to the lower bounds of the POSSIBLE and VARIABLE categories, respectively. Figure 18: Area-normalised distribution of trimmed_range_mag_g_fov for cross-matched sources flagged as
+281: the sources with possible spurious signal, identified as VARIABLE and classified by the supervised classification module. 7 7 7 Notes. Class lables include short and long timescale variables (S and L,
+300: Core Team, 2018 ) , TBase database management system ( https://github.com/Tencent/TBase ), and TOPCAT/STILTS ( Taylor, 2005 ) . References Abbe (1863) E. Abbe Über die Gesetzmäßigkeit in der
+463: Taïbi, P. García-Lario, and D. Pourbaix Gaia Data Release 3. Gaia scan-angle-dependent signals and spurious periods . A&A 674 , pp. A25 . External Links: Document , 2212.11971 , ADS entry Cited by: §2
+476: validation of all-sky RR Lyrae and Cepheid stars - The Cepheid sample . A&A accepted; Gaia DR4 SI . Cited by: §5 . Stetson (1996) P. B. Stetson On the Automatic Determination of Light-Curve Parameters
+490: gaiadr4 . vari_gvd_classifier_feature WHERE gvd_probability >0.5 Listing 2: Query selecting galaxies from supervised classification ⬇ WITH q AS ( SELECT gvd . source_id , gvd . abbe_folded_mag_g_fov ,
+491: gvd . spearman_g_ipd FROM gaiadr4 . galaxy_candidates AS cl JOIN gaiadr4 . vari_gvd_classifier_feature AS gvd ON gvd . source_id = cl . source_id WHERE gvd . abbe_folded_mag_g_fov <0.1 AND
+492: vari_best_class_name = ’ GALAXY ’ ) SELECT q .*, ss . phot_g_corr_ipd from q JOIN gaiadr4 . spurious_signal as ss ON q . source_id = ss . source_id Listing 3: Query getting the average number of
+493: observations and time duration and minimum - maximum values of median and trimmed range in G for sources in GVD table. ⬇ SELECT AVG ( num_selected_g_fov ), AVG ( time_duration_g_fov ), MIN (
+494: trimmed_range_mag_g_fov ), MAX ( trimmed_range_mag_g_fov ), MIN ( median_mag_g_fov ), MAX ( median_mag_g_fov ) FROM gaiadr4 . vari_summary Listing 4: Query the number of sources and the ratio of per
+495: variability class for sources with abbe_mag_g_fov_left_pval $<0.01$ . ⬇ WITH k AS ( SELECT cr . classifier_best_class_name , COUNT (*) AS n_sources_all FROM gaiadr4 . vari_classifier_result AS cr
+497: cr JOIN gaiadr4 . vari_gvd_classifier_feature AS gf ON cr . source_id = gf . source_id WHERE gf . gvd_probability > 0.5 AND gf . abbe_mag_g_fov_left_pval > -1 AND gf . abbe_mag_g_fov_left_pval < 0.01
+504: signs of spurious variability. ⬇ SELECT TOP 5 phot_variable_best_class , COUNT ( asf . source_id ) AS n_source FROM user_dr4rc3 . all_source_flags AS asf JOIN user_dr4rc3 . spurious_signal AS ss on
+507: different metrics: (a) reduced_chi_squared_mag_g_fov_pval , (b) iqr_mag_g_fov_pval , (c) stetson_mag_g_fov_pval , (d) stetson_mag_bp_rp_pval , (e) abbe_mag_g_fov_left_pval , (f)
+508: abbe_mag_g_fov_right_pval , (g) skewness_mag_g_fov_left_pval , and (h) skewness_mag_g_fov_right_pval (a) (b (c) (d (e) (f) (g) (h) Figure 20: Distributions of the following metrics: (a)
+509: outlier_median_mag_bp_rp_pval , (b) outlier_median_mag_g_rp_pval , (c) spearman_mag_bp_rp_pval , (d) outlier_median_mag_g_fov_pval , (e) kurtosis_mag_g_fov_left_pval , (f)
+510: kurtosis_mag_g_fov_right_pval , (g) skewness_flux_g_fov_left_pval , and (h) abbe_folded_mag_g_fov . (a) (b) (c) (d) (e) (f) (g) (h) Figure 21: Distribution of the following metrics: (a)

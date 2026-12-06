@@ -1,0 +1,2889 @@
+  
+ 
+ 
+ HdC and EHe stars through the prism of Gaia DR3: 
+ 
+ 
+ 
+   
+ 
+ 
+  // Restore the saved color scheme preference, or
+  // enact the browser preference if "automatic", 
+  // without expecting DOM load to have completed.
+  //
+  // Also restore any saved readingmode and ToC display preferences.
+  function initializeReadingPreferences() {
+    let saved_theme = localStorage.getItem("ar5iv_theme") || "automatic";
+    if (saved_theme === "automatic") {
+      if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        saved_theme = "dark";
+      }
+    }
+    if (saved_theme == "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      document.documentElement.setAttribute("data-theme", "light");
+    }
+
+    const tocDisplay = localStorage.getItem('arxiv_html_paper_toc_display');
+    if (tocDisplay) {
+      document.documentElement.setAttribute("data-toc-display", tocDisplay);
+    }
+    const readingMode = localStorage.getItem('arxiv_html_paper_reading_mode');
+    if (readingMode) {
+      document.documentElement.setAttribute("data-reading-mode", readingMode);
+    }
+  }
+  // Run as soon as JS starts, to minimize repainting
+  initializeReadingPreferences();
+ 
+ 
+ 
+ 
+ 
+ 
+  
+  
+  /* Reading mode hides the chrome and the empty .arxiv-html-header marker: the pinned JS reads
+     the marker's display to know which way to toggle. The marker draws no box. */
+  .arxiv-html-header { display: contents; }
+  html[data-reading-mode="enabled"] :is(.arxiv-html-site-chrome, .arxiv-html-header, .ds-site-footer) { display: none; }
+  /* The paper controls' icons are blocks, so they sit centred (the pinned JS shows the theme
+     icon by making its span a block). */
+  .arxiv-html-site-chrome .ds-site-header-tools svg { display: block; width: 18px; height: 18px; flex-shrink: 0; fill: currentColor; }
+  /* ar5iv dims every image in dark mode and puts it on a white wash, for paper figures;
+     arXiv's own render as they are (the logo on the bar, the funder logos on their white
+     chips). Important: ar5iv's dark rules are unlayered, as specific as
+     :root:not([data-theme]) img:not(.ltx_no_dark_filter). */
+  :is(.ds-site-header, .ds-site-footer) img { filter: none !important; }
+  .ds-site-header img { background-color: transparent !important; }
+
+  /* Wide (the theme's 1280px): the theme lays the body out as a grid whose full-width top rows
+     were the band's and its sticky reader bar's. The band takes the first and scrolls away; the
+     header, the paper's bar (no site navigation, the paper's controls), takes the second and
+     stays in view, the one sticky bar, with the anchor clearance that requires (DESIGN-POLICIES).
+     The controls show their names. */
+  @media (min-width: 1280px) {
+    html { scroll-padding-top: 80px; }
+    .arxiv-html-site-chrome { display: contents; }
+    .arxiv-html-site-chrome > #ds-announcement { grid-area: announce; }
+    .arxiv-html-site-chrome > .ds-site-header { grid-area: header; position: sticky; top: 0; z-index: 3; }
+    .arxiv-html-site-chrome .tool-icon { display: none; }
+  }
+  /* Narrow: the header scrolls away, and the controls show icons (names kept for screen
+     readers; Why HTML? goes). The theme's contents panel is fixed below where its old sticky
+     bar was, and hidden only once the reader has closed it, so until then it is an invisible box
+     over the header and the paper: it shows only while open, under the chrome, in its place in
+     the page. The paper's footer (build logs, reporting instructions) keeps the text's side
+     inset; the theme gives it none, so it met the screen edges. */
+  @media (max-width: 1279px) {
+    .arxiv-html-site-chrome .tool-wide { display: none; }
+    .arxiv-html-site-chrome .tool-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    html:not([data-toc-display="block"]) .ltx_page_navbar { display: none; }
+    .ltx_page_navbar { position: absolute; top: auto; }
+    .arxiv-html-footer { padding-inline: 1rem; }
+  }
+  
+ 
+ Skip to main content 
+ 
+   
+     
+       Report GitHub Issue 
+       × 
+     
+
+     
+       Title: 
+       
+
+       Content selection saved. Describe the issue below: 
+
+       Description: 
+        
+     
+
+     
+       Submit without GitHub 
+       Submit in GitHub 
+     
+   
+  
+  
+  
+  
+ 
+    
+   
+     
+   
+   
+     
+         
+     
+   
+      Why HTML? 
+     
+          Report Issue 
+          
+           Back to Abstract 
+     
+     
+          Download PDF 
+          
+           Contents 
+     
+     
+          Reading mode 
+     
+     
+                         Colour theme 
+       
+  
+  
+ 
+ 
+   Abstract   
+    1  Introduction   
+    2  HdC stars and the Gaia DR3 datasets  
+ 
+    2.1  Targets studied   
+    2.2  Gaia DR3 photometry and RCB stars’ declines   
+    2.3  High density fields   
+    2.4  Astrometric fit and the effect of PSF chromaticity  
+ 
+    2.4.1  Colour changes observed in Gaia DR3 light curves   
+    2.4.2  The effect on Gaia IPD parameters of RCB stars reddening during photometric declines   
+    2.4.3  Astrometric fit quality and the effect of chromatic PSF on centroid position   
+  
+    2.5  Binarity   
+  
+    3  Selected samples for parallax and proper motion studies  
+ 
+    3.1  Main selection   
+    3.2  Bright HdC stars status   
+  
+    4  Galactic HdC and EHe stars’ spatial distribution, distances, and velocities  
+ 
+    4.1  Heliocentric radial velocities and associated errors   
+    4.2  3D distribution and velocities   
+    4.3  Orbits   
+  
+    5  Discussion on population synthesis simulation and implications on galactic stellar structure membership  
+ 
+    5.1  Population synthesis simulation and delay time distribution   
+    5.2  Classification of selected targets within a Galactic structure   
+    5.3  Comparison with   Philip Monai et al. (2023)   classification  
+ 
+    5.3.1  EHe stars sample   
+    5.3.2  HdC stars sample   
+  
+  
+    6  Conclusion  
+ 
+   Acknowledgements   
+  
+   References   
+    A  Additional tables   
+  
+ 
+ 
+ 
+   
+    License: CC BY-NC-ND 4.0
+   
+   
+arXiv:2309.10148v2 [astro-ph.SR] 16 Jan 2024 
+  
+ 
+ HdC and EHe stars through the prism of Gaia DR3: 
+    Preprint:  Patrick Tisserand;    
+ 3D distribution and Gaia’s chromatic PSF effects
+ 
+ 
+ 
+ P. Tisserand
+   
+  Affiliation:  Sorbonne Universités, UPMC Univ Paris 6 et CNRS, UMR 7095, Institut d’Astrophysique de Paris, IAP, F-75014 Paris, France
+    
+     
+ C. L. Crawford
+   
+  Affiliation:  Sydney Institute for Astronomy (SIfA), School of Physics, University of Sydney, NSW 2006, Australia
+    
+     
+ J. Soon
+   
+  Affiliation:  Research School of Astronomy and Astrophysics, Australian National University, Cotter Rd, Weston Creek ACT 2611, Australia
+    
+     
+ G. C. Clayton
+   
+  Affiliation:  Department of Physics &amp; Astronomy, Louisiana State University, Baton Rouge, LA 70803, USA
+    
+     
+ A. J. Ruiter
+   
+  Affiliation:  School of Science, University of New South Wales, Canberra, ACT 2600, Australia
+    
+     
+ I. R. Seitenzahl
+   
+  Email:   tisserand@iap.fr 
+ 
+  Affiliation:  School of Science, University of New South Wales, Canberra, ACT 2600, Australia
+     
+
+  Abstract 
+    
+  Context.  Upon its release the Gaia DR3 catalogue has led to tremendous progress in multiple fields of astronomy by providing the complete astrometric solution for nearly 1.5 billion sources. 
+    
+  Aims.  We analysed the photometric and astrometric results for Hydrogen-deficient Carbon (HdC), Extreme Helium (EHe), and DYPer type stars to identify any potential biases. This analysis aimed to select stars suitable for kinematic and spatial distribution studies. 
+    
+  Methods.  We investigated the information obtained from the Gaia image parameter determination (IPD) process, which was cross-matched with Gaia light curves. One main objective was to understand the impact of photometric declines in R Coronae Borealis (RCB) stars on Gaia astrometry. 
+    
+  Results.  Based on the evidence gathered, we have reached the conclusion that the astrometric fits for numerous RCB stars, including R CrB itself, are not valid due to the Gaia point spread function (PSF) chromaticity effect in both shape and centroid. The astrometric results of all stars with a significant time-dependent colour variation should be similarly affected. RCB stars might thus be promising sources to correct this effect in future Gaia releases. Furthermore, after validating the Gaia astrometric results for 92 stars, we observed that the majority of HdC and EHe stars are distributed across the three old stellar structures, the thick disk, the bulge and the halo. However, we have also uncovered evidence indicating that some HdC and EHe stars exhibit orbits characteristic of the thin disk. This is also particularly true for all DYPer type stars under study. Finally, we have produced a list of star memberships for each Galactic substructure, and provided a list of heliocentric radial velocities and associated errors for targets not observed by Gaia DR3. 
+    
+  Conclusions.  We are beginning to observe a relationship between kinematics, stellar population, and metallicity in RCB and EHe stars. That relation can be explained, within the double degenerate scenario, by the large range in the delay time distribution expected from population synthesis simulations, particularly through the HybCO merger channel. 
+  
+ 
+ 
+ Key Words.  Stars: carbon - chemically peculiar - supergiants - distances - kinematics and dynamics - evolution 
+ 
+ 
+  1  Introduction  
+
+ 
+ The Gaia space observatory has opened a new door to revolutionise our understanding of the tumultuous formation history and substructures of our galaxy. Its third release  ( Gaia Collaboration et al. 2021 ;  Lindegren et al. 2021 ;  Riello et al. 2021 )  includes astrometric, photometric (Gaia bands: G, BP and RP), and spectroscopic measurements of nearly 1.5 billion sources observed over a span of 34 months (25 July 2014 to 28 May 2017). This release represents only a quarter of the entire dataset expected to be collected by 2025, the anticipated end date of the mission. Rare stellar populations are expected to benefit significantly from this extensive wealth of new information. 
+ 
+ 
+ Hydrogen-deficient Carbon (HdC) stars are rare supergiant stars with an effective temperature (T  eff  ) ranging between 3500 and 8500 K  ( Crawford et al. 2023 ) . Accumulating evidence suggests a cataclysmic origin for these stars, which was originally theorised by   Webbink (1984)   and   Han (1998)  . Indeed, they are strongly suspected to result from the merger of one CO- plus one He-rich white dwarf (WD; double degenerate scenario)  ( Clayton 2012 ;  Jeffery et al. 2011 )  with a combined total mass between    ∼  \sim   0.6 and    ∼  \sim   1.05 solar masses  ( Tisserand et al. 2022 , see Fig. 13)  as predicted by population synthesis simulations of close binary systems  ( Karakas et al. 2015 )  after various mass transfer phases. 
+ 
+ 
+ Historically, HdC stars have been divided into two groups: the R Coronae Borealis (RCB) and the dustless HdC (dLHdC) stars. By and large, they share the same spectroscopic characteristics, but the former is famously known for its heavy dust production, leading to large photometric declines (up to 9 mag in V) due to obscuration by newly formed dust clouds. In contrast, dLHdC stars do not form any dust. The number of known dLHdC stars has recently increased significantly thanks to the Gaia survey  ( Tisserand et al. 2022 ) . They have been found to be less luminous than their dusty counterparts by an average of    ∼  \sim   2 mag, indicating that they could originate from WD mergers of a lower total mass compared to that of RCB stars. Furthermore, dLHdC stars present possibly even lower O  16  /O  18   isotopic ratios  ( Karambelkar et al. 2022 )  than those measured in RCB stars  ( Clayton et al. 2007 ;  García-Hernández
+et al. 2010 ) . However, the boundary between RCB and dLHdC stars is not clear-cut, as a few dLHdC stars are found to be of a comparable brightness to RCB stars and some (F75, F152, C526, and A166) even have been found to produce small amounts of dust as a weak infra-red (IR) excess was detected. Therefore, some dLHdC stars could indeed be RCB stars that have temporarily ceased dust production. 
+ 
+ 
+ On the warmer end of the scale (T        e  ​  f  ​  f    &gt;   {}_{eff}&gt;   8500 K), there is another group of supergiant stars known as Extreme Helium (EHe) stars, whose atmospheres are also nearly devoid of hydrogen. These stars are believed to be evolutionarily linked to HdC stars, representing the contracting phase following the helium shell-burning giant stage (i.e. HdC stars) before becoming heavy WDs  ( Saio &amp; Jeffery 2002 ;  Zhang et al. 2014 ;  Schwab 2019 ) . Some atypical WDs, the sub-class of carbon-polluted DQ WDs, were recently proposed to be the best candidates for resulting from such double-degenerate mergers that failed to explode as Type Ia supernovae  ( Dunlap &amp; Clemens 2015 ;  Kawka et al. 2023 ) . On the cooler side (T        e  ​  f  ​  f    &lt;   {}_{eff}&lt;   3500 K), the DYPer type stars (with DY Persei as the prototype) are increasingly thought to be associated with HdC stars  ( Začs et al. 2007 ;  Bhowmick et al. 2018 ;  García-Hernández
+et al. 2023 ) . However, spectroscopic studies of DY Persei in the visible and IR show that it is less hydrogen-deficient than HdC stars  ( Yakovina et al. 2009 ;  García-Hernández
+et al. 2013 ) . These stars also produce dust, but their photometric declines are slower and shallower compared to those observed in RCB stars. 
+ 
+ 
+ For a long time, spatial distribution studies of HdC stars had been conducted with the assumption of an absolute magnitude ranging between M       V   ∼   {}_{V}\sim   -5 and -4 mag, thanks to the few RCB stars found in the Large Magellanic Cloud (LMC). Radial velocity (RV) studies on a small sample of HdC and EHe stars suggested their potential membership in the bulge, the halo, or an old disk/Population I group of stars for the HdC stars, while the EHe stars appeared to be associated with the bulge/Population II stars, indicating a different spatial distribution  ( Drilling 1986 ) . However,   Cottrell &amp; Lawson (1998)   demonstrated, using the proper motion dataset released by the Hipparcos astrometric mission, that HdC and EHe stars exhibit similar velocities dispersions, indicating a predominantly bulge distribution for both groups of stars. Unfortunately, none of the Hipparcos parallax measurements yielded significant results for the 21 observed HdC stars. Subsequently, it was discovered that the absolute magnitude of RCB stars varies with their effective temperature  ( Alcock et al. 2001 ;  Tisserand et al. 2009 ;  Tisserand et al. 2022 ) , and that numerous RCB stars exist within the Galactic bulge  ( Zaniewski et al. 2005 ;  Tisserand et al. 2008 ;  Tisserand et al. 2020 ) . Finally, based on the Gaia early data early release 3 (EDR3),   Pandey et al. (2021)   found that RCB stars have tightly bounded orbits, placing them in the inner regions of the Milky Way with a radius of less than or about 6.0 kpc, while most EHe stars have orbits extending beyond the 6 kpc radius. However, they note that there are exceptions in both groups of stars. 
+ 
+ 
+ This article is published in association with another study that focuses on the intrinsic radial velocity variations and diverse dust production rate observed in HdC, EHe, and DYPer type stars using Gaia data release 3 (DR3)  ( Tisserand et al. 2023a ) . 
+ 
+ 
+ In Section   2  , we first explore the photometry provided by Gaia DR3 for our targets, with a specific focus on RCB stars. We investigate how their characteristic photometric decline phases have influenced the automatic astrometric fits. Following this, in Section   3  , we describe our selection process for stars that will be used in the subsequent 3D kinematic and spatial distribution studies (Section   4  ). In that section, we provide also a list of heliocentric radial velocity measurements and associated errors for those not published in Gaia DR3. We then discuss in Section   5   the connection between the membership of HdC, EHe, and DYPer type stars in Galactic substructures and their metallicity within the context of the double degenerate scenario using delay time distributions resulting from population synthesis simulations. Finally, we summarise our findings in Section   6  . 
+ 
+ 
+ 
+  2  HdC stars and the Gaia DR3 datasets  
+
+  
+  Figure 1:  Distributions of the G-band Gaia DR3 magnitudes for our targets. Left: Galactic RCB and dLHdC stars. Right: Galactic HdC and EHe stars and Magellanic HdC stars. 
+ 
+  
+  Figure 2:  Colour magnitude diagram G vs (BP-RP) for all Galactic targets colour-coded with their type. 
+ 
+ 
+ In Gaia, the Image Parameter Determination (IPD) process performs fits on stars passing through each astrometric CCD to determine their centroid position and integrated flux. This is aided by a library of 1D line spread functions (LSF) and point spread functions (PSF) which, in Gaia DR3, are colour-dependent  ( Lindegren et al. 2021 ;  Rowell et al. 2021 ) . For bright sources (G   &lt;  &lt;   13 mag) a full two-dimensional window is read, while pixels are collapsed in the across-scan direction during the reading process for fainter targets, leading to a one-dimensional set of data  ( Holl et al. 2023 ) . Furthermore, for sources brighter than 12 mag in G, a gating scheme reduces the integration time to prevent and/or minimise the number of pixels affected by saturation. 
+ 
+ 
+ We first studied the impact of blending and confusion as a majority of our targets are located towards crowded fields. Then, our study focused on the effect of variability and reddening on astrometry results, using IPD parameters, photometry and published light curves. We validated criteria to select targets suitable for further studies of distances and proper motions. 
+ 
+ 
+  2.1  Targets studied 
+
+ 
+ We studied the results published in the Gaia DR3 release for the same list of known Galactic and Magellanic HdC, EHe and DYPer type stars given in   Tisserand et al. (2023a)  . We added to that list 15 strong Galactic RCB candidates, most of them being listed in   Tisserand et al. (2020)  . 
+ 
+ 
+ Our search was conducted in the Gaia DR3 database using a 1 arcsec radius to find our Galactic and Magellanic targets. We did not find a counterpart for only three Magellanic stars: the known RCB star MACHO 6.6575.13, and the strong RCB candidates EROS2-SMC-RCB-4, and [KDM2001] 2730. They remained in a faint phase during the Gaia DR3 time range, which was below its magnitude limit. All Galactic targets have an entry in Gaia DR3, and five of them had close secondary entries that were removed: EROS2-GC-RCB-11, EROS2-GC-RCB-9, MSX LMC 1795, EROS2-LMC-DYPer-4 and MACHO 81.8394.1358. The closest neighbour of the first target was even located at an angular distance of only 0.34 arcsec. As the window size used on the Gaia astrometric fields is 1.1"    ×  \times    2.1", we should expect some effects for those objects. 
+ 
+ 
+ 
+  2.2  Gaia DR3 photometry and RCB stars’ declines 
+
+ 
+ The median Gaia G-band apparent magnitude of known Galactic EHe and HdC stars is around 14 mag, as shown in figures   1   and   2  . EHe stars have a bluer Gaia BP-RP median colour index, followed by dLHdC stars, and then RCB stars. As an apparent magnitude of 14 roughly corresponds to the magnitude of the brightest Magellanic HdC stars, two factors explain the magnitude and colour distributions of Galactic HdC stars. Firstly, the interstellar extinction for the 20 reddest Galactic stars is very high (A       V   &gt;   {}_{V}&gt;   6 mag), as indicated in the bottom colour-magnitude diagram in Figure   3  . In calculating interstellar extinction parameters, one important data source was the 3D dust map created by   Green et al. (2019)  . However, in cases where data from Green et al. was not accessible, we relied on E(B-V) reddening values provided by   Schlafly &amp; Finkbeiner (2011)   covering the entire sky. We used a value of 3.1 for the R  V   extinction factor. Secondly, about two-thirds of known HdC stars are the heavy dust producers RCB stars and some of them underwent a decline phase during the Gaia survey. As the Gaia G-band magnitudes are calculated as the mean of the G flux series, the declines cause the mean Gaia G magnitude to be biased towards the fainter side. Using the Gaia light curves, we calculated the overall maximum brightness variation (   △  \bigtriangleup   Gmax) observed in the 34 months of Gaia DR3 data. This is shown in the top colour-magnitude diagram of Figure   3  . Most of the fainter RCB stars (G    &gt;  &gt;    15 mag) experienced significant luminosity changes, with a slightly reddened BP-RP colour index between 1.2 and 3.5 mag. More than 65% of known RCB stars showed    △  \bigtriangleup   Gmax variations higher than 3 mag, with a peak around    ∼  \sim   6 mag. In contrast, only 18% remained bright, with a maximum variation less than 0.5 mag. 
+ 
+ 
+ Photometric declines can also be detected in the G-band photometric errors. These errors are the standard error calculated over the entire Gaia light curve. We compared them to those of classical stars in the surrounding area. Figure   4   shows the results and highlights the large variability of RCB stars. While EHe and dLHdC stars have G-band errors lower than 3 mmag, similar to the comparison sample at the same brightness, over 55% of Galactic RCB stars have errors higher than 30 mmag, corresponding to the maximum expected error for pulsations of 0.2-0.4 mag peak-to-peak amplitude. RCB stars stand out from the classical stars distribution, with one having a standard error as high as 0.4 mag. The faintest RCB star in the figure, EROS2-CG-RCB-9, has a standard error similar to classical stars at its brightness, because it remained in a faint phase throughout Gaia DR3. 
+ 
+  
+  Figure 3:  Colour magnitude diagram G vs (BP-RP) with known RCB stars. Top: Diagram colour-coded by the maximum G-band variation observed in their respective Gaia light curve. The luminosity region containing RCB stars that went under a long decline events is indicated. Bottom: Diagram colour-coded by the visual interstellar extinction Av that was limited at a value of 10 mag. The arrow indicates the reddening effect of a 2 mag extinction. 
+ 
+  
+  Figure 4:  Diagram representing the standard error (log scale) versus the mean G-band magnitude for all our Galactic and Magellanic targets (large coloured dots) and for stars located within 2 arcmins of any known Galactic HdC stars (small grey dots). The names of three of the brightest RCB stars are indicated. 
+ 
+ 
+ 
+  2.3  High density fields  
+
+  
+  Figure 5:  Diagram representing the number of visibility periods versus the mean G-band magnitude for all our targets colour-coded with their types. 
+ 
+ 
+ Most known HdC stars are located towards the Galactic bulge. The spatial distributions of RCB and dLHdC stars are shown in   Tisserand et al. (2020, Fig. 16)   and in   Tisserand et al. (2022, Fig. 3)  , respectively. The Gaia astrometric instrument has been designed to cope with object densities up to some 750,000 stars per square degree. Consequently, in crowded fields, only the brightest stars were observed and some RCB star astrometric measurements might have been missed during decline phases. We performed a study to assess the effects of blending and confusion on a few Gaia parameters. 
+ 
+ 
+ We analysed two parameters from the IPD module in the core processing, ipd_frac_multi_peak and ipd_frac_odd_win, which correspond respectively to the percentage of successful IPD windows for which more than one peak was found, and to the percentage of transits on the astrometric CCDs with truncated windows or multiple gates. The first one is generally used to reveal double stars, while the second indicates the presence of a bright close neighbour. We found that six targets have ipd_frac_multi_peak values higher than 20%, that is, the RCB stars ASAS-RCB-5, WISE J174257.19-362052.1, EROS2-CG-RCB-11 and -13, and the DYPer type stars EROS2-LMC-DYPer-4 and -6. These objects are most certainly affected by a blend due to a star located very close to their line of sight that cannot be resolved at the Gaia resolution. The second parameter has shown high values for the RCB stars ASAS-RCB-5, EROS2-CG-RCB-9, -11 and -13, but also for the DYPer type star 2MASS J17524872-2845190. A visual study of their respective charts confirms the presence of a star as bright as the target, located within 2 arcsec from it. 
+ 
+ 
+ One main parameter that influences the final astrometric fit is the number of visibility periods used for each target. It corresponds to the number of groups of observations separated by at least 4 days. The higher the number, the higher the astrometric accuracy achieved would be. This number is presented as a function of the G magnitude in Figure   5   for each group of targets studied. It reaches a median value of 16 for a large majority of our targets as many are located around the Galactic bulge, and increases up to 28 for the few located away from that Galactic region (for example: R CrB, S Aps, Y Mus, AO Her, V482 Cyg) and towards the Magellanic Clouds. The number of visibility periods used decreases with the mean G magnitude as some measurements were not considered for the RCB stars located in a crowded field that went through a faint phase due to the technical limitation related to stellar density mentioned above. An astrometric fit was performed only for the stars for which more than 8 visibility periods were accumulated. We found that six Galactic and three Magellanic RCB stars did not pass that threshold: EROS2-CG-RCB-9, MACHO 301.45783.9, WISE J163450.35-380218.5, WISE J172553.80-312421.1, WISE J174645.90-250314.1, WISE J184246.26-125414.7, EROS2-LMC-RCB-6, MSX SMC 014 and WISE J005113.58-731036.3. Only their position coordinates were thus released. 
+ 
+ 
+ 
+  2.4  Astrometric fit and the effect of PSF chromaticity 
+
+ 
+ The parallax measurements made by Gaia DR3 for stars in crowded sky areas such as the Galactic bulge have an uncertainty of less than 0.04 mas for 90% of monitored bright stars (G   &lt;  &lt;   14 mag). A 3 sigma parallax detection could then be expected up to the centre of our galaxy (   ∼  \sim   8.2 kpc). At this distance, an HdC star with absolute magnitude ranging from -5 to -3 mag would have an apparent magnitude of 9.6 to 11.6 mag, to which one needs to add the contribution due to interstellar extinction. 
+ 
+ 
+ Our study focuses on the potential astrometric biases occurring with RCB stars caused by their sudden and large photometric declines. Despite evidence that some active RCB stars could remain in a bright phase for up to 10 years (i.e., R CrB between 1923-1933), and that a few others (Y Mus, XX Cam, and HD 175893) have never or rarely been observed to go through decline phases for the past century despite undergoing active dust production  1    1 
+               1 
+              
+              
+            A circumstellar dust shell is detectable in the mid-IR  ( Tisserand 2012 )    , we found that    ∼  \sim   80% of RCB stars went through some decline events during the 34 months period covered by Gaia DR3 (Fig.   3  , top). These events are therefore not uncommon. 
+ 
+ 
+ Most Gaia sources underwent a 5-parameter astrometric fit (position, parallax, proper motion) using a fixed BP-RP colour as input. However, for fainter sources with limited colour information, a 6-parameter fit was performed by adding a pseudo-colour as a free parameter. Overall, up to one-third of our targets received a 6-parameter astrometric fit: one Galactic EHe star and 54 (16) Galactic (Magellanic) HdC and DYPer type stars. 
+ 
+ 
+ The colour information used in the fit is crucial because the PSF changes in position and shape based on chromaticity. A study by   Jordi et al. (2006, Fig. 7)   showed a shift of up to 1 milli-arcsec between two stars with a 2 mag difference in visual colour index, due to a change in coma-like optical aberration in the Gaia’s spacecraft model used at the time. Consequently the chosen PSF model to measure star position depends on the star’s spectral energy distribution. We do not know the scale of the above discussed shift for the actual Gaia telescope. Gaia DR3 assumes the colour remains the same in all observations, which is indeed a good approximation for most sources, but that choice should create astrometric biases for variable objects that, similarly to RCB stars, do change in colour  ( Lindegren et al. 2021 ) . 
+ 
+ 
+  2.4.1  Colour changes observed in Gaia DR3 light curves 
+
+ 
+ The Gaia DR3 release provided light curves in G, BP, and RP bandpasses for sources that passed quality criteria and were selected as variable stars  ( Eyer et al. 2022 ;  Gavras et al. 2022 ) . Out of the 183 Galactic and 58 Magellanic HdC and DYPer type stars, light curves are available for 130 and 46, respectively. Among the dLHdC and EHe stars, only the most variable have light curves available, i.e., 5 in each group. They display small-scale photometric variability with a peak-to-peak amplitude that is at maximum    ∼  \sim   0.1 mag. 
+ 
+ 
+ For all targets with a Gaia light curve, we calculated the maximum BP-RP colour variation (   Δ  \Delta   BPRPmax) using simultaneous BP and RP measurements and the corresponding    Δ  \Delta   G variation. The result, shown in Figure   6  , confirms the strong reddening effect caused by dust clouds made of amorphous carbon grains during the decline phases of RCB stars. This reddening is in average two times higher than the one resulting from interstellar extinction. However, it is also not uniform  2    2 
+                 2 
+                
+                
+              Some occasional off-measurements at fainter magnitudes exist especially in the BP bandpass. Those have made our calculation of    Δ  \Delta   BPRPmax difficult. We remove the targets affected for that particular study.    among RCB stars and may spread up to 1.5 mag in    Δ  \Delta   BPRPmax for a maximum observed drop    Δ  \Delta   G of    ∼  \sim   7 mag. The spread could be due to differences in the section and fraction of chromosphere obscured. Additionally, close blending with bluer stars in crowded fields may mitigate the reddening effect. The largest reddening variation observed reached    ∼  \sim   2.4 mag. 
+ 
+ 
+ For the targets presenting the lowest photometric variations (   Δ  \Delta   G    &lt;  &lt;    0.5 mag), we are seeing the effect of pulsations at maximum brightness. The total amplitude of the pulsations ranges mostly between 0.1 to 0.4 mag for RCB stars and is around 0.1 mag for the most variable dLHdC and EHe stars. The change in brightness during pulsations is also chromatic, with maximum BP-RP colour variations ranging from 0.05 to 0.2 mag for RCB stars, and around 0.04 mag for the few dLHdC and EHe stars represented. 
+ 
+  
+  Figure 6:  Maximum colour variation BP-RP versus the corresponding G-band variation as observed in the Gaia DR3 light curve. Top: All our targets are represented and the diagram is colour-coded by the ratio G mean flux to its standard error (RFG). For comparison, we represented the effect of a 2 mag visual interstellar extinction with a grey arrow. The reddening effect occurring during RCB stars’ photometric declines is on average two times higher. Bottom: Zoom on the targets with the least variation (   △  \bigtriangleup   G    &lt;  &lt;    0.5 mag) colour-coded with their types. 
+ 
+ 
+ 
+  2.4.2  The effect on Gaia IPD parameters of RCB stars reddening during photometric declines 
+
+ 
+ We examined the impact of significant colour variations on the first IPD parameter, the IPDgofha (abbreviation for ipd_gof_harmonic_amplitude), which reflects the amplitude in goodness-of-fit values (     χ  ~   2   \tilde{\chi}^{2}   ) from PSF fitting of retained transit data versus scan direction angle. To calculate its value, a sinusoidal model fit to the natural logarithm of reduced     χ  2   \chi^{2}    (determined for each CCD observation) as function of scan angle (i.e., the ipd_gof_harmonic_phase parameter) was performed  ( Holl et al. 2023 ) . The equation  3    3 
+                 3 
+                
+                
+              The reference level C 0  of the equation is not published in Gaia DR3.    is given by   Holl et al. (2023, Eq.1)   who studied possible biases observed with this parameter values due to special circumstances. For example, a high amplitude often indicates a double source, with worse fit results towards the second star’s direction, and the phase angle gives the pair’s position angle. IPDgofha was thus used in an analysis to select Quasars by   Fabricius et al. (2021)   to filter out non-single objects. They used a threshold of 0.1. 
+ 
+ 
+ In Figure   7  , top, IPDgofha versus mean G magnitude, with colour coding by RFG (ratio of G mean flux to error), was plotted for all targets. It shows that only previously reported RCB stars of low signal-to-noise ratio (S/N) have significantly higher IPDgofha values compared to nearby classical stars. All RCB stars that remained bright, along with dLHdC and EHe stars, have low IPDgofha values and minimum RFG of approximately 150. 
+ 
+  
+  Figure 7:  IPD parameter IPDgofha versus the mean G-band magnitude for our Galactic targets (large colour dots and circles) and stars located within 2 arcmins from them. Top: Diagram colour-coded by the ratio G mean flux to its standard error (RFG). Bottom: Our targets of interest are colour-coded by their faintest G-band magnitude as observed in their respective light curves. The targets with and without a published Gaia DR3 light curve are also indicated. 
+ 
+ 
+ Our primary explanation for this observation is that changes in RCB star colours led to changes in the optical PSF shape (likely primarily due to changes in coma) across transits. Using a single PSF model for all transits, with either a fixed or fitted colour index, caused variations in goodness-of-fit values as the PSF shape changed. For RCB stars with high IPDgofha values, we also analysed the associated ipd_gof_harmonic_phase parameter, which gives the resulting phase angle discussed earlier. The distribution of these angles is similar to that found for classical stars. 
+ 
+ 
+ Another explanation we considered is the high natural noise at fainter magnitudes during declines. As Figure   7   shows, the spread of IPDgofha values increases below the 18th magnitude, so an RCB star that becomes fainter during a decline phase could result in high goodness-of-fit values for PSF fittings and consequently in high IPDgofha values. To test this, we created a similar graph colour-coded by the faintest recorded G magnitude for each light curve (Fig.   7  , bottom), and found that while many RCB stars with high IPDgofha values did go fainter than 18th magnitude, others remained brighter. 
+ 
+ 
+ We have indirect evidence supporting the report made by   Jordi et al. (2006)   that chromatic effects impact the Gaia PSF shape. They also showed that a shift effect is expected based on the PSF SED. Hence, we need to pay special attention to the astrometric results for RCB stars that underwent photometric declines, as they likely also changed in colour. We should exercise caution when interpreting results for RCB stars with RFG values lower than 150. 
+ 
+ 
+ 
+  2.4.3  Astrometric fit quality and the effect of chromatic PSF on centroid position  
+
+ 
+ RUWE (renormalised unit weight error) is a Gaia parameter used to evaluate the quality of astrometric fit results. It’s value is directly related to the fit’s chi-square value which has been adjusted to account for dependence found on brightness and colour. A value of 1.0 is expected for well-behaved sources, with a threshold of 1.4 often used to reject results  ( Fabricius et al. 2021 ) . In our study, we plotted the IPDgofha vs. RUWE in Figure   8   and found a median RUWE value that is indeed around 1.0, with a smaller spread for Magellanic targets. The RUWE distribution of EHe stars, our warmer subgroup, has a lower median value of around 0.9. 
+ 
+  
+  Figure 8:  IPD parameter ipd_gof_harmonic_amplitude (IPDgofha) versus the astrometric fit quality parameter RUWE in log-log scale. The vertical grey lines indicate the RUWE threshold value above which the results of the astrometric fit were invalidated. Left: Targets colour-coded depending on their respective classification (EHe, dLHdC, RCB or DYPer type stars) and their location. The names of a few prominent targets are indicated. Right: Targets colour-coded by the ratio G mean flux to its standard error (RFG) on a log scale. 
+ 
+ 
+ At the distance of the Magellanic Clouds, only the proper motion should drive astrometric fits, as parallax values are expected to be insignificant. Our results on Magellanic targets confirm this, as no significant parallax values were found. Only three of them, RCB star MSX LMC 1601 and DYPer type stars EROS2-LMC-DYPer-4 and -6, had RUWE values that invalidated their astrometric fit results. 
+ 
+ 
+ Of the Galactic targets, 23 have high RUWE values above 1.4. One is the dLHdC star A166 and the rest are RCB stars, including R CrB, V854 Cen, V348 Sgr, SU Tau, ASAS-RCB-16, and WISE J005128.08+645651.7. During the time frame of Gaia DR3, all six RCB stars have undergone at least one significant decline phase. They have very low RFG values, except for ASAS-RCB-16 that had only two of 21 measurements taken during its decline phase. Despite significant published parallax values for all these stars, no results from their astrometric fits should be further considered. 
+ 
+ 
+ The chromatic PSF effect on centroid position is likely causing the issue of the above astrometric outcome. We suppose that a systematic shift away from the true position, correlated to the star’s colour variation, was almost certainly added due to the Gaia DR3’s computational strategy of using a single PSF model derived from a single colour index for all astrometric measurements. Figure   8   reveals that RCB stars that have undergone decline events, recognizable by their high IPDgofha (   &gt;  &gt;   0.1) and low RFG (   &lt;  &lt;   150) values, resulted in astrometric fits with median RUWE values of around 1.2, worse than normal. This highlights the difficulty of performing astrometric fits for stars that have changed in colour. Astrometric results for these stars in Gaia DR3 should not be trusted. 
+ 
+ 
+ Additionally, we analysed the pseudo-colour derived from the 6-parameter astrometric fits and found that for RCB stars that underwent declines, the results are often non consistent with their average BP-RP colour and/or even the series of colours in their light curve. This indicates poor performance of the fits for these stars and the need for a dedicated strategy to eliminate colour biases. As an illustration, we provide examples of two RCB stars with RUWE less than 1.4: 
+ 
+ 
+ 
+  -  
+ 
+ 
+  WISE J170343.87-385126.6  (RUWE   ∼  \sim   1.27): the fit resulted with a pseudo-colour index of 1.01   ±  \pm   0.03 corresponding to an extreme colour value of    ∼  \sim   17.3 mag  ( Lindegren et al. 2021 , Eq.4) . This is completely outside the range of usual colour and is not consistent with the series of colours from 36 measurements given by its light curve. A median BP-RP colour of    ∼  \sim   5.0 mag is thus observed. 
+  
+  -  
+ 
+ 
+  ASAS-RCB-14  (RUWE   ∼  \sim   1.08): a pseudo-colour of    ∼  \sim   4.0 mag was determined by the astrometric fit, while its average BP-RP colour index reported by the Gaia DR3 database is    ∼  \sim   2.2 mag. Its light curve shows a large spread between 2.0 and 3.4 mag with a median value of    ∼  \sim   2.9 mag, due to two large decline events. 
+  
+ 
+ 
+ 
+ 
+ 
+  2.5  Binarity 
+
+ 
+ One could wonder if the Gaia DR3 astrometric outcomes on RCB stars might result from binary or multiple stellar systems. Past researches on this matter have always shown negative results: no known HdC stars  ( Rao &amp; Lambert 1993 ;  Jeffery et al. 2020 )  nor EHe stars  ( Jeffery et al. 1987 ;  Jeffery 2008 )  show evidence of any binary companion. Gaia DR3 is now making some contribution to this with its work on unresolved binaries  ( Pourbaix et al. 2022 ) . Indeed, it provides a ’non-single star’ solution  ( Gaia Collaboration 2022 )  using astrometric, spectroscopic and even photometric information. About 800,000 stars were released with a validated orbital solution and none of them is a known HdC or EHe star. That result is consistent with the double-degenerate scenario as HdC and EHe stars are expected to be post-merger products. 
+ 
+ 
+ 
+ 
+  3  Selected samples for parallax and proper motion studies  
+
+ 
+  3.1  Main selection 
+
+ 
+ To ensure accurate astrometric fits, we first removed all targets with RUWE values above the threshold of 1.4. Additionally, we removed any targets that may have experienced significant changes in colour. For this, we required an RFG value of higher than 150 for all targets without a Gaia light curve. For others, we set a maximum brightness variation of    Δ  \Delta   Gmax of 2 mag. We then examined the selected light curves for colour variability, keeping only those which have over 90% of astrometric measurements made when the star’s true colour remained within 0.25 mag from the colour used in its respective astrometric fit. It is unknown how the use of an incorrect PSF model may affect the astrometric results, and more specifically how the systematic shift added varies in relation to the difference between the model colour and the true colour indexes. A dedicated study is needed to answer this question. However, we consider pragmatically that astrometric fit results with over 90% of measurements free of significant colour biases are likely to be only marginally impacted by a few outlier measurements. 
+ 
+ 
+ We have selected a total of 74 Galactic HdC and DYPer type stars, as well as all 18 Galactic EHe stars for further study. Out of these, 28 RCB, 31 dLHdC, 3 DYPer type, and all 18 EHe stars show a parallax signal with a signal-to-noise ratio greater than three. In the Magellanic Clouds, similarly, we selected 8 RCB and 16 DYPer type stars. 
+ 
+ 
+ 
+  3.2  Bright HdC stars status  
+
+ 
+ We analysed the Gaia DR3 results for 15 bright HdC stars studied by   Cottrell &amp; Lawson (1998, Tab.2)   during their study of the Hipparcos dataset, to which we added the prototype DY Persei and RCB star V854 Cen. We expected their parallaxes to be detected by Gaia, and indeed, with the only exception of V CrA  4    4 
+               4 
+              
+              
+            If we consider an absolute magnitude M  G   between -5 and -4 mag for this warm RCB star, its parallax value should range between 0.13 and 0.20 mas. This falls within the range of possible parallax detections by Gaia DR3 for over 95% of stars of similar brightness.   , significant parallaxes with a S/N higher than 3 were published. However, seven of these bright stars did no meet our selection criteria. We discuss the results of their respective automatic astrometric fit below. 
+ 
+ 
+ Among them, four RCB stars (R CrB, V854 Cen, V CrA, and SU Tau) had astrometric RUWE values above the threshold, suggesting problems with their results. They experienced large (   &gt;  &gt;   4 mag) photometric variations during the Gaia DR3 period. No light curves were produced for the first two stars (possibly due to calibration issues in high luminosity range), but light curves from AAVSO  5    5 
+               5 
+              
+              
+            AAVSO: American Association of Variable Star Observers    reveal declines of more than 7 mag. SU Tau was in a rising phase during the entire Gaia DR3 survey, causing continuous colour changes. V CrA had a rising and declining phase, with a maximum brightness lasting only 300 days, producing a change of    ∼  \sim   1.2 mag in BP-RP colour indexes. 
+ 
+ 
+ For these four RCB stars, whose temperature classes are between HdC4 and HdC1  ( Crawford et al. 2023 ) , one could reasonably expect an absolute magnitude M  V   ranging between -3.5 and -5 mag  ( Tisserand et al. 2022 ) . Using the apparent magnitudes of 5.8, 7.1, 9.75 and 9.8 mag in the V band, measured at maximum brightness, and associated interstellar extinctions A  V   of 0.07, 0.3, 0.3 and 1.56. mag, respectively for R CrB, V854 Cen, V CrA, and SU Tau, we assume the following intervals of possible distances in kiloparsecs: R CrB (0.7 - 1.4), V854 Cen (1.1 - 2.3), V CrA (3.9 - 7.8), SU Tau (2.2 - 4.4). Finally, we note that R CrB was published in Gaia DR2 with an astrometric fit whose quality flags did not show signs of possible issues. It corresponded to a plausible distance of 1.2   ±  \pm   0.1 kpc  ( Bailer-Jones et al. 2018 ) . However, during the Gaia DR2 monitoring period of 22 months, R CrB underwent two large changes of luminosity: an increase of    ∼  \sim   6 mag followed 4 months later by a rapid decline phase of 7 mag that lasted up to the end of Gaia DR2’s coverage. The PSF chromaticity issues discussed above must have also impacted the previous data release. Therefore, we cannot trust the distance estimate released by Gaia DR2 for R CrB. 
+ 
+ 
+ The remaining 3 RCB stars (S Aps, UW Cen, and RY Sgr) have RUWE values below the quality threshold but still above 1.0. An investigation of their Gaia and AAVSO light curves showed brightness variations for S Aps and UW Cen, but none was detected for RY Sgr. We summarise below their respective photometric and astrometric status. 
+ 
+ 
+  S Aps : its Gaia DR3 light curve showed a 3.5 mag rising phase over 300 days (8 measurements) before reaching a maximum phase for the remaining 700 days (23 measurements). A 6-parameter astrometric fit was used and the resulting BP-RP colour of 1.66 mag is only 0.06 mag redder than the median colour for the maximum phase. During that phase, BP and RP magnitudes were measured for all 23 observations, but no colour information is available for the previous 8 observations. If the reddening rate during the final rising stage was extrapolated, the total colour variation during the first quarter of the observations would be    ∼  \sim   1.4 mag, which likely affected the astrometric fit. 
+ 
+ 
+  UW Cen : it had a slow rising phase during the 34 months studied in Gaia DR3, increasing its brightness by approximately 1.8 mag in the G-band while its total colour changed by    Δ  \Delta   BPRPmax   ∼  \sim   0.65 mag. Out of 100 photometric measurements, 80% were within 0.25 magnitude of the colour used in the 5-parameter astrometric fit. This falls below our selection threshold of 90%. The astrometric fit resulted in a RUWE value of    ∼  \sim   1.07. 
+ 
+ 
+  RY Sgr : it was not selected in our study due to its low RFG ratio of 99, which falls below our established threshold for selection of stars without Gaia DR3 light curves. However, its AAVSO light curve reveals that it remained bright throughout the entire period covered by Gaia DR3, with some pulsations of about 0.4 mag in total amplitude. AAVSO’s observations were taken at least weekly and the only existing gaps lasted about 100 days during the southern hemisphere winter seasons. The same observational constraints are applicable to Gaia. RY Sgr’s high IPDgofha value of 0.44 and RUWE value of 1.21 indicate that the astrometric fit has not gone smoothly. At the brightness of RY Sgr, G   ∼  \sim   6.3 mag, and above, photometric calibrations are known to be challenging for Gaia  ( Riello et al. 2021 ) . The high dynamic range obtained by the survey is due to reduction in exposure time for the pixels containing bright stars but this reactive strategy resulted in more difficult calibration. 
+ 
+ 
+ We compared the proper motion results for these three RCB stars found by Gaia DR3 with those found by the Hipparcos survey  ( Cottrell &amp; Lawson 1998 ) . Results were consistent in both directions within 1 sigma, except for UW Cen where Hipparcos found a proper motion along the declination axis of -12.6   ±  \pm   3.9 mas/yr while Gaia DR3 found -1.83   ±  \pm   0.01 mas/yr. Gaia DR3 parallax values for the 3 stars are over 0.2 mas with an S/N over 10; RY Sgr is reaching 0.59 mas with an S/N of 21. These strong astrometric signals suggest that the effect of colour changes on a fraction of the measurements was only marginal. These three RCB stars were reincorporated into the final selection. Furthermore, using apparent magnitudes of 9.7, 9.33 and 6.36 mag in V and an interstellar extinction of 0.36, 1.03, 0.41 mag respectively for S Aps, UW Cen and RY Sgr, we observed that the mean distances found by Gaia DR3 are consistent with an absolute magnitude M  V   of -5 mag for the warm RCB stars RY Sgr and UW Cen, and    ∼  \sim   -3.7 mag for S Aps, a colder RCB star whose temperature class is HdC5. These absolute magnitudes are consistent with the ones already observed in RCB stars of similar temperature  ( Tisserand et al. 2022 ) . 
+ 
+ 
+ Lastly, we note that Gaia DR3 does not have light curves available for the five bright HD stars - HD 137613, HD 148839, HD 173409, HD 182040, and HD 175893. The last was identified as a heavy dust producing RCB star in   Tisserand (2012)  . The lack of significant photometric variations likely explains the absence of a light curve. 
+ 
+ 
+ 
+ 
+  4  Galactic HdC and EHe stars’ spatial distribution, distances, and velocities  
+
+ 
+  4.1  Heliocentric radial velocities and associated errors  
+
+ 
+ Heliocentric RV measurements and associated errors were published in Gaia DR3 for approximately 57% and 36% of our Galactic and Magellanic targets, respectively. However, these fractions vary depending on the type of stars being observed. Only four (   ∼  \sim   22%) Galactic EHe stars have RV measurements available, as most of them are warmer than the upper range limit used for RV determination. Similarly, only one out of the four Galactic DYPer type stars has a published RV measurement, namely ASAS-DYPer-2. Although the DYPer type stars are the coldest targets, they should still be warm enough to be analysed. However, we suspect that for two of them, DY Persei and ASAS-DYPer-1, their RVS spectra may have had more than 40 pixels saturated, which is the threshold for rejection  ( Katz et al. 2023 ) . These two targets are published with RP magnitudes of    ∼  \sim   8.1 and 6.2 mag, respectively. Conversely, the last DYPer type star, 2MASS J175248, was too faint, as its G magnitude was reported at    ∼  \sim   16.4 mag. 
+ 
+ 
+ Among the Galactic dLHdC and RCB stars, we have RV measurements for 82% and 57% of them, respectively. The high success rate in the former group was expected, as they are photometrically stable and have an effective temperature range ideal for the RVS spectrograph. However, six dLHdC stars are missing RV measurements: saturation is most likely the culprit for the four brightest HD  6    6 
+               6 
+              
+              
+            HD 137613, HD 148839, HD 173409, HD 182040    stars, while HE 1015-2050 is too faint. The last one missing is A166, which is the coldest of all known dLHdC stars. However, based on its photometric Gaia colour and optical spectrum, A166 should still be warmer than the DYPer type stars and the 3100 K lower threshold for RV measurement. As A166 is the only dLHdC star with a Renormalised Unit Weight Error (RUWE) value higher than the astrometric quality threshold, it is possible that it did not pass the filter on low-quality astrometry applied before the scientific processing of RVS spectra  ( Katz et al. 2023 ) . Similarly, this criterion has most certainly rejected many RCB stars. Indeed, among the RCB stars without RV measurements, but within the good brightness and temperature range, a large majority have high RUWE values, caused mainly by PSF astrometric shift occurring during the chromatic decline phases. For example, we note that the following bright RCB stars, namely R CrB, V854 Cen and SU Tau, have no RVS information. Furthermore, because of these photometric declines, many RCB stars’ median GRVSmag  7    7 
+               7 
+              
+              
+            A narrow-band Vega-system magnitude defined from the transmittance of the Radial Velocity Spectrometer (RVS)  ( Sartoretti et al. 2023 )     magnitude happened to be fainter than the 14th magnitude threshold, which corresponds roughly to the 16th magnitude in G. 
+ 
+ 
+ We used the median heliocentric radial velocities reported in Gaia DR3 for the majority of our targets. However, since some stars lacked information from the Gaia RVS spectrograph, we compiled measurements from the literature. Additionally, we measured the RV for stars observed over the past decade using our mid-resolution survey conducted with the Wide Field Spectrograph (WiFeS) instrument mounted on the ANU 2.3m telescope at Siding Spring Observatory  ( Dopita et al. 2007 ) . This instrument has a mid-resolution of R   ∼  \sim   3000. Our wavelength calibration was performed using the RASCAL libraries  ( Veitch–Michaelis &amp; Lam 2020 )  with the sky emission lines as calibrators. 
+ 
+ 
+ In total, we measured the radial velocity for 80 HdC stars, of which 49 were also released in Gaia DR3. A comparison between the two datasets is presented in Figure   9  , and we found excellent agreement between the two. We determined an error on RV of    ∼  \sim   20 km s  -1   for the 2.3m/WiFeS measurements, which corresponds to about 1/5th of a WiFeS pixel. 
+ 
+  
+  Figure 9:  Comparison of the heliocentric radial velocities measured with the 2.3m/WiFeS spectrograph to the ones published by Gaia DR3. Most of the Gaia DR3 errors are smaller than the dots. The error on the WiFeS RV was estimated to be    ∼  \sim   20 km s  -1  . The distribution of differences between both measurements is shown in the bottom right figure. The red line of slope one is used for visual guidance only. 
+ 
+  
+  Figure 10:  Distribution of radial velocity measurements accumulated for Galactic HdC and EHe stars. 
+ 
+ 
+ We searched for our targets in the data releases of large high-resolution spectroscopic surveys. On a few occasions, these surveys have observed some HdC stars, and the published RVs are consistent with those released by Gaia DR3 or other measurements found in the literature: B565 was observed by the GALAH survey  ( Buder et al. 2021 ) , A249 was observed by the RAVE DR6 survey  ( Steinmetz et al. 2020 ) , UV Cas and R CrB were observed by the LAMOST DR7 survey  ( Luo et al. 2022 ) , and finally, U Aqr and UV Cas were observed by Apogee DR6  ( Jönsson et al. 2020 ) . The last survey has also observed two RCB stars, ES Aq and SV Sge. While their RVs were not published by Gaia DR3, Apogee’s RV values are consistent with the ones we found using the 2.3m/WiFeS spectrograph. 
+ 
+ 
+ However, we have identified some discrepancies in our study. First, the RVs published for two EHe stars, V2205 Oph by RAVE DR6 and V2244 Oph by Apogee DR6, are both very high (above 500 km s  -1  ), but also with high     χ  2   \chi^{2}    values of their respective fits, indicating issues with hot stars. Secondly, and perhaps more interestingly, the bright dLHdC star HD 182040 was observed by Apogee DR6 with an RV of -45 +/- 0.01 km s  -1  , which is 10 km s  -1   lower than the median value obtained with 15 measurements by   Lawson &amp; Cottrell (1997)   while they were not able to measure any intrinsic RV variation and thus estimated an upper limit for RVamp of    ∼  \sim   6 km s  -1  . Thus, it is possible that HD 182040 is currently going through a phase of higher RV variations. The measurement made by Apogee needs to be confirmed. 
+ 
+ 
+ We also checked the consistency of all RV values obtained from low to mid-resolution spectroscopic surveys with the ones released in Gaia DR3. We found an excellent agreement with the measurements reported by   Jeffery et al. (1987) ;  Lawson &amp; Cottrell (1997) ;  Tisserand et al. (2008)  , but not with the values listed by   Karambelkar et al. (2021)   obtained from low resolution IR spectra. All RV values listed in their table 3 should be multiplied by -1 (priv. communication). An explanation on the discrepancy will be given in Karambelkar et al. in prep. 
+ 
+ 
+  Table 1:  Heliocentric velocity of Galactic HdC stars not provided by Gaia DR3, given by 2.3m/WiFeS spectra or other references 
+ 
+ 
+ 
+ Name 
+ Helio. 
+ Error 
+ References  
+ 
+  
+ RV (km s  -1  ) 
+   
+ 
+ Galactic HdC stars  
+ 
+ ASAS-RCB-1 
+ -85 
+ 20 
+   
+ 
+ ASAS-RCB-3 
+ -20 
+ 20 
+   
+ 
+ ASAS-RCB-7 
+ -332 
+ 20 
+   
+ 
+ ASAS-RCB-8 
+ 135 
+ 5 
+ P21  
+ 
+ ASAS-RCB-9 
+ 151 
+ 20 
+   
+ 
+ ASAS-RCB-11 
+ -69 
+ 20 
+   
+ 
+ ASAS-RCB-19 
+ 36 
+ 20 
+   
+ 
+ ASAS-RCB-21 
+ 30 
+ 20 
+   
+ 
+ DY Cen 
+ 32 
+ 2 
+ JRL20  
+ 
+ EROS2-CG-RCB-5 
+ -323 
+ 5 
+ T08  
+ 
+ EROS2-CG-RCB-7 
+ -111 
+ 8 
+ T08  
+ 
+ EROS2-CG-RCB-8 
+ 112 
+ 5 
+ T08  
+ 
+ EROS2-CG-RCB-11 
+ 73 
+ 5 
+ T08  
+ 
+ EROS2-CG-RCB-12 
+ -44 
+ 7 
+ T08  
+ 
+ EROS2-CG-RCB-13 
+ -292 
+ 5 
+ T08  
+ 
+ EROS2-CG-RCB-14 
+ -11 
+ 5 
+ T08  
+ 
+ ES Aql 
+ -56 
+ 5 
+ J20  
+ 
+ HD 137613 
+ 71 
+ 2 
+ LC97  
+ 
+ HD 148839 
+ -13 
+ 2 
+ LC97  
+ 
+ HD 173409 
+ -59 
+ 2 
+ LC97  
+ 
+ HD 175893 
+ 56 
+ 3 
+ LC97  
+ 
+ HD 182040 
+ -35 
+ 2 
+ LC97  
+ 
+ HE 1015-2050 
+ 18 
+ 1.5 
+ GA13  
+ 
+ MACHO 401.48170.2237 
+ 87 
+ 20 
+   
+ 
+ MV Sgr 
+ -93 
+ 4 
+ P96  
+ 
+ R CrB 
+ 22 
+ 1 
+ F19, P04, LC97  
+ 
+ RS Tel 
+ 5 
+ 5 
+ LC97  
+ 
+ S Aps 
+ -75 
+ 2.5 
+ LC97  
+ 
+ SU Tau 
+ 45 
+ 5 
+ A00, P04  
+ 
+ SV Sge 
+ -5 
+ 5 
+ J20  
+ 
+ V1783 Sgr 
+ 120 
+ 20 
+   
+ 
+ V348 Sgr 
+ 145 
+ 5 
+ B99  
+ 
+ V3795 Sgr 
+ -30 
+ 5 
+ A00  
+ 
+ V4017 Sgr 
+ -88 
+ 20 
+   
+ 
+ V854 Cen 
+ -25 
+ 5 
+ LC89  
+ 
+ WISE J132354.47-673720.8 
+ 31 
+ 20 
+   
+ 
+ WISE J163450.35-380218.5 
+ -133 
+ 20 
+   
+ 
+ WISE J170343.87-385126.6 
+ 7 
+ 20 
+   
+ 
+ WISE J171815.36-341339.9 
+ -54 
+ 20 
+   
+ 
+ WISE J171908.50-435044.6 
+ -152 
+ 20 
+   
+ 
+ WISE J172553.80-312421.1 
+ -113 
+ 20 
+   
+ 
+ WISE J173202.75-432906.1 
+ -82 
+ 20 
+   
+ 
+ WISE J174328.50-375029.0 
+ -34 
+ 20 
+   
+ 
+ WISE J175558.51-164744.3 
+ -25 
+ 20 
+   
+ 
+ WISE J182334.24-282957.1 
+ -74 
+ 20 
+   
+ 
+ WISE J182723.38-200830.1 
+ -29 
+ 20 
+   
+ 
+ WISE J184246.26-125414.7 
+ 49 
+ 20 
+   
+ 
+ Stars without references are our measurements from 2.3m/WiFeS.  
+ 
+ References for the other RV measurements:  
+ 
+ A00:   Asplund et al. (2000)  , B99:   Beaulieu et al. (1999)  ,  
+ 
+ F19:   Feast et al. (2019)  , GA13:   Goswami &amp; Aoki (2013)  ,  
+ 
+ J20:   Jönsson et al. (2020)  , JRL20:   Jeffery et al. (2020)  ,  
+ 
+ LC89:   Lawson &amp; Cottrell (1989)  , LC97:   Lawson &amp; Cottrell (1997)  ,  
+ 
+ P04:   Pandey et al. (2004)  , P21:   Pandey et al. (2021)  ,  
+ 
+ P96:   Pandey et al. (1996)  , T08:   Tisserand et al. (2008)  .  
+ 
+ 
+ 
+ 
+  Table 2:  Same as Table    1   but for Galactic DYPer type and EHe stars 
+ 
+ 
+ 
+ Name 
+ Helio. 
+ Error 
+ References  
+ 
+  
+ RV (km s  -1  ) 
+   
+ 
+ Galactic DYPer type stars  
+ 
+ ASAS-DYPer-1 
+ 5 
+ 20 
+   
+ 
+ DY Per 
+ -44 
+ 5 
+ B92, Z05 DB07  
+ 
+ Galactic EHe stars  
+ 
+ PV Tel 
+ -171 
+ 5 
+ J87  
+ 
+ V2244 Oph 
+ -8 
+ 5 
+ J87  
+ 
+ V1920 Cyg 
+ -90 
+ 5 
+ J87  
+ 
+ V2076 Oph 
+ 77 
+ 5 
+ J87  
+ 
+ V2205 Oph 
+ -64 
+ 7 
+ J87  
+ 
+ BX Cir 
+ -89 
+ 5 
+ J87  
+ 
+ V821 Cen 
+ -68 
+ 5 
+ J87  
+ 
+ DN Leo 
+ 155 
+ 5 
+ J87  
+ 
+ LSS 99 
+ 109 
+ 5 
+ J87  
+ 
+ LS IV +06 2 
+ -24 
+ 5 
+ J87  
+ 
+ LSS 4357 
+ -99 
+ 5 
+ J87  
+ 
+ LSE 78 
+ -91 
+ 5 
+ J87  
+ 
+ Stars without references are our measurements from 2.3m/WiFeS.  
+ 
+ References for the other RV measurements: : B92:   Barnbaum (1992)  ,  
+ 
+ DB07:   Demers &amp; Battinelli (2007)  , J87:   Jeffery et al. (1987)  ,  
+ 
+ Z05:   Začs et al. (2005)    
+ 
+ 
+ 
+ 
+ We have compiled a list of heliocentric RVs and associated errors for 34 HdC, 12 EHe and 2 DYPer type stars that were not released by Gaia DR3. The details are provided in Tables   1   and    2  . About half of these measurements are from our 2.3m/WiFeS survey, while the other half were obtained from the literature. In the case of RCB stars, we set the error values to 5 km s  -1   if the RV measurements were based on only a limited number of observations to take into account the intrinsic RV variability discussed in   Tisserand et al. (2023a)  . Furthermore, a similar increase in the error of Gaia RV measurements was applied if the stars were observed for fewer than 8 visibility periods. 
+ 
+ 
+ Overall, we obtained RV measurements for approximately 90% of all our targets, enabling us to calculate the three-dimensional velocity components. We are missing only 26 heliocentric RV measurements over the nearly 200 HdC, EHe and DYPer type stars we are studying. The distribution of these measurements is presented in Figure   10  . Few targets have large heliocentric RV values: being below -200 km s  -1   for AOHer, NSV11154, ASAS-RCB-7, EROS2-CG-RCB-4, -5 and -13, and above 200 km s  -1   for F152, VZ Sgr and MACHO 308.38099.66. None was found with a total velocity higher than the Galactic escape velocity estimated at    ∼  \sim   550 km s  -1   by   Koppelman &amp; Helmi (2021)  . 
+ 
+ 
+ The sky distribution of all HdC and EHe stars, colour-coded by their respective RV values, is presented in Figure   12  . A few stars, namely AO Her, NSV 11154, and F152, exhibit significantly high RV values and are positioned towards the Galactic halo. 
+ 
+ 
+ An evident asymmetry towards the Galactic bulge is discernible. Notably, we observe a higher occurrence of positive RV for positive Galactic longitudes (orange and green dots), while the opposite trend is observed for negative longitudes, with a greater prevalence of negative RV values (dark and light blue dots). To validate this observation, we conducted a detailed analysis of the RV distribution among HdC stars situated in a region centred on the Galactic bulge (   |  |   l    |  ⁣  &lt;   |&lt;   30 ∘  and    |  |   b    |  ⁣  &lt;   |&lt;   15 ∘ ). We selected stars that met our astrometric selection criteria outlined in Section   3   and had a median geometric distance exceeding 6 kpc, and stars with a parallax S/N lower than 3 that supposedly would be located at higher distances. We determined median RV values of +40   ±  \pm   30 km s  -1   and -80   ±  \pm   30 km s  -1   for stars with positive and negative longitudes, respectively. This is consistent with the alternating positive-negative variations observed in the median RV sky map produced with Gaia DR3  ( Katz et al. 2023 , Fig. 5)  caused by the Galactic disk rotation relative to the Sun. 
+ 
+ 
+ 
+    
+  Figure 11:  Galactic distribution of HdC and DYPer type stars (large dots) and EHe stars (triangles) colour-coded by their mean heliocentric radial velocities. No RV values are known for stars represented in grey. Three HdC stars with large RV values are indicated by their names. Bottom left: Zoom on the Galactic centre area,    |  |   l    |  ⁣  &lt;   |&lt;   30 ∘  and    |  |   b    |  ⁣  &lt;   |&lt;   15 ∘ .  
+    
+  Figure 12:  Galactic distribution of HdC and DYPer type stars (large dots) and EHe stars (triangles) colour-coded by their mean geometric distances in kilo-parsec as determined by   Bailer-Jones et al. (2021)  . The coloured symbols are for targets with a valid astrometric fit and a parallax S/N higher than 3. All other stars are indicated in grey. Four bright RCB stars, R CrB, V854 Cen, V CrA and SU Tau are indicated with crosses that are coloured according to the distance estimated with an absolute magnitude M       V   ∼   {}_{V}\sim   -5 mag (see text). Names are shown for the stars located outside the Galactic bulge area. Bottom left: Zoom on the Galactic centre area,    |  |   l    |  ⁣  &lt;   |&lt;   30 ∘  and    |  |   b    |  ⁣  &lt;   |&lt;   15 ∘ . 
+ 
+ 
+ 
+  4.2  3D distribution and velocities 
+
+ 
+ We used the median geometric distances inferred by   Bailer-Jones et al. (2021)  . They were estimated from the Gaia DR3 parallax measurements using a realistic prior as a function of Galactic position. Figure   12   displays the sky distribution of 83 targets, with colours indicating their respective distances. These targets presented a valid astrometric fit and a parallax S/N higher than 3. Their distance distribution is shown in Figure   13  . About 20% of the targets are located within 3 kpc and    ∼  \sim   70% have distances between 3 and 8 kpc. The remaining targets are located further away, up to the parallax resolution limit of Gaia which corresponds to about 10 kpc. Gaia allow us to probe the nearby portion of the Galactic bulge. Many more HdC stars distances remain to be estimated in that galactic region as one could see from the sky distribution on HdC stars in Figure   12  . 
+ 
+ 
+ The Galactocentric kinematics and coordinates of our targets were determined using the GALPY Python package  ( Bovy 2015 ) . We adopted a distance of 8.2 kpc to the Galactic centre  ( McMillan 2017 ;  GRAVITY Collaboration et al. 2019 ;  Leung et al. 2023 ) , and a distance of 17 pc above the Galactic plane for the Sun  ( Karim &amp; Mamajek 2017 ) . In a rectangular left-hand Galactocentric frame, we used the following velocity components: (V  x  ,V  y  ,V  z  )       ☉   =   {}_{\sun}=    (-11.1, 245.0, 7.25) km s  -1  . The uncertainties were calculated by propagating the covariance parameters between the two Gaia proper motion components. 
+ 
+ 
+ In Figure   14  , we present a top view (X vs Y) and two side views (Z vs X and Z vs radial distance, i.e.,       X  2   +   Y  2     \sqrt{X^{2}+Y^{2}}   ) illustrating the spatial distribution of all our selected targets, including some HdC stars for which distance measurements are unavailable. For these HdC stars, we used an absolute V magnitude range of [-5, -3.5] mag for the warmer HdC stars (HdC index between 0 and 4) and [-4.5, -3] mag for the colder ones (HdC index greater than 4). In the diagrams on the left side, stars located in the Galactic halo can be identified, as their expected distances lie significantly above the Galactic plane. Specifically, there are seven RCB stars (U Aqr, AO Her, NSV 11154, UX Ant, Z Umi, ASAS-RCB-6, and WISE J00+74) and four dLHdC stars (F152, F75, A166, and HE 1015-2050). The last one, HE 1015-2050 is even located in the far outer rim of our Galaxy. The close-up views on the right side confirm the extensive distribution around the Galactic plane for all HdC and EHe stars. 
+ 
+ 
+ We computed the velocities in cylindrical Galactocentric coordinates (V  r  , V  ϕ  , V  z  ). In Figure   15   (right side), we present a top view (X vs Y) representation of our targets, where their respective tangential velocities       V  ϕ  2   +   V  r  2     \sqrt{V_{\phi}^{2}+V_{r}^{2}}    are illustrated as vectors. The majority of targets exhibit circular motion in a prograde direction. This prograde rotation is also evident in the Toomre diagram (Figure   16  ), where the perpendicular velocities       V  r  2   +   V  z  2     \sqrt{V_{r}^{2}+V_{z}^{2}}    are plotted against the azimuthal velocity. Stars with prograde velocities display a distribution consistent with that of a thick disk, with total velocities differing from that of the local standard of rest (LSR) by 30 to 200 km s  -1  . Furthermore, by selecting only HdC stars, located outside the bulge area, whose total velocities are within 200 km s  -1   of the LSR, we determined a vertical scale height (h  z  ) consistent with 900 pc. This value is characteristic of a thick disk distribution. The scale height value obtained for EHe stars is similar to that found for HdC stars. 
+ 
+ 
+ Among the stars we examined, 15 exhibit total velocities lagging that of the LSR by more than 200 km s  -1  . Notably, 6 HdC stars, namely WISE J174119.57-250621.2, WISE J174851.29-330617.0, WISE J172951.80-101715.9, MV Sgr, V532 Oph, and the dLHdC star C539, appear to have retrograde orbits. Interestingly, we found that the majority of these 15 stars are situated within or near the Galactic bulge (as denoted by the grey area in Figure   15  , left side). The Galactic bulge region is known for its high velocity dispersion  ( Kunder et al. 2012 ) . 
+ 
+  
+  Figure 13:  Distribution of geometric distances inferred by   Bailer-Jones et al. (2021)   for Galactic HdC, EHe, and DYPer type stars. 
+ 
+ 
+ 
+              
+  Figure 14:  Rectangular Galactocentric (X, Y, Z) distribution of RCB (red dots), dLHdC (green dots), DYPer type (purple dots), and EHe stars (blue triangles) with a valid astrometric fit and a parallax S/N higher than 3. From top to bottom: X versus Y, Z versus X and Z versus the Galactic radius. On the left side, large-scale views presenting stars located in the Galactic halo. On the right side, closer-in views. We have indicated with grey lines the possible distances for some HdC stars that do not have significant parallaxes measured by Gaia DR3. We used a V absolute magnitude range between -5 and -3.5 mag (resp. -4.5 and -3 mag) for the warm (resp. cold) HdC stars, i.e. the HdC stars with a temperature classification lower or equal to HdC4 (resp. higher than HdC4). The location of the far away dLHdC star, HE 1015-2050, is indicated with an arrow and the coordinates of the two distances extremities in square brackets. 
+ 
+  
+  Figure 15:  Rectangular Galactocentric X versus Y distribution of our selected targets. The grey area represents the approximate position and shape of the Galactic bulge. The Sun is indicated at (X,Y)=(8.2, 0) kpc. Left: Selected targets with peculiar velocities higher than 200 km s  -1   relative to LSR are represented with open symbols, while the others are represented with filled symbols. Right: Red arrows represent the tangential velocities,       V  ϕ  2   +   V  r  2     \sqrt{V_{\phi}^{2}+V_{r}^{2}}   , of the targets, which are colour-coded for their absolute velocities perpendicular to the plane, V  z  . The colour code is identical to that of Figure   16   with large dots and circles representing HdC stars and down triangles representing the EHe stars. 
+ 
+ 
+ 
+  4.3  Orbits  
+
+ 
+ The orbital characteristics of each star were determined by direct integration forwards in time for 5 Gyrs using again the GALPY package. We choose their  MWPotential14  model for the Milky Way’s gravitational potential, which includes a bulge modelled as a power-law density profile with an exponential cut-off, a Miyamoto-Nagai Potential disc  ( Miyamoto &amp; Nagai 1975 ) , and a dark matter halo described by an NFW potential  ( Navarro et al. 1996 ) . From these simulations, we extracted several parameters related to the orbits of our targets, including the maximum (apocentre, R  a  ) and minimum (pericentre, R  p  ) distances from the Galactic centre, the maximum vertical amplitude (Z  max  ), the eccentricity (e), the energy (E), and the Z component of angular momentum (L  z  ). For each star, we conducted 1000 simulations that utilised different inputs for distance, proper motions, and radial velocity. Their values were picked randomly assuming Gaussian distributions of their respective uncertainties. Thus, we retrieved for each of these parameters the values corresponding to the maximum likelihood of their respective binned distributions. These probability distribution functions were then examined to derive asymmetric uncertainties at one sigma. These values are listed in Table   3   and   4   for each star studied. 
+ 
+ 
+ In a diagram illustrating angular momentum (L  z  ) versus eccentricity,   Pauli et al. (2006)   defined two distinct regions using WDs located mostly within 3 kpc from the Sun: region A, characterised by low eccentricity (e    &lt;  &lt;    0.27) and L  z   around 1800 kpc km s  -1  , where the majority of WDs belonging to the thin disk structure would be distributed; and region B, representing an area occupied mostly by thick-disk stars with higher eccentricities and lower angular momenta. We have reproduced this diagram in Figure   17   and included our targets. Utilising this classification scheme, we observe that half of our targets reside within the two regions related to the disk structures. Meanwhile, the remaining half exhibits lower angular momentum across a broader range of eccentricities corresponding for the most part to stars belonging to the Galactic bulge. Most of the ones located within region A have peculiar velocities with respect to the local standard of rest (LSR) lower than 80 km s  -1  . XX Cam and UV Cas exhibit the most typical thin disk circular orbits characterised respectively by low eccentricities of about 0.1 and 0.16 and maximum vertical extensions, Z  max  , of only 70 and 60 parsecs. 
+ 
+ 
+ Finally, it is worth noting that a distinct group of stars emerged from our study: all three DYPer type stars, including DY Persei itself, exhibit characteristics consistent with a thin disk distribution. This finding is quite surprising as it suggests that DYPer type stars may originate from a younger stellar population group compared to HdC and EHe stars. However, the number of DYPer type stars analysed in our study is small, and further confirmation is required to solidify this observation. 
+ 
+  
+  Figure 16:  Toomre diagram of our selected targets using cylindrical Galactocentric velocities. The LSR velocity is around (V  r  ,V  ϕ  ,V  z  ) = (0, 230, 0) km s  -1  . The dashed concentric ellipses represent the total peculiar velocity, 50, 100 and 200 km s  -1   compared to LSR. The dashed vertical line separates the prograde and retrograde orbits. Names of some targets are indicated, the aliases J1729-10, J1741-25 and J1748-33 are respectively for the RCB stars WISE J172951.80-101715.9, WISE J174119.57-250621.2 and WISE J174851.29-330617.0. 
+ 
+  
+  Figure 17:  Z component of the angular momentum, L  z  , versus the orbit eccentricity for the 15 selected targets whose 2-sigma errors on distance are lower than 500 pc. Two regions defined by   Pauli et al. (2006)   are indicated by the dotted lines. They correspond to areas occupied mostly by thin disk (region A) and by thick disk (region B) WDs, all located up to 3 kpc of the Sun. The latter group of stars are of higher eccentricity (e   &gt;  &gt;   0.27) and lower angular momentum. 
+ 
+ 
+ 
+ 
+  5  Discussion on population synthesis simulation and implications on galactic stellar structure membership  
+
+ 
+ We have compelling evidence that HdC and EHe stars are distributed across all three major old stellar structures of the Galaxy, namely the thick disk, the bulge, and the halo. Interestingly, we note also that about a quarter of the stars studied exhibit orbits characteristic of the thin disk, with XX Cam and UV Cas being the most prominent examples. However, this group of stars does not display velocity dispersions clustered around the local standard of rest (LSR), but have a median velocity value with respect to LSR of about 55 km s  -1  . This suggests that we may be observing the end tail of a thick disk distribution or a population with characteristics of both a thicker thin disk and a thinner thick disk  ( Hayden et al. 2017 ) . The fact that we measured a scale height of about 900 pc using all the disk stars supports the thick disk hypothesis. However, when we consider all HdC and EHe stars characterised by low eccentricity and high angular momentum L  z   (region A from Fig.   17  ), we measure a scale height that is noticeably lower with a value of about 600 pc. Furthermore, when we consider the additional information on metallicity (Figure   18  ) obtained from atmospheric abundance analysis  ( Jeffery et al. 2011 ;  Hema et al. 2017 ) , an interesting pattern emerges. We observe that stars exhibiting low velocity dispersion, low eccentricity, and a high L  z   values also tend to have higher iron abundances. For instance, XX Cam and UV Cas, which are listed by   Jeffery et al. (2011)   as RCB stars with the highest iron abundance, possess characteristic thin disk-like orbits. This suggests potentially the presence of distinct groups within HdC and EHe stars, characterised by different kinematics and potentially different ages. A link between Galactic stellar structure and peculiar abundances was already noticed by   Crawford et al. (2022)   with 5 Galactic HdC stars that tend to lie in the halo. Furthermore,   Tisserand et al. (2008)   measured a scale height for some RCB stars, likely situated within the Galactic bulge, which is compatible with a thin disk distribution. Hence, the potential presence of an HdC star population distributed within a thin disk-like structure cannot be dismissed and warrants further investigation. 
+ 
+  
+  Figure 18:  Similar diagrams to those in Figure   17   but only with RCB and EHe stars with an abundance analysis published. They are colour-coded with the iron abundances found in   Jeffery et al. (2011)   and   Hema et al. (2017)  . 
+ 
+ 
+  5.1  Population synthesis simulation and delay time distribution 
+
+ 
+ In the context of the double degenerate scenario, HdC stars (helium shell-burning giant stage) and subsequently EHe stars (hot phases during which their atmospheres rapidly shrink to become WDs) are expected to represent short-lived phases following the merger of two WDs. Altogether, these phases typically last for approximately 100,000 years or less  ( Saio &amp; Jeffery 2002 ) . Such short duration on the scale of the Milky Way’s age, gives us an opportunity to link each HdC star to its original stellar system, and thus to test the predictions made by population synthesis simulations. 
+ 
+ 
+ We performed such simulations of close binary systems using StarTrack  ( Karakas et al. 2015 ;  Crocker et al. 2017 ;  Tisserand et al. 2022 ) . Details on the initial stellar distributions (i.e. mass of each star in terms of initial mass function, mass ratio, orbital separations and eccentricities) are given in   Ruiter et al. (2019, Sect.2)  . Our results reveal interesting characteristics of the more massive HybCO merger channel corresponding to a merger between a ‘hybrid’ COHe WD  ( Tutukov &amp; Yungelson 1996 ;  Zenati et al. 2019 )  and a CO WD. These types of WD mergers are also more numerous compared to the other WD merger types we consider and are formed through a stable Roche lobe overflow (RLOF) phase when the primary star fills its Roche lobe on the main sequence or in the Hertzsprung gap, continuing through to when the star is a red giant, followed later by a common-envelope phase where the secondary star loses its envelope as a red giant or an AGB star.   Tisserand et al. (2022)   describe a bimodal delay time distribution for this channel, where approximately 60% of systems merge within 2 billion years after the original stellar systems formed, while the remaining 40% take at least 5 billion years or even longer, potentially up to the age of the Universe. Mergers with shorter (resp. longer) delay times encounter a common-envelope phase when the mass-losing star is a red giant (resp. on the AGB branch). That delay time distribution is presented in Figure   19   for the HybCO channel, along with other merger channels considered also as plausible progenitors of HdC stars, including HeCO, COHe, HybHyb, and COHyb, albeit with lower median total mass  ( Tisserand et al. 2022 , Fig. 13) . In that notation, the WD created by the initially more massive star on the zero-age main sequence (ZAMS) is indicated first. We have excluded the least-massive HeHe channel and the heaviest COCO and CO+ONe/ONe+CO channels, as neither are favoured WD mergers for HdC star formation. It is worth noting that these results are based on simulations with solar metallicity, though the primary distribution characteristics persist at lower metallicities. A simulation conducted with a metallicity similar to that of the SMC yielded a comparable bimodal distribution for the HybCO channel, albeit with a slightly higher fraction (   ∼  \sim   70%) of mergers occurring with a short time delay. 
+ 
+ 
+ Remarkably, among all the channels explored within the intermediate total mass range (between    ∼  \sim   0.6 and    ∼  \sim   1.05 solar masses), the HybCO channel stands out as the only one capable of supporting merging processes occurring long after star formation (between 5 and 13.5 billion years). This observation aligns with our findings that a significant portion of HdC stars belong to the old Galactic stellar structures. 
+ 
+ 
+ Assuming that all HdC stars are formed exclusively through the double degenerate HybCO channel, we have convolved the HybCO delay time distribution with the Milky Way’s star formation history derived by   Fantin et al. (2019, Fig. 9)  . Our analysis indicates that approximately 70% of HdC stars likely originate from merger events with long time delays (   &gt;  &gt;   5 Gyrs), while the remaining 30% likely arises from shorter time delays (   &lt;  &lt;   2 Gyrs). As a result, it should not be surprising to find HdC stars also located within the thin disk of the Milky Way. 
+ 
+ 
+ Another interesting consequence of the scenario described above concerns the population of HdC stars in the LMC. Indeed, the star formation history of this galaxy reveals a significant burst of star formation within the past 2 billion years  ( Mazzi et al. 2021 , see Fig. 5) . This burst is primarily concentrated within the LMC’s bar structure, coincidentally the preferred location for most HdC stars discovered in the LMC  ( Tisserand et al. 2009 , Fig. 2) . This alignment may suggest that, conversely to the HdC star population of the Milky Way, a majority of the LMC HdC stars originate from the shorter time delay process of the HybCO channel. 
+ 
+  
+  Figure 19:  Delay time distribution of five distinct WD merger channels in the intermediary total mass range and for a solar metallicity. The heaviest channel HybCO is the only one presenting a bimodal distribution with a long time delay. 
+ 
+ 
+ As mentioned earlier, there is a possibility that a fraction of HdC stars belongs to the thin disk. This suggests that they may originate from a relatively young stellar population, which could align with the peak at about 1 billion years in the HybCO channel’s delay time distribution. On the other hand, the remaining HdC stars found in the old Galactic stellar structures would correspond to longer time delays, potentially explaining the wide range of lower metallicities observed in HdC stars  ( Jeffery et al. 2011 ) . 
+ 
+  
+  Figure 20:  Orbital parameters distributions for all targets, that is, EHe (up triangles), RCB (full dots), dLHdC (squares), and the DYPer type (circles) stars, classified within a Galactic structure as indicated in the legend. Left: Z component of the angular momentum, L  z  , versus the orbit eccentricity. Right: Maximum vertical amplitude versus the apocentric distance in kilo-parsec. Names of some targets are indicated in grey, J1751-24 corresponds to the RCB star WISE J175107.12-242357.3. 
+ 
+ 
+ 
+  5.2  Classification of selected targets within a Galactic structure 
+
+ 
+ Below we present a list of the HdC, EHe, and DYPer type stars that we classified within one of the four main Galactic stellar structures and a description of the empirical criteria used for this categorisation. A visualisation of this classification can be seen in the two diagrams of figure   20  , representing the angular momentum, L  z  , versus the orbit eccentricity and the maximum vertical amplitude, Z  max  , versus the apocentric distance, R  a  . Each Galactic substructure occupies preferential areas in each diagram. 
+ 
+ 
+  Thin disk:  We gave a thin disk label to all targets with an eccentricity lower than 0.27, a maximum amplitude    |  |   Z        m  ​  a  ​  x    |   {}_{max}|    perpendicular to the galactic plane within 1 kpc, an angular momentum L  z   value higher than 700 kpc km s  -1  , thus probing thin disk objects down to about 3 kpc from the Galactic centre, and a difference in total velocity with respect to LSR (   △  \bigtriangleup   v  LSR  ) lower than 80 km s  -1  . That last threshold value corresponds to about 2 sigma of the total velocity dispersion measured from a large sample of local thin disk red giant stars studied by   Vieira et al. (2022)  . We underline that not all of these stars belong to the Galactic thin disk structure as it is not possible to differentiate individual star between the thin disk and the end tail of the thick disk kinematic distributions. Atmospheric metallicity studies should help to disentangle that issue. 
+ 
+  -  
+ 
+ 
+  RCB stars:  GU Sgr, RT Nor, SV Sge, UV Cas, V482 Cyg, WISE J185525.52-025145.7 and XX Cam 
+  
+  -  
+ 
+ 
+  dLHdC stars:  A814, C526, HD 148839, HD 173409, HD 182040 and M38 
+  
+  -  
+ 
+ 
+  EHe stars:  LSS 99, LS IV +06 2, NO Ser, V4732 Sgr and V821 Cen 
+  
+  -  
+ 
+ 
+  DYPer type stars:  DY Persei, ASAS-DYPer-1 and -2 
+  
+ 
+ 
+ 
+  Thick disk:  We kept all targets located outside the bulge area as defined in Figure   15   with a total velocity value ranging between 80    &lt;  ⁣  △   &lt;\bigtriangleup   v        L  ​  S  ​  R    &lt;   {}_{LSR}&lt;   200 km s  -1   and an apocentric distance higher than 4 kpc. We note nevertheless that the dLHdC star A249 has the highest orbit inclination of all the stars listed below and a high maximum vertical amplitude of    ∼  \sim   3.4 kpc, it could be a member of the halo. 
+ 
+ 
+ 
+  -  
+ 
+ 
+  RCB stars:  ASAS-RCB-3, ASAS-RCB-8, C105, FH Sct, V2552 Oph, WISE J175521.75-281131.2 and WISE J184158.40-054819.2 
+  
+  -  
+ 
+ 
+  dLHdC stars:  A182, A183, A249, A977, C20 and HD 137613 
+  
+  -  
+ 
+ 
+  EHe stars:  BX Cir, DN Leo, PV Tel, V1920 Cyg, V2076 Oph and V354 Nor 
+  
+ 
+ 
+ 
+  Bulge:  We kept all targets located inside the bulge area as defined in Figure   15  , and whose vertical Z distances to the Galactic plane are within 2 kpc. Then, we enlarged our criteria by incorporating four targets (listed below in square brackets) located within 3 kpc from the Galactic centre. Their Z  max   and R  a   distances are respectively lower than 2 and 4 kpc, and their angular momentum L  Z   lower than 500 kpc km s  -1  . Finally, we noticed that the dLHdC star, C17, that is located near the edge of the bulge area, presents a Z  max   value higher than 2 kpc by about one sigma and a large asymmetric R  a   distribution towards longer distances (see Fig.   20  ). Thus, C17 could also be a member of the thick disk structure. 
+ 
+  -  
+ 
+ 
+  RCB stars:  ASAS-RCB-10, MV Sgr, V532 Oph, VZ Sgr, WISE J172447.52-290418.6, WISE J172951.80-101715.9, WISE J174119.57-250621.2, WISE J174851.29-330617.0, WISE J175107.12-242357.3 and [WISE J175749.76-075314.9] 
+  
+  -  
+ 
+ 
+  dLHdC stars:  A223, A226, A770, A811, B42, B563, [B564], B565, B566, B567, C17, C27, C38, C528, [C539] and [P12] 
+  
+  -  
+ 
+ 
+  EHe stars:  LSS 4357 and V2244 Oph 
+  
+ 
+ 
+ 
+  Halo:  We simply kept the two targets, U Aqr and V2205 Oph, with a maximum vertical amplitude,    |  |   Z        m  ​  a  ​  x    |   {}_{max}|   , higher than 5 kpc and with    △  \bigtriangleup   v        L  ​  S  ​  R    &gt;   {}_{LSR}&gt;   200 km s  -1  . We also added all HdC stars whose Gaia DR3 parallaxes are not known but have been located at vertical distances away from the Galactic plane higher than 3 kpc, using plausible absolute magnitude ranges (see Figure   14  ). 
+ 
+  -  
+ 
+ 
+  RCB stars:  AO Her, ASAS-RCB-6, NSV 11154, U Aqr, UX Ant, WISE J004822.34+741757.4 and Z Umi 
+  
+  -  
+ 
+ 
+  dLHdC stars:  A166, F75, F152 and HE 1015-2050 
+  
+  -  
+ 
+ 
+  EHe stars:  V2205 Oph 
+  
+ 
+ 
+ 
+  Not classified:  We did not classify the 11 targets listed below using the pragmatic criteria we have just enumerated. Among them, two have velocities    △  \bigtriangleup   v  LSR   between 80 and 200 km s  -1  : the EHe star LSE 78 and the RCB stars, RS Tel. They are likely members of the thick disk structure, but they were not selected as such due to apocentric distance values just below the 4 kpc threshold chosen (see Fig.   20  ). All other 9 targets have a velocity    △  \bigtriangleup   v  LSR   lower than 80 km s  -1   and could thus belong either to the thin disk or the thick disk structures. However, we should notice that the 3 following targets, A980, DY Cen and FQ Aqr, have maximum vertical amplitude values higher than 1.5 kpc. Therefore, they more likely belong to the thick disk. Conversely, Y Mus is more likely within the thin disk structure as its maximum vertical amplitude value is only 0.66         −  0.04        +  0.07    {}^{+0.07}_{-0.04}    kpc with an eccentricity of 0.29, that is just above the threshold we used. All targets that are more likely members of the thick disk are listed with brackets. 
+ 
+  -  
+ 
+ 
+  RCB stars:  (DY Cen), HD 175893, (RS Tel), RY Sgr, S Aps, UW Cen and Y Mus 
+  
+  -  
+ 
+ 
+  dLHdC stars:  (A980) and C542 
+  
+  -  
+ 
+ 
+  EHe stars:  (FQ Aqr) and (LSE 78) 
+  
+ 
+ 
+ 
+ Five Galactic HdC stars listed as chemically peculiar (i.e., enhanced s-processed material such as strontium and barium) were identified by   Crawford et al. (2022)  . The study also observed a tendency for these stars to be located in the Galactic halo. We classified three of them in the Galactic halo (U Aqr, HE 1015-2050 and A166), one in the thick disk structure (A249) but with the highest orbit inclination among the stars listed as thick disk stars that it could thus well be a member of the halo, and the last one in the Galactic bulge (C539). That last dLHdC star is not located within the elliptical Bulge area defined in Fig.   15  , and thus its Bulge membership is debatable with also the lowest angular momentum L  z   value registered among all the stars studied. 
+ 
+ 
+ Finally, we studied two bright RCB stars, V CrA and R CrB, for which we do not have valid distance measurements. Therefore, we used a range of plausible absolute magnitudes, as discussed in Section   3.2  . Based on the resulting distances, we found that V CrA almost certainly lies within the Galactic bulge (see Figure   14  ). R CrB has measured proper motions of pmra   =  =   -2.1   ±  \pm   0.4 and pmdec   =  =   -11.5   ±  \pm   0.5 mas/yr, according to Hipparcos  ( Cottrell &amp; Lawson 1998 ) . Utilising these proper motion values and a heliocentric radial velocity of 22 km s  -1  , we found that in all cases R CrB’s total velocity    △  \bigtriangleup   v  LSR   is lower than 80 km s  -1   and that its orbit’s eccentricity is lower than our threshold of 0.27. Two characteristics of the thin disk structure. However, in the two most favoured scenarios in which R CrB has an absolute magnitude M  V   ranging between -5 and -4.5 mag, its resulting maximum vertical amplitude is higher than our 1 kpc threshold, with respectively a value of    ∼  \sim   1.5 and    ∼  \sim   1.2 kpc. Therefore, R CrB is likely a member of the thick disk structure. The iron abundance values, log    ϵ  \epsilon   (Fe), documented by   Jeffery et al. (2011)   for V CrA and R CrB are respectively 5.5 and 6.5. 
+ 
+ 
+ 
+  5.3  Comparison with   Philip Monai et al. (2023)   classification 
+
+ 
+ During the submission process, an article related to a similar analysis focusing principally on EHe stars has been brought to our attention by our colleagues   Philip Monai et al. (2023)  . We both used identical Galactic potential models to compute orbits using the Galpy package for EHe stars and HdC stars with the goal to classify each of them within a Galactic substructure. HdC stars were studied by   Philip Monai et al. (2023)   as a statistical sample used only for comparison with EHe stars. We cross-matched our results and discuss below the differences we found for both groups of stars. 
+ 
+ 
+  5.3.1  EHe stars sample 
+
+ 
+   Philip Monai et al. (2023)   have studied 27 EHe stars, including all the 16 EHe stars we focused on in our analysis. The eleven EHe stars remaining have atmospheres of hotter effective temperature than our sample. We have calculated orbits also for these stars (see Table   4  ) for completeness and consistency. A first direct comparison of the orbital parameter values shows that both analysis agree well on EHe stars, except in two cases: V2076 Oph and EC 20111–6902. For V2076 Oph, both teams agree that the orbital parameter values listed in   Philip Monai et al. (2023)   are incorrect due to an error in the sign of the input radial velocity value. Consequently, V2076 Oph, with a high maximum vertical amplitude value of    ∼  \sim   1.5 kpc, has to be classified as a member of the thick disk substructure. Regarding EC 20111–6902, we did not publish any orbital parameters as we do not trust the parallax measurements provided by Gaia DR3. Indeed, its astrometric fit result was accompanied with a quality RUWE value higher than 2, invalidating the results and thus any distance estimation. 
+ 
+ 
+ On the 25 remaining EHe stars, we agree on the Galactic substructure classification for 20 of them. We list below the 5 stars for which we have a disagreement and discuss the reasons. 
+ 
+ 
+  V354 Nor (= CoD-48 10153) : it is listed as a halo star by   Philip Monai et al. (2023)   due to its position with a low V velocity value in their Toomre diagram using a rectangular Galactic coordinate system (U, V, W). However, V354 Nor is not located in the solar neighbourhood where velocities comparison in such coordinate system should only be applied but at a position in the disk situated at about 90 degrees from the Sun. Its velocities in cylindrical Galactocentric coordinates and orbital parameters are typical of a thick disk star. 
+ 
+ 
+  LSE 78 (= CoD-46 11775) :   Philip Monai et al. (2023)   classified it as a bulge member as it falls near the edge of the bulge area they have defined as    |  |   X    |  ⁣  ≤   |\leq   4 kpc,    |  |   Y    |  ⁣  ≤   |\leq   1.5 kpc, and    |  |   Z    |  ⁣  ≤   |\leq   1.5 kpc (see their figure 1). However, this definition corresponds to a bar structure aligned with the Sun-Galactic centre direction. We have chosen a more commonly used bar major axis orientation rotated by about 20 degrees to that direction  ( Zoccali &amp; Valenti 2016 )  and thus, LSE 78 is not located within our bulge area. Furthermore, LSE 78 orbital parameter values present all the characteristics in eccentricity (e   &lt;  &lt;   0.2), and in pericentric and apocentric distances of a star that belong to a disk and it is more probably a member of the thick disk structure. 
+ 
+ 
+  DN Leo (= BD+10 2179) : we classified it as a thick disk star while   Philip Monai et al. (2023)   listed it as a halo star despite the fact we found very similar orbital parameter values. The distinct classification is simply caused by differences in orbital parameter boundaries used in both analyses for the definition of Galactic substructures. We have a very conservative approach as we require a maximum vertical amplitude Z  max   higher than 5 kpc to classify a star as a halo star, while   Philip Monai et al. (2023)   consider a halo membership for stars with Z        m  ​  a  ​  x    &gt;   {}_{max}&gt;    1.2 kpc and Ra   &gt;  &gt;   7 kpc or stars with high orbital inclination. We found that DN Leo’s Z  max   is about 3 kpc with an orbit inclination that is on par with other thick disk stars. Nevertheless, both cases are indeed arguable. 
+ 
+ 
+  BD+37 1977 :   Philip Monai et al. (2023)   classified it as a halo star, but we think that its velocities and orbital parameter values are of a classical thick disk stars with an elliptical orbit (e   ∼  \sim   0.5) and apocentric distance of 12.5 kpc. Its low maximum vertical amplitude of Z        m  ​  a  ​  x    ∼   {}_{max}\sim   1.5 kpc also supports such classification. We did not find any particularly high orbital inclination for that star. 
+ 
+ 
+  BD+37 442 :   Philip Monai et al. (2023)   classified it as a member of the thin disk structure. We classified it as a thick disk star because of its high difference in total velocity with respect to LSR of    ∼  \sim   106 km s  -1   and an eccentricity value above our threshold of 0.27. It is located within region B in our figure   17  . 
+ 
+ 
+ Overall, we support   Philip Monai et al. (2023)  ’s halo classification for 3 EHe stars of the 6 they listed as such. They are EC 19529-4430, EC 20236-5703 and V2205 Oph. 
+ 
+ 
+ 
+  5.3.2  HdC stars sample 
+
+ 
+ Orbital parameter values were also published by   Philip Monai et al. (2023, Table A1)   for 36 Galactic RCB and 8 dLHdC stars for which they had an RV measurement. However, among the RCB stars, we do not trust the Gaia DR3 astrometric fit results for 17 of them. We did not select them in our analysis as they underwent photometric decline events and thus they have astrometric fit results that are likely affected by the PSF chromaticity effect described earlier. These RCB stars are (names used in   Philip Monai et al. (2023)   are given in brackets): UX Ant, V854 Cen, Z Umi, R CrB, ASAS-RCB-9 (IO Nor), ASAS-RCB-12 (IRAS 16571-5011), ASAS-RCB-4 (GV Oph), V517 Oph (HV 7863), OGLE-GC-RCB-1 (Terz V 2637), ASAS-RCB-7 (V653 Sco), WX CrA, V CrA, V1157 Sgr, ES Aql, WISE J004822.34+741757.4 (IRAS 00450+7401), WISE J180550.49-151301.7 (IRAS 18029-1513), WISE J182943.83-190246.2 (ATO J277.4326 19.0462). We do not recommend the use of their orbital parameter values. This should also explain the unusual large range of absolute magnitude M  V   (between -8 and 8 mag) presented by   Philip Monai et al. (2023)   for HdC stars in their colour-magnitude diagram (see their figure 3 for G  BP  -G        R  ​  P    &gt;   {}_{RP}&gt;   0.8 mag). A mixed between wrong distances due to erroneous Gaia DR3 astrometric fit results and the use of the Gaia mean photometric magnitudes, biased by the multiple photometric declines encountered, is likely to have caused such variations in absolute magnitude. A colour-magnitude diagram using magnitudes at maximum brightness is presented in   Tisserand et al. (2022, Fig. 10)  . 
+ 
+ 
+ Among the remaining 19 RCB and 8 dLHdC stars we have in common, we did not simulate orbits for the dLHdC star F75 (= CD 35 13668) due to a poor constraint on its Gaia DR3 parallax value (Plx/ePlx   ∼  \sim   2). We agree on the Galactic substructure classification for only 14 stars. We list and discuss the remaining ones below grouped by similar reasoning. 
+ 
+ 
+  A182, UW Cen, Y Mus and RT Nor : the classification by   Philip Monai et al. (2023)   for these 4 stars are affected by the use of velocities calculated in a rectangular Galactic coordinate system (U, V, W) as already discussed for the EHe star V354 Nor above. Their classification as halo stars for the first 3 HdC stars and as a thick disk star for RT Nor is thus incorrect. 
+ 
+ 
+  V2552 Oph, RS Tel and WISE J172951.80-101715.9 (= AC Ser) : the first two RCB stars were classified as bulge stars by   Philip Monai et al. (2023)   but we classified them as thick disk stars for the same reasons that the ones discussed for LSE 78 above. Conversely, WISE J172951.80-101715.9 is within our defined bulge elliptical area rotated by 20 degrees to the Sun-Galactic centre direction, while it is not in the area defined by   Philip Monai et al. (2023)   who classified it as a halo star. We confirm that the WISE J172951.80-101715.9 orbital parameter values have all the characteristics of a bulge star with a highly elliptical orbit and a low angular momentum. 
+ 
+ 
+  HD 137613 : here the disagreement can be simply explained by different definition of the velocity boundary in both analyses. The separation between the thin and the thick disk membership is set at 100 km s  -1   for   Philip Monai et al. (2023)   while we use a more conservative threshold of 80 km s  -1  . With a difference in total velocity with respect to LSR of    ∼  \sim   95 km s  -1   and an orbit eccentricity of 0.32, we gave a thick disk membership to HD 137613. 
+ 
+ 
+  A183 (= SOPS IV e-67) :   Philip Monai et al. (2023)   classified it as a halo dLHdC star, while we gave it a thick disk membership despite the fact we both calculated consistent orbital parameter values. With Z        m  ​  a  ​  x    ∼   {}_{max}\sim   3 kpc and a distance R       a   ∼   {}_{a}\sim   6.3 kpc, the elliptical orbit (e   ∼  \sim   0.4) of A183 is still within the range expected of a thick disk star. The unusually high vertical velocity that is measured, V       Z   ∼   {}_{Z}\sim   -123 km s  -1  , is due to the fact that A183 is actually located near the extremity of its orbit. Nevertheless, we note that A183’s orbit inclination is substantial and thus its classification as a halo star is arguable. 
+ 
+ 
+  WISE J174119.57-250621.2 (= UCAC4 325–115052), WISE J174851.29-330617.0 and HD 173409 : we have a clear disagreement in orbital parameter results for these three stars resulting in different classification. We suspect an error occurring in   Philip Monai et al. (2023)   simulations, perhaps due to some issues on the input distances (private communication), as in all three cases the resulting apocentric distances found are extremely high (above 20 kpc, and even above 40 kpc for the last two). We found that the first two RCB stars are members of the Galactic bulge considering they both belong to the bulge area as defined by us and even by   Philip Monai et al. (2023)  , at a distance lower than 2 kpc from the Galactic centre, and because their respective orbits are typical of bulge stars with high eccentricity values and retrograde velocities (see Fig.   16  ). HD 173409 is a bright dLHdC star distanced by only    ∼  \sim   2.2 kpc from the Sun whose uncertainties on Gaia DR3 astrometric measurements are low. Its velocities and orbital parameter values are typically the ones of a thin disk star. 
+ 
+ 
+ 
+ 
+ 
+  6  Conclusion  
+
+ 
+ We examined the photometric and astrometric results from Gaia DR3 for HdC, EHe, and DYPer type stars, with a specific focus on potential biases affecting the heavy dust producers, namely the RCB stars. Our analysis revealed a noticeable variation in the values of ipd_gof_harmonic_amplitude for RCB stars that went into their characteristic photometric decline phases during the Gaia DR3 observations. This suggests that changes in the PSF shape (likely induced by coma) have occurred while the RCB stars were reddened by dust clouds. Additionally, through Gaia light curves, we established a connection between poor astrometric results and RCB stars’ photometric declines. The computational approach employed in Gaia DR3, utilising a single PSF model derived from a single colour index for all astrometric measurements, introduces a systematic shift away from the true position when the star’s colour changes. This PSF chromatic effect was anticipated  ( Jordi et al. 2006 ) , and while the assumption of using the same colour for all observations of a given source was considered to be a sufficiently good approximation for most sources in the Gaia collaboration, it hindered accurate results for certain variable stars  ( Lindegren et al. 2021 ) . In the case of an RCB star, this issue is exacerbated by the star’s substantial and unpredictable changes in luminosity and colour. These stars hold potential for validating the corrections applied for the PSF chromaticity effect in future Gaia astrometric releases. 
+ 
+ 
+ We applied both astrometric and photometric criteria to select stars suitable for kinematic and spatial distribution studies. Among these stars, we compiled a sample of 28 RCB, 31 dLHdC, 18 EHe, and 3 DYPer type stars, all with parallax signal-to-noise ratios higher than 3. Additionally, we have compiled a comprehensive list of heliocentric RV measurements, comprising 23 observations obtained through our 2.3m/WiFeS spectroscopic survey, along with data collected from the literature for an additional 38 targets. These measurements serve as a valuable addition to the RV data already published in Gaia DR3. 
+ 
+ 
+ Our analysis unequivocally confirms the presence of HdC stars in all major old stellar structures of the Galaxy, including the thick disk, the bulge, and the halo. EHe stars were also found within these three stellar structures, but we found only two that belong to the bulge and one, V2205 Oph, to the halo dynamical structure. More work is needed to discover EHe stars in these two oldest Galactic structures. The analysis presented by   Philip Monai et al. (2023)   has begun to unveil few of those. We concur with the identification of an extra bulge EHe star and the recognition of two more halo EHe stars. 
+ 
+ 
+ Surprisingly, some HdC and EHe stars also showcase orbital characteristics consistent with the thin disk. The RCB stars XX Cam and UV Cas stand out as primary examples with circular orbits closely confined near the Galactic plane. We labelled these group of stars as thin disk compatible, even if they may represent the end tail of a thick disk distribution. There is a hint that these stars exhibit higher metallicities, which would then suggest an origin from a relatively younger stellar population compared to other HdC and EHe stars with lower metallicities. We are working on increasing the sample of HdC stars with measured atmospheric abundances. Furthermore, we report that all three DYPer type stars studied display orbits characteristic of the thin disk. This suggests that DYPer type stars may originate from even younger stellar populations compared to HdC and EHe stars which would support a different formation channel. 
+ 
+ 
+ In the context of the double degenerate scenario, population synthesis simulations indicate a broad range of time delays, potentially spanning up to the age of the Universe, between the formation of the original stellar systems and the subsequent helium-burning phases following WD mergers. The favoured pathway for the formation of HdC stars is through the HybCO merger channel, uniquely positioned within the intermediate total mass range (   ∼  \sim   0.6 to    ∼  \sim   1.05 solar masses) with the essential long delay time required to align with our observations. 
+ 
+ 
+ The delay time distribution for the HybCO channel exhibits a bimodal pattern, comprising a younger component peaking at approximately 1 billion years and an older one starting at around 5 billion years and beyond. Incorporating the Galactic star formation history data, our analysis suggests that roughly 75% of the current population of Galactic HdC stars originate from longer delay times, consequently being associated with the ancient Galactic stellar structures. The remaining 25% should be observable within the thin disk structure, stemming from younger stellar populations. Conversely, in the case of the LMC, the majority of HdC stars visible within the bar structure are likely products of shorter time delay merger processes as a strong burst of star formation occurred in the past 2 Gyrs. Overall, the diverse range of time delays may be manifesting observable effects, presenting an opportunity for in-depth study. Further investigations, such as high-resolution spectroscopic observations of various HdC star populations, can provide valuable insights to validate the presented scenario. 
+ 
+ 
+ Future Gaia releases, coupled with advancements in astrometric accuracy and the availability of astrometric time series in Gaia DR4, will greatly aid in validating and improving our analysis. Additionally, to further enhance our understanding, it will be crucial to conduct high-resolution spectroscopic follow-up studies on a larger sample of HdC and EHe stars, especially the ones we classified within Galactic stellar substructures. Currently, the number of stars with published abundance analyses remains limited, highlighting the need for more comprehensive spectroscopic investigations. 
+ 
+ 
+ Acknowledgements. 
+We are most grateful to Frédéric Arenou for his insights on the Gaia datasets. We are also very thankful to Asish Philip Monai and Simon Jeffery for their collaborative spirit and prompt responses during the comparative analysis of our results on orbital parameters values. Our work have significantly enhanced the quality of both studies. PT personally thanks Tony Martin-Jones for his usual highly careful reading and comments. PT acknowledges also financial support from “Programme National de Physique Stellaire” (PNPS) of CNRS/INSU, France. AJR was supported by the Australian Research Council through award number FT170100243.
+We acknowledge with thanks the variable star observations from the AAVSO International Database contributed by observers worldwide and used in this research.
+
+ 
+ 
+ 
+ References 
+
+ 
+      
+  Alcock et al. (2001) 
+ 
+Alcock, C., Allsman, R. A., Alves, D. R., et al. 2001, ApJ, 554, 298
+
+  
+      
+  Asplund et al. (2000) 
+ 
+Asplund, M., Gustafsson, B., Lambert, D. L., &amp; Rao, N. K. 2000, A&amp;A,
+353, 287
+
+  
+      
+  Bailer-Jones et al. (2021) 
+ 
+Bailer-Jones, C. A. L., Rybizki, J., Fouesneau, M., Demleitner, M., &amp;
+Andrae, R. 2021, AJ, 161, 147
+
+  
+      
+  Bailer-Jones et al. (2018) 
+ 
+Bailer-Jones, C. A. L., Rybizki, J., Fouesneau, M., Mantelet, G., &amp;
+Andrae, R. 2018, AJ, 156, 58
+
+  
+      
+  Barnbaum (1992) 
+ 
+Barnbaum, C. 1992, AJ, 104, 1585
+
+  
+      
+  Beaulieu et al. (1999) 
+ 
+Beaulieu, S. F., Dopita, M. A., &amp; Freeman, K. C. 1999, ApJ, 515, 610
+
+  
+      
+  Bhowmick et al. (2018) 
+ 
+Bhowmick, A., Pandey, G., Joshi, V., &amp; Ashok, N. M. 2018, ApJ, 854,
+140
+
+  
+      
+  Bovy (2015) 
+ 
+Bovy, J. 2015, ApJS, 216, 29
+
+  
+      
+  Buder et al. (2021) 
+ 
+Buder, S., Sharma, S., Kos, J., et al. 2021, MNRAS, 506, 150
+
+  
+      
+  Clayton (2012) 
+ 
+Clayton, G. C. 2012, Journal of the American Association of Variable Star
+Observers (JAAVSO), 40, 539
+
+  
+      
+  Clayton et al. (2007) 
+ 
+Clayton, G. C., Geballe, T. R., Herwig, F., Fryer, C., &amp; Asplund, M.
+2007, ApJ, 662, 1220
+
+  
+      
+  Cottrell &amp; Lawson (1998) 
+ 
+Cottrell, P. L. &amp; Lawson, W. A. 1998, PASA, 15, 179
+
+  
+      
+  Crawford et al. (2022) 
+ 
+Crawford, C. L., Tisserand, P., Clayton, G. C., &amp; Munson, B. 2022,
+A&amp;A, 667, A85
+
+  
+      
+  Crawford et al. (2023) 
+ 
+Crawford, C. L., Tisserand, P., Clayton, G. C., et al. 2023, MNRAS,
+521, 1674
+
+  
+      
+  Crocker et al. (2017) 
+ 
+Crocker, R. M., Ruiter, A. J., Seitenzahl, I. R., et al. 2017, Nature
+Astronomy, 1, 0135
+
+  
+      
+  Demers &amp; Battinelli (2007) 
+ 
+Demers, S. &amp; Battinelli, P. 2007, A&amp;A, 473, 143
+
+  
+      
+  Dopita et al. (2007) 
+ 
+Dopita, M., Hart, J., McGregor, P., et al. 2007, Ap&amp;SS, 310, 255
+
+  
+      
+  Drilling (1986) 
+ 
+Drilling, J. S. 1986, in IAU Colloq. 87: Hydrogen Deficient Stars and Related
+Objects D. Reidel Publ. Co, Dordrecht,, ed. K. Hunger, D. Schoenberner,
+&amp; N. Kameswara Rao, page 9
+
+  
+      
+  Dunlap &amp; Clemens (2015) 
+ 
+Dunlap, B. H. &amp; Clemens, J. C. 2015, in Astronomical Society of the
+Pacific Conference Series, Vol. 493, 19th European Workshop on White Dwarfs,
+ed. P. Dufour, P. Bergeron, &amp; G. Fontaine, 547
+
+  
+      
+  Eyer et al. (2022) 
+ 
+Eyer, L., Audard, M., Holl, B., et al. 2022, arXiv e-prints,
+arXiv:2206.06416
+
+  
+      
+  Fabricius et al. (2021) 
+ 
+Fabricius, C., Luri, X., Arenou, F., et al. 2021, A&amp;A, 649, A5
+
+  
+      
+  Fantin et al. (2019) 
+ 
+Fantin, N. J., Côté, P., McConnachie, A. W., et al. 2019, ApJ,
+887, 148
+
+  
+      
+  Feast et al. (2019) 
+ 
+Feast, M. W., Griffin, R. F., Herbig, G. H., &amp; Whitelock, P. A. 2019,
+MNRAS, 482, 4174
+
+  
+      
+  Gaia Collaboration (2022) 
+ 
+Gaia Collaboration. 2022, VizieR Online Data Catalog, I/357
+
+  
+      
+  Gaia Collaboration et al. (2021) 
+ 
+Gaia Collaboration, Brown, A. G. A., Vallenari, A., et al. 2021, A&amp;A,
+649, A1
+
+  
+      
+  García-Hernández
+et al. (2010) 
+ 
+García-Hernández, D. A., Lambert, D. L., Kameswara Rao, N.,
+Hinkle, K. H., &amp; Eriksson, K. 2010, ApJ, 714, 144
+
+  
+      
+  García-Hernández
+et al. (2013) 
+ 
+García-Hernández, D. A., Rao, N. K., &amp; Lambert, D. L. 2013,
+ApJ, 773, 107
+
+  
+      
+  García-Hernández
+et al. (2023) 
+ 
+García-Hernández, D. A., Rao, N. K., Lambert, D. L., et al.
+2023, ApJ, 948, 15
+
+  
+      
+  Gavras et al. (2022) 
+ 
+Gavras, P., Rimoldini, L., Nienartowicz, K., et al. 2022, arXiv
+e-prints, arXiv:2207.01946
+
+  
+      
+  Goswami &amp; Aoki (2013) 
+ 
+Goswami, A. &amp; Aoki, W. 2013, ApJ, 763, L37
+
+  
+      
+  GRAVITY Collaboration et al. (2019) 
+ 
+GRAVITY Collaboration, Abuter, R., Amorim, A., et al. 2019, A&amp;A, 625,
+L10
+
+  
+      
+  Green et al. (2019) 
+ 
+Green, G. M., Schlafly, E., Zucker, C., Speagle, J. S., &amp;
+Finkbeiner, D. 2019, ApJ, 887, 93
+
+  
+      
+  Han (1998) 
+ 
+Han, Z. 1998, MNRAS, 296, 1019
+
+  
+      
+  Hayden et al. (2017) 
+ 
+Hayden, M. R., Recio-Blanco, A., de Laverny, P., Mikolaitis, S., &amp;
+Worley, C. C. 2017, A&amp;A, 608, L1
+
+  
+      
+  Hema et al. (2017) 
+ 
+Hema, B. P., Pandey, G., Kamath, D., et al. 2017, PASP, 129, 104202
+
+  
+      
+  Holl et al. (2023) 
+ 
+Holl, B., Fabricius, C., Portell, J., et al. 2023, A&amp;A, 674, A25
+
+  
+      
+  Jeffery (2008) 
+ 
+Jeffery, C. S. 2008, in Astronomical Society of the Pacific Conference
+Series, Vol. 391, Hydrogen-Deficient Stars, ed. A. Werner &amp; T. Rauch, 53
+
+  
+      
+  Jeffery et al. (1987) 
+ 
+Jeffery, C. S., Drilling, J. S., &amp; Heber, U. 1987, MNRAS, 226, 317
+
+  
+      
+  Jeffery et al. (2011) 
+ 
+Jeffery, C. S., Karakas, A. I., &amp; Saio, H. 2011, MNRAS, 414, 3599
+
+  
+      
+  Jeffery et al. (2020) 
+ 
+Jeffery, C. S., Rao, N. K., &amp; Lambert, D. L. 2020, MNRAS, 493, 3565
+
+  
+      
+  Jönsson et al. (2020) 
+ 
+Jönsson, H., Holtzman, J. A., Allende Prieto, C., et al. 2020, AJ,
+160, 120
+
+  
+      
+  Jordi et al. (2006) 
+ 
+Jordi, C., Høg, E., Brown, A. G. A., et al. 2006, MNRAS, 367, 290
+
+  
+      
+  Karakas et al. (2015) 
+ 
+Karakas, A. I., Ruiter, A. J., &amp; Hampel, M. 2015, ApJ, 809, 184
+
+  
+      
+  Karambelkar et al. (2022) 
+ 
+Karambelkar, V., Kasliwal, M. M., Tisserand, P., et al. 2022, A&amp;A,
+667, A84
+
+  
+      
+  Karambelkar et al. (2021) 
+ 
+Karambelkar, V. R., Kasliwal, M. M., Tisserand, P., et al. 2021, ApJ,
+910, 132
+
+  
+      
+  Karim &amp; Mamajek (2017) 
+ 
+Karim, T. &amp; Mamajek, E. E. 2017, MNRAS, 465, 472
+
+  
+      
+  Katz et al. (2023) 
+ 
+Katz, D., Sartoretti, P., Guerrier, A., et al. 2023, A&amp;A, 674, A5
+
+  
+      
+  Kawka et al. (2023) 
+ 
+Kawka, A., Ferrario, L., &amp; Vennes, S. 2023, MNRAS, 520, 6299
+
+  
+      
+  Koppelman &amp; Helmi (2021) 
+ 
+Koppelman, H. H. &amp; Helmi, A. 2021, A&amp;A, 649, A136
+
+  
+      
+  Kunder et al. (2012) 
+ 
+Kunder, A., Koch, A., Rich, R. M., et al. 2012, AJ, 143, 57
+
+  
+      
+  Lawson &amp; Cottrell (1989) 
+ 
+Lawson, W. A. &amp; Cottrell, P. L. 1989, MNRAS, 240, 689
+
+  
+      
+  Lawson &amp; Cottrell (1997) 
+ 
+Lawson, W. A. &amp; Cottrell, P. L. 1997, MNRAS, 285, 266
+
+  
+      
+  Leung et al. (2023) 
+ 
+Leung, H. W., Bovy, J., Mackereth, J. T., et al. 2023, MNRAS, 519, 948
+
+  
+      
+  Lindegren et al. (2021) 
+ 
+Lindegren, L., Klioner, S. A., Hernández, J., et al. 2021, A&amp;A,
+649, A2
+
+  
+      
+  Luo et al. (2022) 
+ 
+Luo, A. L., Zhao, Y. H., Zhao, G., &amp; et al. 2022, VizieR Online Data
+Catalog, V/156
+
+  
+      
+  Mazzi et al. (2021) 
+ 
+Mazzi, A., Girardi, L., Zaggia, S., et al. 2021, MNRAS, 508, 245
+
+  
+      
+  McMillan (2017) 
+ 
+McMillan, P. J. 2017, MNRAS, 465, 76
+
+  
+      
+  Miyamoto &amp; Nagai (1975) 
+ 
+Miyamoto, M. &amp; Nagai, R. 1975, PASJ, 27, 533
+
+  
+      
+  Navarro et al. (1996) 
+ 
+Navarro, J. F., Frenk, C. S., &amp; White, S. D. M. 1996, ApJ, 462, 563
+
+  
+      
+  Pandey et al. (2021) 
+ 
+Pandey, G., Hema, B. P., &amp; Reddy, A. B. S. 2021, ApJ, 921, 52
+
+  
+      
+  Pandey et al. (1996) 
+ 
+Pandey, G., Kameswara Rao, N., &amp; Lambert, D. L. 1996, MNRAS, 282, 889
+
+  
+      
+  Pandey et al. (2004) 
+ 
+Pandey, G., Lambert, D. L., Rao, N. K., et al. 2004, MNRAS, 353, 143
+
+  
+      
+  Pauli et al. (2006) 
+ 
+Pauli, E. M., Napiwotzki, R., Heber, U., Altmann, M., &amp; Odenkirchen,
+M. 2006, A&amp;A, 447, 173
+
+  
+      
+  Philip Monai et al. (2023) 
+ 
+Philip Monai, A., Martin, P., &amp; Jeffery, C. S. 2023, MNRAS
+  
+      
+  Pourbaix et al. (2022) 
+ 
+Pourbaix, D., Arenou, F., Gavras, P., et al. 2022, Gaia DR3
+documentation Chapter 7: Non-single stars, Gaia DR3 documentation, European
+Space Agency; Gaia Data Processing and Analysis Consortium. Online at
+https://gea.esac.esa.int/archive/documentation/GDR3/index.html, id. 7
+
+  
+      
+  Rao &amp; Lambert (1993) 
+ 
+Rao, N. K. &amp; Lambert, D. L. 1993, PASP, 105, 574
+
+  
+      
+  Riello et al. (2021) 
+ 
+Riello, M., De Angeli, F., Evans, D. W., et al. 2021, A&amp;A, 649, A3
+
+  
+      
+  Rowell et al. (2021) 
+ 
+Rowell, N., Davidson, M., Lindegren, L., et al. 2021, A&amp;A, 649, A11
+
+  
+      
+  Ruiter et al. (2019) 
+ 
+Ruiter, A. J., Ferrario, L., Belczynski, K., et al. 2019, MNRAS, 484,
+698
+
+  
+      
+  Saio &amp; Jeffery (2002) 
+ 
+Saio, H. &amp; Jeffery, C. S. 2002, MNRAS, 333, 121
+
+  
+      
+  Sartoretti et al. (2023) 
+ 
+Sartoretti, P., Marchal, O., Babusiaux, C., et al. 2023, A&amp;A, 674, A6
+
+  
+      
+  Schlafly &amp; Finkbeiner (2011) 
+ 
+Schlafly, E. F. &amp; Finkbeiner, D. P. 2011, ApJ, 737, 103
+
+  
+      
+  Schwab (2019) 
+ 
+Schwab, J. 2019, ApJ, 885, 27
+
+  
+      
+  Steinmetz et al. (2020) 
+ 
+Steinmetz, M., Matijevič, G., Enke, H., et al. 2020, AJ, 160, 82
+
+  
+      
+  Tisserand (2012) 
+ 
+Tisserand, P. 2012, A&amp;A, 539, A51
+
+  
+      
+  Tisserand et al. (2020) 
+ 
+Tisserand, P., Clayton, G. C., Bessell, M. S., et al. 2020, A&amp;A, 635,
+A14
+
+  
+      
+  Tisserand et al. (2023a) 
+ 
+Tisserand, P., Crawford, C., Soon, J., et al. 2023a, Coming soon A&amp;A
+
+  
+      
+  Tisserand et al. (2022) 
+ 
+Tisserand, P., Crawford, C. L., Clayton, G. C., et al. 2022, A&amp;A, 667,
+A83
+
+  
+      
+  Tisserand et al. (2008) 
+ 
+Tisserand, P., Marquette, J. B., Wood, P. R., et al. 2008, A&amp;A, 481,
+673
+
+  
+      
+  Tisserand et al. (2009) 
+ 
+Tisserand, P., Wood, P. R., Marquette, J. B., et al. 2009, A&amp;A, 501,
+985
+
+  
+      
+  Tutukov &amp; Yungelson (1996) 
+ 
+Tutukov, A. &amp; Yungelson, L. 1996, MNRAS, 280, 1035
+
+  
+      
+  Veitch–Michaelis &amp; Lam (2020) 
+ 
+Veitch–Michaelis, J. &amp; Lam, M. C. 2020, in Astronomical
+Society of the Pacific Conference Series, Vol. 527, Astronomical Data
+Analysis Software and Systems XXIX, ed. R. Pizzo, E. R. Deul, J. D.
+Mol, J. de Plaa, &amp; H. Verkouter, 627
+
+  
+      
+  Vieira et al. (2022) 
+ 
+Vieira, K., Carraro, G., Korchagin, V., et al. 2022, ApJ, 932, 28
+
+  
+      
+  Webbink (1984) 
+ 
+Webbink, R. F. 1984, ApJ, 277, 355
+
+  
+      
+  Yakovina et al. (2009) 
+ 
+Yakovina, L. A., Pugach, A. F., &amp; Pavlenko, Y. V. 2009, Astronomy
+Reports, 53, 187
+
+  
+      
+  Zaniewski et al. (2005) 
+ 
+Zaniewski, A., Clayton, G. C., Welch, D. L., et al. 2005, AJ, 130,
+2293
+
+  
+      
+  Začs et al. (2005) 
+ 
+Začs, L., Chen, W. P., Alksnis, O., et al. 2005, A&amp;A, 438, L13
+
+  
+      
+  Začs et al. (2007) 
+ 
+Začs, L., Mondal, S., Chen, W. P., et al. 2007, A&amp;A, 472, 247
+
+  
+      
+  Zenati et al. (2019) 
+ 
+Zenati, Y., Toonen, S., &amp; Perets, H. B. 2019, MNRAS, 482, 1135
+
+  
+      
+  Zhang et al. (2014) 
+ 
+Zhang, X., Jeffery, C. S., Chen, X., &amp; Han, Z. 2014, MNRAS, 445, 660
+
+  
+      
+  Zoccali &amp; Valenti (2016) 
+ 
+Zoccali, M. &amp; Valenti, E. 2016, PASA, 33, e025
+
+  
+    
+ 
+ 
+ 
+  Appendix A  Additional tables 
+
+ 
+  Table 3:  Velocities in cylindrical Galactocentric coordinates and dynamical orbital parameter values of HdC stars
+ 
+ 
+ 
+ 
+ Name 
+ V  r   
+ V  φ   
+ V  z   
+ L  z   
+ e 
+ R  peri   
+     R   a  ​  p  ​  o    R_{apo}    
+ Z  max    
+ 
+  
+ km s  -1   
+ km s  -1   
+ km s  -1   
+ kpc km s  -1   
+  
+ kpc 
+ kpc 
+ kpc  
+ 
+ 
+ 
+  Known Galactic RCB stars   
+ 
+ ASAS-RCB-3 
+ -100.1   ±  \pm   20.0 
+ 253.2   ±  \pm   1.9 
+ -3.7   ±  \pm   1.8 
+ 1090         −  96        +  119    {}^{+119}_{-96}    
+ 0.29         −  0.02        +  0.06    {}^{+0.06}_{-0.02}    
+ 3.47         −  0.39        +  0.47    {}^{+0.47}_{-0.39}    
+ 6.86         −  0.15        +  0.26    {}^{+0.26}_{-0.15}    
+ 0.35         −  0.03        +  0.05    {}^{+0.05}_{-0.03}     
+ 
+ ASAS-RCB-8 
+ -79.8   ±  \pm   24.6 
+ 202.2   ±  \pm   26.2 
+ -87.6   ±  \pm   9.2 
+ 582         −  18        +  70    {}^{+70}_{-18}    
+ 0.20         −  0.02        +  0.06    {}^{+0.06}_{-0.02}    
+ 2.51         −  0.08        +  0.36    {}^{+0.36}_{-0.08}    
+ 4.25         −  0.14        +  0.38    {}^{+0.38}_{-0.14}    
+ 2.02         −  0.1        +  0.29    {}^{+0.29}_{-0.1}     
+ 
+ ASAS-RCB-10  ⋆   
+ -94.7   ±  \pm   1.4 
+ 35.8   ±  \pm   36.4 
+ -90.3   ±  \pm   16.9 
+ 25         −  2        +  93    {}^{+93}_{-2}    
+ 0.59         −  0.04        +  0.21    {}^{+0.21}_{-0.04}    
+ 0.14         −  0.02        +  0.51    {}^{+0.51}_{-0.02}    
+ 3.21         −  0.66        +  0.24    {}^{+0.24}_{-0.66}    
+ 1.29         −  0.05        +  0.31    {}^{+0.31}_{-0.05}     
+ 
+ C105 
+ 53.6   ±  \pm   1.3 
+ 160.5   ±  \pm   31.9 
+ -74.3   ±  \pm   14.0 
+ 1808         −  238        +  580    {}^{+580}_{-238}    
+ 0.28         −  0.07        +  0.06    {}^{+0.06}_{-0.07}    
+ 6.32         −  1.1        +  3.14    {}^{+3.14}_{-1.1}    
+ 12.18         −  1.11        +  2.62    {}^{+2.62}_{-1.11}    
+ 4.19         −  0.98        +  1.67    {}^{+1.67}_{-0.98}     
+ 
+ DY Cen 
+ 3.1   ±  \pm   16.8 
+ 210.5   ±  \pm   34.8 
+ 37.1   ±  \pm   3.3 
+ 1695         −  252        +  492    {}^{+492}_{-252}    
+ 0.04         −  0.01        +  0.11    {}^{+0.11}_{-0.01}    
+ 9.01         −  2.53        +  0.69    {}^{+0.69}_{-2.53}    
+ 8.35         −  0.61        +  2.8    {}^{+2.8}_{-0.61}    
+ 1.75         −  0.2        +  0.63    {}^{+0.63}_{-0.2}     
+ 
+ FH Sct 
+ -57.1   ±  \pm   24.6 
+ 212.4   ±  \pm   29.4 
+ -93.1   ±  \pm   13.7 
+ 704         −  17        +  90    {}^{+90}_{-17}    
+ 0.12         −  0.02        +  0.09    {}^{+0.09}_{-0.02}    
+ 2.7         −  0.07        +  0.47    {}^{+0.47}_{-0.07}    
+ 4.0         −  0.08        +  0.4    {}^{+0.4}_{-0.08}    
+ 0.84         −  0.06        +  0.22    {}^{+0.22}_{-0.06}     
+ 
+ GU Sgr 
+ 54.6   ±  \pm   5.0 
+ 195.8   ±  \pm   4.2 
+ -34.1   ±  \pm   5.1 
+ 881         −  105        +  68    {}^{+68}_{-105}    
+ 0.22         −  0.02        +  0.02    {}^{+0.02}_{-0.02}    
+ 3.21         −  0.38        +  0.2    {}^{+0.2}_{-0.38}    
+ 4.89         −  0.39        +  0.23    {}^{+0.23}_{-0.39}    
+ 0.45         −  0.03        +  0.04    {}^{+0.04}_{-0.03}     
+ 
+ HD 175893  ⋆   
+ -40.8   ±  \pm   3.0 
+ 198.5   ±  \pm   4.3 
+ -47.7   ±  \pm   3.1 
+ 884         −  73        +  64    {}^{+64}_{-73}    
+ 0.14         −  0.01        +  0.01    {}^{+0.01}_{-0.01}    
+ 3.56         −  0.17        +  0.18    {}^{+0.18}_{-0.17}    
+ 4.81         −  0.32        +  0.25    {}^{+0.25}_{-0.32}    
+ 1.23         −  0.07        +  0.06    {}^{+0.06}_{-0.07}     
+ 
+ MV Sgr 
+ -52.9   ±  \pm   28.2 
+ -48.6   ±  \pm   37.7 
+ 46.9   ±  \pm   4.2 
+ -95         −  13        +  123    {}^{+123}_{-13}    
+ 0.57         −  0.02        +  0.19    {}^{+0.19}_{-0.02}    
+ 0.73         −  0.31        +  0.02    {}^{+0.02}_{-0.31}    
+ 2.64         −  0.01        +  0.43    {}^{+0.43}_{-0.01}    
+ 1.03         −  0.05        +  0.31    {}^{+0.31}_{-0.05}     
+ 
+ RS Tel 
+ -0.8   ±  \pm   5.0 
+ 81.8   ±  \pm   17.4 
+ -0.9   ±  \pm   1.5 
+ 308         −  83        +  70    {}^{+70}_{-83}    
+ 0.51         −  0.01        +  0.06    {}^{+0.06}_{-0.01}    
+ 1.24         −  0.24        +  0.08    {}^{+0.08}_{-0.24}    
+ 3.62         −  0.09        +  0.38    {}^{+0.38}_{-0.09}    
+ 1.36         −  0.2        +  0.12    {}^{+0.12}_{-0.2}     
+ 
+ RT Nor 
+ 14.5   ±  \pm   5.0 
+ 183.1   ±  \pm   17.3 
+ -21.1   ±  \pm   3.7 
+ 852         −  38        +  54    {}^{+54}_{-38}    
+ 0.19         −  0.01        +  0.02    {}^{+0.02}_{-0.01}    
+ 3.15         −  0.14        +  0.2    {}^{+0.2}_{-0.14}    
+ 4.84         −  0.15        +  0.12    {}^{+0.12}_{-0.15}    
+ 0.66         −  0.05        +  0.07    {}^{+0.07}_{-0.05}     
+ 
+ RY Sgr 
+ 33.8   ±  \pm   4.8 
+ 263.1   ±  \pm   0.9 
+ -47.8   ±  \pm   3.1 
+ 1762         −  13        +  9    {}^{+9}_{-13}    
+ 0.19         −  0.01        +  0.01    {}^{+0.01}_{-0.01}    
+ 6.53         −  0.12        +  0.04    {}^{+0.04}_{-0.12}    
+ 9.68         −  0.04        +  0.06    {}^{+0.06}_{-0.04}    
+ 1.15         −  0.06        +  0.08    {}^{+0.08}_{-0.06}     
+ 
+ S Aps 
+ 19.2   ±  \pm   3.9 
+ 241.0   ±  \pm   11.1 
+ 53.2   ±  \pm   2.7 
+ 1496         −  37        +  31    {}^{+31}_{-37}    
+ 0.09         −  0.01        +  0.01    {}^{+0.01}_{-0.01}    
+ 6.17         −  0.05        +  0.04    {}^{+0.04}_{-0.05}    
+ 7.34         −  0.24        +  0.2    {}^{+0.2}_{-0.24}    
+ 1.38         −  0.06        +  0.1    {}^{+0.1}_{-0.06}     
+ 
+ SV Sge 
+ 33.4   ±  \pm   4.1 
+ 222.5   ±  \pm   3.0 
+ 26.9   ±  \pm   0.8 
+ 1541         −  33        +  34    {}^{+34}_{-33}    
+ 0.12         −  0.01        +  0.02    {}^{+0.02}_{-0.01}    
+ 5.89         −  0.2        +  0.21    {}^{+0.21}_{-0.2}    
+ 7.47         −  0.04        +  0.06    {}^{+0.06}_{-0.04}    
+ 0.41         −  0.01        +  0.01    {}^{+0.01}_{-0.01}     
+ 
+ U Aqr 
+ 129.7   ±  \pm   14.3 
+ 148.2   ±  \pm   3.9 
+ -142.6   ±  \pm   12.0 
+ 823         −  210        +  188    {}^{+188}_{-210}    
+ 0.62         −  0.09        +  0.10    {}^{+0.10}_{-0.09}    
+ 3.53         −  0.79        +  0.62    {}^{+0.62}_{-0.79}    
+ 14.52         −  1.1        +  1.88    {}^{+1.88}_{-1.1}    
+ 10.09         −  1.24        +  2.81    {}^{+2.81}_{-1.24}     
+ 
+ UV Cas 
+ 45.1   ±  \pm   0.2 
+ 216.4   ±  \pm   1.2 
+ 3.5   ±  \pm   0.2 
+ 2096         −  15        +  12    {}^{+12}_{-15}    
+ 0.16         −  0.01        +  0.01    {}^{+0.01}_{-0.01}    
+ 7.95         −  0.04        +  0.03    {}^{+0.03}_{-0.04}    
+ 10.95         −  0.18        +  0.09    {}^{+0.09}_{-0.18}    
+ 0.06         −  0.004        +  0.003    {}^{+0.003}_{-0.004}     
+ 
+ UW Cen 
+ 26.3   ±  \pm   6.1 
+ 223.3   ±  \pm   14.4 
+ -38.7   ±  \pm   3.9 
+ 1554         −  6        +  21    {}^{+21}_{-6}    
+ 0.076         −  0.003        +  0.005    {}^{+0.005}_{-0.003}    
+ 6.35         −  0.04        +  0.09    {}^{+0.09}_{-0.04}    
+ 7.39         −  0.04        +  0.17    {}^{+0.17}_{-0.04}    
+ 1.01         −  0.09        +  0.12    {}^{+0.12}_{-0.09}     
+ 
+ V2552 Oph 
+ -89.2   ±  \pm   5.0 
+ 168.8   ±  \pm   4.1 
+ -115.0   ±  \pm   6.4 
+ 694         −  46        +  47    {}^{+47}_{-46}    
+ 0.34         −  0.01        +  0.01    {}^{+0.01}_{-0.01}    
+ 2.44         −  0.06        +  0.15    {}^{+0.15}_{-0.06}    
+ 5.26         −  0.24        +  0.15    {}^{+0.15}_{-0.24}    
+ 1.54         −  0.05        +  0.1    {}^{+0.1}_{-0.05}     
+ 
+ V482 Cyg 
+ -11.0   ±  \pm   2.3 
+ 199.7   ±  \pm   2.2 
+ -19.4   ±  \pm   0.8 
+ 1547         −  7        +  10    {}^{+10}_{-7}    
+ 0.15         −  0.004        +  0.004    {}^{+0.004}_{-0.004}    
+ 5.76         −  0.05        +  0.05    {}^{+0.05}_{-0.05}    
+ 7.79         −  0.01        +  0.01    {}^{+0.01}_{-0.01}    
+ 0.31         −  0.01        +  0.01    {}^{+0.01}_{-0.01}     
+ 
+ V532 Oph 
+ -31.8   ±  \pm   6.2 
+ -3.3   ±  \pm   37.2 
+ 5.5   ±  \pm   0.7 
+ -24         −  7        +  84    {}^{+84}_{-7}    
+ 0.66         −  0.09        +  0.14    {}^{+0.14}_{-0.09}    
+ 0.42         −  0.16        +  0.04    {}^{+0.04}_{-0.16}    
+ 2.38         −  0.43        +  4.96    {}^{+4.96}_{-0.43}    
+ 0.57         −  0.05        +  2.06    {}^{+2.06}_{-0.05}     
+ 
+ VZ Sgr 
+ -268.9   ±  \pm   5.6 
+ 80.2   ±  \pm   31.6 
+ 96.4   ±  \pm   14.8 
+ 91         −  4        +  46    {}^{+46}_{-4}    
+ 0.87         −  0.03        +  0.003    {}^{+0.003}_{-0.03}    
+ 0.3         −  0.02        +  0.08    {}^{+0.08}_{-0.02}    
+ 4.13         −  0.27        +  0.7    {}^{+0.7}_{-0.27}    
+ 1.0         −  0.02        +  0.83    {}^{+0.83}_{-0.02}     
+ 
+ WISE J172447.52-290418.6 
+ 59.3   ±  \pm   9.5 
+ 109.1   ±  \pm   22.2 
+ -59.9   ±  \pm   8.4 
+ 9         −  5        +  148    {}^{+148}_{-5}    
+ 0.39         −  0.09        +  0.25    {}^{+0.25}_{-0.09}    
+ 0.6         −  0.3        +  0.28    {}^{+0.28}_{-0.3}    
+ 0.89         −  0.04        +  0.98    {}^{+0.98}_{-0.04}    
+ 0.61         −  0.07        +  0.13    {}^{+0.13}_{-0.07}     
+ 
+ WISE J172951.80-101715.9  ⋆   
+ -3.4   ±  \pm   11.8 
+ -29.6   ±  \pm   31.7 
+ -17.4   ±  \pm   0.8 
+ -88         −  5        +  54    {}^{+54}_{-5}    
+ 0.70         −  0.01        +  0.08    {}^{+0.08}_{-0.01}    
+ 0.62         −  0.22        +  0.01    {}^{+0.01}_{-0.22}    
+ 3.39         −  0.37        +  0.18    {}^{+0.18}_{-0.37}    
+ 1.42         −  0.03        +  0.23    {}^{+0.23}_{-0.03}     
+ 
+ WISE J174119.57-250621.2  ⋆   
+ -202.0   ±  \pm   21.3 
+ -103.5   ±  \pm   65.5 
+ 14.1   ±  \pm   0.8 
+ -152         −  12        +  272    {}^{+272}_{-12}    
+ 0.66         −  0.04        +  0.08    {}^{+0.08}_{-0.04}    
+ 0.29         −  0.02        +  0.32    {}^{+0.32}_{-0.02}    
+ 2.36         −  0.07        +  0.81    {}^{+0.81}_{-0.07}    
+ 0.38         −  0.03        +  0.37    {}^{+0.37}_{-0.03}     
+ 
+ WISE J174851.29-330617.0  ⋆   
+ 136.8   ±  \pm   13.2 
+ -92.7   ±  \pm   76.0 
+ 4.2   ±  \pm   1.8 
+ -145         −  14        +  181    {}^{+181}_{-14}    
+ 0.75         −  0.11        +  0.09    {}^{+0.09}_{-0.11}    
+ 0.57         −  0.19        +  0.11    {}^{+0.11}_{-0.19}    
+ 2.02         −  0.05        +  0.86    {}^{+0.86}_{-0.05}    
+ 0.29         −  0.02        +  0.29    {}^{+0.29}_{-0.02}     
+ 
+ WISE J175107.12-242357.3  ⋆   
+ 129.2   ±  \pm   5.1 
+ 135.5   ±  \pm   16.4 
+ 24.3   ±  \pm   4.0 
+ 438         −  206        +  171    {}^{+171}_{-206}    
+ 0.46         −  0.04        +  0.12    {}^{+0.12}_{-0.04}    
+ 1.3         −  0.56        +  0.43    {}^{+0.43}_{-0.56}    
+ 4.24         −  1.26        +  0.69    {}^{+0.69}_{-1.26}    
+ 0.19         −  0.01        +  0.02    {}^{+0.02}_{-0.01}     
+ 
+ WISE J175521.75-281131.2 
+ 69.9   ±  \pm   5.1 
+ 145.5   ±  \pm   22.0 
+ 117.9   ±  \pm   25.0 
+ 646         −  192        +  194    {}^{+194}_{-192}    
+ 0.36         −  0.04        +  0.05    {}^{+0.05}_{-0.04}    
+ 2.35         −  0.59        +  0.52    {}^{+0.52}_{-0.59}    
+ 5.09         −  0.94        +  0.6    {}^{+0.6}_{-0.94}    
+ 1.43         −  0.13        +  0.12    {}^{+0.12}_{-0.13}     
+ 
+ WISE J175749.76-075314.9 
+ -21.2   ±  \pm   22.6 
+ 80.8   ±  \pm   17.1 
+ 52.7   ±  \pm   5.3 
+ 226         −  5        +  55    {}^{+55}_{-5}    
+ 0.54         −  0.05        +  0.03    {}^{+0.03}_{-0.05}    
+ 0.89         −  0.02        +  0.17    {}^{+0.17}_{-0.02}    
+ 3.19         −  0.06        +  0.12    {}^{+0.12}_{-0.06}    
+ 1.27         −  0.07        +  0.15    {}^{+0.15}_{-0.07}     
+ 
+ WISE J184158.40-054819.2 
+ -53.1   ±  \pm   5.9 
+ 214.5   ±  \pm   23.5 
+ -62.8   ±  \pm   10.5 
+ 841         −  37        +  123    {}^{+123}_{-37}    
+ 0.17         −  0.05        +  0.02    {}^{+0.02}_{-0.05}    
+ 3.38         −  0.09        +  0.19    {}^{+0.19}_{-0.09}    
+ 4.82         −  0.55        +  0.52    {}^{+0.52}_{-0.55}    
+ 0.51         −  0.03        +  0.05    {}^{+0.05}_{-0.03}     
+ 
+ WISE J185525.52-025145.7 
+ -5.2   ±  \pm   40.6 
+ 175.4   ±  \pm   29.4 
+ 9.3   ±  \pm   1.0 
+ 689         −  34        +  366    {}^{+366}_{-34}    
+ 0.22         −  0.1        +  0.06    {}^{+0.06}_{-0.1}    
+ 2.37         −  0.14        +  1.47    {}^{+1.47}_{-0.14}    
+ 4.3         −  0.05        +  0.94    {}^{+0.94}_{-0.05}    
+ 0.36         −  0.06        +  0.07    {}^{+0.07}_{-0.06}     
+ 
+ XX Cam 
+ 27.0   ±  \pm   0.4 
+ 233.1   ±  \pm   0.4 
+ 3.0   ±  \pm   0.1 
+ 2184         −  3        +  3    {}^{+3}_{-3}    
+ 0.095         −  0.002        +  0.002    {}^{+0.002}_{-0.002}    
+ 8.82         −  0.01        +  0.01    {}^{+0.01}_{-0.01}    
+ 10.68         −  0.03        +  0.03    {}^{+0.03}_{-0.03}    
+ 0.07         −  0.001        +  0.002    {}^{+0.002}_{-0.001}     
+ 
+ Y Mus 
+ 11.6   ±  \pm   3.8 
+ 165.3   ±  \pm   9.0 
+ -45.6   ±  \pm   3.0 
+ 1120         −  13        +  16    {}^{+16}_{-13}    
+ 0.29         −  0.01        +  0.01    {}^{+0.01}_{-0.01}    
+ 3.73         −  0.07        +  0.07    {}^{+0.07}_{-0.07}    
+ 6.79         −  0.01        +  0.03    {}^{+0.03}_{-0.01}    
+ 0.66         −  0.04        +  0.07    {}^{+0.07}_{-0.04}     
+ 
+  Known Galactic dLHdC stars   
+ 
+ A182  ⋆   
+ -30.8   ±  \pm   1.2 
+ 153.1   ±  \pm   11.5 
+ 16.5   ±  \pm   1.2 
+ 666         −  71        +  70    {}^{+70}_{-71}    
+ 0.31         −  0.02        +  0.03    {}^{+0.03}_{-0.02}    
+ 2.35         −  0.24        +  0.21    {}^{+0.21}_{-0.24}    
+ 4.42         −  0.18        +  0.18    {}^{+0.18}_{-0.18}    
+ 0.75         −  0.06        +  0.07    {}^{+0.07}_{-0.06}     
+ 
+ A183  ⋆   
+ 8.6   ±  \pm   0.5 
+ 113.7   ±  \pm   5.6 
+ -122.5   ±  \pm   5.2 
+ 716         −  48        +  26    {}^{+26}_{-48}    
+ 0.41         −  0.01        +  0.01    {}^{+0.01}_{-0.01}    
+ 2.65         −  0.11        +  0.06    {}^{+0.06}_{-0.11}    
+ 6.3         −  0.07        +  0.03    {}^{+0.03}_{-0.07}    
+ 2.84         −  0.12        +  0.18    {}^{+0.18}_{-0.12}     
+ 
+ A223 
+ -53.2   ±  \pm   2.3 
+ 146.7   ±  \pm   14.5 
+ -51.5   ±  \pm   4.6 
+ 573         −  66        +  63    {}^{+63}_{-66}    
+ 0.33         −  0.01        +  0.002    {}^{+0.002}_{-0.01}    
+ 2.09         −  0.17        +  0.15    {}^{+0.15}_{-0.17}    
+ 4.14         −  0.31        +  0.24    {}^{+0.24}_{-0.31}    
+ 0.96         −  0.06        +  0.06    {}^{+0.06}_{-0.06}     
+ 
+ A226 
+ 85.7   ±  \pm   9.9 
+ 120.0   ±  \pm   8.1 
+ -40.0   ±  \pm   4.3 
+ 259         −  92        +  87    {}^{+87}_{-92}    
+ 0.42         −  0.11        +  0.2    {}^{+0.2}_{-0.11}    
+ 1.25         −  0.47        +  0.34    {}^{+0.34}_{-0.47}    
+ 3.04         −  0.01        +  0.2    {}^{+0.2}_{-0.01}    
+ 1.78         −  0.2        +  0.28    {}^{+0.28}_{-0.2}     
+ 
+ A249 
+ -57.3   ±  \pm   2.2 
+ 138.3   ±  \pm   11.7 
+ 14.0   ±  \pm   2.7 
+ 584         −  120        +  77    {}^{+77}_{-120}    
+ 0.36         −  0.03        +  0.06    {}^{+0.06}_{-0.03}    
+ 2.69         −  0.35        +  0.18    {}^{+0.18}_{-0.35}    
+ 5.54         −  0.03        +  0.12    {}^{+0.12}_{-0.03}    
+ 3.41         −  0.26        +  0.43    {}^{+0.43}_{-0.26}     
+ 
+ A770 
+ 5.0   ±  \pm   14.7 
+ 186.5   ±  \pm   20.7 
+ 51.2   ±  \pm   9.8 
+ 306         −  112        +  122    {}^{+122}_{-112}    
+ 0.13         −  0.01        +  0.27    {}^{+0.27}_{-0.01}    
+ 1.67         −  0.68        +  0.18    {}^{+0.18}_{-0.68}    
+ 1.96         −  0.03        +  0.63    {}^{+0.63}_{-0.03}    
+ 0.69         −  0.06        +  0.31    {}^{+0.31}_{-0.06}     
+ 
+ A811 
+ 67.9   ±  \pm   5.0 
+ 126.7   ±  \pm   7.3 
+ 14.1   ±  \pm   0.7 
+ 518         −  63        +  82    {}^{+82}_{-63}    
+ 0.45         −  0.03        +  0.04    {}^{+0.04}_{-0.03}    
+ 1.68         −  0.21        +  0.23    {}^{+0.23}_{-0.21}    
+ 4.46         −  0.21        +  0.25    {}^{+0.25}_{-0.21}    
+ 0.53         −  0.04        +  0.04    {}^{+0.04}_{-0.04}     
+ 
+ A814 
+ -46.6   ±  \pm   19.0 
+ 256.9   ±  \pm   39.9 
+ 32.1   ±  \pm   3.2 
+ 1477         −  123        +  399    {}^{+399}_{-123}    
+ 0.16         −  0.01        +  0.11    {}^{+0.11}_{-0.01}    
+ 6.42         −  0.91        +  0.43    {}^{+0.43}_{-0.91}    
+ 7.08         −  0.38        +  3.68    {}^{+3.68}_{-0.38}    
+ 0.8         −  0.13        +  0.47    {}^{+0.47}_{-0.13}     
+ 
+ A977 
+ 124.0   ±  \pm   5.0 
+ 190.0   ±  \pm   4.2 
+ -37.9   ±  \pm   4.2 
+ 760         −  124        +  114    {}^{+114}_{-124}    
+ 0.38         −  0.02        +  0.01    {}^{+0.01}_{-0.02}    
+ 2.23         −  0.26        +  0.37    {}^{+0.37}_{-0.26}    
+ 4.81         −  0.45        +  0.78    {}^{+0.78}_{-0.45}    
+ 0.46         −  0.03        +  0.02    {}^{+0.02}_{-0.03}     
+ 
+ A980 
+ -26.4   ±  \pm   24.2 
+ 263.2   ±  \pm   31.8 
+ -40.7   ±  \pm   9.7 
+ 1047         −  16        +  187    {}^{+187}_{-16}    
+ 0.22         −  0.01        +  0.06    {}^{+0.06}_{-0.01}    
+ 3.96         −  0.13        +  0.53    {}^{+0.53}_{-0.13}    
+ 6.17         −  0.08        +  1.55    {}^{+1.55}_{-0.08}    
+ 1.77         −  0.26        +  0.69    {}^{+0.69}_{-0.26}     
+ 
+ B42 
+ 9.2   ±  \pm   2.1 
+ 177.8   ±  \pm   9.6 
+ -57.0   ±  \pm   9.2 
+ 167         −  183        +  150    {}^{+150}_{-183}    
+ 0.21         −  0.12        +  0.34    {}^{+0.34}_{-0.12}    
+ 0.32         −  0.14        +  0.96    {}^{+0.96}_{-0.14}    
+ 1.73         −  0.04        +  0.3    {}^{+0.3}_{-0.04}    
+ 1.29         −  0.35        +  0.06    {}^{+0.06}_{-0.35}     
+ 
+ B563 
+ 139.5   ±  \pm   5.0 
+ 73.3   ±  \pm   15.8 
+ -36.3   ±  \pm   2.4 
+ 184         −  63        +  78    {}^{+78}_{-63}    
+ 0.69         −  0.04        +  0.05    {}^{+0.05}_{-0.04}    
+ 0.61         −  0.18        +  0.19    {}^{+0.19}_{-0.18}    
+ 3.4         −  0.58        +  0.43    {}^{+0.43}_{-0.58}    
+ 0.83         −  0.02        +  0.33    {}^{+0.33}_{-0.02}     
+ 
+ B564 
+ 19.5   ±  \pm   15.6 
+ 55.7   ±  \pm   23.0 
+ 127.0   ±  \pm   13.8 
+ 86         −  16        +  67    {}^{+67}_{-16}    
+ 0.58         −  0.05        +  0.07    {}^{+0.07}_{-0.05}    
+ 0.54         −  0.11        +  0.16    {}^{+0.16}_{-0.11}    
+ 1.92         −  0.02        +  0.55    {}^{+0.55}_{-0.02}    
+ 1.24         −  0.08        +  0.06    {}^{+0.06}_{-0.08}     
+ 
+ B565 
+ -33.2   ±  \pm   10.4 
+ 86.2   ±  \pm   23.1 
+ -29.3   ±  \pm   5.2 
+ 85         −  10        +  122    {}^{+122}_{-10}    
+ 0.45         −  0.05        +  0.05    {}^{+0.05}_{-0.05}    
+ 0.85         −  0.26        +  0.17    {}^{+0.17}_{-0.26}    
+ 1.73         −  0.34        +  0.65    {}^{+0.65}_{-0.34}    
+ 0.71         −  0.11        +  0.07    {}^{+0.07}_{-0.11}     
+ 
+ B566 
+ -14.2   ±  \pm   6.0 
+ 26.5   ±  \pm   30.5 
+ -34.4   ±  \pm   5.6 
+ 5         −  2        +  99    {}^{+99}_{-2}    
+ 0.74         −  0.1        +  0.07    {}^{+0.07}_{-0.1}    
+ 0.42         −  0.1        +  0.12    {}^{+0.12}_{-0.1}    
+ 1.52         −  0.03        +  0.95    {}^{+0.95}_{-0.03}    
+ 0.62         −  0.11        +  0.27    {}^{+0.27}_{-0.11}     
+ 
+ B567 
+ 112.8   ±  \pm   5.3 
+ 144.2   ±  \pm   9.0 
+ -38.2   ±  \pm   6.1 
+ 296         −  201        +  133    {}^{+133}_{-201}    
+ 0.3         −  0.03        +  0.22    {}^{+0.22}_{-0.03}    
+ 0.66         −  0.27        +  0.66    {}^{+0.66}_{-0.27}    
+ 1.91         −  0.02        +  0.66    {}^{+0.66}_{-0.02}    
+ 0.54         −  0.05        +  0.2    {}^{+0.2}_{-0.05}     
+ 
+ C17 
+ -127.8   ±  \pm   17.1 
+ 124.1   ±  \pm   46.8 
+ 157.6   ±  \pm   24.4 
+ 68         −  14        +  429    {}^{+429}_{-14}    
+ 0.32         −  0.004        +  0.15    {}^{+0.15}_{-0.004}    
+ 0.39         −  0.07        +  2.21    {}^{+2.21}_{-0.07}    
+ 2.32         −  0.19        +  3.81    {}^{+3.81}_{-0.19}    
+ 2.77         −  0.7        +  2.62    {}^{+2.62}_{-0.7}     
+ 
+ C20  ⋆   
+ 19.8   ±  \pm   20.5 
+ 147.7   ±  \pm   29.6 
+ -24.7   ±  \pm   7.3 
+ 1052         −  106        +  378    {}^{+378}_{-106}    
+ 0.36         −  0.1        +  0.03    {}^{+0.03}_{-0.1}    
+ 3.88         −  0.53        +  1.71    {}^{+1.71}_{-0.53}    
+ 8.11         −  0.56        +  1.18    {}^{+1.18}_{-0.56}    
+ 3.09         −  0.34        +  0.57    {}^{+0.57}_{-0.34}     
+ 
+ C27 
+ -17.8   ±  \pm   30.5 
+ 128.9   ±  \pm   31.9 
+ -94.3   ±  \pm   13.5 
+ 118         −  36        +  358    {}^{+358}_{-36}    
+ 0.26         −  0.12        +  0.17    {}^{+0.17}_{-0.12}    
+ 0.82         −  0.28        +  1.63    {}^{+1.63}_{-0.28}    
+ 1.8         −  0.08        +  1.47    {}^{+1.47}_{-0.08}    
+ 1.44         −  0.14        +  0.59    {}^{+0.59}_{-0.14}     
+ 
+ C38 
+ -32.4   ±  \pm   24.0 
+ 128.9   ±  \pm   19.0 
+ 11.7   ±  \pm   2.1 
+ 59         −  4        +  84    {}^{+84}_{-4}    
+ 0.48         −  0.12        +  0.16    {}^{+0.16}_{-0.12}    
+ 0.57         −  0.18        +  0.17    {}^{+0.17}_{-0.18}    
+ 1.07         −  0.05        +  0.76    {}^{+0.76}_{-0.05}    
+ 0.69         −  0.12        +  0.2    {}^{+0.2}_{-0.12}     
+ 
+ C526 
+ -59.1   ±  \pm   14.2 
+ 196.3   ±  \pm   30.6 
+ -22.9   ±  \pm   4.4 
+ 1327         −  71        +  256    {}^{+256}_{-71}    
+ 0.24         −  0.01        +  0.01    {}^{+0.01}_{-0.01}    
+ 4.63         −  0.27        +  0.89    {}^{+0.89}_{-0.27}    
+ 7.76         −  0.54        +  1.19    {}^{+1.19}_{-0.54}    
+ 0.69         −  0.08        +  0.21    {}^{+0.21}_{-0.08}     
+ 
+ C528 
+ 17.7   ±  \pm   15.3 
+ 114.0   ±  \pm   17.9 
+ -42.0   ±  \pm   5.0 
+ 135         −  2        +  92    {}^{+92}_{-2}    
+ 0.34         −  0.04        +  0.09    {}^{+0.09}_{-0.04}    
+ 1.07         −  0.26        +  0.13    {}^{+0.13}_{-0.26}    
+ 1.85         −  0.19        +  0.43    {}^{+0.43}_{-0.19}    
+ 0.76         −  0.09        +  0.07    {}^{+0.07}_{-0.09}     
+ 
+ C539 
+ 8.2   ±  \pm   29.3 
+ -92.6   ±  \pm   11.7 
+ 80.0   ±  \pm   9.4 
+ -263         −  9        +  71    {}^{+71}_{-9}    
+ 0.47         −  0.01        +  0.14    {}^{+0.14}_{-0.01}    
+ 1.15         −  0.3        +  0.03    {}^{+0.03}_{-0.3}    
+ 3.07         −  0.03        +  0.72    {}^{+0.72}_{-0.03}    
+ 1.24         −  0.28        +  0.29    {}^{+0.29}_{-0.28}     
+ 
+ C542 
+ 32.6   ±  \pm   27.2 
+ 185.5   ±  \pm   34.0 
+ -43.7   ±  \pm   8.7 
+ 1211         −  132        +  447    {}^{+447}_{-132}    
+ 0.23         −  0.08        +  0.03    {}^{+0.03}_{-0.08}    
+ 4.43         −  0.63        +  2.02    {}^{+2.02}_{-0.63}    
+ 6.96         −  0.54        +  1.66    {}^{+1.66}_{-0.54}    
+ 1.03         −  0.2        +  0.51    {}^{+0.51}_{-0.2}     
+ 
+ HD 137613 
+ -83.6   ±  \pm   1.8 
+ 184.3   ±  \pm   1.4 
+ 8.6   ±  \pm   1.4 
+ 1319         −  19        +  19    {}^{+19}_{-19}    
+ 0.33         −  0.01        +  0.01    {}^{+0.01}_{-0.01}    
+ 4.21         −  0.07        +  0.08    {}^{+0.08}_{-0.07}    
+ 8.29         −  0.06        +  0.07    {}^{+0.07}_{-0.06}    
+ 0.66         −  0.01        +  0.02    {}^{+0.02}_{-0.01}     
+ 
+ HD 148839  ⋆   
+ -4.0   ±  \pm   1.8 
+ 210.5   ±  \pm   1.7 
+ 29.3   ±  \pm   0.7 
+ 1459         −  18        +  19    {}^{+19}_{-18}    
+ 0.09         −  0.01        +  0.01    {}^{+0.01}_{-0.01}    
+ 5.74         −  0.11        +  0.11    {}^{+0.11}_{-0.11}    
+ 6.97         −  0.03        +  0.03    {}^{+0.03}_{-0.03}    
+ 0.57         −  0.01        +  0.01    {}^{+0.01}_{-0.01}     
+ 
+ HD 173409 
+ 56.9   ±  \pm   2.0 
+ 221.5   ±  \pm   0.6 
+ -9.5   ±  \pm   1.1 
+ 1375         −  20        +  19    {}^{+19}_{-20}    
+ 0.18         −  0.01        +  0.01    {}^{+0.01}_{-0.01}    
+ 4.99         −  0.09        +  0.06    {}^{+0.06}_{-0.09}    
+ 7.17         −  0.09        +  0.09    {}^{+0.09}_{-0.09}    
+ 0.49         −  0.02        +  0.02    {}^{+0.02}_{-0.02}     
+ 
+ HD 182040 
+ 46.2   ±  \pm   1.8 
+ 244.7   ±  \pm   0.9 
+ -6.8   ±  \pm   0.6 
+ 1820         −  7        +  8    {}^{+8}_{-7}    
+ 0.16         −  0.003        +  0.004    {}^{+0.004}_{-0.003}    
+ 6.78         −  0.05        +  0.05    {}^{+0.05}_{-0.05}    
+ 9.38         −  0.02        +  0.02    {}^{+0.02}_{-0.02}    
+ 0.21         −  0.01        +  0.01    {}^{+0.01}_{-0.01}     
+ 
+ M38 
+ 47.3   ±  \pm   2.3 
+ 205.1   ±  \pm   27.8 
+ -20.4   ±  \pm   3.0 
+ 1155         −  8        +  78    {}^{+78}_{-8}    
+ 0.19         −  0.02        +  0.003    {}^{+0.003}_{-0.02}    
+ 4.1         −  0.03        +  0.31    {}^{+0.31}_{-0.03}    
+ 6.09         −  0.02        +  0.22    {}^{+0.22}_{-0.02}    
+ 0.41         −  0.04        +  0.07    {}^{+0.07}_{-0.04}     
+ 
+ P12 
+ -58.1   ±  \pm   17.7 
+ 154.7   ±  \pm   19.5 
+ -99.6   ±  \pm   17.8 
+ 364         −  8        +  152    {}^{+152}_{-8}    
+ 0.24         −  0.06        +  0.14    {}^{+0.14}_{-0.06}    
+ 1.46         −  0.07        +  0.6    {}^{+0.6}_{-0.07}    
+ 3.27         −  0.02        +  0.33    {}^{+0.33}_{-0.02}    
+ 0.74         −  0.07        +  0.32    {}^{+0.32}_{-0.07}     
+ 
+   ⋆   Other names used in   Philip Monai et al. (2023)  :  
+ 
+ A182 = C* 2277, A183 = SOPS IV e-67, ASAS-RCB-10 = ASAS J171710-2043.3, C20 = C* 2891,  
+ 
+ HD 175893 = V4152 Sgr, HD 148839 = LV TrA, WISE J172951.80-101715.9 = AC Ser,  
+ 
+ WISE J174119.57-250621.2 = UCAC4 325-115052, WISE J174851.29-330617.0 = 2MASS J17485129-3306172,  
+ 
+ WISE J175107.12-242357.3 = 2MASS J17510712-2423573.  
+ 
+ 
+ 
+ 
+  Table 4:  Velocities in cylindrical Galactocentric coordinates and dynamical orbital parameter values of DYPer type and EHe stars
+ 
+ 
+ 
+ 
+ Name 
+ V  r   
+ V  φ   
+ V  z   
+ L  z   
+ e 
+ R  peri   
+     R   a  ​  p  ​  o    R_{apo}    
+ Z  max    
+ 
+  
+ km s  -1   
+ km s  -1   
+ km s  -1   
+ kpc km s  -1   
+  
+ kpc 
+ kpc 
+ kpc  
+ 
+  Known Galactic DYPer type stars   
+ 
+ ASAS-DYPer-1 
+ 15.6   ±  \pm   5.8 
+ 241.6   ±  \pm   19.2 
+ 0.8   ±  \pm   1.2 
+ 1976         −  159        +  163    {}^{+163}_{-159}    
+ 0.06         −  0.01        +  0.08    {}^{+0.08}_{-0.01}    
+ 8.13         −  0.76        +  0.04    {}^{+0.04}_{-0.76}    
+ 8.46         −  0.08        +  1.9    {}^{+1.9}_{-0.08}    
+ 0.08         −  0.01        +  0.01    {}^{+0.01}_{-0.01}     
+ 
+ ASAS-DYPer-2 
+ 5.9   ±  \pm   3.8 
+ 237.0   ±  \pm   5.4 
+ 7.0   ±  \pm   0.3 
+ 1681         −  7        +  10    {}^{+10}_{-7}    
+ 0.029         −  0.002        +  0.003    {}^{+0.003}_{-0.002}    
+ 7.06         −  0.02        +  0.02    {}^{+0.02}_{-0.02}    
+ 7.48         −  0.04        +  0.06    {}^{+0.06}_{-0.04}    
+ 0.34         −  0.01        +  0.02    {}^{+0.02}_{-0.01}     
+ 
+ DY Per 
+ -11.7   ±  \pm   3.3 
+ 206.1   ±  \pm   3.8 
+ 11.9   ±  \pm   0.4 
+ 1902         −  24        +  33    {}^{+33}_{-24}    
+ 0.12         −  0.02        +  0.01    {}^{+0.01}_{-0.02}    
+ 7.37         −  0.19        +  0.3    {}^{+0.3}_{-0.19}    
+ 9.34         −  0.04        +  0.04    {}^{+0.04}_{-0.04}    
+ 0.21         −  0.01        +  0.01    {}^{+0.01}_{-0.01}     
+ 
+  Known Galactic EHe stars   
+ 
+ BX Cir 
+ 31.8   ±  \pm   5.4 
+ 266.9   ±  \pm   7.0 
+ 82.8   ±  \pm   4.3 
+ 1761         −  41        +  36    {}^{+36}_{-41}    
+ 0.22         −  0.02        +  0.03    {}^{+0.03}_{-0.02}    
+ 6.48         −  0.05        +  0.03    {}^{+0.03}_{-0.05}    
+ 10.08         −  0.41        +  0.51    {}^{+0.51}_{-0.41}    
+ 1.91         −  0.12        +  0.12    {}^{+0.12}_{-0.12}     
+ 
+ DN Leo  ⋆   
+ 88.7   ±  \pm   7.8 
+ 119.8   ±  \pm   9.8 
+ 73.1   ±  \pm   9.4 
+ 1060         −  45        +  39    {}^{+39}_{-45}    
+ 0.53         −  0.03        +  0.04    {}^{+0.04}_{-0.03}    
+ 3.19         −  0.26        +  0.18    {}^{+0.18}_{-0.26}    
+ 10.48         −  0.2        +  0.27    {}^{+0.27}_{-0.2}    
+ 3.01         −  0.13        +  0.26    {}^{+0.26}_{-0.13}     
+ 
+ FQ Aqr 
+ -6.1   ±  \pm   2.0 
+ 189.9   ±  \pm   10.5 
+ -58.0   ±  \pm   4.6 
+ 1193         −  23        +  47    {}^{+47}_{-23}    
+ 0.12         −  0.01        +  0.01    {}^{+0.01}_{-0.01}    
+ 5.26         −  0.1        +  0.13    {}^{+0.13}_{-0.1}    
+ 6.71         −  0.01        +  0.04    {}^{+0.04}_{-0.01}    
+ 2.36         −  0.2        +  0.25    {}^{+0.25}_{-0.2}     
+ 
+ LSE 78  ⋆   
+ 4.0   ±  \pm   6.0 
+ 220.5   ±  \pm   13.7 
+ 86.2   ±  \pm   13.9 
+ 876         −  228        +  140    {}^{+140}_{-228}    
+ 0.06         −  0.02        +  0.13    {}^{+0.13}_{-0.02}    
+ 4.09         −  1.11        +  0.25    {}^{+0.25}_{-1.11}    
+ 3.90         −  0.1        +  0.65    {}^{+0.65}_{-0.1}    
+ 1.17         −  0.06        +  0.21    {}^{+0.21}_{-0.06}     
+ 
+ LS IV +06 2 
+ -10.4   ±  \pm   4.8 
+ 176.8   ±  \pm   4.5 
+ -7.4   ±  \pm   1.3 
+ 1212         −  37        +  47    {}^{+47}_{-37}    
+ 0.26         −  0.02        +  0.02    {}^{+0.02}_{-0.02}    
+ 4.06         −  0.17        +  0.22    {}^{+0.22}_{-0.17}    
+ 6.98         −  0.08        +  0.05    {}^{+0.05}_{-0.08}    
+ 0.38         −  0.02        +  0.02    {}^{+0.02}_{-0.02}     
+ 
+ LSS 99 
+ 7.8   ±  \pm   2.7 
+ 170.0   ±  \pm   4.4 
+ -5.5   ±  \pm   0.6 
+ 2216         −  68        +  51    {}^{+51}_{-68}    
+ 0.25         −  0.01        +  0.01    {}^{+0.01}_{-0.01}    
+ 7.79         −  0.32        +  0.22    {}^{+0.22}_{-0.32}    
+ 12.85         −  0.29        +  0.36    {}^{+0.36}_{-0.29}    
+ 0.42         −  0.03        +  0.03    {}^{+0.03}_{-0.03}     
+ 
+ LSS 4357 
+ 186.1   ±  \pm   5.1 
+ 143.2   ±  \pm   2.3 
+ 117.9   ±  \pm   15.8 
+ 251         −  199        +  181    {}^{+181}_{-199}    
+ 0.52         −  0.06        +  0.21    {}^{+0.21}_{-0.06}    
+ 0.91         −  0.46        +  0.5    {}^{+0.5}_{-0.46}    
+ 3.81         −  0.21        +  0.47    {}^{+0.47}_{-0.21}    
+ 1.07         −  0.03        +  0.48    {}^{+0.48}_{-0.03}     
+ 
+ NO Ser 
+ 34.7   ±  \pm   1.7 
+ 218.4   ±  \pm   1.0 
+ -10.7   ±  \pm   0.8 
+ 1277         −  24        +  35    {}^{+35}_{-24}    
+ 0.12         −  0.01        +  0.01    {}^{+0.01}_{-0.01}    
+ 4.90         −  0.12        +  0.15    {}^{+0.15}_{-0.12}    
+ 6.35         −  0.1        +  0.05    {}^{+0.05}_{-0.1}    
+ 0.54         −  0.03        +  0.02    {}^{+0.02}_{-0.03}     
+ 
+ PV Tel 
+ 145.1   ±  \pm   5.4 
+ 227.1   ±  \pm   14.2 
+ 34.5   ±  \pm   3.4 
+ 1138         −  78        +  87    {}^{+87}_{-78}    
+ 0.42         −  0.01        +  0.01    {}^{+0.01}_{-0.01}    
+ 3.63         −  0.17        +  0.19    {}^{+0.19}_{-0.17}    
+ 9.03         −  0.63        +  0.56    {}^{+0.56}_{-0.63}    
+ 2.32         −  0.12        +  0.13    {}^{+0.13}_{-0.12}     
+ 
+ V354 Nor  ⋆   
+ 75.8   ±  \pm   33.5 
+ 107.3   ±  \pm   34.3 
+ -42.9   ±  \pm   6.8 
+ 497         −  156        +  155    {}^{+155}_{-156}    
+ 0.47         −  0.11        +  0.16    {}^{+0.16}_{-0.11}    
+ 1.66         −  0.58        +  0.56    {}^{+0.56}_{-0.58}    
+ 4.51         −  0.03        +  0.26    {}^{+0.26}_{-0.03}    
+ 0.94         −  0.16        +  0.16    {}^{+0.16}_{-0.16}     
+ 
+ V821 Cen  ⋆   
+ 33.9   ±  \pm   4.3 
+ 265.7   ±  \pm   3.4 
+ 5.7   ±  \pm   1.5 
+ 1899         −  34        +  38    {}^{+38}_{-34}    
+ 0.20         −  0.02        +  0.02    {}^{+0.02}_{-0.02}    
+ 6.95         −  0.05        +  0.05    {}^{+0.05}_{-0.05}    
+ 10.15         −  0.39        +  0.48    {}^{+0.48}_{-0.39}    
+ 0.53         −  0.03        +  0.03    {}^{+0.03}_{-0.03}     
+ 
+ V1920 Cyg 
+ -6.3   ±  \pm   6.3 
+ 152.4   ±  \pm   6.7 
+ -67.4   ±  \pm   4.6 
+ 1196         −  46        +  44    {}^{+44}_{-46}    
+ 0.32         −  0.03        +  0.03    {}^{+0.03}_{-0.03}    
+ 4.08         −  0.27        +  0.21    {}^{+0.21}_{-0.27}    
+ 7.81         −  0.04        +  0.08    {}^{+0.08}_{-0.04}    
+ 1.66         −  0.19        +  0.13    {}^{+0.13}_{-0.19}     
+ 
+ V2076 Oph 
+ -71.1   ±  \pm   4.9 
+ 250.4   ±  \pm   0.8 
+ 72.1   ±  \pm   2.9 
+ 1619         −  28        +  26    {}^{+26}_{-28}    
+ 0.25         −  0.02        +  0.02    {}^{+0.02}_{-0.02}    
+ 5.71         −  0.08        +  0.08    {}^{+0.08}_{-0.08}    
+ 9.57         −  0.31        +  0.24    {}^{+0.24}_{-0.31}    
+ 1.49         −  0.06        +  0.08    {}^{+0.08}_{-0.06}     
+ 
+ V2205 Oph 
+ 188.8   ±  \pm   13.0 
+ 219.7   ±  \pm   13.2 
+ 89.5   ±  \pm   29.6 
+ 521         −  532        +  208    {}^{+208}_{-532}    
+ 0.71         −  0.12        +  0.01    {}^{+0.01}_{-0.12}    
+ 1.92         −  0.04        +  0.75    {}^{+0.75}_{-0.04}    
+ 9.12         −  0.32        +  3.67    {}^{+3.67}_{-0.32}    
+ 7.18         −  1.73        +  5.18    {}^{+5.18}_{-1.73}     
+ 
+ V2244 Oph 
+ -42.4   ±  \pm   4.9 
+ 121.4   ±  \pm   15.2 
+ -88.3   ±  \pm   7.8 
+ 479         −  28        +  61    {}^{+61}_{-28}    
+ 0.39         −  0.01        +  0.05    {}^{+0.05}_{-0.01}    
+ 2.06         −  0.28        +  0.05    {}^{+0.05}_{-0.28}    
+ 4.68         −  0.2        +  0.07    {}^{+0.07}_{-0.2}    
+ 1.71         −  0.15        +  0.12    {}^{+0.12}_{-0.15}     
+ 
+ V4732 Sgr  ⋆   
+ 51.5   ±  \pm   0.6 
+ 233.6   ±  \pm   1.0 
+ 8.6   ±  \pm   0.5 
+ 1123         −  96        +  62    {}^{+62}_{-96}    
+ 0.16         −  0.03        +  0.03    {}^{+0.03}_{-0.03}    
+ 4.00         −  0.33        +  0.37    {}^{+0.37}_{-0.33}    
+ 5.57         −  0.15        +  0.16    {}^{+0.16}_{-0.15}    
+ 0.67         −  0.07        +  0.07    {}^{+0.07}_{-0.07}     
+ 
+  Other Galactic EHe stars studied by   Philip Monai et al. (2023)     
+ 
+ BD   +  +   37 442 
+ -103.9    ±  \pm    16.1 
+ 206.7    ±  \pm    17.0 
+ 0.3    ±  \pm    10.1 
+ 1851         −  136        +  131    {}^{+131}_{-136}    
+ 0.34         −  0.06        +  0.07    {}^{+0.07}_{-0.06}    
+ 5.81         −  0.7        +  0.79    {}^{+0.79}_{-0.7}    
+ 12.02         −  0.27        +  0.41    {}^{+0.41}_{-0.27}    
+ 0.47         −  0.04        +  0.11    {}^{+0.11}_{-0.04}     
+ 
+ BD   +  +   37 1977 
+ -133.3    ±  \pm    10.0 
+ 167.8    ±  \pm    9.3 
+ 1.3    ±  \pm    9.2 
+ 1574         −  76        +  39    {}^{+39}_{-76}    
+ 0.48         −  0.03        +  0.04    {}^{+0.04}_{-0.03}    
+ 4.54         −  0.31        +  0.17    {}^{+0.17}_{-0.31}    
+ 12.53         −  0.3        +  0.63    {}^{+0.63}_{-0.3}    
+ 1.52         −  0.14        +  0.34    {}^{+0.34}_{-0.14}     
+ 
+ PG 1415   +  +   492 
+ -47.0    ±  \pm    5.4 
+ 236.7    ±  \pm    4.5 
+ 78.3    ±  \pm    2.1 
+ 1973         −  14        +  13    {}^{+13}_{-14}    
+ 0.18         −  0.003        +  0.004    {}^{+0.004}_{-0.003}    
+ 8.46         −  0.04        +  0.07    {}^{+0.07}_{-0.04}    
+ 12.20         −  0.15        +  0.16    {}^{+0.16}_{-0.15}    
+ 4.84         −  0.33        +  0.35    {}^{+0.35}_{-0.33}     
+ 
+ V652 Her 
+ 35.5    ±  \pm    1.9 
+ 243.1    ±  \pm    0.3 
+ 41.4    ±  \pm    2.5 
+ 1728         −  20        +  25    {}^{+25}_{-20}    
+ 0.15         −  0.01        +  0.01    {}^{+0.01}_{-0.01}    
+ 6.67         −  0.12        +  0.15    {}^{+0.15}_{-0.12}    
+ 9.08         −  0.04        +  0.04    {}^{+0.04}_{-0.04}    
+ 1.4         −  0.13        +  0.07    {}^{+0.07}_{-0.13}     
+ 
+ LSS 5121 
+ 116.3    ±  \pm    5.9 
+ 191.4    ±  \pm    1.2 
+ 61.7    ±  \pm    4.4 
+ 714         −  98        +  76    {}^{+76}_{-98}    
+ 0.35         −  0.04        +  0.04    {}^{+0.04}_{-0.04}    
+ 2.48         −  0.34        +  0.23    {}^{+0.23}_{-0.34}    
+ 4.98         −  0.24        +  0.21    {}^{+0.21}_{-0.24}    
+ 1.01         −  0.06        +  0.09    {}^{+0.09}_{-0.06}     
+ 
+ GALEX J184559.8-413827 
+ -5.4    ±  \pm    5.8 
+ 259.5    ±  \pm    1.7 
+ 19.1    ±  \pm    2.4 
+ 840         −  392        +  174    {}^{+174}_{-392}    
+ 0.19         −  0.02        +  0.23    {}^{+0.23}_{-0.02}    
+ 3.40         −  1.29        +  0.53    {}^{+0.53}_{-1.29}    
+ 5.08         −  0.06        +  0.44    {}^{+0.44}_{-0.06}    
+ 2.0         −  0.32        +  1.26    {}^{+1.26}_{-0.32}     
+ 
+ GALEX J191049.5-441713 
+ -18.5    ±  \pm    2.8 
+ 219.7    ±  \pm    3.1 
+ 17.7    ±  \pm    1.8 
+ 1521         −  63        +  27    {}^{+27}_{-63}    
+ 0.08         −  0.01        +  0.01    {}^{+0.01}_{-0.01}    
+ 6.08         −  0.31        +  0.14    {}^{+0.14}_{-0.31}    
+ 7.13         −  0.19        +  0.09    {}^{+0.09}_{-0.19}    
+ 0.58         −  0.03        +  0.07    {}^{+0.07}_{-0.03}     
+ 
+ EC 19529-4430 
+ -30.4    ±  \pm    8.9 
+ -90.7    ±  \pm    53.5 
+ 92.9    ±  \pm    14.4 
+ -514         −  13        +  288    {}^{+288}_{-13}    
+ 0.31         −  0.01        +  0.32    {}^{+0.32}_{-0.01}    
+ 0.45         −  0.1        +  1.45    {}^{+1.45}_{-0.1}    
+ 5.04         −  0.04        +  0.49    {}^{+0.49}_{-0.04}    
+ 3.06         −  0.42        +  0.57    {}^{+0.57}_{-0.42}     
+ 
+ EC 20236-5703 
+ 129.0    ±  \pm    8.2 
+ 60.9    ±  \pm    42.1 
+ 34.8    ±  \pm    3.2 
+ 397         −  183        +  125    {}^{+125}_{-183}    
+ 0.68         −  0.07        +  0.1    {}^{+0.1}_{-0.07}    
+ 0.91         −  0.33        +  0.45    {}^{+0.45}_{-0.33}    
+ 6.74         −  0.06        +  0.13    {}^{+0.13}_{-0.06}    
+ 3.5         −  0.47        +  1.19    {}^{+1.19}_{-0.47}     
+ 
+ BPS CS 22940-0009 
+ 1.4    ±  \pm    3.4 
+ 135.0    ±  \pm    7.8 
+ -22.3    ±  \pm    1.4 
+ 896         −  61        +  60    {}^{+60}_{-61}    
+ 0.40         −  0.03        +  0.03    {}^{+0.03}_{-0.03}    
+ 2.75         −  0.18        +  0.24    {}^{+0.24}_{-0.18}    
+ 6.75         −  0.09        +  0.08    {}^{+0.08}_{-0.09}    
+ 1.31         −  0.08        +  0.09    {}^{+0.09}_{-0.08}     
+ 
+ 
+ 
+   ⋆   Other names used in   Philip Monai et al. (2023)  : V4732 Sgr = LS IV-14 109, V821 Cen = HD 124448,  
+ 
+ V354 Nor = CoD-48 10153, DN Leo = BD+10 2179, LSE 78 = CoD-46 11775.  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+   
+    Experimental support, please
+     view the build logs 
+    for errors. Generated by
+     
+       
+        L
+         A 
+        T
+         E 
+       
+       xml 
+       
+     .
+   
+   
+     Instructions for reporting errors 
+     We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+      support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+      methods listed below: 
+     
+       Click the "Report Issue"  ( 
+             
+           )  button, located in the page header. 
+     
+      Tip:  You can select the relevant text first, to include it in your report. 
+     Our team has already identified  the following issues . We appreciate your time reviewing and reporting rendering errors we
+      may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+      should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+      all. 
+     Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a  list of packages that need conversion , and welcome  developer contributions . 
+   
+  
+   
+     
+       
+        We gratefully acknowledge support from our   major funders  ,
+          member institutions   ,    ,
+        and all contributors.
+       
+       
+         About   &middot; 
+         Help   &middot; 
+         Contact   &middot; 
+         Subscribe   &middot; 
+         Copyright   &middot; 
+         Privacy   &middot; 
+         Accessibility   &middot; 
+         Operational Status  (opens in new tab)  
+       
+     
+   
+  
+   
+      
+       
+     
+   
+  
+ 

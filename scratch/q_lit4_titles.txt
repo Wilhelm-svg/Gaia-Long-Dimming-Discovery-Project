@@ -1,0 +1,36 @@
+﻿
+# 2 hits: ti:"large-amplitude variables" AND abs:Gaia
+2009.07746v3 2020-09-16 N. Mowlavi +13 | Large-amplitude variables in Gaia Data Release 2. Multi-band variability characterization
+1309.0741v1 2013-09-03 R. Szabó +30 | The Kepler-SEP Mission: Harvesting the South Ecliptic Pole large-amplitude variables with Kepler
+
+# 1 hits: ti:"Gaia Data Release 3" AND ti:"young stellar"
+2206.05796v2 2022-06-12 Gábor Marton +16 | Gaia Data Release 3 Validating the classification of variable Young Stellar Object candidates
+
+# 15 hits: au:Tzanidakis
+2605.00898v2 2026-04-28 Athanasios Koukosias +3 | A Deep Learning Model for Battery State Prediction towards Intelligent Energy Management
+2603.10952v1 2026-03-11 Anastasios Tzanidakis +1 | Gaia-GIC-1: An Evolving Catastrophic Planetesimal Collision Candidate
+2508.05862v1 2025-08-07 James R. A. Davenport +16 | Automated Spectroscopic Wavelength Calibration using Dynamic Time Warping
+2508.03964v1 2025-08-05 Anastasios Tzanidakis +10 | A Systematic Search for Main-Sequence Dipper Stars Using the Zwicky Transient Facility
+2507.03822v1 2025-07-04 Yashvi Sharma +27 | Twin peaks: SN 2021uvy and SN 2022hgk in the landscape of double-peaked stripped envelope supernovae
+2502.19493v2 2025-02-26 Kaustav K. Das +53 | Low-Luminosity Type IIP Supernovae from the Zwicky Transient Facility Census of the Local Universe. I: Luminosity Function, Volumetric Rate
+2409.04346v2 2024-09-06 Mickael Rigault +55 | ZTF SN Ia DR2: Overview
+2408.14586v3 2024-08-26 Gokul P. Srinivasaragavan +37 | Optical and Radio Analysis of Systematically Classified Broad-lined Type Ic Supernovae from the Zwicky Transient Facility
+2306.12409v1 2023-06-21 Anastasios Tzanidakis +3 | Discovery of Gaia17bpp, a Giant Star with the Deepest and Longest Known Dimming Event
+2306.04698v3 2023-06-07 Kaustav K. Das +36 | Probing pre-supernova mass loss in double-peaked Type Ibc supernovae from the Zwicky Transient Facility
+2306.01109v2 2023-06-01 Tawny Sit +27 | Long-rising Type II Supernovae in the Zwicky Transient Facility Census of the Local Universe
+2302.09226v2 2023-02-18 Shreya Anand +43 | Collapsars as Sites of r-process Nucleosynthesis: Systematic Near-Infrared Follow-up of Type Ic-BL Supernovae
+2211.05141v1 2022-11-09 Viraj R. Karambelkar +29 | Volumetric rates of Luminous Red Novae and Intermediate Luminosity Red Transients with the Zwicky Transient Facility
+2210.09536v1 2022-10-18 Alessandra Corsi +25 | A search for relativistic ejecta in a sample of ZTF broad-lined Type Ic supernovae
+2210.05729v2 2022-10-11 Kaustav K. Das +25 | Probing the low-mass end of core-collapse supernovae using a sample of strongly-stripped Calcium-rich Type IIb Supernovae from the Zwicky Transient Facility
+
+# 0 hits: ti:"Can Gaia help us find dippers"
+
+# 1 hits: abs:Gaia AND abs:"R Coronae Borealis" AND abs:"Gaia DR3" AND abs:candidates
+2610.37404v1 2026-10-27 Patrick Tisserand +11 | The dearth of dustless HdC stars in the Magellanic Clouds: A metallicity-driven white dwarf merger mass effect
+
+# 0 hits: abs:"Gaia" AND abs:"eclipsing disc" OR abs:"disk-eclipsing"
+
+# 1 hits: abs:"Gaia21bcv"
+2312.16367v1 2023-12-27 Klaus W. Hodapp +6 | An Episode of Occultation Events in Gaia21bcv
+
+# 0 hits: abs:"long-period eclipsing" AND abs:"disk" AND abs:Gaia

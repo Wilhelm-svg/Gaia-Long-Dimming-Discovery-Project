@@ -1,0 +1,16 @@
+-- service: https://gea.esac.esa.int/tap-server/tap
+-- fetched: 2026-12-06 00:58:22
+
+SELECT v.source_id, v.num_selected_g_fov AS n_g, v.median_mag_g_fov AS g_med,
+       v.range_mag_g_fov AS g_range, v.skewness_mag_g_fov AS g_skew, v.abbe_mag_g_fov AS g_abbe,
+       v.time_duration_g_fov AS g_span, v.range_mag_bp AS bp_range, v.range_mag_rp AS rp_range,
+       v.in_vari_yso, v.in_vari_eclipsing_binary, v.in_vari_long_period_variable,
+       v.in_vari_microlensing, v.in_vari_agn,
+       g.ra, g.dec, g.l, g.b, g.phot_g_mean_mag AS gmag, g.bp_rp, g.parallax,
+       g.parallax_over_error AS plx_snr, g.ruwe, g.phot_variable_best_class AS best_class
+FROM gaiadr4.vari_summary AS v
+JOIN gaiadr4.gaia_source AS g ON g.source_id = v.source_id
+WHERE v.source_id BETWEEN 2645864781080166400 AND 2648116580893851647
+  AND v.num_selected_g_fov >= 40 AND v.skewness_mag_g_fov > 2.0
+  AND v.abbe_mag_g_fov < 0.2 AND v.range_mag_g_fov > 0.5
+

@@ -1,0 +1,16 @@
+﻿ 100 hits, newest 2026-12-03: all:"Gaia DR4"
+  86 hits, newest 2026-12-03: all:"Gaia Data Release 4"
+   9 hits, newest 2026-12-03: all:"fourth Gaia data release"
+  86 hits, newest 2026-12-03: all:"Gaia data release 4"
+ 100 hits, newest 2026-12-03: abs:"DR4" AND abs:Gaia
+  37 hits, newest 2026-12-03: ti:"DR4" AND all:Gaia
+  35 hits, newest 2026-12-03: abs:Gaia AND abs:"epoch photometry"
+  49 hits, newest 2026-12-03: abs:Gaia AND abs:"epoch astrometry"
+  25 hits, newest 2026-11-18: abs:Gaia AND abs:"science alerts"
+  36 hits, newest 2026-12-02: abs:Gaia AND abs:dimming
+  27 hits, newest 2026-12-03: abs:Gaia AND abs:fading
+   9 hits, newest 2026-07-26: abs:Gaia AND abs:dipper
+  21 hits, newest 2026-05-19: abs:"Gaia alerts"
+
+records with published >= 2026-12-01: 69; not in old file: 0
+wrote C:\Users\wmull\src\Gaia-Long-Dimming-Discovery-Project\scratch\dr4_update_2026-12-06.json

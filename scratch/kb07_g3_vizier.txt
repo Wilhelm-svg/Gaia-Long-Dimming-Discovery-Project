@@ -1,0 +1,6 @@
+## Gaia17akq
+ERROR HTTPError('504 Server Error: Gateway Time-out for url: https://vizier.cfa.harvard.edu/viz-bin/votable')
+## Gaia19apf
+ERROR HTTPError('504 Server Error: Gateway Time-out for url: https://vizier.cfa.harvard.edu/viz-bin/votable')
+## Gaia19dss
+ERROR HTTPError('504 Server Error: Gateway Time-out for url: https://vizier.cfa.harvard.edu/viz-bin/votable')

@@ -1,0 +1,26 @@
+{
+ "auc_rank_combo": 0.8311008674394602,
+ "auc_strat": 0.8300641760102707,
+ "rho_misfit_gmag": 0.16535063364300895,
+ "rho_strat_gmag": 0.010611347456927621,
+ "misfit_classes": [
+  "ACV",
+  "CP",
+  "DSCT|SXPHE",
+  "ECL",
+  "ELL",
+  "LPV",
+  "RR",
+  "RS",
+  "S",
+  "SOLARLIKE",
+  "YSO"
+ ],
+ "top_misfits_by_class": {
+  "LPV": 15,
+  "SOLARLIKE": 10,
+  "ELL": 2,
+  "ECL": 2,
+  "DSCT|SXPHE": 1
+ }
+}

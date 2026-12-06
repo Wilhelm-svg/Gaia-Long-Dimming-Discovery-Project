@@ -1,0 +1,95 @@
+{
+ "source_id": 5876039904137191040,
+ "gaia": {
+  "source_id": 5.876039904137191e+18,
+  "ra": 231.66545718094926,
+  "dec": -59.49193004493874,
+  "l": 321.49856770320366,
+  "b": -2.3367290766388837,
+  "pmra": -2.006733790121655,
+  "pmdec": -2.933202451744868,
+  "parallax": 0.23240284751139023,
+  "parallax_over_error": 2.1628227,
+  "phot_g_mean_mag": 18.210419,
+  "bp_rp": 0.96378136,
+  "ruwe": 1.006897,
+  "ipd_frac_multi_peak": 0.0,
+  "teff": 5277.472,
+  "logg": 4.5108,
+  "distance_gspphot": 3514.3347,
+  "phot_variable_best_class": "S",
+  "phot_g_scanangle_sig24": 5.253276,
+  "astro_scanangle_sig35": null
+ },
+ "neighbours_within_5arcsec": [
+  {
+   "sep": 3.3,
+   "phot_g_mean_mag": 20.16
+  },
+  {
+   "sep": 4.86,
+   "phot_g_mean_mag": 20.9
+  },
+  {
+   "sep": 2.69,
+   "phot_g_mean_mag": 17.23
+  },
+  {
+   "sep": 4.46,
+   "phot_g_mean_mag": 19.43
+  },
+  {
+   "sep": 3.28,
+   "phot_g_mean_mag": 20.97
+  },
+  {
+   "sep": 3.13,
+   "phot_g_mean_mag": 21.17
+  },
+  {
+   "sep": 1.98,
+   "phot_g_mean_mag": 20.71
+  },
+  {
+   "sep": 3.66,
+   "phot_g_mean_mag": 20.65
+  },
+  {
+   "sep": 2.54,
+   "phot_g_mean_mag": 18.23
+  }
+ ],
+ "gaia_alerts": [],
+ "vsx_within_30arcsec": [],
+ "simbad_error": "HTTPSConnectionPool(host='simbad.harvard.edu', port=443): Read timed out. (read timeout=45)",
+ "allwise": {
+  "w1mpro": 13.498,
+  "w2mpro": 13.818,
+  "w3mpro": 12.456,
+  "w4mpro": 8.876,
+  "w3snr": 0.0,
+  "w4snr": 0.0
+ },
+ "neowise_w1_median_by_year": {
+  "2014.0": 13.42,
+  "2015.0": 13.48,
+  "2016.0": 13.46,
+  "2017.0": 13.47,
+  "2018.0": 13.49,
+  "2019.0": 13.41,
+  "2020.0": 13.47,
+  "2021.0": 13.44,
+  "2022.0": 13.53,
+  "2023.0": 13.47,
+  "2024.0": 13.4
+ },
+ "asassn_detections": 0,
+ "gaia_lc_G_median_by_year": {
+  "2014.0": 18.32,
+  "2015.0": 18.26,
+  "2016.0": 18.19,
+  "2017.0": 18.31,
+  "2018.0": 18.74,
+  "2019.0": 18.06
+ }
+}

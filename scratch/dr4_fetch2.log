@@ -1,0 +1,46 @@
+ti:"Data Release 4" AND submittedDate:[202611010000 TO 202612312359]: 52 got, 0 new
+ti:"DR4" AND submittedDate:[202611010000 TO 202612312359]: 23 got, 1 new
+   NEW 2611.13095 Unidentified Sources in the 4FGL-DR4 Fermi-LAT Catalog as Potential Dark Matter Satellites
+ti:Gaia AND submittedDate:[202611010000 TO 202612312359]: 124 got, 13 new
+   NEW 2611.26774 Searching for substellar companion candidates with Gaia IV. New planetary-mass companions found in d
+   NEW 2611.21436 A First Look at Astrometric Outer Companions to Super-Earths and Sub-Neptunes using Gaia DR2 and DR3
+   NEW 2611.21042 The Velocity Curves and Three-Dimensional Kinematics of the Milky Way from Gaia DR3
+   NEW 2611.19048 Nearby M&M Binaries Uncovered with the Gaia Multipeak Fraction and Speckle Interferometry
+   NEW 2611.17337 The full Gaia colour-magnitude diagram with white dwarfs reveals a declining Milky Way star formatio
+   NEW 2611.14723 The Gaia-alerted 2024--2025 brightening of V346 Nor
+   NEW 2611.13717 Asteroseismology of the Gaia SB2 HD 70510: From Radial Modes to Component Masses
+   NEW 2611.09039 Dynamical formation of Gaia neutron star binaries in star clusters as a phase-dependent process
+   NEW 2611.07227 GetGaia 2.0: automatic membership and systemic motions of stellar systems with Gaia
+   NEW 2611.06488 Gaia DR3 Reveals the Kinematics of Young Stellar Objects in the Carina Nebula: Peripheral Expansion 
+   NEW 2611.05536 Identifying Compact Object Candidates using Gaia DR3 Astrometric Accelerations and Jerks
+   NEW 2611.03793 Gaia's dark partners: A new signature of dissipative dark matter
+   NEW 2611.02450 An all-sky catalogue of Be transition stars from WISE and Gaia
+abs:"Gaia DR4" AND submittedDate:[202611010000 TO 202612312359]: 84 got, 0 new
+abs:"Data Release 4" AND submittedDate:[202611010000 TO 202612312359]: 34 got, 0 new
+abs:"fourth Gaia data release" AND submittedDate:[202611010000 TO 202612312359]: 4 got, 0 new
+abs:"Gaia" AND abs:"epoch" AND submittedDate:[202611010000 TO 202612312359]: 56 got, 7 new
+   NEW 2612.00156 The Deep Euclid Bulge Survey: 150 million stars, the IMF across the bulge, and the discovery of wide
+   NEW 2611.31943 A Wideband Technosignature Search of 210,191 Nearby Main-sequence Stars with the VLA Sky Survey
+   NEW 2611.28381 The JWST Resolved Stellar Populations Early Release Science Program. X. Cross-Observatory Proper Mot
+   NEW 2611.25023 Eos: a merger-induced starburst at the dawn of Galactic low-$α$ disc formation
+   NEW 2611.15901 A Multi-Cycle Treasury Survey of Andromeda: Comprehensive, All-Encompassing Spectroscopy, Imaging, a
+   NEW 2611.12594 Investigating the timescales traced by dynamical ages in young stellar systems
+   NEW 2611.07448 Systematic Search for Cataclysmic Variables in Radio Surveys: First Radio Detection of IX Velorum
+au:Holl AND abs:Gaia AND submittedDate:[202611010000 TO 202612312359]: 30 got, 0 new
+au:Eyer AND abs:Gaia AND submittedDate:[202611010000 TO 202612312359]: 27 got, 0 new
+au:Rimoldini AND submittedDate:[202611010000 TO 202612312359]: 27 got, 0 new
+au:Hodgkin AND submittedDate:[202611010000 TO 202612312359]: 16 got, 0 new
+au:Bailer_Jones AND submittedDate:[202611010000 TO 202612312359]: 0 got, 0 new
+au:Riello AND submittedDate:[202611010000 TO 202612312359]: 29 got, 0 new
+au:Pourbaix AND submittedDate:[202611010000 TO 202612312359]: 9 got, 0 new
+au:Lindegren AND submittedDate:[202611010000 TO 202612312359]: 16 got, 0 new
+au:Fouesneau AND submittedDate:[202611010000 TO 202612312359]: 21 got, 1 new
+   NEW 2611.35356 GHOST Commissioning Science Results. V: GHOST spectral analysis of the outermost stars in the extrem
+au:Ulla AND submittedDate:[202611010000 TO 202612312359]: 18 got, 1 new
+   NEW 2611.27522 The First Adolescent Super-Earth-Sized Multi-Planet System Around an M Dwarf: TOI-2079
+au:Siopis AND submittedDate:[202611010000 TO 202612312359]: 15 got, 0 new
+au:Mowlavi AND submittedDate:[202611010000 TO 202612312359]: 27 got, 2 new
+   NEW 2611.13342 Early Rug Pull Detection on Solana
+   NEW 2611.06665 To lift or not to lift: Operator inference for nonlinear PDEs with boundary control
+au:Panuzzo AND submittedDate:[202611010000 TO 202612312359]: 23 got, 0 new
+saved 289 DONE

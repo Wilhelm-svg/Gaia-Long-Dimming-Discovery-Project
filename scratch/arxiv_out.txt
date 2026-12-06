@@ -1,0 +1,46 @@
+﻿=== Heiter, U [author]
+2612.06191 | Gaia Data Release 4. Content and Properties |  Gaia Collaboration, A. G. A. Brown, A. Vallenari, J. Sahlmann
+2612.06171 | Gaia Data Release 4 : Exploring the brown-dwarf desert and the architectures of multiple systems from stellar companions down to giant planets |  Gaia Collaboration, D. SΘgransan, J. -B. Delisle, J. Sahlmann
+2612.06165 | Gaia Data Release 4: Global patterns in the quasar proper motions |  Gaia Collaboration, S. A. Klioner, E. Gerlach, L. Lindegren
+2612.06096 | Gaia Data Release 4: Processing of emission-line stars by the RVS and Apsis pipelines | Y. FrΘmat, O. Marchal, R. Blomme, O. L. Creevey
+2612.04802 | Gaia Data Release 4: The astrophysical parameters | O. L. Creevey, R. Andrae, N. Baudeau, I. Bellas-Velidis
+2612.04628 | Gaia Data Release 4: Dynamical and physical properties of small bodies from epoch astrometry |  Gaia Collaboration, P. Tanga, V. Lainey, L. Liberato
+2612.04578 | Gaia Data Release 4: Asteroid families as seen by Gaia |  Gaia Collaboration, F. Spoto, M. Galinier, L. Galluccio
+2612.04293 | Gaia Data Release 4: The multiplicity of massive and intermediate-mass stars |  Gaia Collaboration, L. Mahy, E. Gosset, A. Lobel
+2612.04279 | Gaia Data Release 4: Dormant black holes discovered in binaries |  Gaia Collaboration, T. Mazeh, P. Panuzzo, B. Holl
+2612.04247 | Gaia Data Release 4: Scientific validation of the astrophysical parameters | U. Heiter, A. Lobel, R. Carballo, C. Soubiran
+2612.04025 | Gaia Data Release 4: From the Magellanic Clouds to M31 and M33 |  Gaia Collaboration, ╙. JimΘnez-Arranz, M. Fouesneau, P. J. McMillan
+2612.03738 | Gaia Data Release 4: Star clusters: Detection, dynamics, and stellar variability |  Gaia Collaboration, A. Castro-Ginard, S. Moreira, E. Poggio
+2612.03724 | Gaia Data Release 4: The General Stellar Parametriser from Spectroscopy (GSP-Spec) | P. A. Palicio, A. Recio-Blanco, P. de Laverny, C. Navarrete
+2612.03650 | Gaia Data Release 4 : Mass-luminosity relation |  Gaia Collaboration,  Gaia Collaboration, C. Babusiaux, A. Jorissen
+2612.03619 | Gaia Data Release 4: High-accuracy dynamics of the nearest stars |  Gaia Collaboration, P. Kervella, P. Panuzzo, F. Arenou
+2612.03531 | Gaia Data Release 4: Classical pulsating stars, a gold mine for exploring the Milky Way in Space and Time |  Gaia Collaboration, G. Clementini, A. Garofalo, V. Ripepi
+2612.03434 | Gaia Data Release 4: The bottom of the main sequence |  Gaia Collaboration,  Gaia Collaboration, L. M. Sarro, R. L. Smart
+2612.02659 | Gaia Data Release 4: Time delays in lensed quasars |  Gaia Collaboration, C. M. Raiteri, M. I. Carnerero, J. Braine
+2610.02956 | Plato benchmark stars I. The initial benchmark sample | T. Merle, P. F. L. Maxted, O. L. Creevey, U. Heiter
+2605.25912 | Gaia FGK Benchmark Stars: Impact of Spectral Resolution on Stellar Abundances | Ivanna Hernßndez-Araya, Claudia Aguilera-G≤mez, Paula JofrΘ, Sara Vitali
+2605.23786 | Gaia FGK benchmark stars: Abundances of n-capture elements of the third version | S. Vitali, P. JofrΘ, L. Casamiquela, C. Soubiran
+2604.04042 | The PLATO Science Calibration and Validation Plan: Targets for the First Long-pointing Field | Konstanze Zwintz, Conny Aerts, Andrew Tkachenko, Juan Cabrera
+2602.14294 | Gaia FGK Benchmark Stars: Selecting Infrared Lines for Abundance Determination | Scarlet Elgueta, Paula JofrΘ, Claudia Aguilera-G≤mez, Ditte Slumstrup
+2512.14593 | Selection and characterisation of the M-dwarf targets in the PLATO Input Catalogue | L. Prisinzano, M. Montalto, G. Piotto, P. M. Marrese
+2508.18964 | VLT/CRIRES+ observations of warm Neptune WASP-107 b: Challenges in detecting molecules with ground-based transmission spectroscopy of cooler and cloudy exoplanets | Linn Boldt-Christmas, Adam D. Rains, Nikolai Piskunov, Lisa Nortmann
+2505.07116 | Abundance analysis of benchmark M dwarfs | T. Olander, U. Heiter, N. Piskunov, J. K÷hler
+.\.venv\Scripts\python.exe : Traceback (most recent call last):
+At line:1 char:1
++ .\.venv\Scripts\python.exe scratch\arxiv_titles.py "Heiter, 
+U||author ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent ca 
+   ll last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "C:\Users\wmull\src\Gaia-Long-Dimming-Discovery-Project\scratch\
+arxiv_titles.py", line 23, in <module>
+    print(f"{aid.group(1) if aid else '?'} | {t} | {', 
+'.join(auth[:4])}")
+  File "C:\Users\wmull\AppData\Local\Programs\Python\Python312\Lib\enco
+dings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u03b1' in 
+position 90: character maps to <undefined>

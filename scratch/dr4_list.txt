@@ -1,0 +1,211 @@
+2612.06296 | 2026-12-03 | 3 au | Caleb Lammers, Juan I. Espinoza-Retamal, Joshua N. Winn | Gaia DR4 Reveals the Coplanarity of Giant-Planet Pairs
+2612.06266 | 2026-12-03 | 10 au | Luke B. Handley, Andrew W. Howard, Aniket Sanghi | CLS-Gaia. II. Mutual Inclinations of Giant Planets
+2612.06229 | 2026-12-03 | 7 au | Natsuki Funakoshi, Daisuke Kawata, Brian Thorsbro | The vertex deviation of young giants with Gaia DR4: Two types of spiral arm in the Milky Way disc?
+2612.06217 | 2026-12-03 | 5 au | Zofia Kaczmarek, Łukasz Wyrzykowski, Mauritz Wicker | Microlensing black holes from Gaia Data Release 4
+2612.06191 | 2026-12-03 | 471 au |  Gaia Collaboration, A. G. A. Brown, A. Vallenari | Gaia Data Release 4. Content and Properties
+2612.06171 | 2026-12-03 | 453 au |  Gaia Collaboration, D. Ségransan, J. -B. Delisle | Gaia Data Release 4 : Exploring the brown-dwarf desert and the architectures of multiple systems from stellar companions down to giant planets
+2612.06165 | 2026-12-03 | 453 au |  Gaia Collaboration, S. A. Klioner, E. Gerlach | Gaia Data Release 4: Global patterns in the quasar proper motions
+2612.06135 | 2026-12-03 | 5 au | Nora Shipp, Peter Ferguson, Arpit Arora | Beas: A Stellar Stream Discovered in Gaia DR4
+2612.06128 | 2026-12-03 | 43 au | G. M. Seabroke, P. Sartoretti, C. Allende Prieto | Gaia Data Release 4: Deblending the RVS spectra
+2612.06074 | 2026-12-03 | 15 au | N. Mowlavi, M. Trabucchi, T. Lebzelter | Gaia Data Release 4: The third Gaia catalogue of Long-Period Variable candidates
+2612.06011 | 2026-12-03 | 16 au | V. Ripepi, G. Catanzaro, G. Clementini | Cepheid Metallicity in the Leavitt Law (C--MetaLL) survey - XI. Metallicity dependence of period-Wesenheit relations based on Gaia DR4 parallaxes
+2612.05842 | 2026-12-03 | 14 au | Panagiotis Gavras, Lorenzo Rimoldini, Nicholas Chornay | Gaia Data Release 4: General variability detection
+2612.05719 | 2026-12-03 | 13 au | K. Dsilva, A. Jorissen, G. Sadowski | Gaia DR4: Astrometric processing of resolved pairs
+2612.05683 | 2026-12-03 | 17 au | L. Galluccio, L. Delchambre, J. -F. Le Campion | Gaia Data Release 4: A catalogue of sources around quasars to search for strongly lensed quasars
+2612.05617 | 2026-12-03 | 1 au | Kareem El-Badry | A magnetic white dwarf merger product orbiting the nearest known black hole
+2612.05482 | 2026-12-03 | 12 au | A. Cellino, L. Galluccio, K. Muinonen | Gaia Data Release 4: Processing and validation of Gaia photometry of Solar System Objects
+2612.05304 | 2026-12-03 | 27 au | M. Bellazzini, P. Montegriffo, F. DeAngeli | Gaia Data Release 4: Synthetic photometry from Gaia BP/RP spectra and the Gaia-DR4 Synthetic Photometry Catalogue
+2612.05281 | 2026-12-03 | 5 au | Lorenzo Monti, Alessia Garofalo, Gisella Clementini | Gaia Data Release 4: MACCHININOS: MAchine-learning Cascade Classification via HIerarchical Nested INference On variable Stars
+2612.05093 | 2026-12-03 | 47 au | P. Sartoretti, R. Blomme, A. Guerrier | Gaia Data Release 4. Derivation and publication of the RVS data products
+2612.04810 | 2026-12-03 | 7 au | Qiqi Wu, Shilong Liao, Qi Xu | Testing the temporal stability of the optical--radio celestial reference frame tie with Gaia DR4 and VLBI time series
+2612.06096 | 2026-12-03 | 110 au | Y. Frémat, O. Marchal, R. Blomme | Gaia Data Release 4: Processing of emission-line stars by the RVS and Apsis pipelines
+2612.04802 | 2026-12-03 | 75 au | O. L. Creevey, R. Andrae, N. Baudeau | Gaia Data Release 4: The astrophysical parameters
+2612.06268 | 2026-12-03 | 2 au | Akshara Viswanathan, Madeleine McKenzie | The most metal-poor star cluster stream of the Sagittarius dwarf galaxy near the Sun
+2612.05717 | 2026-12-03 | 14 au | Sh. T. Nurmakhametova, N. L. Vaidman, A. S. Miroshnichenko | Secular photospheric heating and long-term variability of the post-AGB candidate HD 59509
+2612.05659 | 2026-12-03 | 4 au | Anastasios Koukas, Laura Maruster, Shaina Raza | Trace-Aligned Diagnostics for Agentic AI Pipelines
+2612.04725 | 2026-12-02 | 2 au | Shangyu Wen, Shilong Liao | A potential massive black hole in AS 386
+2612.04724 | 2026-12-02 | 6 au | Shangyu Wen, Shilong Liao, Mario Gilberto Lattanzi | Revisiting the Orbit and Companion Mass of LB-1 with Gaia DR4 Epoch Astrometry
+2612.04723 | 2026-12-02 | 7 au | Qi Xu, Shilong Liao, Qiqi Wu | Testing the Gaia DR3 and DR4 Celestial Reference Frame at Bright and Faint Magnitudes with Radio Astrometry
+2612.04628 | 2026-12-02 | 452 au |  Gaia Collaboration, P. Tanga, V. Lainey | Gaia Data Release 4: Dynamical and physical properties of small bodies from epoch astrometry
+2612.04623 | 2026-12-02 | 27 au | F. Arenou, P. Panuzzo, N. Leclerc | Gaia DR4: Astrometric Binary Processing
+2612.04578 | 2026-12-02 | 449 au |  Gaia Collaboration, F. Spoto, M. Galinier | Gaia Data Release 4: Asteroid families as seen by Gaia
+2612.04516 | 2026-12-02 | 5 au | Shivani Pandey, Soumavo Ghosh, Tanisha Chanani | Hunt for a robust kinematic diagnostic to constrain the bar properties in the Milky Way
+2612.04329 | 2026-12-02 | 7 au | S. De Smedt, M. Vanrespaille, C. Aerts | Identifying a large asteroseismic sample of new slowly pulsating B stars from Gaia Data Release 4 and TESS
+2612.04307 | 2026-12-02 | 5 au | Daniel Marín Pina, Stefano Rinaldi, Michela Mapelli | Evidence of cluster-dynamical effects in the formation of Gaia DR4 black holes
+2612.04293 | 2026-12-02 | 452 au |  Gaia Collaboration, L. Mahy, E. Gosset | Gaia Data Release 4: The multiplicity of massive and intermediate-mass stars
+2612.04279 | 2026-12-02 | 452 au |  Gaia Collaboration, T. Mazeh, P. Panuzzo | Gaia Data Release 4: Dormant black holes discovered in binaries
+2612.04044 | 2026-12-02 | 23 au | Ł. Wyrzykowski, Z. Kaczmarek, K. Kruszy{ń}ska | Gaia Data Release 4. Microlensing events from all over the sky with photometry, astrometry, and lens masses
+2612.04042 | 2026-12-02 | 43 au | R. Blomme, Y. Frémat, O. Marchal | Gaia Data Release 4: Epoch Radial Velocity Spectrometer spectra and radial velocities
+2612.04025 | 2026-12-02 | 449 au |  Gaia Collaboration, Ó. Jiménez-Arranz, M. Fouesneau | Gaia Data Release 4: From the Magellanic Clouds to M31 and M33
+2612.03994 | 2026-12-02 | 19 au | S. Leccia, V. Ripepi, M. Marconi | Gaia Data Release 4: Specific processing and validation of pre-main sequence oscillators
+2612.03891 | 2026-12-02 | 9 au | D. L. Harrison, H. Cánovas, S. T. Hodgkin | Gaia Data Release 4: Diffuse light imaging
+2612.03817 | 2026-12-02 | 30 au | P. Montegriffo, F. De Angeli, R. Andrae | Gaia Data Release 4: External calibration of BP/RP low-resolution spectroscopic data
+2612.03738 | 2026-12-02 | 452 au |  Gaia Collaboration, A. Castro-Ginard, S. Moreira | Gaia Data Release 4: Star clusters: Detection, dynamics, and stellar variability
+2612.03724 | 2026-12-02 | 76 au | P. A. Palicio, A. Recio-Blanco, P. de Laverny | Gaia Data Release 4: The General Stellar Parametriser from Spectroscopy (GSP-Spec)
+2612.03650 | 2026-12-02 | 454 au |  Gaia Collaboration,  Gaia Collaboration, C. Babusiaux | Gaia Data Release 4 : Mass-luminosity relation
+2612.03624 | 2026-12-02 | 16 au | P. Huijse, J. De Ridder, C. Aerts | Gaia Data Release 4: A neural network's view on organising 100 million variable sources using photometry and spectroscopy
+2612.03621 | 2026-12-02 | 7 au | V. Akhmetov, M. Crosta, M. G. Lattanzi | Low-frequency stochastic gravitational-wave background searches with Gaia DR4: astrometric systematics and sensitivity
+2612.03619 | 2026-12-02 | 453 au |  Gaia Collaboration, P. Kervella, P. Panuzzo | Gaia Data Release 4: High-accuracy dynamics of the nearest stars
+2612.03612 | 2026-12-02 | 12 au | Alberto Riva, Mario G. Lattanzi, Mario Gai | Gaia Data Release 4: AVU/BAM in the first 66 months of Gaia operations
+2612.03559 | 2026-12-02 | 25 au | V. Ripepi, R. Molinaro, G. Clementini | Gaia Data Release 4 - Specific processing and validation of all-sky RR Lyrae and Cepheid stars - The Cepheid sample
+2612.03531 | 2026-12-02 | 294 au |  Gaia Collaboration, G. Clementini, A. Garofalo | Gaia Data Release 4: Classical pulsating stars, a gold mine for exploring the Milky Way in Space and Time
+2612.03528 | 2026-12-02 | 14 au | Jaroslav Merc, Lorenzo Rimoldini, Nicholas Chornay | Gaia Data Release 4: Processing and validation of symbiotic star candidates
+2612.03525 | 2026-12-02 | 23 au | G. Clementini, A. Garofalo, R. Molinaro | Gaia Data Release 4: Specific processing and validation of all-sky RR Lyrae and Cepheid stars - The RR Lyrae sample
+2612.03491 | 2026-12-02 | 20 au | Marc Audard, Máté Madarász, Julia Roquette | Gaia Data Release 4: Characterising the variability of young stellar objects
+2612.03488 | 2026-12-02 | 19 au | A. Mints, K. Weingrill, J. Castañeda | Gaia Data Release 4: Crowded-field image analysis
+2612.03434 | 2026-12-02 | 454 au |  Gaia Collaboration,  Gaia Collaboration, L. M. Sarro | Gaia Data Release 4: The bottom of the main sequence
+2612.03385 | 2026-12-02 | 19 au | Avraham Binnenfeld, Shay Zucker, Tsevi Mazeh | Gaia Data Release 4: New transiting planet candidates and Gaia's view of known exoplanets
+2612.03167 | 2026-12-02 | 112 au | J. Hernández, L. Lindegren, S. Klioner | Gaia Data Release 4: The astrometric solution
+2612.04247 | 2026-12-02 | 69 au | U. Heiter, A. Lobel, R. Carballo | Gaia Data Release 4: Scientific validation of the astrophysical parameters
+2612.03779 | 2026-12-02 | 12 au | D. L. Harrison, P. W. Burgess, P. J. Osborne | Gaia Data Release 4: Source environment analysis
+2612.03684 | 2026-12-02 | 5 au | Stefan Parimucha, Maxim Gabdeev, Martin. Vanko | Morphological classification of eclipsing binaries from the GAIA survey using a computer vision method
+2612.03545 | 2026-12-02 | 10 au | Keyu Zhu, Shilong Liao, Zhenghong Tang | Gaia DR3-based Astrometric Recalibration of CatWISE2020. I. Tile-level Positional Corrections
+2612.03354 | 2026-12-02 | 6 au | T. Chulikorn, S. Awiphan, N. A-thano | Earth's Detectability with the Gravitational Microlensing Technique Based on the Gaia DR3 Catalogue
+2612.04310 | 2026-12-02 | 17 au | Rhys Seeburger, Andrew K. Saydjari, Hans-Walter Rix | Untangling binary star systems with single-epoch APOGEE spectra
+2612.04200 | 2026-12-02 | 6 au | U. Işsever, J. van den Eijnden, J. Bodensteiner | The black hole impostor HD 96670 has a variable radio counterpart: evidence for colliding winds in a O + stripped helium star binary
+2612.04173 | 2026-12-02 | 1 au | Seliz Koç | Homogeneous Analysis of the Most Distant Old Open Cluster Berkeley 29
+2612.03333 | 2026-12-02 | 9 au | D. Bisht, Ing-Guey Jiang, Deniz Cennet Çınar | Internal Dynamics and Galactic Environment of the Intermediate-age Open Clusters NGC 2192 and Trumpler 12
+2612.03243 | 2026-12-02 | 12 au | Jing Zhong, Zhenya Zheng, Zhaojun Yan | Photometric Throughput Curve Inversion via Bayesian Inference: A New Approach to CSST-MCI Flux Calibration
+2612.03206 | 2026-12-02 | 5 au | Hyunjun Jeon, Dongha Lim, Kunwoong Kim | DoG: Sniffing Out Overconfidence in LLM Agents via Post-hoc Trajectory Restructuring
+2612.02893 | 2026-12-01 | 15 au | N. Chornay, B. Holl, L. Rimoldini | Gaia Data Release 4: Supervised Classification of Variable Sources
+2612.02866 | 2026-12-01 | 41 au | A. Lobel, K. Benson, L. Guy | Gaia Data Release 4: Statistical parameters for radial velocity, line broadening, and RVS magnitude time series
+2612.02820 | 2026-12-01 | 24 au | J. Sahlmann, J. -B. Delisle, B. Holl | Gaia Data Release 4: Astrometric orbit determination for exoplanet discovery
+2612.02808 | 2026-12-01 | 44 au | J. H. J. de Bruijne, S. Massalkhi, H. Cánovas | Gaia Data Release 4: The Gaia ESA archive
+2612.02782 | 2026-12-01 | 36 au | D. Bashi, T. Mazeh, S. Faigler | Gaia Data Release 4: Spectroscopic characterisation of astrometric binaries via a line integral analysis of Gaia RVS spectra
+2612.02744 | 2026-12-01 | 18 au | E. Distefano, A. C. Lanzafame, A. F. Lanza | Gaia Data Release 4: A galactic census of stellar magnetic activity
+2612.02681 | 2026-12-01 | 16 au | Maria I. Carnerero, Claudia M. Raiteri, Elisa Distefano | Gaia Data Release 4: The second Gaia catalogue of variable active galactic nuclei
+2612.02659 | 2026-12-01 | 449 au |  Gaia Collaboration, C. M. Raiteri, M. I. Carnerero | Gaia Data Release 4: Time delays in lensed quasars
+2612.02630 | 2026-12-01 | 1 au | Doruk Çetin | Conservative dark-companion mass limits from partial astrometric orbits: a calibrated search strategy for Gaia DR4
+2612.02792 | 2026-12-01 | 33 au | C. Fabricius, C. Babusiaux, X. Luri | Gaia Data Release 4 Catalogue validation
+2612.01029 | 2026-12-01 | 1 au | Deokkeun An | Hierarchical Calibration for Bayesian Inference of Stellar Metallicities and Unresolved Binarity across Heterogeneous Photometric Surveys
+2612.02752 | 2026-12-01 | 12 au | J. Wehrung-Montpezat, A. -M. Lagrange, A. Boccaletti | A JWST-Gaia Search for Cold Giants in Hot Rocks and Rocky Worlds
+2612.01890 | 2026-12-01 | 3 au | Yiyang Guo, Fabo Feng, Xiaohu Yang | Inclination Information and Orientation Reconstruction for Gaia Astrometric Binaries
+2612.01822 | 2026-12-01 | 6 au | Yu-Fei Chen, Sheng-Bang Qian, Li-Ying Zhu | Large-sample Statistics of Flares in Eclipsing Binaries Based on TESS and Gaia Data
+2612.01006 | 2026-12-01 | 5 au | Chenghui Zhao, Gregory J. Herczeg, Sean P. Matt | The Evolution of Photometric Variability of Pre-main and Main Sequence Stars with Gaia DR3
+2612.02802 | 2026-12-01 | 4 au | Detlev Koester, Mairi W. O'Brien, Pier-Emmanuel Tremblay | A possible explanation for the ultraviolet-optical abundance discrepancy in cool DQ white dwarfs
+2612.02390 | 2026-12-01 | 7 au | Tim M. Johns, Madison R. LeBlanc, Todd J. Henry | The Solar Neighborhood LVII: The RKSTAR Catalog of the Nearest 4466 K Dwarf Systems and 1076 of Their Wide Companions
+2612.02341 | 2026-12-01 | 2 au | Hai Zhu, Juntai Shen | The merger mass ratio shapes the local radial velocity distributions of accreted stars and dark matter
+2612.02160 | 2026-12-01 | 4 au | Claire E. Murray, Sten Hasselquist, Yumi Choi | The SMC is heating up and spreading out with age
+2612.02139 | 2026-12-01 | 40 au | Marc del Alcázar-Julià, Tetsuro Asano, Bharat Bhatt | The Galactic Archaeology Low-Resolution Disc Survey of WEAVE. First results from Science Verification in the Galactic anticentre
+2612.01848 | 2026-12-01 | 3 au | P. Shepherd, W. Sutherland, C. Pittordis | Wide Binary Gravity Test: Detectability and Impact of Triple System Contamination
+2612.01379 | 2026-12-01 | 5 au | Zheng-Long Wang, Yang Huang, Jie Wang | A vast outer-disc stellar structure biases the inferred mass of the Milky Way
+2612.01367 | 2026-12-01 | 1 au | Simon Stevenson | The dark companion of J0008+0128 need not be a supermassive neutron star
+2612.01320 | 2026-12-01 | 5 au | Shouzhi Wang, Biwei Jiang, Qichen Huang | A circular polarization search for radio-emitting G/K/M-type stars within 100 pc with the ASKAP EMU survey
+2612.00940 | 2026-12-01 | 12 au | Zihe Song, Wenting Zhao, Ye Liu | Speculate Wide, Answer Narrow: Lossless Speculative Tool Execution for Reasoning Agents
+2612.00701 | 2026-12-01 | 1 au | Sarah Blunt | Orbit-fitting for Directly-imaged Companions
+2612.00258 | 2026-11-30 | 2 au | Carlo Contaldi, Giorgio Mentasti | A bound on the nanohertz gravitational-wave background from Gaia DR3 quasar proper motions, and a forecast for DR4
+2611.41873 | 2026-11-30 | 6 au | Daniel A. Yahalomi, Tiger Lu, Quang H. Tran | Epoch Astrometry and Radial Velocities Jointly Resolve the Resoeccentric Degeneracy in Gaia-4: A Case Study and Forecast for Gaia DR4
+2611.40732 | 2026-11-30 | 2 au | Yayaati Chachan, Jonathan J. Fortney | Mapping Giant Planet Occurrence with Stellar Mass and Orbital Separation: Implications for Gaia
+2611.40217 | 2026-11-30 | 4 au | Luke B. Handley, Andrew W. Howard, Aniket Sanghi | CLS-Gaia. I. Expected Results from a Joint Analysis of Time Series Radial Velocities from the California Legacy Survey and Astrometry from Gaia-DR4
+2611.40213 | 2026-11-30 | 13 au | Emma Esparza-Borges, Jorge Lillo-Box, Johannes Sahlmann | Love Is in The Air: CARMENES meets Gaia DR3 and its babies. Confirmation of five Gaia DR3 substellar candidates with CARMENES
+2612.00255 | 2026-11-30 | 10 au | S. Khanna, L. Chemin, R. Drimmel | The vertex deviation and tilt of the Milky Way's velocity ellipsoid: I. young and old giants in Gaia DR3
+2611.41828 | 2026-11-30 | 3 au | Bennett C. Kirby, Brad N. Barlow, Violet Trbonja | Gaia in Technicolor. II. Overlooked Post-Common-Envelope Hot Subdwarf Binary Candidates Identified from Their Variability-Encoded CMD Trajectories
+2611.41649 | 2026-11-30 | 4 au | Lekshmi Thulasidharan, Chris Hamilton, Nadia Zakamska | Formation and evolution of the Gaia wide binaries
+2611.41481 | 2026-11-30 | 4 au | Silke Dainese, Simon H. Albrecht, Marcus L. Marcussen | Empirical rotation velocity distributions from Gaia DR3 across the Kraft break
+2611.40017 | 2026-11-29 | 6 au | A. J. Pucek, Z. Kaczmarek, Ł. Wyrzykowski | Photometry-constrained fitting of astrometric microlensing: Parameter and lens property recovery in Gaia DR4 simulations
+2611.39812 | 2026-11-29 | 6 au | Mauro Cabrera-Gadea, Danny Horta, Pau Ramos | The chemical side of the Milky Way warp. The $[α/\text{M}]$ abundance from Red Giant Branch stars in Gaia DR3 reveals the warped distribution of the disc
+2611.38153 | 2026-11-27 | 5 au | Júlia Laguna-Miralles, Vasily Belokurov, Miles Cranmer | QUELLS: Detecting Strong-Lensing Echoes in Unresolved Quasar Light Curves
+2611.36976 | 2026-11-27 | 6 au | Gijs Nelemans, Paul Groot, Anthony G. A. Brown | The Astrometric Companion Mass Function: Two white dwarf -- neutron star candidates and a tool for finding white dwarf -- black hole binaries
+2611.36795 | 2026-11-27 | 5 au | Song Li, Jinglong Liu, Hiromichi Tagawa | Searching for Continuous Gravitational Waves with Gaia Astrometric Accelerations
+2611.35085 | 2026-11-25 | 1 au | Adrian M. Price-Whelan | harv: Fast orbit sampling for binary stars, exoplanets, and compact object companions with radial velocities and Gaia epoch astrometry
+2611.34753 | 2026-11-25 | 6 au | Evan Kerr, Matthew Whitaker, Anil Seth | periapsis: A Comprehensive Orbital Fitting Package
+2611.33660 | 2026-11-25 | 6 au | Yigon Kim, Ho Seong Hwang, Sungwook E. Hong | Towards three-dimensional dark matter mapping in the extended solar neighbourhood with Gaia Data Release 3 and deep learning
+2611.35182 | 2026-11-25 | 32 au | Taylor L. Tobin, Ziying Gu, Masayuki Kuzuhara | SCExAO/CHARIS and Gaia Discovery of a Low-Mass/Candidate Substellar Companion Orbiting The Accelerating Star HIP 46065
+2611.32656 | 2026-11-24 | 7 au | Yinuo Zhang, Zexi Niu, Haibo Yuan | Constraining the Binary Fraction and Mass-Ratio Distribution of FGK Dwarfs with Gaia XP Spectra: Metallicity, $α$-Element, and Age Dependencies
+2611.32616 | 2026-11-24 | 2 au | Maria Messineo, Donald F. Figer | A catalog of Gaia DR3 luminous blue variables and candidate luminous blue variables
+2611.31419 | 2026-11-23 | 8 au | Jie Li, Thayne Currie, Yiting Li | A New Population of Jovian Exoplanets Suitable For Direct Imaging with the Habitable Worlds Observatory, the Roman Coronagraph, and ELTs Identified from HARPS Radial-Velocity Data and Hipparcos-Gaia Astrometry
+2611.31357 | 2026-11-23 | 22 au | Clarissa R. Do Ó, Eshel Dror, Sarah Blunt | orbitize! v4: Joint Orbit Fitting with Gaia DR4 Astrometry and Flexible Analytic Linear Marginalization
+2611.31057 | 2026-11-23 | 25 au | Yifan Xuan, Tianjun Gan, Fabo Feng | Dawn of the Gaia Era: Revisiting Cold Jupiters Orbiting M Dwarfs with Astrometry+Doppler Data Joint Analysis
+2611.30853 | 2026-11-23 | 1 au | E. Paunzen | Geneva seven-colour synthetic photometry from Gaia DR3 spectrophotometry
+2611.30730 | 2026-11-23 | 4 au | Rodrigo Cabral, Juan José Downes, Rafael Bertolotto-Stefanelli | The system initial mass function of Orion OB1b from probabilistic Gaia DR3 memberships
+2611.30393 | 2026-11-23 | 5 au | Yu-Ting Wang, Hans-Walter Rix, Yuan-Sen Ting | Dynamical calibration of a metallicity-dependent stellar mass--luminosity relation from Gaia wide binaries
+2611.29702 | 2026-11-22 | 7 au | Jiadong Li, Hans-Walter Rix, Johanna Müller-Horn | Unresolved binaries from Gaia XP to SPHEREx
+2611.29181 | 2026-11-22 | 5 au | Zhihong He, Xiaoping Wang, Qian Cui | Identifying Distant and Highly Reddened Star Clusters: 486 Open Clusters and Candidates in the Dusty Galactic Disk
+2611.29413 | 2026-11-22 | 8 au | R. Canbay, W. H. Elsanhoury, D. C. Çınar | Integrated Study of NGC 1662, NGC 1778, NGC 2422, and NGC 2437 Open Clusters: from Stellar Parameters to Orbital Trajectories Utilizing Gaia DR3 Archive
+2611.28969 | 2026-11-21 | 2 au | Qier An, Timothy D. Brandt | Validating Gaia DR3 Astrometric Accelerations with Close Visual Binaries
+2611.28456 | 2026-11-21 | 7 au | Yi-De Jing, Duojie Jia, Bin Wang | Age dependence of the radial metallicity gradient in the Galactic disc with LAMOST and Gaia
+2611.27303 | 2026-11-20 | 4 au | Bao-Kun Sun, Yan-Hui Chen, Zheng Yu | Interstellar extinction estimates for nearly 90 million stars based on synthetic photometry from Gaia XP spectra
+2611.25804 | 2026-11-19 | 7 au | Peng Yang, Hai-Feng Wang, Joss Bland-Hawthorn | The non-equilibrium state of the Galactic disk$-$new insights from GALAH DR4
+2611.25120 | 2026-11-18 | 30 au | William O. Balmer, William Thompson, Rodrigo P. Silva | On the High Eccentricity Orbit of 51 Eri b and Constraints on Interactions with a Second Companion
+2611.25039 | 2026-11-18 | 4 au | Alice Archer, Adam Dillamore, Hanyuan Zhang | Twisted resonant orbits: Quantifying the deceleration of the Galactic bar
+2611.24561 | 2026-11-18 | 75 au | M. Wicker, Ł. Wyrzykowski, M. Hundertmark | Gaia Science Alerts microlensing events with mass estimates verifiable in Gaia Data Release 4
+2611.22454 | 2026-11-17 | 1 au | Jean-Baptiste Delisle | Unveiling the mutual inclination distribution in astrometric surveys
+2611.23411 | 2026-11-17 | 12 au | Nayara I. Feliciano-Souza, Hélio D. Perottoni, Diogo Souto | Orbital parameters for 50 million stars observed by Gaia and spectroscopic surveys
+2611.23372 | 2026-11-17 | 3 au | Chirag Chawla, Sourav Chatterjee, Katelyn Breivik | Gaia's promise to detect compact-object binaries II: Predictions for dormant neutron star binaries in DR4 and beyond
+2611.21510 | 2026-11-16 | 5 au | Sahar Shahaf, David W. Hogg, Kareem El-Badry | Gaia as a 0.1 arcsec point-source survey across the sky: dynamical scene reconstruction from one-dimensional scans
+2611.20636 | 2026-11-16 | 5 au | Song Wang, Tanda Li, Henggeng Han | Ca II IRT activity indices from $Gaia$ spectroscopy: a baseline method for photospheric contribution estimates
+2611.18481 | 2026-11-13 | 115 au | Angelica Psaridi, Manu Stalport, Giacomo Mantovan | TOI-1699A: a sub-Neptune and a super-Jovian in an S-type planetary system
+2611.16782 | 2026-11-12 | 3 au | J. -V. Harre, Louise D. Nielsen, A. M. S. Smith | Combining TTVs, RVs, and astrometry to characterize distant giant companions of transiting hot Jupiters: Application to WASP-4
+2611.17591 | 2026-11-12 | 11 au | S. Vitali, A. Escorza, T. Signor | Detectability limits of Ce abundances in Gaia RVS
+2611.15913 | 2026-11-11 | 8 au | Vighnesh Nagpal, Tiger Lu, Malena Rice | Swept by the Galactic Tide: How Galactic Tides and Stellar Encounters Drive the Evolution of Wide Binaries and Their Giant Planets
+2611.15537 | 2026-11-11 | 14 au | Shubham Kanodia, Suvrath Mahadevan, Gudmundur Stefansson | A Joint Study of Epoch Astrometry and Radial Velocities of Gaia-4b
+2611.14714 | 2026-11-10 | 29 au | Evan Fitzmaurice, Gudmundur Stefansson, Suvrath Mahadevan | The Closest Super-Eccentric Giant Planet: Dynamical History and Orbital Future of Gaia-3b
+2611.14690 | 2026-11-10 | 17 au | K. Sivkova, P. Kervella, A. Gallenne | Astrometric modeling of unresolved variable binary systems
+2611.13770 | 2026-11-10 | 1 au | David Hobbs | ExoPlanetLab: Bayesian orbit fitting of Gaia-DR4 epoch astrometry, radial velocities and relative astrometry
+2611.12841 | 2026-11-09 | 20 au | William Thompson, Dori Blakely, Alexandre Bouchard-Côté | Joint Gaia-Hipparcos astrometry, RV, and Imaging posteriors from the G23H Hipparcos sample
+2611.08282 | 2026-11-05 | 5 au | Avraham Binnenfeld, Sahar Shahaf, Richard I. Anderson | Mitigating scanning-induced systematics in Hipparcos and implications for Gaia astrometry
+2611.06915 | 2026-11-04 | 16 au | Daniel A. Yahalomi, Adrian M. Price-Whelan, Jessica Speedie | Preparing for the Gaia DR4 Epochalypse: Simulated Epoch Astrometry for Substellar Companion Orbit-Modeling Benchmarks
+2610.37404 | 2026-10-27 | 12 au | Patrick Tisserand, Ashley J. Ruiter, Eden Cheng | The dearth of dustless HdC stars in the Magellanic Clouds: A metallicity-driven white dwarf merger mass effect
+2610.34715 | 2026-10-26 | 10 au | Ying-jie Li, Xianjin Shen, Zehao Lin | Gaia DR3 Compact Binary Candidates Constrained by Radial Velocity Measurements
+2610.34001 | 2026-10-25 | 9 au | Yuxiao Chen, Gaochao Liu, Yang Huang | Observational evidence of the Gaia-Enceladus-Sausage merger's influence on the opposite side of the Galactic Center
+2610.32537 | 2026-10-23 | 3 au | S. R. Berlanas, M. Pantaleoni González, J. Maíz Apellániz | The Galactic rotation curve from the ALS III catalogue of OB Stars
+2610.30115 | 2026-10-21 | 7 au | Amena Faruqi, Farzana Meru, Gabriel-Dominique Marleau | Predictions for an unseen third planet in the WISPIT 2 system
+2610.22804 | 2026-10-16 | 2 au | Brad N. Barlow, Bennett C. Kirby | Gaia in Technicolor. I. A Simple Variability-Encoded Color-Magnitude Diagram
+2610.18601 | 2026-10-13 | 4 au | Daniel Marín Pina, Michela Mapelli, Giuliano Iorio | Dynamical formation of dormant black holes: Predictions for Gaia DR4
+2610.07152 | 2026-10-05 | 8 au | Ilia Kiato, Pierson Lipschultz, Vicky Kalogera | Uncovering the Physical Origins of Black Holes in the Milky Way for Astronomical Surveys
+2610.07487 | 2026-10-05 | 6 au | Pradosh Barun Das, Francesca Primas, Gayandhi De Silva | Barium and europium abundances from the Gaia-ESO Survey using The Cannon
+2610.02783 | 2026-10-02 | 3 au | Alexander L. Wallace, Robert A. Wittenmyer, Jonathan Horner | Joint RV-Astrometric Analysis of two-planet system HD 65216: Prospects for Gaia DR4
+2610.00454 | 2026-09-30 | 4 au | Cheyanne Shariat, Natsuko Yamaguchi, Kareem El-Badry | Gaia neutron stars: demographics, birth rates, and connections to other neutron star populations
+2609.37160 | 2026-09-29 | 22 au | Clarissa R. Do Ó, William Thompson, Dori Blakely | Astrometric Evidence for Outer Giant Planets in Known Exoplanet Systems
+2609.38326 | 2026-09-29 | 1 au | John Soltis | Learning Gaia: A Generative Model Trained on the Gaia Data Release 3 Source Catalog
+2609.35999 | 2026-09-28 | 6 au | Natsuko Yamaguchi, Kareem El-Badry, Reed Essick | Beyond what's observed: hierarchical inference of Gaia astrometric compact-object binaries
+2609.28420 | 2026-09-23 | 62 au | Mace J. Huston, Jessica R. Lu, Casey Y. Lam | A Search For Stellar-mass Black Holes Via Astrometric Microlensing II: 2012-2015 Keck Candidates
+2609.28406 | 2026-09-23 | 24 au | Wilma Kiviaho, Pierre Kervella, Mika Juvela | Interstellar extinction of classical Cepheids from neighboring stars I. Methodology and application to 16 Galactic Cepheids
+2609.24321 | 2026-09-21 | 2 au | Prasid Sandave, Raghuveer Garani | Companion masses of Gaia DR3 AstroSpectroSB1 binaries: a Bayesian forward-modelling framework
+2609.25235 | 2026-09-21 | 4 au | Riano E. Giribaldi, Laura Magrini, Marco Palla | The oldest low-$α$ thin disc stars
+2609.21606 | 2026-09-18 | 5 au | Lorenzo Filipello, William Beordo, Volodymyr Akhmetov | Combining astrometry with pulsar timing: the first joint analysis of very low frequency gravitational waves
+2609.10705 | 2026-09-09 | 4 au | Zofia Kaczmarek, David Sweeney, Łukasz Wyrzykowski | Predictions for astrometric microlensing in Gaia
+2609.09734 | 2026-09-09 | 3 au | William B. Salazar, Steven Giacalone, Andrew W. Howard | Automated Detection of Double-Lined Spectroscopic Binaries in High-Resolution Spectra and a Probabilistic Analysis of Stellar Multiplicity
+2609.09026 | 2026-09-08 | 19 au | Deepak Chahal, Beatrice Caccherano, Edward Gillen | Open Clusters as Laboratories for Cool Star Evolution: Highlights from the Cool Stars 23 Splinter Session
+2609.04077 | 2026-09-03 | 12 au | Rebecca A. Lewis-Merrill, Tuan Do, Matthew W. Hosek | Absolute Motion of the Infrared Counterpart to Sagittarius A* in the Gaia Celestial Reference Frame 3 and Limits on an Intermediate-mass Black Hole Companion
+2609.01377 | 2026-09-01 | 7 au | Guang-Yao Xiao, Huan-Yu Teng, Xiumin Huang | Transiting Planetary Systems with Distant Giant Companions Remain Moderately Coplanar
+2608.30641 | 2026-08-31 | 5 au | L. Decin, K. Sivkova, P. Kervella | Astrometric modeling of unresolved variable binary systems. II. Application to Gaia epoch astrometry of nearby pulsating and convective red giants
+2608.24998 | 2026-08-25 | 9 au | Casey Y. Lam, Jessica R. Lu, Kareem El-Badry | Black hole astrometric binaries in the Roman Galactic Bulge Time Domain Survey
+2608.24556 | 2026-08-25 | 1 au | Hicham Boufourou | Estimator forensics for the wide-binary gravity test: the eccentricity-triple coupling manufactures a pseudo-signal, and a pre-registered protocol for Gaia DR4
+2608.10077 | 2026-08-10 | 2 au | Andrew W. Boyle, Andrew W. Mann | Filling the Gap: Calibrating Gyrochronology at 1.3 Gyr with the Benchmark Cluster NGC-752
+2608.06453 | 2026-08-06 | 15 au | Kareem El-Badry, David W. Latham, Hans-Walter Rix | Spectroscopic follow-up of compact object binary candidates from Gaia DR3: White dwarfs, neutron stars, black holes, and the parallax zeropoint
+2608.05297 | 2026-08-05 | 2 au | Till Sawala, Núria Miret Roig | Expanding stellar associations as Galactic accelerometers
+2608.02814 | 2026-08-03 | 1 au | Henri M. J. Boffin | The Bimodal Mass Ratio Distribution of the Hyades
+2607.25741 | 2026-07-28 | 10 au | K. Deshmukh, S. Geier, H. Sana | Toward 3D orbits of wide sdO/B binaries I. Six composite systems spatially resolved with VLTI/GRAVITY
+2607.22814 | 2026-07-24 | 6 au | Tom Wagg, Katelyn Breivik, Adrian M. Price-Whelan | Charting the Galactic Underworld I: Comprehensive simulations of the kinematics, rates, and demographics of Milky Way black holes
+2607.20725 | 2026-07-22 | 3 au | Giuseppe Viterbo, Jonas Arruda, Tobias Buck | Hierarchical Bayesian inference with compositional score modeling for stellar streams
+2607.20643 | 2026-07-22 | 5 au | Cristina Madurga-Favieres, P. A. Strøm, Thomas G. Wilson | Evidence for a giant companion orbiting Tabby's star
+2607.19584 | 2026-07-21 | 1 au | Valeri V. Makarov | Systematic Effects in Gaia CRF Photometry Related to Scanning Geometry and BP/RP excess factor
+2607.16775 | 2026-07-18 | 12 au | Roberto Molinaro, Vincenzo Ripepi, Marcella Marconi | Determination of [Fe/H] in Fundamental mode Classical Cepheids from Gaia DR3 light curve Fourier parameters
+2607.13711 | 2026-07-15 | 6 au | Tahereh Ramezani, Prapti Mondal, Katerina Neumannova | The different methods to calculate cluster membership probabilities
+2607.13557 | 2026-07-15 | 6 au | A. Garofalo, T. Muraveva, L. Monti | Improving reddening estimates for RR Lyrae stars in the Gaia bands: a machine learning approach to the PAC(Z) relation
+2607.00264 | 2026-06-30 | 26 au | Orlagh L. Creevey, Laia Casamiquela, Yveline Lebreton | Stellar masses and ages in Gaia Data Release 4 from the Final Luminosity Age Mass Estimator algorithm
+2606.28501 | 2026-06-26 | 3 au | Júlia Laguna-Miralles, Vasily Belokurov, Miles Cranmer | A hierarchical Bayesian framework for cosmology using Type 1 AGN variability
+2606.18419 | 2026-06-16 | 6 au | Aryanna Schiebelbein-Zwack, Claire S. Ye, Marta Reina-Campos | The Contribution of Disrupted Dense Star Clusters to Gaia's Compact Object Binaries
+2606.05292 | 2026-06-03 | 5 au | Patryk Iwanek, Piotr A. Kołaczek-Szymański, Dorota M. Skowron | Eppur binaria non é esclusa: Gaia astrometry does not disfavor a binary origin for Long Secondary Periods
+2605.31402 | 2026-05-29 | 6 au | Ye Ding, Shilong Liao, Zhaoxiang Qi | Refining the Gaia DR3 Parallax Zero-point: A Hybrid Approach Combining Global Parametric Correction with Local Refinement
+2605.23388 | 2026-05-22 | 4 au | Sara Jamal, Coryn A. L. Bailer-Jones, Ruth Carballo | Performance analysis of extragalactic classifications in Gaia Data Release 4
+2605.23018 | 2026-05-21 | 15 au | Judah Van Zandt, Brendan Bowler, Erik Petigura | Gaia Exoplanet Orbits, Demographics, and Evolution Survey (GEODES): Characteristics of Three Long-Period Companions Accelerating their Host Stars
+2605.22702 | 2026-05-21 | 10 au | Luana Liberato, Paolo Tanga, David Mary | Follow the wobble: Statistical methods to detect astrometric binary asteroids in Gaia FPR
+2604.18329 | 2026-04-20 | 12 au | Ó. Jiménez-Arranz, M. Schölch, S. Khanna | From Gaia to GaiaNIR: II. A new view of the Milky Way bar
+2604.09767 | 2026-04-10 | 4 au | Cheyanne Shariat, Kareem El-Badry, Morgan MacLeod | Gaia astrometry disfavors a binary origin for long secondary periods
+2604.07068 | 2026-04-08 | 4 au | Elisabeth M. Penderghast, Benjamin C. Bromley, Scott J. Kenyon | An astrometric search for planets in debris disk systems
+2603.26662 | 2026-03-27 | 1 au | Alexander Plavin | Gaia Sees Blazars Move: Locating Optical Flares Using Astrometry
+2603.23028 | 2026-03-24 | 7 au | V. Akhmetov, L. Filipello, M. Crosta | Low-Frequency Stochastic Gravitational-Wave Background in Gaia DR3 catalog
+2603.20429 | 2026-03-20 | 11 au | Giuliano Iorio, Pranav Nagarajan, Alexey Bobrick | Hide and Seek with Gaia. Detectability of Predicted Thin-Disc Metal-Rich RR Lyrae Binaries in Gaia DR3 and DR4
+2603.19402 | 2026-03-19 | 7 au | Alexander Venner, Chelsea X. Huang, David W. Latham | A Planetary Illusion's Funeral: Non-detection of a Gaia DR3 Exoplanet Candidate, and the Role of Intermediate-precision Radial Velocities in Gaia Exoplanet Follow-up
+2603.13860 | 2026-03-14 | 2 au | Shunxuan He, Yang Huang | Three-dimensional reddening maps of the Magellanic Clouds constructed by RR Lyrae stars
+2603.11202 | 2026-03-11 | 14 au | Pablo A. Peña, James S. Jenkins, Fabo Feng | Cold giant discoveries from a joint radial-velocity and astrometry framework
+2603.02198 | 2026-03-02 | 3 au | Thomas A. Baycroft, Amaury H. M. J Triaud, Johannes Sahlmann | Predicting Gaia astrometry's ability to constrain the populations of circumbinary planets
+2602.22816 | 2026-02-26 | 6 au | Marco Delbo, Thomas Dyer, Ullas Bhat | Gaia DR3 supervised classification of asteroid reflectance spectra
+2602.20906 | 2026-02-24 | 8 au | Nicholas Rowell, Michael Davidson, Nigel C. Hambly | Gaia Data Release 4: Modelling of drift-scan related effects in Gaia's point spread function
+2602.10919 | 2026-02-11 | 7 au | Guang-Yao Xiao, Fabo Feng, R. Paul Butler | HD 164604 c: a second giant planet on a 15-yr orbit and the constraint of the planet-planet mutual inclination
+2602.07731 | 2026-02-07 | 17 au | Dori Blakely, William Thompson, Doug Johnstone | Dynamical Mass Constraints on Transition Disk Perturbers with the G23H Catalog
+2602.00235 | 2026-01-30 | 19 au | William Thompson, Dori Blakely, Jerry W. Xuan | Detecting and Characterizing Companions with a Calibrated Gaia DR2, DR3, and Hipparcos Catalog (G23H)
+2601.21125 | 2026-01-28 | 8 au | Ataru Tanikawa, Akito Tajitsu, Satoshi Honda | Discovery of a compact hierarchical triple main-sequence star system while searching for binary stars with compact objects
+2601.15969 | 2026-01-22 | 52 au | M. Wicker, Ł. Wyrzykowski, M. Hundertmark | Gaia20fnr: A binary-lens microlensing event with full orbital motion revealed by four space telescopes

@@ -1,0 +1,2203 @@
+Astronomy & Astrophysics manuscript no. aa63209-26corr ©ESO 2026
+December 3, 2026
+Gaia Data Release 4: A galactic census of stellar magnetic activity
+E. Distefano1 ⋆, A. C. Lanzafame1, 2, A. F. Lanza1, S. Messina1, I. Pagano1, M. Audard3, C. Chaudet4, N. Chornay4,
+B. Holl3, 4, G. Jevardat de Fombelle4, N. Mowlavi3, K. Nienartowicz4, 5, L. Rimoldini4, P. García-Lario6, P. Gavras7,
+D. W. Evans8, M. Riello8, and L. Eyer3
+1 INAF - Osservatorio Astrofisico di Catania, Via S. Sofia 78, 95123 Catania, Italy
+2 Università degli Studi di Catania, Sezione Astrofisica, Dipartimento di Fisica e Astronomia, Via S. Sofia 78, 95123 Catania, Italy
+3 Département d’astronomie, Université de Genève, Chemin Pegasi 51, 1290 Versoix, Switzerland
+4 Département d’astronomie, Université de Genève, Chemin d’Ecogia 16, 1290 Versoix, Switzerland
+5 Sednai Sàrl, Geneva, Switzerland
+6 European Space Agency (ESA), European Space Astronomy Centre (ESAC), Camino bajo del Castillo s/n, Urbanizacion Vil-
+lafranca del Castillo, Villanueva de la Cañada, 28692 Madrid, Spain
+7 Starion for European Space Agency (ESA), Camino bajo del Castillo s/n, Urbanizacion Villafranca del Castillo, Villanueva de la
+Cañada, 28692 Madrid, Spain
+8 Institute of Astronomy, University of Cambridge, Madingley Road, Cambridge CB3 0HA, United Kingdom
+Received 22 September 2026 / Accepted 10 November 2026
+ABSTRACT
+Context. Magnetic activity is a fundamental manifestation of stellar dynamos and plays a key role in stellar evolution, angular
+momentum loss, and the environments of exoplanets. The long baseline and homogeneous multi-band photometry of Gaia enable
+investigations of stellar magnetic variability on timescales ranging from stellar flares to magnetic activity cycles.
+Aims. We present the Gaia DR4 catalogue of stellar magnetic variability, which provides the largest homogeneous census of stellar
+rotation, magnetic activity cycles, stellar flares, and colour variability assembled to date.
+Methods. The Gaia epoch photometry in the G, GBP, and GRP bands was analysed with an upgraded version of the Gaia rotational-
+modulation pipeline. Relative to Gaia DR3, the processing was extended to detect candidate magnetic activity cycles and stellar flares,
+and the rotational-modulation analysis was refined to improve the completeness and reliability of the derived periods. Period searches
+were also performed on Gaia radial-velocity time series for a subset of sources.
+Results. The catalogue contains 17 018 280 photometric rotation periods, 3 118 934 candidate magnetic activity cycles, 89 355 flaring
+stars, and 52 840 radial-velocity periods. It also provides activity diagnostics, colour–brightness correlation coefficients, and qual-
+ity indicators for constructing tailored samples. Comparisons with independent measurements support the reliability of the published
+products. The unprecedented statistical power of the catalogue reveals that the period–amplitude diagram forms a continuous distribu-
+tion structured by two characteristic transition amplitudes, accompanied by systematic variations in the colour–brightness correlation.
+The catalogue also confirms the existence of a substantial population of blueing variables and provides practical diagnostics for
+reducing contamination from eclipsing binaries.
+Conclusions. The Gaia DR4 catalogue provides the first homogeneous Galactic-scale characterisation of stellar magnetic variability,
+combining rotation periods, candidate magnetic activity cycles, flare detections, colour variability, and periodic radial-velocity signals
+within a common framework. It provides a legacy resource for studies of stellar magnetism, evolution, and exoplanet host stars.
+Key words. catalogs – stars: activity – stars: rotation – stars: statistics – stars: variables: general – surveys
+1. Introduction
+The Gaia photometric time series are well suited to detecting
+variability phenomena associated with solar-like magnetic activ-
+ity, that is, magnetic variability produced by the interplay be-
+tween stellar rotation, convection, and surface magnetic struc-
+tures (Brun & Browning 2017). Such variability is observed in a
+broad range of late-type stars, including main-sequence dwarfs,
+magnetically active binary systems such as RS CVn stars, and
+pre-main-sequence objects such as T Tauri stars (Bertout 1989;
+Berdyugina 2005).
+In these stars, magnetically active regions, unevenly dis-
+tributed over the stellar photosphere and composed of cool spots
+and bright faculae, evolve with time and produce brightness vari-
+ations in stellar light curves (Strassmeier 2009; Shapiro et al.
+⋆ Corresponding author: e-mail: elisa.distefano@inaf.it
+2014). The timescales on which these variations occur range
+from a few minutes in the case of flare events (Kowalski 2024) to
+several years in the case of magnetic activity cycles analogous to
+the 11-year Schwabe cycle observed in the Sun (Baliunas et al.
+1995; Jeffers et al. 2023). On timescales of days, the light curves
+of solar-like variables are typically dominated by rotational mod-
+ulation, that is, a quasi-periodic variation induced by stellar rota-
+tion that modulates the visibility of magnetically active regions
+on the stellar surface (e.g. Notsu et al. 2013; Boch & Fernique
+2014).
+The Gaia mission (Gaia Collaboration et al. 2016) provides
+photometric observations in three broad bands (G, GBP, and GRP)
+collected over a time baseline of several years. Although Gaia
+time series are sparsely and irregularly sampled, this observ-
+ing strategy enables the investigation of stellar magnetic activ-
+ity over a wide range of timescales. Before the launch of the
+Article number, page 1
+arXiv:2612.02744v1  [astro-ph.SR]  1 Dec 2026
+A&A proofs: manuscript no. aa63209-26corr
+mission, simulations predicted that stellar rotation periods could
+be successfully recovered over a large fraction of the sky, with
+the recovery efficiency depending on the Gaia scanning law and
+sky position (Distefano et al. 2012). This prediction was sub-
+sequently confirmed by the first Gaia catalogues of solar-like
+variables (Lanzafame et al. 2018; Distefano et al. 2023), which
+measured the rotation periods of several hundred thousand stars
+from rotational modulation. Subsequent studies showed that the
+same photometric time series also enable the detection of long-
+term brightness variations associated with magnetic activity cy-
+cles (Distefano & Lanzafame 2020) and of stellar flare events,
+for which a lower limit to the released energy can be estimated
+(Distefano et al. 2026). In addition, the simultaneous observa-
+tions in the three photometric bands allow the analysis of corre-
+lations between magnitude and colour variations, providing di-
+agnostics of the relative contribution of cool spots and bright
+faculae to the observed variability (Distefano et al. 2023).
+In this paper, we present the analysis of the Gaia Data Re-
+lease (DR) 4 photometric time series of solar-like variables ob-
+served in the G, GBP, and GRP bands. The pipeline developed for
+DR2 and DR3 was substantially improved and extended. New
+modules were introduced to detect magnetic activity cycles and
+stellar flare events, and the rotational modulation module was
+refined to better exploit the information content of the G-band
+photometry. In addition, radial velocity time series obtained with
+the Gaia Radial Velocity Spectrometer (RVS) were analysed for
+a subset of stars to search for periodic radial velocity variations.
+The target selection strategy was also revised with respect
+to Gaia DR3. In the previous release, only photometric time se-
+ries with a sampling suitable for detecting rotational modulation
+were processed, excluding regions of the sky characterised by in-
+adequate scanning-law coverage. In particular, the Gaia tempo-
+ral sampling is generally denser at intermediate ecliptic latitudes
+and in the vicinity of the ecliptic poles, while it becomes sparser
+at other latitudes (Distefano et al. 2012). This is the case for the
+original Kepler field (Koch et al. 2010), centred at an ecliptic lat-
+itude of approximately 65 deg (Borucki et al. 2010).
+In DR4, these selection criteria were relaxed and the time se-
+ries with less favourable temporal sampling were also analysed.
+Although reliable rotation periods cannot always be determined
+for these sources, the multi-band photometry still provides valu-
+able diagnostics of magnetic activity. In particular, the simul-
+taneous observations in the G, GBP, and GRP bands allow the
+determination of the Pearson correlation coefficient ρ0 between
+magnitude and colour variations, while the extended temporal
+baseline enables the detection of long-term magnetic activity cy-
+cles.
+The combination of the extended DR4 temporal baseline,
+the improved processing pipeline, and the revised target selec-
+tion enabled the characterisation of the magnetic activity prop-
+erties of an unprecedented number of stars. The resulting cat-
+alogue contains 17 018 280 rotation periods, 3 118 934 mag-
+netic activity cycle periods, 89 355 flaring stars, and 52 840 ra-
+dial velocity periods. The results of the rotational-modulation,
+magnetic-cycle, and radial-velocity analyses are published in the
+Gaia Archive table gaiadr4.vari_rotation_modulation,
+and the results of the flare analysis are provided in
+gaiadr4.vari_flaring_star. For each source, the catalogue
+also provides magnetic activity indicators and quality flags that
+can be used to assess the reliability of the detected rotation peri-
+ods.
+The catalogue presented here provides a unique resource for
+studies of solar-like magnetic activity and its connection with
+stellar structure, magnetic dynamos, and exoplanet systems. Its
+scientific applications span several areas of stellar astrophysics,
+including:
+– Constraining models of stellar angular momentum evolu-
+tion and magnetic activity across the pre-main-sequence and
+main-sequence phases through the relation between stel-
+lar rotation and magnetic activity (e.g. Skumanich 1972;
+Bouvier et al. 1997; Barnes 2003; Eggenberger et al. 2012;
+Lanzafame & Spada 2015; Getman et al. 2023).
+– Testing stellar dynamo models through the relation
+between rotation period and magnetic activity cycle
+length (Brandenburg et al. 1998; Saar & Brandenburg 1999;
+Boro Saikia et al. 2018; Chahal et al. 2025).
+– Investigating the occurrence and properties of stellar flares,
+particularly in M dwarfs, and their implications for planetary
+habitability (e.g. Günther et al. 2020).
+The Gaia catalogue also provides an important comple-
+ment to other large photometric surveys. For example, it pro-
+vides measurements of the Pearson correlation coefficient be-
+tween magnitude and colour variations (ρ0) for 148 991 Ke-
+pler targets and magnetic activity cycle periods for 2024 of
+them, complementing the high-cadence, single-band photome-
+try provided by Kepler (Koch et al. 2010). Similar synergies ex-
+ist with K2 (Howell et al. 2014), the Transiting Exoplanet Sur-
+vey Satellite (TESS; Ricker et al. 2015), and the Zwicky Tran-
+sient Facility (ZTF; Masci et al. 2019). In the coming years, the
+Gaia magnetic-variability catalogue will also provide a valu-
+able complement to observations from the Vera C. Rubin Ob-
+servatory Legacy Survey of Space and Time (LSST; Ivezi´c et al.
+2019), PLATO (PLAnetary Transits and Oscillations of stars;
+Rauer et al. 2025), and the Galactic Bulge Time Domain Sur-
+vey of the Nancy Grace Roman Space Telescope (Akeson et al.
+2019; Roman Committees 2025).
+This paper is organised as follows. In Sect. 2 we describe the
+processing pipeline used to analyse the Gaia DR4 photometric
+time series. In Sect. 3 we validate the catalogue through com-
+parisons with previously published datasets and assess its com-
+pleteness as a function of ecliptic latitude. In Sect. 4 we discuss
+the main properties of the catalogue, with particular emphasis on
+the period–amplitude diagram, and highlight some of its scien-
+tific applications. In Sect. 5 we summarise our conclusions. Ap-
+pendix A compares the rotational-modulation catalogues pub-
+lished in Gaia DR2, DR3, and DR4. Appendix B assesses the
+impact of binary contamination on the rotational-modulation cat-
+alogue and presents practical diagnostics that enable users to
+construct cleaner samples tailored to their scientific applications.
+2. Method
+The Gaia DR4 catalogue of magnetically active stars was pro-
+duced using the rotational modulation pipeline developed within
+the Gaia Data Processing and Analysis Consortium (DPAC).
+The pipeline was first introduced for the analysis of Gaia
+DR2 photometric time series (Lanzafame et al. 2018) and sub-
+sequently extended and refined for DR3 (Distefano et al. 2023).
+The rotational modulation pipeline, together with the flare detec-
+tion module, is also described by Distefano et al. (2026), where
+the methodology adopted for the identification of stellar flares in
+Gaia photometric time series was presented and applied to the
+DR3 data.
+The photometric input time series were obtained from
+the preprocessing operator chain of Coordination Unit 7
+(CU7), responsible for variability analysis, as described in
+Article number, page 2
+E. Distefano et al.: Gaia Data Release 4: A galactic census of stellar magnetic activity
+Sect. 15.2.3.2 of Audard et al. (2026). Specifically, we used
+the G-band recomputed field-of-view photometry and the
+GBP and GRP field-of-view photometry, processed up to the
+ErrorRenormalizationOperator stage (shorthand ENRO).
+Since the core methodology remains unchanged with respect
+to DR3, we do not repeat here the full description of the pipeline.
+Instead, we briefly summarise the processing scheme and de-
+scribe the modifications introduced for DR4, which were pri-
+marily aimed at increasing the completeness of the catalogue
+and improving the reliability of the derived rotation periods and
+magnetic-activity indicators.
+2.1. Input sample selection
+Candidate magnetically active stars were selected by combin-
+ing astrophysical and time-series sampling criteria. Sources were
+first required to lie within a region of the (GBP − GRP, MG) dia-
+gram expected to contain solar-like stars. Relative to the DR3
+selection, the adopted boundaries were expanded to include pre-
+main-sequence stars, which are expected to exhibit enhanced
+magnetic activity and rotational variability. In particular, we se-
+lected stars within the following colour and absolute magnitude
+ranges, with both quantities expressed in magnitudes:
+{0.6 mag≤ GBP − GRP < 1.7 mag,
+−1.3851 + 4.4(GBP − GRP)< MG < 2.873 + 3.545(GBP − GRP),
+while for
+{GBP − GRP ≥ 1.7 mag,
+2.0999 + 2.35(GBP − GRP)< MG < 0.853 + 4.733(GBP − GRP).
+The time-series sampling criteria were also revised. In
+DR3, the rotational-modulation analysis was performed only for
+sources from which at least one segment spanning up to 120 d
+and containing at least 12 observations could be extracted. Con-
+sequently, many stars located in regions of the sky with un-
+favourable Gaia sampling, including a large fraction of the Ke-
+pler field, were excluded from the catalogue.
+For DR4, the maximum segment length was increased to
+140 d while preserving the minimum requirement of 12 obser-
+vations per segment. Moreover, sources that do not satisfy this
+segmentation criterion are no longer excluded from the analysis,
+provided that the following conditions on the G magnitude and
+the number of observations are satisfied:
+{G < 17.6 mag,
+Nobs > 30.
+The magnitude threshold was chosen to retain approximately
+98% of the solar-like stars observed by the Kepler mission while
+avoiding a substantial increase in the number of faint sources
+with poorly sampled photometric time series.
+2.2. Rotational modulation analysis
+The rotational-modulation pipeline adopted for Gaia DR4 fol-
+lows the methodology developed for Gaia DR3 (Distefano et al.
+2023), while retaining the period-search algorithm originally de-
+scribed by Lanzafame et al. (2018). As described in Sect. 2.1,
+the DR4 input sample was extended to include sources that do
+not satisfy the segmentation criteria adopted in Gaia DR3. For
+these sources, the period search was performed only on the full
+G-band photometric time series.
+The period search was performed over the range 0.28 ≲
+Prot ≤ 60 d, as in the previous implementations of the rotational-
+modulation pipeline (Lanzafame et al. 2018; Distefano et al.
+2023). The lower limit avoids the strong alias around 0.25 d as-
+sociated with the Gaia scanning law, while the 60 d upper limit
+was originally set to half the 120 d maximum segment length
+adopted for DR2 and DR3. The period-search range was retained
+unchanged for DR4.
+Whenever one or more valid segments can be extracted, the
+period search was performed on both the full photometric time
+series and on each individual segment. Candidate periods were
+grouped according to their mutual consistency, adopting a rel-
+ative tolerance of 20%. The group containing the largest num-
+ber of mutually consistent periods was selected, and the final
+rotation period was computed as the mean of the periods be-
+longing to this group, following the procedure described by
+Lanzafame et al. (2018). In the case of multiple groups with the
+same maximum number of periods, the group with the lowest
+mean false-alarm probability (FAP) was selected.
+Several improvements were introduced with respect to Gaia
+DR3:
+– The maximum segment length was increased from 120 to
+140 d, while preserving the minimum requirement of 12 ob-
+servations per segment. This choice is motivated by recent
+estimates of starspot lifetimes based on Kepler photometry
+(Basri et al. 2022) and increases the number of sources for
+which valid segments can be extracted.
+– An iterative cleaning procedure was introduced. After an ini-
+tial period determination, a sinusoidal model was fitted to the
+light curve and the residuals were inspected for outliers using
+the standard boxplot-whisker criterion. Measurements with
+residuals outside the interval [Q1 − 1.5 IQR, Q3 + 1.5 IQR]
+were rejected, and the period search was repeated on the
+cleaned time series. Here, IQR = Q3 − Q1 is the interquar-
+tile range, and Q1 and Q3 are the first and third quar-
+tiles, respectively. This procedure helps to retain sources in
+which isolated events, such as flares, produce large devia-
+tions from an otherwise significant rotational modulation.
+However, the removal of strongly deviant points can also
+make some eclipsing-binary light curves appear more sinu-
+soidal, thereby increasing contamination by binary systems.
+The impact of this contamination is quantified and discussed
+in Appendix B.
+– The period-validation criteria were revised. Different FAP
+thresholds were adopted according to the level of indepen-
+dent confirmation of the detected period: 0.025 for periods
+confirmed by multiple analysed time-series segments and
+10−4 for periods derived from a single analysed time-series
+segment. The FAP was computed using the analytical for-
+mulation of Baluev (2008), as in the previous implementa-
+tions of the rotational-modulation pipeline (Lanzafame et al.
+2018).
+– The minimum phase coverage required for period validation
+was increased from 40% to 55% of the rotational cycle. At
+least one segment contributing to the final period determina-
+tion was required to satisfy this criterion, reducing the num-
+ber of aliases caused by poor phase sampling.
+The adopted methodology, based on a Lomb–Scargle period
+search and sinusoidal modelling of the rotational modulation,
+provides a simplified description of stellar variability. In par-
+ticular, the evolution of active regions, differential rotation, and
+Article number, page 3
+A&A proofs: manuscript no. aa63209-26corr
+complex spot distributions can produce non-sinusoidal or time-
+dependent signals that are not fully captured by this approach.
+The analysis of individual 140 d segments partially mitigates
+these effects by allowing the rotational modulation to evolve
+over the observational baseline. More flexible approaches, such
+as Gaussian processes with quasi-periodic kernels, could provide
+a more realistic description of stellar variability. However, their
+application to Gaia photometric time series is complicated by
+the sparse and highly irregular temporal sampling, with gaps of
+several tens of days between groups of observations. Under these
+conditions, the additional model parameters may be poorly con-
+strained, and a more flexible description of the variability would
+not necessarily lead to more reliable rotation periods. Together
+with the substantially higher computational cost, these consid-
+erations favour the simpler approach adopted for the analysis of
+millions of sources. The reliability criteria adopted for the pub-
+lished rotation periods are described in the following subsection.
+2.3. Catalogue samples
+The Gaia DR4 rotational-modulation catalogue can be divided
+into three samples according to the level of independent con-
+firmation of the detected rotation period. The ‘Gold’ sample
+comprises 7 465 988 sources for which the final rotation pe-
+riod is independently recovered, within the adopted 20% rel-
+ative tolerance, in at least two 140 d segments, and represents
+the highest-confidence sample. The ‘Silver’ sample comprises
+3 988 413 sources for which the final rotation period is recov-
+ered in a single 140 d segment. The ‘Bronze’ sample initially
+comprises 10 815 582 sources for which the rotation period is
+detected only in the full photometric time series and therefore
+lacks independent confirmation from the segmented analyses.
+After the additional cleaning procedure described in Sect. 2.4,
+5 563 879 sources are retained in the published Bronze sample.
+The Gold, Silver, and published Bronze samples together com-
+prise 17 018 280 sources in the final rotational-modulation cata-
+logue.
+The published catalogue does not include an explicit flag
+identifying the Gold, Silver, and Bronze samples. However, the
+three samples can be uniquely reconstructed from the released
+rotational-modulation parameters. The SQL queries and exam-
+ple Python scripts used for this purpose are provided in the com-
+panion GitHub repository.
+2.4. Cleaning of the Bronze sample
+Period searches in Gaia time series are known to produce spuri-
+ous detections clustered around characteristic periods associated
+with the scanning law (Holl et al. 2023). In the DR4 rotational-
+modulation sample, the most prominent of these features oc-
+cur at approximately 30.9, 41.5, and 53.7 d. Figure 1 compares
+the rotation-period distributions of the Gold, Silver, and Bronze
+samples and shows that the incidence of these features strongly
+depends on the level of independent confirmation of the detected
+period.
+The Gold sample shows no prominent excesses at these
+characteristic periods. In the Silver sample, only weak resid-
+ual excesses are visible, each involving less than 1% of the
+sources. In contrast, the Bronze sample shows prominent peaks
+at the same periods, indicating a substantially larger contri-
+bution from spurious detections. We therefore applied an ad-
+ditional cleaning procedure to the Bronze sample, while no
+analogous filtering was applied to the Gold or Silver sam-
+ples. To reduce this contamination, we investigated several
+quality indicators available in the Gaia archive. Among those
+tested, the image parameter determination (IPD) correlation
+indicator, available in the phot_g_corr_ipd column of the
+gaiadr4.spurious_signals table and hereafter denoted by
+corripd, provided the best compromise between the rejection
+of spurious detections and the preservation of genuine periodic
+variables. This indicator is defined and described in detail by
+Holl et al. (2023). Large absolute values of corripd are frequently
+associated with problematic IPD and can introduce artificial vari-
+ability signals in the photometric time series.
+The threshold on |corripd| was determined empirically by
+comparing the fraction of sources rejected within the three
+scanning-law peak regions with the fraction retained outside
+these regions. We considered intervals of ±0.5 d around the
+characteristic periods of approximately 30.9, 41.5, and 53.7 d.
+A threshold of|corripd| < 0.42 removes approximately 90%
+of the sources within these regions, while retaining about 69%
+of the sources at other periods. Increasing the rejection frac-
+tion to 95% would require a substantially more stringent thresh-
+old,|corripd| < 0.16, for which only about 41% of the sources
+outside the affected period ranges are retained. We therefore
+adopted|corripd| < 0.42 as a compromise between suppressing
+the scanning-law features and limiting the loss of sources at other
+periods. The bottom-right panel of Fig. 1 illustrates the effect
+of this filtering: the scanning-law peaks are strongly suppressed
+while the overall shape of the period distribution is preserved.
+Of the 10 815 582 sources in the initial Bronze sample,
+5 300 829 satisfy the adopted|corripd| < 0.42 criterion. An addi-
+tional 263 050 sources that do not satisfy this criterion are nev-
+ertheless retained because they are identified as activity-cycle
+candidates. The periods associated with these cycles lie in a fre-
+quency range that is much less affected by the scanning-law-
+related spurious signals considered here. The final published
+Bronze sample therefore comprises 5 563 879 sources.
+The sky distributions of the Gold, Silver, and published
+Bronze samples are shown in Fig. 2. The Gold and Silver sam-
+ples clearly reflect the non-uniform Gaia scanning law because
+they require the extraction of one or more valid 140 d segments
+containing at least 12 observations. Consequently, they are pref-
+erentially concentrated around ecliptic latitudes β ≈ ±45 deg,
+where the number of observations is largest, and become pro-
+gressively depleted towards the ecliptic poles.
+The Gold sample is almost absent in the vicinity of the eclip-
+tic poles. In these regions, the Gaia sampling generally allows
+the extraction of only a single valid segment, typically corre-
+sponding to the initial ecliptic pole scanning law phase. As a
+consequence, sources located close to the ecliptic poles cannot
+satisfy the Gold requirement of two independent segment detec-
+tions and are instead represented in the Silver and Bronze sam-
+ples.
+Outside the ecliptic-pole regions, the Gold and Silver sam-
+ples show similar sky distributions, both reflecting the non-
+uniform Gaia scanning law. Indeed, both samples are preferen-
+tially found in regions where the photometric sampling allows
+the extraction of at least two valid 140 d segments containing at
+least 12 observations. The distinction between the two samples
+is then determined by the repeatability of the detected rotation
+period: Gold sources exhibit a significant period in at least two
+independent segments, whereas Silver sources show a significant
+detection in only one segment. In contrast, the published Bronze
+sample is much less affected by this selection effect because its
+rotation periods are derived exclusively from the full photomet-
+Article number, page 4
+E. Distefano et al.: Gaia Data Release 4: A galactic census of stellar magnetic activity
+Fig. 1: Rotation-period distributions of the Gold (a), Silver (b), Bronze (c), and published Bronze (d) samples. The dashed vertical
+lines indicate the principal scanning-law-related periods discussed in the text (≈ 30.9,≈ 41.5, and≈ 53.7 d). Different y-axis ranges
+are used for the upper and lower panels.
+ric time series and therefore do not require the extraction of valid
+140 d segments.
+2.5. Photometric activity indicators
+The catalogue provides two complementary families of pho-
+tometric activity indicators. The first is based directly on the
+observed photometric variability, while the second is derived
+from the amplitudes of the sinusoidal models fitted to the light
+curves. The two families were computed independently for each
+140 d segment and for each Gaia passband, denoted here by
+X∈{G, GBP, GRP}.
+The first family is based on the percentile activity index,
+Aperc,X = m95th,X − m5th,X , (1)
+where m95th,X and m5th,X are the 95th and 5th percentile magni-
+tudes measured in passband X, respectively. This quantity pro-
+vides a robust estimate of the photometric variability amplitude
+while remaining relatively insensitive to isolated outliers. It is
+conceptually similar to the percentile-based variability metric in-
+troduced by Basri et al. (2011) for Kepler light curves, although
+their metric was defined in relative flux rather than magnitude
+and over a different time baseline.
+The activity indices are computed for every analysed seg-
+ment and for the full Gaia time series in each Gaia passband.
+Several summary statistics, including the minimum, mean, max-
+imum, and full-time-series activity indices, can be readily de-
+rived from these values. For convenience, the catalogue directly
+provides the maximum segment activity index in the G band. Ex-
+ample Python scripts for deriving the remaining quantities are
+available in the companion GitHub repository.
+The second family is based on the amplitudes of the sinu-
+soidal models. For each segment contributing to the determina-
+tion of the rotation period, the light curve in passband X is mod-
+elled as
+mX (t) = c0,X + csin,X sin
+(2πt
+P
+)
++ ccos,X cos
+(2πt
+P
+)
+, (2)
+where P is the rotation period and c0,X , csin,X , and ccos,X are the
+fitted coefficients. The corresponding fitted amplitude is
+Afit,X = 2
+√
+c2 sin,X + c2 cos,X . (3)
+The fitted amplitudes are therefore available for all three
+Gaia passbands. For convenience, the catalogue directly pro-
+vides the minimum, mean, and maximum fitted amplitudes in
+the G band. The corresponding quantities for the GBP and GRP
+bands can be readily derived from the published sinusoidal coef-
+ficients.
+Article number, page 5
+A&A proofs: manuscript no. aa63209-26corr
+Fig. 2: Sky distributions in ecliptic coordinates of the Gold (top), Silver (middle), and published Bronze (bottom) samples. The
+latter includes only the Bronze sources retained after the cleaning procedure described in Sect. 2.4.
+For Bronze sources, only one fitted amplitude is available,
+corresponding to the sinusoidal model fitted to the full photo-
+metric time series. Consequently, the minimum, mean, and max-
+imum fitted amplitudes are identical.
+Unlike the percentile-based activity indices, which measure
+the total photometric variability within a segment, the fitted am-
+plitudes trace only the periodic component associated with stel-
+lar rotation. Together, these two sets of indicators provide com-
+plementary insights into the overall level of stellar magnetic ac-
+tivity and the amplitude of its rotational modulation.
+2.6. Flare detection
+Flare events were identified using the Gaia DPAC flare-detection
+pipeline described in detail by Distefano et al. (2026). Candidate
+flare events were first identified using two complementary ap-
+proaches. The first detected photometric outliers that deviated
+from the best-fitting linear relation between the G-band magni-
+tude and the simultaneous GBP − GRP colour within each anal-
+ysed segment (as described in Distefano et al. 2026). The second
+identified outliers from the sinusoidal model describing the ro-
+tational modulation whenever a significant rotation period was
+Article number, page 6
+E. Distefano et al.: Gaia Data Release 4: A galactic census of stellar magnetic activity
+detected. The resulting candidates were subsequently validated
+through a series of photometric consistency tests, including the
+statistically significant brightening and simultaneous blueing ex-
+pected during stellar flares.
+The detection of flares is strongly affected by the highly non-
+uniform temporal sampling of Gaia. Each photometric point cor-
+responds to a transit of the source across the Gaia focal plane,
+during which quasi-simultaneous measurements in the G, GBP,
+and GRP bands are acquired, with individual CCD integration
+times of approximately 4.4 s. Consecutive transits can be sepa-
+rated by approximately 106.5 m or 4.2 h, while longer gaps of
+days to weeks occur between groups of observations, depending
+on the scanning law and the position of the source on the sky
+(Eyer & Mignard 2005; Distefano et al. 2012). Although some
+flare events can therefore be sampled by multiple closely spaced
+observations, the sparse temporal coverage generally prevents a
+detailed reconstruction of their evolution.
+A key step of the validation procedure was the estimation of
+the stellar quiet state at the epoch of the candidate event. When
+a significant rotation period was detected in the corresponding
+segment, the quiet state was defined by the sinusoidal model
+evaluated at the flare epoch. Otherwise, it was approximated by
+the clipped mean photometry of the corresponding segment after
+excluding the candidate outliers.
+The flare amplitudes reported in the
+gaiadr4.vari_flaring_stars catalogue table are mea-
+sured with respect to the adopted quiet-state model in the three
+Gaia photometric bands. Amplitudes derived from the sinu-
+soidal model are generally more reliable because they account
+for the rotational variability of the star, whereas amplitudes
+measured relative to the mean segment properties are affected
+by larger uncertainties (Distefano et al. 2026). The catalogue
+therefore includes a flag identifying the adopted quiet-state
+model for each flare event.
+Since an observation in which a flare is detected can sam-
+ple any phase of its evolution, the reported flare amplitudes
+should be regarded as lower limits to the true flare amplitudes.
+In addition, Distefano et al. (2026) describe a method for esti-
+mating lower limits to flare temperatures and energies. Unlike
+the flare amplitudes, these quantities are not included in the
+gaiadr4.vari_flaring_stars table, but can be derived us-
+ing the Python scripts available in the companion GitHub repos-
+itory (Sect. 5).
+2.7. Colour–magnitude correlation analysis
+The Gaia photometric time series were also analysed to charac-
+terise the correlation between brightness and colour variations.
+For each source and for each time-series segment, a robust lin-
+ear regression was performed between the G magnitude and the
+GBP − GRP colour measurements, and the slope and intercept of
+the best-fitting straight line were estimated (see Lanzafame et al.
+2018 for details of the regression algorithm).
+For each segment, the Pearson correlation coefficient
+r0(G, GBP − GRP) and its associated p value were also computed.
+Positive values of r0 indicate that the source becomes redder as
+it fades, whereas negative values indicate that it becomes bluer
+as it fades. Values close to zero correspond to weak or absent
+colour–magnitude correlations. All these quantities were com-
+puted only for segments containing at least 12 epochs with valid
+measurements in all three Gaia photometric bands.
+The segment-by-segment values of the regression parameters
+and correlation statistics are published in the catalogue through
+the following arrays:
+segments_color_mag_slope,
+segments_color_mag_intercept,
+segments_correlation_coefficient,
+segments_correlation_significance.
+These quantities are provided for all analysed segments, includ-
+ing those for which no significant rotational modulation period
+is detected.
+The published arrays can be combined to derive global
+descriptors of the colour–magnitude behaviour of individual
+sources, including the overall strength, statistical significance,
+and temporal stability of the correlation across the Gaia observ-
+ing interval. Example Python scripts illustrating these calcula-
+tions from the published arrays are provided in the companion
+GitHub repository.
+2.8. Activity cycle detection
+Long-term photometric variability associated with magnetic ac-
+tivity cycles was searched for using the full Gaia G-band time
+series of each source, which provides the highest signal-to-
+noise ratio among the three Gaia photometric bands. Unlike the
+rotational-modulation analysis, which was performed on indi-
+vidual time-series segments, the cycle search exploited the entire
+observational baseline to identify quasi-periodic variations in the
+mean brightness level.
+Candidate cycle periods were identified using a generalised
+Lomb–Scargle periodogram (Zechmeister & Kürster 2009). The
+search was restricted to periods between 200 d and 0.75 T, where
+T is the total duration of the observations. The lower limit re-
+duces contamination from spurious periods introduced by the
+Gaia scanning law, in particular the well-known feature around
+∼ 182 d (Holl et al. 2023).
+The DR4 photometric time series span 1866 d, correspond-
+ing to a maximum searched period of approximately 1400 d.
+The upper limit of 0.75 T allows approximately 1.3 cycles to
+be sampled over the observational baseline. Although at least
+two complete cycles are generally preferable for establishing a
+reliable periodicity, we adopted this less restrictive threshold to
+retain potential long-period activity cycles. Periods approaching
+this upper limit should therefore be interpreted with caution, as
+stochastic long-term variability or secular trends cannot be ruled
+out.
+For each detected cycle candidate, the pipeline determined
+the best-fitting sinusoidal model and estimated the cycle period
+(cycle_period), its uncertainty (cycle_period_error), and
+the associated FAP (cycle_period_fap). The FAP was com-
+puted using the analytical formulation of Baluev (2008). Only
+candidates satisfying FAP < 10−4 are included in the catalogue,
+while the published FAP values allow users to adopt more con-
+servative selection criteria when constructing high-confidence
+samples.
+Figures 3 and 4 illustrate representative examples of long-
+term photometric variability detected by the pipeline. Figure 3
+shows two sources for which only cycle modulation was de-
+tected, including one also observed by the Kepler mission. Fig-
+ure 4 presents two additional sources exhibiting both magnetic
+activity cycles and rotational modulation, one of which also dis-
+plays a flare event within the same time-series segment.
+2.9. Radial-velocity period detection
+The same period-search algorithm described in Sect. 2.8 was
+also applied to the Gaia RVS radial-velocity time series. In this
+Article number, page 7
+A&A proofs: manuscript no. aa63209-26corr
+Fig. 3: Examples of sources showing long-term photometric
+modulation attributed to magnetic activity cycles. The two pan-
+els correspond to two different individual sources. The G-band
+time series are shown together with the best-fitting sinusoidal
+models (solid curves). No significant rotational modulation is
+detected for either source. The source shown in the lower panel,
+Gaia DR4 2052721108793208064 (KIC 3853405), was also ob-
+served by the Kepler mission (Borucki et al. 2010).
+case, the input data consist of the epoch radial-velocity mea-
+surements rather than the photometric time series. Periodicities
+were searched over the same period range and using the same
+Lomb–Scargle analysis, FAP threshold, and uncertainty estima-
+tion adopted for the activity-cycle search.nFor each source, the
+catalogue provides the detected radial-velocity period, its uncer-
+tainty, and the associated FAP.
+3. Catalogue validation
+3.1. Detection efficiency
+The rotational-modulation analysis was applied to a pre-selected
+sample of candidate late-type stars, defined through broad
+colour–magnitude criteria and requirements on the time-series
+sampling (Sect. 2.1). Following the definition adopted for Gaia
+DR3, the detection efficiency is defined as the fraction of se-
+lected sources for which the pipeline returns a validated rotation
+period,
+η = Ndet
+Nsel
+, (4)
+where Ndet is the number of sources with a validated rotation
+period and Nsel is the total number of sources selected for the
+rotational-modulation analysis. This operational definition does
+not distinguish between correctly recovered rotation periods and
+residual spurious or incorrect detections, and not all selected
+sources are necessarily expected to show detectable photomet-
+ric rotational modulation. Nevertheless, the dependence ofη on
+magnitude and ecliptic latitude provides a useful empirical diag-
+nostic of the performance of the pipeline under different photo-
+metric and sampling conditions.
+Figure 5 compares the detection efficiency achieved in DR2,
+DR3, and DR4 as a function of G magnitude and ecliptic lati-
+tude. Compared with the previous releases, the DR4 catalogue
+reaches detection efficiencies more than an order of magnitude
+higher over a large fraction of the explored parameter space. This
+improvement reflects both the longer observational baseline and
+the enhancements introduced in the DR4 photometric processing
+and period-search pipeline, demonstrating a substantial increase
+in the capability of the pipeline to detect rotational-modulation
+signals in the Gaia photometric time series.
+The upper panel shows that the detection efficiency reaches
+its maximum at intermediate magnitudes and gradually de-
+creases towards fainter sources as the photometric precision
+degrades. In the bright regime, local minima coincide with
+transitions across CCD gate and window-class configurations,
+which are calibrated independently in the photometric process-
+ing (Riello et al. 2021).
+The lower panel highlights the strong dependence of the de-
+tection efficiency on ecliptic latitude, reflecting the non-uniform
+sky coverage produced by the Gaia scanning law. The highest
+efficiencies occur around|β|≈ 45 deg, where the nominal scan-
+ning law provides the largest number of observations, while sec-
+ondary maxima near the ecliptic poles originate from the eclip-
+tic pole scanning law adopted during the commissioning phase
+of the mission (Gaia Collaboration et al. 2016). Despite the dra-
+matic increase in detection efficiency from DR2 and DR3 to
+DR4, the overall shape of the distributions remains remarkably
+similar, indicating that the magnitude and latitude dependences
+are primarily driven by the Gaia observing strategy.
+Finally, we note that the rotation-period recovery efficiency
+also depends on the period itself. Simulations of Gaia time-
+series sampling by Distefano et al. (2012) showed that the re-
+covery efficiency decreases towards longer rotation periods.
+3.2. Sensitivity to low-amplitude rotational modulation
+Figure 6 shows the distribution of the maximum percentile am-
+plitude, max(Aperc), as a function of the mean G magnitude
+and the median re-normalised uncertainties of the Gaia G-band
+epoch photometry (Evans et al. 2026). The lower envelope of
+the detected amplitude distribution broadly follows the mag-
+nitude dependence of the photometric uncertainties, indicating
+that photometric precision plays an important role in determin-
+ing the sensitivity of the rotational-modulation pipeline to low-
+amplitude signals.
+Interestingly, the catalogue also contains sources with de-
+tected amplitudes smaller than the typical single-epoch photo-
+metric uncertainty. This is possible because the detection of pe-
+riodic signals relies on the combined information from multiple
+observations within each time-series segment. Consequently, co-
+herent periodic variability can be identified even when its ampli-
+tude is smaller than the uncertainty associated with an individual
+measurement.
+To illustrate the reliability of low-amplitude detections,
+Fig. 7 presents three examples of rotational-modulation sig-
+nals independently detected in Gaia and TESS photometry
+(Boyle et al. 2026). The Gaia light curves are shown folded
+with the periods derived by the rotational-modulation pipeline,
+together with the corresponding sinusoidal fits. For TESS, we
+show selected time intervals spanning approximately three rota-
+tion cycles, which allow the periodic modulation to be clearly
+visualised.
+The first two examples have Gaia fitted peak-to-peak ampli-
+tudes of only 1.50 and 2.18 mmag, respectively. Despite these
+small amplitudes, the periods recovered from Gaia and TESS
+are in close agreement. The third example, with an amplitude
+of approximately 9 mmag, shows an even closer correspondence
+between the periods measured by the two surveys. These exam-
+ples provide independent confirmation that the Gaia rotational-
+modulation pipeline can recover genuine periodic signals with
+amplitudes of only a few millimagnitudes.
+Article number, page 8
+E. Distefano et al.: Gaia Data Release 4: A galactic census of stellar magnetic activity
+Fig. 4: Examples of sources exhibiting long-term magnetic activity cycles and rotational modulation. Left panels: Source with both
+cycle and rotational modulation. Right panels: Source in which a flare event is also detected. Upper panels: Full G-band time series
+together with the best-fitting sinusoidal models for the activity cycles. The vertical blue lines delimit the segments selected for
+the rotational-modulation analysis. Lower panels: Corresponding phase-folded light curves of the selected segments, with the flare
+event highlighted in the lower-right panel.
+Fig. 5: Detection efficiency of the Gaia rotational-modulation
+catalogues in DR2, DR3, and DR4 as a function of G magnitude
+(top) and ecliptic latitude (bottom).
+3.3. Validation against literature rotation periods
+We validated the Gaia DR4 rotation periods through com-
+parison with independent measurements available in the
+literature. The comparison includes periods derived from
+both space- and ground-based photometric surveys, namely
+TESS (Hey & Aerts 2024; Gao et al. 2025; Boyle et al. 2026),
+K2 (Reinhold & Hekker 2020), CoRoT (Convection, Rotation
+and Planetary Transits; De Medeiros et al. 2013), ASAS(All
+Sky Automated Survey; Pojmanski 2002), ASAS-SN (All
+Sky Automated Survey for Supernovae; Shappee et al. 2014;
+Fig. 6: Maximum percentile amplitude, max(Aperc), as a func-
+tion of the mean Gaia G magnitude for sources classified
+as rotational-modulation variables. The colour scale represents
+the density of sources. Black symbols indicate the median re-
+normalised uncertainties of the Gaia G-band epoch photometry.
+The vertical lines delimit the magnitude interval 13.3 mag< G <
+15.5 mag adopted for the reference sample used in the period–
+amplitude analysis (Sect. 4.1).
+Jayasinghe et al. 2019; Christy et al. 2023), ZTF (Chen et al.
+2020), HATNet (Hungarian Automated Telescope Network;
+Hartman et al. 2011), and the Catalina survey (Drake et al.
+2014).
+Following the validation adopted for Gaia DR3, a Gaia pe-
+riod, PGaia, was considered to agree directly with a literature pe-
+riod, Plit, when
+⏐⏐⏐⏐⏐ PGaia − Plit Plit ⏐⏐⏐⏐⏐ < 0.2. (5)
+Article number, page 9
+A&A proofs: manuscript no. aa63209-26corr
+Fig. 7: Examples of low-amplitude rotational modulation inde-
+pendently detected in Gaia DR4 and TESS photometry. Upper
+panels: Gaia G-band photometry folded with the periods derived
+by the rotational-modulation pipeline (black symbols), together
+with the corresponding sinusoidal fits (orange lines). Lower pan-
+els: Selected intervals of the TESS light curves (grey symbols)
+and their sinusoidal models (orange lines). Time is expressed in
+TESS barycentric Julian date (TBJD = BJD−2457000). The pe-
+riods derived from Gaia and TESS, together with the Gaia fitted
+peak-to-peak (Afit) and percentile (Aperc) amplitudes, are indi-
+cated in the panels.
+Fig. 8: Fraction of Gaia DR4 rotation periods that agree with
+independent literature measurements for the Gold, Silver, and
+Bronze samples. Agreement includes direct matches that sat-
+isfy Eq. (5) and the two harmonic relations PGaia ≈ 0.5Plit and
+PGaia ≈ 2Plit. The numbers associated with each survey indicate
+the size of the corresponding cross-matched sample.
+The 20% tolerance allows for differences in the measured pho-
+tometric rotation period arising, among other effects, from the
+temporal evolution of active regions and surface differential rota-
+tion (Distefano et al. 2017). Since harmonic ambiguities are also
+common in photometric rotation measurements, we considered
+the additional relations PGaia ≈ 0.5Plit and PGaia ≈ 2Plit. In the
+following, the overall agreement fraction includes the direct and
+these two harmonic relations.
+Figure 8 shows the resulting agreement fractions for the
+Gold, Silver, and Bronze samples. Considering all literature cat-
+alogues together, approximately 69%, 56%, and 50% of the com-
+parisons involving the Gold, Silver, and Bronze samples, respec-
+tively, satisfy either the direct or one of the two harmonic agree-
+ment criteria. The higher external agreement of the Gold sample,
+and the progressive decrease from Gold to Silver and Bronze,
+provide an independent validation of the reliability ranking de-
+fined by the internal Gaia period-confirmation criteria.
+The agreement fractions show significant variations among
+the different literature surveys. Such differences are not unex-
+pected, since the corresponding cross-matched samples probe
+different stellar populations and regions of the sky, and can
+have different period and photometric-amplitude distributions.
+As discussed in Sect. 3.1, the Gaia period-recovery efficiency
+depends on magnitude, sky position, and rotation period. More-
+over, differences in sampling, observational baseline, and period-
+recovery methods, together with the intrinsic evolution of rota-
+tional modulation, can lead different surveys to recover different
+periods for the same source. For these reasons, the agreement
+fractions should not be interpreted as estimates of the fraction of
+correct Gaia rotation periods, since a disagreement does not by
+itself establish which period determination, if either, is incorrect.
+The comparisons with TESS and ZTF shown in Fig. 9 illus-
+trate different sources of cross-survey period discrepancies. In
+the Gaia–TESS comparison, the one-to-one relation is accom-
+panied by a prominent sequence at PTESS ≈ 2PGaia, while the
+opposite harmonic relation is much less evident. Such ambigui-
+ties are known to affect period recovery in TESS data: the TARS
+catalogue uses a dedicated classifier to identify and, when ap-
+propriate, correct harmonic detections (Boyle et al. 2026). These
+ambiguities were accounted for in our validation through the
+PGaia ≈ 0.5PTESS and PGaia ≈ 2PTESS agreement criteria.
+Article number, page 10
+E. Distefano et al.: Gaia Data Release 4: A galactic census of stellar magnetic activity
+Discrepancies nevertheless remain after the principal har-
+monic relations are taken into account. A similar behaviour is
+found in the validation of TARS against the long-baseline Ke-
+pler rotation periods, where 20.3% of the recovered TESS pe-
+riods cannot be associated with the Kepler period or its half-
+or double-period harmonics (Boyle et al. 2026). This illustrates
+that residual discrepancies can persist even when independent
+rotation-period measurements are compared after accounting for
+the principal harmonic relations. Similarly, the remaining dis-
+crepant Gaia–TESS periods do not follow a single obvious sys-
+tematic relation, and their origin cannot be established from the
+period comparison alone.
+The ZTF comparison provides a complementary case in
+which a substantial fraction of the apparent discrepancies can
+be associated with a specific sampling effect. As visible in
+Fig. 9, many Gaia–ZTF pairs outside the direct and harmonic
+sequences follow the characteristic one-day alias relations ex-
+pected for ground-based observations. We describe these rela-
+tions as
+1
+PZTF
+=
+⏐⏐⏐⏐⏐± 1 PGaia ± 1 nTZTF ⏐⏐⏐⏐⏐, (6)
+where TZTF = 1 d and n = 1, 2. The corresponding loci are shown
+by the black curves in Fig. ??.
+For the Gold sample, 72.0% of the Gaia–ZTF pairs satisfy ei-
+ther the direct or one of the two harmonic agreement criteria. An
+additional 17.9% of the full Gold–ZTF sample is consistent with
+the alias relations of Eq. (6). Thus, a direct, harmonic, or one-day
+alias relation can be identified for 89.9% of the Gold–ZTF com-
+parisons, leaving 10.1% without an identified relation. The cor-
+responding unexplained fractions increase to 12.2% and 19.0%
+for the Silver and Bronze samples, respectively. This trend is
+consistent with the decreasing level of internal period confirma-
+tion from Gold to Silver and Bronze.
+This analysis also clarifies the distinction between the ex-
+ternal agreement fractions and the scanning-law-related contam-
+ination discussed in Sect. 2.4. The latter refers specifically to
+residual detections clustered around the characteristic periods
+associated with the Gaia scanning law and should not be in-
+terpreted as an estimate of the total fraction of incorrect rota-
+tion periods. In particular, the below-percent-level contamina-
+tion quoted for the Gold and Silver samples refers specifically to
+these scanning-law-related period peaks. The literature compar-
+isons instead probe the reproducibility of period measurements
+obtained from surveys with different sampling patterns, temporal
+baselines, and analysis methods.
+Overall, the external comparisons support the reliability
+ranking of the Gaia DR4 rotation-period samples, with the Gold
+sample showing the highest degree of reproducibility. At the
+same time, the TESS and ZTF comparisons illustrate why the
+raw cross-survey agreement fraction cannot be directly con-
+verted into an error rate for the Gaia periods: the origin of in-
+dividual discrepancies can differ from survey to survey and, in
+some cases, can be explicitly related to harmonic or sampling
+effects.
+Besides validating the published periods against indepen-
+dent measurements, we also assessed the principal sources of
+astrophysical contamination affecting the rotational-modulation
+catalogue. A comparison with external variability classifications
+shows that eclipsing binaries constitute the dominant source of
+ambiguity, while contamination from pulsating variables is neg-
+ligible. The corresponding analysis, together with empirical sta-
+tistical and morphology-based diagnostics that allow users to re-
+duce binary contamination according to their scientific require-
+ments, is presented in Appendix B.
+3.4. Validation of magnetic-cycle periods
+Only a limited number of surveys provide measurements of long-
+term stellar photometric variability suitable for comparison with
+the Gaia DR4 magnetic-cycle periods. We compared our re-
+sults with the catalogue of photometric activity cycles identi-
+fied in Kepler light curves by Reinhold et al. (2017). We also
+considered periods longer than 190 d reported in the ASAS-SN
+(Shappee et al. 2014; Jayasinghe et al. 2019; Christy et al. 2023)
+and ZTF (Chen et al. 2020) catalogues, corresponding to the
+lower period limit adopted by the Gaia DR4 pipeline.
+The comparison includes 189, 97, and 372 common sources
+with the Kepler, ZTF, and ASAS-SN samples, respectively. Fig-
+ure 10 compares the Gaia DR4 magnetic-cycle periods with the
+corresponding literature values. Using the same matching crite-
+rion adopted for the rotation-period validation (Sect. 3.3), 28%,
+10%, and 17% of the Kepler, ZTF, and ASAS-SN periods, re-
+spectively, agree directly with the Gaia periods. When harmonic
+matches are also considered, these fractions increase to 53%,
+41%, and 48%, respectively. The accumulation near 190 d re-
+flects the lower period limit of the Gaia cycle search.
+To assess the statistical significance of these agreements, we
+performed a permutation test using 20 000 random permutations
+of the literature periods within each catalogue, while keeping
+the Gaia periods fixed. For each permutation, we computed the
+fraction of direct matches within the adopted 20% tolerance.
+The mean fractions expected from random associations are 28%,
+12%, and 15% for Kepler, ZTF, and ASAS-SN, respectively. The
+corresponding one-sided permutation-test p-values, calculated
+as the fractions of permutations yielding an agreement at least
+as large as observed, are 0.574, 0.790, and 0.191. Thus, none of
+the three comparisons shows a statistically significant excess of
+matching periods over random associations.
+The limited agreement should be interpreted in the context
+of the different observables and methodologies used to iden-
+tify long-term variability. In particular, Reinhold et al. (2017)
+derived activity-cycle periods from variations in the amplitude
+of rotational modulation measured in individual Kepler quar-
+ters, rather than from variations in the mean stellar brightness,
+as adopted in our analysis. The ZTF and ASAS-SN catalogues,
+on the other hand, report photometric periodicities that are not
+necessarily associated with magnetic activity cycles.
+Furthermore, the determination of long-term periodicities
+is intrinsically challenging when the observing baseline covers
+only a few cycles, particularly in the presence of irregular sam-
+pling and evolving stellar activity. Different surveys can there-
+fore recover different characteristic timescales, potentially asso-
+ciated with magnetic cycles or the long-term evolution of active
+regions. Consequently, the lack of statistically significant agree-
+ment does not necessarily imply that the detected long-term vari-
+ability is spurious, but highlights the limitations of cross-survey
+comparisons for validating individual magnetic-cycle periods.
+3.5. Validation of radial-velocity periods
+As an internal consistency check, we compared the radial-
+velocity periods with the photometric rotation periods for
+sources with both measurements. Figure 11 shows the distri-
+bution of the ratio PRV/Prot for the published sample of radial-
+velocity periods. The distribution exhibits two prominent feature
+Article number, page 11
+A&A proofs: manuscript no. aa63209-26corr
+Fig. 9: Comparison of Gaia DR4 and literature rotation periods for sources in the Gold sample matched with TESS (left) and
+ZTF (right). The main diagonal corresponds to direct period agreement. The most prominent secondary sequence corresponds to
+Pexternal ≈ 2PGaia. In the ZTF panel, the black curves indicate the one-day alias relations of Eq. (6) for n = 1.
+Fig. 10: Comparison of Gaia DR4 magnetic-cycle periods and
+literature values from Kepler (blue), ZTF (orange), and ASAS-
+SN (green). The solid, dashed, and dotted lines indicate period
+ratios of 1:1, 1:2, and 2:1, respectively.
+around PRV/Prot ≈ 1 and 2, demonstrating that the recovered
+radial-velocity periods are not randomly distributed with respect
+to the photometric rotation periods.
+The peak at PRV/Prot ≈ 1 may have more than one phys-
+ical origin. In single magnetically active stars, surface features
+such as spots and faculae can induce radial-velocity variations
+modulated at the stellar rotation period (Boisse et al. 2011). A
+similar period ratio is also expected for synchronised binary sys-
+tems, where the radial-velocity period traces the orbital motion
+while the photometric modulation traces stellar rotation, with
+Porb ≈ Prot. The prominent feature around PRV/Prot ≈ 2 may
+likewise have different origins. In magnetically active stars, the
+photometric period can be detected at half the actual rotation
+Fig. 11: Distribution of the ratio between the radial-velocity pe-
+riod (PRV) and the photometric rotation period (Prot) for sources
+with both measurements. The vertical lines indicate period ratios
+of 1 and 2.
+period when two similar active regions produce two compara-
+ble modulations per rotation. In binary systems, a similar ratio
+can arise when PRV traces the orbital period while the photo-
+metric variability exhibits two similar modulations per orbit, as
+can occur for ellipsoidal variability or for two active longitudes
+approximately 180 deg apart (Morris 1985). A detailed statisti-
+cal characterisation and astrophysical interpretation of the stel-
+lar populations contributing to these features, based on a sample
+of approximately 50 000 sources, are beyond the scope of the
+present work and will be presented in a dedicated future study.
+3.6. Flare validation
+We validated the Gaia DR4 flare catalogue by cross-matching it
+with independent flare catalogues derived from the high-cadence
+Article number, page 12
+E. Distefano et al.: Gaia Data Release 4: A galactic census of stellar magnetic activity
+Table 1: Cross-match between the Gaia DR4 flare catalogue and
+external flare catalogues.
+Catalogue Common stars Common flares
+Pietras et al. (2022) 562 6
+Seli et al. (2025) 731 5
+TESS (union) 831 6
+Ilin et al. (2021) 13 2
+Lavrukhina et al. (2026) 14 0
+Notes. TESS (union) refers to the combined sample of the Pietras et al.
+(2022) and Seli et al. (2025) catalogues, with duplicate sources counted
+only once.
+photometry of the TESS and K2 space missions and the ground-
+based ZTF survey. For TESS, we used the flare catalogues pub-
+lished by Pietras et al. (2022) and Seli et al. (2025), while for
+K2 we employed the catalogue of Ilin et al. (2021). For ZTF, we
+used the M-dwarf flare catalogue of Lavrukhina et al. (2026).
+A positional cross-match was first performed between the
+Gaia sources and those contained in the external catalogues.
+Flare events were then matched using their occurrence times.
+Given the sparse Gaia sampling, only a limited number of si-
+multaneous detections are expected even when the same stars
+are observed by both surveys.
+The comparison yielded 562 stars in common with the cata-
+logue of Pietras et al. (2022) and 731 stars in common with the
+catalogue of Seli et al. (2025). After accounting for overlaps be-
+tween the two samples, a total of 831 unique stars were found
+to be common between Gaia and the TESS flare catalogues.
+Among these sources, six flare events were independently de-
+tected by both Gaia and TESS. In addition, thirteen stars were
+found in common with the K2 flare catalogue of Ilin et al.
+(2021), yielding two independently detected flare events. The
+comparison with the ZTF catalogue of Lavrukhina et al. (2026)
+yielded 14 stars in common, with no coincident flare detections.
+The results are summarised in Table 1.
+The comparison therefore identified eight flare events inde-
+pendently detected by Gaia and by external high-cadence sur-
+veys, providing an independent validation of the Gaia flare de-
+tection pipeline. Representative examples are shown in Figs. 12
+and 13, which compare the Gaia epoch photometry with the cor-
+responding observations from the external surveys.
+The high-cadence light curves also illustrate the limita-
+tions imposed by the sparse Gaia sampling. In particular, ad-
+ditional flare events visible in the TESS light curve of Gaia
+DR4 416013251008903424 (TIC 202601061) occur at epochs
+not sampled by Gaia and therefore cannot be recovered from the
+Gaia observations.
+We did not attempt a quantitative comparison of the flare am-
+plitudes measured by Gaia and by TESS or K2. In addition to the
+different instrumental passbands, the high-cadence observations
+can resolve the flare evolution and its peak, whereas Gaia can
+sample the event at a different phase. The Gaia amplitude there-
+fore does not necessarily correspond to the peak flare amplitude
+measured by TESS or K2.
+The examples also illustrate the two quiescent-state mod-
+els adopted by the Gaia flare detection pipeline. For the Gaia–
+TESS matches, the flare amplitude is measured relative to the
+mean quiescent magnitude of the segment (reference_model
+= 1), whereas for the Gaia–K2 matches it is measured rela-
+tive to the sinusoidal model describing the rotational modula-
+tion (reference_model = 0). The second Gaia–TESS exam-
+ple shown in Fig. 12 corresponds to an eclipsing binary, illus-
+trating that the Gaia pipeline can recover a flare event in the
+presence of eclipse-induced photometric variability.
+4. Results and discussion
+The Gaia DR4 catalogue of magnetic variables provides an un-
+precedented view of stellar magnetic activity across a wide range
+of stellar masses and evolutionary stages. In the following sec-
+tions we first revisit the period–amplitude diagram using the
+greatly expanded DR4 sample and investigate its relation with
+the colour–brightness correlation. We then analyse the stellar
+populations occupying different regions of the diagram, explore
+the population of ‘blueing variables’, and present representative
+examples that demonstrate the scientific potential of the cata-
+logue.
+4.1. The period–amplitude diagram and colour–brightness
+correlations
+To investigate the morphology of the period–amplitude (P–A
+) diagram, we constructed a homogeneous high-quality refer-
+ence sample containing approximately 1.2 million rotational-
+modulation variables. The sample was restricted to Gold and
+Silver quality sources with mean magnitudes in the range
+13.3 mag < G < 15.5 mag to limit magnitude-dependent se-
+lection effects on the observed amplitude distribution (Fig. 6).
+To further reduce contamination from eclipsing binaries, we re-
+tained only sources satisfying Abbe< 0.74 andχmin < 5.37. The
+Abbe index measures the degree of correlation between consec-
+utive observations in a time series. These light-curve diagnostics
+and their use for discriminating between rotational-modulation
+variables and eclipsing binaries are discussed in detail in Ap-
+pendix B.2.
+Following Distefano et al. (2023), we also rejected sources
+with|corripd| > 0.7 or|correxf| > 0.7, where correxf denotes the
+correlation of the G-band photometry with the BP/RP flux excess
+factor and corresponds to the phot_g_corr_exf column of the
+gaiadr4.spurious_signals table. A detailed discussion of
+both indicators is provided by Holl et al. (2023). This additional
+filtering reduces contamination from spurious rotational periods
+associated with instrumental systematics.
+Figure 14 compares the P–A diagrams obtained from ho-
+mogeneous samples in Gaia DR3 and Gaia DR4. The empiri-
+cal subdivision of the DR3 diagram into the low-amplitude fast
+rotator (LAFR), low-amplitude slow rotator (LASR), and high-
+amplitude rotator (HAR) regions provided a useful description of
+the available data. The much larger Gaia DR4 sample, however,
+reveals that these regions are connected by a nearly continuous
+distribution, with stars progressively populating the intermedi-
+ate areas that appeared sparsely populated in DR3. This indicates
+that the apparent separation between the three regions in the DR3
+diagram largely reflected the more limited observational sample
+available at that time.
+The increase in the number of detected sources is particularly
+pronounced at low modulation amplitudes, making the HAR re-
+gion appear less prominent than in Gaia DR3. This behaviour is
+consistent with the improved completeness of the Gaia DR4 cat-
+alogue, resulting from both the longer observational baseline and
+the refinements introduced in the rotational modulation pipeline
+(Sect. 2). Interestingly, despite the much larger sample size, a
+relative dearth of stars around rotation periods of∼ 20 d remains
+visible in the diagram. Whether this feature reflects residual ob-
+Article number, page 13
+A&A proofs: manuscript no. aa63209-26corr
+Fig. 12: Examples of flare events independently detected by Gaia and TESS. Upper panels: Gaia epoch photometry around the
+flare event. Lower panels: Corresponding TESS light curves. The vertical dashed line marks the Gaia flare epoch, and the orange
+symbols indicate the flare detections. For these sources, the flare amplitude is measured relative to the mean quiescent magnitude
+of the Gaia segment (reference_model = 1).
+Fig. 13: Examples of flare events independently detected by Gaia and K2. Upper panels: Gaia epoch photometry around the flare
+event together with the sinusoidal model used as the quiescent reference. Lower panels: Corresponding K2 light curves. The vertical
+dashed line marks the Gaia flare epoch, and the orange symbols indicate the flare detections. For these sources, the flare amplitude
+is measured relative to the sinusoidal model (reference_model = 0).
+servational biases or an intrinsic property of the underlying stel-
+lar population remains an open question.
+Although the density distribution appears nearly continu-
+ous, a remarkable internal organisation emerges when the P–
+A diagram is colour-coded according to the median Pearson
+correlation coefficient between the G-band magnitude and the
+GBP −GRP colour (Fig. 15). Rather than varying randomly across
+the diagram, the median colour–brightness correlation changes
+smoothly with modulation amplitude. High-amplitude variables
+are predominantly characterised by strong positive correlations,
+whereas the lowest-amplitude stars exhibit weak or nearly ab-
+sent correlations. Between these two extremes, the median cor-
+relation increases progressively with the modulation amplitude,
+suggesting the presence of characteristic transition amplitudes
+separating different regimes of magnetic variability.
+To quantify this behaviour, we modelled the dependence of
+the median colour–brightness correlation coefficient on the mod-
+ulation amplitude using continuous piecewise-linear regressions.
+Model comparison based on the Bayesian information criterion
+strongly favours a model with two transition amplitudes over
+models with zero or one transition. The robustness of the so-
+lution was verified by repeating the analysis over a broad range
+of logarithmic binnings, minimum numbers of sources per bin,
+weighting schemes, and summary statistics, while restricting the
+fit to the central 98% of the amplitude distribution. The preferred
+model consistently identifies two transition amplitudes located at
+A1 = 0.0087 mag and A2 = 0.031 mag.
+As shown in Fig. 15, these transition amplitudes natu-
+rally partition the continuous P–A diagram into three amplitude
+regimes. The upper transition lies close to the empirical bound-
+ary separating the former LASR and HAR regions identified in
+Gaia DR3, whereas the lower transition indicates that the for-
+mer LAFR does not represent an isolated population, but rather
+the low-amplitude extension of a broader regime that also in-
+cludes the lower-amplitude part of the former LASR. The Gaia
+DR4 data therefore suggest that the P–A diagram is more natu-
+Article number, page 14
+E. Distefano et al.: Gaia Data Release 4: A galactic census of stellar magnetic activity
+rally interpreted as a continuous distribution structured by two
+characteristic transition amplitudes than as three discrete stellar
+populations.
+The smooth variation of the median colour–brightness cor-
+relation across the diagram indicates that these transitions are
+accompanied by gradual changes in the dominant photospheric
+contributors to the observed variability. Following the interpre-
+tation proposed by Messina (2008), stars exhibiting the strongest
+positive colour–brightness correlations are generally associated
+with spot-dominated variability, whereas progressively weaker
+correlations are consistent with an increasing contribution from
+bright faculae.
+Additional insight is provided by the stellar masses estimated
+by the Gaia DR4 General Stellar Parametrizer from Photometry
+(GSP-Phot) pipeline (Andrae et al. 2023). The low-amplitude
+regime is preferentially populated by stars with masses around
+1.1–1.2 M⊙(Fig. 16). Above the first transition amplitude, lower-
+mass stars (∼ 0.5–1.0 M⊙) become increasingly prominent and
+populate both the intermediate- and high-amplitude regimes.
+Within this population, the lowest-mass sources, with masses
+close to 0.5 M⊙, tend to trace the upper-amplitude envelope of
+the distribution, particularly at intermediate and long rotation
+periods. A distinct feature is instead observed at short periods
+(P ≲ 2–3 d), where a well-defined sequence of stars with masses
+around 1.3–1.4 M⊙ extends from the intermediate- into the lower
+part of the high-amplitude regime. This sequence is consistent
+with the expected location of the Kraft break and largely fills the
+region that appeared sparsely populated in the Gaia DR3 dia-
+gram.
+Overall, the Gaia DR4 data indicate that the P–A diagram
+is best described as a continuous distribution structured by two
+characteristic transition amplitudes. These amplitude regimes
+are clearly reflected in the colour–brightness correlations and are
+accompanied by systematic changes in the stellar-mass distri-
+bution. In particular, the low-amplitude regime is dominated by
+stars with masses around 1.1–1.2 M⊙, whereas the intermediate-
+and high-amplitude regimes span a broader range of stellar
+masses. Together, these results suggest that the identified tran-
+sition amplitudes define distinct observational regimes of stellar
+magnetic variability. Their physical origin and implications for
+stellar magnetic activity will be investigated in a dedicated future
+study.
+4.2. Blueing variables
+The analysis of the P–A diagram presented in Sect. 4.1 included
+all measured colour–brightness correlation coefficients, irrespec-
+tive of their statistical significance. This choice preserves stars
+with weak or undetected colour variations and is therefore appro-
+priate for characterising the overall morphology of the sample.
+We restricted the analysis to segments in which the correlation
+between G and GBP − GRP was statistically significant (p< 0.1).
+For each source, we computed the median correlation coefficient,
+med[r0(G, GBP − GRP)], using only the significant segments.
+Figure 17 shows the resulting distribution. The dominant
+positive component corresponds to reddening variables, that is,
+sources that become redder as they become fainter. As discussed
+in the previous section, strong positive colour–brightness corre-
+lations are generally interpreted as signatures of spot-dominated
+variability, whereas weak or nearly null correlations are thought
+to reflect an increasing contribution from bright faculae (Messina
+2008). The distribution also displays a distinct negative compo-
+nent, centred approximately around r0 ≈−0.5, corresponding to
+sources that become bluer as they become fainter.
+Blueing behaviour has previously been reported by Messina
+(2008) in magnetically active close binary systems and by
+Iwanek et al. (2019) in the OGLE survey. The Gaia DR3 analy-
+sis showed that this phenomenon is also present in a much larger
+population of stars and that the explanations proposed in the lit-
+erature could account for only a minority of the observed sources
+(Distefano et al. 2023). The Gaia DR4 catalogue confirms the
+presence of a substantial population of blueing variables.
+Among sources with statistically significant colour–
+brightness correlations, approximately 15% have
+med[r0(G, GBP − GRP)] < −0.3, while about 12% and 3%
+have values below−0.5 and−0.7, respectively. The physical
+origin of the majority of these objects therefore remains uncer-
+tain. Their large number in the Gaia DR4 catalogue provides an
+unprecedented observational sample for future investigations of
+the mechanisms responsible for this peculiar colour behaviour.
+4.3. Rotation and magnetic activity in open clusters
+Open clusters provide natural laboratories for investigating the
+evolution of stellar rotation and magnetic activity. Since the
+members of an individual cluster form an approximately co-
+eval population, the comparison of clusters of different ages al-
+lows this evolution to be traced over time. Open clusters have
+therefore long been used to constrain the rotational evolution
+of late-type stars and its connection with magnetic activity (e.g.
+Irwin et al. 2007; Messina et al. 2010). The advent of Gaia has
+greatly expanded this field by providing homogeneous astrom-
+etry, photometry, and stellar parameters for large samples of
+cluster members. Recent studies have demonstrated the poten-
+tial of Gaia data for investigating stellar rotation and activity in
+open clusters spanning a wide range of ages (Anderson & Hunt
+2025; Fritzewski et al. 2025; Pancino et al. 2026). In particular,
+the empirical relation between rotation period, stellar mass, and
+age established from coeval populations provides the basis of
+gyrochronology (Barnes 2003).
+To illustrate the potential of the Gaia DR4 magnetic-
+variability catalogue for open-cluster studies, we cross-matched
+the rotational-modulation catalogue with the homogeneous
+open-cluster compilation of Hunt & Reffert (2024), identifying
+101 043 rotational variables associated with open clusters. From
+this cross-match, we selected a homogeneous subsample by ap-
+plying the criteria defined in Sect. 4.1, ensuring approximately
+uniform sensitivity to photometric modulation amplitudes and
+low contamination from eclipsing binaries. We further restricted
+the sample to stars with GSP-Phot masses in the range 0.9 <
+M/M⊙ < 1.1, thereby reducing the dependence on stellar mass.
+The sources were grouped into logarithmic age bins using the
+cluster ages reported by Hunt & Reffert (2024).
+Figure 18 shows the evolution of three diagnostics within
+these age bins. The median rotation period characterises the typ-
+ical rotational behaviour of the population, while the 90th per-
+centile of the maximum photometric activity amplitude traces
+the upper envelope of the photometric variability. For the colour–
+brightness correlation, we used the median to characterise the
+typical behaviour of the population.
+For comparison with the observed rotation periods, the
+left panel also includes the slow-rotator sequence predicted by
+the two-zone rotational-evolution model of Spada & Lanzafame
+(2020). The model rotation period was interpolated at the mass
+and cluster age of each individual star, and the median of these
+predicted periods was calculated in each age bin using the same
+stars and the same statistic as for the Gaia rotation periods. The
+panel also shows two Yale rotating evolution code (YREC) evo-
+Article number, page 15
+A&A proofs: manuscript no. aa63209-26corr
+(a)
+ (b)
+Fig. 14: Comparison of the period–amplitude diagrams obtained from homogeneous high-quality samples of rotational-modulation
+variables in Gaia DR3 (left) and Gaia DR4 (right). The empirical LAFR, LASR, and HAR regions defined for Gaia DR3 are
+indicated in the left panel.
+Fig. 15: Left: Gaia DR4 period–amplitude diagram colour-coded according to the median Pearson correlation coefficient between
+the Gaia G magnitude and the GBP − GRP colour. Right: Density map of the same sample. In both panels, the horizontal dashed
+lines mark the two transition amplitudes (A1 = 0.0087 mag and A2 = 0.031 mag) inferred from the piecewise-linear modelling of
+the median colour–brightness correlation.
+lutionary tracks (Pinsonneault et al. 2026) for a 1 M⊙ star, com-
+puted with initial rotation periods of 4 and 8 d.
+The median rotation period (left panel) initially decreases
+from about 4 d in the youngest populations to approximately 3 d
+and subsequently increases, reaching about 5.5 d at∼ 1 Gyr. This
+evolution qualitatively resembles that expected for solar-mass
+stars, with an initial spin-up during pre-main-sequence contrac-
+tion followed by rotational spin-down due to angular-momentum
+loss through magnetised stellar winds. At young ages, the Gaia
+medians lie close to the 4-d YREC track and show a similar ini-
+tial decrease followed by an increase in rotation period. At later
+ages, however, the Gaia sequence increases more slowly than
+predicted by the rotational-evolution models and progressively
+departs from both the YREC tracks and the Spada & Lanzafame
+(2020) sequence.
+This increasing discrepancy is consistent with the Gaia
+period-selection effects discussed in Sect. 3.1. Simulations by
+Distefano et al. (2012) showed that the rotation-period recovery
+efficiency decreases towards longer periods. As stellar popula-
+tions age and progressively spin down, Gaia therefore preferen-
+tially recovers the faster-rotating part of the population, shifting
+the observed median towards shorter periods. This selection ef-
+fect provides a natural explanation for the increasing departure
+of the Gaia medians from both the Spada & Lanzafame (2020)
+sequence and the YREC tracks at older ages. Conversely, the
+close agreement with the 4 d YREC track at young ages should
+not be interpreted as favouring this initial rotation period over
+the 8 d case.
+The middle panel of Fig. 18 reveals a pronounced decline in
+the upper envelope of photometric activity with age. The 90th
+percentile of the maximum photometric activity amplitude de-
+Article number, page 16
+E. Distefano et al.: Gaia Data Release 4: A galactic census of stellar magnetic activity
+Fig. 16: Gaia DR4 period–amplitude diagram colour-coded by
+the stellar masses estimated by the GSP-Phot module.
+Fig. 17: Distribution of the median colour–brightness correlation
+coefficient, med[r0(G, GBP − GRP)], computed for each source
+using only segments with statistically significant correlations
+(p < 0.1). Positive and negative values correspond to stars be-
+coming redder and bluer as they become fainter, respectively.
+creases from approximately 0.16 mag in the youngest popula-
+tions to about 0.04 mag at∼ 1 Gyr, showing that strongly modu-
+lated stars become progressively less variable as the population
+ages.
+The colour–brightness behaviour also changes systemati-
+cally with age (right panel). The median correlation coefficient
+between the Gaia G magnitude and GBP − GRP colour decreases
+from r0 ≈ 0.7–0.8 in the youngest populations to approximately
+0.25 at∼ 1 Gyr. As discussed in Sect. 4.1, strong positive colour–
+brightness correlations are characteristic of variability domi-
+nated by cool starspots, whereas weaker correlations may in-
+dicate an increasing relative contribution from bright magnetic
+structures such as faculae (Messina 2008). The simultaneous de-
+cline of photometric amplitude and colour–brightness correla-
+tion therefore suggests that the evolution of magnetic variability
+involves both a reduction in its strength and a change in the rel-
+ative contribution of the surface structures responsible for the
+observed modulation.
+These results illustrate how different Gaia magnetic-activity
+diagnostics can be used to trace changes in stellar rotation and
+magnetic variability with age. The Gaia period-selection func-
+tion must, however, be taken into account when interpreting the
+rotational evolution, particularly at longer periods. Future long-
+baseline photometric surveys such as PLATO, for which simula-
+tions predict an improved recovery of slow rotators with increas-
+ing observing baseline (Breton et al. 2024), will provide comple-
+mentary constraints on this regime.
+4.4. Kepler targets
+We cross-matched the Gaia DR4 magnetic-variability catalogue
+with the Kepler catalogues of Santos et al. (2019, 2021), iden-
+tifying 148 891 stars previously observed by the Kepler mis-
+sion. The Gaia and Kepler photometric time series provide com-
+plementary information on stellar magnetic variability. Kepler
+provides nearly continuous, high-precision photometry, which
+is particularly well suited to measuring rotational variability.
+However, its observations are divided into∼90-day quarters, and
+combining different quarters into a homogeneous long-term light
+curve requires correcting for instrumental offsets and discontinu-
+ities between them. Gaia, in contrast, provides photometric mea-
+surements within a common photometric system over a longer
+temporal baseline, making it particularly valuable for searching
+for long-term magnetic variability.
+Within the cross-matched sample, the Gaia DR4 processing
+detected 15,142 rotation periods and 2,024 candidate magnetic
+cycles. Of the 2,024 cycle candidates, 189 are associated with
+stars for which a photometric activity cycle was previously re-
+ported by Reinhold et al. (2017), as discussed in Sect. 3.4. The
+remaining 1,835 are not included in their cycle catalogue and
+therefore substantially extend the sample of candidate magnetic
+cycles identified among Kepler targets. One example is shown in
+the bottom panel of Fig. 3.
+A direct comparison of the Gaia and Kepler rotation peri-
+ods is shown in the left panel of Fig. 19. Among the 15,142 Ke-
+pler targets for which a rotation period was recovered by Gaia,
+8,185 also have a rotation period reported by Santos et al. (2019,
+2021), while no Kepler rotation period is available for the re-
+maining 6,957 sources. Most of the Gaia periods among the
+8,185 sources with measurements from both datasets belong to
+the Bronze class. The comparison shows a well-defined one-
+to-one sequence together with a substantial population of dis-
+crepant periods, consistent with the lower external agreement
+found for the Bronze sample in Sect. 3.3.
+The simultaneous multi-band Gaia observations provide ad-
+ditional information that is not available from the monochro-
+matic Kepler photometry. In particular, the Gaia DR4 catalogue
+reports the global Pearson correlation coefficient r0,ts between
+G magnitude and GBP − GRP colour, computed over the com-
+plete Gaia time series. For many of the 148,891 cross-matched
+Kepler targets, the Gaia sampling does not allow the extraction
+of a valid 140 d segment and segment-based Gaia activity indi-
+cators are therefore not available. We thus used the Kepler S ph
+index as the photometric activity measure and combined it with
+the global Gaia colour–brightness correlation.
+The right panel of Fig. 19 shows the Kepler S ph index from
+Santos et al. (2019, 2021) as a function of the Kepler rotation
+period, colour-coded according to the Gaia r0,ts coefficient. No
+selection on the statistical significance of r0,ts was applied, so
+weak or negligible colour–brightness correlations are also repre-
+Article number, page 17
+A&A proofs: manuscript no. aa63209-26corr
+Fig. 18: Evolution of rotation and magnetic-activity diagnostics for open-cluster members selected using the homogeneous-sample
+criteria of Sect. 4.1 and restricted to GSP-Phot masses 0.9 < M/M⊙ < 1.1. Cluster ages are from Hunt & Reffert (2024). Left:
+Median Gaia DR4 rotation period as a function of cluster age, compared with the slow-rotator sequence predicted by the two-zone
+rotational-evolution model of Spada & Lanzafame (2020) and with YREC evolutionary tracks (Pinsonneault et al. 2026) for a 1 M⊙
+star with initial rotation periods of 4 and 8 d. Middle: 90th percentile of the maximum photometric activity amplitude. Right: Median
+Pearson correlation coefficient between the Gaia G magnitude and GBP − GRP colour.
+sented. Stars with larger S ph predominantly show strong positive
+colour–brightness correlations, whereas stars with lower photo-
+metric variability generally show weaker correlations and span a
+broader range of r0,ts, including negative values.
+As discussed in Sect. 4.1, following the interpretation
+of Messina (2008), strong positive colour–brightness correla-
+tions are generally associated with spot-dominated variability,
+whereas progressively weaker correlations are consistent with
+an increasing contribution from bright faculae. The behaviour
+visible in Fig. 19, with the largest S ph values predominantly as-
+sociated with strong positive r0,ts, is therefore consistent with a
+larger contribution from spots in the most photometrically active
+stars.
+This interpretation can be placed in the context of previous
+studies of spot and facular contributions to stellar variability.
+Reinhold et al. (2019) found a transition from spot-dominated
+variability in more active stars to faculae-dominated variability
+in less active stars. More recently, Herbst et al. (2025) used an
+independent approach to distinguish between these regimes in
+Sun-like Kepler stars, emphasising the importance of account-
+ing for both spot and facular contributions when comparing their
+variability with that of the Sun. They found that 44 of the 48
+stars in their analysed sample were spot-dominated, while the
+remaining four occupied a transitional regime. The Gaia colour–
+brightness correlations therefore provide a complementary diag-
+nostic for investigating the relative contributions of spots and
+faculae across the much larger Kepler sample.
+4.5. Magnetic cycles and flares
+The Gaia DR4 magnetic-variability catalogue contains
+3 118 934 candidate magnetic cycles. Among these, 2 050 121
+stars also have measured rotation periods, providing a large
+homogeneous sample for investigating the relation between
+stellar rotation and long-term magnetic variability across a
+broad range of stellar properties.
+The catalogue also contains 89 355 stars with detected flare
+activity. The statistical properties of stellar flares in Gaia data
+were recently investigated by Distefano et al. (2026) using the
+DR3 flare sample. The substantially larger DR4 sample will en-
+able these analyses to be extended to a much larger number of
+stars, providing improved statistics for studies of stellar flare ac-
+tivity.
+4.6. M dwarfs and exoplanet studies
+M dwarfs constitute one of the largest and scientifically most
+valuable populations represented in the Gaia DR4 magnetic-
+variability catalogue. Adopting the GSP-Phot masses, we iden-
+tified 2 603 513 stars with measured rotation periods and masses
+below 0.6 M⊙, which we used as an approximate upper limit
+for the M-dwarf regime (Benedict et al. 2016; Schweitzer et al.
+2019). Among these, 364 670 exhibit candidate magnetic cycles,
+including 234 116 for which both the rotation and cycle periods
+are available, while 4416 show detected flare activity. Further-
+more, 422 448 stars have masses below 0.35 M⊙, approximately
+corresponding to the fully convective regime. This large and ho-
+mogeneous sample provides an ideal laboratory for investigat-
+ing how stellar magnetic activity changes across the transition
+between partially and fully convective stars.
+M dwarfs are also prime targets for the detection and char-
+acterisation of terrestrial exoplanets owing to their small radii
+and low masses. At the same time, stellar magnetic activity rep-
+resents one of the dominant sources of astrophysical noise af-
+fecting both radial-velocity and transit measurements, while also
+shaping the radiation environment experienced by orbiting plan-
+ets. The homogeneous measurements of stellar rotation, candi-
+date magnetic cycles, and flare activity provided by the Gaia
+DR4 magnetic-variability catalogue therefore represent a valu-
+able resource for exoplanet studies.
+To illustrate the potential of the catalogue for stud-
+ies of nearby low-mass stars and planetary systems, we
+cross-matched it with the Gaia Catalogue of Nearby Stars
+(Gaia Collaboration et al. 2021) and with the confirmed
+exoplanet hosts listed in the NASA Exoplanet Archive
+(Christiansen et al. 2025). The results of both cross-matches
+are summarised in Table 2. More than 105 nearby stars are
+represented in the Gaia DR4 magnetic-variability catalogue,
+nearly 70% of which are M dwarfs, providing a large sample of
+nearby active low-mass stars suitable for detailed photometric,
+Article number, page 18
+E. Distefano et al.: Gaia Data Release 4: A galactic census of stellar magnetic activity
+Fig. 19: Gaia and Kepler diagnostics for the cross-matched sample. Left: Comparison of the rotation periods measured by Gaia
+DR4 and those derived from Kepler photometry by Santos et al. (2019, 2021). Right: Kepler photometric activity index (S ph) from
+Santos et al. (2019, 2021) as a function of the Kepler rotation period, colour-coded according to the global Gaia colour–brightness
+correlation coefficient r0,ts.
+Table 2: Cross-match between the Gaia DR4 magnetic-
+variability catalogue and selected catalogues relevant to exo-
+planet studies.
+Sample Rotation Cycle Flares
+Nearby stars 86 721 29 635 2646
+Nearby M dwarfs 62 584 21 810 90
+Confirmed planet hosts 2391 155 8
+M-dwarf planet hosts 91 23 2
+spectroscopic, and radial-velocity follow-up observations.
+The cross-match with the catalogue of confirmed exoplanet
+hosts identified 2391 systems with measured rotation periods,
+including 91 M-dwarf hosts, showing that Gaia DR4 provides
+magnetic-activity information for a substantial sample of known
+planetary systems.
+Representative examples are shown in Fig. 20. The top
+panel presents the nearby M dwarf GJ 1151 (Gaia DR4
+786834302080370304), whose long-term photometric variabil-
+ity is well reproduced by a sinusoidal modulation with a
+period of approximately 933 days. GJ 1151 hosts a con-
+firmed planet with an orbital period of approximately 390 days
+(Blanco-Pozo et al. 2023). An earlier claim of a short-period
+super-Earth was subsequently challenged by Perger et al. (2021).
+The bottom panel shows the nearby M dwarf LP 37-57 (Gaia
+DR4 1070519572033023232), displaying a similar cycle-like
+modulation with a period of approximately 1323 days. LP 37-
+57 is included in the Bioverse sample (Hardegree-Ullman et al.
+2023), which consists of nearby M dwarfs selected as promis-
+ing targets for the detection and atmospheric characterisation of
+terrestrial exoplanets.
+5. Conclusions
+We have presented the Gaia DR4 catalogue of stellar magnetic
+variability, which is based on the homogeneous analysis of Gaia
+epoch photometry and radial-velocity time series. The catalogue
+comprises 18 295 881 sources and provides 17 018 280 photo-
+metric rotation periods, 3 118 934 candidate magnetic activity
+Fig. 20: Examples of candidate magnetic cycles detected
+in nearby M dwarfs contained in the Gaia DR4 magnetic-
+variability catalogue. Top: Gaia G-band time series of the con-
+firmed exoplanet host GJ 1151, showing long-term variability
+consistent with a candidate magnetic cycle. Bottom: Gaia G-
+band time series of LP 37-57, a nearby M dwarf included in the
+Bioverse sample, displaying a similar cycle-like modulation.
+cycles, 89 355 flaring stars, and 52 840 radial-velocity periods.
+Individual sources can contribute to more than one of these cate-
+gories. The results of the rotational-modulation, magnetic-cycle,
+and radial-velocity analyses are published in the Gaia Archive
+table gaiadr4.vari_rotation_modulation, which also in-
+cludes colour–brightness correlation coefficients, activity indi-
+cators, statistical parameters, and quality flags that enable users
+to construct samples tailored to different scientific applications.
+The results of the flare analysis are provided separately in the
+Gaia Archive table gaiadr4.vari_flaring_star.
+The longer observational baseline of 1866 days, together
+with improvements in the processing pipeline and target-
+selection strategy, has substantially expanded both the size of the
+catalogue and the diversity of the stellar populations represented
+Article number, page 19
+A&A proofs: manuscript no. aa63209-26corr
+in it. Comparisons with independent measurements confirm the
+overall reliability of the published rotation periods. For a subset
+of the candidate magnetic cycles, comparison with independent
+measurements provides additional support for the inferred cycle
+periods. The flare detections are further supported by compar-
+isons with independent surveys and by the dedicated validation
+of Gaia stellar flares presented by Distefano et al. (2026). The
+distribution of the ratio between the radial-velocity and photo-
+metric rotation periods shows prominent peaks at PRV/Prot ≈ 1
+and 2, indicating a close relation between the periodic signals
+detected in the photometric and radial-velocity time series.
+Beyond the catalogue itself, this work provides practical
+tools for the selection and interpretation of magnetically active
+stars. In particular, we have introduced complementary statisti-
+cal diagnostics for assessing contamination by binary systems,
+together with a morphological criterion for sources classified by
+both the rotational-modulation and eclipsing-binary pipelines.
+These tools allow users to construct samples with different lev-
+els of binary contamination and to identify ambiguous sources
+for which the interpretation of the observed variability requires
+particular caution.
+The statistical power of the Gaia DR4 sample has also
+enabled a new observational view of stellar magnetic activ-
+ity. Including the colour–brightness correlation as an addi-
+tional dimension reveals that the apparently continuous period–
+amplitude diagram is structured by two characteristic transi-
+tion amplitudes. The smooth variation of the median colour–
+brightness correlation across the diagram suggests a progressive
+change in the dominant magnetic structures responsible for the
+observed variability, consistent with the interpretation proposed
+by Messina (2008). The size of the catalogue further makes it
+possible, for the first time, to investigate this diagram systemat-
+ically as a function of stellar mass, tracing how its appearance
+changes across the main sequence. The colour–brightness analy-
+sis also confirms the presence of a distinct population of blueing
+variables, whose physical origin remains uncertain.
+The scientific applications presented in this work illustrate
+only part of the catalogue’s potential. The large samples of open-
+cluster members, nearby M dwarfs, candidate magnetic cycles,
+flaring stars, and periodic radial-velocity sources provide oppor-
+tunities for future investigations of stellar dynamos, rotational
+evolution, magnetic activity across different stellar populations,
+and the impact of stellar activity on exoplanet detection and char-
+acterisation.
+The Gaia DR4 magnetic-variability catalogue represents the
+first homogeneous Galactic-scale characterisation of stellar mag-
+netic variability, combining stellar rotation, candidate magnetic
+activity cycles, flare activity, colour variability, and periodic
+radial-velocity signals within a common framework. It provides
+a legacy dataset for studies of stellar magnetic activity, stellar
+evolution, and exoplanet host stars.
+Data availability
+The Gaia DR4 photometric time series and the cat-
+alogue tables gaiadr4.vari_rotation_modulation and
+gaiadr4.vari_flaring_stars will be publicly available
+through the ESA Gaia Archive on 2 December 2026, as part of
+the Gaia DR4 release.
+The epoch photometry available through the Gaia Archive
+has not undergone the preprocessing steps applied within the
+Gaia variability characterisation pipeline. Reproducing the re-
+sults presented in this work therefore requires applying the same
+sequence of processing operators, which are mentioned in Sect. 2
+and described in detail in the Gaia DR4 documentation.
+A companion GitHub repository
+(https://github.com/elisadistefa/
+A-galactic-census-of-stellar-magnetic-activity)
+provides example queries and Python tools for accessing,
+analysing, and visualising the released data.
+Acknowledgements. This work has made use of data from the ESA space
+mission Gaia, processed by the Gaia Data Processing and Analysis Con-
+sortium (DPAC). Funding for the DPAC has been provided by national in-
+stitutions participating in the Gaia Multilateral Agreement. In particular, the
+Italian participation in DPAC has been supported by Istituto Nazionale di
+Astrofisica (INAF) and the Agenzia Spaziale Italiana (ASI) through grants
+I/037/08/0, I/058/10/0, 2014-025-R.0, 2014-025-R.1.2015, 2018-24-HH.0 and
+2025-10-HH.0 (PI M.G. Lattanzi), and grant 2025-10-HH.0 (PI M.G. Lat-
+tanzi to June 2026; PI R. Drimmel from June 2026 on) to INAF. The Gaia
+project and data processing have made use of: the Set of Identifications, Mea-
+surements, and Bibliography for Astronomical Data (SIMBAD, Wenger et al.
+2000), the ‘Aladin sky atlas’ (Bonnarel et al. 2000; Boch & Fernique 2014), and
+the VizieR catalogue access tool (Ochsenbein et al. 2000), all operated at the
+Centre de Données astronomiques de Strasbourg (CDS); the software prod-
+ucts TOPCAT, STIL, and STILTS (Taylor 2005, 2006); Matplotlib (Hunter
+2007); Astropy, a community-developed core Python package for Astronomy
+(Astropy Collaboration et al. 2018). We thank the anonymous referee for their
+careful reading and constructive comments, which helped improve the clarity of
+the manuscript.
+References
+Akeson, R., Armus, L., Bachelet, E., et al. 2019, arXiv e-prints,
+arXiv:1902.05569
+Anderson, R. I. & Hunt, E. L. 2025, A&A, 700, L13
+Andrae, R., Fouesneau, M., Sordo, R., et al. 2023, A&A, 674, A27
+Astropy Collaboration, Price-Whelan, A. M., Sip˝ocz, B. M., et al. 2018, AJ, 156,
+123
+Audard, M., Eyer, L., et al. 2026, Gaia DR4 documentation Chapter 15: Vari-
+ability, Gaia DR4 documentation, European Space Agency; Gaia Data Pro-
+cessing and Analysis Consortium. Online at https://gea.esac.esa.int/
+archive/documentation/GDR4/index.html, id. 15
+Baliunas, S. L., Donahue, R. A., Soon, W. H., et al. 1995, ApJ, 438, 269
+Baluev, R. V. 2008, MNRAS, 385, 1279
+Barnes, S. A. 2003, ApJ, 586, 464
+Basri, G., Streichenberger, T., McWard, C., et al. 2022, ApJ, 924, 31
+Basri, G., Walkowicz, L. M., Batalha, N., et al. 2011, AJ, 141, 20
+Belokurov, V., Penoyre, Z., Oh, S., et al. 2020, MNRAS, 496, 1922
+Benedict, G. F., Henry, T. J., Franz, O. G., et al. 2016, AJ, 152, 141
+Berdyugina, S. V. 2005, Living Reviews in Solar Physics, 2, 8
+Bertout, C. 1989, ARA&A, 27, 351
+Blanco-Pozo, J., Perger, M., Damasso, M., et al. 2023, A&A, 671, A50
+Boch, T. & Fernique, P. 2014, in Astronomical Society of the Pacific Conference
+Series, Vol. 485, Astronomical Data Analysis Software and Systems XXIII,
+ed. N. Manset & P. Forshay, 277
+Boisse, I., Bouchy, F., Hébrard, G., et al. 2011, A&A, 528, A4
+Bonnarel, F., Fernique, P., Bienaymé, O., et al. 2000, A&AS, 143, 33
+Boro Saikia, S., Marvin, C. J., Jeffers, S. V., et al. 2018, A&A, 616, A108
+Borucki, W. J., Koch, D., Basri, G., et al. 2010, Science, 327, 977
+Bouvier, J., Forestini, M., & Allain, S. 1997, A&A, 326, 1023
+Boyle, A. W., Bouma, L. G., & Mann, A. W. 2026, ApJS, 284, 75
+Brandenburg, A., Saar, S. H., & Turpin, C. R. 1998, ApJ, 498, L51
+Breton, S. N., Lanza, A. F., Messina, S., et al. 2024, A&A, 689, A229
+Brun, A. S. & Browning, M. K. 2017, Living Reviews in Solar Physics, 14, 4
+Chahal, D., Kamath, D., de Grijs, R., Montet, B. T., & Chen, X. 2025, MNRAS,
+540, 668
+Chen, X., Wang, S., Deng, L., et al. 2020, ApJS, 249, 18
+Christiansen, J. L., McElroy, D. L., Harbut, M., et al. 2025, PSJ, 6, 186
+Christy, C. T., Jayasinghe, T., Stanek, K. Z., et al. 2023, MNRAS, 519, 5271
+De Medeiros, J. R., Ferreira Lopes, C. E., Leão, I. C., et al. 2013, A&A, 555,
+A63
+Distefano, E. & Lanzafame, A. 2020, Astronomische Nachrichten, 341, 508
+Distefano, E., Lanzafame, A. C., Brugaletta, E., et al. 2023, A&A, 674, A20
+Distefano, E., Lanzafame, A. C., Lanza, A. F., et al. 2012, MNRAS, 421, 2774
+Distefano, E., Lanzafame, A. C., Lanza, A. F., et al. 2026, A&A, 714, A504
+Distefano, E., Lanzafame, A. C., Lanza, A. F., Messina, S., & Spada, F. 2017,
+A&A, 606, A58
+Drake, A. J., Graham, M. J., Djorgovski, S. G., et al. 2014, ApJS, 213, 9
+Article number, page 20
+E. Distefano et al.: Gaia Data Release 4: A galactic census of stellar magnetic activity
+Eggenberger, P., Haemmerlé, L., Meynet, G., & Maeder, A. 2012, A&A, 539,
+A70
+Evans, D., Riello, M., Burgess, P., & De Angeli, F. 2026, in prep., (Gaia DR4 SI)
+Eyer, L. & Mignard, F. 2005, MNRAS, 361, 1136
+Eyer, L. et al. 2026, in prep., (Gaia DR4 SI)
+Fritzewski, D. J., Barnes, S. A., Ok, S., Lamer, G., & Schwope, A. 2025, A&A,
+702, A218
+Gaia Collaboration, Prusti, T., de Bruijne, J. H. J., et al. 2016, A&A, 595, A1
+Gaia Collaboration, Smart, R. L., Sarro, L. M., et al. 2021, A&A, 649, A6
+Gao, X., Chen, X., Wang, S., & Liu, J. 2025, ApJS, 276, 57
+Getman, K. V., Feigelson, E. D., & Garmire, G. P. 2023, ApJ, 952, 63
+Günther, M. N., Zhan, Z., Seager, S., et al. 2020, AJ, 159, 60
+Hardegree-Ullman, K. K., Apai, D., Bergsten, G. J., Pascucci, I., & López-
+Morales, M. 2023, AJ, 165, 267
+Hartman, J. D., Bakos, G. Á., Kovács, G., & Noyes, R. W. 2010, MNRAS, 408,
+475
+Hartman, J. D., Bakos, G. Á., Noyes, R. W., et al. 2011, AJ, 141, 166
+Herbst, K., Amazo-Gómez, E. M., & Papaioannou, A. 2025, A&A, 697, A80
+Hey, D. & Aerts, C. 2024, A&A, 688, A93
+Holl, B., Fabricius, C., Portell, J., et al. 2023, A&A, 674, A25
+Howell, S. B., Sobeck, C., Haas, M., et al. 2014, PASP, 126, 398
+Hunt, E. L. & Reffert, S. 2024, A&A, 686, A42
+Hunter, J. D. 2007, Computing in Science & Engineering, 9, 90
+Ilin, E., Schmidt, S. J., Poppenhäger, K., et al. 2021, A&A, 645, A42
+Irwin, J., Hodgkin, S., Aigrain, S., et al. 2007, MNRAS, 377, 741
+Ivezi´c, Ž., Kahn, S. M., Tyson, J. A., et al. 2019, ApJ, 873, 111
+Iwanek, P., Soszy´nski, I., Skowron, J., et al. 2019, ApJ, 879, 114
+Jayasinghe, T., Stanek, K. Z., Kochanek, C. S., et al. 2019, MNRAS, 486, 1907
+Jeffers, S. V., Kiefer, R., & Metcalfe, T. S. 2023, Space Sci. Rev., 219, 54
+Koch, D. G., Borucki, W. J., Basri, G., et al. 2010, ApJ, 713, L79
+Kowalski, A. F. 2024, Living Reviews in Solar Physics, 21, 1
+Lanzafame, A. C., Distefano, E., Messina, S., et al. 2018, A&A, 616, A16
+Lanzafame, A. C. & Spada, F. 2015, A&A, 584, A30
+Lavrukhina, A. D., Demkov, B., Malanchev, K., Pruzhinskaya, M. V., & Ishida,
+E. E. O. 2026, MNRAS, 546, stag145
+Masci, F. J., Laher, R. R., Rusholme, B., et al. 2019, PASP, 131, 018003
+Messina, S. 2008, A&A, 480, 495
+Messina, S., Desidera, S., Turatto, M., Lanzafame, A. C., & Guinan, E. F. 2010,
+A&A, 520, A15
+Morris, S. L. 1985, ApJ, 295, 143
+Notsu, Y., Shibayama, T., Maehara, H., et al. 2013, ApJ, 771, 127
+Observations Time Allocation Committee, R. & Community Survey Definition
+Committees, C. 2025, arXiv e-prints, arXiv:2505.10574
+Ochsenbein, F., Bauer, P., & Marcout, J. 2000, A&AS, 143, 23
+Pancino, E., Reggiani, E., Marinoni, S., et al. 2026, A&A, 711, A67
+Perger, M., Ribas, I., Anglada-Escudé, G., et al. 2021, A&A, 649, L12
+Pietras, M., Falewicz, R., Siarkowski, M., Bicz, K., & Pre´s, P. 2022, ApJ, 935,
+143
+Pinsonneault, M. H., van Saders, J. L., Cao, L., et al. 2026, ApJ, 1006, 220
+Pojmanski, G. 2002, Acta Astronomica, 52, 397
+Rauer, H., Aerts, C., Cabrera, J., et al. 2025, Experimental Astronomy, 59, 26
+Reinhold, T., Bell, K. J., Kuszlewicz, J., Hekker, S., & Shapiro, A. I. 2019, A&A,
+621, A21
+Reinhold, T., Cameron, R. H., & Gizon, L. 2017, A&A, 603, A52
+Reinhold, T. & Hekker, S. 2020, A&A, 635, A43
+Ricker, G. R., Winn, J. N., Vanderspek, R., et al. 2015, Journal of Astronomical
+Telescopes, Instruments, and Systems, 1, 014003
+Riello, M., De Angeli, F., Evans, D. W., et al. 2021, A&A, 649, A3
+Saar, S. H. & Brandenburg, A. 1999, ApJ, 524, 295
+Santos, A. R. G., Breton, S. N., Mathur, S., & García, R. A. 2021, ApJS, 255, 17
+Santos, A. R. G., García, R. A., Mathur, S., et al. 2019, ApJS, 244, 21
+Schweitzer, A., Passegger, V. M., Cifuentes, C., et al. 2019, A&A, 625, A68
+Seli, B., Vida, K., Oláh, K., et al. 2025, A&A, 694, A161
+Shapiro, A. I., Solanki, S. K., Krivova, N. A., et al. 2014, A&A, 569, A38
+Shappee, B., Prieto, J., Stanek, K. Z., et al. 2014, in American Astronomical So-
+ciety Meeting Abstracts, Vol. 223, American Astronomical Society Meeting
+Abstracts #223, 236.03
+Skumanich, A. 1972, ApJ, 171, 565
+Spada, F. & Lanzafame, A. C. 2020, A&A, 636, A76
+Stetson, P. B. 1996, PASP, 108, 851
+Strassmeier, K. G. 2009, A&A Rev., 17, 251
+Taylor, M. B. 2005, in Astronomical Society of the Pacific Conference Se-
+ries, Vol. 347, Astronomical Data Analysis Software and Systems XIV, ed.
+P. Shopbell, M. Britton, & R. Ebert, 29
+Taylor, M. B. 2006, in Astronomical Society of the Pacific Conference Se-
+ries, Vol. 351, Astronomical Data Analysis Software and Systems XV, ed.
+C. Gabriel, C. Arviset, D. Ponz, & S. Enrique, 666
+Wenger, M., Ochsenbein, F., Egret, D., et al. 2000, A&AS, 143, 9
+Youden, W. J. 1950, Cancer, 3, 32
+Zechmeister, M. & Kürster, M. 2009, A&A, 496, 577
+Article number, page 21
+A&A proofs: manuscript no. aa63209-26corr
+Appendix A: Comparison of the rotational
+modulation catalogues published in Gaia DR2,
+DR3, and DR4
+The rotational modulation catalogue has evolved substantially
+across the Gaia data releases as a consequence of the increas-
+ing temporal baseline of the mission and the continuous de-
+velopment of the analysis pipeline. Since magnetic cycles and
+flare detections are introduced for the first time in DR4, this
+appendix focuses exclusively on the rotational-modulation cat-
+alogues published in DR2, DR3, and DR4.
+The Gaia rotational modulation catalogues released in
+DR2, DR3, and DR4 contain 147 535, 474 026, and 17 018 280
+sources, respectively. To assess the continuity of the catalogue
+across releases, we compared the source lists published in the
+three releases. A total of 33 767 sources are common to DR2 and
+DR3, while 88 169 DR2 sources are recovered in DR4. Similarly,
+292 101 sources are common to DR3 and DR4, corresponding to
+approximately 62% of the rotational-modulation candidates pub-
+lished in DR3. In addition, 56 267 sources present in DR2 but not
+recovered in DR3 reappear in DR4. The catalogues are therefore
+not nested subsets of one another, reflecting both the changing
+observational baseline and the evolution of the processing and
+selection criteria between releases.
+We investigated in more detail the DR3 sources that are not
+present in the DR4 rotational-modulation catalogue. Hereafter,
+‘recovered’ sources refer to DR3 sources also present in the DR4
+catalogue, while ‘non-recovered’ sources are those for which a
+rotation period was published in DR3 but which are absent from
+the DR4 catalogue. Figure A.1 compares the magnitude distri-
+butions of these two populations. The non-recovered sources are
+systematically fainter, with a mean magnitude of approximately
+G≈ 16.8 mag, compared with G≈ 16.0 mag for the recovered
+population. At these magnitudes, the detection of rotational sig-
+nals is more sensitive to photometric noise and to changes in the
+available time series and selection criteria. In particular, the DR4
+pipeline adopted a more stringent FAP threshold than previous
+releases, which can affect the recovery of signals close to the
+detection threshold.
+Fig. A.1: Normalised Gaia G-magnitude distributions for the
+rotational-modulation sources published in Gaia DR3. Blue
+(yellow) corresponds to DR3 sources also recovered (not recov-
+ered) in the Gaia DR4 rotational-modulation catalogue.
+Fig. A.2: Agreement between rotation periods published in Gaia
+DR3 and the external rotational-period catalogues described in
+Sect. 3.3. Blue bars show the DR3 sources subsequently recov-
+ered in the Gaia DR4 rotational modulation catalogue and pro-
+vide a reference for the comparison. Orange bars show the DR3
+sources not recovered in DR4. The numbers above the bars indi-
+cate the size of the corresponding cross-matched samples.
+To investigate whether the DR3 periods of sources not re-
+covered in DR4 are nevertheless consistent with independent
+measurements, we compared them with the external rotational-
+period catalogues described in Sect. 3.3. For these sources, the
+comparison uses the rotation period published in Gaia DR3,
+although the source itself is no longer present in the DR4
+rotational-modulation catalogue. The DR3 sources subsequently
+recovered in DR4 were also included as a reference sample, al-
+lowing the agreement fractions of the non-recovered population
+to be placed in context.
+The resulting agreement fractions are shown in Fig. A.2. For
+the reference sample of DR3 sources subsequently recovered
+in DR4, the agreement fractions are approximately 73%, 79%,
+and 73% for TESS, ZTF, and ASAS-SN, respectively, adopting
+the same 20% relative tolerance used in Sect. 3.3. The corre-
+sponding fractions for the DR3 sources not recovered in DR4
+are lower, at approximately 51%, 74%, and 61%, respectively.
+The same behaviour is seen when the comparisons are grouped
+into space- and ground-based surveys: the agreement fractions
+are systematically lower for the non-recovered population than
+for the reference sample, but still reach approximately 50% and
+71%, respectively. Thus, despite their non-recovery in DR4, a
+large fraction of these sources have DR3 rotation periods that
+agree with independent literature measurements. Their absence
+from the DR4 rotational-modulation catalogue does not there-
+fore necessarily imply that the period previously published in
+DR3 was incorrect.
+These results also illustrate why the catalogue overlaps alone
+cannot be used to derive false-positive or missed-detection rates.
+The presence or absence of a source in a given release depends
+not only on the underlying rotational signal, but also on the pho-
+tometric time series available in that release and on the detection
+and selection criteria adopted by the corresponding processing.
+The 56 267 DR2 sources that were absent from DR3 but reappear
+in DR4 provide a clear example of this non-monotonic catalogue
+membership. Taken together with the literature comparison, this
+shows that catalogue membership can change between releases
+without providing, on its own, evidence for or against the valid-
+ity of a previously published rotation period.
+Article number, page 22
+E. Distefano et al.: Gaia Data Release 4: A galactic census of stellar magnetic activity
+Relaxing some of the DR4 selection thresholds could in prin-
+ciple recover a fraction of the DR3 sources that are absent from
+the DR4 catalogue. The number of additional DR3 sources re-
+covered in this way could be quantified directly. However, relax-
+ing the thresholds would also increase the number of false de-
+tections, and the magnitude of this increase cannot be estimated
+from the catalogue overlap alone. Assessing whether the gain in
+completeness would outweigh the corresponding loss in reliabil-
+ity would require a dedicated analysis using independent valida-
+tion samples, such as external rotational-period catalogues. Such
+an optimisation could be considered for future releases.
+Appendix B: Assessing and reducing binary
+contamination
+Binary systems represent the principal source of astrophysical
+ambiguity in the Gaia DR4 rotational modulation catalogue. In
+this appendix we first assess the impact of binary contamination
+through comparisons with independent external classifications
+and then present practical statistical and morphology-based di-
+agnostics that allow users to construct cleaner samples of likely
+single active stars.
+B.1. External classifications
+To assess the astrophysical purity of the catalogue, we cross-
+matched the Gaia DR4 rotational-modulation catalogue with the
+variability classifications provided by the ASAS-SN and ZTF
+surveys and with the possible-binary flag available in the TARS
+catalogue derived from TESS observations.
+For the ASAS-SN and ZTF comparison, the published vari-
+ability classes were grouped into four broad categories: ro-
+tational variables, eclipsing binaries, pulsating variables, and
+other/unknown objects. The rotational category includes ROT
+(rotational variables), YSO (young stellar objects), BYDRA
+(BY Draconis variables), RSCVN (RS Canum Venaticorum vari-
+ables), and UV (UV Ceti-type flare stars). The eclipsing-binary
+category comprises EA (Algol-type), EB (Beta Lyrae-type), and
+EW (W Ursae Majoris-type) eclipsing binaries. Pulsating vari-
+ables include DSCT (Delta Scuti), HADS (high-amplitude Delta
+Scuti), RRAB (RR Lyrae fundamental-mode), RRC (RR Lyrae
+first-overtone), RRD (RR Lyrae double-mode), and CWB (type
+II Cepheids of the W Virginis subclass). All remaining classifica-
+tions, including generic variability types such as VAR (unspec-
+ified variables) and SR (semi-regular variables), were grouped
+into the other/unknown category.
+Figure B.1 summarises the resulting class distributions for
+the Gold, Silver, and Bronze samples. Rotational variables con-
+stitute the dominant external classification in all three catalogue
+tiers, accounting for approximately 66%, 52%, and 59% of the
+matched sources in the Gold, Silver, and Bronze samples, re-
+spectively. Pulsating variables represent only a minor fraction of
+the sample (∼1–3%), indicating that contamination from pulsat-
+ing stars is negligible.
+The principal source of ambiguity arises from eclipsing-
+binary classifications, which account for approximately 30%,
+38%, and 32% of the matched sources in the Gold, Silver, and
+Bronze samples, respectively. These fractions should not be in-
+terpreted as direct estimates of contamination because magneti-
+cally active binary systems may simultaneously exhibit eclipses,
+ellipsoidal variability, and rotational spot modulation, making
+them genuine targets of the rotational-modulation pipeline. Fur-
+thermore, eclipsing binaries generally produce larger photomet-
+ric amplitudes and more stable light curves than spotted stars,
+making them easier to detect and classify in surveys such as
+ASAS-SN and ZTF.
+The other/unknown category contributes only a minor frac-
+tion of the matched sample, amounting to approximately 2% for
+the Gold sample and about 8% for the Silver and Bronze sam-
+ples. It is dominated by generic variability classes that can in-
+clude genuine rotational variables whose evolving light curves
+could not be unambiguously classified by the external surveys.
+The right-hand panel of Fig. B.1 reports the fraction of
+sources assigned the TARS possible-binary flag. Approximately
+16%, 16%, and 13% of the Gold, Silver, and Bronze samples,
+respectively, are flagged as possible binaries.
+Overall, the external classifications consistently indicate that
+rotational variables dominate all three catalogue tiers, while bi-
+nary systems constitute the principal source of astrophysical am-
+biguity. The following sections present empirical statistical and
+morphology-based diagnostics that allow users to reduce this
+contamination according to the purity requirements of their sci-
+entific application.
+B.2. Statistical light-curve diagnostics
+To help users reduce contamination from eclipsing binaries, we
+evaluated the diagnostic power of several statistical parameters
+available in the Gaia archive. The analysis was performed us-
+ing the reference sample described in Sect. B, constructed from
+sources with consistent classifications in the ASAS-SN and ZTF
+catalogues.
+For each parameter, we computed a receiver operating char-
+acteristic (ROC) curve, which describes the trade-off between
+the true-positive and false-positive rates obtained by varying the
+classification threshold. The corresponding area under the curve
+(AUC) provides a measure of the overall discriminating power
+of the parameter: an AUC of 0.5 corresponds to no discrimina-
+tion between the two populations, whereas an AUC of 1 indicates
+perfect separation. A representative threshold was determined by
+maximising Youden’s J statistic (Youden 1950),
+J = sensitivity + specificity− 1, (B.1)
+which identifies the threshold providing the best balance be-
+tween sensitivity and specificity when the two are given equal
+weight. The resulting AUC values and thresholds are sum-
+marised in Table B.1, while the corresponding parameter dis-
+tributions are shown in Fig. B.2.
+Among the investigated quantities, the Abbe index provides
+by far the best discrimination between rotational variables and
+eclipsing binaries, with an AUC of 0.939. For a time-ordered
+G-band series{Gi}N i=1, the Abbe index is defined as
+A =
+N−1∑
+i=1
+(Gi+1 − Gi)2
+2
+N∑
+i=1
+(Gi − G)2
+, (B.2)
+where G is the mean magnitude. It compares the point-to-point
+variations of the time series with its overall variance and there-
+fore characterises the degree of correlation between consecu-
+tive observations. Among the remaining light-curve statistics,
+the skewness provides the second-best discrimination, with an
+Article number, page 23
+A&A proofs: manuscript no. aa63209-26corr
+Fig. B.1. Comparison of the Gaia DR4
+rotational-modulation catalogue and indepen-
+dent external classifications. Left: Fractions of
+matched sources classified as rotational vari-
+ables, eclipsing binaries, pulsating variables, or
+other/unknown objects according to the ASAS-
+SN and ZTF surveys. Right: Fraction of sources
+assigned the TARS possible-binary flag.
+AUC of 0.848, and measures the asymmetry of the distribution
+of the observed magnitudes. The single-band Stetson J index,
+which measures correlated deviations from the mean among ob-
+servations closely separated in time, taking their photometric un-
+certainties into account (Stetson 1996), gives an AUC of 0.789.
+The Abbe index, skewness, and Stetson index are computed by
+the general Gaia variability processing and are available in the
+gaiadr4.vari_summary table (Eyer et al. 2026).
+These light-curve statistics should, however, be interpreted
+in the context of the sparse and irregular Gaia temporal sam-
+pling, which varies across the sky according to the scanning law.
+Since their values are derived from the observed time series, in-
+complete sampling of a periodic signal can affect their ability
+to characterise its intrinsic light-curve morphology and, conse-
+quently, their discriminating power.
+The minchi statistic is produced specifically by the
+rotational-modulation pipeline and is available in the
+gaiadr4.vari_rotation_modulation table. It corre-
+sponds to the minimum χ2 value among the sinusoidal fits
+performed by the pipeline. For Gold and Silver sources it was
+computed from the set of 140 d segments used to determine the
+rotation period, whereas for Bronze sources it was computed
+from the fit to the entire time series. Consequently, separate
+thresholds are required for the two catalogue subsets. The
+resulting AUC values are 0.779 and 0.786 for Gold+Silver and
+Bronze sources, respectively.
+Finally, we considered the re-normalised unit weight error
+(RUWE), provided in the gaiadr4.gaia_source table. The
+RUWE measures the goodness of fit of the Gaia single-source
+astrometric solution and has been widely used to identify un-
+resolved stellar systems producing detectable astrometric per-
+turbations (Belokurov et al. 2020). In particular, orbital motion
+can perturb the photocentre of an unresolved binary, with the
+amplitude of the astrometric signature depending on the orbital
+separation, distance, and mass and luminosity ratios of the com-
+ponents. RUWE might therefore be expected to provide addi-
+tional information for identifying binary contaminants. In our
+reference sample, however, it shows essentially no discriminat-
+ing power between eclipsing binaries and rotational variables,
+with an AUC of 0.507. This is not necessarily unexpected, since
+the detectability of eclipses and that of astrometric perturba-
+tions depend on different properties of the binary system. Eclips-
+ing binaries can show prominent photometric signatures without
+producing a sufficiently large astrometric perturbation to result
+in an excess RUWE. Moreover, an excess RUWE is not spe-
+Table B.1: AUC values and thresholds maximising Youden’s J
+statistic for the statistical diagnostic parameters used to distin-
+guish rotational variables from eclipsing binaries.
+Parameter AUC Threshold
+Abbe index 0.94 0.74
+Skewness 0.82 0.48
+Stetson index 0.79 10.87
+minchi (Gold+Silver) 0.84 5.37
+minchi (Bronze) 0.78 72.95
+RUWE 0.51 1.01
+cific to eclipsing systems and can also arise from other effects
+(Belokurov et al. 2020).
+For practical use, all the diagnostics investigated here
+can be retrieved directly from the Gaia archive: minchi
+from gaiadr4.vari_rotation_modulation, the Abbe index,
+Stetson index, and skewness from gaiadr4.vari_summary
+(Eyer et al. 2026), and RUWE from gaiadr4.gaia_source.
+These quantities can be combined through the Gaia source iden-
+tifier to construct catalogue selections tailored to the desired
+balance between completeness and purity. The thresholds listed
+in Table B.1 should not, however, be interpreted as universal
+boundaries between the two classes. Rotational spot modulation
+and binary-induced variability can coexist in close binary sys-
+tems, and selections designed to reduce eclipsing-binary con-
+tamination may therefore also reject some genuinely magneti-
+cally active binaries.
+B.3. Sources classified as both rotational-modulation
+variables and eclipsing binaries
+A total of 85 552 Gaia DR4 sources are classified simultaneously
+as rotational-modulation variables and eclipsing binaries by the
+corresponding variability pipelines. This overlap does not nec-
+essarily imply a misclassification by either pipeline. Eclipsing
+and ellipsoidal binary systems can produce periodic signals that
+are also detected by the rotational-modulation pipeline, while ro-
+tational modulation can produce light-curve morphologies that
+also receive a solution from the eclipsing-binary pipeline.
+Figure B.3 compares the distribution of the Gaia Abbe
+index for sources classified exclusively by the rotational-
+modulation pipeline (rotational modulation only), exclusively by
+the eclipsing-binary pipeline (EB only), and by both pipelines
+(overlap). The overlap population shows an intermediate dis-
+Article number, page 24
+E. Distefano et al.: Gaia Data Release 4: A galactic census of stellar magnetic activity
+Fig. B.2: Distributions of the statistical diagnostics investigated for rotational variables and eclipsing binaries in the reference sample
+constructed from the ASAS-SN and ZTF classifications. Each histogram is independently normalised to facilitate comparison of
+the distribution shapes. The dashed vertical lines indicate the thresholds corresponding to the maximum of Youden’s J statistic.
+Separate thresholds are shown for the minchi statistic in the Gold+Silver and Bronze samples because the parameter was computed
+differently in the two catalogue subsets.
+Fig. B.3: Normalised distribution of the Gaia Abbe index
+for sources classified exclusively by the rotational-modulation
+pipeline (rotational modulation only), exclusively by the
+eclipsing-binary pipeline (EB only), and by both pipelines (over-
+lap).
+tribution between the two reference samples, consistent with a
+heterogeneous population spanning a broad range of light-curve
+morphologies.
+For sources in the overlap sample, the eclipsing-binary so-
+lution provides additional information on the morphology of the
+folded light curve. We therefore defined a simple morphology-
+based criterion using the duration of the primary eclipse,
+derived_primary_ecl_duration. This parameter charac-
+terises the phase extent of the feature identified as the pri-
+mary eclipse by the eclipsing-binary pipeline, providing a simple
+way to distinguish relatively localised eclipse-like features from
+broader variations.
+Sources with
+derived_primary_ecl_duration< 0.25
+are assigned an EB-like morphology, whereas sources with
+derived_primary_ecl_duration≥ 0.30
+are assigned a rotational-like morphology. Sources in the inter-
+mediate range
+0.25≤ derived_primary_ecl_duration< 0.30
+are conservatively assigned an uncertain morphology. These
+boundaries are intended as practical morphological cuts rather
+than as physically defined divisions between eclipsing binaries
+and rotational variables. The interval between the two thresholds
+provides a conservative buffer between the two adopted morpho-
+logical regimes.
+Among the 85 552 overlap sources with an available
+primary-eclipse duration, 49 111 (57.4%) are assigned an EB-
+like morphology, 25 872 (30.2%) a rotational-like morphology,
+and 9505 (11.1%) an uncertain morphology. For the remaining
+1064 sources, no primary-eclipse duration is available and no
+morphology-based classification is assigned.
+The distinction introduced here is morphological rather than
+physical. In particular, ellipsoidal variability in close binary
+systems can produce smooth double-wave light curves resem-
+bling rotational modulation, especially when the two minima
+have similar depths. Conversely, rotational modulation can pro-
+duce complex or double-wave light curves that may receive an
+eclipsing-binary solution. The rotational-like category should
+Article number, page 25
+A&A proofs: manuscript no. aa63209-26corr
+Fig. B.4: Examples from the overlap between the rotational-
+modulation and eclipsing-binary catalogues. Black points show
+the complete Gaia G-band time series folded with the rota-
+tion period,. Red curves represent the sinusoidal models fit-
+ted by the rotational-modulation pipeline. Left: Gaia DR4
+454877104401490304, a clear eclipsing-binary case with a nar-
+row primary eclipse. Measurements rejected by the rotational-
+modulation pipeline are highlighted in green; most measure-
+ments sampling the primary eclipse are rejected. Right: Gaia
+DR4 56508442334301184 (HAT 307-02888), identified in the
+literature as a rotational variable in the Pleiades field, showing a
+smooth, nearly sinusoidal Gaia light curve that also receives an
+eclipsing-binary solution.
+therefore be interpreted as identifying a smooth, broad light-
+curve morphology rather than as establishing a rotational origin
+for the observed variability.
+Figure B.4 illustrates two examples from the rotational
+modulation–EB overlap sample. The first is a clear eclipsing-
+binary case that is also detected by the rotational-modulation
+pipeline, whereas the second shows a smooth, nearly sinusoidal
+light curve associated with a source previously identified as a ro-
+tational variable. In each panel, the black points show the com-
+plete Gaia G-band time series folded with the rotation period,
+while the red curve represents the sinusoidal model fitted by the
+rotational-modulation pipeline.
+The left panel shows Gaia DR4 454877104401490304,
+whose folded light curve exhibits a narrow primary eclipse. Most
+measurements sampling the eclipse satisfy the outlier-rejection
+criterion described in Sect. 2.2 and are therefore rejected by the
+rotational-modulation analysis; these measurements are high-
+lighted in green in Fig. B.4. The rotational-modulation pipeline
+recovers Prot = 0.679 d, while the eclipsing-binary solution gives
+Porb = 1.359 d. Its primary-eclipse duration of 0.126 places the
+source in the EB-like category.
+The right panel shows Gaia DR4 56508442334301184 (HAT
+307-02888), identified in the literature as a rotational variable
+in the Pleiades field (Hartman et al. 2010). Its Gaia light curve
+is smooth and nearly sinusoidal but also receives a solution
+from the eclipsing-binary pipeline. The rotational-modulation
+pipeline recovers Prot = 0.488 d, while the eclipsing-binary so-
+lution gives Porb = 0.976 d. Its broad primary-eclipse duration of
+0.400 places the source in the rotational-like category.
+These examples illustrate the different situations that can
+contribute to the overlap between the two catalogues and the lim-
+itations of assigning a physical interpretation from light-curve
+morphology alone. The criterion introduced here is therefore in-
+tended as a practical morphological characterisation of the over-
+lap sample rather than as a definitive physical classification.
+Article number, page 26

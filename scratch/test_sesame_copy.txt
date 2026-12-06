@@ -1,0 +1,7 @@
+423817344029845632 {'otype': 'V*', 'ids': ['0 [KLB2021] 1576', '[LPP2021] V55', 'Gaia DR3 423817344029845632'], 'nbref': 2}
+1 ERR HTTPSConnectionPool(host='vizier.cfa.harvard.edu', port=443): Read timed out. (read timeout=60)
+190305847655407872 {}
+190648242448991872 {}
+3496224947994441984 {}
+5876039904137191040 {}
+DONE

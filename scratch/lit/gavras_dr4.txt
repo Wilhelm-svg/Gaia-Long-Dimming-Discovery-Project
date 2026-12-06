@@ -1,0 +1,519 @@
+ Gaia Data Release 4 Skip to main content Report GitHub Issue × Title: Content selection saved. Describe the issue below: Description: Submit without GitHub Submit in GitHub Why HTML? Report Issue
+Back to Abstract Download PDF Contents Reading mode Colour theme Abstract 1 Introduction 2 Data 3 Method 3.1 P-values 3.2 Training set 3.2.1 Classification features 3.3 Classifiers 4 Results 4.1
+Periodic variables 4.2 Non-periodic variables 4.3 Detection rate 4.4 Validation 5 Conclusions Acknowledgements References A Sample ADQL queries B Plots for all metrics License: CC BY 4.0
+arXiv:2612.05842v1 [astro-ph.IM] 03 Dec 2026 Gaia Data Release 4 General variability detection Panagiotis Gavras , † † thanks: Email: Panagiotis.Gavras@ext.esa.int Affiliation: Starion for European
+Space Agency (ESA), Camino bajo del Castillo, s/n, Urbanización Villafranca del Castillo, Villanueva de la Cañada, 28692 Madrid, Spain Lorenzo Rimoldini Affiliation: Department of Astronomy,
+University of Geneva, Chemin d’Ecogia 16, 1290 Versoix, Switzerland Nicholas Chornay Affiliation: Department of Astronomy, University of Geneva, Chemin d’Ecogia 16, 1290 Versoix, Switzerland Berry
+Holl Affiliation: Department of Astronomy, University of Geneva, Chemin d’Ecogia 16, 1290 Versoix, Switzerland Affiliation: Department of Astronomy, University of Geneva, Chemin Pegasi 51, 1290
+Versoix, Switzerland Krzysztof Nienartowicz Affiliation: Sednai Sàrl, Rue des Marbriers 4, 1204 Genève, Switzerland Grégory Jevardat de Fombelle Affiliation: Department of Astronomy, University of
+Geneva, Chemin d’Ecogia 16, 1290 Versoix, Switzerland Marc Audard Affiliation: Department of Astronomy, University of Geneva, Chemin Pegasi 51, 1290 Versoix, Switzerland Claude Chaudet Affiliation:
+Department of Astronomy, University of Geneva, Chemin d’Ecogia 16, 1290 Versoix, Switzerland Pedro Garcia-Lario Affiliation: European Space Agency (ESA), European Space Astronomy Centre (ESAC), Camino
+Bajo del Castillo s/n, Urb. Villafranca del Castillo, 28692 Villanueva de la Cañada, Spain Nami Mowlawi Affiliation: Department of Astronomy, University of Geneva, Chemin d’Ecogia 16, 1290 Versoix,
+Switzerland Affiliation: Department of Astronomy, University of Geneva, Chemin Pegasi 51, 1290 Versoix, Switzerland Pablo Huijse Affiliation: Institute of Astronomy, KU Leuven, Celestijnenlaan 200D,
+B-3001 Leuven, Belgium Affiliation: Millennium Institute of Astrophysics, Nuncio Monseñor Sotero Sanz 100, Of. 104, Providencia, Santiago, Chile Isabelle Lecoeur-Taïbi Affiliation: Department of
+Astronomy, University of Geneva, Chemin d’Ecogia 16, 1290 Versoix, Switzerland Dafydd W. Evans Affiliation: Institute of Astronomy, University of Cambridge, Madingley Road, Cambridge CB3 0HA, United
+Kingdom Laurent Eyer Affiliation: Department of Astronomy, University of Geneva, Chemin Pegasi 51, 1290 Versoix, Switzerland Received 24 September 2026 / Accepted 24 November 2026 Abstract Context.
+The variability processing pipeline of Gaia consists of various modules, each with a different scope. A general variability detection (GVD) module identifies variable sources regardless of their
+variability type. In this way, the processing time is reduced, as only qualified sources are processed by the downstream modules, and valuable statistics are also made available to the scientific
+community. Aims. This paper describes the methodology and results of GVD for photometric sources in Gaia DR4. Methods. Several variability metrics, empirically adapted to Gaia data, leverage the
+characteristic features of different variability types. Given the low amplitude of most variable sources, brightness distribution parameters and their statistical combinations are designed to mitigate
+the false positive rate while maximising true variability detection. These metrics were used as input to two separate machine-learning classifiers and a variability probability was assigned to each
+processed source. Results. The features of the classifiers and the corresponding posterior probabilities are published for $\sim$ 403 million sources, including genuine variable sources, possible
+variable sources, and sources dominated by spurious signals, which subsequent modules address separately. Variability probabilities are provided for about 2 billion sources. The variability detection
+rate is analysed as a function of magnitude, sky location, and other parameters, to aid in its interpretation. These results are validated against a compilation of literature catalogues cross-matched
+with our source identifications, in order to assess the composition of each category and identify possible missed detections. Key Words. Catalogs – Methods: data analysis; Methods: statistical –
+Stars: variables: general 1 Introduction The amplitudes and timescales of photometric variations in astronomical sources, whether single objects or unresolved systems, span a very wide range,
+reflecting the diversity of their underlying physical processes ( Gaia Collaboration et al., 2019 , e.g. see) . Variability may have extrinsic and/or intrinsic origins: extrinsic variability arises
+from the observer’s motion or geometry relative to the source (leading to eclipses, rotational modulation, microlensing events, and related phenomena), whereas intrinsic variability is driven by
+physical processes within the source that change its luminosity (such as pulsations, eruptions, and cataclysmic events). Combinations of different variability mechanisms are also observed, for
+instance in eclipsing binaries with pulsating components or in pulsating stars undergoing eruptions, such as R Coronae Borealis stars, among other cases. Photometric variability is usually detected
+through repeated observations arranged in time series of photometric measurements, and analysed in terms of the significance of observed variations, which increases with a higher signal-to-noise ratio
+and larger numbers of observations. Each survey provides a different view of the variability, as its scientific goals determine the time sampling, photometric precision, sky coverage, and possible
+target selection. Among surveys in the optical wavelengths, space-based missions such as Convection, Rotation and planetary Transits (CoRoT) space mission ( Fridlund et al., 2006 ; Auvergne et al.,
+2009 ) , Kepler ( Borucki et al., 2010 ; Borucki, 2016 ) , and the Transiting Exoplanet Survey Satellite ( Ricker et al., 2015 ) have achieved very high photometric precision and time resolution.
+Recent and ongoing ground-based surveys that have discovered large numbers of variable objects include the Optical Gravitational Lensing Experiment ( Udalski et al., 2015 , OGLE; e.g.) , the Zwicky
+Transient Facility ( Bellm et al., 2019 , ZTF;) , the Panoramic Survey Telescope and Rapid Response System ( Chambers et al., 2016 , Pan-STARRS1;) , the Dark Energy Survey ( Dark Energy Survey
+Collaboration et al., 2016 , DES;) , the Catalina Real-Time Transient Survey ( Drake et al., 2009 , CRTS;) , the Asteroid Terrestrial-impact Last Alert System ( Tonry et al., 2018 , ATLAS;) , and the
+All-Sky Automated Survey for SuperNovae ( Kochanek et al., 2017 , ASAS-SN;) , with each probing variable objects across different regions of the sky with varying depths and cadence strategies. In this
+article, we focus on variable sources detected by ESA’s Gaia mission ( Gaia Collaboration et al., 2016 ) . The astrometric CCDs aboard Gaia provide up to nine photometric measurements separated by
+4.85 s during a single transit, followed by additional short measurement sequences a few hours later or, more commonly, about a month afterwards ( Eyer et al., 2017 , see appendix A in) . This
+sampling pattern was repeated many times over the mission’s 3827 days of science operations, from 25 July 2014 to 15 January 2025. The fourth Gaia Data Release (DR4) includes 66 months of
+observations, spanning the period from 25 July 2014, 10:30 UTC, to 20 January 2020, 22:00 UTC. Variability detection in DR4 relies on a dedicated GVD module, which analyses field-of-view (FoV) transit
+photometry, obtained by integrating all valid astrometric CCD measurements, for both Galactic and extragalactic sources. The GVD module provides a generic identification of variable sources
+irrespective of variability type. Complementary methods designed to detect specific types of variability, such as solar-like stars, microlensing events, and short-timescale variations, are independent
+of the GVD module and are described in the corresponding papers ( Distefano et al., 2026 ; Wyrzykowski et al., 2026 ; Eyer and others, 2026 ) . The GVD method evolved across successive Gaia data
+releases in step with improvements in Gaia photometry. Machine-learning classifiers were employed throughout, although their inputs and training strategies changed from one release to the next. In the
+first data release (DR1), the variability analysis was restricted to the region around the South Ecliptic Pole ( Eyer et al., 2017 ) . The GVD classifier was trained to identify non-variable sources
+using the least variable objects from the OGLE-IV Gaia South Ecliptic Pole maps 1 1 1 ftp://ftp.astrouw.edu.pl/ogle/ogle4/GSEP/maps/ ( Udalski et al., 1992 ) . In DR2, variability processing extended
+to the entire sky, and non-variable sources were selected from an expanded set of literature cross-match catalogues ( Holl et al., 2018 , listed in) . In addition, low-amplitude and other variables
+were distinguished from non-variable sources using a three-class classifier within a multi-stage classification scheme ( Rimoldini et al., 2019 ) . For DR3, the definition of non-variable sources no
+longer primarily relied on literature cross-matches; instead, it was based on the 75 per cent least variable sources within each 0.1 mag interval ( Eyer et al., 2022 ) . A classifier was nevertheless
+used to cover specific exceptions, in order not to exclude rare low-amplitude variability types. While cross-matching with the literature helped interpret Gaia constant sources in early data releases,
+its heterogeneity hampered approaches better suited to Gaia . Variability thresholds as a function of magnitude are commonly used, but they are likewise limited by the information captured by a given
+scatter metric. Thus, in the present DR4, non-variable sources are identified from the p -values of empirical distributions of variability statistics computed from Gaia observations. Additional
+features exploit the availability of quasi-simultaneous observations in different photometric bands, for example through colour time series and inter-band correlations. Other metrics are sensitive to
+specific forms of variability, such as skewness, which is particularly useful for identifying eclipsing binaries and microlensing events, and the Abbe parameter ( Abbe, 1863 ; von Neumann et al., 1941
+; von Neumann, 1941 ; von Neumann, 1942 ) , which depends on sampling and is sensitive to slowly varying sources given Gaia ’s sparse cadence. These statistics, together with additional parameters,
+are then used as input to a binary classifier for distinguishing variable and non-variable sources. The variability modules that depend on the sources selected by GVD include general supervised
+classification, unsupervised representation learning, and related specific object studies. We refer the reader to the variability pipeline overview in fig. 1 of Eyer and others 2026 for more details.
+This article is organised as follows. The input data are described in Sect. 2 , the method is presented in Sect. 3 , results are detailed in Sect. 4 , and conclusions are drawn in Sect. 5 . Sample
+queries for the Gaia archive 2 2 2 https://gea.esac.esa.int/archive/ are provided in Appendix A , and p -value diagrams are presented in Appendix B . Gaia DR4 tables and field names from the Gaia
+archive are shown in typewriter font, both in the supporting examples drawn from Gaia data and in the description of the results. Table names in the text are assumed to have the prefix gaiadr4 . 2
+Data The GVD module relies on the per-FoV and per-CCD epoch photometry in the $G$ band, together with the integrated $G_{\rm BP}$ and $G_{\rm RP}$ photometry ( Evans et al., 2026 ) . To ensure a
+minimum accuracy of the statistical parameters used for variability detection, at least five clean observations in the $G$ -FoV photometry are required, after applying the transit filters and
+transformations described in sect. 15.2.3.2 of Audard et al. (2026a) . In particular, we highlight that the mean $G$ FoV transit flux was recomputed following the removal of additional per-CCD
+outliers ( Eyer and others, 2026 ) and uncertainties in $G$ (per-CCD and FoV), $G_{\rm BP}$ , and $G_{\rm RP}$ bands were renormalised ( Evans et al., 2026 ) . Roughly two billion sources with at
+least five $G$ -FoV observations were processed by the GVD module. Figure 1 shows the cumulative distribution of Gaia DR4 FoV observations in the $G$ , $G_{\rm BP}$ , and $G_{\rm RP}$ bands, where 90
+per cent of the sources have more than eleven FoV transits in $G$ . The average number of FoV observations per source is 60.52. Individual time series contain between 5 and 310 FoV observations and
+span time intervals from 0.5 to 2005.5 d, with an average of 1784.8 d. The median $G$ -band magnitude of the processed sources ranges from 1.2 to 24.5 mag. The difference between the 95th and 5th
+percentiles of the $G$ -band time series ranges from 0.3 mmag to 11.6 mag. Figure 1: Cumulative distribution of the number of observations per source in the FoV $G$ , $G_{\rm BP}$ , and $G_{\rm RP}$
+bands, for all Gaia DR4 sources with at least five FoV transits in $G$ . Horizontal and vertical lines mark the median number of observations for each band, indicating the value corresponding to half
+of the sources. Photometric Primary and Secondary sources ( Evans et al., 2026 ) can present significantly different distributions. Primary sources are photometrically processed with the nominal
+pipeline, without the need for special treatment, resulting in overall better quality. Any source requiring special processing is defined as Secondary. Throughout the paper we refer to photometric
+Primary and Secondary sources, not to be confused with the astrometric Primary and Secondary sources ( Bastian and et al., 2026 ) . Although the time-series preprocessing mitigates many systematic
+effects and removes numerous spurious observations, residual artefacts may still be present in the data, including scan-angle-dependent signals ( Holl et al., 2023 ) that could induce spurious
+periodicity and variability. The latter was retained because of its differing impact on variability types and its role in galaxy classification. In particular, extended objects, or those with close
+neighbours or in crowded environments (especially when their genuine periods fall within the same range as the spurious ones), tend to be among the most affected sources, among which galaxies, long-
+period variables, eclipsing binaries, supernovae, young stellar objects, and stars with variability induced by magnetic activity. These artefacts can be identified through the Spearman correlations of
+the $G$ -band FoV photometry with (i) the Image Parameter Determination (IPD) model ( Bastian and et al., 2026 , see sect. 3.3.7 in) and (ii) the corrected flux excess factor ( Evans et al., 2026 ) .
+Using the field names in the gaiadr4.spurious_signal table, these spurious signals are typically filtered out using upper thresholds between 0.5 and 0.8 for $\mid$ phot_g_corr_ipd $\mid$ and
+phot_g_corr_exf , depending on the distribution of the particular class and the desired purity. 3 Method The GVD module relies on a number of statistics used in machine-learning classification,
+including, in particular, the p -values of various metrics (see Sect. 3.1 ), which are crucial for selecting non-variable sources from Gaia for training. Due to unaccounted systematic effects in
+photometry and a strong dependency on magnitude, it was not possible to use the theoretical p -values distributions. Instead, p -values were empirically derived from the distributions of statistical
+parameters in the Gaia data. The proportion of sources detectable as variable in Gaia is expected to be relatively small, for example, below 20 per cent, although more than the few per cent estimated
+in early studies ( Eyer and Cuypers, 2000 ) . Under this assumption, variable sources are expected to cause an excess at one or both extremes of the distributions of variability metrics, which may
+manifest as a change in the slope of the tails, or as long, flat tails. Figure 2 shows the distribution of the abbe_mag_g_fov variability metric for 1 million randomly selected sources within the
+range $16.0<G<16.1$ mag and covering the whole sky. The distribution peaks at $\sim$ 0.9 and shows a clear excess of sources in the tails, most evident at small Abbe values. Figure 2: Distribution of
+Abbe values for 1 million randomly selected sources with $16.0<G<16.1$ FoV magnitudes, and their VARIABLE subsample. To fit distribution tails more generally and reduce the artificial discreteness
+introduced by binning the values of a given metric into a histogram, each distribution was fitted with a generic parametric function $a\exp\{-[|x-\mbox{mode}(x)|/b]^{c}\}$ (except for the Abbe
+distribution, where a linear function was sufficient; see Sect. 3.1 ), where $x$ denotes the metric value and $a,b,c$ are the positive parameters estimated from the fit. Since the mode lies between
+the two tails, the left and right tails were fitted separately, each using the mode as the starting or ending point of the fit. The fits were designed to describe non-variable sources; thus, a
+fraction of the data at the extremes was excluded from each fit, so that the excess due to variable sources, and any trend breaks in the tails, would not bias the fit. This excluded fraction typically
+ranged between 8 and 16 per cent of the data on each side, with the exact value confirmed through visual inspection. A smaller fraction was excluded, as a conservative choice, in cases where there was
+not enough data for a good fit. From these fitted models, cumulative distribution functions (hereafter CDFs) were derived for each magnitude bin and metric. These CDFs are empirical, in the sense that
+they are built directly from fits to the observed data, rather than assuming the data follow a known theoretical distribution of constant sources. The value of a source’s (complementary) CDF at its
+metric value corresponds to its empirical p -value. The dependence of statistical parameters on magnitude was mitigated by considering their distributions in 0.1 mag bins of the $G$ -band FoV
+photometry (for single-band metrics) and of the $G_{\rm BP}$ and $G_{\rm RP}$ bands (for two-band metrics), for both Primary and Secondary sources. The difference between Primary and Secondary sources
+in various magnitude ranges is illustrated in the distribution of reduced chi-squared values ( reduced_chi_squared_mag_g_fov in table vari_summary ) in Fig. 3 . Two large samples (hereafter referred
+to as 6k catalogues) were created for Primary and Secondary sources, serving as representative prototypes for fitting the selected metrics in each magnitude bin. Sources in the 6k catalogues were
+randomly selected to cover the whole sky, with the distribution of median $G$ magnitudes chosen to be quasi-uniform, containing up to 6000 sources per 0.1 magnitude bin. This was not always possible
+at the extremes of the magnitude distribution, where the maximum number of sources per bin was smaller (see Fig. 4 ). Figure 3: Distribution of reduced_chi_squared_mag_g_fov , limited to values below
+20, for primary (P) and secondary (S) sources across a sample of magnitude bins. Figure 4: Distribution of the median $G$ -band FoV magnitude for P and S sources, in magnitude-representative samples
+with a quasi-uniform distribution of these medians, containing up to 6k sources per 0.1 mag bin (referred to as 6k catalogues in the text). (a) (b) Figure 5: Fit of the flux skewness for P (a) and S
+(b) sources, with a much smaller sample of S sources, for $8.1<G<8.2$ mag, from the 6k catalogues. The broader distribution for Secondary sources and the smaller secondary peak on the right side
+require different lower/upper thresholds to fit the data. For each magnitude bin, we fitted separate models to the left and right of the distribution’s mode, after trimming the tails as described
+above. At the bright and faint ends of the magnitude distribution, where the number of representative sources was significantly lower, several bins were merged to obtain a larger sample and achieve a
+good fit. In some cases, the distribution showed unexpected artefacts, often towards the extremes of the magnitude range, resulting in a poor fit. Figure 5 shows the fits for Primary (a) and Secondary
+(b) sources in the 6k catalogues over the same magnitude range for skewness_flux_g_fov , illustrating the resulting difference in fit quality. In particular, the number of Secondary sources is much
+smaller than that of Primary sources, as seen from the magnitude distribution in Fig. 4 , leading to a noisier distribution of skewness_flux_g_fov for Secondary sources, which is also broader and
+features a secondary peak. The spread of the distribution leads to very different thresholds being used for the fits: the larger number of sources in the heavy left tail pushes the lower threshold
+(lowLimit) to smaller values and the upper threshold (highLimit) beyond the second peak (as it is not accounted for by the model). Subsequently, the p -values listed in Sect. 3.1 are computed from the
+resulting functions, which were fitted to the empirical distributions after excluding their outermost extremes in the tails. We applied the resulting fits of the empirical distributions to the 6k
+catalogues to verify that the p -value distributions behaved as expected. Most magnitude bins, as well as the overall distribution, followed the expected shape, except for a small number of statistics
+and magnitude bins where the fit was poor. Even so, the per-bin p -value distributions worked complementarily: combined, they produced the expected overall shape, namely the flat distribution of non-
+variable sources and the peak near zero due to variable sources. However, a few statistics, such as the left-tailed kurtosis and the $G_{\rm BP}-G_{\rm RP}$ outlier median, had to be dropped for
+Secondary sources, because of the low quality of the overall fit. Multiple metrics were tested: variable sources might be identified in one tail of the parameter distribution (i.e. right-tailed, such
+as the reduced chi-squared, where larger variability corresponds to larger parameter values), or in both tails of the distribution (i.e. two-tailed, as with skewness, where eclipses and eruptions
+occupy opposite tails). Since two-tailed tests capture different types of variability at each end, their p -value distributions were created independently on each side, split at the value
+corresponding to the mode of the distribution. Figure 6 presents the distributions of Abbe and skewness values for a selection of variability types, illustrating how these types separate between the
+left and right sides of each metric’s distribution. For this reason, we use two features for metrics such as Abbe, skewness, and kurtosis. For a given source, only the p -value corresponding to its
+relevant side (left or right) was populated. (a) (b) Figure 6: Density distribution of Abbe (a) and skewness (b) values using sources cross-matched with literature classifications, for a selection of
+variability types: long period variables (LPV), active galactic nuclei (AGN), ab-type RR Lyrae stars (RRAB) , c-type RR Lyrae stars (RRC), and W Ursae Majoris-type eclipsing binaries (EW). 3.1
+P-values The following p -values were calculated and published in table vari_gvd_classifier_feature : 1. reduced_chi_squared_mag_g_fov_pval : the right-tailed p -value of the reduced chi-squared using
+FoV transit magnitudes in the $G$ band, where the squared deviations were computed with respect to the unweighted mean (as weighting by squared uncertainties biases the mean of variable sources); 2.
+stetson_mag_g_fov_pval : the right-tailed p -value of the single-band Stetson index ( Stetson, 1996 ) using FoV transit magnitudes in the $G$ band, pairing measurements within 0.1 days; 3.
+stetson_mag_bp_rp_pval : the right-tailed p -value of the two-band Stetson index ( Stetson, 1996 ) , pairing measurements in the $G_{\rm BP}$ and $G_{\rm RP}$ bands within 0.01 days (within the same
+FoV transit); 4. outlier_median_g_fov_pval : the right-tailed p -value of the outlier median, defined as the greatest absolute deviation from the median normalised by the uncertainty of the transit
+corresponding to the maximum absolute deviation, using FoV transit magnitudes in the $G$ band; 5. outlier_median_bp_rp_pval , outlier_median_g_rp_pval : the same as item 4 but calculated from the FoV
+transit magnitudes of $G_{\rm BP}-G_{\rm RP}$ and $G-G_{\rm RP}$ colour time series (where the colour is computed within the same FoV transit); 6. iqr_mag_g_fov_pval : the right-tailed p -value of the
+interquartile range using FoV transit magnitudes in the $G$ band; it is not only robust against outliers, but also sensitive to different signal shapes with the same amplitude (provided the signal is
+not significantly skewed, for example based on outliers such as Algol-type eclipses and microlensing events); 7. spearman_bp_rp_pval : the right-tailed p -value of the Spearman correlation between the
+$G_{\rm BP}$ and $G_{\rm RP}$ magnitudes; 8. abbe_mag_g_fov_left_pval : the left-tailed p -value of the Abbe value using FoV transit magnitudes in the $G$ band; 9. abbe_mag_g_fov_right_pval : the same
+as item 8 but right-tailed p -value; 10. skewness_mag_g_fov_left_pval : the left-tailed p -value of the sample-size unbiased unweighted skewness moment of FoV transit magnitudes in the $G$ band,
+standardised by their sample-size unbiased unweighted variance; 11. skewness_mag_g_fov_right_pval : the same as item 10 but right-tailed p -value; 12. skewness_flux_g_fov_left_pval : the same as item
+10 but computed in flux, in order to boost the value of the positive skewness in flux with respect to the (negative) counterpart computed in magnitude, as shown in Fig. 7 ; 13.
+kurtosis_mag_g_fov_left_pval : the left-tailed p -value of the sample-size unbiased unweighted kurtosis cumulant of FoV transit magnitudes in the $G$ band, standardised by their sample-size unbiased
+unweighted variance; 14. kurtosis_mag_g_fov_right_pval : the same as item 13 but right-tailed p -value. Figure 7: Comparison of skewness computed with magnitude (abscissa) vs flux (ordinate) FoV
+transits in the $G$ band, for about 2 million sources in a 6k catalogue that included both P and S sources, colour-coded by the median magnitude. The diagonal line indicates equality (with opposite
+sign). Positive and negative skewness values computed in flux are more and less discriminative, respectively, than their counterparts computed in magnitude. While some parameters simply depend on the
+variation amplitude (such as the reduced chi-squared and Stetson’s variability index), others are sensitive to the shape of the variability signal (such as Abbe, skewness, kurtosis, and IQR), making
+it possible to identify true variable sources even at low amplitudes (such as planetary transits). Thus, the p -values of different statistics provide complementary information and different types of
+variability are identified by different sets of statistics. We validated the method and its results using various test datasets. We produced p -value distributions for known variable sources from our
+cross-match catalogue ( Gavras et al., 2023 , Gaia DR4 version of the CDS 3 3 3 Centre de Données astronomiques de Strasbourg, https://cds.unistra.fr/ data, 2026) and for various random samples of
+Gaia sources. In all cases, the distributions had the expected shape, and the known variable stars – depending on their variability type and the metric used – had p -values concentrated close to zero.
+3.2 Training set As discussed in previous sections, Primary and Secondary sources can have substantially different statistical properties, in particular with regard to noise. To avoid over-predicting
+variability among Secondary sources (due to the more accurate metrics of Primary sources) and losing true variable Primary sources (due to the influence of noisier metrics from Secondary sources), the
+two types of sources were processed separately, using two independent classifiers, each with its own set of training sources and features. Variable sources were sampled from the training set prepared
+for supervised classification ( Chornay et al., 2026 ) , so that all relevant classes were included. Source counts per class greater than 1000 were damped using a power law with an exponent of about
+0.8 for Primary sources and 0.9 for Secondary sources, resulting in about 120 thousand variable sources for each source type (including galaxies). To represent all magnitudes, non-variable sources
+were selected from the 6k catalogues, after excluding sources already present in the variable set prepared for training. The selection was designed to provide sources across the full range of p
+-values, from 0 to 1, for each of the variability metrics listed in Sect. 3.1 . The p -value distribution was flattened by randomly excluding sources from p -value bins with counts exceeding the
+median count, until each such bin contained the median number of sources. This procedure was applied iteratively across the different p -values, using the same set of sources throughout. Residual
+fluctuations, particularly in the first and last bins, were reduced where possible, given that the interdependent distributions prevented perfectly flat distributions. To prevent biases arising from
+an artificial brightness distribution of non-variable sources (e.g., an excess of non-variable relative to variable sources at the bright end, or the opposite trend at the faint end, contrary to
+expectations), the $G$ -band magnitude distribution of non-variable sources was matched to that of variable sources. In total, the GVD training sets comprise about 244 thousand variable and non-
+variable sources for Primary and 253 thousand for Secondary sources. 3.2.1 Classification features The features characterising variable and non-variable sources in the GVD classifier training set were
+selected from a larger set through a combination of automated backward selection based on XGBoost (see Sect. 3.3 ) and manual curation, so that the models do not over-fit the data while preserving
+their overall performance. The union of features used by both classifiers (for Primary and Secondary sources) is also available in the table vari_gvd_classifier_feature and includes the following: 1.
+the p -values defined in Sect. 3.1 , which are more accurate than the original metrics as their dependence on magnitude is taken into account; 2. median_mag_g_fov : the $G$ -band FoV unweighted median
+magnitude; 3. median_mag_rp : the $G_{\rm RP}$ -band FoV unweighted median magnitude; 4. median_mag_bp_minus_rp : the possibly reddened colour index $G_{\rm BP}-G_{\rm RP}$ derived by their median
+magnitudes; 5. std_dev_mag_bp_over_rp : the ratio of the standard deviation in magnitude of FoV transits in the $G_{\rm BP}$ band to that in the $G_{\rm RP}$ band; 6. pearson_bp_rp : the Pearson
+correlation coefficient between the $G_{\rm BP}$ and $G_{\rm RP}$ FoV transit magnitudes; 7. log_range_mag_g_fov : the decadic logarithm of the range of $G$ -band FoV transit magnitudes; 8.
+log_std_dev_mag_g_ccd : the decadic logarithm of the standard deviation of $G$ -band per-CCD magnitudes; 9. log_std_dev_mag_g_fov : the decadic logarithm of the standard deviation of $G$ -band FoV
+transit magnitudes; 10. log_qso_var : the decadic logarithm of the reduced chi-squared for a parametrised quasar variance model ( Butler and Bloom, 2011 ) , adapted with parameters specific to Gaia
+DR4 ( Carnerero et al., 2026 ) ; 11. non_qso_prob : the non-quasar variability metric from Butler and Bloom (2011) , adapted to the Gaia data; 12. spearman_ipd_g : the Spearman correlation coefficient
+between the $G$ -band epoch photometry and the model of the Image Parameter Determination ( Holl et al., 2023 ) ; 13. abbe_folded_mag_g_fov : the Abbe value of the $G$ -band FoV transit magnitudes
+folded with the most significant period identified within the frequency range 0.0004–25 $d^{-1}$ . Table 15.2 in the Gaia DR4 documentation ( Audard et al., 2026a ) presents the features used in each
+classifier. In total, 23 features were used in the Primary-source classifier and 19 in the Secondary-source one. 3.3 Classifiers We used eXtreme Gradient Boosting ( Chen and Guestrin, 2016 , XGBoost;)
+, one of the gradient boosting ensemble-learning algorithms known for its power and efficiency, and trained two classifiers on the H2O platform ( H2O.ai, 2020 ) . Manual hyperparameter tuning was
+performed using the H2O grid search function on a Cartesian grid. The training metrics of the classifiers confirm the higher quality of Primary sources. The Primary-source classifier had an overall
+contamination rate of 0.60 per cent, while the Secondary-source classifier had 3.05 per cent. The F1-score is 0.994 for Primary variables and 0.968 for Secondary variables. The confusion matrices for
+both classifiers can be found in table 15.1 of Audard et al. (2026a) . 4 Results The GVD results are published in the Gaia archive in the following DR4 tables: 1. all_source_flags contains two fields,
+(a) and (b) below, with the same names as the corresponding fields in gaia_source , but since gaia_source is a subset of eligible sources in all_source_flags , its source counts are given in
+parentheses: (a) phot_variable_score : the uncalibrated posterior probability output by the GVD classifier (Primary or Secondary, as appropriate for the source), available for 1952 (1933) million
+sources; (b) phot_variable_flag : a flag with the following labels: i. VARIABLE : 291 (281) million sources, comprising those with phot_variable_score $\geq 0.5$ , plus 12.96 (12.91) million sources
+flagged as variable by Special Variability Detection (SVD) modules with lower scores ( Audard et al., 2026a , see sect. 15.2 in) ; ii. POSSIBLE : 112 (111) million sources with $0.045\leq$
+phot_variable_score $<0.5$ ; iii. NON_VARIABLE : 1549 (1542) million sources with phot_variable_score $<0.045$ ; iv. NOT_AVAILABLE : 841 (67) million sources with fewer than 5 clean FoV transits in
+the $G$ band (not processed by GVD); 2. vari_gvd_classifier_feature contains the features used by the two classifiers (for Primary and Secondary sources) for the 403 million sources flagged as
+VARIABLE or POSSIBLE , along with the following two additional fields: (a) is_primary : a flag identifying the source type and thus the applicable features ( Audard et al., 2026a , see table 15.2 in)
+; (b) gvd_probability : same as phot_variable_score , but limited to sources flagged as VARIABLE or POSSIBLE (repeated here for convenience, to avoid queries joining two large tables). Figure 8
+presents the distribution of the values of phot_variable_score , where the vertical line at 0.5 marks the threshold for sources automatically tagged as VARIABLE (before the inclusion of SVD sources
+with lower scores). These sources make up about 15 per cent of the $\sim$ 2 billion sources processed by GVD. Figure 8: Distribution of the GVD uncalibrated posterior probability phot_variable_score
+for about 2 billion sources, using score bins of 0.01. The vertical line corresponds to the threshold of a source being automatically tagged as VARIABLE in phot_variable_flag . On average, sources in
+the results have 53.4 FoV observations (ranging from 5 to 310) and a time span of 1749.1 d (ranging from 0.5 to 2005.4 d), with median $G$ -band magnitudes ranging from 1.2 to 24.4. Considering, for
+each source, the 5th-to-95th percentile (trimmed) range of $G$ -band magnitudes, the smallest and largest such ranges found across the sample are 1 mmag and 11.6 mag, respectively (see query 3 in
+Appendix A ). For VARIABLE sources alone, the average number of FoV observations and time span become 55.2 and 1754.5 d, respectively, while the minimum and maximum values for median magnitude and
+trimmed range remain unchanged. The distributions of p -values and other features for the processed sources are illustrated in Figs. 19 – 21 . These plots show the distributions for all sources, split
+into Primary and Secondary sources where applicable. The p -value distributions generally follow the expected shape, with a peak at 0 and a flat distribution afterward. Some also show a small peak
+close to 1. This is usually seen for extremely low values in right-tailed features not covered by the training 6k catalogues, or for sources with a small number of observations, leading to low-
+accuracy statistics. Figure 9: Fraction of sources with p -value $<0.01$ within each of three categories: POSSIBLE , VARIABLE , and all sources ( POSSIBLE or VARIABLE ) for which that p -value type is
+defined. Both Primary and Secondary sources are included in their observed proportions. Figure 9 shows, for each p -value type, the fraction of sources with p -value $<0.01$ within each of three
+categories: VARIABLE , POSSIBLE , and all sources ( VARIABLE or POSSIBLE ) for which that p -value type is defined. The p -values from scatter-based features, such as reduced_chi_squared_mag_g_fov ,
+iqr_mag_g_fov , and outlier_median_mag_g_fov , appear to be the most significant in the VARIABLE category. This reflects not only the training set derived from the literature, but also the
+demographics of variability types. Sources with larger scatter are the most common in the literature, as they are the easiest targets for detecting variability. In GVD, however, we benefit from the
+other features to identify variability across various types, which are further classified downstream in the Gaia variability pipeline ( Chornay et al., 2026 , see) . 4.1 Periodic variables Periodic
+variable sources can also be detected via their periodicity. Figure 10 shows the area-normalised distribution of abbe_folded_mag_g_fov for a few variability types, as defined in the cross-match
+catalogue ( Gavras et al., 2023 , Gaia DR4 version of the CDS data, 2026) . The abbe_folded_mag_g_fov feature measures the smoothness of the folded time series, where lower values correspond to
+smoother light curves, assuming the period used for folding is correct. In this plot, the periodic types RR (all RR Lyrae types) and W Ursae Majoris (EW) eclipsing binaries occupy the low-value end,
+below 0.1, since their well-defined periods produce a smooth folded time series. Algol-type (EA) eclipsing binaries, on the other hand, span from low to high values. The smoothness of the light curve,
+and thus the value of abbe_folded_mag_g_fov , for EA time series depends on the number of points within the eclipse phase (the fewer points in eclipse, the larger the folded Abbe value). All three
+types have tails extending to larger values, which could be due to incorrect cross-matching, poor time-series quality, or an inaccurate period. Figure 10: Area-normalised distributions of
+abbe_folded_mag_g_fov values for various periodic and non-periodic sources from the cross-match catalogue: RR Lyrae stars (RR), Algol-type (EA), and W Ursae Majoris (EW) eclipsing binaries, galaxies
+(GAL), constant sources (CST), and eruptive variables of five different types – S Doradus (SDOR), FU Orionis (FUOR), supernovae (SN), $\gamma$ Cassiopeiae (GCAS), and irregular (I) variables. 4.2 Non-
+periodic variables The various statistics used in GVD also provide ways to identify non-periodic variables. They can be used individually or in combination with other metrics. Figures 6 a and 10 have
+already shown the distributions of abbe_mag_g_fov and abbe_folded_mag_g_fov , respectively, for a sample of non-periodic variables (AGN, GALAXY, and a set of eruptive stars), in addition to constant
+objects. In Fig. 6 , despite the stochastic nature of AGN variations, they generally vary on long timescales, leading to recognisable light-curve patterns characterised by low Abbe values. For similar
+reasons, even periodic stars like Long Period Variables (LPVs) do not need to be folded to exhibit smooth light curves. While longer periods and a higher number of measurements lead to smaller Abbe
+values, fewer measurements, multi-periodicity, semi-regular behaviour, and small amplitudes tend to produce larger Abbe values. The eruptive types shown in Fig. 10 include a few different classes: S
+Doradus (SDOR), FU Orionis (FUOR), supernovae (SN), $\gamma$ Cassiopeiae (GCAS), and irregular (I) variables. These are generally not periodic (although they can be recurrent), so any periodicity
+detected is typically insignificant or spurious, which leads to larger abbe_folded_mag_g_fov values. As expected, these sources show a distribution similar to that of constant (CST) sources. Galaxies
+(GAL, in Fig. 10 ) are not periodic, but their values peak around 0.4 as a consequence of spurious variability ( Holl et al., 2023 ) , which, on the other hand, eases their identification ( Gaia
+Collaboration et al. 2023 ). Sources with spurious periods originating from scan-angle-dependent signals were not eliminated, but the spearman_g_ipd feature can help identify them. Query 2 in Appendix
+A returns 3756 galaxies identified by GVD as variable, with abbe_folded_mag_g_fov $<0.1$ . Since spearman_g_ipd in GVD is used as a feature only in the Secondary-source classifier, we extracted its
+value from the spurious_signal table, where it is stored as phot_g_corr_ipd . Figure 11 shows the normalised cumulative distribution of spearman_g_ipd ; 3069 ( $\sim$ 82 per cent) of these have $|$
+spearman_g_ipd $|\!\geq$ 0.8, revealing the spurious signal. For reference, a 5″cross-match of the 3756 galaxies with the Simbad database ( Wenger et al. 2000 ) returns 1482 known sources, with
+minimal contamination from 4 stars and 57 QSOs. Periodic variables can be identified through their folded time series, and consequently through metrics applied to it, as long as their period is
+correctly estimated and spurious sources are eliminated using spearman_g_ipd (see sect. 15.19 in Audard et al., 2026a , where this field is named phot_g_corr_ipd ) . Figure 11: Normalised cumulative
+distribution of the absolute value of spearman_g_ipd for galaxies identified by a supervised classification ( Chornay et al., 2026 ) . Table 1 presents the variability types from
+classifier_best_class_name in the supervised classification table vari_classifier_result with the highest ratio of sources having abbe_mag_g_fov_left_pval $<0.01$ relative to the total number of
+sources recovered for that class (see query 4 in Appendix A ). Non-periodic variable types dominate this list, confirming the usefulness of this p-value. Table 1: Top-10 classifier_best_class_name
+ordered by the fraction of sources with abbe_mag_g_fov_left_pval $<0.01$ . 4 4 4 Notes. Class labels include blazars (BLAZAR), supernovae (SN), active galactic nuclei (AGN), novae (N), R Coronae
+Borealis stars (RCB), microlensing events (MICROLENSING), S Doradus stars (SDOR), symbiotic stars (SYST), RS Canum Venaticorum types (RS), and solar-like stars showing rotational modulation and/or
+flares (SOLARLIKE). classifier_best_class_name total number sources with p -value $<0.01$ fraction BLAZAR 7 859 7 853 0.999 SN 3 159 3 064 0.970 AGN 2 296 618 2 226 614 0.970 N 29 27 0.931 RCB 478 437
+0.914 MICROLENSING 3 837 3 353 0.874 SDOR 41 33 0.805 SYST 821 518 0.631 RS 22 465 13 410 0.597 SOLARLIKE (spots and/or flares) 6 758 593 3 837 198 0.568 4.3 Detection rate The detection rate $r$ ,
+defined as the number of sources with gvd_probability $\geq 0.5$ divided by the total number of sources $n$ , was studied for biases as a function of source magnitude, sky distribution, and position
+in the colour–absolute-magnitude diagram. Fig. 12 presents the detection rate per magnitude for P, S, and all sources. The detection rate is high at the bright end; however, the associated
+uncertainties, estimated using the normal approximation to the binomial proportion, $\sqrt{r(1-r)/n}$ , are large due to the small number of sources in that regime. Overall, the detection rate
+decreases towards fainter magnitudes, and Secondary sources show higher detection rate values. Biases in sky location were estimated by computing the detection rate in 49 152 Hierarchical Equal Area
+isoLatitude Pixelisation pixels ( Górski et al., 2002 , order-6 HEALPix, with a resolution of $\sim$ 0.9 square degrees;) . As shown in fig. 15.8 of Audard et al. (2026a) , there are a few regions
+with large detection rates. Figure 13 shows the area-normalised distribution of reduced chi-squared values for sources in the HEALPix pixel with the highest detection rate, together with the same
+distribution for sources from the 6k catalogues. The magnitude range of the 6k catalogues was limited to $12<G<19$ mag to match that of the HEALPix pixel in question. This HEALPix pixel is located in
+a dense region close to the Galactic Centre and contains 1.26 million objects, of which only $\sim$ 62 thousand are Primary sources. As shown in the figure, the values follow a different distribution,
+skewed towards larger values than in our random 6k training catalogues. This shift is consistent with the large number of variables detected: about $\sim$ 82 per cent of the Primary sources and $\sim$
+54 per cent of the Secondary sources in this pixel have been classified as variable. Generally, all high-detection-rate areas are located in crowded fields, such as the Galactic Centre and the
+Magellanic Clouds, where Secondary sources outnumber Primary sources. This is illustrated in Fig. 14 , where the detection rate is plotted against the ratio of the number of Primary to Secondary
+sources, with point size proportional to the total number of sources (or density) per HEALPix pixel. The smallest ratios of Primary to Secondary sources have the largest detection rates and the marker
+size reveals that these correspond to the most crowded regions. The increased number of Secondary sources reflects the degradation of the photometric quality causing an increment of spurious
+variability detections, which are most evident in the densest locations in the sky. The detection rate was validated as a function of position in the colour-magnitude and colour-absolute-magnitude
+diagrams (CMD and CaMD, respectively). We extracted a sample of 15 million random sources with quality cuts on astrometry (for CaMD only) and photometry, as shown in query 5 in Appendix A . To compute
+the detection rate, we divided the CaMD into a $250\times 250$ pixel grid and calculated the detection rate for each pixel. The detection rate was based on the gvd_probability value rather than
+phot_variable_flag , since the latter includes lower-score variables from SVD modules. Pixels containing fewer than five sources were removed, as the detection rate is poorly estimated for such small
+numbers. Figures 15 and 16 show CMD and CaMD regions with a high detection rate in darker colours. The most prominent feature is a region of high detection rate where LPVs are found. Another area with
+elevated detection rates lies between the main sequence and the white dwarf region, where we find binaries composed of a main-sequence star and a white dwarf, which may also have a cataclysmic nature.
+Indeed, these two classes are among the most populous in Gaia DR4, with the corresponding tables containing $\sim$ 2.4 million eclipsing binaries and $\sim$ 4.4 million LPVs. Other notable regions of
+increased detection rate include the extreme horizontal branch, where subdwarfs are located; the top of the main sequence, where RR Lyrae stars are found; and the red part of the lower main sequence,
+populated by flare stars (e.g., UV Ceti) and other eruptive variables (such as T Tauri stars and young stellar objects). Figure 12: Variability detection rate, per 0.5 $G$ -magnitude bin, for P, S,
+and all sources, along with the corresponding uncertainties. Figure 13: Area-normalised distribution of the reduced chi-squared values of the P and S sources in the HEALPix pixel with the highest
+detection rate, together with the same distribution for sources from the random 6k training catalogues. This region corresponds to a crowded field close to the Galactic Centre and consists almost
+entirely of Secondary sources. Figure 14: Detection rate versus the ratio of the number of P to S sources. The size of each point is proportional to the number of sources per order-6 HEALPix pixel.
+Figure 15: Colour-magnitude diagram with the detection rate colour-coded as indicated in the legend. Figure 16: Colour-absolute-magnitude diagram with the detection rate colour-coded as indicated in
+the legend. 4.4 Validation The updated version of the cross-match table ( Gavras et al., 2023 ) contains about 14 million sources, mostly variable sources of various types, with a small fraction of
+constant sources. We used this data set to validate the results of our pipeline, excluding 10 719 sources whose variability flag is set to NOT_AVAILABLE because they have fewer than five clean
+transits in the $G$ band. The distribution of phot_variable_flag for the cross-matched sources is presented in Table 2 . Table 3 presents the top-5 classes contributing to the NON_VARIABLE flag. In
+the cross-match catalogue ( Gavras et al., 2023 ) , there are $\sim$ 875 thousand sources with primary_var_type corresponding to constant objects (CST), of which $\sim$ 777 thousand are identified as
+NON_VARIABLE ; CST is by far the top contributor of Table 3 . The Gaia DR3 composite class DSCT|GDOR|SXPHE , according to Rimoldini et al. (2019) , is dominated by low-amplitude candidates that are
+expected to be significantly contaminated. The rotational modulation (ROT) sources are part of Gaia DR3 and were identified as variable by the corresponding SVD module ( Distefano et al., 2023 ) . The
+OMIT class consists of various variability labels that are too generic, uncertain, or outside the scope of Gaia variability detection ( Gavras et al., 2023 ) . Finally, the eclipsing binaries (ECL)
+set as NON_VARIABLE are among the low-amplitude ECL sources, constituting 0.44 per cent of all eclipsing binaries in the cross-match. We expect that a fraction of sources identified as CST in the
+literature will not be found constant in Gaia . In fact, $\sim$ 100 thousand CST sources from cross-match catalogue have been set as POSSIBLE (29 per cent) or VARIABLE (71 per cent) in Gaia DR4. About
+30-per-cent of the VARIABLE sources have gvd_probability $<0.5$ , indicating that SVD assigned this flag, specifically by the module for solar-like stars showing rotational modulation and/or flares (
+SOLARLIKE ) and the one for short timescale variables ( S ). Figure 17 presents the distribution of phot_variable_score (or gvd_probability ) for these CST sources. A small number of CST sources
+flagged as VARIABLE ( $\sim$ 3.2k) are associated with more than one class in the literature. A fraction of them ( $\sim$ 12 per cent) have |spearman_g_ipd| $>0.8$ , indicating possible spurious
+variability. Of the remaining sources, $\sim$ 37 thousand CST sources tagged as VARIABLE do not have a class assigned by the supervised classification. Among other reasons for CST sources to be
+associated with the VARIABLE flag, different photometric systems, cadence, and photometric quality contribute to these discrepancies. Also, some sources may be quiescent during the time span covered
+by other surveys, and exhibit variability at epochs covered by Gaia . Finally, the cross-match and other algorithms, both from Gaia and other surveys, are susceptible to misidentifications. There are
+about 400 thousand POSSIBLE sources spanning various classes; the largest population is long period variables (LPV) at 17 per cent, followed by rotating stars with spots (ROT) at 12 per cent (see
+Table 4 for the top-5 classes). Figure 18 presents the area-normalised distribution of trimmed_range_mag_g_fov for sources flagged as POSSIBLE or VARIABLE . The trimmed_range_mag_g_fov is an indicator
+of variability amplitude; as shown in the figure, POSSIBLE sources tend to have smaller amplitudes, with a median of 0.05 mag, while VARIABLE sources have a median of 0.20 mag. We intentionally did
+not remove sources suspected of spurious variability, as this facilitates the selection of galaxies during classification, and because the presence of a spurious signal does not exclude a source from
+also being genuinely variable. Counting sources with |spearman_g_ipd| $\,\geq$ 0.8, there are $\sim$ 37 million (13 per cent) flagged VARIABLE and $\sim$ 2 million ( $\sim$ 2 per cent) flagged
+POSSIBLE . Among the VARIABLE sources with a spurious signal, about $\sim$ 3 million have a phot_variable_best_class assigned. Table 5 presents the top-5 classes with a spurious signal, generated
+using query 6 in Appendix A . The top-2 classes are assigned by SVD, followed by galaxies. The remaining $\sim$ 34 million sources, which do not have a phot_variable_best_class assigned, could be
+spurious variable sources and should be treated with caution. Table 2: Distribution of phot_variable_flag for the sources in the cross-match catalogue ( Gavras et al., 2023 , DR4 version in CDS) .
+phot_variable_flag number of sources fraction VARIABLE 12 298 683 0.85 NON_VARIABLE 1 843 920 0.13 POSSIBLE 400 447 0.03 NOT_AVAILABLE 10 719 0.00 Table 3: Top-5 primary_var_type labels in Gavras et
+al. (2023) for the sources in the cross-match catalogue that were identified as NON_VARIABLE . 5 5 5 Notes. Class labels include constant objects (CST), $\delta$ Scuti or $\gamma$ Doradus or SX
+Phoenicis stars (DSCT — GDOR—SXPHE), rotating stars with spots (ROT), eclipsing binaries (ECL), and omitted generic labels (OMIT). primary_var_type number of sources fraction CST 776 523 0.42
+DSCT|GDOR|SXPHE 203 481 0.11 ROT 186 247 0.10 OMIT 160 639 0.09 ECL 83 509 0.05 Figure 17: Distribution of the GVD uncalibrated posterior probability phot_variable_score for sources in the cross-match
+catalogue ( Gavras et al., 2023 ) with primary_var_type equal to CST, but tagged as POSSIBLE or VARIABLE in phot_variable_flag . The vertical lines mark the threshold values of 0.045 and 0.5,
+corresponding to the lower bounds of the POSSIBLE and VARIABLE categories, respectively. Figure 18: Area-normalised distribution of trimmed_range_mag_g_fov for cross-matched sources flagged as
+POSSIBLE and VARIABLE . The vertical dashed lines indicate the median values of each flag. Table 4: Top-5 primary_var_type labels in Gavras et al. (2023) for the sources in the cross-match catalogue
+that were identified as POSSIBLE . 6 6 6 Notes. Class labels include long period variables (LPV), rotating stars with spots (ROT), long timescale variables (L), $\delta$ Scuti stars (DSCT), and
+eclipsing binaries (ECL). primary_var_type number of sources fraction LPV 70 022 0.17 ROT 49 184 0.12 L 46 507 0.12 DSCT 45 692 0.11 ECL 37 883 0.09 Table 5: Top-5 phot_variable_best_class labels for
+the sources with possible spurious signal, identified as VARIABLE and classified by the supervised classification module. 7 7 7 Notes. Class lables include short and long timescale variables (S and L,
+respectively), galaxies (GALAXY), long period variables (LPV), and solar-like stars showing rotational modulation and/or flares (SOLARLIKE). phot_variable_best_class number of sources fraction
+SOLARLIKE 1 187 787 0.38 S 940 503 0.30 GALAXY 742 197 0.24 L 153 643 0.05 LPV 42 977 0.01 5 Conclusions This paper describes the method used for the detection of photometric variability of sources in
+Gaia DR4, as implemented in the GVD pipeline. Empirical p -values are derived as a function of magnitude. They are used both to identify non-variable sources for training and as classifier features,
+among other ones. Compared with the original metrics, they account for magnitude-dependent characteristics that are not captured by the original metrics. Two classifiers are trained, one for Primary
+and one for Secondary sources, and used to assign each source a probability of being variable. In Gaia DR4, GVD assigned variability probabilities to about two billion sources, identifying 278 million
+sources with gvd_probability $\geq 0.5$ and 114 million sources with $0.045\leq$ gvd_probability $<0.5$ . For the first time, a GVD table is published in the Gaia archive, vari_gvd_classifier_feature
+, containing the features used by the GVD classifiers for a dataset of 392 million sources with gvd_probability $\geq 0.045$ , plus an additional 11 million variables identified by SVD modules,
+resulting 403 million sources in total. Additionally, GVD assigned the phot_variable_flag to 291 million VARIABLE and 112 million POSSIBLE sources. The ratio of identified VARIABLE sources to the
+total number of sources was examined for magnitude and spatial biases, as well as with respect to their position in a CaMD. This revealed increased variability detection rates in dense areas close to
+the Galactic Bulge and the Magellanic Clouds, and in CaMD regions where specific variable types are expected. The results of GVD with gvd_probability $\geq 0.5$ have been used as a basis for both
+supervised classification ( Chornay et al., 2026 ) and unsupervised representation learning ( Huijse and others, 2026 ) . The outputs of the supervised classification are, in turn, inherited by other
+downstream modules handling the variability processing of specific types, such as AGN ( Carnerero et al., 2026 ) , RR Lyrae stars ( Clementini et al., 2026 ) , Cepheids ( Ripepi et al., 2026 ) , and
+young stellar objects ( Audard et al., 2026b ) (non-exhaustive list). The vari_gvd_classifier_feature table is also expected to be useful for new, standalone classification efforts by the community,
+based on the p -values it provides. Acknowledgements. This work presents results from the European Space Agency (ESA) space mission Gaia . Gaia data are being processed by the Gaia Data Processing and
+Analysis Consortium (DPAC). Funding for the DPAC is provided by national institutions, in particular the institutions participating in the Gaia Multilateral Agreement (MLA). The Gaia mission website
+is https://www.cosmos.esa.int/gaia . The Gaia archive website is https://archives.esac.esa.int/gaia . The detailed list of acknowledgements for the Gaia mission and data processing can be found in
+Gaia Collaboration et al. (2026) and at https://gea.esac.esa.int/archive/documentation/GDR4/Miscellaneous/sec_acknowl . Instructions for how to acknowledge the use of Gaia data are given at
+https://www.cosmos.esa.int/web/gaia-users/credits . This work made use of software from H2O ( H2O.ai, 2020 ) , Postgres-XL ( https://www.postgres-xl.org ), Java ( https://www.oracle.com/java/ ), R ( R
+Core Team, 2018 ) , TBase database management system ( https://github.com/Tencent/TBase ), and TOPCAT/STILTS ( Taylor, 2005 ) . References Abbe (1863) E. Abbe Über die Gesetzmäßigkeit in der
+Vertheilung der Fehler bei Beobachtungsreihe . Note: Jena, Univ., Habil.-Schr.; online at https://www.digitale-sammlungen.de/en/view/bsb10053235 . English abstract by Kendall, M.G. 1971, Biometrika,
+58, 369; online at https://www.jstor.org/stable/2334525 Cited by: §1 . Audard et al. (2026a) M. Audard, L. Eyer, and et al. Gaia DR4 documentation Chapter 15: Variability . Note: Gaia DR4
+documentation, European Space Agency; Gaia Data Processing and Analysis Consortium. Online at https://gea.esac.esa.int/archive/documentation/GDR4/index.html , id. 15 External Links: ADS entry Cited
+by: §2 , §3.2.1 , §3.3 , item 1(b)i , item 2a , §4.2 , §4.3 . Audard et al. (2026b) M. Audard, M. Madarász, P. Roquette, et al. Gaia Data Release 4: Characterising the variability of young stellar
+objects . A&A submitted; Gaia DR4 SI . Cited by: §5 . Auvergne et al. (2009) M. Auvergne, P. Bodin, L. Boisnard, J.-T. Buey, S. Chaintreuil, G. Epstein, M. Jouret, T. Lam-Trong, P. Levacher, A.
+Magnan, R. Perez, P. Plasson, J. Plesseria, G. Peter, M. Steller, D. Tiphène, A. Baglin, P. Agogué, T. Appourchaux, D. Barbet, T. Beaufort, R. Bellenger, R. Berlin, P. Bernardi, D. Blouin, P. Boumier,
+F. Bonneau, R. Briet, B. Butler, R. Cautain, F. Chiavassa, V. Costes, J. Cuvilho, V. Cunha-Parro, F. de Oliveira Fialho, M. Decaudin, J.-M. Defise, S. Djalal, A. Docclo, R. Drummond, O. Dupuis, G.
+Exil, C. Fauré, A. Gaboriaud, P. Gamet, P. Gavalda, E. Grolleau, L. Gueguen, V. Guivarc’h, P. Guterman, J. Hasiba, G. Huntzinger, H. Hustaix, C. Imbert, G. Jeanville, B. Johlander, L. Jorda, P.
+Journoud, F. Karioty, L. Kerjean, L. Lafond, V. Lapeyrere, P. Landiech, T. Larqué, P. Laudet, J. Le Merrer, L. Leporati, B. Leruyet, B. Levieuge, A. Llebaria, L. Martin, E. Mazy, J.-M. Mesnager, J.-P.
+Michel, J.-P. Moalic, W. Monjoin, D. Naudet, S. Neukirchner, K. Nguyen-Kim, M. Ollivier, J.-L. Orcesi, H. Ottacher, A. Oulali, J. Parisot, S. Perruchot, A. Piacentino, L. Pinheiro da Silva, J.
+Platzer, B. Pontet, A. Pradines, C. Quentin, U. Rohbeck, G. Rolland, F. Rollenhagen, R. Romagnan, N. Russ, R. Samadi, R. Schmidt, N. Schwartz, I. Sebbag, H. Smit, W. Sunter, M. Tello, P. Toulouse, B.
+Ulmer, O. Vandermarcq, E. Vergnault, R. Wallner, G. Waultier, and P. Zanatta The CoRoT satellite in flight: description and performance . A&A 506 ( 1 ), pp. 411–424 . External Links: Document ,
+0901.2206 , ADS entry Cited by: §1 . Bastian and et al. (2026) U. Bastian and et al. Gaia DR4 documentation Chapter 4: Astrometric data . Note: Gaia DR4 documentation, European Space Agency; Gaia Data
+Processing and Analysis Consortium. Online at https://gea.esac.esa.int/archive/documentation/GDR4/index.html , id. 4 External Links: ADS entry Cited by: §2 , §2 . Bellm et al. (2019) E. C. Bellm, S.
+R. Kulkarni, M. J. Graham, R. Dekany, R. M. Smith, R. Riddle, F. J. Masci, G. Helou, T. A. Prince, S. M. Adams, C. Barbarino, T. Barlow, J. Bauer, R. Beck, J. Belicki, R. Biswas, N. Blagorodnova, D.
+Bodewits, B. Bolin, V. Brinnel, T. Brooke, B. Bue, M. Bulla, R. Burruss, S. B. Cenko, C. Chang, A. Connolly, M. Coughlin, J. Cromer, V. Cunningham, K. De, A. Delacroix, V. Desai, D. A. Duev, G. Eadie,
+T. L. Farnham, M. Feeney, U. Feindt, D. Flynn, A. Franckowiak, S. Frederick, C. Fremling, A. Gal-Yam, S. Gezari, M. Giomi, D. A. Goldstein, V. Z. Golkhou, A. Goobar, S. Groom, E. Hacopians, D. Hale,
+J. Henning, A. Y. Q. Ho, D. Hover, J. Howell, T. Hung, D. Huppenkothen, D. Imel, W. Ip, Ž. Ivezić, E. Jackson, L. Jones, M. Juric, M. M. Kasliwal, S. Kaspi, S. Kaye, M. S. P. Kelley, M. Kowalski, E.
+Kramer, T. Kupfer, W. Landry, R. R. Laher, C. Lee, H. W. Lin, Z. Lin, R. Lunnan, M. Giomi, A. Mahabal, P. Mao, A. A. Miller, S. Monkewitz, P. Murphy, C. Ngeow, J. Nordin, P. Nugent, E. Ofek, M. T.
+Patterson, B. Penprase, M. Porter, L. Rauch, U. Rebbapragada, D. Reiley, M. Rigault, H. Rodriguez, J. van Roestel, B. Rusholme, J. van Santen, S. Schulze, D. L. Shupe, L. P. Singer, M. T. Soumagnac,
+R. Stein, J. Surace, J. Sollerman, P. Szkody, F. Taddia, S. Terek, A. Van Sistine, S. van Velzen, W. T. Vestrand, R. Walters, C. Ward, Q. Ye, P. Yu, L. Yan, and J. Zolkower The Zwicky Transient
+Facility: System Overview, Performance, and First Results . PASP 131 ( 995 ), pp. 018002 . External Links: Document , 1902.01932 , ADS entry Cited by: §1 . Borucki et al. (2010) W. J. Borucki, D.
+Koch, G. Basri, N. Batalha, T. Brown, D. Caldwell, J. Caldwell, J. Christensen-Dalsgaard, W. D. Cochran, E. DeVore, E. W. Dunham, A. K. Dupree, T. N. Gautier, J. C. Geary, R. Gilliland, A. Gould, S.
+B. Howell, J. M. Jenkins, Y. Kondo, D. W. Latham, G. W. Marcy, S. Meibom, H. Kjeldsen, J. J. Lissauer, D. G. Monet, D. Morrison, D. Sasselov, J. Tarter, A. Boss, D. Brownlee, T. Owen, D. Buzasi, D.
+Charbonneau, L. Doyle, J. Fortney, E. B. Ford, M. J. Holman, S. Seager, J. H. Steffen, W. F. Welsh, J. Rowe, H. Anderson, L. Buchhave, D. Ciardi, L. Walkowicz, W. Sherry, E. Horch, H. Isaacson, M. E.
+Everett, D. Fischer, G. Torres, J. A. Johnson, M. Endl, P. MacQueen, S. T. Bryson, J. Dotson, M. Haas, J. Kolodziejczak, J. Van Cleve, H. Chandrasekaran, J. D. Twicken, E. V. Quintana, B. D. Clarke,
+C. Allen, J. Li, H. Wu, P. Tenenbaum, E. Verner, F. Bruhweiler, J. Barnes, and A. Prsa Kepler Planet-Detection Mission: Introduction and First Results . Science 327 ( 5968 ), pp. 977 . External Links:
+Document , ADS entry Cited by: §1 . Borucki (2016) W. J. Borucki KEPLER Mission: development and overview . Reports on Progress in Physics 79 ( 3 ), pp. 036901 . External Links: Document , ADS entry
+Cited by: §1 . Butler and Bloom (2011) N. R. Butler and J. S. Bloom Optimal Time-series Selection of Quasars . AJ 141 ( 3 ), pp. 93 . External Links: Document , 1008.3143 , ADS entry Cited by: item 10
+, item 11 . Carnerero et al. (2026) M. I. Carnerero, C.M. Raiteri, E. Distefano, L. Rimoldini, et al. Gaia Data Release 4: The second Gaia catalogue of variable active galactic nuclei . A&A submitted;
+Gaia DR4 SI . Cited by: item 10 , §5 . Chambers et al. (2016) K. C. Chambers, E. A. Magnier, N. Metcalfe, H. A. Flewelling, M. E. Huber, C. Z. Waters, L. Denneau, P. W. Draper, D. Farrow, D. P.
+Finkbeiner, C. Holmberg, J. Koppenhoefer, P. A. Price, A. Rest, R. P. Saglia, E. F. Schlafly, S. J. Smartt, W. Sweeney, R. J. Wainscoat, W. S. Burgett, S. Chastel, T. Grav, J. N. Heasley, K. W.
+Hodapp, R. Jedicke, N. Kaiser, R.-P. Kudritzki, G. A. Luppino, R. H. Lupton, D. G. Monet, J. S. Morgan, P. M. Onaka, B. Shiao, C. W. Stubbs, J. L. Tonry, R. White, E. Bañados, E. F. Bell, R. Bender,
+E. J. Bernard, M. Boegner, F. Boffi, M. T. Botticella, A. Calamida, S. Casertano, W.-P. Chen, X. Chen, S. Cole, N. Deacon, C. Frenk, A. Fitzsimmons, S. Gezari, V. Gibbs, C. Goessl, T. Goggia, R.
+Gourgue, B. Goldman, P. Grant, E. K. Grebel, N. C. Hambly, G. Hasinger, A. F. Heavens, T. M. Heckman, R. Henderson, T. Henning, M. Holman, U. Hopp, W.-H. Ip, S. Isani, M. Jackson, C. D. Keyes, A. M.
+Koekemoer, R. Kotak, D. Le, D. Liska, K. S. Long, J. R. Lucey, M. Liu, N. F. Martin, G. Masci, B. McLean, E. Mindel, P. Misra, E. Morganson, D. N. A. Murphy, A. Obaika, G. Narayan, M. A. Nieto-
+Santisteban, P. Norberg, J. A. Peacock, E. A. Pier, M. Postman, N. Primak, C. Rae, A. Rai, A. Riess, A. Riffeser, H. W. Rix, S. Röser, R. Russel, L. Rutz, E. Schilbach, A. S. B. Schultz, D. Scolnic,
+L. Strolger, A. Szalay, S. Seitz, E. Small, K. W. Smith, D. R. Soderblom, P. Taylor, R. Thomson, A. N. Taylor, A. R. Thakar, J. Thiel, D. Thilker, D. Unger, Y. Urata, J. Valenti, J. Wagner, T. Walder,
+F. Walter, S. P. Watters, S. Werner, W. M. Wood-Vasey, and R. Wyse The Pan-STARRS1 Surveys . arXiv e-prints , pp. arXiv:1612.05560 . External Links: Document , 1612.05560 , ADS entry Cited by: §1 .
+Chen and Guestrin (2016) T. Chen and C. Guestrin XGBoost: a scalable tree boosting system . In Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining , KDD
+’16 , New York, NY, USA , pp. 785–794 . External Links: ISBN 978-1-4503-4232-2 , Link , Document Cited by: §3.3 . Chornay et al. (2026) N. Chornay, B. Holl, L. Rimoldini, et al. Gaia Data Release 4:
+Supervised classification of variable sources . A&A submitted; Gaia DR4 SI . Cited by: §3.2 , Figure 11 , §4 , §5 . Clementini et al. (2026) G. Clementini, V. Ripepi, R. Garofalo, S. Molinaro, et al.
+Gaia Data Release 4: Specific processing and validation of all-sky RR Lyrae and Cepheid stars - The RR Lyrae sample . A&A submitted; Gaia DR4 SI . Cited by: §5 . Dark Energy Survey Collaboration et
+al. (2016) Dark Energy Survey Collaboration, T. Abbott, F. B. Abdalla, J. Aleksić, S. Allam, A. Amara, D. Bacon, E. Balbinot, M. Banerji, K. Bechtol, A. Benoit-Lévy, G. M. Bernstein, E. Bertin, J.
+Blazek, C. Bonnett, S. Bridle, D. Brooks, R. J. Brunner, E. Buckley-Geer, D. L. Burke, G. B. Caminha, D. Capozzi, J. Carlsen, A. Carnero-Rosell, M. Carollo, M. Carrasco-Kind, J. Carretero, F. J.
+Castander, L. Clerkin, T. Collett, C. Conselice, M. Crocce, C. E. Cunha, C. B. D’Andrea, L. N. da Costa, T. M. Davis, S. Desai, H. T. Diehl, J. P. Dietrich, S. Dodelson, P. Doel, A. Drlica-Wagner, J.
+Estrada, J. Etherington, A. E. Evrard, J. Fabbri, D. A. Finley, B. Flaugher, R. J. Foley, P. Fosalba, J. Frieman, J. García-Bellido, E. Gaztanaga, D. W. Gerdes, T. Giannantonio, D. A. Goldstein, D.
+Gruen, R. A. Gruendl, P. Guarnieri, G. Gutierrez, W. Hartley, K. Honscheid, B. Jain, D. J. James, T. Jeltema, S. Jouvel, R. Kessler, A. King, D. Kirk, R. Kron, K. Kuehn, N. Kuropatkin, O. Lahav, T. S.
+Li, M. Lima, H. Lin, M. A. G. Maia, M. Makler, M. Manera, C. Maraston, J. L. Marshall, P. Martini, R. G. McMahon, P. Melchior, A. Merson, C. J. Miller, R. Miquel, J. J. Mohr, X. Morice-Atkinson, K.
+Naidoo, E. Neilsen, R. C. Nichol, B. Nord, R. Ogando, F. Ostrovski, A. Palmese, A. Papadopoulos, H. V. Peiris, J. Peoples, W. J. Percival, A. A. Plazas, S. L. Reed, A. Refregier, A. K. Romer, A.
+Roodman, A. Ross, E. Rozo, E. S. Rykoff, I. Sadeh, M. Sako, C. Sánchez, E. Sanchez, B. Santiago, V. Scarpine, M. Schubnell, I. Sevilla-Noarbe, E. Sheldon, M. Smith, R. C. Smith, M. Soares-Santos, F.
+Sobreira, M. Soumagnac, E. Suchyta, M. Sullivan, M. Swanson, G. Tarle, J. Thaler, D. Thomas, R. C. Thomas, D. Tucker, J. D. Vieira, V. Vikram, A. R. Walker, R. H. Wechsler, J. Weller, W. Wester, L.
+Whiteway, H. Wilcox, B. Yanny, Y. Zhang, and J. Zuntz The Dark Energy Survey: more than dark energy - an overview . MNRAS 460 ( 2 ), pp. 1270–1299 . External Links: Document , 1601.00329 , ADS entry
+Cited by: §1 . Distefano et al. (2023) E. Distefano, A. C. Lanzafame, E. Brugaletta, B. Holl, A. F. Lanza, S. Messina, I. Pagano, M. Audard, G. Jevardat de Fombelle, I. Lecoeur-Taibi, N. Mowlavi, K.
+Nienartowicz, L. Rimoldini, D. W. Evans, M. Riello, P. García-Lario, P. Gavras, and L. Eyer Gaia Data Release 3. Rotational modulation and patterns of colour variation in solar-like variables . A&A
+674 , pp. A20 . External Links: Document , 2206.05500 , ADS entry Cited by: §4.4 . Distefano et al. (2026) E. Distefano, A.C. Lanzafame, A.F. Lanza, and S. Messina Gaia Data Release 4: A Galactic
+Census of Stellar Magnetic Activity . A&A accepted; Gaia DR4 SI . Cited by: §1 . Drake et al. (2009) A. J. Drake, S. G. Djorgovski, A. Mahabal, E. Beshore, S. Larson, M. J. Graham, R. Williams, E.
+Christensen, M. Catelan, A. Boattini, A. Gibbs, R. Hill, and R. Kowalski First Results from the Catalina Real-Time Transient Survey . ApJ 696 ( 1 ), pp. 870–884 . External Links: Document , 0809.1394
+, ADS entry Cited by: §1 . Evans et al. (2026) D.W. Evans, M. Riello, P. Burgess, F. De Angeli, et al. Gaia Data Release 4: Photometric calibrations and catalogue . in prep.; Gaia DR4 SI . Cited by:
+§2 , §2 , §2 . Eyer et al. (2022) L. Eyer, M. Audard, B. Holl, L. Rimoldini, M. I. Carnerero, G. Clementini, J. De Ridder, E. Distefano, D. W. Evans, P. Gavras, R. Gomel, T. Lebzelter, G. Marton, N.
+Mowlavi, A. Panahi, V. Ripepi, L. Wyrzykowski, K. Nienartowicz, G. Jevardat de Fombelle, I. Lecoeur-Taibi, L. Rohrbasser, M. Riello, P. Garcia-Lario, A. C. Lanzafame, T. Mazeh, C. M. Raiteri, S.
+Zucker, P. Abraham, C. Aerts, J. J. Aguado, R. I. Anderson, D. Bashi, A. Binnenfeld, S. Faigler, A. Garofalo, L. Karbevska, A. Kospal, K. Kruszynska, M. Kun, A. F. Lanza, S. Leccia, M. Marconi, S.
+Messina, R. Molinaro, L. Molnar, T. Muraveva, I. Musella, Z. Nagy, I. Pagano, L. Palaversa, E. Plachy, K. A. Rybicki, S. Shahaf, L. Szabados, E. Szegedi-Elek, M. Trabucchi, F. Barblan, and M. Roelens
+Gaia Data Release 3. Summary of the variability processing and analysis . arXiv e-prints , pp. arXiv:2206.06416 . External Links: 2206.06416 , ADS entry Cited by: §1 . Eyer and Cuypers (2000) L. Eyer
+and J. Cuypers Predictions on the Number of Variable Stars for the GAIA Space Mission and for Surveys such as the Ground-Based International Liquid Mirror Telescope . In IAU Colloquium 176: The Impact
+of Large-Scale Surveys on Pulsating Star Research , L. Szabados and D. Kurtz (Eds.) , Astronomical Society of the Pacific Conference Series , Vol. 203 , pp. 71–72 . External Links: Document , astro-
+ph/0002383 , ADS entry Cited by: §3 . Eyer et al. (2017) L. Eyer, N. Mowlavi, D. W. Evans, K. Nienartowicz, D. Ordonez, B. Holl, I. Lecoeur-Taibi, M. Riello, G. Clementini, J. Cuypers, J. De Ridder,
+A. C. Lanzafame, L. M. Sarro, J. Charnas, L. P. Guy, G. Jevardat de Fombelle, L. Rimoldini, M. Süveges, F. Mignard, G. Busso, F. De Angeli, F. van Leeuwen, P. Dubath, M. Beck, J. J. Aguado, J.
+Debosscher, E. Distefano, J. Fuchs, P. Koubsky, T. Lebzelter, S. Leccia, M. Lopez, A. Moitinho, S. Regibo, V. Ripepi, M. Roelens, L. Szabados, B. Tingley, V. Votruba, S. Zucker, C. Aerts, F. Barblan,
+S. Blanco-Cuaresma, M. Grenon, A. Jan, D. Lorenz, B. Miranda, S. Morgenthaler, C. Ordenovic, L. Palaversa, A. Prsa, M. I. Ruiz-Fuertes, R. I. Anderson, H. E. Delgado, Y. Dzigan, R. Hudec, A.
+Jonckheere, P. Klagyivik, A. Kutka, M. Moniez, J. -M. Nicoletti, P. Park, E. Van Hemelryck, M. Varadi, A. Kochoska, A. F. Lanza, M. Marconi, G. Marschalko, S. Messina, I. Musella, I. Pagano, G.
+Sadowski, and M. Schultheis Gaia Data Release 1: The variability processing & analysis and its application to the south ecliptic pole region . arXiv e-prints , pp. arXiv:1702.03295 . External Links:
+1702.03295 , ADS entry Cited by: §1 , §1 . Eyer et al. (2026) L. Eyer et al. Gaia Data Release 4: Summary of the variability processing and analysis . in prep.; Gaia DR4 SI . Cited by: §1 , §1 , §2 .
+M. Fridlund, A. Baglin, J. Lochard, and L. Conroy (Eds.) (2006) M. Fridlund, A. Baglin, J. Lochard, and L. Conroy (Eds.) The CoRoT Mission Pre-Launch Status - Stellar Seismology and Planet Finding .
+ESA Special Publication , Vol. 1306 . External Links: ADS entry Cited by: §1 . Gaia Collaboration et al. (2023) Gaia Collaboration, C. A. L. Bailer-Jones, D. Teyssier, L. Delchambre, C. Ducourant, D.
+Garabato, D. Hatzidimitriou, S. A. Klioner, L. Rimoldini, I. Bellas-Velidis, and et al. Gaia Data Release 3. The extragalactic content . A&A 674 , pp. A41 . External Links: Document , 2206.05681 , ADS
+entry Cited by: §4.2 . Gaia Collaboration et al. (2026) Gaia Collaboration, A. Brown, and A. Vallenari Gaia Data Release 4: content and properties . A&A submitted; Gaia DR4 SI . Cited by: §5 . Gaia
+Collaboration et al. (2019) Gaia Collaboration, L. Eyer, L. Rimoldini, M. Audard, R. I. Anderson, K. Nienartowicz, F. Glass, O. Marchal, M. Grenon, N. Mowlavi, B. Holl, G. Clementini, C. Aerts, T.
+Mazeh, D. W. Evans, L. Szabados, A. G. A. Brown, A. Vallenari, T. Prusti, J. H. J. de Bruijne, C. Babusiaux, C. A. L. Bailer-Jones, M. Biermann, F. Jansen, C. Jordi, S. A. Klioner, U. Lammers, L.
+Lindegren, X. Luri, F. Mignard, C. Panem, D. Pourbaix, S. Randich, P. Sartoretti, H. I. Siddiqui, C. Soubiran, F. van Leeuwen, N. A. Walton, F. Arenou, U. Bastian, M. Cropper, R. Drimmel, D. Katz, M.
+G. Lattanzi, J. Bakker, C. Cacciari, J. Castañeda, L. Chaoul, N. Cheek, F. De Angeli, C. Fabricius, R. Guerra, E. Masana, R. Messineo, P. Panuzzo, J. Portell, M. Riello, G. M. Seabroke, P. Tanga, F.
+Thévenin, G. Gracia-Abril, G. Comoretto, M. Garcia-Reinaldos, D. Teyssier, M. Altmann, R. Andrae, I. Bellas-Velidis, K. Benson, J. Berthier, R. Blomme, P. Burgess, G. Busso, B. Carry, A. Cellino, M.
+Clotet, O. Creevey, M. Davidson, J. De Ridder, L. Delchambre, A. Dell’Oro, C. Ducourant, J. Fernández-Hernández, M. Fouesneau, Y. Frémat, L. Galluccio, M. García-Torres, J. González-Núñez, J. J.
+González-Vidal, E. Gosset, L. P. Guy, J. -L. Halbwachs, N. C. Hambly, D. L. Harrison, J. Hernández, D. Hestroffer, S. T. Hodgkin, A. Hutton, G. Jasniewicz, A. Jean-Antoine-Piccolo, S. Jordan, A. J.
+Korn, A. Krone-Martins, A. C. Lanzafame, T. Lebzelter, W. Löffler, M. Manteiga, P. M. Marrese, J. M. Martín-Fleitas, A. Moitinho, A. Mora, K. Muinonen, J. Osinde, E. Pancino, T. Pauwels, J. -M. Petit,
+A. Recio-Blanco, P. J. Richards, A. C. Robin, L. M. Sarro, C. Siopis, M. Smith, A. Sozzetti, M. Süveges, J. Torra, W. van Reeven, U. Abbas, A. Abreu Aramburu, S. Accart, G. Altavilla, M. A. Álvarez,
+R. Alvarez, J. Alves, A. H. Andrei, E. Anglada Varela, E. Antiche, T. Antoja, B. Arcay, T. L. Astraatmadja, N. Bach, S. G. Baker, L. Balaguer-Núñez, P. Balm, C. Barache, C. Barata, D. Barbato, F.
+Barblan, P. S. Barklem, D. Barrado, M. Barros, M. A. Barstow, S. Bartholomé Muñoz, J. -L. Bassilana, U. Becciani, M. Bellazzini, A. Berihuete, S. Bertone, L. Bianchi, O. Bienaymé, S. Blanco-Cuaresma,
+T. Boch, C. Boeche, A. Bombrun, R. Borrachero, D. Bossini, S. Bouquillon, G. Bourda, A. Bragaglia, L. Bramante, M. A. Breddels, A. Bressan, N. Brouillet, T. Brüsemeister, E. Brugaletta, B.
+Bucciarelli, A. Burlacu, D. Busonero, A. G. Butkevich, R. Buzzi, E. Caffau, R. Cancelliere, G. Cannizzaro, T. Cantat-Gaudin, R. Carballo, T. Carlucci, J. M. Carrasco, L. Casamiquela, M. Castellani, A.
+Castro-Ginard, P. Charlot, L. Chemin, A. Chiavassa, G. Cocozza, G. Costigan, S. Cowell, F. Crifo, M. Crosta, C. Crowley, J. Cuypers, C. Dafonte, Y. Damerdji, A. Dapergolas, P. David, M. David, P. de
+Laverny, F. De Luise, R. De March, D. de Martino, R. de Souza, A. de Torres, J. Debosscher, E. del Pozo, M. Delbo, A. Delgado, H. E. Delgado, S. Diakite, C. Diener, E. Distefano, C. Dolding, P.
+Drazinos, J. Durán, B. Edvardsson, H. Enke, K. Eriksson, P. Esquej, G. Eynard Bontemps, C. Fabre, M. Fabrizio, S. Faigler, A. J. Falcão, M. Farràs Casas, L. Federici, G. Fedorets, P. Fernique, F.
+Figueras, F. Filippi, K. Findeisen, A. Fonti, E. Fraile, M. Fraser, B. Frézouls, M. Gai, S. Galleti, D. Garabato, F. García-Sedano, A. Garofalo, N. Garralda, A. Gavel, P. Gavras, J. Gerssen, R. Geyer,
+P. Giacobbe, G. Gilmore, S. Girona, G. Giuffrida, M. Gomes, M. Granvik, A. Gueguen, A. Guerrier, J. Guiraud, R. Gutiérrez-Sánchez, R. Haigron, D. Hatzidimitriou, M. Hauser, M. Haywood, U. Heiter, A.
+Helmi, J. Heu, T. Hilger, D. Hobbs, W. Hofmann, G. Holland, H. E. Huckle, A. Hypki, V. Icardi, K. Janßen, G. Jevardat de Fombelle, P. G. Jonker, Á. L. Juhász, F. Julbe, A. Karampelas, A. Kewley, J.
+Klar, A. Kochoska, R. Kohley, K. Kolenberg, M. Kontizas, E. Kontizas, S. E. Koposov, G. Kordopatis, Z. Kostrzewa-Rutkowska, P. Koubsky, S. Lambert, A. F. Lanza, Y. Lasne, J. -B. Lavigne, Y. Le Fustec,
+C. Le Poncin-Lafitte, Y. Lebreton, S. Leccia, N. Leclerc, I. Lecoeur-Taibi, H. Lenhardt, F. Leroux, S. Liao, E. Licata, H. E. P. Lindstrøm, T. A. Lister, E. Livanou, A. Lobel, M. López, D. Lorenz, S.
+Managau, R. G. Mann, G. Mantelet, J. M. Marchant, M. Marconi, S. Marinoni, G. Marschalkó, D. J. Marshall, M. Martino, G. Marton, N. Mary, D. Massari, G. Matijevič, P. J. McMillan, S. Messina, D.
+Michalik, N. R. Millar, D. Molina, R. Molinaro, L. Molnár, P. Montegriffo, R. Mor, R. Morbidelli, T. Morel, S. Morgenthaler, D. Morris, A. F. Mulone, T. Muraveva, I. Musella, G. Nelemans, L. Nicastro,
+L. Noval, W. O’Mullane, C. Ordénovic, D. Ordóñez-Blanco, P. Osborne, C. Pagani, I. Pagano, F. Pailler, H. Palacin, L. Palaversa, A. Panahi, M. Pawlak, A. M. Piersimoni, F. -X. Pineau, E. Plachy, G.
+Plum, E. Poggio, E. Poujoulet, A. Prša, L. Pulone, E. Racero, S. Ragaini, N. Rambaux, M. Ramos-Lerate, S. Regibo, C. Reylé, F. Riclet, V. Ripepi, A. Riva, A. Rivard, G. Rixon, T. Roegiers, M. Roelens,
+M. Romero-Gómez, N. Rowell, F. Royer, L. Ruiz-Dern, G. Sadowski, T. Sagristà Sellés, J. Sahlmann, J. Salgado, E. Salguero, N. Sanna, T. Santana-Ros, M. Sarasso, H. Savietto, M. Schultheis, E. Sciacca,
+M. Segol, J. C. Segovia, D. Ségransan, I. -C. Shih, L. Siltala, A. F. Silva, R. L. Smart, K. W. Smith, E. Solano, F. Solitro, R. Sordo, S. Soria Nieto, J. Souchay, A. Spagna, F. Spoto, U. Stampa, I.
+A. Steele, H. Steidelmüller, C. A. Stephenson, H. Stoev, F. F. Suess, J. Surdej, E. Szegedi-Elek, D. Tapiador, F. Taris, G. Tauran, M. B. Taylor, R. Teixeira, D. Terrett, P. Teyssandier, W. Thuillot,
+A. Titarenko, F. Torra Clotet, C. Turon, A. Ulla, E. Utrilla, S. Uzzi, M. Vaillant, G. Valentini, V. Valette, A. van Elteren, E. Van Hemelryck, M. van Leeuwen, M. Vaschetto, A. Vecchiato, J.
+Veljanoski, Y. Viala, D. Vicente, S. Vogt, C. von Essen, H. Voss, V. Votruba, S. Voutsinas, G. Walmsley, M. Weiler, O. Wertz, T. Wevers, Ł. Wyrzykowski, A. Yoldas, M. Žerjal, H. Ziaeepour, J. Zorec,
+S. Zschocke, S. Zucker, C. Zurbach, and T. Zwitter Gaia Data Release 2. Variable stars in the colour-absolute magnitude diagram . A&A 623 , pp. A110 . External Links: Document , 1804.09382 , ADS entry
+Cited by: §1 . Gaia Collaboration et al. (2016) Gaia Collaboration, T. Prusti, J. H. J. de Bruijne, A. G. A. Brown, A. Vallenari, C. Babusiaux, C. A. L. Bailer-Jones, U. Bastian, M. Biermann, D. W.
+Evans, L. Eyer, F. Jansen, C. Jordi, S. A. Klioner, U. Lammers, L. Lindegren, X. Luri, F. Mignard, D. J. Milligan, C. Panem, V. Poinsignon, D. Pourbaix, S. Randich, G. Sarri, P. Sartoretti, H. I.
+Siddiqui, C. Soubiran, V. Valette, F. van Leeuwen, N. A. Walton, C. Aerts, F. Arenou, M. Cropper, R. Drimmel, E. Høg, D. Katz, M. G. Lattanzi, W. O’Mullane, E. K. Grebel, A. D. Holland, C. Huc, X.
+Passot, L. Bramante, C. Cacciari, J. Castañeda, L. Chaoul, N. Cheek, F. De Angeli, C. Fabricius, R. Guerra, J. Hernández, A. Jean-Antoine-Piccolo, E. Masana, R. Messineo, N. Mowlavi, K. Nienartowicz,
+D. Ordóñez-Blanco, P. Panuzzo, J. Portell, P. J. Richards, M. Riello, G. M. Seabroke, P. Tanga, F. Thévenin, J. Torra, S. G. Els, G. Gracia-Abril, G. Comoretto, M. Garcia-Reinaldos, T. Lock, E.
+Mercier, M. Altmann, R. Andrae, T. L. Astraatmadja, I. Bellas-Velidis, K. Benson, J. Berthier, R. Blomme, G. Busso, B. Carry, A. Cellino, G. Clementini, S. Cowell, O. Creevey, J. Cuypers, M. Davidson,
+J. De Ridder, A. de Torres, L. Delchambre, A. Dell’Oro, C. Ducourant, Y. Frémat, M. García-Torres, E. Gosset, J. -L. Halbwachs, N. C. Hambly, D. L. Harrison, M. Hauser, D. Hestroffer, S. T. Hodgkin,
+H. E. Huckle, A. Hutton, G. Jasniewicz, S. Jordan, M. Kontizas, A. J. Korn, A. C. Lanzafame, M. Manteiga, A. Moitinho, K. Muinonen, J. Osinde, E. Pancino, T. Pauwels, J. -M. Petit, A. Recio-Blanco, A.
+C. Robin, L. M. Sarro, C. Siopis, M. Smith, K. W. Smith, A. Sozzetti, W. Thuillot, W. van Reeven, Y. Viala, U. Abbas, A. Abreu Aramburu, S. Accart, J. J. Aguado, P. M. Allan, W. Allasia, G. Altavilla,
+M. A. Álvarez, J. Alves, R. I. Anderson, A. H. Andrei, E. Anglada Varela, E. Antiche, T. Antoja, S. Antón, B. Arcay, A. Atzei, L. Ayache, N. Bach, S. G. Baker, L. Balaguer-Núñez, C. Barache, C.
+Barata, A. Barbier, F. Barblan, M. Baroni, D. Barrado y Navascués, M. Barros, M. A. Barstow, U. Becciani, M. Bellazzini, G. Bellei, A. Bello García, V. Belokurov, P. Bendjoya, A. Berihuete, L.
+Bianchi, O. Bienaymé, F. Billebaud, N. Blagorodnova, S. Blanco-Cuaresma, T. Boch, A. Bombrun, R. Borrachero, S. Bouquillon, G. Bourda, H. Bouy, A. Bragaglia, M. A. Breddels, N. Brouillet, T.
+Brüsemeister, B. Bucciarelli, F. Budnik, P. Burgess, R. Burgon, A. Burlacu, D. Busonero, R. Buzzi, E. Caffau, J. Cambras, H. Campbell, R. Cancelliere, T. Cantat-Gaudin, T. Carlucci, J. M. Carrasco, M.
+Castellani, P. Charlot, J. Charnas, P. Charvet, F. Chassat, A. Chiavassa, M. Clotet, G. Cocozza, R. S. Collins, P. Collins, G. Costigan, F. Crifo, N. J. G. Cross, M. Crosta, C. Crowley, C. Dafonte, Y.
+Damerdji, A. Dapergolas, P. David, M. David, P. De Cat, F. de Felice, P. de Laverny, F. De Luise, R. De March, D. de Martino, R. de Souza, J. Debosscher, E. del Pozo, M. Delbo, A. Delgado, H. E.
+Delgado, F. di Marco, P. Di Matteo, S. Diakite, E. Distefano, C. Dolding, S. Dos Anjos, P. Drazinos, J. Durán, Y. Dzigan, E. Ecale, B. Edvardsson, H. Enke, M. Erdmann, D. Escolar, M. Espina, N. W.
+Evans, G. Eynard Bontemps, C. Fabre, M. Fabrizio, S. Faigler, A. J. Falcão, M. Farràs Casas, F. Faye, L. Federici, G. Fedorets, J. Fernández-Hernández, P. Fernique, A. Fienga, F. Figueras, F. Filippi,
+K. Findeisen, A. Fonti, M. Fouesneau, E. Fraile, M. Fraser, J. Fuchs, R. Furnell, M. Gai, S. Galleti, L. Galluccio, D. Garabato, F. García-Sedano, P. Garé, A. Garofalo, N. Garralda, P. Gavras, J.
+Gerssen, R. Geyer, G. Gilmore, S. Girona, G. Giuffrida, M. Gomes, A. González-Marcos, J. González-Núñez, J. J. González-Vidal, M. Granvik, A. Guerrier, P. Guillout, J. Guiraud, A. Gúrpide, R.
+Gutiérrez-Sánchez, L. P. Guy, R. Haigron, D. Hatzidimitriou, M. Haywood, U. Heiter, A. Helmi, D. Hobbs, W. Hofmann, B. Holl, G. Holland, J. A. S. Hunt, A. Hypki, V. Icardi, M. Irwin, G. Jevardat de
+Fombelle, P. Jofré, P. G. Jonker, A. Jorissen, F. Julbe, A. Karampelas, A. Kochoska, R. Kohley, K. Kolenberg, E. Kontizas, S. E. Koposov, G. Kordopatis, P. Koubsky, A. Kowalczyk, A. Krone-Martins, M.
+Kudryashova, I. Kull, R. K. Bachchan, F. Lacoste-Seris, A. F. Lanza, J. -B. Lavigne, C. Le Poncin-Lafitte, Y. Lebreton, T. Lebzelter, S. Leccia, N. Leclerc, I. Lecoeur-Taibi, V. Lemaitre, H. Lenhardt,
+F. Leroux, S. Liao, E. Licata, H. E. P. Lindstrøm, T. A. Lister, E. Livanou, A. Lobel, W. Löffler, M. López, A. Lopez-Lozano, D. Lorenz, T. Loureiro, I. MacDonald, T. Magalhães Fernandes, S. Managau,
+R. G. Mann, G. Mantelet, O. Marchal, J. M. Marchant, M. Marconi, J. Marie, S. Marinoni, P. M. Marrese, G. Marschalkó, D. J. Marshall, J. M. Martín-Fleitas, M. Martino, N. Mary, G. Matijevič, T. Mazeh,
+P. J. McMillan, S. Messina, A. Mestre, D. Michalik, N. R. Millar, B. M. H. Miranda, D. Molina, R. Molinaro, M. Molinaro, L. Molnár, M. Moniez, P. Montegriffo, D. Monteiro, R. Mor, A. Mora, R.
+Morbidelli, T. Morel, S. Morgenthaler, T. Morley, D. Morris, A. F. Mulone, T. Muraveva, I. Musella, J. Narbonne, G. Nelemans, L. Nicastro, L. Noval, C. Ordénovic, J. Ordieres-Meré, P. Osborne, C.
+Pagani, I. Pagano, F. Pailler, H. Palacin, L. Palaversa, P. Parsons, T. Paulsen, M. Pecoraro, R. Pedrosa, H. Pentikäinen, J. Pereira, B. Pichon, A. M. Piersimoni, F. -X. Pineau, E. Plachy, G. Plum, E.
+Poujoulet, A. Prša, L. Pulone, S. Ragaini, S. Rago, N. Rambaux, M. Ramos-Lerate, P. Ranalli, G. Rauw, A. Read, S. Regibo, F. Renk, C. Reylé, R. A. Ribeiro, L. Rimoldini, V. Ripepi, A. Riva, G. Rixon,
+M. Roelens, M. Romero-Gómez, N. Rowell, F. Royer, A. Rudolph, L. Ruiz-Dern, G. Sadowski, T. Sagristà Sellés, J. Sahlmann, J. Salgado, E. Salguero, M. Sarasso, H. Savietto, A. Schnorhk, M. Schultheis,
+E. Sciacca, M. Segol, J. C. Segovia, D. Segransan, E. Serpell, I. -C. Shih, R. Smareglia, R. L. Smart, C. Smith, E. Solano, F. Solitro, R. Sordo, S. Soria Nieto, J. Souchay, A. Spagna, F. Spoto, U.
+Stampa, I. A. Steele, H. Steidelmüller, C. A. Stephenson, H. Stoev, F. F. Suess, M. Süveges, J. Surdej, L. Szabados, E. Szegedi-Elek, D. Tapiador, F. Taris, G. Tauran, M. B. Taylor, R. Teixeira, D.
+Terrett, B. Tingley, S. C. Trager, C. Turon, A. Ulla, E. Utrilla, G. Valentini, A. van Elteren, E. Van Hemelryck, M. van Leeuwen, M. Varadi, A. Vecchiato, J. Veljanoski, T. Via, D. Vicente, S. Vogt,
+H. Voss, V. Votruba, S. Voutsinas, G. Walmsley, M. Weiler, K. Weingrill, D. Werner, T. Wevers, G. Whitehead, Ł. Wyrzykowski, A. Yoldas, M. Žerjal, S. Zucker, C. Zurbach, T. Zwitter, A. Alecu, M.
+Allen, C. Allende Prieto, A. Amorim, G. Anglada-Escudé, V. Arsenijevic, S. Azaz, P. Balm, M. Beck, H. -H. Bernstein, L. Bigot, A. Bijaoui, C. Blasco, M. Bonfigli, G. Bono, S. Boudreault, A. Bressan,
+S. Brown, P. -M. Brunet, P. Bunclark, R. Buonanno, A. G. Butkevich, C. Carret, C. Carrion, L. Chemin, F. Chéreau, L. Corcione, E. Darmigny, K. S. de Boer, P. de Teodoro, P. T. de Zeeuw, C. Delle
+Luche, C. D. Domingues, P. Dubath, F. Fodor, B. Frézouls, A. Fries, D. Fustes, D. Fyfe, E. Gallardo, J. Gallegos, D. Gardiol, M. Gebran, A. Gomboc, A. Gómez, E. Grux, A. Gueguen, A. Heyrovsky, J.
+Hoar, G. Iannicola, Y. Isasi Parache, A. -M. Janotto, E. Joliet, A. Jonckheere, R. Keil, D. -W. Kim, P. Klagyivik, J. Klar, J. Knude, O. Kochukhov, I. Kolka, J. Kos, A. Kutka, V. Lainey, D. LeBouquin,
+C. Liu, D. Loreggia, V. V. Makarov, M. G. Marseille, C. Martayan, O. Martinez-Rubi, B. Massart, F. Meynadier, S. Mignot, U. Munari, A. -T. Nguyen, T. Nordlander, P. Ocvirk, K. S. O’Flaherty, A. Olias
+Sanz, P. Ortiz, J. Osorio, D. Oszkiewicz, A. Ouzounis, M. Palmer, P. Park, E. Pasquato, C. Peltzer, J. Peralta, F. Péturaud, T. Pieniluoma, E. Pigozzi, J. Poels, G. Prat, T. Prod’homme, F. Raison, J.
+M. Rebordao, D. Risquez, B. Rocca-Volmerange, S. Rosen, M. I. Ruiz-Fuertes, F. Russo, S. Sembay, I. Serraller Vizcaino, A. Short, A. Siebert, H. Silva, D. Sinachopoulos, E. Slezak, M. Soffel, D.
+Sosnowska, V. Straižys, M. ter Linden, D. Terrell, S. Theil, C. Tiede, L. Troisi, P. Tsalmantza, D. Tur, M. Vaccari, F. Vachier, P. Valles, W. Van Hamme, L. Veltz, J. Virtanen, J. -M. Wallut, R.
+Wichmann, M. I. Wilkinson, H. Ziaeepour, and S. Zschocke The Gaia mission . A&A 595 , pp. A1 . External Links: Document , 1609.04153 , ADS entry Cited by: §1 . Gavras et al. (2023) P. Gavras, L.
+Rimoldini, K. Nienartowicz, G. J. de Fombelle, B. Holl, P. Ábrahám, M. Audard, M. I. Carnerero, G. Clementini, J. De Ridder, E. Distefano, P. Garcia-Lario, A. Garofalo, Á. Kóspál, K. Kruszyńska, M.
+Kun, I. Lecoeur-Taïbi, G. Marton, T. Mazeh, N. Mowlavi, C. M. Raiteri, V. Ripepi, L. Szabados, S. Zucker, and L. Eyer Gaia Data Release 3. Cross-match of Gaia sources with variable objects from the
+literature . A&A 674 , pp. A22 . External Links: Document , 2207.01946 , ADS entry Cited by: §3.1 , Figure 17 , §4.1 , §4.4 , §4.4 , Table 2 , Table 3 , Table 4 . Górski et al. (2002) K. M. Górski, A.
+J. Banday, E. Hivon, and B. D. Wandelt HEALPix — a Framework for High Resolution, Fast Analysis on the Sphere . In Astronomical Data Analysis Software and Systems XI , D. A. Bohlender, D. Durand, and
+T. H. Handley (Eds.) , Astronomical Society of the Pacific Conference Series , Vol. 281 , pp. 107 . External Links: ADS entry Cited by: §4.3 . H2O.ai (2020) H2O.ai H2O: scalable machine learning
+platform . Note: version 3.30.0.1 External Links: Link Cited by: §3.3 , §5 . Holl et al. (2018) B. Holl, M. Audard, K. Nienartowicz, G. Jevardat de Fombelle, O. Marchal, N. Mowlavi, G. Clementini, J.
+De Ridder, D. W. Evans, L. P. Guy, A. C. Lanzafame, T. Lebzelter, L. Rimoldini, M. Roelens, S. Zucker, E. Distefano, A. Garofalo, I. Lecoeur-Taïbi, M. Lopez, R. Molinaro, T. Muraveva, A. Panahi, S.
+Regibo, V. Ripepi, L. M. Sarro, C. Aerts, R. I. Anderson, J. Charnas, F. Barblan, S. Blanco-Cuaresma, G. Busso, J. Cuypers, F. De Angeli, F. Glass, M. Grenon, Á. L. Juhász, A. Kochoska, P. Koubsky, A.
+F. Lanza, S. Leccia, D. Lorenz, M. Marconi, G. Marschalkó, T. Mazeh, S. Messina, F. Mignard, A. Moitinho, L. Molnár, S. Morgenthaler, I. Musella, C. Ordenovic, D. Ordóñez, I. Pagano, L. Palaversa, M.
+Pawlak, E. Plachy, A. Prša, M. Riello, M. Süveges, L. Szabados, E. Szegedi-Elek, V. Votruba, and L. Eyer Gaia Data Release 2. Summary of the variability processing and analysis results . A&A 618 , pp.
+A30 . External Links: Document , 1804.09373 , ADS entry Cited by: §1 . Holl et al. (2023) B. Holl, C. Fabricius, J. Portell, L. Lindegren, P. Panuzzo, M. Bernet, J. Castañeda, G. Jevardat de Fombelle,
+M. Audard, C. Ducourant, D. L. Harrison, D. W. Evans, G. Busso, A. Sozzetti, E. Gosset, F. Arenou, F. De Angeli, M. Riello, L. Eyer, L. Rimoldini, P. Gavras, N. Mowlavi, K. Nienartowicz, I. Lecoeur-
+Taïbi, P. García-Lario, and D. Pourbaix Gaia Data Release 3. Gaia scan-angle-dependent signals and spurious periods . A&A 674 , pp. A25 . External Links: Document , 2212.11971 , ADS entry Cited by: §2
+, item 12 , §4.2 . Huijse et al. (2026) P. Huijse et al. Gaia Data Release 4: A neural network’s view on organizing 100 million variable sources from photometry and spectroscopy . A&A submitted; Gaia
+DR4 SI . Cited by: §5 . Kochanek et al. (2017) C. S. Kochanek, B. J. Shappee, K. Z. Stanek, T. W. -S. Holoien, T. A. Thompson, J. L. Prieto, S. Dong, J. V. Shields, D. Will, C. Britt, D. Perzanowski,
+and G. Pojmański The All-Sky Automated Survey for Supernovae (ASAS-SN) Light Curve Server v1.0 . PASP 129 ( 980 ), pp. 104502 . External Links: Document , 1706.07060 , ADS entry Cited by: §1 . R Core
+Team (2018) R Core Team R: a language and environment for statistical computing . R Foundation for Statistical Computing , Vienna, Austria . External Links: Link Cited by: §5 . Ricker et al. (2015) G.
+R. Ricker, J. N. Winn, R. Vanderspek, D. W. Latham, G. Á. Bakos, J. L. Bean, Z. K. Berta-Thompson, T. M. Brown, L. Buchhave, N. R. Butler, R. P. Butler, W. J. Chaplin, D. Charbonneau, J. Christensen-
+Dalsgaard, M. Clampin, D. Deming, J. Doty, N. De Lee, C. Dressing, E. W. Dunham, M. Endl, F. Fressin, J. Ge, T. Henning, M. J. Holman, A. W. Howard, S. Ida, J. M. Jenkins, G. Jernigan, J. A. Johnson,
+L. Kaltenegger, N. Kawai, H. Kjeldsen, G. Laughlin, A. M. Levine, D. Lin, J. J. Lissauer, P. MacQueen, G. Marcy, P. R. McCullough, T. D. Morton, N. Narita, M. Paegert, E. Palle, F. Pepe, J. Pepper, A.
+Quirrenbach, S. A. Rinehart, D. Sasselov, B. Sato, S. Seager, A. Sozzetti, K. G. Stassun, P. Sullivan, A. Szentgyorgyi, G. Torres, S. Udry, and J. Villasenor Transiting Exoplanet Survey Satellite
+(TESS) . Journal of Astronomical Telescopes, Instruments, and Systems 1 , pp. 014003 . External Links: Document , ADS entry Cited by: §1 . Rimoldini et al. (2019) L. Rimoldini, B. Holl, M. Audard, N.
+Mowlavi, K. Nienartowicz, D. W. Evans, L. P. Guy, I. Lecoeur-Taïbi, G. Jevardat de Fombelle, O. Marchal, M. Roelens, J. De Ridder, L. M. Sarro, S. Regibo, M. Lopez, G. Clementini, V. Ripepi, R.
+Molinaro, A. Garofalo, L. Molnár, E. Plachy, Á. Juhász, L. Szabados, T. Lebzelter, D. Teyssier, and L. Eyer Gaia Data Release 2. All-sky classification of high-amplitude pulsating stars . A&A 625 ,
+pp. A97 . External Links: Document , 1811.03919 , ADS entry Cited by: §1 , §4.4 . Ripepi et al. (2026) V. Ripepi, G. Clementini, S. Molinaro, et al. Gaia Data Release 4: Specific processing and
+validation of all-sky RR Lyrae and Cepheid stars - The Cepheid sample . A&A accepted; Gaia DR4 SI . Cited by: §5 . Stetson (1996) P. B. Stetson On the Automatic Determination of Light-Curve Parameters
+for Cepheid Variables . PASP 108 , pp. 851 . External Links: ADS entry , Document Cited by: item 2 , item 3 . Taylor (2005) M. B. Taylor TOPCAT & STIL: Starlink Table/VOTable Processing Software . In
+Astronomical Data Analysis Software and Systems XIV , P. Shopbell, M. Britton, and R. Ebert (Eds.) , Astronomical Society of the Pacific Conference Series , Vol. 347 , pp. 29 . External Links: ADS
+entry Cited by: §5 . Tonry et al. (2018) J. L. Tonry, L. Denneau, A. N. Heinze, B. Stalder, K. W. Smith, S. J. Smartt, C. W. Stubbs, H. J. Weiland, and A. Rest ATLAS: A High-cadence All-sky Survey
+System . PASP 130 ( 988 ), pp. 064505 . External Links: Document , 1802.00879 , ADS entry Cited by: §1 . Udalski et al. (2015) A. Udalski, M. K. Szymański, and G. Szymański OGLE-IV: Fourth Phase of
+the Optical Gravitational Lensing Experiment . Acta Astron. 65 ( 1 ), pp. 1–38 . External Links: Document , 1504.05966 , ADS entry Cited by: §1 . Udalski et al. (1992) A. Udalski, M. Szymanski, J.
+Kaluzny, M. Kubiak, and M. Mateo The Optical Gravitational Lensing Experiment . Acta Astron. 42 , pp. 253–284 . External Links: ADS entry Cited by: §1 . von Neumann et al. (1941) J. von Neumann, R.H.
+Kent, H.R. Bellinson, and B.I. Hart The Mean Square Successive Difference . Ann. Math. Statist. 12 , pp. 153–162 . External Links: Document , Link Cited by: §1 . von Neumann (1941) J. von Neumann
+Distribution of the Ratio of the Mean Square Successive Difference to the Variance . Ann. Math. Statist. 12 , pp. 367–395 . External Links: Document , Link Cited by: §1 . von Neumann (1942) J. von
+Neumann A Further Remark Concerning the Distribution of the Ratio of the Mean Square Successive Difference to the Variance . Ann. Math. Statist. 13 , pp. 86–88 . External Links: Document , Link Cited
+by: §1 . Wenger et al. (2000) M. Wenger, F. Ochsenbein, D. Egret, P. Dubois, F. Bonnarel, S. Borde, F. Genova, G. Jasniewicz, S. Laloë, S. Lesteven, and R. Monier The SIMBAD astronomical database. The
+CDS reference database for astronomical objects . A&AS 143 , pp. 9–22 . External Links: Document , astro-ph/0002110 , ADS entry Cited by: §4.2 . Wyrzykowski et al. (2026) Ł. Wyrzykowski, K.
+Kruszynska, Z. Kaczmarek, et al. Gaia Data Release 4: Microlensing Events from All Over the Sky with Photometry, Astrometry, and Lens Masses . A&A submitted; Gaia DR4 SI . Cited by: §1 . Appendix A
+Sample ADQL queries This appendix provides representative ADQL queries used throughout the analysis in this work. Listing 1: Query selecting high-probability GVD sources. ⬇ SELECT source_id FROM
+gaiadr4 . vari_gvd_classifier_feature WHERE gvd_probability >0.5 Listing 2: Query selecting galaxies from supervised classification ⬇ WITH q AS ( SELECT gvd . source_id , gvd . abbe_folded_mag_g_fov ,
+gvd . spearman_g_ipd FROM gaiadr4 . galaxy_candidates AS cl JOIN gaiadr4 . vari_gvd_classifier_feature AS gvd ON gvd . source_id = cl . source_id WHERE gvd . abbe_folded_mag_g_fov <0.1 AND
+vari_best_class_name = ’ GALAXY ’ ) SELECT q .*, ss . phot_g_corr_ipd from q JOIN gaiadr4 . spurious_signal as ss ON q . source_id = ss . source_id Listing 3: Query getting the average number of
+observations and time duration and minimum - maximum values of median and trimmed range in G for sources in GVD table. ⬇ SELECT AVG ( num_selected_g_fov ), AVG ( time_duration_g_fov ), MIN (
+trimmed_range_mag_g_fov ), MAX ( trimmed_range_mag_g_fov ), MIN ( median_mag_g_fov ), MAX ( median_mag_g_fov ) FROM gaiadr4 . vari_summary Listing 4: Query the number of sources and the ratio of per
+variability class for sources with abbe_mag_g_fov_left_pval $<0.01$ . ⬇ WITH k AS ( SELECT cr . classifier_best_class_name , COUNT (*) AS n_sources_all FROM gaiadr4 . vari_classifier_result AS cr
+WHERE classifier_best_class_name is not null GROUP BY cr . classifier_best_class_name ), j AS ( SELECT cr . classifier_best_class_name , COUNT (*) AS n_sources FROM gaiadr4 . vari_classifier_result AS
+cr JOIN gaiadr4 . vari_gvd_classifier_feature AS gf ON cr . source_id = gf . source_id WHERE gf . gvd_probability > 0.5 AND gf . abbe_mag_g_fov_left_pval > -1 AND gf . abbe_mag_g_fov_left_pval < 0.01
+AND cr . classifier_best_class_name is not null GROUP BY cr . classifier_best_class_name ) SELECT k . classifier_best_class_name , k . n_sources_all , j . n_sources , (1.0 * j . n_sources / k .
+n_sources_all ) AS rate FROM k JOIN j ON k . classifier_best_class_name = j . classifier_best_class_name ORDER BY rate DESC Listing 5: Query selecting random sources with quality cuts on astrometry
+and photometry for the CaMD, while, for the CMD, the astrometric conditions on parallax_over_error , visibility_periods_used , and unreliable_astrometry where not used. ⬇ SELECT top 15000000 gs .
+source_id , phot_variable_flag , phot_variable_score , phot_g_mean_mag , phot_bp_mean_mag , phot_rp_mean_mag , bp_rp , parallax , ra , dec , parallax_over_error , b , visibility_periods_used FROM
+gaiadr4 . gaia_source AS gs WHERE phot_g_n_obs >4 AND phot_variable_score >-1 AND bp_rp >-10 AND phot_rp_n_obs >5 AND phot_bp_n_obs >5 AND parallax_over_error >5 AND visibility_periods_used >20 AND
+unreliable_astrometry = ’ false ’ AND unreliable_g_photometry = ’ false ’ AND random_index BETWEEN 0 AND 179999999 ORDER BY random_index Listing 6: Query selecting the top-5 variability classes with
+signs of spurious variability. ⬇ SELECT TOP 5 phot_variable_best_class , COUNT ( asf . source_id ) AS n_source FROM user_dr4rc3 . all_source_flags AS asf JOIN user_dr4rc3 . spurious_signal AS ss on
+asf . source_id = ss . source_id WHERE phot_variable_flag = ’ VARIABLE ’ AND phot_variable_best_class is not null AND abs ( phot_g_corr_ipd )>0.8 GROUP BY phot_variable_best_class ORDER BY n_source
+desc Appendix B Plots for all metrics This appendix presents the distributions of all features used by the classifiers. (a) (b) (c) (d) (e) (f) (g) (h) Figure 19: The p -value distributions of
+different metrics: (a) reduced_chi_squared_mag_g_fov_pval , (b) iqr_mag_g_fov_pval , (c) stetson_mag_g_fov_pval , (d) stetson_mag_bp_rp_pval , (e) abbe_mag_g_fov_left_pval , (f)
+abbe_mag_g_fov_right_pval , (g) skewness_mag_g_fov_left_pval , and (h) skewness_mag_g_fov_right_pval (a) (b (c) (d (e) (f) (g) (h) Figure 20: Distributions of the following metrics: (a)
+outlier_median_mag_bp_rp_pval , (b) outlier_median_mag_g_rp_pval , (c) spearman_mag_bp_rp_pval , (d) outlier_median_mag_g_fov_pval , (e) kurtosis_mag_g_fov_left_pval , (f)
+kurtosis_mag_g_fov_right_pval , (g) skewness_flux_g_fov_left_pval , and (h) abbe_folded_mag_g_fov . (a) (b) (c) (d) (e) (f) (g) (h) Figure 21: Distribution of the following metrics: (a)
+log_range_mag_g_fov , (b) log_std_dev_mag_g_fov , (c) pearson_bp_rp , (d) spearman_g_ipd , (e) log_qso_var , (f) the decadic logarithm of non_qso_prob , (g) log_std_dev_mag_g_ccd , and (h) the decadic
+logarithm of std_dev_mag_bp_over_rp . Experimental support, please view the build logs for errors. Generated by L A T E xml . Instructions for reporting errors We are continuing to improve HTML
+versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed
+below: Click the "Report Issue" ( ) button, located in the page header. Tip: You can select the relevant text first, to include it in your report. Our team has already identified the following issues
+. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a
+barrier to accessing research. Thank you for your continued support in championing open access for all. Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML
+maintain a list of packages that need conversion , and welcome developer contributions . We gratefully acknowledge support from our major funders , member institutions , , and all contributors. About
+· Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab)

@@ -1,0 +1,20 @@
+﻿"C:\Users\wmull\src\Gaia-Long-Dimming-Discovery-Project\.venv\Scripts\python.exe" scratch\kb07_gather.py
+"C:\Users\wmull\AppData\Local\Programs\Python\Python312\python.exe" scratch\kb07_gather.py
+"C:\Users\wmull\src\Gaia-Long-Dimming-Discovery-Project\.venv\Scripts\python.exe" scratch\kb07_gather.py
+"C:\Users\wmull\AppData\Local\Programs\Python\Python312\python.exe" scratch\kb07_gather.py
+"C:\Users\wmull\src\Gaia-Long-Dimming-Discovery-Project\.venv\Scripts\python.exe" -u scratch\arxiv_batch.py scratch\q_lit3.txt scratch\q_lit3_out.txt 40
+"C:\Users\wmull\AppData\Local\Programs\Python\Python312\python.exe" -u scratch\arxiv_batch.py scratch\q_lit3.txt scratch\q_lit3_out.txt 40
+"C:\Users\wmull\src\Gaia-Long-Dimming-Discovery-Project\.venv\Scripts\python.exe" scratch\kb07_gather2.py neowise
+"C:\Users\wmull\AppData\Local\Programs\Python\Python312\python.exe" scratch\kb07_gather2.py neowise
+"C:\Users\wmull\src\Gaia-Long-Dimming-Discovery-Project\.venv\Scripts\python.exe" -u scratch\tns_six.py
+"C:\Users\wmull\AppData\Local\Programs\Python\Python312\python.exe" -u scratch\tns_six.py
+"C:\Users\wmull\src\Gaia-Long-Dimming-Discovery-Project\.venv\Scripts\python.exe" -u scratch\vizier_six.py
+"C:\Users\wmull\AppData\Local\Programs\Python\Python312\python.exe" -u scratch\vizier_six.py
+"C:\Users\wmull\src\Gaia-Long-Dimming-Discovery-Project\.venv\Scripts\python.exe" scratch\kb07_gather3.py neowise6
+"C:\Users\wmull\AppData\Local\Programs\Python\Python312\python.exe" scratch\kb07_gather3.py neowise6
+"C:\Users\wmull\src\Gaia-Long-Dimming-Discovery-Project\.venv\Scripts\python.exe" scratch\kb07_gather3.py nb20
+"C:\Users\wmull\AppData\Local\Programs\Python\Python312\python.exe" scratch\kb07_gather3.py nb20
+"C:\Users\wmull\src\Gaia-Long-Dimming-Discovery-Project\.venv\Scripts\python.exe" scratch\kb07_gather3.py vizier
+"C:\Users\wmull\AppData\Local\Programs\Python\Python312\python.exe" scratch\kb07_gather3.py vizier
+Gaia17akq AT2017ayg: FAIL HTTP Error 401: Unauthorized
+Gaia19apf AT2019ayf: FAIL HTTP Error 401: Unauthorized

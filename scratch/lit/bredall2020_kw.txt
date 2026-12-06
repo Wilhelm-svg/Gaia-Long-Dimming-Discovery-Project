@@ -1,0 +1,29 @@
+2: ASAS-SN Observations 2.2 Searching for Variability 2.3 Classifications 3 Other Observations 3.1 TESS 3.2 LCOGT 4 ANALYSIS 4.1 Dippers in the Color-Magnitude Diagram 4.2 Infrared Excess and Disks 4.3
+14: Affiliation: Núcleo de Astronomía de la Facultad de Ingeniería y Ciencias, Universidad Diego Portales, Av. Ejército 441, Santiago, Chile Affiliation: Millennium Institute of Astrophysics, Santiago,
+15: Chile J. Van Saders Affiliation: Institute for Astronomy, University of Hawai‘i at Mānoa, 2680 Woodlawn Dr., Honolulu 96822, USA Abstract Some young stellar objects such as T Tauri-like “dipper" stars
+19: Transiting Exoplanet Survey Satellite ( TESS ), as well as archival data from other missions. Dipper stars were identified from a catalog of nearby young stars and selected based on the statistical
+20: significance, asymmetry, and quasi-periodicity or aperiodicity of variability in their ASAS-SN light curves. All 11 stars lie above or red-ward of the zero-age main sequence and have infrared excesses
+32: $M\lesssim 1$ M ⊙ ) T Tauri stars also exhibit dimming due to occulting dust. These were first found in ground-based observations, ( Bouvier et al., 1999 , e.g., AA Tau,) but surveys by space
+79: our catalog are also shown. The dashed line corresponds to the 90th percentile of $v$ at a given magnitude based on the ASAS-SN V -band light curves of about 115,000 randomly selected field stars.
+81: criterion for variability. The eleven Lupus dippers described in section 2.3 are marked by orange stars. Figure 2: Flux Asymmetry vs Quasi-Periodicity for our sample of variable YSOs. The Flux
+82: Asymmetry $M$ is a measure of variability that is predominantly brightening ( $M<0$ ), dimming ( $M>0$ ), or symmetric ( $M=0$ ). The Quasi-Periodicity $Q$ measures whether the variability is more
+85: Table 3 of Rodriguez et al. (2017) that were present in our sample are also shown. 2.2 Searching for Variability In order to quantify variability, we use the peak-to-peak variability metric
+87: measured magnitude and $\sigma_{i}$ is its associated uncertainty. For a comparison sample, we measured $v$ for the ASAS-SN V -band light curves of approximately $115,000$ randomly selected field
+88: stars. We calculate the 90th percentile of $v$ as a function of magnitude and selected the $91$ out of $177$ Lupus YSOs above this threshold as variable stars and retained them for further scrutiny.
+89: Figure 1 illustrates our selection of these sources based on $v$ . Table 1: Summary of cuts applied to Lupus YSO sample. Criteria Remaining Sample Size Lupus members in YSO Catalog 307 Removal of
+91: and Flux Asymmetry statistics defined in Cody et al. (2014) . The Quasi-Periodicity $Q=\frac{(\sigma^{2}_{\text{resid}}-\sigma_{\text{phot}}^{2})}{(\sigma^{2}_{m}-\sigma_{\text{phot}}^{2})},$ (2)
+98: and subtract the smoothed model from the folded curve. We define $\sigma_{\text{resid}}$ as the standard deviation of this residual curve. The second metric to classify variability is Flux Asymmetry
+112: peak variability, quasi-periodicity, flux asymmetry, and variability classification for all Lupus YSO members present in our catalog, as well as additional information for quasi-periodic dippers.
+114: periodic, quasi-periodic, and aperiodic respectively, and D, S, and B for dipper, symmetric, and burster, respectively. A complete list is available electronically. Name RA Dec SpT V $v$ Q M
+127: and the Las Cumbres Observatory Global Telescope ( Brown et al., 2013 , LCOGT;) 0.4 m telescopes in the $g$ and $i$ bands. 3.1 TESS We extracted TESS light curves for five of the dipper candidates: HW
+149: curve coincide with epochs of documented high background flux (see the Sector 12 TESS Data Release Notes 1 1 1 https://archive.stsci.edu/missions/tess/doc/tess_drn/tess_sector_12_drn17_v02.pdf for
+174: a star’s absolute flux in the 2MASS $\text{K}_{\text{s}}$ band, which will be dominated by the photosphere, with their 12 ( $W3$ ) and 22 ( $W4$ ) $\mu$ m fluxes from the Wide-field Infrared Survey
+190: where the direct line of sight to the star is almost entirely obscured, causing scattered light that is comparatively blue to dominate, switching the sign of the slope ( Bibo & The, 1990 ; Grinin et
+191: al., 1994 ) . In contrast, the lack of reddening (and in fact slight bluing) by the repetitive dipper AA Tau has been explained by grains $>1\mu$ m ( Bouvier et al., 1999 ) . Note that these plots are
+194: color with $g$ . Linear least- $\chi^{2}$ fits are shown as red lines. Based on the reddening $R$ values in Yuan et al. (2013) and Stassun et al. (2019) , the expected slope of reddening due to
+202: possible correlation between the reddening slope and the infrared excess of the disk (WISE $22$ $\mu$ m emission) relative to the photosphere (2MASS $\text{K}_{\text{s}}$ emission). HK Lup, MY Lup,
+203: and RY Lup have highest values of $A_{g}/A_{i}$ and ostensibly the smallest grains and also the largest infrared excess (Figure 9 ). The system with the lowest $22$ $\mu$ m excess, Sz 117, also has
+209: observations of a larger sample are clearly needed. 5 Summary We have identified 11 dipper stars in the Lupus molecular cloud using ASAS-SN observations and a series of quantitative selection criteria
+221: Foundation, the Center for Cosmology and AstroParticle Physics at the Ohio State University, the Chinese Academy of Sciences South America Center for Astronomy (CASSACA), the Villum Foundation, and
+237: collected by the TESS mission, which are publicly available from the Mikulski Archive for Space Telescopes (MAST). Funding for the TESS mission is provided by NASA’s Science Mission directorate. This
+253: 131, 078001 Grinin et al. (1994) Grinin V. P., The P. S., de Winter D., Giampapa M., Rostopchina A. N., Tambovtseva L. V., van den Ancker M. E., 1994, A&A, 292, 165 Guo et al. (2018) Guo Z., et al.,

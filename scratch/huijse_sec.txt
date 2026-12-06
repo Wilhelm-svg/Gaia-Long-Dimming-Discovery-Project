@@ -1,0 +1,168 @@
+﻿=== 4.1  at 623 ===
+4.1 Filtering scan-angle-induced spurious variability 
+4.2 Recovering the variability classes from the latent space 
+4.2.1 Comparison against the reference labels 
+4.2.2 Comparison against the predicted labels 
+4.2.3 Recovery in the unlabelled set 
+4.3 A variability atlas of the latent space 
+4.4 Location in the colour-magnitude diagram 
+5 Conclusions 
+Acknowledgements 
+References 
+A Supporting material 
+B Network architectures and training details 
+B.1 Unimodal autoencoders 
+Folded light-curves: 
+Δ ​ m | Δ ​ t maps: 
+BP/RP mean spectra: 
+RVS mean spectra: 
+B.2 The multimodal VaDE 
+B.3 Optimisation 
+B.4 Visualisation network 
+C Calibration of the scan-angle filter 
+C.1 The spurious frequency comb 
+C.2 Training classes and classifier 
+C.3 Effects in the latent space 
+C.4 Flagged fraction per variability type 
+D Classifier settings and classification metrics 
+E Latent and visualisation uncertainties 
+E.1 What the latent uncertainties represent 
+E.2 Propagation of the measurement errors 
+E.3 Visualisation uncertainties 
+F ADQL queries for the Gaia archive 
+License: CC BY 4.0
+arXiv:2612.03624v1 [astro-ph.IM] 02 Dec 2026 
+Gaia Data Release 4 
+A neural network’s view on organising 100 million variable sources using photometry and spectroscopy
+P. Huijse 
+Affiliation: Institute of Astronomy, KU Leuven, Celestijnenlaan 200D, B-3001 Leuven, Belgium
+Email: pablo.huijse@kuleuven.be 
+J. De Ridder 
+Affiliation: Institute of Astronomy, KU Leuven, Celestijnenlaan 200D, B-3001 Leuven, Belgium
+Email: pablo.huijse@kuleuven.be 
+C. Aerts 
+Affiliation: Institute of Astronomy, KU Leuven, Celestijnenlaan 200D, B-3001 Leuven, Belgium
+Email: pablo.huijse@kuleuven.be 
+Affiliation: Department of Astrophysics, IMAPP, Radboud University Nijmegen, PO Box 9010, 6500 GL Nijmegen, The Netherlands
+Affiliation: Max Planck Institute for Astronomy, Koenigstuhl 17, 69117 Heidelberg, Germany
+L. Rimoldini 
+Affiliation: Department of Astronomy, University of Geneva, Chemin d’Ecogia 16, 1290 Versoix, Switzerland
+B. Holl 
+Affiliation: Department of Astronomy, University of Geneva, Chemin d’Ecogia 16, 1290 Versoix, Switzerland
+Affiliation: Department of Astronomy, University of Geneva, Chemin Pegasi 51, 1290 Versoix, Switzerland
+N. Chornay 
+Affiliation: Department of Astronomy, University of Geneva, Chemin d’Ecogia 16, 1290 Versoix, Switzerland
+P. Gavras 
+Affiliation: Starion for European Space Agency (ESA), Camino bajo del Castillo, s/n, Urbanización Villafranca del Castillo, Villanueva de la Cañada, 28692 Madrid, Spain
+M. Audard 
+Affiliation: Department of Astronomy, University of Geneva, Chemin Pegasi 51, 1290 Versoix, Switzerland
+C. Chaudet 
+Affiliation: Department of Astronomy, University of Geneva, Chemin d’Ecogia 16, 1290 Versoix, Switzerland
+G. Jevardat de Fombelle 
+Affiliation: Department of Astronomy, University of Geneva, Chemin d’Ecogia 16, 1290 Versoix, Switzerland
+N. Mowlavi 
+Affiliation: Department of Astronomy, University of Geneva, Chemin Pegasi 51, 1290 Versoix, Switzerland
+K. Nienartowicz 
+Affiliation: Department of Astronomy, University of Geneva, Chemin d’Ecogia 16, 1290 Versoix, Switzerland
+Affiliation: Sednai Sàrl, Rue des Marbriers 4, 1204 Genève, Switzerland
+P. García-Lario 
+Affiliation: European Space Agency (ESA), European Space Astronomy Centre (ESAC), Camino Bajo del Castillo s/n, Urbanización Villafranca del Castillo, 28692 Villanueva de la Cañada, Spain
+D. W. Evans 
+Affiliation: Institute of Astronomy, University of Cambridge, Madingley Road, Cambrid
+=== 4.3  at 872 ===
+4.3 A variability atlas of the latent space 
+4.4 Location in the colour-magnitude diagram 
+5 Conclusions 
+Acknowledgements 
+References 
+A Supporting material 
+B Network architectures and training details 
+B.1 Unimodal autoencoders 
+Folded light-curves: 
+Δ ​ m | Δ ​ t maps: 
+BP/RP mean spectra: 
+RVS mean spectra: 
+B.2 The multimodal VaDE 
+B.3 Optimisation 
+B.4 Visualisation network 
+C Calibration of the scan-angle filter 
+C.1 The spurious frequency comb 
+C.2 Training classes and classifier 
+C.3 Effects in the latent space 
+C.4 Flagged fraction per variability type 
+D Classifier settings and classification metrics 
+E Latent and visualisation uncertainties 
+E.1 What the latent uncertainties represent 
+E.2 Propagation of the measurement errors 
+E.3 Visualisation uncertainties 
+F ADQL queries for the Gaia archive 
+License: CC BY 4.0
+arXiv:2612.03624v1 [astro-ph.IM] 02 Dec 2026 
+Gaia Data Release 4 
+A neural network’s view on organising 100 million variable sources using photometry and spectroscopy
+P. Huijse 
+Affiliation: Institute of Astronomy, KU Leuven, Celestijnenlaan 200D, B-3001 Leuven, Belgium
+Email: pablo.huijse@kuleuven.be 
+J. De Ridder 
+Affiliation: Institute of Astronomy, KU Leuven, Celestijnenlaan 200D, B-3001 Leuven, Belgium
+Email: pablo.huijse@kuleuven.be 
+C. Aerts 
+Affiliation: Institute of Astronomy, KU Leuven, Celestijnenlaan 200D, B-3001 Leuven, Belgium
+Email: pablo.huijse@kuleuven.be 
+Affiliation: Department of Astrophysics, IMAPP, Radboud University Nijmegen, PO Box 9010, 6500 GL Nijmegen, The Netherlands
+Affiliation: Max Planck Institute for Astronomy, Koenigstuhl 17, 69117 Heidelberg, Germany
+L. Rimoldini 
+Affiliation: Department of Astronomy, University of Geneva, Chemin d’Ecogia 16, 1290 Versoix, Switzerland
+B. Holl 
+Affiliation: Department of Astronomy, University of Geneva, Chemin d’Ecogia 16, 1290 Versoix, Switzerland
+Affiliation: Department of Astronomy, University of Geneva, Chemin Pegasi 51, 1290 Versoix, Switzerland
+N. Chornay 
+Affiliation: Department of Astronomy, University of Geneva, Chemin d’Ecogia 16, 1290 Versoix, Switzerland
+P. Gavras 
+Affiliation: Starion for European Space Agency (ESA), Camino bajo del Castillo, s/n, Urbanización Villafranca del Castillo, Villanueva de la Cañada, 28692 Madrid, Spain
+M. Audard 
+Affiliation: Department of Astronomy, University of Geneva, Chemin Pegasi 51, 1290 Versoix, Switzerland
+C. Chaudet 
+Affiliation: Department of Astronomy, University of Geneva, Chemin d’Ecogia 16, 1290 Versoix, Switzerland
+G. Jevardat de Fombelle 
+Affiliation: Department of Astronomy, University of Geneva, Chemin d’Ecogia 16, 1290 Versoix, Switzerland
+N. Mowlavi 
+Affiliation: Department of Astronomy, University of Geneva, Chemin Pegasi 51, 1290 Versoix, Switzerland
+K. Nienartowicz 
+Affiliation: Department of Astronomy, University of Geneva, Chemin d’Ecogia 16, 1290 Versoix, Switzerland
+Affiliation: Sednai Sàrl, Rue des Marbriers 4, 1204 Genève, Switzerland
+P. García-Lario 
+Affiliation: European Space Agency (ESA), European Space Astronomy Centre (ESAC), Camino Bajo del Castillo s/n, Urbanización Villafranca del Castillo, 28692 Villanueva de la Cañada, Spain
+D. W. Evans 
+Affiliation: Institute of Astronomy, University of Cambridge, Madingley Road, Cambridge CB3 0HA, United Kingdom
+M. Riello 
+Affiliation: Institute of Astronomy, University of Cambridge, Madingley Road, Cambridge CB3 0HA, United Kingdom
+L. Eyer 
+Affiliation: Department of Astronomy, University of Geneva, Chemin Pegasi 51, 1290 Versoix
+=== 5 Discussion at -1 ===
+=== 6 Conclusion at -1 ===
+=== Appendix C at 30763 ===
+Appendix C.1 .
+Millions of sources in our sample have a dominant period that is set by scanning-law related and scan-angle dependent signals rather than by astrophysics. We stress that this does not imply that they show no genuine variability, only that the dominant period recovered for them is not a meaningful one. 
+Table 1 : Adopted scan-angle filter based on the phot_g_scanangle_sig24 ( sig24 ) and astro_scanangle_sig35 ( sig35 ) significances from the Gaia DR4 spurious_signal table. Null significances indicate a value below the publication floor and are treated as unity. 
+Regime 
+Flagged as spurious if 
+G &lt; 15 
+𝚜𝚒𝚐𝟸𝟺 &gt; 7.984 , or 
+5.469 &lt; 𝚜𝚒𝚐𝟸𝟺 ≤ 7.984 and 𝚜𝚒𝚐𝟹𝟻 &gt; 3.715 
+G ≥ 15 
+𝚜𝚒𝚐𝟸𝟺 &gt; 7.206 
+To remove the sources affected by scan-angle dependent signals we calibrate a filter on the spurious_signal statistics alone. The calibration is described in Appendix C.2 : a shallow decision tree is trained to separate sources whose dominant frequency falls on a comb frequency and is unconfirmed in the literature from sources whose period is confirmed, independently in each brightness regime. The resulting criteria are given in Table 1 and applying them to our sample flags 18.17 % of the bright sources and 44.96 % of the faint sources, leaving 57 786 405 for the analysis that follows. 
+(a) 
+(b) 
+Figure 2 : Effect of the filter on the frequency distribution, for the bright ( 2(a) ) and faint ( 2(b) ) samples. Upper panels: the flagged and retained sources, which together comprise the full sample. Lower panels: the fraction of sources retained in each frequency bin. Dotted lines mark the scan-angle comb of frequencies (red) and the harmonics of the 4 d − 1 spin frequency (black). 
+The impact of the filters on the frequency distribution is shown in Figs. 2(a) and 2(b) , for the bright and faint samples, respectively.
+For the bright sample, the flagged sources are confined almost entirely to the scan-angle frequencies: the retained fraction is flat at 0.95 – 1.0 between them and falls to 0.05 – 0.3 on them.
+In the faint sample, the notches are equally deep, but the retained fraction is additionally suppressed to 0.5 – 0.7 across the interval 0.01 – 1 d − 1 , recovering to unity above 2 d − 1 .
+This suppression extends beyond the resolved comb of Holl et al. (2023) , which reaches only to 0.1 d − 1 . Above this frequency the combined aliases of the scan-angle families (Eq. 7 ) form a near-uniform grid whose lines blend into a quasi-continuum. We tentatively attribute the broad suppression to this unresolved continuation of the comb rather than to a separate broadband systematic.
+The harmonics of the spin frequency at 12 and 16 d − 1 are nonetheless removed at 50–60% and 80%, although they belong to an artefact family absent from the training labels, indicating that the filter recognises scan-angle-affected sources rather than the particular frequencies used to define them.
+Since the calibration sample contains only variables with a reliable literature period, we also measured the flagged fraction for each variability type of our literature cross-match, using only sources that could not have entered the training of the filter (Appendix C.4 ). Strongly periodic variables are rarely flagged (at most 2.2 %) and weakly periodic ones, a group that also includes irregular variables, at 2 – 20 %, whereas 44 % of the faint sources catalogued as constant and 62 % of the faint galaxies are flagged. 
+4.2 Recovering the varia
+=== C Scan at -1 ===
+D O N E  
+ 

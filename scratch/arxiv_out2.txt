@@ -1,0 +1,216 @@
+﻿=== ultracool Gaia [all]
+2612.04247 | Gaia Data Release 4: Scientific validation of the astrophysical parameters | U. Heiter, A. Lobel, R. Carballo, C. Soubiran
+2611.36036 | Euclid: Data Release 1 (DR1) -- A deep near-infrared search for low-mass and substellar companions to white dwarfs | X. P├⌐rez-Couto, A. ┼╜upi─ç, M. Fern├índez-Torreiro, S. L. Casewell
+2611.21896 | Euclid DR1 Legacy Science on Ultracool Dwarfs: Halpha activity, kinematic age and rotation of M7--L1 dwarfs from DESI DR1, SPHEREx and Euclid | Ramarao Tata, Eduardo L. Mart├¡n, Herv├⌐ Bouy, Adam J. Burgasser
+2611.15740 | Euclid DR1 Legacy Science on Ultracool Dwarfs: Brown Dwarfs in the Blanco 1 Open Cluster | Eduardo L. Mart├¡n, Ramarao Tata, Marusa Zerjal, Javier Olivares Romero
+2607.26332 | Ultracool and Brown Dwarf Candidates Identified via CatWISE-2MASS-Gaia DR3 | Daniel Majaess, Dante Minniti, Matias Gomez, Roberto K. Saito
+2606.00300 | Halo stars harbour few wide ultracool companions | Jerry Jun-Yan Zhang, Nicolas Lodieu, Eduardo L. Mart├¡n
+2604.22983 | The POKEMON Speckle Survey of Nearby M dwarfs. IV. Distance-Limited Catalog (POKEMON-DLC) | Catherine A. Clark, Zafar Rustamkulov, Gerard T. van Belle, Mark E. Everett
+2604.08387 | Searching for Ultracool Dwarfs in Early LSST Data Products | Easton J. Honaker, John E. Gizis, Christian Aganze, Siddharth Chaini
+2603.17038 | A Mass Transferring Brown Dwarf Binary on a 57 Minute Orbit | Samuel Whitebook, Antonio C. Rodriguez, Kevin Burdge, Thomas Prince
+2511.05248 | Multiplicity of stellar systems in the solar neighbourhood, wide binaries, and planet-hosting stars | Javier Gonz├ílez-Payo
+2503.22559 | Euclid: Quick Data Release (Q1) -- Ultracool dwarfs in the Euclid Deep Fields | A. Mohandasan, R. L. Smart, C. Reyl├⌐, V. Le Brun
+2503.08514 | The Gaia Ultracool Dwarf Sample -- VI. Spectral Types and Properties of 51 Ultracool Dwarfs | Gemma Cheng, H. R. A. Jones, R. L. Smart, Federico Marocco
+2502.06198 | Ultracool dwarfs in Gaia | C├⌐line Reyl├⌐
+2501.06295 | VIRAC2: NIR Astrometry and Time Series Photometry for 500M+ Stars from the VVV and VVVX Surveys | Leigh C. Smith, Philip W. Lucas, Sergey E. Koposov, Carlos Gonz├ílez-Fern├índez
+2409.03706 | The Gaia Ultracool Dwarf Sample -- IV. GTC/OSIRIS optical spectra of Gaia late-M and L dwarfs | W. J. Cooper, H. R. A. Jones, R. L. Smart, S. L. Folkes
+2408.15067 | New ultracool dwarf candidates from multi-epoch WISE data | Sergey Karpov, Oleg Malkov, Aleksandra Avdeeva
+2408.07024 | The Gaia Ultracool Dwarf Sample -- V: The Ultracool Dwarf Companion catalogue | Sayan Baig, R. L. Smart, Hugh R. A. Jones, Jonathan Gagn├⌐
+2407.20138 | Multiplicity of stars with planets in the solar neighbourhood | J. Gonz├ílez-Payo, J. A. Caballero, J. Gorgas, M. Cort├⌐s-Contreras
+2407.19219 | Primeval very low-mass stars and brown dwarfs -- VIII. The first age benchmark L subdwarf, a wide companion to a halo white dwarf | Z. H. Zhang, R. Raddi, A. J. Burgasser, S. L. Casewell
+2403.15288 | Reconnaissance ultracool spectra in the Euclid Deep Fields | Jerry Jun-Yan Zhang, Nicolas Lodieu, Eduardo Mart├¡n
+2403.04592 | 89 New Ultracool Dwarf Co-Moving Companions Identified With The Backyard Worlds: Planet 9 Citizen Science Project | Austin Rothermich, Jacqueline K. Faherty, Daniella Bardalez-Gagliuffi, Adam C. Schneider
+2310.01576 | Ultracool Spectroscopic Outliers in Gaia DR3 | W. J. Cooper, R. L. Smart, H. R. A. Jones, L. M. Sarro
+2309.03082 | The Hawaii Infrared Parallax Program. VI. The Fundamental Properties of 1000+ Ultracool Dwarfs and Planetary-mass Objects Using Optical to Mid-IR SEDs and Comparison to BT-Settl and ATMO 2020 Model Atmospheres | Aniket Sanghi, Michael C. Liu, William M. Best, Trent J. Dupuy
+2211.03641 | Ultracool dwarfs in Gaia DR3 | L. M. Sarro, A. Berihuete, R. L. Smart, C. Reyl├⌐
+2208.14551 | On The Unusual Variability of 2MASS J06195260-2903592: A Long-Lived Disk around a Young Ultracool Dwarf | Michael C. Liu, Eugene A. Magnier, Eric Gaidos, Trent J. Dupuy
+2206.05595 | Gaia Data Release 3: Stellar multiplicity, a teaser for the hidden treasure |  Gaia Collaboration, F. Arenou, C. Babusiaux, M. A. Barstow
+2204.03358 | Ultracool dwarfs identified using spectra in LAMOST DR7 | You-Fen Wang, A-Li Luo, Wen-Ping Chen, Hugh R. A. Jones
+2203.02022 | Astrometric and photometric verification of faint blue white dwarfs in the Gaia catalogue of nearby stars | Ralf-Dieter Scholz
+2108.10308 | Discovery of a low-mass comoving system using NOIRLab Source Catalog DR2 | Frank Kiwy, Jacqueline Faherty, Aaron Meisner, Adam C. Schneider
+2107.14282 | Ultracool Dwarfs Observed with the Spitzer Infrared Spectrograph. I. An Accurate Look at the L-to-T Transition at $\sim$300 Myr from Optical through Mid-infrared Spectrophotometry | Genaro Su├írez, Stanimir Metchev, Sandy K. Leggett, Didier Saumon
+2106.14547 | A first eROSITA view of ultracool dwarfs | B. Stelzer, A. Klutsch, M. Coffaro, E. Magaudda
+2105.04894 | Wide companions to M and L subdwarfs with Gaia and the Virtual Observatory | J. Gonz├ílez-Payo, M. Cort├⌐s-Contreras, N. Lodieu, E. Solano
+2103.13540 | Activity of TRAPPIST-1 analogue stars observed with TESS | B├ílint Seli, Kriszti├ín Vida, Attila Mo├│r, Andr├ís P├íl
+2010.16392 | Ultracool Dwarfs in deep extragalactic surveys using the Virtual Observatory: ALHAMBRA and COSMOS | E. Solano, M. C. G├ílvez-Ortiz, E. L. Mart├¡n, I. M. G├│mez Mu├▒oz
+2010.15853 | A Volume-Limited Sample of Ultracool Dwarfs. I. Construction, Space Density, and a Gap in the L/T Transition | William M. J. Best, Michael C. Liu, Eugene A. Magnier, Trent J. Dupuy
+2007.15077 | CARMENES input catalogue of M dwarfs V. Luminosities, colours, and spectral energy distributions | C. Cifuentes, J. A. Caballero, M. Cortes-Contreras, D. Montes
+2006.11092 | The absolute magnitudes $M_J$, the binary fraction, and the binary mass ratios of M7 to M9.5 dwarfs | R. C. Laithwaite, S. J. Warren
+2005.01440 | The occurrence rate of exoplanets orbiting ultracool dwarfs as probed by K2 | Marko Sestovic, Brice-Olivier Demory
+2004.07250 | 2MASS J04435686+3723033 B: A Young Companion at the Substellar Boundary with Potential Membership in the $╬▓$ Pictoris Moving Group | Caprice Phillips, Brendan Bowler, Gregory Mace, Michael Liu
+2003.10949 | New ultracool dwarf neighbours within 20pc from Gaia DR2 | Ralf-Dieter Scholz
+2002.09331 | Extending Gaia DR2 with HST narrow-field astrometry. II. Refining the method on WISE J163940.83-684738.6 | L. R. Bedin, C. Fontanive
+2001.11015 | Increasing the census of L and T dwarfs in wide binary and multiple systems using Dark Energy Survey DR1 and Gaia DR2 data | M. dal Ponte, B. Santiago, A. Carnero Rosell, B. Burningham
+1906.04166 | The Ultracool SpeXtroscopic Survey. I. Volume-Limited Spectroscopic Sample and Luminosity Function of M7$-$L5 Ultracool Dwarfs | Daniella C. Bardalez Gagliuffi, Adam J. Burgasser, Sarah J. Schmidt, Christopher Theissen
+1905.03139 | J-PLUS: Discovery and characterisation of ultracool dwarfs using Virtual Observatory tools | E. Solano, E. L. Mart├¡n, J. A. Caballero, C. Rodrigo
+1811.07285 | Precise Dynamical Masses of Directly Imaged Companions from Relative Astrometry, Radial Velocities, and Hipparcos-Gaia DR2 Accelerations | Timothy D. Brandt, Trent J. Dupuy, Brendan P. Bowler
+1811.03477 | WISE J064336.71-022315.4: A Thick Disk L8 Gaia DR2-Discovered Brown Dwarf at 13.9 Parsecs | E. E. Mamajek, F. Marocco, J. M. Rees, R. L. Smart
+1810.13026 | 2MASS J10274572+0629104: The very short period young M6 Dwarf Binary System identified in K2 data | Rishi R. Paudel, John E. Gizis, Adam J. Burgasser, Chih-Chun Hsu
+1807.04574 | Search for Nearby Ultracool Compact Binaries in Gaia DR2 | D. V. Denisenko, I. Larin
+1805.01573 | A Late-type L Dwarf at 11 pc Hiding in the Galactic Plane Characterized Using Gaia DR2 | Jacqueline K. Faherty, Jonathan Gagne, Adam J. Burgasser, Eric E. Mamajek
+1712.05217 | Direct imaging of an ultracool substellar companion to the exoplanet host star HD 4113A | A. Cheetham, D. S├⌐gransan, S. Peretti, J. -B. Delisle
+1708.00795 | Gaia and VLT astrometry of faint stars: Precision of Gaia DR1 positions and updated VLT parallaxes of ultracool dwarfs | P. F. Lazorenko, J. Sahlmann
+1706.06038 | Ultracool dwarf benchmarks with \emph{Gaia} primaries | F. Marocco, D. J. Pinfield, N. J. Cook, M. R. Zapatero Osorio
+1703.09454 | The Gaia Ultracool Dwarf Sample. I. Known L and T dwarfs and the first Gaia data release | R. L. Smart, F. Marocco, J. A. Caballero, H. R. A. Jones
+1701.00490 | Photometry and Proper Motions of M, L, and T Dwarfs from the Pan-STARRS1 3$╧Ç$ Survey | William M. J. Best, Eugene A. Magnier, Michael C. Liu, Kimberly M. Aller
+1608.07281 | New Halo White Dwarf Candidates in the Sloan Digital Sky Survey | Kyra Dame, A. Gianninas, Mukremin Kilic, Jeffrey A. Munn
+1605.07177 | High-Precision Radio and Infrared Astrometry of LSPM J1314+1320AB - I: Parallax, Proper Motions, and Limits on Planets | Jan Forbrich, Trent J. Dupuy, Mark J. Reid, Edo Berger
+1407.0590 | Astrometric planet search around M8--L2 dwarfs from the ground and with Gaia | J. Sahlmann, P. F. Lazorenko, D. Segransan, E. L. Martin
+1405.6206 | Examining the Age/Activity Relationship of Ultracool Dwarfs with GAIA | Sarah J. Schmidt
+0910.1604 | The Benchmark Ultracool Subdwarf HD 114762B: A Test of Low-Metallicity Atmospheric and Evolutionary Models | Brendan P. Bowler, Michael C. Liu, Michael C. Cushing
+=== brown dwarf Gaia DR4 [all]
+2612.06171 | Gaia Data Release 4 : Exploring the brown-dwarf desert and the architectures of multiple systems from stellar companions down to giant planets |  Gaia Collaboration, D. S├⌐gransan, J. -B. Delisle, J. Sahlmann
+2612.04279 | Gaia Data Release 4: Dormant black holes discovered in binaries |  Gaia Collaboration, T. Mazeh, P. Panuzzo, B. Holl
+2612.04044 | Gaia Data Release 4. Microlensing events from all over the sky with photometry, astrometry, and lens masses | ┼ü. Wyrzykowski, Z. Kaczmarek, K. Kruszy{┼ä}ska, C. Chaudet
+2612.03650 | Gaia Data Release 4 : Mass-luminosity relation |  Gaia Collaboration,  Gaia Collaboration, C. Babusiaux, A. Jorissen
+2612.03619 | Gaia Data Release 4: High-accuracy dynamics of the nearest stars |  Gaia Collaboration, P. Kervella, P. Panuzzo, F. Arenou
+2611.40217 | CLS-Gaia. I. Expected Results from a Joint Analysis of Time Series Radial Velocities from the California Legacy Survey and Astrometry from Gaia-DR4 | Luke B. Handley, Andrew W. Howard, Aniket Sanghi, Dimitri Mawet
+2611.40213 | Love Is in The Air: CARMENES meets Gaia DR3 and its babies. Confirmation of five Gaia DR3 substellar candidates with CARMENES | Emma Esparza-Borges, Jorge Lillo-Box, Johannes Sahlmann, Sergio Turrado
+2611.36976 | The Astrometric Companion Mass Function: Two white dwarf -- neutron star candidates and a tool for finding white dwarf -- black hole binaries | Gijs Nelemans, Paul Groot, Anthony G. A. Brown, James Munday
+2611.31057 | Dawn of the Gaia Era: Revisiting Cold Jupiters Orbiting M Dwarfs with Astrometry+Doppler Data Joint Analysis | Yifan Xuan, Tianjun Gan, Fabo Feng, In-Gu Shin
+2611.29702 | Unresolved binaries from Gaia XP to SPHEREx | Jiadong Li, Hans-Walter Rix, Johanna M├╝ller-Horn, Kareem El-Badry
+2607.20643 | Evidence for a giant companion orbiting Tabby's star | Cristina Madurga-Favieres, P. A. Str├╕m, Thomas G. Wilson, Neda Heidari
+2605.23018 | Gaia Exoplanet Orbits, Demographics, and Evolution Survey (GEODES): Characteristics of Three Long-Period Companions Accelerating their Host Stars | Judah Van Zandt, Brendan Bowler, Erik Petigura, Kyle Franson
+2601.03539 | Perhaps there is no brown dwarf desert? A study of sub-stellar companions with Gaia DR3 | A. L. Wallace, A. R. Casey
+2510.25329 | BEBOP VIII. SOPHIE radial velocities reveal an eccentric, circumbinary brown dwarf | Amaury H. M. J. Triaud, Thomas A. Baycroft, Neda Heidari, Alexandre Santerne
+2508.08374 | Orbits and Masses for 156 Companions from Combined Astrometry and Radial Velocities, and A Validation of Gaia Non-Single Star Solutions | Qier An, Timothy D. Brandt, G. Mirek Brandt, Alexander Venner
+2507.00117 | Orbit and atmosphere of HIP 99770 b through the eyes of VLTI/GRAVITY | T. O. Winterhalder, J. Kammerer, S. Lacour, A. M├⌐rand
+2408.01546 | The Keck-HGCA Pilot Survey II: Direct Imaging Discovery of HD 63754 B, a ~20 au Massive Companion Near the Hydrogen Burning Limit | Yiting Li, Timothy D. Brandt, Kyle Franson, Qier An
+2404.09350 | Machine learning-based identification of Gaia astrometric exoplanet orbits | Johannes Sahlmann, Pablo G├│mez
+2403.13055 | Combining Gaia and GRAVITY: Characterising five new Directly Detected Substellar Companions | T. O. Winterhalder, S. Lacour, A. M├⌐rand, A. -L. Maire
+2310.07827 | Astrometry and Precise Radial Velocities Yield a Complete Orbital Solution for the Nearby Eccentric Brown Dwarf LHS 1610 b | Evan Fitzmaurice, Gudmundur Stef├ínsson, Robert D. Kavanagh, Suvrath Mahadevan
+=== H-alpha ultracool [all]
+1108.0415 | The Radio Activity-Rotation Relation of Ultracool Dwarfs | M. McLean, E. Berger, A. Reiners
+1105.3515 | A Chandra Observation of the TW Hydrae Association Brown Dwarf 2MASSW J1139511-315921 | Philip J. Castro, John E. Gizis, Marc Gagn├⌐
+0909.4783 | Simultaneous Multi-Wavelength Observations of Magnetic Activity in Ultracool Dwarfs. III. X-ray, Radio, and H-alpha Activity Trends in M and L Dwarfs | E. Berger, G. Basri, T. A. Fleming, M. S. Giampapa
+0902.4742 | 2MASS 22344161+4041387AB: A Wide, Young, Accreting, Low-mass Binary in the LkHa233 Group | K. N. Allers, Michael C. Liu, Evgenya Shkolnik, Michael C. Cushing
+0806.3413 | Meeting the Cool Neighbors X: Ultracool dwarfs from the 2MASS All-Sky Data Release | I. Neill Reid, Kelle L. Cruz, J. Davy Kirkpatrick, Peter R. Allen
+0710.3383 | Simultaneous Multi-Wavelength Observations of Magnetic Activity in Ultracool Dwarfs. II. Mixed Trends in VB10 and LSR1835+32 and the Possible Role of Rotation | E. Berger, G. Basri, J. E. Gizis, M. S. Giampapa
+0708.1511 | Simultaneous Multi-Wavelength Observations of Magnetic Activity in Ultracool Dwarfs. I. The Complex Behavior of the M8.5 Dwarf TVLM513-46546 | E. Berger, J. E. Gizis, M. S. Giampapa, R. E. Rutledge
+? | High resolution spectroscopy of ultracool M dwarfs | I. Neill Reid, J. Davy Kirkpatrick, J. Liebert, J. E. Gizis
+? | New Neighbors from 2MASS: Activity and Kinematics at the Bottom of the Main Sequence | John E. Gizis, David G. Monet, I. Neill Reid, J. Davy Kirkpatrick
+=== Gaia DR4 epoch spectra [all]
+2612.06128 | Gaia Data Release 4: Deblending the RVS spectra | G. M. Seabroke, P. Sartoretti, C. Allende Prieto, M. Cropper
+2612.06074 | Gaia Data Release 4: The third Gaia catalogue of Long-Period Variable candidates | N. Mowlavi, M. Trabucchi, T. Lebzelter, M. Audard
+2612.05093 | Gaia Data Release 4. Derivation and publication of the RVS data products | P. Sartoretti, R. Blomme, A. Guerrier, D. Katz
+2612.04724 | Revisiting the Orbit and Companion Mass of LB-1 with Gaia DR4 Epoch Astrometry | Shangyu Wen, Shilong Liao, Mario Gilberto Lattanzi, Beatrice Bucciarelli
+2612.04578 | Gaia Data Release 4: Asteroid families as seen by Gaia |  Gaia Collaboration, F. Spoto, M. Galinier, L. Galluccio
+2612.04293 | Gaia Data Release 4: The multiplicity of massive and intermediate-mass stars |  Gaia Collaboration, L. Mahy, E. Gosset, A. Lobel
+2612.04042 | Gaia Data Release 4: Epoch Radial Velocity Spectrometer spectra and radial velocities | R. Blomme, Y. Fr├⌐mat, O. Marchal, P. Sartoretti
+2612.03994 | Gaia Data Release 4: Specific processing and validation of pre-main sequence oscillators | S. Leccia, V. Ripepi, M. Marconi, A. Garofalo
+2612.03738 | Gaia Data Release 4: Star clusters: Detection, dynamics, and stellar variability |  Gaia Collaboration, A. Castro-Ginard, S. Moreira, E. Poggio
+2612.03724 | Gaia Data Release 4: The General Stellar Parametriser from Spectroscopy (GSP-Spec) | P. A. Palicio, A. Recio-Blanco, P. de Laverny, C. Navarrete
+2612.03650 | Gaia Data Release 4 : Mass-luminosity relation |  Gaia Collaboration,  Gaia Collaboration, C. Babusiaux, A. Jorissen
+2612.03624 | Gaia Data Release 4: A neural network's view on organising 100 million variable sources using photometry and spectroscopy | P. Huijse, J. De Ridder, C. Aerts, L. Rimoldini
+2612.02808 | Gaia Data Release 4: The Gaia ESA archive | J. H. J. de Bruijne, S. Massalkhi, H. C├ínovas, P. Garc├¡a-Lario
+2607.12690 | Symbiotic binaries in the Gaia data. I. Known symbiotics in DR3 and FPR | Jaroslav Merc
+2510.17746 | A search for black holes with metal-poor stellar companions: I. Survey sample selection and single epoch radial velocity follow-up | Casey Y. Lam, Joshua D. Simon, Kareem El-Badry, Howard Isaacson
+2505.16320 | Learning novel representations of variable sources from multi-modal $\textit{Gaia}$ data via autoencoders | P. Huijse, J. De Ridder, L. Eyer, L. Rimoldini
+2006.01394 | A Catalog of RV Variable Star Candidates from LAMOST | Zhijia Tian, Xiaowei Liu, Haibo Yuan, Xuan Fang
+=== Gaia DR4 H alpha [all]
+=== Gaia DR4 flare [all]
+2612.02744 | Gaia Data Release 4: A galactic census of stellar magnetic activity | E. Distefano, A. C. Lanzafame, A. F. Lanza, S. Messina
+2603.26662 | Gaia Sees Blazars Move: Locating Optical Flares Using Astrometry | Alexander Plavin
+2310.07827 | Astrometry and Precise Radial Velocities Yield a Complete Orbital Solution for the Nearby Eccentric Brown Dwarf LHS 1610 b | Evan Fitzmaurice, Gudmundur Stef├ínsson, Robert D. Kavanagh, Suvrath Mahadevan
+1901.07233 | Ages and Masses of 0.64 million Red Giant Branch stars from the LAMOST Galactic Spectroscopic Survey | Yaqian Wu, Maosheng Xiang, Gang Zhao, Shaolan Bi
+=== Sarro, L [author]
+2612.06191 | Gaia Data Release 4. Content and Properties |  Gaia Collaboration, A. G. A. Brown, A. Vallenari, J. Sahlmann
+2612.06171 | Gaia Data Release 4 : Exploring the brown-dwarf desert and the architectures of multiple systems from stellar companions down to giant planets |  Gaia Collaboration, D. S├⌐gransan, J. -B. Delisle, J. Sahlmann
+2612.06165 | Gaia Data Release 4: Global patterns in the quasar proper motions |  Gaia Collaboration, S. A. Klioner, E. Gerlach, L. Lindegren
+2612.06096 | Gaia Data Release 4: Processing of emission-line stars by the RVS and Apsis pipelines | Y. Fr├⌐mat, O. Marchal, R. Blomme, O. L. Creevey
+2612.05304 | Gaia Data Release 4: Synthetic photometry from Gaia BP/RP spectra and the Gaia-DR4 Synthetic Photometry Catalogue | M. Bellazzini, P. Montegriffo, F. DeAngeli, R. Andrae
+2612.04802 | Gaia Data Release 4: The astrophysical parameters | O. L. Creevey, R. Andrae, N. Baudeau, I. Bellas-Velidis
+2612.04628 | Gaia Data Release 4: Dynamical and physical properties of small bodies from epoch astrometry |  Gaia Collaboration, P. Tanga, V. Lainey, L. Liberato
+2612.04578 | Gaia Data Release 4: Asteroid families as seen by Gaia |  Gaia Collaboration, F. Spoto, M. Galinier, L. Galluccio
+2612.04293 | Gaia Data Release 4: The multiplicity of massive and intermediate-mass stars |  Gaia Collaboration, L. Mahy, E. Gosset, A. Lobel
+2612.04279 | Gaia Data Release 4: Dormant black holes discovered in binaries |  Gaia Collaboration, T. Mazeh, P. Panuzzo, B. Holl
+2612.04247 | Gaia Data Release 4: Scientific validation of the astrophysical parameters | U. Heiter, A. Lobel, R. Carballo, C. Soubiran
+2612.04025 | Gaia Data Release 4: From the Magellanic Clouds to M31 and M33 |  Gaia Collaboration, ├ô. Jim├⌐nez-Arranz, M. Fouesneau, P. J. McMillan
+2612.03817 | Gaia Data Release 4: External calibration of BP/RP low-resolution spectroscopic data | P. Montegriffo, F. De Angeli, R. Andrae, M. Bellazzini
+2612.03738 | Gaia Data Release 4: Star clusters: Detection, dynamics, and stellar variability |  Gaia Collaboration, A. Castro-Ginard, S. Moreira, E. Poggio
+2612.03724 | Gaia Data Release 4: The General Stellar Parametriser from Spectroscopy (GSP-Spec) | P. A. Palicio, A. Recio-Blanco, P. de Laverny, C. Navarrete
+2612.03650 | Gaia Data Release 4 : Mass-luminosity relation |  Gaia Collaboration,  Gaia Collaboration, C. Babusiaux, A. Jorissen
+2612.03619 | Gaia Data Release 4: High-accuracy dynamics of the nearest stars |  Gaia Collaboration, P. Kervella, P. Panuzzo, F. Arenou
+2612.03531 | Gaia Data Release 4: Classical pulsating stars, a gold mine for exploring the Milky Way in Space and Time |  Gaia Collaboration, G. Clementini, A. Garofalo, V. Ripepi
+2612.03434 | Gaia Data Release 4: The bottom of the main sequence |  Gaia Collaboration,  Gaia Collaboration, L. M. Sarro, R. L. Smart
+2612.02659 | Gaia Data Release 4: Time delays in lensed quasars |  Gaia Collaboration, C. M. Raiteri, M. I. Carnerero, J. Braine
+2610.37968 | Probabilistic Stellar Mass and Radius Estimation with Bayesian Hierarchical Stacking | Maxence Lamirel, Andr├⌐s Moya, Roberto J. L├│pez-Sastre, Luis Manuel Sarro
+2605.25957 | Chronos: Towards a self-consistent and absolute stellar age scale. I. A Bayesian hierarchical lithium-age model: Validation on the Pleiades cluster | L. Gonz├ílez-Ram├¡rez, D. Barrado, J. Olivares, A. Berihuete
+2503.21153 | Unveiling the Power of Uncertainty: A Journey into Bayesian Neural Networks for Stellar dating | V├¡ctor Tamames-Rodero, Andr├⌐s Moya, Roberto Javier L├│pez, Luis Manuel Sarro
+2409.03706 | The Gaia Ultracool Dwarf Sample -- IV. GTC/OSIRIS optical spectra of Gaia late-M and L dwarfs | W. J. Cooper, H. R. A. Jones, R. L. Smart, S. L. Folkes
+2406.05447 | The PLATO Mission | Heike Rauer, Conny Aerts, Juan Cabrera, Magali Deleuil
+2404.10486 | Discovery of a dormant 33 solar-mass black hole in pre-release Gaia astrometry |  Gaia Collaboration, P. Panuzzo, T. Mazeh, F. Arenou
+2402.09783 | Near-infrared spectroscopic characterisation of Gaia ultra-cool dwarf candidates; Spectral types and peculiarities | T. Ravinet, C. Reyl├⌐, N. Lagarde, A. Burgasser
+2310.06551 | Gaia Focused Product Release: Sources from Service Interface Function image analysis -- Half a million new sources in omega Centauri |  Gaia Collaboration, K. Weingrill, A. Mints, J. Casta├▒eda
+2310.06295 | Gaia Focused Product Release: A catalogue of sources around quasars to search for strongly lensed quasars |  Gaia Collaboration, A. Krone-Martins, C. Ducourant, L. Galluccio
+2310.06051 | Gaia Focused Product Release: Radial velocity time series of long-period variables |  Gaia Collaboration,  Gaia Collaboration, M. Trabucchi, N. Mowlavi
+2310.01576 | Ultracool Spectroscopic Outliers in Gaia DR3 | W. J. Cooper, R. L. Smart, H. R. A. Jones, L. M. Sarro
+2212.06291 | The cosmic DANCe of Perseus I: Membership, phase-space structure, mass, and energy distributions | J. Olivares, H. Bouy, N. Miret-Roig, P. A. B. Galli
+2211.03641 | Ultracool dwarfs in Gaia DR3 | L. M. Sarro, A. Berihuete, R. L. Smart, C. Reyl├⌐
+2208.02781 | From Data to Software to Science with the Rubin Observatory LSST | Katelyn Breivik, Andrew J. Connolly, K. E. Saavik Ford, Mario Juri─ç
+2208.00211 | Gaia Data Release 3: Summary of the content and survey properties |  Gaia Collaboration, A. Vallenari, A. G. A. Brown, T. Prusti
+2206.12174 | Gaia Data Release 3: Reflectance spectra of Solar System small bodies |  Gaia Collaboration, L. Galluccio, M. Delbo, F. De Angeli
+2206.06710 | Gaia DR3: Apsis III -- Non-stellar content and source classification | L. Delchambre, C. A. L. Bailer-Jones, I. Bellas-Velidis, R. Drimmel
+2206.06207 | Gaia Data Release 3: Mapping the asymmetric disc of the Milky Way |  Gaia Collaboration, R. Drimmel, M. Romero-Gomez, L. Chemin
+2206.06205 | Gaia Data Release 3: External calibration of BP/RP low-resolution spectroscopic data | P. Montegriffo, F. De Angeli, R. Andrae, M. Riello
+2206.06143 | Gaia Data Release 3: Processing and validation of BP/RP low-resolution spectral data | F. De Angeli, M. Weiler, P. Montegriffo, D. W. Evans
+2206.06138 | Gaia Data Release 3: Analysis of the Gaia BP/RP spectra using the General Stellar Parameterizer from Photometry | R. Andrae, M. Fouesneau, R. Sordo, C. A. L. Bailer-Jones
+2206.06075 | Gaia Data Release 3: Pulsations in main sequence OBAF-type stars |  Gaia Collaboration, J. De Ridder, V. Ripepi, C. Aerts
+2206.05992 | Gaia Data Release 3: Apsis II -- Stellar Parameters | M. Fouesneau, Y. Fr├⌐mat, R. Andrae, A. J. Korn
+2206.05870 | Gaia Data Release 3: A Golden Sample of Astrophysical Parameters |  Gaia Collaboration, O. L. Creevey, L. M. Sarro, A. Lobel
+2206.05864 | Gaia Data Release 3: Astrophysical parameters inference system (Apsis) I -- methods and content overview | O. L. Creevey, R. Sordo, F. Pailler, Y. Fr├⌐mat
+2206.05766 | Gaia Data Release 3. Stellar chromospheric activity and mass accretion from Ca II IRT observed by the Radial Velocity Spectrometer | A. C. Lanzafame, E. Brugaletta, Y. Fr├⌐mat, R. Sordo
+2206.05681 | Gaia Data Release 3: The extragalactic content |  Gaia Collaboration, C. A. L. Bailer-Jones, D. Teyssier, L. Delchambre
+2206.05595 | Gaia Data Release 3: Stellar multiplicity, a teaser for the hidden treasure |  Gaia Collaboration, F. Arenou, C. Babusiaux, M. A. Barstow
+2206.05541 | Gaia Data Release 3: Analysis of RVS spectra using the General Stellar Parametriser from spectroscopy | A. Recio-Blanco, P. de Laverny, P. A. Palicio, G. Kordopatis
+2206.05534 | Gaia Data Release 3: Chemical cartography of the Milky Way |  Gaia Collaboration, A. Recio-Blanco, G. Kordopatis, P. de Laverny
+2206.00916 | Infrared Spectroscopy of free-floating planet candidates in Upper Scorpius and Ophiuchus | H. Bouy, M. Tamura, D. Barrado, K. Motohara
+2205.06354 | Lithium depletion boundary, stellar associations, and Gaia | F. J. Galindo-Guil, D. Barrado, H. Bouy, J. Olivares
+2204.12574 | Gaia Early Data Release 3: The celestial reference frame (Gaia-CRF3) |  Gaia Collaboration, S. A. Klioner, L. Lindegren, F. Mignard
+2203.07435 | New LZ and PW(Z) relations of RR Lyrae stars calibrated with Gaia EDR3 parallaxes | A. Garofalo, H. E. Delgado, L. M. Sarro, G. Clementini
+2201.05228 | Stellar dating using chemical clocks and Bayesian inference | A. Moya, L. M. Sarro, E. Delgado-Mena, W. J. Chaplin
+2112.11999 | A rich population of free-floating planets in the Upper Scorpius young stellar association | N├║ria Miret-Roig, Herv├⌐ Bouy, Sean N. Raymond, Motohide Tamura
+2108.11208 | $╧ç^{1}$ Fornacis cluster DANCe. Census of stars, structure, and kinematics of the cluster with Gaia-EDR3 | P. A. B. Galli, H. Bouy, J. Olivares, N. Miret-Roig
+2104.14302 | Silicon-nitride nanosensors toward room temperature quantum optomechanics | Enrico Serra, Antonio Borrielli, Francesco Marin, Francesco Marino
+2102.12386 | Miec: A Bayesian hierarchical model for the analysis of nearby young open clusters | J. Olivares, H. Bouy, L. M. Sarro, E. Moraux
+2101.05811 | Gaia Early Data Release 3: The Galactic anticentre |  Gaia Collaboration, T. Antoja, P. McMillan, G. Kordopatis
+2012.02061 | Gaia Early Data Release 3: The Gaia Catalogue of Nearby Stars |  Gaia Collaboration, R. L. Smart, L. M. Sarro, J. Rybizki
+2012.02036 | Gaia Early Data Release 3: Acceleration of the solar system from Gaia astrometry |  Gaia Collaboration, S. A. Klioner, F. Mignard, L. Lindegren
+2012.01771 | Gaia Early Data Release 3: Structure and properties of the Magellanic Clouds |  Gaia Collaboration, X. Luri, L. Chemin, G. Clementini
+2012.01533 | Gaia Early Data Release 3: Summary of the contents and survey properties |  Gaia Collaboration, A. G. A Brown, A. Vallenari, T. Prusti
+2012.00329 | Chamaeleon DANCe. Revisiting the stellar populations of Chamaeleon I and Chamaeleon II with Gaia-DR2 data | P. A. B. Galli, H. Bouy, J. Olivares, N. Miret-Roig
+2010.00272 | Kalkayotl: A cluster distance inference code | J. Olivares, L. M. Sarro, H. Bouy, N. Miret-Roig
+2010.00233 | Lupus DANCe. Census of stars and 6D structure with Gaia-DR2 data | P. A. B. Galli, H. Bouy, J. Olivares, N. Miret-Roig
+2009.03323 | Modeling protoplanetary disk SEDs with artificial neural networks: Revisiting the viscous disk model and updated disk masses | ├ü. Ribas, C. C. Espaillat, E. Mac├¡as, L. M. Sarro
+2008.01186 | The CARMENES search for exoplanets around M dwarfs -- A deep learning approach to determine fundamental parameters of target stars | V. M. Passegger, A. Bello-Garc├¡a, J. Ordieres-Mer├⌐, J. A. Caballero
+2004.04132 | The $\textit{Gaia}$ Ultra-Cool Dwarf Sample $-$ III: Seven new multiple systems containing at least one $\textit{Gaia}$ DR2 ultra-cool dwarf | F. Marocco, R. L. Smart, E. E. Mamajek, L. M. Sarro
+2001.05190 | Corona-Australis DANCe. I. Revisiting the census of stars with Gaia-DR2 data | P. A. B. Galli, H. Bouy, J. Olivares, N. Miret-Roig
+1909.01118 | Structure and kinematics of the Taurus star-forming region from Gaia-DR2 and VLBI astrometry | P. A. B. Galli, L. Loinard, H. Bouy, L. M. Sarro
+1907.10064 | IC 4665 DANCe I. Members, empirical isochrones, magnitude distributions, present-day system mass function, and spatial distribution | N. Miret-Roig, H. Bouy, J. Olivares, L. M. Sarro
+1902.07571 | The Gaia Ultra-Cool Dwarf Sample -- II: Structure at the end of the main sequence | R. L. Smart, F. Marocco, L. M. Sarro, D. Barrado
+1902.05753 | Ruprecht 147 DANCe I. Members, empirical isochrone, luminosity and mass distributions | J. Olivares, H. Bouy, L. M. Sarro, N. Miret-Roig
+1811.03919 | Gaia Data Release 2: All-sky classification of high-amplitude pulsating stars | L. Rimoldini, B. Holl, M. Audard, N. Mowlavi
+1805.08742 | RR Lyrae stars as standard candles in the Gaia Data Release 2 Era | Tatiana Muraveva, Hector E. Delgado, Gisella Clementini, Luis M. Sarro
+1805.02079 | Gaia Data Release 2: Specific characterisation and validation of all-sky Cepheids and RR Lyrae stars | G. Clementini, V. Ripepi, R. Molinaro, A. Garofalo
+1805.02035 | Gaia Data Release 2: The first Gaia catalogue of long-period variable candidates | N. Mowlavi, I. Lecoeur-Ta├»bi, T. Lebzelter, L. Rimoldini
+1804.09378 | Gaia Data Release 2: Observational Hertzsprung-Russell diagrams |  Gaia Collaboration, C. Babusiaux, F. van Leeuwen, M. A. Barstow
+1804.09376 | Gaia Data Release 2: using Gaia parallaxes | X. Luri, A. G. A. Brown, L. M. Sarro, F. Arenou
+1804.09373 | Gaia Data Release 2: Summary of the variability processing & analysis results | B. Holl, M. Audard, K. Nienartowicz, G. Jevardat de Fombelle
+1804.08360 | The seven sisters DANCe IV. Bayesian hierarchical model | J. Olivares, L. M. Sarro, E. Moraux, A. Berihuete
+1803.01162 | A hierarchical Bayesian model to infer PL(Z) relations using Gaia parallaxes | H. E. Delgado, L. M. Sarro, G. Clementini, T. Muraveva
+1711.11037 | The Seven Sisters DANCe III: Projected spatial distribution | J. Olivares, E. Moraux, L. M. Sarro, H. Bouy
+1707.04748 | Bayesian Unbiasing of the Gaia Space Mission Time Series Database | H├⌐ctor E. Delgado, Luis M. Sarro
+1705.00688 | Gaia Data Release 1. Testing the parallaxes with local Cepheids and RR Lyrae stars |  Gaia Collaboration, G. Clementini, L. Eyer, V. Ripepi
+1704.08865 | Gaia's Cepheids and RR Lyrae Stars and Luminosity Calibrations Based on Tycho-Gaia Astrometric Solution | Gisella Clementini, Laurent Eyer, Tatiana Muraveva, Alessia Garofalo
+1704.01581 | Pulsating star research and the Gaia revolution | Laurent Eyer, Gisella Clementini, Leanne P. Guy, Lorenzo Rimoldini
+1703.09454 | The Gaia Ultracool Dwarf Sample. I. Known L and T dwarfs and the first Gaia data release | R. L. Smart, F. Marocco, J. A. Caballero, H. R. A. Jones
+1703.01131 | Gaia Data Release 1. Open cluster astrometry: performance, limitations, and future prospects |  Gaia Collaboration, F. van Leeuwen, A. Vallenari, C. Jordi
+1702.03295 | Gaia Data Release 1: The variability processing & analysis and its application to the south ecliptic pole region | L. Eyer, N. Mowlavi, D. W. Evans, K. Nienartowicz
+1609.04948 | Orion revisited III. The Orion Belt population | K. Kubiak, J. Alves, H. Bouy, L. M. Sarro
+1609.04269 | Gaia Data Release 1 - The Cepheid & RR Lyrae star pipeline and its application to the south ecliptic pole region | G. Clementini, V. Ripepi, S. Leccia, N. Mowlavi
+1608.02751 | The seven sisters DANCe.II. Proper motions and the lithium-rotation-activity connection for G and K Pleiads | D. Barrado, H. Bouy, J. Bouvier, E. Moraux
+1605.03583 | Cygnus OB2 DANCe: A high precision proper motion study of the Cygnus OB2 association | Nicholas J. Wright, Herve Bouy, Janet E. Drew, Luis Manuel Sarro
+1510.02422 | Hierarchical Bayesian approach for estimating physical properties in spiral galaxies: Age Maps for M74 | M. Carmen S├ínchez Gil, Angel Berihuete, Emilio J. Alfaro, Enrique P├⌐rez
+1502.03830 | The variability processing and analysis of the Gaia mission | Laurent Eyer, Dafydd Wyn Evans, Nami Mowlavi, Alessandro Lanzafame
+1502.03728 | The Seven Sisters DANCe. I. Empirical isochrones, Luminosity and Mass Functions of the Pleiades cluster | H. Bouy, E. Bertin, L. M. Sarro, D. Barrado
+1501.04416 | Messier 35 (NGC2168) DANCe I. Membership, proper motions and multi-wavelength photometry | H. Bouy, E. Bertin, D. Barrado, L. M. Sarro

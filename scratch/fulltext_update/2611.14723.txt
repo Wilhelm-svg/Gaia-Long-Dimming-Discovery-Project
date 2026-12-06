@@ -1,0 +1,2403 @@
+  
+ 
+ 
+ The Gaia-alerted 2024–2025 brightening of V346 Nor 
+ 
+ 
+ 
+ 
+   
+ 
+ 
+  // Restore the saved color scheme preference, or
+  // enact the browser preference if "automatic", 
+  // without expecting DOM load to have completed.
+  //
+  // Also restore any saved readingmode and ToC display preferences.
+  function initializeReadingPreferences() {
+    let saved_theme = localStorage.getItem("ar5iv_theme") || "automatic";
+    if (saved_theme === "automatic") {
+      if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        saved_theme = "dark";
+      }
+    }
+    if (saved_theme == "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      document.documentElement.setAttribute("data-theme", "light");
+    }
+
+    const tocDisplay = localStorage.getItem('arxiv_html_paper_toc_display');
+    if (tocDisplay) {
+      document.documentElement.setAttribute("data-toc-display", tocDisplay);
+    }
+    const readingMode = localStorage.getItem('arxiv_html_paper_reading_mode');
+    if (readingMode) {
+      document.documentElement.setAttribute("data-reading-mode", readingMode);
+    }
+  }
+  // Run as soon as JS starts, to minimize repainting
+  initializeReadingPreferences();
+ 
+ 
+ 
+ 
+ 
+ 
+  
+  
+  /* Reading mode hides the chrome and the empty .arxiv-html-header marker: the pinned JS reads
+     the marker's display to know which way to toggle. The marker draws no box. */
+  .arxiv-html-header { display: contents; }
+  html[data-reading-mode="enabled"] :is(.arxiv-html-site-chrome, .arxiv-html-header, .ds-site-footer) { display: none; }
+  /* The paper controls' icons are blocks, so they sit centred (the pinned JS shows the theme
+     icon by making its span a block). */
+  .arxiv-html-site-chrome .ds-site-header-tools svg { display: block; width: 18px; height: 18px; flex-shrink: 0; fill: currentColor; }
+  /* ar5iv dims every image in dark mode and puts it on a white wash, for paper figures;
+     arXiv's own render as they are (the logo on the bar, the funder logos on their white
+     chips). Important: ar5iv's dark rules are unlayered, as specific as
+     :root:not([data-theme]) img:not(.ltx_no_dark_filter). */
+  :is(.ds-site-header, .ds-site-footer) img { filter: none !important; }
+  .ds-site-header img { background-color: transparent !important; }
+
+  /* Wide (the theme's 1280px): the theme lays the body out as a grid whose full-width top rows
+     were the band's and its sticky reader bar's. The band takes the first and scrolls away; the
+     header, the paper's bar (no site navigation, the paper's controls), takes the second and
+     stays in view, the one sticky bar, with the anchor clearance that requires (DESIGN-POLICIES).
+     The controls show their names. */
+  @media (min-width: 1280px) {
+    html { scroll-padding-top: 80px; }
+    .arxiv-html-site-chrome { display: contents; }
+    .arxiv-html-site-chrome > #ds-announcement { grid-area: announce; }
+    .arxiv-html-site-chrome > .ds-site-header { grid-area: header; position: sticky; top: 0; z-index: 3; }
+    .arxiv-html-site-chrome .tool-icon { display: none; }
+  }
+  /* Narrow: the header scrolls away, and the controls show icons (names kept for screen
+     readers; Why HTML? goes). The theme's contents panel is fixed below where its old sticky
+     bar was, and hidden only once the reader has closed it, so until then it is an invisible box
+     over the header and the paper: it shows only while open, under the chrome, in its place in
+     the page. The paper's footer (build logs, reporting instructions) keeps the text's side
+     inset; the theme gives it none, so it met the screen edges. */
+  @media (max-width: 1279px) {
+    .arxiv-html-site-chrome .tool-wide { display: none; }
+    .arxiv-html-site-chrome .tool-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    html:not([data-toc-display="block"]) .ltx_page_navbar { display: none; }
+    .ltx_page_navbar { position: absolute; top: auto; }
+    .arxiv-html-footer { padding-inline: 1rem; }
+  }
+  
+ 
+ Skip to main content 
+ 
+   
+     
+       Report GitHub Issue 
+       × 
+     
+
+     
+       Title: 
+       
+
+       Content selection saved. Describe the issue below: 
+
+       Description: 
+        
+     
+
+     
+       Submit without GitHub 
+       Submit in GitHub 
+     
+   
+  
+  
+  
+  
+ 
+    
+   
+     
+   
+   
+     
+         
+     
+   
+      Why HTML? 
+     
+          Report Issue 
+          
+           Back to Abstract 
+     
+     
+          Download PDF 
+          
+           Contents 
+     
+     
+          Reading mode 
+     
+     
+                         Colour theme 
+       
+  
+  
+ 
+ 
+   Abstract   
+    1  Introduction   
+    2  Observations and data reduction  
+ 
+    2.1  Optical photometry   
+    2.2  Infrared photometry   
+    2.3  Spectroscopy   
+  
+    3  Results and analysis  
+ 
+    3.1  Photometric brightness and color evolution   
+    3.2  Evolution of the infrared continuum slope   
+    3.3  Evolution of spectral features   
+    3.4  Accretion disk modeling   
+  
+    4  Summary and conclusions  
+ 
+   Acknowledgements   
+  
+   References   
+    A  Photometric data for V346 Nor   
+    B  Reddening-corrected IRTF spectra   
+    C  Checks on the SPHEREx absolute flux calibration and saturation   
+    D  Accretion disk model fits to the SEDs of V346 Nor   
+  
+ 
+ 
+ 
+   
+    License: CC BY 4.0
+   
+   
+arXiv:2611.14723v1 [astro-ph.SR] 10 Nov 2026 
+  
+ 
+ The Gaia-alerted 2024–2025 brightening of V346 Nor 
+ 
+ 
+ Á. Kóspál
+   
+  Affiliation:  Konkoly Observatory, HUN-REN Research Centre for Astronomy and Earth Sciences, MTA Centre of Excellence, Konkoly-Thege Miklós út 15-17, 1121 Budapest, Hungary
+    
+     
+ D. J. Lengyel
+   
+  Affiliation:  School of Physics and Astronomy, University of Glasgow, Glasgow G12 8QQ, UK
+    
+     
+ P. Ábrahám
+   
+  Affiliation:  Konkoly Observatory, HUN-REN Research Centre for Astronomy and Earth Sciences, MTA Centre of Excellence, Konkoly-Thege Miklós út 15-17, 1121 Budapest, Hungary
+ 
+  Affiliation:  Institute for Astronomy (IfA), University of Vienna, Türkenschanzstrasse 17, A-1180 Vienna, Austria
+    
+     
+ B. M. Marosi
+   
+  Affiliation:  Konkoly Observatory, HUN-REN Research Centre for Astronomy and Earth Sciences, MTA Centre of Excellence, Konkoly-Thege Miklós út 15-17, 1121 Budapest, Hungary
+ 
+  Affiliation:  Institute of Physics and Astronomy, ELTE Eötvös Loránd University, Pázmány Péter sétány 1/A, 1117 Budapest, Hungary
+    
+     
+ F. Cruz-Sáenz de Miera
+   
+  Affiliation:  Université de Toulouse, CNES, CNRS, IRAP, 9 avenue du Colonel Roche, 31028 Toulouse Cedex 4, France
+    
+     
+ E. Fiorellino
+   
+  Affiliation:  Alma Mater Studiorum—Università di Bologna, Dipartimento di Fisica e Astronomia “Augusto Righi,” Via Gobetti 93/2, I-40129 Bologna, Italy
+    
+     
+ T. Giannini
+   
+  Affiliation:  INAF—Osservatorio Astronomico di Roma, via di Frascati 33, 00078, Monte Porzio Catone, Italy
+    
+     
+ S. Kraus
+   
+  Affiliation:  School of Physics and Astronomy, University of Exeter, Exeter EX4 4QL, UK
+    
+     
+ A. Labdon
+   
+  Affiliation:  European Southern Observatory, Alonso de Cordoba 3107, Vitacura, Santiago, Chile
+    
+     
+ P. W. Lucas
+   
+  Affiliation:  Centre for Astrophysics Research, University of Hertfordshire, College Lane, Hatfield, AL1 09A, UK
+    
+     
+ Th. Moore
+   
+  Affiliation:  Astrophysics Research Centre, School of Physics and Astronomy, Queen’s University, Belfast, BT7 1NN, UK
+    
+     
+ Zs. Nagy
+   
+  Affiliation:  Konkoly Observatory, HUN-REN Research Centre for Astronomy and Earth Sciences, MTA Centre of Excellence, Konkoly-Thege Miklós út 15-17, 1121 Budapest, Hungary
+    
+     
+ M. Siwak
+   
+  Affiliation:  Konkoly Observatory, HUN-REN Research Centre for Astronomy and Earth Sciences, MTA Centre of Excellence, Konkoly-Thege Miklós út 15-17, 1121 Budapest, Hungary
+ 
+  Affiliation:  Mt. Suhora Astronomical Observatory, University of the National Education Commission, ul. Podchorążych 2, 30-084 Kraków, Poland
+    
+     
+ A. Udalski
+   
+  Affiliation:  Astronomical Observatory, University of Warsaw, Al. Ujazdowskie 4, 00-478 Warszawa, Poland
+     
+ Received date; accepted date 
+
+  Abstract 
+    
+  Context.  Young stellar objects (YSOs) build their final mass through a highly unsteady, episodic accretion process, often accompanied by outflow and ejection events. Objects undergoing episodic high-accretion states are known as eruptive YSOs. 
+    
+  Aims.  V346 Nor is an embedded eruptive YSO that underwent a sudden optical brightening in 2024 July that triggered an alert from the Gaia Photometric Science Alert system. With the aim of characterizing the physical processes behind this recent brightening event, we analyze new and archival photometric and spectroscopic monitoring data. 
+    
+  Methods.  We study how the brightness, colors, and spectral features changed with time in the past decade. We also fitted an accretion disk model to the observations in which the stellar mass–accretion rate product      M  ⋆   ​   M  ˙    M_{\star}\dot{M}    and the line-of-sight extinction     A  V   A_{V}    are free parameters. 
+    
+  Results.  The accretion rate in V346 Nor has been higher (      M  ⋆   ​   M  ˙    ∼    10   −  4    ​   M  ⊙  2     M_{\star}\dot{M}\sim 10^{-4}\,M_{\odot}^{2}\,   yr  -1  ) since 2021 than during any previous historical peak, although it was relatively constant during the 2025 February-May brightness maximum, which was driven instead by a drop in extinction from      A  V   ≈  20   A_{V}\approx 20    mag to    10  10    mag. V346 Nor has accreted about 2% of the stellar mass since its outburst. A P Cygni profile in H   α  \alpha    indicates a strong outflowing wind reminiscent of classical FUors. The variability of the CaII infrared triplet lines and transient CO bandhead emission point to a highly unstable inner disk and accretion region. The persistence of forbidden line emission indicates ongoing jet activity. 
+    
+  Conclusions.  The brightness and color variations of V346 Nor are the result of a superposition of changes in the accretion rate and the line-of-sight extinction. With record-high accretion levels and strong wind and jet activity, V346 Nor is in one of its most active phases since its original outburst in the 1970s. 
+  
+ 
+ 
+ Key Words.  Stars: pre-main sequence –
+stars: individual: V346 Nor –
+protoplanetary disks –
+accretion, accretion disks –
+infrared: stars
+ 
+ 
+ 
+  1  Introduction 
+
+ 
+ Young stellar objects (YSOs) build their final mass in an unsteady process that involves episodic (eruptive) accretion from the circumstellar disk onto the central object, often accompanied by repeated outflow and ejection events as well  ( Reipurth and Bally, 2001 ;  Fischer et al., 2023 ) . The physical driver of these eruptions is thought to be thermal or gravitational instabilities in the circumstellar disk, which cause a runaway increase in the accretion rate that can persist for years to decades  ( Bell and Lin, 1994 ;  Vorobyov and Basu, 2006 , e.g.,) . Eruptive YSOs are broadly classified by their outburst amplitudes, timescales, and spectroscopic properties. 
+ 
+ 
+ FU Orionis objects (FUors) brighten by 4–6 magnitudes over months to years and remain elevated for decades, with accretion rates of       10   −  5    −   10   −  4     ,    M  ⊙   ​  y  ​   r   −  1      10^{-5}-10^{-4},M_{\odot}\,yr^{-1}     ( Szabó et al., 2021 , e.g.,) , probably proceeding through a boundary layer  ( Popham et al., 1996 ;  Labdon et al., 2021 ;  Carvalho et al., 2024 ) . EX Lupi-type objects (EXors) undergo shorter, repetitive bursts of 1–3 magnitudes over weeks to months, but their spectra are consistent with magnetospheric accretion operating at an elevated rate  ( Sicilia-Aguilar et al., 2012 ;  Sicilia-Aguilar et al., 2015 ;  Pouilly et al., 2024 ) . V1647 Ori-type objects (MNors) bridge these two classes in terms of timescales, variability amplitudes, and spectral properties. The same magnetospheric accretion mechanism works in them as in EXors, but they likely represent a younger, more deeply embedded evolutionary stage  ( Hamaguchi et al., 2012 ;  Contreras Peña et al., 2017 ) . An up-to-date list of currently known young eruptive stars is available in the OYCAT  1    1 
+             1 
+            
+            
+            
+           http://starformation.synology.me:5002/OYCAT/main.html     catalog  ( Contreras Peña et al., 2025 ) . 
+ 
+ 
+ YSOs currently accreting at extremely high rates may be  bona fide  FUors (if an outburst was observed), FUor-like objects (if the brightening was not directly observed), or peculiar objects (if they show only some of the properties typical of FUors). Their optical and infrared spectra show a characteristic multi-temperature structure, dominated by absorption features forming in the cooler atmosphere of a hot, optically thick accretion disk, including CO bandhead absorption in the near-infrared and P Cygni profiles in H   α  \alpha     ( Connelley and Reipurth, 2018 ;  Portnoi et al., 2026 ) . 
+ 
+ 
+ V346 Nor (located in the Sa 187 molecular cloud at a distance of 700 pc,   Alvarez et al. 1986  ) is a YSO that went into outburst in the 1970s and have peculiar spectral characteristics probably thanks to its embedded nature and strong jet  ( Reipurth, 1985 ;  Reipurth et al., 1997 ) . It reached a broad maximum brightness between 1990 and 2000 and displayed a deep minimum between 2008 and 2013. This fading was interpreted by   Kraus et al. (2016)   and   Kóspál et al. (2017b)   as a temporary halt in the accretion rate. The peak accretion rate of V346 Nor was      10   −  4    ​   M  ⊙    10^{-4}\,M_{\odot}    yr  -1  , reached in 1992, while during the minimum in 2010, this value went below      4  ×   10   −  7     ​   M  ⊙    4\times 10^{-7}\,M_{\odot}    yr  -1  . Using ALMA data from 2014-2015,   Kóspál et al. (2017a)   measured the radial velocity profile in the disk and pseudo-disk and found that the infall rate in the pseudo-disk is      6  ×   10   −  6     ​   M  ⊙    6\times 10^{-6}\,M_{\odot}    yr  -1  . They concluded that the mismatch between the disk-to-star accretion and the envelope-to-disk infall may be the cause of the eruptive nature of the object. 
+ 
+ 
+ The optical and near-infrared spectra of FUors is dominated by the inner active accretion disk  ( Liu et al., 2022 ) . FUors typically have absorption features owing to the temperature profile in the active accretion disk, which is hot in the midplane and colder on the surface, the opposite of what is usual for regular, normally accreting T Tauri stars. V346 Nor is peculiar in this respect, because it displays emission lines as well. Most emission lines in its spectrum are forbidden metallic and H 2  lines, typical jet tracers  ( Kóspál et al., 2020 ) . Such lines are observable not only toward the source, but also about     5  ′′   5^{\prime\prime}    away to the south, at the position of the Herbig-Haro object HH 57  ( Reipurth et al., 1997 ) , indicating both more recent and older ejection activities. 
+ 
+ 
+ V346 Nor underwent a sudden optical brightening in 2024 July that triggered an alert from the Gaia Photometric Science Alert system of the Gaia astrometric space mission  ( Hodgkin et al., 2021 ) , where it appeared under the name Gaia24chn. Motivated by this alert, here we present results based on new and archival photometric and spectroscopic monitoring data from various optical and near-infrared instruments and draw conclusions about the physical processes behind this recent brightening. In Sec.   2   we present details of the observations we obtained for V346 Nor and their reduction. In Sec.   3   we present the resulting light curves, spectral energy distributions (SEDs), analyze the variability spectral features and fit an accretion disk model to the data. In Sec.   4  , we summarize our conclusions. 
+ 
+ 
+ 
+  2  Observations and data reduction 
+
+ 
+  2.1  Optical photometry 
+
+ 
+ We obtained optical photometric monitoring of V346 Nor using the 60 cm diameter Rapid Eye Mount (REM) telescope, located at La Silla Observatory (Chile) between 2021-Apr-06 and 2024-Sep-22. In 2021, we used a strict monthly cadence, while in 2023 and 2024, data were taken at every few days to few weeks. The optical camera on REM, ROS2 is equipped with Sloan     g  ​  r  ​  i  ​  z   griz    filters and has a field of view of     9   .  ′   1  ×  9   .  ′   1   9\aas@@fstack{\prime}1\times 9\aas@@fstack{\prime}1    and a pixel scale of     0   .  ′′   58   0\aas@@fstack{\prime\prime}58   . We typically obtained 5–15 frames per filter using an exposure time of 60 s in all filters. After the usual bias subtraction and flat fielding, we shifted and coadded the images obtained with the same filter on the same night and calculated aperture photometry for V346 Nor and 12 comparison stars in the field of view with various apertures with radii between 1 and 5 pixels and sky annulus between 10 and 20 pixels. Photometric calibration was done using the APASS 9 magnitudes of the comparison stars without fitting any color term. We finally averaged the calibrated magnitudes obtained with the different aperture radii. V346 Nor remained undetected in    g  g    band throughout our monitoring while in    r  r    until 2024 April; in these cases we give 1   σ  \sigma    upper limits. 
+ 
+ 
+ We complemented our REM light curves with data downloaded from the ATLAS forced photometry server  2    2 
+               2 
+              
+              
+              
+             https://fallingstar-data.com/forcedphot/    . ATLAS (Asteroid Terrestrial-impact Last Alert System) is an asteroid impact early warning system that makes images of the full sky several times per night using two telescopes in Hawai’i, one in Chile, and one in South Africa  ( Tonry et al., 2018 ) . The telescopes have 0.65 m mirror diameter with 0.5 m Schmidt correctors, and use two broad-band filters: orange (   o  o   , covering the     560  −  820   560-820\,   nm range) and cyan (   c  c   , covering the     420  −  650   420-650\,   nm range). ATLAS covers the whole observable sky every two days, obtaining 4 images per night of a specific region/object. 
+ 
+ 
+ V346 Nor was observed in the framework of the Optical Gravitational Lensing Experiment (OGLE;   Udalski et al. 2015  ) under the name gd1112.05.9732. OGLE data for V346 Nor obtained until 2019-Sep-8 is published in   Kóspál et al. (2020)  . Here we present data obtained since then until 2025-Jun-16. These observations were taken in the     I  C   I_{C}    band using the 1.3 m Warsaw Telescope at Las Campanas Observatory in Chile with an approximately 1-3 days cadence. Details of the OGLE instrumental setup, data reduction, and calibration can be found in   Udalski et al. (2015)  . 
+ 
+ 
+ The Gaia    G  G    band light curve of V346 Nor is available from the Gaia alerts website  3    3 
+               3 
+              
+              
+              
+             http://gsaweb.ast.cam.ac.uk/alerts/alert/Gaia24chn/     and contains 21 valid Gaia    G  G   -band magnitudes taken between 2016 August and 2024 August. 
+ 
+ 
+ The results of our optical REM photometry are listed in Tab.   3   and all optical photometric data from the 2023–2026 period are plotted together in Fig.   1  . 
+ 
+   
+   Figure 1 :   Optical light curves of V346 Nor in the 2023–2026 time period. Vertical dotted (dashed) lines mark the epochs of IRTF/SpeX (VLT/XSHOOTER) spectroscopy, while the shaded gray regions mark when SPHEREx data were taken.  
+ 
+ 
+ 
+  2.2  Infrared photometry 
+
+ 
+ We monitored V346 Nor between 2021-Apr-6 and 2024-Sep-22 in the near-infrared, using REMIR, the infrared camera on the REM telescope. REMIR is equipped with     J  ​  H  ​   K  ′    JHK^{\prime}    filters and has a field of view of      10  ′   ×   10  ′    10^{\prime}\times 10^{\prime}    and a pixel scale of     1   .  ′′   2   1\aas@@fstack{\prime\prime}2   . The exposure times varied considerably (   J  J   :     5  −  60   5-60    s;    H  H   :     0.8  −  30   0.8-30    s;     K  S   K_{S}   :    5  5    s), as part of the continuous optimization of the observing strategy to the extreme brightness variations of the source over the observing period. The images were reduced with our own IDL routines, including the construction and subtraction of a sky image, flat-fielding, and the production of a mosaic from the 5 dither positions. Then we extracted instrumental magnitudes for the target as well as for 4-14 bright 2MASS stars in the mosaic frame. We selected these comparison stars so that they have the highest 2MASS quality flags of A  ( Cutri et al., 2003 ) . We performed aperture photometry with an aperture radius of 3 pixels (    3   .  ′′   7   3\aas@@fstack{\prime\prime}7   ). Finally, on each night we determined an average offset between the instrumental and the 2MASS magnitudes of the comparison stars, and used it to calibrate V346 Nor. No color term was included in the calibration. 
+ 
+ 
+ The position of V346 Nor (RA J2000 =16 h 32 m 32.19 s , DE J2000 =–44  ∘   55  ′   30    .  ′′   \aas@@fstack{\prime\prime}   66) was covered by the VISTA Variables in the Vía Láctea extended (VVVX) ESO public survey  ( Saito et al., 2024 ) , with the     K  S   K_{S}    filter. We obtained photometry on 2021-Feb-14 and 2022-Aug-01, following the reduction and calibration steps, including a linearity correction, described in Appendix A of   Kóspál et al. (2017b)  . 
+ 
+ 
+ As a supplement to the near-infrared spectroscopy carried out with the IRTF (Sect.   2.3  ), we obtained     J  ​  H  ​  K  ​   L  ′    JHKL^{\prime}    band imaging using the internal guide camera of the SpeX instrument. It is a 512   ×  \times   512 Aladdin 2 InSb array, with a pixel size of     0   .  ′′   12   0\aas@@fstack{\prime\prime}12   , and a field of view of approximately      1  ′   ×   1  ′    1^{\prime}\times 1^{\prime}   . We adopted a 5-point dither pattern, with typical exposure times of 40 s in    J  J   , 5 s in    H  H   , 2 s in    K  K   , and 0.5s in     L  ′   L^{\prime}   . For comparison, we observed a nearby bright star (HD328329, HD148865, or J16330061-4457300). Following the construction and subtraction of a sky image, we built a mosaic from each dither sequence. No flatfielding was applied to the frames. We performed aperture photometry using a large aperture radius of 40 pixel, which included the full point-spread function (PSF), and was thus insensitive for temporal variations in the PSF shape. The final calibrated photometry was computed by adding the standard 2MASS (    J  ​  H  ​   K  S    JHK_{S}    bands) or AllWISE     W  ​  1   W1    (    L  ′   L^{\prime}   -band) magnitude to the difference of the instrumental magnitudes of V346 Nor and the comparison star. Note that while for the observations we used the guide camera filters matching the Mauna Kea Observatories Near-Infrared Photometric System (MKO), the standard magnitudes were taken from the 2MASS or the WISE system. Thus, we consider our final results also in these systems, ignoring the possible differences in filter profiles. 
+ 
+ 
+ The results of our near-infrared REM, VISTA, and IRTF/guidedog photometry are listed in Tab.   3  . 
+ 
+ 
+ The Wide-field Infrared Survey Explorer (WISE) also measured V346 Nor both during its cryogenic mission and during the NEOWISE reactivation  ( Wright et al., 2010 ;  Mainzer et al., 2014 )  using the    W  W   1 and    W  W   2 (3.35    μ  \mu   m and 4.60    μ  \mu   m, respectively) filters. V346 Nor strongly saturated WISE, therefore we applied saturation bias correction as described in section II.1.c.iv.a. of the Explanatory Supplement to the NEOWISE Data Release Products  4    4 
+               4 
+              
+              
+              
+             https://wise2.ipac.caltech.edu/docs/release/neowise/expsup/
+ sec2_1civa.html    . Finally, we calculated seasonal (half-year) averages, as the WISE satellite scanned the whole sky every half year. The results are listed in Tab.   4   
+ 
+ 
+ All near-infrared (    J  ​  H  ​   K  S    JHK_{S}   ) and mid-infrared (   W  W   1 and    W  W   2) photometric data from 2012 – 2026 period are plotted in Fig.   2  , together with the OGLE     I  C   I_{C}    light curve for reference. 
+ 
+   
+   Figure 2 :   Near-infrared and mid-infrared light curves of V346 Nor in the 2012-2026 time period (along with the OGLE     I  C   I_{C}    data for comparison). Vertical dotted (dashed) lines mark the epochs of IRTF/SpeX (VLT/XSHOOTER) spectroscopy, while the shaded gray regions mark when SPHEREx data were taken.  
+ 
+ 
+ 
+  2.3  Spectroscopy 
+
+ 
+ We obtained optical-infrared medium resolution spectra of V346 Nor using the SpeX spectrograph  ( Rayner et al., 2003 )  at the 3.2 m diameter NASA Infrared Telescope Facility (IRTF) located on Mauna Kea, Hawai’i (USA) on 2023-Jul-22, 2024-Sep-12, 2025-Mar-31, 2025-Apr-15, 2025-Jun-21, 2025-Jul-5, and 2026-Jul-4. We also downloaded an earlier spectrum of V346 Nor from the IRTF archive, obtained on 2015-Jul-22, previously published in   Connelley and Reipurth (2018)  . Tab.   1   shows our spectroscopic log of observations, including information about the grating, slit width, and telluric standard used in each observation. The SXD grating covers the     0.7  −   2.55  ​  μ    0.7-2.55\,\mu   m range and provides a spectral resolution of     R  =  1200   R=1200    with the     0   .  ′′   5   0\aas@@fstack{\prime\prime}5    slit and 750 with the     0   .  ′′   8   0\aas@@fstack{\prime\prime}8    slit. The LXD_short covers     1.67  −   4.2  ​  μ    1.67-4.2\,\mu   m, while the LXD_long covers     1.98  −   5.3  ​  μ    1.98-5.3\,\mu   m and they both provide a resolution of     R  =  1500   R=1500    with the     0   .  ′′   5   0\aas@@fstack{\prime\prime}5    slit. 
+ 
+ 
+ We reduced all SpeX spectra in the same way using SpexTool  ( Vacca et al., 2003 ;  Cushing et al., 2004 ) . Data reduction steps included flat correction, subtraction of A and B nod positions, calculation of the spectroscopic traces in the 2D images, extraction of the 1D spectra in tapered apertures, division by the telluric spectra to correct for instrumental response and telluric absorption and emission, and the stitching of the various échelle orders. The telluric spectra were also used for absolute flux calibration. The reduced, flux calibrated spectra are displayed in Fig.   3  . We also derived synthetic photometry by multiplying the flux-calibrated spectra with the respective filter profiles, summing up the obtained values, and converting them from Jy to Vega magnitude. Finally, we scaled the spectra so that synthetic     J  ​  H  ​   K  S    JHK_{S}    photometry, obtained by multiplying the spectra with the 2MASS     J  ​  H  ​   K  S    JHK_{S}    filter profiles and integrating, matched the guidedog photometry taken on the same night. This scaling, which provides more accurate flux calibration than the telluric standard alone, was done for all epochs except for 2024-Sep-12, when no guidedog images were taken of V346 Nor. 
+ 
+ 
+ We obtained optical-infrared medium resolution spectra of V346 Nor using XSHOOTER  ( Vernet et al., 2011 )  on the 8.2 m diameter UT3 telescope of the Very Large Telescope (VLT) located in Paranal Observatory (Chile) on 2024-Feb-24 and 2024-Oct-10. We used the     0   .  ′′   8   0\aas@@fstack{\prime\prime}8   ,     0   .  ′′   7   0\aas@@fstack{\prime\prime}7   , and     0   .  ′′   6   0\aas@@fstack{\prime\prime}6    wide slits in the UVB, VIS, and NIR arms covering the     300  −  559.5   300-559.5    nm,     559.5  −  1024   559.5-1024    nm, and     1024  −  2480   1024-2480    nm wavelength ranges with spectral resolution of 6700, 11400, and 8100, respectively. We reduced the observations using the ESO X-Shooter pipeline V.3.5.3 within the EsoReflex environment (CPL-7.3.2). We corrected for telluric absorption using the Molecfit software  ( Kausch et al., 2015 ;  Smette et al., 2015 ) . In 2024 October we also obtained spectra with the     5  ′′   5^{\prime\prime}    wide slit that provided spectra without slit losses. We scaled the narrow slit spectra to the flux level of the wide slit measurements to obtain a flux-calibrated spectrum. In 2024 February only narrow slit spectra were available. In order to correct for potential flux losses, we computed synthetic photometry from these spectra in the optical I  C   and near-infrared    H  H    bands, and determined scaling factors comparing these synthetic magnitudes with our OGLE I  C   (Sect. 2.1) and REMIR    H  H   -band (Sect. 2.2) measurements, interpolating for the date of the X-Shooter observations. Tab.   1   shows the total exposure times used during the observations. 
+ 
+ 
+ V346 Nor was also observed with the SPHEREx (Spectro-Photometer for the History of the Universe, Epoch of Reionization and Ices Explorer) observatory  ( Bock et al., 2026 ) . SPHEREx is a NASA Medium-Class Explorers mission designed to perform an all-sky spectral survey. SPHEREx has a wide-field telescope whose effective aperture is 20 cm, and for spectroscopy it uses a Linear Variable Filter (LVF) which collects both spectral and imaging data simultaneously in over 100 near-infrared bands. Reduced spectra can be accessed through the SPHEREx Spectrophotometry Tool at the  NASA/IPAC Infrared Science Archives  (IRSA). The spectra cover the 0.75 – 5.0    μ  \mu   m wavelength range at low resolution, with    R  R    = 35 to 128. V346 Nor was observed with SPHEREx twice, once between 2025 August and September and once again between 2026 February and April. Data points above       ∼   1.5  ​  μ    \sim 1.5\,\mu   m are over the saturation limit according to the pre-launch performance model (see Table 17 in the SPHEREx Explanatory Supplement Version 1.3  5    5 
+               5 
+              
+              
+              
+             https://irsa.ipac.caltech.edu/data/SPHEREx/docs/
+ SPHEREx_Expsupp_QR.pdf    ), although data points seem “well-behaved” until about 2   μ  \,\mu   m. A higher scatter of data points, indicative of more severe saturation effects, are visible above       ∼   2.4  ​  μ    \sim 2.4\,\mu   m. This prompted us to check the saturation limits of the mission based on actual data and not rely blindly on the pre-launch model. Our results, summarized in Appendix   C  , indicate that data about 0.5-1 mag brighter than the pre-launch saturation levels are still as reliable as data just below these flux levels. For V346 Nor, we will use only data below       ∼   2.4  ​  μ    \sim 2.4\,\mu   m in wavelength and below       ∼  1   \sim 1\,   Jy in flux. 
+ 
+ 
+   Table 1 :   Log of Spectroscopic Observations of V346 Nor   6    6 
+               6 
+              
+              
+              
+             Notes.   ∗ Average date and JD. SPHEREx observations of V346 Nor were made between 2025-Aug-02 – 2025-Sep-15 and again between 2026-Feb-23 – 2026-Apr-10.    
+ 
+ 
+ 
+ Date 
+ JD 
+ Telescope/Instrument 
+ Slit 
+ Grating / arm 
+ Exp. time 
+ Telluric standard  
+ 
+ 
+ 
+ 2015-Jul-22 
+ 2457225.75 
+ IRTF/SpeX 
+     0   .  ′′   5  ×  15     ′′    0\aas@@fstack{\prime\prime}5\times 15^{\prime\prime}    
+ SXD 
+ 2157 s 
+ HD 154410  
+ 
+ 2015-Jul-22 
+ 2457225.75 
+ IRTF/SpeX 
+     0   .  ′′   5  ×  15     ′′    0\aas@@fstack{\prime\prime}5\times 15^{\prime\prime}    
+ LXD_short 
+ 467 s 
+ HD 154410  
+ 
+ 2023-Jul-22 
+ 2460147.79 
+ IRTF/SpeX 
+     0   .  ′′   5  ×  15     ′′    0\aas@@fstack{\prime\prime}5\times 15^{\prime\prime}    
+ SXD 
+ 598 s 
+ HD 154410  
+ 
+ 2023-Jul-22 
+ 2460147.79 
+ IRTF/SpeX 
+     0   .  ′′   5  ×  15     ′′    0\aas@@fstack{\prime\prime}5\times 15^{\prime\prime}    
+ LXD_long 
+ 278 s 
+ HD 154410  
+ 
+ 2024-Feb-24 
+ 2460364.86 
+ VLT/XSHOOTER 
+     0   .  ′′   8  ×  11     ′′    0\aas@@fstack{\prime\prime}8\times 11^{\prime\prime}    
+ UVB 
+ 1800 s 
+ …  
+ 
+ 2024-Feb-24 
+ 2460364.86 
+ VLT/XSHOOTER 
+     0   .  ′′   7  ×  11     ′′    0\aas@@fstack{\prime\prime}7\times 11^{\prime\prime}    
+ VIS 
+ 1800 s 
+ …  
+ 
+ 2024-Feb-24 
+ 2460364.86 
+ VLT/XSHOOTER 
+     0   .  ′′   6  ×  11     ′′    0\aas@@fstack{\prime\prime}6\times 11^{\prime\prime}    
+ NIR 
+ 500 s 
+ …  
+ 
+ 2024-Sep-12 
+ 2460565.74 
+ IRTF/SpeX 
+     0   .  ′′   8  ×  15     ′′    0\aas@@fstack{\prime\prime}8\times 15^{\prime\prime}    
+ SXD 
+ 297 s 
+ HD 154196  
+ 
+ 2024-Oct-10 
+ 2460594.49 
+ VLT/XSHOOTER 
+     0   .  ′′   8  ×  11     ′′    0\aas@@fstack{\prime\prime}8\times 11^{\prime\prime}    
+ UVB 
+ 3000 s 
+ …  
+ 
+ 2024-Oct-10 
+ 2460594.49 
+ VLT/XSHOOTER 
+     0   .  ′′   7  ×  11     ′′    0\aas@@fstack{\prime\prime}7\times 11^{\prime\prime}    
+ VIS 
+ 2900 s 
+ …  
+ 
+ 2024-Oct-10 
+ 2460594.49 
+ VLT/XSHOOTER 
+     0   .  ′′   6  ×  11     ′′    0\aas@@fstack{\prime\prime}6\times 11^{\prime\prime}    
+ NIR 
+ 1200 s 
+ …  
+ 
+ 2025-Mar-31 
+ 2460766.10 
+ IRTF/SpeX 
+     0   .  ′′   5  ×  15     ′′    0\aas@@fstack{\prime\prime}5\times 15^{\prime\prime}    
+ SXD 
+ 1494 s 
+ HD 154410  
+ 
+ 2025-Mar-31 
+ 2460766.13 
+ IRTF/SpeX 
+     0   .  ′′   5  ×  15     ′′    0\aas@@fstack{\prime\prime}5\times 15^{\prime\prime}    
+ LXD_long 
+ 556 s 
+ HD 154410  
+ 
+ 2025-Apr-15 
+ 2460781.04 
+ IRTF/SpeX 
+     0   .  ′′   5  ×  15     ′′    0\aas@@fstack{\prime\prime}5\times 15^{\prime\prime}    
+ SXD 
+ 717 s 
+ HD 154410  
+ 
+ 2025-Apr-15 
+ 2460781.05 
+ IRTF/SpeX 
+     0   .  ′′   5  ×  15     ′′    0\aas@@fstack{\prime\prime}5\times 15^{\prime\prime}    
+ LXD_long 
+ 510 s 
+ HD 154410  
+ 
+ 2025-Jun-21 
+ 2460847.85 
+ IRTF/SpeX 
+     0   .  ′′   5  ×  15     ′′    0\aas@@fstack{\prime\prime}5\times 15^{\prime\prime}    
+ SXD 
+ 474 s 
+ HD 154410  
+ 
+ 2025-Jun-21 
+ 2460847.84 
+ IRTF/SpeX 
+     0   .  ′′   5  ×  15     ′′    0\aas@@fstack{\prime\prime}5\times 15^{\prime\prime}    
+ LXD_long 
+ 334 s 
+ HD 154410  
+ 
+ 2025-Jul-05 
+ 2460861.82 
+ IRTF/SpeX 
+     0   .  ′′   8  ×  15     ′′    0\aas@@fstack{\prime\prime}8\times 15^{\prime\prime}    
+ SXD 
+ 2093 s 
+ HD 144399  
+ 
+ 2025-Aug-15 ∗  
+ 2460902.99 ∗  
+ SPHEREx 
+ … 
+ … 
+ 112.5 s 
+ …  
+ 
+ 2026-Jul-04 
+ 2461225.81 
+ IRTF/SpeX 
+     0   .  ′′   8  ×  15     ′′    0\aas@@fstack{\prime\prime}8\times 15^{\prime\prime}    
+ SXD 
+ 474 s 
+ HD 154410  
+ 
+ 2026-Jul-04 
+ 2461225.82 
+ IRTF/SpeX 
+     0   .  ′′   8  ×  15     ′′    0\aas@@fstack{\prime\prime}8\times 15^{\prime\prime}    
+ LXD_long 
+ 334 s 
+ HD 154410  
+ 
+ 2026-Mar-03 ∗  
+ 2461102.73 ∗  
+ SPHEREx 
+ … 
+ … 
+ 112.5 s 
+ …  
+ 
+ 
+ 
+  
+   Figure 3 :   Optical-infrared spectra of V346 Nor obtained between 2015 and 2026 with the VLT/XSHOOTER and IRTF/SpeX spectrographs, as well as with the SPHEREx mission (after discarding the saturated data points).  
+ 
+ 
+ 
+ 
+  3  Results and analysis 
+
+ 
+  3.1  Photometric brightness and color evolution 
+
+ 
+ Figure   1   shows the optical light curves of V346 Nor in the 2023–2026 time period. Based mostly on the OGLE     I  C   I_{C}    and Atlas    o  o    curves, V346 Nor displayed a slow, gradual brightening throughout 2023 and the first half of 2024, followed by a steep rise starting in mid-2024. This triggered the Gaia alert mentioned before, on 2024-Jul-27. By the time it was past conjunction with the Sun, in 2025 February, V346 Nor reached a plateau with smaller (   &lt;  &lt;   0.4 mag) fluctuations. This was followed by a steep decline between 2025 May-June to another, lower level, but still above the brightness before mid-2024. 
+ 
+ 
+ Atlas    o  o    data from the new observing season in 2026 revealed that V346 Nor again displays significant brightness variations, with peak-to-peak amplitude of about      Δ  ​  o   =  3.2   \Delta o=3.2    mag. In this period, the peak brightness occurred around 2026-Feb-23/25 at     o  =  16.74   o=16.74\,   mag, while the minimum was on 2026-May-17 at around     o  =  19.90   o=19.90\,   mag. This minimum magnitude is close to how faint V346 Nor was in the first half of 2024, just before the Gaia-alerted event. 
+ 
+ 
+ Figure   2   shows the near-infrared (    J  ​  H  ​   K  S    JHK_{S}   ) and mid-infrared (   W  W   1 and    W  W   2) light curves of V346 Nor, showing the brightness evolution after its deep minimum in 2010-2011  ( Kóspál et al., 2020 ) . While there is a general similarity in the light curves at various wavelengths, further scrutiny reveals a complicated behavior. The    H  H    band and longer wavelength data show a mostly constant plateau in 2015-2018, while the    I  I    band curve shows that a brightening started in the optical in early 2017. In 2019, the    H  H    and     K  S   K_{S}    curves show brightening while the    I  I    and    J  J    curves show fading. In 2021, a sharp, blue rise happened, with significantly higher amplitudes in the    J  J    than in the     K  S   K_{S}    band. 
+ 
+ 
+ V346 Nor was rather stable in brightness from early 2023 to early 2024: the    H  H   -band data display only smaller (      &lt;  1   &lt;1\,   mag) fluctuations during this period. The brightness peak that triggered the Gaia alert is well visible in the near-infrared light curves as well. V346 Nor brightened in     J  ​  H  ​   K  S    JHK_{S}    in 2024, had a plateau in early 2025, followed by a fading. The variability amplitudes, however, are smaller than in the optical, and decrease with increasing wavelength. 
+ 
+ 
+ In Fig.   4  , we plotted color-magnitude and color-color diagrams, where data points from various observing years are displayed with different colored symbols. For comparison, we also plotted the direction of varying extinction using the reddening law of   Cardelli et al. (1989)   with a total-to-selective absorption coefficient of     R  =  3.1   R=3.1   . 
+ 
+ 
+ V346 Nor follows a complex path in these diagrams. At certain times, it moves approximately along the reddening path, such as before 2008 (as already noted by   Kóspál et al. 2020  ), during the sharp brightening in 2021, or in 2024-2025. At other times, it behaves very differently, such as during the deep 2010-2011 minimum, which was due to a temporary halt in the accretion rate  ( Kraus et al., 2016 ;  Kóspál et al., 2017b ) . In 2016-2017, it again seems to be very faint for its color, while in 2019 it moves in these graphs like never before due to the anti-correlating behavior in the     I  ​  J   IJ    and     H  ​   K  S    HK_{S}    bands. This complicated behavior suggests a combination of underlying physical causes for the variability, including varying line-of-sight extinction and varying accretion rate. 
+ 
+  
+   Figure 4 :   Color-magnitude and color-color diagrams for V346 Nor. Colored dots are measured photometry, while the gray lines with arrows mark the direction of reddening following   Cardelli et al. (1989)  .  
+ 
+ 
+ 
+  3.2  Evolution of the infrared continuum slope 
+
+ 
+ Figure   3   shows our flux-calibrated optical–near-infrared–mid-infrared spectra of V346 Nor covering the 2015-2026 time period. The photometric brightness and color changes are also reflected in the variations of the flux levels and shapes/slopes of the spectra. The XSHOOTER spectra from 2015  ( Kóspál et al., 2020 )  and the SpeX spectrum from 2015  ( Connelley and Reipurth, 2018 )  caught the object in a faint state. At that time, V346 Nor was already past the deep minimum due to the significant decrease in accretion rate in 2010. Nevertheless, in 2015, the object was still much fainter than it has been since then in the whole     1  −   4  ​  μ    1-4\,\mu   m wavelength range during our monitoring. In 2023 July, SpeX measured it about    2.9  2.9\,   mag brighter in all the    J  J   ,    H  H   , and     K  S   K_{S}    bands than in 2015. In 2024 February, it faded by    0.4  0.4\,   mag in all near-infrared bands. In 2024 September, the brightening was wavelength-dependent:    1.3  1.3\,   mag in    J  J   ,    0.9  0.9\,   mag in    H  H   , but only    0.6  0.6\,   mag in     K  S   K_{S}   . In the following month, by 2024 October,
+it brightened again by another     0.8  ,  0.3  ,  0.1   0.8,0.3,0.1\,   mag in     J  ​  H  ​   K  S    JHK_{S}   , respectively. 
+ 
+ 
+ The two SpeX spectra from 2025 March and April caught V346 Nor in the maximum at     J  =  10.0   J=10.0\,   mag,     H  =  8.2   H=8.2\,   mag, and     K  =  6.7   K=6.7\,   mag. With this, it became brighter than ever recorded before, about    0.2  0.2\,   mag brighter in all near-infrared bands than at the previous peak in 1992 May  ( Prusti et al., 1993 ) . The object became bluer during this brightening: magnitude changes between 2024 September and 2025 April are      Δ  ​  J   =  2.1   \Delta J=2.1\,   mag,      Δ  ​  H   =  1.3   \Delta H=1.3\,   mag,      Δ  ​  K   =  0.8   \Delta K=0.8\,   mag. Changes were much less significant at longer wavelengths: only    0.3  0.3\,   mag in the     3  −   4  ​  μ    3-4\,\mu   m range (   L  L    band) between 2023 July and 2025 April based on the SpeX LXD_long grism measurements. The next two SpeX spectra from 2025 June-July were taken after the steep fading, during the current intermediate flux level plateau. This fading was again color-dependent:      Δ  ​  J   =  1.9   \Delta J=1.9\,   mag,      Δ  ​  H   =  1.2   \Delta H=1.2\,   mag,      Δ  ​  K   =  0.7   \Delta K=0.7\,   mag,      Δ  ​  L   =  0.3   \Delta L=0.3\,   mag between 2025 April and June. Our latest SpeX measurement, from 2026 July, observed the object in a similar state to the previous one from 2025 July. 
+ 
+ 
+ Two recent low-resolution, 0.75 – 5   μ  \,\mu   m spectra are available for V346 Nor from SPHEREx, one from 2025 August - September, and one from 2026 February - April, both partly saturated. Focusing on the non-saturated parts of the SPHEREx spectra (      &lt;   2.4  ​  μ    &lt;2.4\,\mu   m), we can conclude that they are well consistent with the range of fluxes and spectral slopes displayed by our latest SpeX spectra from 2025-2026. 
+ 
+ 
+ As the ratio between the observed near-infrared magnitude changes       Δ  ​  J   /  Δ   ​   K  S    \Delta{J}/\Delta{K_{S}}    is close to the canonical value of extinction ratio for interstellar dust       A  J   /   A  K    =  2.5   A_{J}/A_{K}=2.5     ( Rieke and Lebofsky, 1985 ;  Cardelli et al., 1989 ;  Indebetouw et al., 2005 ) , we checked if the observed spectral shape variations can be explained by changing circumstellar extinction. Using the interstellar reddening law from   Cardelli et al. (1989)  , we attempted to deredden each spectrum with varying values of     A  V   A_{V}    until it best matched the 2025-Apr-15 spectrum. We found that the spectra from 2015 could not be dereddened to match those from 2025-Apr-15. To a lesser extent, but the same is true for the spectra from 2023-Jul-22 and 2024-Feb-24. For the other spectra, we found that a correction by      Δ  ​   A  V    =  7.0   \Delta A_{V}=7.0\,   mag in 2024-Sep-12, 4.7 mag in 2024-Oct-10, 0.2 mag in 2025-Mar-31, 6.4 mag in 2025-Jun-21, 5.2 mag in 2025-Jul-05, and 5.4 mag in 2026-Jul-04 can reproduce the flux and shape of the maximal spectrum from 2025 April to within 10-20%. The     Δ  ​   A  V    \Delta A_{V}    values listed here correspond to total-to-selective absorption coefficient     R  =  3.1   R=3.1    (typical for ISM-like dust). The corresponding values for     R  =  5.5   R=5.5    (typical for dense molecular clouds or star-forming environments) are:      Δ  ​   A  V    =  5.9   \Delta A_{V}=5.9\,   mag in 2024-Sep-12, 4.0 mag in 2024-Oct-10, 0.2 mag in 2025-Mar-31, 5.4 mag in 2025-Jun-21, 4.4 mag in 2025-Jul-05, and 4.6 mag in 2026-Jul-04. This suggests that, in accordance with the photometric analysis, V346 Nor was undergoing extinction changes between 2024 September and 2025 September, and the decrease in extinction was responsible for the source’s plateau of peak brightness seen in the OGLE     I  C   I_{C}    and Atlas    o  o    light curves in 2025 February – May (Figs.  1   and   2  ). However, our near-infrared observations cannot constrain the value of the total-to-selective absorption coefficient,    R  R   , because the extinction curves for different    R  R    values run parallel in the near-infrared. This is illustrated in Fig.   8   in the appendix. 
+ 
+ 
+ 
+  3.3  Evolution of spectral features 
+
+ 
+ 
+                       
+   Figure 5 :   Parts of selected spectra of V346 Nor. Colors are the same as in Fig.   3  . The left panels display the original spectra at native resolution using a logarithmic y axis scale. The right panels show continuum-subtracted spectra using linear y axis scale. In the right panel, the XSHOOTER spectra (from 2024) were convolved with a Gaussian to match the spectral resolution of the SpeX spectra (from 2025). No extinction correction was applied to the spectra. Permitted/forbidden lines are marked with dotted/dashed lines.  
+ 
+ 
+ 
+                           
+   Figure 6 :   Profiles of the H   α  \alpha    (upper left), [FeII] 861.7 nm (upper middle), [FeII] 1256 nm (upper right), and the three CaII IRT lines (849.8 nm to the left, 854.2 nm at the center, 866.2 nm to the right). Vertical dotted line marks the systemic velocity of     −  7.8   -7.8    km/s of V346 Nor. Double Gaussian fits to the CaII IRT lines are plotted with thin red curves.  
+ 
+ 
+   Kóspál et al. (2020)   analyzed in detail the spectral features observed toward V346 Nor in a deep, high signal-to-noise ratio VLT/XSHOOTER spectrum from 2015 June/July. They found numerous forbidden atomic lines of [OI], [NII], [SII], [FeII], [CaII], [NiII], [CrII], [CI], [NI], [VI], as well as several forbidden molecular H 2  rovibrational lines. These lines are still visible in our newer spectra if the signal-to-noise allows it. As examples, two [FeII] lines are displayed in the upper row of Fig.   5   and the H 2  1–0 S(1) line is displayed in the lower row of Fig.   5  . As before, the [FeII] lines are blueshifted (see also Fig.   6  ), while H 2  is centered at the systemic velocity (cf. Fig. 7 of   Kóspál et al. 2020  ), and there is no large variation in the strength of these forbidden lines; they are constant within about 35%. 
+ 
+ 
+ For permitted transitions, the Ca infrared triplet (IRT) is well visible in emission in all spectra with high enough signal-to-noise ratio in this wavelength range, i.e. with SpeX in 2025 April and May, and with XSHOOTER in 2024 February and October. These are shown in the upper row of Fig.   5  . They display significant variations, strengthening with each epoch. This seems to correlate with the brightness of the continuum and prompted us to apply extinction correction to the spectra. We re-fitted the     A  V   A_{V}    values that transform the 2024 February, October, and 2025 March spectra to match the continuum level of the 2025 April spectrum, as in Sec.   3.2  , but optimized the fitting to the     0.8  −   0.9  ​  μ    0.8-0.9\,\mu   m wavelength range. Then we applied dereddening using       A  V   =  8.83   ,  3.74   A_{V}=8.83,3.74   , and    0.04  0.04\,   mag to these three spectra, respectively. This correction left the Ca IRT lines in the 2025 March almost unchanged, increased the lines in the 2024 October spectrum to twice stronger than in 2025 April, and brought the lines in the 2024 February spectrum to an almost exact match to those in 2025 April. Therefore, we can conclude that there is a real, physical variability in the CaII IRT lines in V346 Nor. 
+ 
+ 
+   Kóspál et al. (2020)   found that the CaII IRT lines have two clearly distinct velocity components (also seen in Fig.   6  ), one blueshifted and one redshifted compared to the systemic velocity of V346 Nor. The line ratios showed that the blueshifted component is marginally optically thin and is probably associated with shocked material in the jet just like the forbidden emission lines, while the redshifted component is optically thick. There was no mention of the origin of this component in that paper, but the optical depth and the redshifted velocity indicates that the calcium gas is moving away from the observer and toward the stellar surface. This suggests that this component may be associated with an accretion funnel flow, which would be an unexpected, surprising feature in a FUor-type young eruptive star, or with localized shocks or dense clumps falling onto the star in a boundary layer, which would be more usual for a FUor  ( Kwan and Fischer, 2011 ) . 
+ 
+ 
+ Our two new XSHOOTER spectra confirm that the CaII IRT lines are still double-peaked in 2024 February and October, but the line ratios and peak velocities changed. We fitted the sum of two Gaussian components to each line in the three XSHOOTER spectra (Fig.   6  , lower row). By averaging the velocities of the fitted Gaussians for the three lines, we found that the blueshifted component peaked at heliocentric velocity of      −  84   ±  4   -84\pm 4\,   km/s,      −  73   ±  7   -73\pm 7\,   km/s, and      −  51   ±  6   -51\pm 6\,   km/s, while the redshifted component peaked at      +  45   ±  5   +45\pm 5\,   km/s,      +  47   ±  5   +47\pm 5\,   km/s, and      +  33   ±  2   +33\pm 2\,   km/s in 2015 June/July, 2024 February, and 2024 October, respectively. Therefore, there is a hint for changing velocities in the jet and possible accretion flow. The line ratios were 1:3.31:5.50 and 1:1.04:1.13 for the blueshifted and redshifted components in 2015. This also changed, becoming 1:1.15:0.91 and 1:1.00:0.91 for the blueshifted and redshifted components in 2024 February and 1:0.57:0.77 and 1:1.06:0.98 in 2024 October, suggesting that in 2024, both components were optically thick. 
+ 
+ 
+ Among the HI lines, Pa   β  \beta    was not detected in the 2015 XSHOOTER spectrum by   Kóspál et al. (2020)  , while Br   γ  \gamma    was not mentioned in that paper. By re-checking that spectrum, there is a hint for a weak Br   γ  \gamma    absorption. The SpeX spectrum from 2015 July  ( Connelley and Reipurth, 2018 )  does not show this, probably due to lower signal-to-noise ratio. V346 Nor displays a smooth continuum around the Br   γ  \gamma    wavelength in 2023 July (SpeX), 2024 February (XSHOOTER), and 2024 September (SpeX). From 2024 October until the most recent spectrum in 2026 July, it consistently shows Br   γ  \gamma    absorption, with varying strength. Some of these can be seen in the lower row of Fig.   5  . The appearance of the Br   γ  \gamma    line over our monitoring is summarized in Tab.   2   
+ 
+ 
+ Our SpeX spectra do not cover the H   α  \alpha    line, so this can be studied only with XSHOOTER. The upper left panel of Fig.   6   shows the H   α  \alpha    line profiles. In 2015, the line had a blueshifted component and a zero velocity component, interpreted as combination of a high-velocity collimated jet component and a low-velocity wind component by   Kóspál et al. (2020)  . In 2024 February, the signal-to-noise ratio does not allow us the distinguish between these two components, but the profile is clearly dominated by blueshifted emission extending out to at least     −  200   -200\,   km/s. By 2024 October, the profile of the H   α  \alpha    line became strikingly different, displaying a characteristic P Cygni profile with strong, slightly redshifted emission peak and a broad, blueshifted absorption trough extending out to about     −  450   -450\,   km/s, suggesting the presence of strong outflowing wind. This profile is reminiscent of the H   α  \alpha    line observed in the classical FUor V1057 Cyg (cf. Fig. 9 in   Szabó et al. 2021  ). 
+ 
+ 
+ Not only the CaII IRT and the H   α  \alpha   , but also the molecular CO overtone bandhead feature is highly variable in V346 Nor. Sometimes it appears in emission, like in 1993 April/May, when   Reipurth et al. (1997)   observed V346 Nor; sometimes it is in absorption, like in 2015 June-July  ( Kóspál et al., 2020 ) .   Reipurth et al. (1997)   theorized that the weak CO bandhead emission may be due to a neutral disk wind. We observe weak CO emission in 2025-Mar-31, a continuum spectrum in 2023-Jul-22 and 2025-Apr-15, and absorption at all other epochs. This is summarized in Tab.   2  . Whether the feature is in emission, absorption, or non-detected, does not seem to correlate with other spectral features (such as the Br   γ  \gamma   ) or with the continuum brightness. 
+ 
+ 
+   Graham (1998)   detected the     3.1  ​  μ   3.1\,\mu   m water ice absorption feature in V346 Nor in 1995 June. The feature had a maximal optical depth of     τ  =  0.46   \tau=0.46    and from its shape, the author concluded that the ice absorption does not originate in the dense circumstellar envelope of V346 Nor, but rather comes from quiescent intracloud material along the line-of-sight to the star. We measured the optical depth of the     3.1  ​  μ   3.1\,\mu   m water ice feature in the 2015 July and 2025 April IRTF/SpeX spectra (see also the upper panel of Fig.   11  ), and found     τ  =  0.15   \tau=0.15    and     τ  =  0.26   \tau=0.26   , respectively. However, these numbers are highly uncertain due to the low signal-to-noise of the spectra in this wavelength range, and uncertainties associated with defining the underlying continuum due to the total atmospheric opacity window in the     2.5  −   2.9  ​  μ    2.5-2.9\,\mu   m wavelength range. Therefore, while there is a hint for the variability of the     3.1  ​  μ   3.1\,\mu   m water ice absorption feature, follow-up observations would be needed to confirm this tentative result. 
+ 
+ 
+   Table 2 :   Variability of spectral features in V346 Nor   7    7 
+               7 
+              
+              
+              
+             Notes.  ‘X’ denotes VLT/XSHOOTER, ‘I’ denotes IRTF/SpeX. ‘?’ means that the spectral feature in question was not covered by the instrument or that the signal-to-noise ratio in that wavelength range was insufficient for a conclusive statement about detection.      M  ⋆   ​   M  ˙    M_{\star}\dot{M}    and     A  V   A_{V}    values are from our accretion disk model fitting, as explained in Sec.   3.4  .    
+ 
+ 
+ 
+ Date 
+ Telescope / 
+ H   α  \alpha    
+ Ca IRT 
+ H 2  2.12   μ  \,\mu   m 
+ Br    γ  \gamma    
+ CO bandhead 
+      M  ⋆   ​   M  ˙    M_{\star}\dot{M}    
+     A  V   A_{V}     
+ 
+ 
+ 
+  
+ Instrument 
+  
+  
+  
+  
+  
+ (    M  ⊙  2   M_{\odot}^{2}\,   yr  -1  ) 
+ (mag)  
+ 
+ 2015-Jun/Jul 
+ X 
+ emission 
+ emission 
+ emission 
+ absorption 
+ absorption 
+     8.5  ×   10   −  7     8.5\times 10^{-7}    
+ 16.9  
+ 
+ 2015-Jul-22 
+ I 
+ ? 
+ ? 
+ emission 
+ continuum 
+ absorption 
+     4.7  ×   10   −  7     4.7\times 10^{-7}    
+ 14.0  
+ 
+ 2023-Jul-22 
+ I 
+ ? 
+ ? 
+ emission 
+ continuum 
+ continuum 
+     8.3  ×   10   −  5     8.3\times 10^{-5}    
+ 25.2  
+ 
+ 2024-Feb-24 
+ X 
+ emission 
+ emission 
+ emission 
+ continuum 
+ absorption 
+     3.8  ×   10   −  5     3.8\times 10^{-5}    
+ 23.2  
+ 
+ 2024-Sep-12 
+ I 
+ ? 
+ ? 
+ emission 
+ continuum 
+ absorption 
+     5.5  ×   10   −  5     5.5\times 10^{-5}    
+ 20.4  
+ 
+ 2024-Oct-10 
+ X 
+ P Cygni 
+ emission 
+ emission 
+ absorption 
+ absorption 
+     2.8  ×   10   −  5     2.8\times 10^{-5}    
+ 15.0  
+ 
+ 2025-Mar-31 
+ I 
+ ? 
+ emission 
+ emission 
+ absorption 
+ emission 
+     3.9  ×   10   −  5     3.9\times 10^{-5}    
+ 12.1  
+ 
+ 2025-Apr-15 
+ I 
+ ? 
+ emission 
+ emission 
+ absorption 
+ continuum 
+     4.0  ×   10   −  5     4.0\times 10^{-5}    
+ 11.8  
+ 
+ 2025-Jun-21 
+ I 
+ ? 
+ ? 
+ emission 
+ absorption 
+ absorption 
+     4.0  ×   10   −  5     4.0\times 10^{-5}    
+ 18.7  
+ 
+ 2025-Jul-05 
+ I 
+ ? 
+ ? 
+ emission 
+ absorption 
+ absorption 
+     5.0  ×   10   −  5     5.0\times 10^{-5}    
+ 18.1  
+ 
+ 2026-Jul-04 
+ I 
+ ? 
+ ? 
+ emission 
+ absorption 
+ absorption 
+     2.9  ×   10   −  5     2.9\times 10^{-5}    
+ 16.4  
+ 
+ 
+ 
+ 
+ 
+  3.4  Accretion disk modeling 
+
+ 
+ To better understand the mechanisms underlying the eruptive behavior of V346 Nor, we fitted our multi-epoch data with a steady optically thick and geometrically thin viscous accretion disk model, proposed for young eruptive stars by   Hartmann and Kenyon (1996)  , and first used for V346 Nor by   Kóspál et al. (2017b)  . Assuming a radially constant mass accretion rate, the radial temperature profile of the disk is       T  d  4   ​   (  R  )    =     3  ​  G  ​   M  ⋆   ​   M  ˙     8  ​  π  ​   R  3   ​  σ    ​   [   1  −    (    R  ⋆   R   )    1  /  2     ]     T^{4}_{d}(R)=\frac{3GM_{\star}\dot{M}}{8\pi{}R^{3}\sigma}\left[1-\left(\frac{R_{\star}}{R}\right)^{1/2}\right]   . The formal temperature reaches its maximum at     R  =    (   49  /  36   )   ​   R  ⋆    ≃   1.36  ​   R  ⋆     R=(49/36)R_{\star}\simeq 1.36R_{\star}   ; at smaller radii we set       T  d   ​   (  R  )    =   T  max    T_{\rm d}(R)=T_{\rm max}   , to avoid non-physical decline towards the zero-torque inner boundary. The disk SED was calculated by integrating the blackbody emission of concentric annuli between     R  in   R_{\rm in}    and     R  out   R_{\rm out}   . The model fluxes were reddened using the extinction law of   Cardelli et al. (1989)  , adopting      R  V   =  3.1   R_{V}=3.1   . Following   Kóspál et al. (2017b)  , we fixed      R  ⋆   =   R  in   =   3  ​   R  ⊙     R_{\star}=R_{\rm in}=3\,R_{\odot}   ,      R  out   =  2   R_{\rm out}=2    au, the disk inclination to     i  =   40  ∘    i=40^{\circ}   , and the distance to 700 pc. The exact value of     R  out   R_{\rm out}    has negligible influence on the near-infrared fluxes. With these assumptions, the two free parameters at each epoch are      M  ⋆   ​   M  ˙    M_{\star}\dot{M}    and     A  V   A_{V}   . More precisely, the disk temperature and luminosity constrain the product      M  ⋆   ​   M  ˙    M_{\star}\dot{M}   ; the conversion to     M  ˙   \dot{M}    therefore scales inversely with the adopted stellar mass. 
+ 
+ 
+ We experimented with fitting the photometric SEDs over several wavelength ranges. At some epochs the complete optical-to-infrared SED could be reproduced by the accretion disk model, whereas at others clear optical and/or mid-infrared excess emission was present. We therefore adopted the    J  J    and    H  H    photometric measurements in our fitting procedure. This choice gives somewhat lower values of      M  ⋆   ​   M  ˙    M_{\star}\dot{M}    and     A  V   A_{V}    than those reported by   Kóspál et al. (2017b, where the JHK range was fitted)  , but reduces contamination by optical scattered light and by thermal emission from cooler dust at larger radii; in particular, the     K  S   K_{S}    band often contains a substantial excess above the disk-only model. Each epoch was fitted by minimizing the chi-square in logarithmic flux density. A 5% systematic uncertainty floor was added in quadrature to the measurement uncertainties. Because we used two data points for two fitted parameters, these photometric solutions are model-dependent inversions rather than over-constrained fits and do not by themselves provide a goodness-of-fit test. Fits including     K  S   K_{S}    were therefore retained as a sensitivity check, rather than adopted as the fiducial solution. 
+ 
+ 
+ We also fitted the available near-infrared spectra to test the photometric results and the degeneracy between extinction and the assumed inner radius. For the direct     J  ​  H   JH    comparison, the IRTF/SpeX SXD spectra were fitted over 1.20–1.60    μ  \mu   m, with the 1.30–1.40    μ  \mu   m telluric interval masked. The XSHOOTER spectra were fitted over 1.0–2.0    μ  \mu   m after converting the supplied     F  λ   F_{\lambda}    values from erg s  -1   cm  -2   Å  -1   to     F  ν   F_{\nu}    in Jy and masking the telluric bands. Because the XSHOOTER files contain no uncertainty spectra, we assigned a 10% uncertainty before adding the common 5% systematic floor. The spectral fits broadly confirmed the     J  ​  H   JH    photometric results, but did not remove the covariance between     R  in   R_{\rm in}    and     A  V   A_{V}   . We therefore retained the fixed value      R  in   =   3  ​   R  ⊙     R_{\rm in}=3\,R_{\odot}    throughout. Repeating the fits with a smaller (    2  ​   R  ⊙    2\,R_{\odot}   ) or larger (    4  ​   R  ⊙    4\,R_{\odot}   )     R  in   R_{\rm in}    resulted in systematically     4  −  7   4-7   % lower or higher accretion rates and     0.5  −  1.1   0.5-1.1    mag higher or lower extinction, respectively. This degeneracy, together with possible deviations from a steady thin disk, should be kept in mind when interpreting the absolute parameter values; the relative temporal changes are more robust. 
+ 
+ 
+ Figure   7   shows the resulting evolution of      M  ⋆   ​   M  ˙    M_{\star}\dot{M}    and     A  V   A_{V}   . As discussed by   Kóspál et al. (2020)  , following its initial brightening in the late 1970s, V346 Nor maintained       M  ⋆   ​   M  ˙    ∼    10   −  5    ​   M  ⊙  2   ​   yr   −  1      M_{\star}\dot{M}\sim 10^{-5}\,M_{\odot}^{2}\,{\rm yr}^{-1}   , rising to approximately      6  ×   10   −  5     ​   M  ⊙  2   ​   yr   −  1     6\times 10^{-5}\,M_{\odot}^{2}\,{\rm yr}^{-1}    during a local maximum in 1992 January. This was followed by a sharp decline to approximately      4  ×   10   −  8     ​   M  ⊙  2   ​   yr   −  1     4\times 10^{-8}\,M_{\odot}^{2}\,{\rm yr}^{-1}    in 2010 March. By 2019 the source had gradually returned to its pre-fading state, while the fitted extinction also varied substantially. The accretion parameter subsequently increased to about      10   −  4    ​   M  ⊙  2   ​   yr   −  1     10^{-4}\,M_{\odot}^{2}\,{\rm yr}^{-1}    in 2021. 
+ 
+ 
+ From 2021 until 2025,      M  ⋆   ​   M  ˙    M_{\star}\dot{M}    has been typically a few times      10   −  5    ​   M  ⊙  2   ​   yr   −  1     10^{-5}\,M_{\odot}^{2}\,{\rm yr}^{-1}   . The extinction declined from about 20 mag in the second half of 2024 to a minimum of approximately 10 mag in early 2025, while the accretion parameter changed much less. This temporary clearing can therefore account for a brightness maximum without requiring a comparable accretion burst. 
+ 
+ 
+ The 2026 measurements do not show a simple monotonic continuation of the earlier rise. The fiducial     J  ​  H   JH    fits give       M  ⋆   ​   M  ˙    ≃    8  ×   10   −  5     ​   M  ⊙  2   ​   yr   −  1      M_{\star}\dot{M}\simeq 8\times 10^{-5}\,M_{\odot}^{2}\,{\rm yr}^{-1}    and      A  V   ≃  22.1   A_{V}\simeq 22.1    mag on 2026 May 4, followed by substantially lower values in early July and a partial recovery within three days. The corresponding     J  ​  H  ​   K  S    JHK_{S}    solutions are systematically higher because of the     K  S   K_{S}   -band excess. Thus, the most robust conclusion is that V346 Nor reached exceptionally high accretion states during 2021–2026, but both accretion and line-of-sight extinction remained strongly variable. 
+ 
+ 
+ Integrating the fiducial     J  ​  H   JH    accretion history by linear interpolation between all fitted epochs and fixing the stellar mass to      M  ⋆   =   0.1  ​   M  ⊙     M_{\star}=0.1\,M_{\odot}     ( Kóspál et al., 2017a )  gives a total accreted mass of approximately      1.8  ×   10   −  3     ​   M  ⊙    1.8\times 10^{-3}\,M_{\odot}    over the observed 47-yr interval. This estimate is sensitive to sparse temporal sampling: excluding gaps longer than one year yields approximately      5.5  ×   10   −  4     ​   M  ⊙    5.5\times 10^{-4}\,M_{\odot}    over the directly covered intervals, while the     J  ​  H  ​   K  S    JHK_{S}    fits give a larger value of approximately      2.9  ×   10   −  3     ​   M  ⊙    2.9\times 10^{-3}\,M_{\odot}   . The integrated mass should therefore be quoted as model-dependent and bracketed by the sampling and wavelength-selection systematics. However, within the framework of the model considered here, the accreted mass is about 2% of the stellar mass, which clarifies the order of magnitude of the accretion. 
+ 
+ 
+ Our accretion disk fitting of the SEDs often exhibited excess radiation at mid-infrared wavelengths, which is probably associated with the emission of the dusty circumstellar medium surrounding the inner accretion disk. To investigate this excess, we subtracted the best-fitting accretion disk spectrum from the measured SED, de-reddened the residuals using the A  V   obtained for the disk, and fitted the residuals with a blackbody function. Most of the obtained excess temperature values are consistent with      T   B  ​  B    =   920  ±  180    T_{BB}=920\pm 180    K. The most notable exception is      T   B  ​  B    ∼  550   T_{BB}\sim 550    K obtained on 2015 Jul 22. At this time the accretion rate was lower by at least one order of magnitude than at the peak luminosity (Fig.   7  ), thus the lower excess temperature may reflect a reduced heating of the circumstellar dust by the central source. The emitting area of the excess emission was rather constant over the whole outburst period with      R   B  ​  B    =   4.9  ±  1.5    R_{BB}=4.9\pm 1.5    au, suggesting that the geometry of the circumstellar dust did not change considerably. At optical wavelengths we also measure an excess emission at most epochs, probably related to a scattered light component. The modeling of this emission is beyond the scope of this paper. 
+ 
+  
+   Figure 7 :   Accretion disk modeling results for V346 Nor. The left column shows the full 1979–2026 data set, while the right column zooms into the 2020–2026 time period. The upper row shows the observed     J  ​  H  ​   K  S    JHK_{S}    photometry. The next two rows show the two fitted parameters: the product of the stellar mass and the accretion rate (     M  ⋆   ​   M  ˙    M_{\star}\dot{M}   ), and the line-of-sight extinction (    A  V   A_{V}   ). The last row shows the flux residuals in the    J  J   ,    H  H   ,     K  S   K_{S}   ,     L  ′   L^{\prime}   , and     W  ​  1   W1    bands.  
+ 
+ 
+ 
+ 
+  4  Summary and conclusions 
+
+ 
+ In this paper, we presented a multi-wavelength monitoring campaign of the young eruptive star V346 Nor, covering the period from 2023 to 2026. Our analysis, based on optical and near-infrared photometry, medium-resolution spectroscopy from VLT/XSHOOTER and IRTF/SpeX, and low-resolution spectra from the SPHEREx mission, allows us to characterize the nature of the 2024–2025 brightening event of V346 Nor, which triggered the Gaia alert Gaia24chn. 
+ 
+ 
+ Our photometric and spectrophotometric analysis reveals that the brightness and color variations of V346 Nor are generally not the result of a single physical process, but rather a combination of varying accretion rates and changes in line-of-sight extinction. Our accretion disk modeling indicates that V346 Nor has sustained a higher accretion rate since 2021 (      M  ⋆   ​   M  ˙    ∼    10   −  4    ​   M  ⊙  2     M_{\star}\dot{M}\sim 10^{-4}M_{\odot}^{2}   yr  -1  ) than during its previous historical peaks and it has accreted about 2% of the stellar mass since its outburst in the late 1970s. The specific brightness maximum observed between 2025 February and May was primarily driven by a significant decrease in extinction, with     A  V   A_{V}    dropping by approximately 10 mag while the accretion rate remained relatively stable. This suggests that clearing of dust along our line of sight contributed to the observed increases in flux. The detection of significant infrared excess above the accretion disk model in the     K  S   K_{S}   ,    L  L   , and     W  ​  1   W1    bands, which can be fitted at most epochs by a     920  ±  180   920\pm 180    K blackbody, points to the presence of a warm inner dust within a radius of     4.9  ±  1.5   4.9\pm 1.5    au. 
+ 
+ 
+ The evolution of spectroscopic features provides further insight into the dynamic environment of the source. The appearance of a P Cygni profile in H   α  \alpha    in 2024 October suggests the launch of a strong outflowing wind, reminiscent of classical FUors like V1057 Cyg. Meanwhile, the variability of the CaII IRT lines and the transient appearance of CO bandhead emission indicate a highly unstable inner disk and accretion region. The presence of a redshifted component in the CaII IRT lines suggests that material is falling toward the stellar surface, possibly via dense clumps in a boundary layer. The persistence of forbidden emission lines, indicative of ongoing jet activity, suggests that V346 Nor remains an active outflow source, even during periods of high accretion. 
+ 
+ 
+ In summary, V346 Nor continues to exhibit the characteristics of an episodic accretion source. The 2024–2025 event demonstrates that outbursts in these objects can be a superposition of an actual increase in the mass accretion rate and the clearing of circumstellar dust. The current state of V346 Nor, characterized by record-high accretion levels and strong wind activity, suggests that the object is currently in one of its most active phases since its original outburst in the 1970s. The Gaia-alerted brightening of V346 Nor, and its subsequent complex evolution, adds to the growing body of evidence suggesting that FUor-like outbursts are not necessarily singular events but rather represent a continuous spectrum of accretion variability. 
+ 
+ 
+ Acknowledgements. 
+We are grateful to the anonymous referee for constructive comments, which have helped to improve this manuscript. This project is based on observations collected at the European Southern Observatory under ESO programmes 095.C-0765, 0112.C-0440 (112.25PH), and 2113.C-5046 (113.28GX). The IRTF/SpeX data presented here were obtained at the Infrared Telescope Facility, which is operated by the University of Hawaii under contract 80HQTR24DA010 with the National Aeronautics and Space Administration. This publication makes use of data products from the Spectro-Photometer for the History of the Universe, Epoch of Reionization and Ices Explorer (SPHEREx), which is a joint project of the Jet Propulsion Laboratory and the California Institute of Technology, and is funded by the National Aeronautics and Space Administration. The OGLE project has received funding from the Polish National Science Centre grant OPUS-28 2024/55/B/ST9/00447 awarded to A.U. This work was also supported by ADVANCED 149943 and 2024-1.2.8-TÉT-IPARI-CN-2025-00036 grants, which have been implemented with the support provided by the Ministry of Culture and Innovation of Hungary from the National Research, Development and Innovation Fund, financed under the NKKP ADVANCED and 2024-1.2.8-TÉT-IPARI-CN funding schemes. This work received funding from the Hungarian NKFIH grant K-147380. FCSM received financial support from the European Research Council (ERC) under the European Union’s Horizon 2020 research and innovation programme (ERC Starting Grant “Chemtrip”, grant agreement No 949278). EF has received funding from the European Research Council (ERC) via the ERC Synergy Grant ECOGAL (grant 855130). We acknowledge the Hungarian National Research, Development and Innovation Office grant OTKA FK 146023. We acknowledge support from the ESA PRODEX contract nr. 4000132054.
+
+ 
+ 
+ 
+ References 
+
+ 
+  Alvarez  et al.  (1986) 
+  H. Alvarez, L. Bronfman, R. Cohen, G. Garay, J. Graham, and P. Thaddeus 
+ 
+  Sandqvist 187: A Dense Molecular Cloud in Norma .
+ 
+  ApJ   300 ,  pp. 756 .
+ 
+ External Links:   Document ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Bell and Lin (1994) 
+  K. R. Bell and D. N. C. Lin 
+ 
+  Using FU Orionis outbursts to constrain self-regulated protostellar disk models .
+ 
+  ApJ   427 ,  pp. 987–1004 .
+ 
+ External Links:   arXiv:astro-ph/9312015 ,
+ Document ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Bock  et al.  (2026) 
+  J. J. Bock, A. M. Aboobaker, J. Adamo, R. Akeson, J. M. Alred, F. Alibay, M. L. N. Ashby, Y. P. Bach, L. E. Bleem, D. Bolton, D. F. Braun, S. Bruton, S. A. Bryan, T. Chang, S. Chen, Y. Cheng, J. R. Cheshire, Y. Chiang, J. C. de Janvry, S. Condon, W. R. Cook, A. Cooray, B. P. Crill, A. J. Cukierman, O. Doré, C. D. Dowell, G. P. Dubois-Felsmann, T. Eifler, S. Everett, B. E. Fabinsky, A. L. Faisst, J. L. Fanson, A. H. Farrington, T. Fatahi, C. M. Fazar, R. M. Feder, E. H. Frater, H. S. Grasshorn Gebhardt, U. Giri, T. Goldina, V. Gorjian, S. Habib, W. G. Hart, C. Heinrich, J. L. Hora, Z. Huai, H. Hui, Y. Jo, W. Jeong, J. H. Kang, M. Kang, B. Kecman, C. Kim, J. Kim, M. Kim, Y. Kim, Y. Kim, J. D. Kirkpatrick, Y. Kobayashi, P. M. Korngut, E. Krause, B. Lee, H. Lee, J. Lee, J. Lee, C. M. Lisse, G. Mariani, D. C. Masters, P. D. Mauskopf, G. J. Melnick, M. H. Minasyan, J. Mirocha, H. Miyasaka, A. Moore, B. D. Moore, G. Murgia, B. J. Naylor, C. Nelson, C. H. Nguyen, H. T. Nguyen, J. K. Noh, S. Padin, R. Paladini, S. Park, K. I. Penanen, D. S. Putnam, J. Pyo, N. Ramachandra, K. Ramanathan, Z. Rustamkulov, D. J. Reiley, E. B. Rice, J. M. Rocca, J. Y. Seok, R. Smith, J. Stober, S. Susca, H. I. Teplitz, M. P. Thelen, V. Tolls, G. Torrini, A. R. Trangsrud, S. Unwin, P. Velicheti, P. Wang, R. Y. Wen, M. W. Werner, A. E. Williams, R. Williamson, J. Wincentsen, R. A. Windhorst, S. Yang, Y. Yang, and M. Zemcov 
+ 
+  The SPHEREx Satellite Mission .
+ 
+  ApJ   999  ( 1 ),  pp. 139 .
+ 
+ External Links:   Document ,
+ 2511.02985 ,
+ ADS entry  
+ 
+ Cited by:   §2.3  .
+  
+  Bohlin  et al.  (2020) 
+  R. C. Bohlin, I. Hubeny, and T. Rauch 
+ 
+  New Grids of Pure-hydrogen White Dwarf NLTE Model Atmospheres and the HST/STIS Flux Calibration .
+ 
+  AJ   160  ( 1 ),  pp. 21 .
+ 
+ External Links:   Document ,
+ 2005.10945 ,
+ ADS entry  
+ 
+ Cited by:   Appendix C  .
+  
+  Cardelli  et al.  (1989) 
+  J. A. Cardelli, G. C. Clayton, and J. S. Mathis 
+ 
+  The relationship between infrared, optical, and ultraviolet extinction .
+ 
+  ApJ   345 ,  pp. 245–256 .
+ 
+ External Links:   Document ,
+ ADS entry  
+ 
+ Cited by:   Appendix B  ,
+  Figure 4  ,
+  Figure 4  ,
+  §3.1  ,
+  §3.2  ,
+  §3.4  .
+  
+  Carvalho  et al.  (2024) 
+  A. S. Carvalho, L. A. Hillenbrand, K. France, and G. J. Herczeg 
+ 
+  A Far-ultraviolet-detected Accretion Shock at the Star─Disk Boundary of FU Ori .
+ 
+  ApJ   973  ( 2 ),  pp. L40 .
+ 
+ External Links:   Document ,
+ 2408.11033 ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Connelley and Reipurth (2018) 
+  M. S. Connelley and B. Reipurth 
+ 
+  A Near-infrared Spectroscopic Survey of FU Orionis Objects .
+ 
+  ApJ   861 ,  pp. 145 .
+ 
+ External Links:   1806.08880 ,
+ Document ,
+ ADS entry  
+ 
+ Cited by:   §1  ,
+  §2.3  ,
+  §3.2  ,
+  §3.3  .
+  
+  Contreras Peña  et al.  (2017) 
+  C. Contreras Peña, P. W. Lucas, R. Kurtev, D. Minniti, A. Caratti o Garatti, F. Marocco, M. A. Thompson, D. Froebrich, M. S. N. Kumar, W. Stimson, C. Navarro Molina, J. Borissova, T. Gledhill, and R. Terzi 
+ 
+  Infrared spectroscopy of eruptive variable protostars from VVV .
+ 
+  MNRAS   465  ( 3 ),  pp. 3039–3100 .
+ 
+ External Links:   Document ,
+ 1602.06269 ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Contreras Peña  et al.  (2025) 
+  C. Contreras Peña, J. Lee, G. Herczeg, D. Johnstone, P. Ábrahám, S. Antoniucci, M. Audard, M. Ashraf, G. Baek, A. C. o. Garatti, A. Carvalho, L. Cieza, F. Cruz-Saénz de Miera, J. Eislöffel, D. Froebrich, T. Giannini, J. Green, A. Ghosh, Z. Guo, L. Hillenbrand, K. Hodapp, H. Jheonn, J. Jose, Y. Kim, Á. Kóspál, H. Lee, P. W. Lucas, T. Magakian, Z. Nagy, T. Naylor, J. P. Ninan, S. Peneva, B. Reipurth, A. Scholz, E. Semkov, A. Sicilia-Aguilar, K. Singh, M. Siwak, B. Stecklum, Z. M. Szabó, V. Wolf, and S. Yoon 
+ 
+  The Outbursting YSOs Catalogue (OYCAT) .
+ 
+  Journal of Korean Astronomical Society   58 ,  pp. 209–230 .
+ 
+ External Links:   Document ,
+ 2509.24876 ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Cushing  et al.  (2004) 
+  M. C. Cushing, W. D. Vacca, and J. T. Rayner 
+ 
+  Spextool: A Spectral Extraction Package for SpeX, a 0.8-5.5 Micron Cross-Dispersed Spectrograph .
+ 
+  PASP   116  ( 818 ),  pp. 362–376 .
+ 
+ External Links:   Document ,
+ ADS entry  
+ 
+ Cited by:   §2.3  .
+  
+  Cutri  et al.  (2003) 
+  R. M. Cutri, M. F. Skrutskie, S. van Dyk, C. A. Beichman, J. M. Carpenter, T. Chester, L. Cambresy, T. Evans, J. Fowler, J. Gizis, E. Howard, J. Huchra, T. Jarrett, E. L. Kopan, J. D. Kirkpatrick, R. M. Light, K. A. Marsh, H. McCallon, S. Schneider, R. Stiening, M. Sykes, M. Weinberg, W. A. Wheaton, S. Wheelock, and N. Zacarias 
+ 
+  2MASS All Sky Catalog of point sources. .
+ 
+   NASA/IPAC Infrared Science Archive .
+ 
+ External Links:   ADS entry  
+ 
+ Cited by:   §2.2  .
+  
+  Fischer  et al.  (2023) 
+  W. J. Fischer, L. A. Hillenbrand, G. J. Herczeg, D. Johnstone, A. Kospal, and M. M. Dunham 
+ 
+  Accretion Variability as a Guide to Stellar Mass Assembly .
+ 
+ In  Protostars and Planets VII ,   S. Inutsuka, Y. Aikawa, T. Muto, K. Tomida, and M. Tamura (Eds.) ,
+ 
+  Astronomical Society of the Pacific Conference Series , Vol.  534 ,  pp. 355 .
+ 
+ External Links:   Document ,
+ 2203.11257 ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Graham (1998) 
+  J. A. Graham 
+ 
+  3 Micron Ice-Band Absorption in Young Stellar Objects .
+ 
+  ApJ   492  ( 1 ),  pp. 213–218 .
+ 
+ External Links:   Document ,
+ ADS entry  
+ 
+ Cited by:   §3.3  .
+  
+  Hamaguchi  et al.  (2012) 
+  K. Hamaguchi, N. Grosso, J. H. Kastner, D. A. Weintraub, M. Richmond, R. Petre, W. K. Teets, and D. Principe 
+ 
+  X-Raying the Beating Heart of a Newborn Star: Rotational Modulation of High-energy Radiation from V1647 Ori .
+ 
+  ApJ   754  ( 1 ),  pp. 32 .
+ 
+ External Links:   Document ,
+ 1207.0570 ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Hartmann and Kenyon (1996) 
+  L. Hartmann and S. J. Kenyon 
+ 
+  The FU Orionis Phenomenon .
+ 
+  ARA&amp;A   34 ,  pp. 207–240 .
+ 
+ External Links:   Document ,
+ ADS entry  
+ 
+ Cited by:   §3.4  .
+  
+  Hodgkin  et al.  (2021) 
+  S. T. Hodgkin, D. L. Harrison, E. Breedt, T. Wevers, G. Rixon, A. Delgado, A. Yoldas, Z. Kostrzewa-Rutkowska, Ł. Wyrzykowski, M. van Leeuwen, N. Blagorodnova, H. Campbell, D. Eappachen, M. Fraser, N. Ihanec, S. E. Koposov, K. Kruszyńska, G. Marton, K. A. Rybicki, A. G. A. Brown, P. W. Burgess, G. Busso, S. Cowell, F. De Angeli, C. Diener, D. W. Evans, G. Gilmore, G. Holland, P. G. Jonker, F. van Leeuwen, F. Mignard, P. J. Osborne, J. Portell, T. Prusti, P. J. Richards, M. Riello, G. M. Seabroke, N. A. Walton, P. Ábrahám, G. Altavilla, S. G. Baker, U. Bastian, P. O’Brien, J. de Bruijne, T. Butterley, J. M. Carrasco, J. Castañeda, J. S. Clark, G. Clementini, C. M. Copperwheat, M. Cropper, G. Damljanovic, M. Davidson, C. J. Davis, M. Dennefeld, V. S. Dhillon, C. Dolding, M. Dominik, P. Esquej, L. Eyer, C. Fabricius, M. Fridman, D. Froebrich, N. Garralda, A. Gomboc, J. J. González-Vidal, R. Guerra, N. C. Hambly, L. K. Hardy, B. Holl, A. Hourihane, J. Japelj, D. A. Kann, C. Kiss, C. Knigge, U. Kolb, S. Komossa, Á. Kóspál, G. Kovács, M. Kun, G. Leto, F. Lewis, S. P. Littlefair, A. A. Mahabal, C. G. Mundell, Z. Nagy, D. Padeletti, L. Palaversa, A. Pigulski, M. L. Pretorius, W. van Reeven, V. A. R. M. Ribeiro, M. Roelens, N. Rowell, N. Schartel, A. Scholz, A. Schwope, B. M. Sipőcz, S. J. Smartt, M. D. Smith, I. Serraller, D. Steeghs, M. Sullivan, L. Szabados, E. Szegedi-Elek, P. Tisserand, L. Tomasella, S. van Velzen, P. A. Whitelock, R. W. Wilson, and D. R. Young 
+ 
+  Gaia Early Data Release 3. Gaia photometric science alerts .
+ 
+  A&amp;A   652 ,  pp. A76 .
+ 
+ External Links:   Document ,
+ 2106.01394 ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Indebetouw  et al.  (2005) 
+  R. Indebetouw, J. S. Mathis, B. L. Babler, M. R. Meade, C. Watson, B. A. Whitney, M. J. Wolff, M. G. Wolfire, M. Cohen, T. M. Bania, R. A. Benjamin, D. P. Clemens, J. M. Dickey, J. M. Jackson, H. A. Kobulnicky, A. P. Marston, E. P. Mercer, J. R. Stauffer, S. R. Stolovy, and E. Churchwell 
+ 
+  The Wavelength Dependence of Interstellar Extinction from 1.25 to 8.0    μ  \mu   m Using GLIMPSE Data .
+ 
+  ApJ   619  ( 2 ),  pp. 931–938 .
+ 
+ External Links:   Document ,
+ astro-ph/0406403 ,
+ ADS entry  
+ 
+ Cited by:   §3.2  .
+  
+  Kausch  et al.  (2015) 
+  W. Kausch, S. Noll, A. Smette, S. Kimeswenger, M. Barden, C. Szyszka, A. M. Jones, H. Sana, H. Horst, and F. Kerber 
+ 
+  Molecfit: A general tool for telluric absorption correction. II. Quantitative evaluation on ESO-VLT/X-Shooterspectra .
+ 
+  A&amp;A   576 ,  pp. A78 .
+ 
+ External Links:   Document ,
+ 1501.07265 ,
+ ADS entry  
+ 
+ Cited by:   §2.3  .
+  
+  Kóspál  et al.  (2017a) 
+  Á. Kóspál, P. Ábrahám, T. Csengeri, O. Fehér, M. R. Hogerheijde, C. Brinch, M. M. Dunham, E. I. Vorobyov, D. M. Salter, and T. Henning 
+ 
+  Mass Transport from the Envelope to the Disk of V346 Nor: A Case Study for the Luminosity Problem in an FUor-type Young Eruptive Star .
+ 
+  ApJ   843 ,  pp. 45 .
+ 
+ External Links:   1707.09883 ,
+ Document ,
+ ADS entry  
+ 
+ Cited by:   §1  ,
+  §3.4  .
+  
+  Kóspál  et al.  (2017b) 
+  Á. Kóspál, P. Ábrahám, C. Westhues, and M. Haas 
+ 
+  Brightness variations of the FUor-type eruptive star V346 Normae .
+ 
+  A&amp;A   597 ,  pp. L10 .
+ 
+ External Links:   1701.00250 ,
+ Document ,
+ ADS entry  
+ 
+ Cited by:   §1  ,
+  §2.2  ,
+  §3.1  ,
+  §3.4  ,
+  §3.4  .
+  
+  Kóspál  et al.  (2020) 
+  Á. Kóspál, Zs. M. Szabó, P. Ábrahám, S. Kraus, M. Takami, P. W. Lucas, C. Contreras Peña, and A. Udalski 
+ 
+  V346 Nor: The Post-outburst Life of a Peculiar Young Eruptive Star .
+ 
+  ApJ   889  ( 2 ),  pp. 148 .
+ 
+ External Links:   Document ,
+ 1912.03753 ,
+ ADS entry  
+ 
+ Cited by:   §1  ,
+  §2.1  ,
+  §3.1  ,
+  §3.1  ,
+  §3.2  ,
+  §3.3  ,
+  §3.3  ,
+  §3.3  ,
+  §3.3  ,
+  §3.3  ,
+  §3.4  .
+  
+  Kraus  et al.  (2016) 
+  S. Kraus, A. Caratti o Garatti, R. Garcia-Lopez, A. Kreplin, A. Aarnio, J. D. Monnier, T. Naylor, and G. Weigelt 
+ 
+  V346 Normae: first post-outburst observations of an FU Orionis star .
+ 
+  MNRAS   462 ,  pp. L61–L65 .
+ 
+ External Links:   1607.03114 ,
+ Document ,
+ ADS entry  
+ 
+ Cited by:   §1  ,
+  §3.1  .
+  
+  Kwan and Fischer (2011) 
+  J. Kwan and W. Fischer 
+ 
+  Origins of the H, He I and Ca II line emission in classical T Tauri stars .
+ 
+  MNRAS   411  ( 4 ),  pp. 2383–2425 .
+ 
+ External Links:   Document ,
+ 1010.3265 ,
+ ADS entry  
+ 
+ Cited by:   §3.3  .
+  
+  Labdon  et al.  (2021) 
+  A. Labdon, S. Kraus, C. L. Davies, A. Kreplin, J. D. Monnier, J. Le Bouquin, N. Anugu, T. ten Brummelaar, B. Setterholm, T. Gardner, J. Ennis, C. Lanthermann, G. Schaefer, and A. Laws 
+ 
+  Viscous heating in the disk of the outbursting star FU Orionis .
+ 
+  A&amp;A   646 ,  pp. A102 .
+ 
+ External Links:   Document ,
+ 2011.07865 ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Liu  et al.  (2022) 
+  H. Liu, G. J. Herczeg, D. Johnstone, C. Contreras-Peña, J. Lee, H. Yang, X. Zhou, S. Yoon, H. Lee, M. Kunitomo, and J. Jose 
+ 
+  Diagnosing FU Ori-like Sources: The Parameter Space of Viscously Heated Disks in the Optical and Near-infrared .
+ 
+  ApJ   936  ( 2 ),  pp. 152 .
+ 
+ External Links:   Document ,
+ 2207.13324 ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Mainzer  et al.  (2014) 
+  A. Mainzer, J. Bauer, R. M. Cutri, T. Grav, J. Masiero, R. Beck, P. Clarkson, T. Conrow, J. Dailey, P. Eisenhardt, B. Fabinsky, S. Fajardo-Acosta, J. Fowler, C. Gelino, C. Grillmair, I. Heinrichsen, M. Kendall, J. D. Kirkpatrick, F. Liu, F. Masci, H. McCallon, C. R. Nugent, M. Papin, E. Rice, D. Royer, T. Ryan, P. Sevilla, S. Sonnett, R. Stevenson, D. B. Thompson, S. Wheelock, D. Wiemer, M. Wittman, E. Wright, and L. Yan 
+ 
+  Initial Performance of the NEOWISE Reactivation Mission .
+ 
+  ApJ   792  ( 1 ),  pp. 30 .
+ 
+ External Links:   Document ,
+ 1406.6025 ,
+ ADS entry  
+ 
+ Cited by:   §2.2  .
+  
+  Popham  et al.  (1996) 
+  R. Popham, S. Kenyon, L. Hartmann, and R. Narayan 
+ 
+  Spectra and Line Profiles of FU Orionis Objects: Comparisons between Boundary Layer Models and Observations .
+ 
+  ApJ   473 ,  pp. 422–436 .
+ 
+ External Links:   arXiv:astro-ph/9606111 ,
+ Document ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Portnoi  et al.  (2026) 
+  E. R. Portnoi, L. A. Hillenbrand, and A. S. Carvalho 
+ 
+  Quantitative Spectroscopic Diagnostics for FU Orionis-type Young Stellar Objects .
+ 
+  ApJ   1005  ( 1 ),  pp. 57 .
+ 
+ External Links:   Document ,
+ 2605.12795 ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Pouilly  et al.  (2024) 
+  K. Pouilly, M. Audard, Á. Kóspál, and A. Lavail 
+ 
+  Multi-kilogauss magnetic field driving the magnetospheric accretion process in EX Lupi .
+ 
+  A&amp;A   691 ,  pp. A18 .
+ 
+ External Links:   Document ,
+ 2409.03322 ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Prusti  et al.  (1993) 
+  T. Prusti, T. R. Bontekoe, J. E. Chiar, D. J. M. Kester, and D. C. B. Whittet 
+ 
+  Infrared photometry of the young stellar objects V346 Normae and RE 13 .
+ 
+  A&amp;A   279 ,  pp. 163–166 .
+ 
+ External Links:   ADS entry  
+ 
+ Cited by:   §3.2  .
+  
+  Rayner  et al.  (2003) 
+  J. T. Rayner, D. W. Toomey, P. M. Onaka, A. J. Denault, W. E. Stahlberger, W. D. Vacca, M. C. Cushing, and S. Wang 
+ 
+  SpeX: A Medium-Resolution 0.8-5.5 Micron Spectrograph and Imager for the NASA Infrared Telescope Facility .
+ 
+  PASP   115  ( 805 ),  pp. 362–382 .
+ 
+ External Links:   Document ,
+ ADS entry  
+ 
+ Cited by:   §2.3  .
+  
+  Reipurth  et al.  (1997) 
+  B. Reipurth, M. Olberg, R. Gredel, and R. S. Booth 
+ 
+  Herbig-Haro flows and molecular outflows in the HH56/57 region .
+ 
+  A&amp;A   327 ,  pp. 1164–1176 .
+ 
+ External Links:   ADS entry  
+ 
+ Cited by:   §1  ,
+  §1  ,
+  §3.3  .
+  
+  Reipurth (1985) 
+  B. Reipurth 
+ 
+  Herbig-Haro objects and FU Orionis eruptions - The case of HH 57 .
+ 
+  A&amp;A   143 ,  pp. 435–442 .
+ 
+ External Links:   ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Reipurth and Bally (2001) 
+  B. Reipurth and J. Bally 
+ 
+  Herbig-Haro Flows: Probes of Early Stellar Evolution .
+ 
+  ARA&amp;A   39 ,  pp. 403–455 .
+ 
+ External Links:   Document ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Rieke and Lebofsky (1985) 
+  G. H. Rieke and M. J. Lebofsky 
+ 
+  The interstellar extinction law from 1 to 13 microns .
+ 
+  ApJ   288 ,  pp. 618–621 .
+ 
+ External Links:   Document ,
+ ADS entry  
+ 
+ Cited by:   §3.2  .
+  
+  Saito  et al.  (2024) 
+  R. K. Saito, M. Hempel, J. Alonso-García, P. W. Lucas, D. Minniti, S. Alonso, L. Baravalle, J. Borissova, C. Caceres, A. N. Chené, N. J. G. Cross, F. Duplancic, E. R. Garro, M. Gómez, V. D. Ivanov, R. Kurtev, A. Luna, D. Majaess, M. G. Navarro, J. B. Pullen, M. Rejkuba, J. L. Sanders, L. C. Smith, P. H. C. Albino, M. V. Alonso, E. B. Amôres, R. Angeloni, J. I. Arias, M. Arnaboldi, B. Barbuy, A. Bayo, J. C. Beamin, L. R. Bedin, A. Bellini, R. A. Benjamin, E. Bica, C. J. Bonatto, E. Botan, V. F. Braga, D. A. Brown, J. B. Cabral, D. Camargo, A. Caratti o Garatti, J. A. Carballo-Bello, M. Catelan, C. Chavero, M. A. Chijani, J. J. Clariá, G. V. Coldwell, C. C. Peña, R. C. Ramos, J. M. Corral-Santana, C. C. Cortés, M. Cortés-Contreras, P. Cruz, I. V. Daza-Perilla, V. P. Debattista, B. Dias, L. Donoso, R. D’Souza, J. P. Emerson, S. Federle, V. Fermiano, J. Fernandez, J. G. Fernández-Trincado, T. Ferreira, C. E. F. Lopes, V. Firpo, C. Flores-Quintana, L. Fraga, D. Froebrich, D. Galdeano, I. Gavignaud, D. Geisler, O. E. Gerhard, W. Gieren, O. A. Gonzalez, L. V. Gramajo, F. Gran, P. M. Granitto, M. Griggio, Z. Guo, S. Gurovich, M. Hilker, H. R. A. Jones, R. Kammers, M. A. Kuhn, M. S. N. Kumar, R. Kundu, M. Lares, M. Libralato, E. Lima, T. J. Maccarone, P. M. Cortés, E. L. Martin, N. Masetti, N. Matsunaga, F. Mauro, I. McDonald, A. Mejías, V. Mesa, F. P. Milla-Castro, J. H. Minniti, C. M. Bidin, K. Montenegro, C. Morris, V. Motta, F. Navarete, C. N. Molina, F. Nikzat, J. L. N. Castellón, C. Obasi, M. Ortigoza-Urdaneta, T. Palma, C. Parisi, K. P. Ramírez, L. Pereyra, N. Perez, I. Petralia, A. Pichel, G. Pignata, S. R. Alegría, A. F. Rojas, D. Rojas, A. Roman-Lopes, A. C. Rovero, S. Saroon, E. O. Schmidt, A. C. Schröder, M. Schultheis, M. A. Sgró, E. Solano, M. Soto, B. Stecklum, D. Steeghs, M. Tamura, P. Tissera, A. A. R. Valcarce, C. A. Valotto, S. Vasquez, C. Villalon, S. Villanova, F. V. Cádiz, R. Z. Bacigalupo, A. Zijlstra, and M. Zoccali 
+ 
+  The VISTA Variables in the Vía Láctea extended (VVVX) ESO public survey: Completion of the observations and legacy .
+ 
+  A&amp;A   689 ,  pp. A148 .
+ 
+ External Links:   Document ,
+ 2406.16646 ,
+ ADS entry  
+ 
+ Cited by:   §2.2  .
+  
+  Sicilia-Aguilar  et al.  (2015) 
+  A. Sicilia-Aguilar, M. Fang, V. Roccatagliata, A. Collier Cameron, Á. Kóspál, T. Henning, P. Ábrahám, and N. Sipos 
+ 
+  Accretion dynamics of EX Lupi in quiescence. The star, the spot, and the accretion column .
+ 
+  A&amp;A   580 ,  pp. A82 .
+ 
+ External Links:   1505.08011 ,
+ Document ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Sicilia-Aguilar  et al.  (2012) 
+  A. Sicilia-Aguilar, Á. Kóspál, J. Setiawan, P. Ábrahám, C. Dullemond, C. Eiroa, M. Goto, T. Henning, and A. Juhász 
+ 
+  Optical spectroscopy of EX Lupi during quiescence and outburst. Infall, wind, and dynamics in the accretion flow .
+ 
+  A&amp;A   544 ,  pp. A93 .
+ 
+ External Links:   1206.3081 ,
+ Document ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Smette  et al.  (2015) 
+  A. Smette, H. Sana, S. Noll, H. Horst, W. Kausch, S. Kimeswenger, M. Barden, C. Szyszka, A. M. Jones, A. Gallenne, J. Vinther, P. Ballester, and J. Taylor 
+ 
+  Molecfit: A general tool for telluric absorption correction. I. Method and application to ESO instruments .
+ 
+  A&amp;A   576 ,  pp. A77 .
+ 
+ External Links:   Document ,
+ 1501.07239 ,
+ ADS entry  
+ 
+ Cited by:   §2.3  .
+  
+  Szabó  et al.  (2021) 
+  Zs. M. Szabó, Á. Kóspál, P. Ábrahám, S. Park, M. Siwak, J. D. Green, A. Moór, A. Pál, J. A. Acosta-Pulido, J. -E. Lee, B. Cseh, G. Csörnyei, O. Hanyecz, R. Könyves-Tóth, M. Krezinger, L. Kriskovics, A. Ordasi, K. Sárneczky, B. Seli, R. Szakáts, A. Szing, and K. Vida 
+ 
+  A Study of the Photometric and Spectroscopic Variations of the Prototypical FU Orionis-type Star V1057 Cyg .
+ 
+  ApJ   917  ( 2 ),  pp. 80 .
+ 
+ External Links:   Document ,
+ 2105.10405 ,
+ ADS entry  
+ 
+ Cited by:   §1  ,
+  §3.3  .
+  
+  Tonry  et al.  (2018) 
+  J. L. Tonry, L. Denneau, A. N. Heinze, B. Stalder, K. W. Smith, S. J. Smartt, C. W. Stubbs, H. J. Weiland, and A. Rest 
+ 
+  ATLAS: A High-cadence All-sky Survey System .
+ 
+  PASP   130  ( 988 ),  pp. 064505 .
+ 
+ External Links:   Document ,
+ 1802.00879 ,
+ ADS entry  
+ 
+ Cited by:   §2.1  .
+  
+  Udalski  et al.  (2015) 
+  A. Udalski, M. K. Szymański, and G. Szymański 
+ 
+  OGLE-IV: Fourth Phase of the Optical Gravitational Lensing Experiment .
+ 
+  Acta Astron.   65  ( 1 ),  pp. 1–38 .
+ 
+ External Links:   Document ,
+ 1504.05966 ,
+ ADS entry  
+ 
+ Cited by:   §2.1  .
+  
+  Vacca  et al.  (2003) 
+  W. D. Vacca, M. C. Cushing, and J. T. Rayner 
+ 
+  A Method of Correcting Near-Infrared Spectra for Telluric Absorption .
+ 
+  PASP   115  ( 805 ),  pp. 389–409 .
+ 
+ External Links:   Document ,
+ astro-ph/0211255 ,
+ ADS entry  
+ 
+ Cited by:   §2.3  .
+  
+  Vernet  et al.  (2011) 
+  J. Vernet, H. Dekker, S. D’Odorico, L. Kaper, P. Kjaergaard, F. Hammer, S. Randich, F. Zerbi, P. J. Groot, J. Hjorth, I. Guinouard, R. Navarro, T. Adolfse, P. W. Albers, J. -P. Amans, J. J. Andersen, M. I. Andersen, P. Binetruy, P. Bristow, R. Castillo, F. Chemla, L. Christensen, P. Conconi, R. Conzelmann, J. Dam, V. de Caprio, A. de Ugarte Postigo, B. Delabre, P. di Marcantonio, M. Downing, E. Elswijk, G. Finger, G. Fischer, H. Flores, P. François, P. Goldoni, L. Guglielmi, R. Haigron, H. Hanenburg, I. Hendriks, M. Horrobin, D. Horville, N. C. Jessen, F. Kerber, L. Kern, M. Kiekebusch, P. Kleszcz, J. Klougart, J. Kragt, H. H. Larsen, J. -L. Lizon, C. Lucuix, V. Mainieri, R. Manuputy, C. Martayan, E. Mason, R. Mazzoleni, N. Michaelsen, A. Modigliani, S. Moehler, P. Møller, A. Norup Sørensen, P. Nørregaard, C. Péroux, F. Patat, E. Pena, J. Pragt, C. Reinero, F. Rigal, M. Riva, R. Roelfsema, F. Royer, G. Sacco, P. Santin, T. Schoenmaker, P. Spano, E. Sweers, R. Ter Horst, M. Tintori, N. Tromp, P. van Dael, H. van der Vliet, L. Venema, M. Vidali, J. Vinther, P. Vola, R. Winters, D. Wistisen, G. Wulterkens, and A. Zacchei 
+ 
+  X-shooter, the new wide band intermediate resolution spectrograph at the ESO Very Large Telescope .
+ 
+  A&amp;A   536 ,  pp. A105 .
+ 
+ External Links:   Document ,
+ 1110.1944 ,
+ ADS entry  
+ 
+ Cited by:   §2.3  .
+  
+  Vorobyov and Basu (2006) 
+  E. I. Vorobyov and S. Basu 
+ 
+  The Burst Mode of Protostellar Accretion .
+ 
+  ApJ   650 ,  pp. 956–969 .
+ 
+ External Links:   astro-ph/0607118 ,
+ Document ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Wright  et al.  (2010) 
+  E. L. Wright, P. R. M. Eisenhardt, A. K. Mainzer, M. E. Ressler, R. M. Cutri, T. Jarrett, J. D. Kirkpatrick, D. Padgett, R. S. McMillan, M. Skrutskie, S. A. Stanford, M. Cohen, R. G. Walker, J. C. Mather, D. Leisawitz, T. N. Gautier, I. McLean, D. Benford, C. J. Lonsdale, A. Blain, B. Mendez, W. R. Irace, V. Duval, F. Liu, D. Royer, I. Heinrichsen, J. Howard, M. Shannon, M. Kendall, A. L. Walsh, M. Larsen, J. G. Cardon, S. Schick, M. Schwalm, M. Abid, B. Fabinsky, L. Naes, and C.-W. Tsai 
+ 
+  The Wide-field Infrared Survey Explorer (WISE): Mission Description and Initial On-orbit Performance .
+ 
+  AJ   140 ,  pp. 1868–1881 .
+ 
+ External Links:   1008.0031 ,
+ Document ,
+ ADS entry  
+ 
+ Cited by:   §2.2  .
+  
+ 
+ 
+ 
+  Appendix A  Photometric data for V346 Nor 
+
+ 
+ Table   3   shows the optical and near-infrared photometry for V346 Nor presented and analyzed in this paper. Table   4   lists saturation-corrected WISE and NEOWISE photometry for V346 Nor in seasonal (half-year) bins. 
+ 
+ 
+   Table 3 :   Optical and near-infrared photometry of V346 Nor   8    8 
+             8 
+            
+            
+            
+           Notes.  
+
+    
+  
+ 
+ 
+ 
+  Date  
+  JD  
+  Tel.  
+     g  ′   g^{\prime}    
+     r  ′   r^{\prime}    
+     i  ′   i^{\prime}    
+     z  ′   z^{\prime}    
+    J  J    
+    H  H    
+     K  s   K_{s}    
+     L  ′   L^{\prime}     
+ 
+ 
+ 
+  2015-Jun/Jul  
+  
+  VLT  
+  …  
+  …  
+  …  
+  …  
+  15.693  
+  12.840  
+  10.385  
+  …   
+ 
+  2015-Jul-22  
+  2457225.75  
+  IRTF   
+                          a
+                        aa    
+                          a
+                        aa 
+                        a  a    
+                    
+                    
+                    
+                   Synthetic photometry from IRTF/SpeX spectra rather than photometry on the guidedog camera images.     
+  …  
+  …  
+  …  
+  …  
+  15.954    ±  \pm    0.050  
+  12.938    ±  \pm    0.050  
+  10.509    ±  \pm    0.050  
+  …   
+ 
+  2021-Feb-14  
+  2459259.88  
+  VVVX  
+  …  
+  …  
+  …  
+  …  
+  …  
+  …  
+  7.950    ±  \pm    0.118  
+  …   
+ 
+  2021-Apr-06  
+  2459310.60  
+  REM  
+    &gt;  &gt;    22.20  
+    &gt;  &gt;    21.78  
+    &gt;  &gt;    21.06  
+    &gt;  &gt;    20.78  
+  13.922    ±  \pm    0.041  
+  10.371    ±  \pm    0.023  
+  7.881    ±  \pm    0.016  
+  …   
+ 
+  2021-May-06  
+  2459340.65  
+  REM  
+    &gt;  &gt;    22.39  
+    &gt;  &gt;    21.98  
+    &gt;  &gt;    22.05  
+    &gt;  &gt;    21.81  
+  12.442    ±  \pm    0.015  
+  9.551    ±  \pm    0.043  
+  7.518    ±  \pm    0.013  
+  …   
+ 
+  2021-Jun-05  
+  2459370.70  
+  REM  
+    &gt;  &gt;    21.21  
+    &gt;  &gt;    20.92  
+    &gt;  &gt;    20.30  
+    &gt;  &gt;    19.93  
+  11.657    ±  \pm    0.011  
+  9.070    ±  \pm    0.015  
+  7.137    ±  \pm    0.015  
+  …   
+ 
+  2021-Jul-06  
+  2459401.56  
+  REM  
+    &gt;  &gt;    22.54  
+    &gt;  &gt;    21.91  
+    &gt;  &gt;    21.51  
+    &gt;  &gt;    21.27  
+  11.556    ±  \pm    0.021  
+  8.952    ±  \pm    0.033  
+  7.105    ±  \pm    0.011  
+  …   
+ 
+  2021-Aug-05  
+  2459431.75  
+  REM  
+    &gt;  &gt;    22.42  
+    &gt;  &gt;    21.87  
+    &gt;  &gt;    21.50  
+    &gt;  &gt;    21.26  
+  11.421    ±  \pm    0.012  
+  8.871    ±  \pm    0.059  
+  7.075    ±  \pm    0.012  
+  …   
+ 
+  2021-Sep-04  
+  2459461.56  
+  REM  
+    &gt;  &gt;    22.54  
+    &gt;  &gt;    21.95  
+    &gt;  &gt;    21.81  
+    &gt;  &gt;    21.58  
+  …  
+  …  
+  
+  …   
+ 
+  2022-Aug-01  
+  2459792.56  
+  VVVX  
+  …  
+  …  
+  …  
+  …  
+  …  
+  …  
+  7.748    ±  \pm    0.113  
+  …   
+ 
+  2023-Feb-02  
+  2459977.81  
+  REM  
+    &gt;  &gt;    20.47  
+    &gt;  &gt;    20.82  
+  18.86    ±  \pm    0.13  
+  16.92    ±  \pm    0.28  
+  …  
+  10.095    ±  \pm    0.005  
+  …  
+  …   
+ 
+  2023-Feb-17  
+  2459992.88  
+  REM  
+  …  
+  …  
+  …  
+  …  
+  …  
+  10.254    ±  \pm    0.012  
+  …  
+  …   
+ 
+  2023-Feb-18  
+  2459993.88  
+  REM  
+    &gt;  &gt;    19.94  
+    &gt;  &gt;    19.82  
+  18.88    ±  \pm    0.13  
+  17.71    ±  \pm    0.29  
+  …  
+  10.281    ±  \pm    0.007  
+  …  
+  …   
+ 
+  2023-Feb-20  
+  2459995.76  
+  REM  
+    &gt;  &gt;    20.37  
+    &gt;  &gt;    20.44  
+  20.00    ±  \pm    0.33  
+  16.95    ±  \pm    0.27  
+  …  
+  10.253    ±  \pm    0.007  
+  …  
+  …   
+ 
+  2023-Mar-03  
+  2460006.86  
+  REM  
+    &gt;  &gt;    19.68  
+    &gt;  &gt;    20.72  
+  19.34    ±  \pm    0.45  
+  17.90    ±  \pm    0.51  
+  …  
+  10.241    ±  \pm    0.005  
+  …  
+  …   
+ 
+  2023-Mar-17  
+  2460020.81  
+  REM  
+    &gt;  &gt;    20.68  
+    &gt;  &gt;    20.21  
+  20.49    ±  \pm    1.49  
+  17.34    ±  \pm    0.32  
+  …  
+  9.856    ±  \pm    0.005  
+  …  
+  …   
+ 
+  2023-Mar-31  
+  2460034.83  
+  REM  
+    &gt;  &gt;    20.82  
+    &gt;  &gt;    20.69  
+    &gt;  &gt;    20.26  
+  19.31    ±  \pm    2.56  
+  …  
+  9.768    ±  \pm    0.008  
+  …  
+  …   
+ 
+  2023-Jul-22  
+  2460147.79  
+  IRTF  
+  …  
+  …  
+  …  
+  …  
+  13.077    ±  \pm    0.015  
+  …  
+  7.573    ±  \pm    0.007  
+  …   
+ 
+  2023-Sep-01  
+  2460188.72  
+  IRTF  
+  …  
+  …  
+  …  
+  …  
+  12.781    ±  \pm    0.010  
+  9.702    ±  \pm    0.007  
+  7.173    ±  \pm    0.008  
+  …   
+ 
+  2023-Oct-04  
+  2460221.56  
+  REM  
+    &gt;  &gt;    21.79  
+    &gt;  &gt;    21.40  
+  20.73    ±  \pm    0.26  
+  17.43    ±  \pm    0.11  
+  …  
+  10.165    ±  \pm    0.013  
+  …  
+  …   
+ 
+  2024-Jan-01  
+  2460310.84  
+  REM  
+    &gt;  &gt;    20.56  
+    &gt;  &gt;    20.34  
+  18.83    ±  \pm    0.14  
+  18.68    ±  \pm    1.32  
+  …  
+  10.088    ±  \pm    0.018  
+  …  
+  …   
+ 
+  2024-Jan-31  
+  2460340.81  
+  REM  
+    &gt;  &gt;    21.42  
+    &gt;  &gt;    21.53  
+  19.46    ±  \pm    0.12  
+  17.81    ±  \pm    0.11  
+  …  
+  10.274    ±  \pm    0.011  
+  …  
+  …   
+ 
+  2024-Feb-02  
+  2460342.83  
+  REM  
+    &gt;  &gt;    20.97  
+  20.89    ±  \pm    1.18  
+  18.91    ±  \pm    0.17  
+  18.46    ±  \pm    0.45  
+  …  
+  10.246    ±  \pm    0.015  
+  …  
+  …   
+ 
+  2024-Feb-13  
+  2460353.78  
+  REM  
+  21.69    ±  \pm    1.23  
+  20.19    ±  \pm    0.40  
+  19.13    ±  \pm    0.19  
+  17.48    ±  \pm    0.21  
+  …  
+  10.217    ±  \pm    0.016  
+  …  
+  …   
+ 
+  2024-Feb-18  
+  2460358.85  
+  REM  
+  20.09    ±  \pm    0.20  
+  20.36    ±  \pm    0.32  
+  19.30    ±  \pm    0.17  
+  17.78    ±  \pm    0.20  
+  …  
+  10.121    ±  \pm    0.014  
+  …  
+  …   
+ 
+  2024-Feb-25  
+  2460365.83  
+  REM  
+    &gt;  &gt;    19.74  
+    &gt;  &gt;    20.18  
+  18.58    ±  \pm    0.87  
+  18.92    ±  \pm    0.98  
+  …  
+  10.312    ±  \pm    0.018  
+  …  
+  …   
+ 
+  2024-Mar-01  
+  2460370.89  
+  REM  
+    &gt;  &gt;    21.24  
+    &gt;  &gt;    21.09  
+  19.26    ±  \pm    0.25  
+  18.07    ±  \pm    0.48  
+  …  
+  10.355    ±  \pm    0.009  
+  …  
+  …   
+ 
+  2024-Mar-07  
+  2460376.89  
+  REM  
+  22.19    ±  \pm    1.29  
+  20.02    ±  \pm    0.26  
+  19.21    ±  \pm    0.19  
+  18.63    ±  \pm    0.56  
+  …  
+  10.290    ±  \pm    0.014  
+  …  
+  …   
+ 
+  2024-Mar-12  
+  2460381.89  
+  REM  
+    &gt;  &gt;    21.52  
+    &gt;  &gt;    21.54  
+  19.00    ±  \pm    0.16  
+  17.50    ±  \pm    0.16  
+  …  
+  10.250    ±  \pm    0.015  
+  …  
+  …   
+ 
+  2024-Mar-17  
+  2460386.89  
+  REM  
+    &gt;  &gt;    21.97  
+    &gt;  &gt;    21.42  
+  19.47    ±  \pm    0.31  
+  17.65    ±  \pm    0.18  
+  …  
+  10.117    ±  \pm    0.015  
+  …  
+  …   
+ 
+  2024-Mar-22  
+  2460391.89  
+  REM  
+    &gt;  &gt;    21.89  
+  21.22    ±  \pm    1.13  
+  19.05    ±  \pm    0.16  
+  18.07    ±  \pm    0.30  
+  …  
+  10.126    ±  \pm    0.012  
+  …  
+  …   
+ 
+  2024-Mar-27  
+  2460396.89  
+  REM  
+    &gt;  &gt;    20.23  
+    &gt;  &gt;    20.27  
+  18.35    ±  \pm    0.32  
+  17.39    ±  \pm    0.40  
+  …  
+  10.083    ±  \pm    0.014  
+  …  
+  …   
+ 
+  2024-Mar-28  
+  2460397.85  
+  REM  
+    &gt;  &gt;    19.60  
+    &gt;  &gt;    19.49  
+  18.07    ±  \pm    0.41  
+  17.47    ±  \pm    0.69  
+  …  
+  10.043    ±  \pm    0.013  
+  …  
+  …   
+ 
+  2024-Mar-31  
+  2460400.86  
+  REM  
+    &gt;  &gt;    21.00  
+    &gt;  &gt;    20.57  
+  18.92    ±  \pm    0.13  
+  17.62    ±  \pm    0.12  
+  …  
+  9.843    ±  \pm    0.017  
+  …  
+  …   
+ 
+  2024-Apr-04  
+  2460404.85  
+  REM  
+    &gt;  &gt;    22.09  
+    &gt;  &gt;    21.70  
+  19.18    ±  \pm    0.12  
+  17.27    ±  \pm    0.02  
+  …  
+  9.877    ±  \pm    0.008  
+  …  
+  …   
+ 
+  2024-Aug-23  
+  2460545.61  
+  REM  
+    &gt;  &gt;    21.27  
+  19.87    ±  \pm    0.27  
+  17.46    ±  \pm    0.01  
+  15.95    ±  \pm    0.02  
+  11.710    ±  \pm    0.014  
+  9.152    ±  \pm    0.010  
+  7.099    ±  \pm    0.016  
+  …   
+ 
+  2024-Sep-12  
+  2460565.74  
+  IRTF   
+                          a
+                        aa    
+                          a
+                        aa 
+                        a  a    
+                    
+                    
+                    
+                   Synthetic photometry from IRTF/SpeX spectra rather than photometry on the guidedog camera images.     
+  …  
+  …  
+  …  
+  …  
+  12.152    ±  \pm    0.050  
+  9.41     1  ±   1\pm    0.050  
+  7.415    ±  \pm    0.050  
+  …   
+ 
+  2024-Sep-22  
+  2460575.60  
+  REM  
+    &gt;  &gt;    20.53  
+  19.79    ±  \pm    0.30  
+  17.62    ±  \pm    0.06  
+  15.79    ±  \pm    0.06  
+  11.640    ±  \pm    0.008  
+  9.162    ±  \pm    0.007  
+  7.195    ±  \pm    0.009  
+  …   
+ 
+  2025-Mar-02  
+  2460737.16  
+  IRTF  
+  …  
+  …  
+  …  
+  …  
+  9.959    ±  \pm    0.005  
+  8.325    ±  \pm    0.004  
+  6.674    ±  \pm    0.006  
+  …   
+ 
+  2025-Mar-31  
+  2460766.10  
+  IRTF  
+  …  
+  …  
+  …  
+  …  
+  9.972    ±  \pm    0.004  
+  8.289    ±  \pm    0.004  
+  6.681    ±  \pm    0.005  
+  4.412    ±  \pm    0.148   
+ 
+  2025-Apr-15  
+  2460781.10  
+  IRTF  
+  …  
+  …  
+  …  
+  …  
+  9.992    ±  \pm    0.009  
+  8.199    ±  \pm    0.005  
+  6.688    ±  \pm    0.005  
+  4.176    ±  \pm    0.100   
+ 
+  2025-May-17  
+  2460812.98  
+  IRTF  
+  …  
+  …  
+  …  
+  …  
+  10.729    ±  \pm    0.006  
+  8.834    ±  \pm    0.005  
+  7.038    ±  \pm    0.005  
+  …   
+ 
+  2025-May-21  
+  2460816.98  
+  IRTF  
+  …  
+  …  
+  …  
+  …  
+  10.839    ±  \pm    0.003  
+  8.810    ±  \pm    0.004  
+  7.103    ±  \pm    0.004  
+  4.140    ±  \pm    0.010   
+ 
+  2025-Jun-14  
+  2460840.90  
+  IRTF  
+  …  
+  …  
+  …  
+  …  
+  11.931    ±  \pm    0.009  
+  9.519    ±  \pm    0.007  
+  7.326    ±  \pm    0.006  
+  …   
+ 
+  2025-Jun-21  
+  2460847.83  
+  IRTF  
+  …  
+  …  
+  …  
+  …  
+  11.890    ±  \pm    0.008  
+  9.449    ±  \pm    0.006  
+  7.309    ±  \pm    0.006  
+  …   
+ 
+  2025-Jun-30  
+  2460856.80  
+  IRTF  
+  …  
+  …  
+  …  
+  …  
+  11.582    ±  \pm    0.004  
+  9.063    ±  \pm    0.004  
+  6.822    ±  \pm    0.004  
+  4.565    ±  \pm    0.013   
+ 
+  2025-Jul-02  
+  2460858.84  
+  IRTF  
+  …  
+  …  
+  …  
+  …  
+  11.924    ±  \pm    0.009  
+  9.404    ±  \pm    0.005  
+  7.265    ±  \pm    0.004  
+  …   
+ 
+  2025-Jul-05  
+  2460861.86  
+  IRTF  
+  …  
+  …  
+  …  
+  …  
+  11.658    ±  \pm    0.003  
+  9.117    ±  \pm    0.003  
+  6.935    ±  \pm    0.003  
+  …   
+ 
+  2026-May-04  
+  2461165.05  
+  IRTF  
+  …  
+  …  
+  …  
+  …  
+  12.463    ±  \pm    0.004  
+  9.525    ±  \pm    0.004  
+  7.184    ±  \pm    0.003  
+  4.542    ±  \pm    0.009   
+ 
+  2026-Jul-01  
+  2461222.92  
+  IRTF  
+  …  
+  …  
+  …  
+  …  
+  11.613    ±  \pm    0.003  
+  9.872    ±  \pm    0.003  
+  6.982    ±  \pm    0.003  
+  …   
+ 
+  2026-Jul-04  
+  2461225.81  
+  IRTF  
+  …  
+  …  
+  …  
+  …  
+  11.647    ±  \pm    0.003  
+  9.296    ±  \pm    0.003  
+  7.133    ±  \pm    0.003  
+  …   
+ 
+ 
+  
+ 
+ 
+   Table 4 :   WISE and NEOWISE photometry of V346 Nor  
+ 
+ 
+ 
+ JD 
+     W  ​  1   W1    
+     W  ​  2   W2     
+ 
+ 
+ 
+ 2455258.86 
+     8.203  ±  0.026   8.203\pm 0.026    
+     5.320  ±  0.024   5.320\pm 0.024     
+ 
+ 2455440.67 
+     7.888  ±  0.030   7.888\pm 0.030    
+     5.224  ±  0.046   5.224\pm 0.046     
+ 
+ 2456723.47 
+     7.100  ±  0.057   7.100\pm 0.057    
+     4.822  ±  0.063   4.822\pm 0.063     
+ 
+ 2456904.05 
+     7.044  ±  0.034   7.044\pm 0.034    
+     4.806  ±  0.027   4.806\pm 0.027     
+ 
+ 2457085.38 
+     7.236  ±  0.019   7.236\pm 0.019    
+     4.930  ±  0.039   4.930\pm 0.039     
+ 
+ 2457264.29 
+     7.105  ±  0.040   7.105\pm 0.040    
+     4.654  ±  0.042   4.654\pm 0.042     
+ 
+ 2457452.10 
+     6.981  ±  0.067   6.981\pm 0.067    
+     4.697  ±  0.030   4.697\pm 0.030     
+ 
+ 2457623.19 
+     6.798  ±  0.115   6.798\pm 0.115    
+     4.449  ±  0.063   4.449\pm 0.063     
+ 
+ 2457816.62 
+     6.891  ±  0.068   6.891\pm 0.068    
+     4.591  ±  0.039   4.591\pm 0.039     
+ 
+ 2457983.65 
+     7.154  ±  0.037   7.154\pm 0.037    
+     4.674  ±  0.038   4.674\pm 0.038     
+ 
+ 2458181.21 
+     6.785  ±  0.095   6.785\pm 0.095    
+     4.456  ±  0.043   4.456\pm 0.043     
+ 
+ 2458344.64 
+     6.745  ±  0.126   6.745\pm 0.126    
+     4.470  ±  0.061   4.470\pm 0.061     
+ 
+ 2458548.13 
+     6.060  ±  0.167   6.060\pm 0.167    
+     4.202  ±  0.132   4.202\pm 0.132     
+ 
+ 2458711.03 
+     6.345  ±  0.255   6.345\pm 0.255    
+     4.326  ±  0.047   4.326\pm 0.047     
+ 
+ 2458912.20 
+     5.846  ±  0.133   5.846\pm 0.133    
+     4.421  ±  0.076   4.421\pm 0.076     
+ 
+ 2459075.53 
+     5.101  ±  0.107   5.101\pm 0.107    
+     4.004  ±  0.136   4.004\pm 0.136     
+ 
+ 2459276.32 
+     5.112  ±  0.076   5.112\pm 0.076    
+     3.864  ±  0.064   3.864\pm 0.064     
+ 
+ 2459440.00 
+     4.974  ±  0.102   4.974\pm 0.102    
+     4.024  ±  0.135   4.024\pm 0.135     
+ 
+ 2459643.35 
+     4.838  ±  0.113   4.838\pm 0.113    
+     3.673  ±  0.040   3.673\pm 0.040     
+ 
+ 2459806.62 
+     5.377  ±  0.217   5.377\pm 0.217    
+     3.851  ±  0.068   3.851\pm 0.068     
+ 
+ 2460007.50 
+     5.048  ±  0.067   5.048\pm 0.067    
+     3.845  ±  0.067   3.845\pm 0.067     
+ 
+ 2460170.81 
+     4.789  ±  0.084   4.789\pm 0.084    
+     3.515  ±  0.044   3.515\pm 0.044     
+ 
+ 
+ 
+  
+  
+ 
+ 
+  Appendix B  Reddening-corrected IRTF spectra 
+
+ 
+ Figure   8   illustrates how spectra taken at certain epochs could be made to match with the one from 2025-Apr-15 by applying dereddening using the extinction law from   Cardelli et al. (1989)  . Our data do not allow us to differentiate between the various total-to-selective absorption coefficients, because the extinction curves corresponding to     R  =  3.1   R=3.1    and     R  =  5.5   R=5.5    run parallel in the infrared, therefore, when considering the best-fitting solution, they result in the same infrared spectral slope but for different     A  V   A_{V}    value. The gray (corresponding to     R  =  3.1   R=3.1   ) and black (corresponding to     R  =  5.5   R=5.5   ) curves in Fig.   8   differ by less than 0.3% in the     1  −   2.5  ​  μ    1-2.5\,\mu   m wavelength range. 
+ 
+ 
+ 
+                   
+   Figure 8 :   Original and reddening-corrected IRTF/SpeX spectra of V346 Nor at various observing epochs.  
+ 
+  
+  
+ 
+ 
+  Appendix C  Checks on the SPHEREx absolute flux calibration and saturation 
+
+ 
+ Since its launch in 2025 March and the start of its regular science operations in 2025 May, NASA’s SPHEREx mission has been performing an all-sky spectral survey twice per year, covering wavelengths from 0.75   μ  \,\mu   m to 5.0   μ  \,\mu   m. SPHEREx has a 20 cm effective aperture wide-field telescope, whose optical path is split by a dichroic beam splitter, which allows for simultaneous observations in short (    0.75  −   2.44  ​  μ    0.75-2.44\,\mu   m) and mid-wave (    2.40  −   5.01  ​  μ    2.40-5.01\,\mu   m) infrared bands. It uses a Linear Variable Filter (LVF) for spectroscopy, which provides a spectral resolution between 35 and 128. In the SPHEREx detector arrays, each pixel measures a different infrared color. The system combines data taken across several exposures to create full images and spectral data of any object in the sky. 
+ 
+ 
+ According to the SPHEREx Explanatory Supplement  9    9 
+             9 
+            
+            
+            
+           https://irsa.ipac.caltech.edu/data/SPHEREx/docs/
+ SPHEREx_Expsupp_QR.pdf    , the absolute photometric calibration is based on       ∼  2700   \sim 2700    measurements of 9 primary calibrator stars for the first Quick Release (QR1) and       ∼  7400   \sim 7400    measurements of 11 primary calibrator stars for Quick Release 2 (QR2). These measurements were used to calculate a calibration function as a function of wavelength. These, together with the flat fields, are used to convert the images from e-/s to MJy/sr. 
+ 
+ 
+ With the goal of checking the absolute flux calibration on more data and the saturation limits on actual satellite data, we used 106 calibrator stars from the CALSPEC catalog  10    10 
+             10 
+            
+            
+            
+           https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec      ( Bohlin et al. 2020 ) . We downloaded their model spectra from the STScI website and downloaded SPHEREx measurements for them using the SPHEREx Spectrophotometry Tool available at IRSA  11    11 
+             11 
+            
+            
+            
+           https://irsa.ipac.caltech.edu/applications/spherex/tool-spectrophotometry    . As the Spectrophotometry Tool does not account for proper motion, we downloaded data in two steps: once using the J2000 coordinates of the objects, then once we know when SPHEREx covered that location, we re-calculated their positions for those epochs using their proper motions and re-downloaded the data. 
+ 
+ 
+ Figure 19 in the SPHEREx Explanatory Supplement shows the measured/predicted flux ratio for the 11 primary calibrators as a function of wavelength, suggesting no significant offsets (the median offset for all bands is 0.74%) and calibration uncertainties of 2.8% in Bands 1-4 and 5.3% in Bands 5-6. In Fig.   9  , we reproduced this figure using all data available until 2025-Oct-02, 38 000 individual measurements, for 10 out of the 11 primary calibrators (Feige 110 has no model spectrum in the CALSPEC database). In general, we found larger offsets but smaller uncertainties (Fig.   9  ). We provide the median curve and the uncertainties in machine-readable format to allow the reader to apply these offset corrections. 
+ 
+ 
+ In terms of saturation, the SPHEREx Explanatory Supplement provides limits based on a pre-launch performance model. These saturation limits are 11.5 mag in Bands 1-2 (    0.75  −   1.11  ​  μ    0.75-1.11\,\mu   m and     1.11  −   1.64  ​  μ    1.11-1.64\,\mu   m), 11.3 mag in Band 3 (    1.64  −   2.42  ​  μ    1.64-2.42\,\mu   m), 11.71 mag in Band 4 (    2.42  −   3.82  ​  μ    2.42-3.82\,\mu   m), 10.19 mag in Band 5 (    3.82  −   4.42  ​  μ    3.82-4.42\,\mu   m), and 9.75 mag in Band 6 (    4.42  −   5.00  ​  μ    4.42-5.00\,\mu   m). To check these numbers with actual data, we calculated the difference between the measured and model magnitudes for each star. After a visual inspection of these differences, we discarded 23 stars because they appeared to be outliers. For the remaining 83 stars, we plotted the model magnitudes as a function of the measured - model difference separately for each Band. This is shown in Fig.   10  , again, using SPHEREx data available until 2025-Oct-02. In this figure, we also marked with blue horizontal dashed lines the saturation limits based on a pre-launch performance model. 
+ 
+ 
+ Figure   10   shows that below the saturation limit, but for not too faint stars, offsets and uncertainties are small as expected. At the faint limit, the uncertainties (i.e., the scatter or spread of data points) increase, and in Bands 3-6, there also seems to be an offset towards negative magnitudes, that is, the brightness of the faintest stars is overestimated. At the bright limit, offsets and scatter remain small for about 1 mag above the official pre-launch saturation limits. Above this, the uncertainty increases and there is again an offset towards negative magnitudes in all bands: the brightness of saturated stars are also in general overestimated. 
+ 
+  
+   Figure 9 :   Ratios of measured and modeled fluxes as a function of wavelength for 10 primary calibrator stars, based on Fig. 19 of the SPHEREx Explanatory Supplement. NMAD denotes the Normalized Median Absolute Deviation, a robust, outlyer-resistant statistical measure of the dispersion of data points. The median curve and the uncertainties are available as data behind the figure.  
+ 
+  
+   Figure 10 :   Model magnitudes as a function of magnitude difference between the SPHEREx measurements and models for 83 of the studied 106 CALSPEC stars. Blue horizontal dashed lines mark the saturation limits based on a pre-launch performance model as given in the SPHEREx Explanatory Supplement. The thick orange line is the median curve, while the shaded orange region around it shows    ±  \pm    1.4826    ×  \times    MAD (median absolute deviation), as a robust estimate of the how spread out the data are around its median.  
+ 
+  
+  
+ 
+ 
+  Appendix D  Accretion disk model fits to the SEDs of V346 Nor 
+
+ 
+ Figure   11   shows examples of our accretion disk model fits to IRTF/SpeX spectra. The significant deficit around     3  ​  μ   3\,\mu   m is due to water ice absorption. 
+ 
+ 
+ 
+         
+   Figure 11 :   Examples of accretion disk model fits to IRTF/SpeX spectra of V346 Nor. Top: spectrum from 2025-Apr-15, bottom: spectrum from 2026-Jul-04. The blue curves are the observed spectra, yellow dashed curves are the accretion disk model, the green dotted curves are blackbody fits that account for the excess above the accretion disk. Solid red curves are the sum of the accretion disk and blackbody components. The gray shaded areas mark the fitting regions.  
+ 
+ 
+ 
+ 
+ 
+ 
+   
+    Experimental support, please
+     view the build logs 
+    for errors. Generated by
+     
+       
+        L
+         A 
+        T
+         E 
+       
+       xml 
+       
+     .
+   
+   
+     Instructions for reporting errors 
+     We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+      support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+      methods listed below: 
+     
+       Click the "Report Issue"  ( 
+             
+           )  button, located in the page header. 
+     
+      Tip:  You can select the relevant text first, to include it in your report. 
+     Our team has already identified  the following issues . We appreciate your time reviewing and reporting rendering errors we
+      may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+      should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+      all. 
+     Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a  list of packages that need conversion , and welcome  developer contributions . 
+   
+  
+   
+     
+       
+        We gratefully acknowledge support from our   major funders  ,
+          member institutions   ,    ,
+        and all contributors.
+       
+       
+         About   &middot; 
+         Help   &middot; 
+         Contact   &middot; 
+         Subscribe   &middot; 
+         Copyright   &middot; 
+         Privacy   &middot; 
+         Accessibility   &middot; 
+         Operational Status  (opens in new tab)  
+       
+     
+   
+  
+   
+      
+       
+     
+   
+  
+ 

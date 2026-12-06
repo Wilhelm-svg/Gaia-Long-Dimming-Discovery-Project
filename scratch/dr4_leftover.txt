@@ -1,0 +1,401 @@
+### 2612.06191 (348420 chars, 21 hits)
+- The images should be used with care as, for example, the calibrated ELSF/PSF models are not available (they will be made available with Gaia DR5) and fully exploiting the images will require an understanding of the data at the level that DPAC has painstakingly built up over many years.
+- A caveat is that neighbouring point sources moving relative to the central source and PSF modelling deficiencies can also create diffuse structures in the residual image.
+- Like the ASA table, ASP contains a large fraction of sources that are considered spurious (as flagged in ASA) and the same caveats about the use of these sources apply.
+- An important caveat on the passbands is the following.
+- Publishing mean spectra as coefficients and their covariance matrix allows users to apply the most suitable external calibration model, including alternative models that might be derived with different choices by the scientific community.
+- Users of the RVS time series data are strongly encouraged to consult these papers and the Gaia DR4 online documentation.
+- The above papers should be consulted for detailed guidance on the use of the astrophysical parameter contents of Gaia DR4, including caveats and how to filter on data quality.
+- 10.1 Alerts Over the course of the mission science alerts were issued for sources showing a sudden change in brightness to allow for quick community follow-up.
+- The results of the validation are described in Fabricius (2026) and users of Gaia DR4 are strongly encouraged to read this paper, as well as the papers describing the validation done at the DPAC pipeline level.
+- Undoubtedly these will be uncovered as the community uses the data, and everyone is encouraged to bring as yet undocumented issues to the attention of the Gaia Collaboration through the Gaia help desk 19 19 19 https://www.cosmos.esa.int/web/gaia/gaia-helpdesk .
+- These papers serve to demonstrate the quality of the data release, as well as illustrate some of its limitations, and to provide the community with further guidance on how to work with Gaia DR4.
+- The community is encouraged to follow-up on this catalogue with other observations and to further examine the rich set of Gaia time series data in which further discoveries may await.
+- The DPAC has already embarked on the final processing cycle in which data from the full year extended mission will be treated and turned into Gaia DR5.
+- Further discussion on the possibilities of Gaia DR5 can be found in Brown (2026) .
+- Beyond improving on the current release, Gaia DR5 will thus open up many new and exciting science cases.
+- The gains in precision to be expected for Gaia DR5 imply that hitherto unimportant systematic errors may become important or subtle new systematics may be uncovered.
+- Because Gaia DR5 will be the final release from the mission, extra care will be taken to keep the systematics under control, requiring research and further pipeline development.
+- Processing for Gaia DR5 will thus be as challenging as for previous releases and the publication of that release is therefore expected not before the end of 2030.
+- Gaia DR5 will also be the main legacy of Gaia and the Gaia Collaboration has the ambition to release all the raw and intermediate data, tools, source code, and documentation necessary to make a future reprocessing of Gaia data possible.
+- This is of great scientific interest ( BeyondPlanck Collaboration et al., 2023 , see for example the results from the BeyondPlanck effort,) , but also serves to maintain community expertise in Hipparcos / Gaia -like all-sky and absolute astrometric survey missions.
+- For the immediate future we look forward to the ground-braking discoveries that the scientific community will make on the basis of the first principal release of the Gaia mission, Gaia DR4.
+### 2612.03779 (71862 chars, 5 hits)
+- The Gaia DR4 processing used the vanilla SEAPipe processing pipeline, while it is expected that the image subtraction version will be used for the DR5 processing.
+- The status Not attempted in Table 3 refers to sources where the input astrometry for that source contained non-finite errors and therefore was deemed unusable regardless of how many usable FoV transits were available for those sources.
+- SEAPipe Status Count % of total EmptyReconstructedImage 5,254 0.0002 ExtPrimaryMultipleSources 712,224 0.0255 ExtPrimarySource 6,624,111 0.2372 MaxGapLimitExceededImage 1,162,530 0.0416 MaxGapLimitExceededTransits 89,134,440 3.1913 MultiplePointSources 110,139,646 3.9434 NoPrimaryFoundMultiple 3,469 0.0001 NoPrimaryFoundSingle 1,774,791 0.0635 NoSourcesFound 231,126,561 8.2752 NotEnoughUsableTransits 1,083,059,107 38.7775 SinglePointSource 1,257,552,092 45.0250 Not attempted 11,715,343 0.4195 Total 2,793,009,568 100.0000 Table 3: The number and percentage of sources by SEAPipe status.
+- The sources which were not attempted, had non-finite errors on position (NaN or INF).
+- Users are thus encouraged to determine their own astrometric uncertainty estimates for SEAPipe secondaries.
+### 2612.03488 (112493 chars, 2 hits)
+- In this case, we prefer the CF pipeline to keep either the two resolved sources or the blended one, depending on which case is more frequent; however, we did not keep all three sources.
+- The Crowded Field data processing has made use of: astropy, a community-developed core Python package for Astronomy ( Astropy Collaboration et al., 2018 ; Astropy Collaboration et al., 2013 ) ; astroquery ( Ginsburg et al., 2019 ) ; matplotlib, a Python library for publication quality graphics ( Hunter, 2007 ) ; numpy ( Harris et al., 2020 ) ; pandas ( McKinney, 2011 ) ; TOPCAT , an interactive graphical viewer and editor for tabular data ( Taylor, 2005 ) ; scipy ( Virtanen et al., 2020 ) .
+### 2612.03891 (114491 chars, 3 hits)
+- These tracks used elements already published in WDS; we did not fit orbits to the residual images.
+- Such an analysis, and a catalogue of the candidates themselves, lie beyond the scope of this paper given the 5.5 yr baseline currently available, but merit consideration for DR5, when the baseline covered by this product will have roughly doubled.
+- Finally, it would be remiss of us not to point out the potential of this analysis on the eventual DR5 data.
+### 2612.05842 (101338 chars, 3 hits)
+- In this way, the processing time is reduced, as only qualified sources are processed by the downstream modules, and valuable statistics are also made available to the scientific community.
+- The remaining 34 million sources, which do not have a phot_variable_best_class assigned, could be spurious variable sources and should be treated with caution.
+- The vari_gvd_classifier_feature table is also expected to be useful for new, standalone classification efforts by the community, based on the p -values it provides.
+### 2612.02866 (149435 chars, 4 hits)
+- This will be improved for DR5 using more advanced processing methods currently under development ( Lobel, 2026 ) .
+- Bottom right: Zoom of the bottom left for -values below 0.05.
+- In particular, very large values of rv_amplitude_robust for mag should be treated with caution because the removal of RV outlier transits can be incomplete for the lowest-quality CCFs.
+- Future works should extend the outlier transit detection scheme toward the faintest sources, improve the treatment of M-type stars through better templates and transit RV measurements, and exploit the longer Gaia time baseline expected in DR5.
+### 2612.04042 (120051 chars, 5 hits)
+- Users are strongly encouraged to explore this rich dataset in their own way.
+- We thus managed to considerably reduce the offset up to about 15 000 K, but we did not improve it beyond this temperature, as shown in Fig.
+- 7 Use cases All epoch spectra that were processed are available in the Gaia DR4 archive, as they will be useful to the community.
+- In processing this large amount of data, we did not have the possibility to go into substantial detail in this flagging.
+- We urge the astronomical community to explore this rich dataset, always keeping a critical eye on the quality of the data, but also on the flagging choices that we made.
+### 2612.06096 (107556 chars, 1 hits)
+- Despite this, it already provides a representative preview of the final Gaia catalogue ( Gaia DR5), while offering considerable potential for new scientific discoveries.
+### 2612.03624 (123377 chars, 2 hits)
+- We publish the latent coordinates and their projection so that the community can select, compare and explore Gaia variables on this basis.
+- 4.4 ), and 3) enabling the community to explore the latent space for astrophysical discovery, including the identification of sources that fit no supervised class.
+### 2612.04247 (206233 chars, 2 hits)
+- (2023) , together with the Gaia-ESO Public Spectroscopic Survey ( Gilmore et al., 2022 ; Randich et al., 2022 ) , shows encouraging results for several parameters.
+- The substantially larger systematic offset and dispersion among candidate accretors indicate that their metallicity estimates are particularly sensitive to the assumptions adopted in the spectral models and should be treated with caution.
+### 2612.02792 (177100 chars, 4 hits)
+- Particular emphasis is given to the caveats and limitations for the statistical use of the data in scientific exploitation.
+- Users are therefore encouraged to consider other ways to estimate the bias.
+- Further investigations will be needed to fully understand the underlying issue, but the photometric and spectroscopic pipelines are different, so the passbands for the spectra are slightly different from the published ones, which are determined for the photometry.
+- Readers interested in any particular data product or scientific application are therefore encouraged to consult the corresponding publications ( Tanga and et al., 2026 ; Spoto and et al., 2026 ; Galluccio and et al., 2026b ; Cellino and et al., 2026 ) , which constitute the primary references for the Gaia DR4 Solar System release.
+### 2612.03612 (58816 chars, 0 hits)
+### 2612.05683 (138964 chars, 2 hits)
+- Since Data Release 2 (DR2), the astronomical community has used Gaia data extensively to identify and confirm new gravitationally lensed quasars ( Krone-Martins et al., 2018 ; Ducourant et al., 2018 ; Agnello et al., 2018 ; Lemon et al., 2018 ; Delchambre et al., 2019 ; Krone-Martins et al., 2019 ; Lemon et al., 2019 ; Stern et al., 2021 ; Desira et al., 2022 ; Lemon et al., 2023 , e.g.) .
+- Although Gaia was not specifically designed for time-domain studies of strongly lensed systems, its long observational baseline (five years in DR4 and ten years for the future DR5), high-precision photometry, and repeated all-sky scanning make it a unique facility for measuring gravitational lens time delays.
+### 2612.04623 (106335 chars, 14 hits)
+- 3 , and foresee the Gaia DR5 potential improvements, Sect.
+- Periods shorter than 10 days were not explored, which in hindsight may seem a shame, but it was to avoid a huge number of spurious solutions.
+- Users should treat these as ‘bonus’ solutions and remain aware of their higher susceptibility to noise and low reliability, but part of them may be the reservoir of Gaia DR5 orbits.
+- The spurious_signals table can now be used by the community to remove a large fraction of such spurious solutions.
+- 3.4.1 Parallax zero-point Although one can expect that the systematic errors will be much smaller than the random errors for the Gaia DR5 final release, they are still significantly present in Gaia DR4 parallax, position and proper motion due to suboptimal estimations of the instrument calibrations and satellite attitude ( Lindegren et al.
+- 4.2 DR3-DR4 evolution and predictions for DR5 The gain in number of orbital solutions between Gaia DR3 to Gaia DR4 can be surprising.
+- Understanding the reason is also needed to avoid an incorrect prediction for Gaia DR5.
+- Assuming the same filtering and significance threshold would be adopted and noting months, months, yr the observation windows for DR3, DR4 and DR5 respectively, it is useful to study the two regimes, where orbits are well covered and where the period distribution drops steeply, i.e.
+- Between Gaia DR4 and Gaia DR5, in the d regime, the limiting distance would increase by (e.g.
+- from to kpc, a factor in star counts), which would give million orbits with d in Gaia DR5 compared to million in Gaia DR4.
+- For Gaia DR5, the period distribution would consequently shift by a factor towards longer periods, up to d.
+- Since the period shift maps the d orbits of DR4 (1.8 million) into the d regime of DR5, multiplying by yields million orbits with d in DR5.
+- This would give a total of million astrometric orbits for Gaia DR5 over the whole period range, Gaia DR4, not counting the foreseen improvements.
+- This large catalogue provides the astrophysics community with an essential material for numerous fields of study.
+### 2612.05719 (138135 chars, 5 hits)
+- The acceleration-bearing subset enables dynamical masses, orbit reconstruction, tests of the mass–luminosity relation, and wide binaries as probes of the Galactic gravitational potential — applications that the planned refinements for Gaia DR5 will extend to fully consistent hierarchical systems.
+- We stress that the chromaticity of the astrometric parameters is not modelled in the present processing: the published parameters are chromaticity-averaged quantities, and the correction of the chromaticity (as applied to the single-star solutions) is left for the next processing cycle.
+- In total, potential triple systems amount to when adding DA and DJ solutions (with the caveat that a small fraction among these might in fact be misclassified AC or JK solutions) for a total of binary systems, representing a fraction of 4.1%.
+- A second family of caveats is attached to the classification procedure itself.
+- Beyond these caveats, the catalogue opens well-defined scientific opportunities.
+### 2612.02808 (152627 chars, 4 hits)
+- The Gaia ESA archive (GEA) at the ESAC Science Data Centre (ESDC) acts as the main one-stop shop for the scientific community to access all public data of the European Space Agency (ESA) Gaia astrometry mission.
+- This archive has been designed to (i) allow easy, flexible, reliable, reproducible, and open access to as well as exploitation and visualisation of Gaia data products by the scientific community at large, (ii) support the build-up and validation of each data release by DPAC before its public release, and (iii) enable the distribution of the Gaia products to partner and affiliate data centres as well as the legacy preservation of all data of all data releases.
+- Some of these affiliate data centres host a local copy for internal use only, whereas others make their copy available to the(ir local) community.
+- Together, these capabilities provide the astronomical community with efficient and guaranteed access to all public Gaia data releases.
+### 2612.02893 (178141 chars, 3 hits)
+- We will focus in this section on a few aspects of the results, as a complete exploration is beyond the scope of this work.
+- Further investigation is required, ideally via retraining these classifiers with different, smaller feature sets that avoid leaking sky location, and more conservative negative class selection with reduced contamination.
+- Fontaine The Montreal White Dwarf Database: A Tool for the Community .
+### 2612.04802 (165702 chars, 8 hits)
+- It provides a wealth of data products to the community that supports research across a vast range of astrophysical fields, from Solar System studies and exoplanet research, to stellar astrophysics and stellar population characterisation, Milky Way studies, and extragalactic astrophysics.
+- The Gaia collaboration has always recognised the importance of source characterisation and is committed to providing this information to the community.
+- Object characterisation is a fundamental product made available to the scientific community.
+- If one would like to use the APs as is given in the archive either on a particular source or in a statistical sense, then we encourage the users to have a minimal understanding of how the parameters were derived and any caveats they should be aware of (see Sect.
+- Users are also encouraged to look at the quality of the input data to the module producing the parameter.
+- • Unexpected high values of for some nearby stars have been found in the GSP-Phot results in ap_xp , and the stellar parameters should be treated with caution (distances do not seem to be much affected).
+- 5.5 Auxiliary datasets In addition to the tools described above, a number of auxiliary datasets are also available to the community.
+- 21 21 21 https://datalabs.esa.int/ Over the next few months, they will also evolve to include more examples, in particular if there is feedback from the community.
+### 2612.05093 (258340 chars, 9 hits)
+- The appendices detail the pipeline architecture (Appendix A ), the assignment of atmospheric parameters and templates (Appendix B ), the CCD-level processing flags (Appendix C ), the filters developed to identify spurious radial velocities (Appendices D and E ), the validation of the multi-transit uncertainties (Appendix F ), and a summary of the caveats and known issues of the published products (Appendix G ).
+- This module currently identifies about 87% of the contaminated transits of the bright stars ( –13), at the cost of excluding about six valid transits for each contaminated one; its behaviour for the faint stars, which constitute the bulk of the Gaia DR4 sources, will be comprehensively evaluated and validated in the preparation for Gaia DR5.
+- Two caveats apply near the thresholds: (i) is computed in double precision in the pipeline but stored as a float in the archive, so that sources lying exactly at a threshold can appear on the other side of it in the archive because of rounding; (ii) for the sources with external_apparent_grvs_origin = 3 (Sect.
+- The empirical calibration described below is what brings the published uncertainties to the right scale; applying the small-sample corrections appropriate to the number of CCDs, together with a floor given by the propagated CCD errors, is foreseen for Gaia DR5.
+- Two caveats concern the MAD: unlike vbroad_mad and rv_mad , grvs_mag_mad is not normalised, i.e.
+- Table 15 summarises the caveats and known issues of each product.
+- The mission has since been extended, and Gaia DR5 will be based on the complete dataset of about 10.5 years (126 months) of observations.
+- For Gaia DR5 we plan to publish all the CCD spectra observed by the RVS (including those currently removed, the virtual objects, and the transits excluded upstream of the pipeline) in a new data model providing, for each CCD spectrum, the flux corrected only for the bias and its non-uniformity (step 1 of Sect.
+- extending the UMAP-based cleaning to the faint sample), the faint limit of the valid products and the number of valid measurements are expected to increase significantly in Gaia DR5.
+### 2612.06128 (109439 chars, 5 hits)
+- The value was adopted for Gaia DR3 and retained for Gaia DR4; it balances the number of samples recovered against the amount of amplified cross-talk noise admitted with them, and is kept under review for future releases (see Sect.
+- 2.5 Applicability to future releases The deblending algorithm described above is a property of the spectroscopic pipeline, not of any one data release, and it is applied unchanged in Gaia DR4.
+- The value adopted for the reciprocal condition number, , was used for both Gaia DR3 and Gaia DR4, but it encodes a trade-off that may be set differently in future releases: a lower threshold admits more marginally conditioned samples and therefore recovers additional spectra, at the cost of a larger contribution of amplified cross-talk noise to the recovered fluxes.
+- Lowering it is under investigation for Gaia DR5, but the resulting gain in recovered spectra and, crucially, the effect on the accuracy and precision of the derived radial velocities have not yet been quantified; the threshold should not be regarded as fixed, and any reprocessing should re-establish it against the science requirements of the release in question.
+- Since the gain in combined precision scales with this fraction, the size of the improvement should be comparable in future releases unless the filtering parameters of Sect.
+### 2612.03817 (129630 chars, 7 hits)
+- To support these analyses, the complete Gaia DR4 instrument model and the necessary calibration tools are released to the community through the GaiaXPy software package.
+- These ensembles are available to the community through the GaiaXPy software package.
+- Physical modelling of these short-wavelength FoV disparities is slated for the Gaia DR5 processing pipeline.
+- Because these bases provide an accurate representation of the optical spectrum, researchers are encouraged to use this additional dataset for direct SED analysis.
+- 8 GaiaXPy GaiaXPy ( Ruz-Mieres et al., 2026 ) is the Python package developed by the Gaia Data Processing and Analysis Consortium (DPAC) to provide the community with direct access to the mathematical models and calibrations discussed in this paper.
+- Gaia DR4 marks the first time that the full internal Gaia instrument model is released to the community; GaiaXPy includes a forward-modelling simulator that generates synthetic Gaia XP continuous spectra (and associated covariance matrices) directly from user-provided spectral energy distributions.
+- These collective enhancements ensure that the Gaia DR4 BP/RP spectra provide a more accurate representation of the optical sky, ready to be used by the community for cutting-edge astronomical research.
+### 2612.05304 (131739 chars, 5 hits)
+- The amount of data to be combined in the final XP mean spectra has nearly doubled: DR3 was based on the observations collected in the first 34 months of the mission operations, while DR4 extends to the first 66 months of operations, the entire extent of the nominal mission ( Gaia Collaboration, et al., 2026 , note however that additional years of measures acquired during the extension of the Gaia mission are being currently reduced and the entire dataset will be released in the final Gaia -DR5) .
+- 5 we summarise the content of the paper, we provide some suggestions and examples of possible XPSP applications, and we briefly consider the future perspectives of Gaia XPSP in view of Gaia -DR5, when the amount of accumulated data will nearly double with respect to DR4, and the calibration will be further improved.
+- We did not investigate further the effect of the set of inverse bases on the XPSP in the problematic UV passbands.
+- Users are encouraged to double-check their selection querying the final Gaia -DR4 tables from the archive.
+- While we are writing this Gaia DR4 paper, the operations in view of DR5 have already started and are ongoing.
+### 2612.05482 (101914 chars, 10 hits)
+- A detailed analysis of these objects is postponed to Gaia DR5.
+- In this respect, we note that the final Gaia data release ( Gaia DR5), expected around 2030, will include about twice the number of recorded observations per object compared to Gaia DR4.
+- The situation seems to be quite encouraging also in terms of the determination of the ecliptic coordinates of the spin axis.
+- These results are very encouraging, because the Gaia inversion solutions adopt a very simplistic shape model, whereas DAMIT shape models are based on a much more flexible approach, being not chosen a priori , but derived from the available data.
+- Moreover, looking into the future, we can reasonably expect further improvements, due to the fact that the number of photometric measurements per object will be much higher in Gaia DR5.
+- In particular, bit 3 puts a caveat about an inversion solution characterized by relatively high residuals, bit 4 stresses the presence of very rapid or very slow rotation, while bits 5 and 6 provide generic information about the resulting triaxial ellipsoid fit of the shape.
+- In other cases, we did not have an acceptable inversion solution, but we cannot demonstrate that this was a consequence of suspicious recorded transits.
+- Looking towards Gaia DR5, a complete elimination of this problem has a high priority, and work is already in progress to achieve this goal.
+- The linear phase angle dependencies are subtle and their detailed analyses are also left for a future study.
+- We are approaching the epoch in which the whole results obtained by Gaia during its operational life, including mission extensions, will be fully made public in Gaia DR5.
+### 2612.04628 (222268 chars, 8 hits)
+- In particular, the analysis of asteroid orbits, the astrometry of natural satellites and comets, are indicative of the potential of Gaia DR4, inviting deeper investigations beyond the scope of the paper.
+- 3 Quality of asteroid orbits 3.1 Scope of the analysis For Solar System the astrometric solution at each CCD crossing, could have been the Gaia end-product of the processing of the raw data collected during the mission (photometric data are not considered here) and delivered to the astronomical community as time series of astrometric positions in the releases, without additional processing.
+- This solution illustrated in this section is strictly based on the Gaia positions, and it is left to the community to produce other solutions, possibly incorporating old or new observations, and additional parameters if needed.
+- With Gaia DR5(double time coverage with respect to Gaia DR4) the Trojans orbits (leftmost group in the plots) should be nearly as good as the Main Belt Asteroids in Gaia DR4.
+- Very likely, with Gaia DR5, in a few years, the Gaia weight will be even stronger.
+- This aspect deserves further investigations.
+- However, given the small number of high-weight Gaia observations and the sensitivity of the fitted parameters to the adopted astrometric error model, further investigation is needed to establish the robustness of the inferred non-gravitational accelerations.
+- These investigations are beyond the scope of the present validation, but represent promising applications of Gaia DR4 astrometry.
+### 2612.04578 (217148 chars, 1 hits)
+- The class pair (9,25) does not correspond to any taxonomic class defined by Bus and Binzel (2002) and therefore requires further investigation.
+### 2612.03491 (97250 chars, 6 hits)
+- Gaia DR4 offers the community a new time-series processing of YSOs to characterise the classified YSOs candidates and identify typical variability timescales and amplitudes, along with thir subclasses.
+- The / analysis is focussed on the band for DR4, with an extension to other bands planned for DR5.
+- We kept the entries nevertheless to ensure that we retained the variable YSO candidates as they could have interesting results with the colour-magnitude method; however, we did not ‘nullify’ the fields due to the lack of available time before providing our final results further to DPAC.
+- 5.1.4 A diagnostic for catalogue users We suggest a threshold of , below which the index and the associated morphological class should be treated with caution.
+- We hope that the provided information will be useful to the community at large, together with the full sample of classified YSOs for cross-matches with, for instance, previously identified YSO candidates using astrometric and kinematic studies (pre-DR4 but also new ones) or to study variability as a function of age.
+- For DR5, for which the time span covered by the time series will double, we aim to refine the pipeline by introducing a similar approach for the spectro-photometric data in and , and to use the epoch XP spectra (and potentially for the brightest sources), particularly around the H line (Ca triplet for ), a tracer of accretion in young stars.
+### 2612.03528 (79917 chars, 14 hits)
+- The spectra are shown on the internal pseudo-wavelength scale, with wavelength increasing from right to left for BP and from left to right for RP.
+- We did not restrict the training set to shell-burning symbiotic stars that exhibit the strong optical emission lines that are also readily detectable in Gaia XP spectra (Fig.
+- For this reason, we did not base the selection of SYST best class solely on the classifier output, but additionally validated it manually.
+- For these reasons, we did not apply cuts based on the colour–absolute-magnitude diagram during the validation process.
+- Although we did not use the OvrCv probabilities as the primary selection criterion, we inspected them for the confirmed symbiotic stars included in the training sample.
+- Although these 83 objects are unlikely to represent genuine symbiotic stars, they may nevertheless be of interest to the community.
+- Their selection by the classifier indicates that they share some of the variability or photometric characteristics of symbiotic stars, potentially pointing to unusual properties worthy of further investigation.
+- The confirmation or rejection of these candidates requires dedicated follow-up observations, most importantly optical spectroscopy, and is therefore beyond the scope of this paper, which focuses exclusively on the processing and validation of the Gaia DR4 variability classification at the data release.
+- The scientific exploitation of the published candidate sample, including spectroscopic follow-up and the establishment of their true nature, is left to the community.
+- Further investigation of these sources may therefore reveal a higher level of contamination in the SYST class.
+- Another example is V840 Cen, a symbiotic star known to undergo outbursts ( Liller, 1986 ) , whose recent photometric behaviour has not yet been investigated in detail.
+- Whether the optical fadings and the X-ray obscuration events are related remains an open question.
+- Even if only a fraction of these candidates is ultimately confirmed by the community, they will substantially increase the currently known population of symbiotic stars.
+- The examples presented in this paper demonstrate that the DR4 light curves reveal previously unexplored long-term variability, outbursts, eclipses, and Mira pulsations in both known symbiotic stars and newly identified candidates.
+### 2612.03385 (128487 chars, 5 hits)
+- 2021 ) and the list of community TESS objects of interest (CTOIs) available through ExoFOP, 1 1 1 https://exofop.ipac.caltech.edu/tess/ the DIAmante ( Montalto et al.
+- We encourage the community to independently examine these sources and the evidence for their rejection.
+- A detailed discussion of individual sources and the exact TESS search procedure is beyond the scope of this paper, but we encourage the community to consult the available TESS photometry when planning follow-up observations.
+- 6.4 Prospects for Gaia DR5 and community science The public DR4 data offer several ways to extend this search.
+- These approaches could support community searches in DR4 and future transit processing for Gaia DR5.
+### 2612.02744 (170133 chars, 3 hits)
+- A detailed statistical characterisation and astrophysical interpretation of the stellar populations contributing to these features, based on a sample of approximately 50 000 sources, are beyond the scope of the present work and will be presented in a dedicated future study.
+- We did not attempt a quantitative comparison of the flare amplitudes measured by Gaia and by TESS or K2.
+- Whether this feature reflects residual observational biases or an intrinsic property of the underlying stellar population remains an open question.
+### 2612.02681 (109427 chars, 1 hits)
+- This may indicate some degree of contamination by stars but also that we are selecting AGNs in regions of the sky where the presence of AGNs has largely been unexplored.
+### 2612.02659 (195649 chars, 2 hits)
+- Image D has a small number of data points, so we did not consider it.
+- However, the light curve of image C shows a peak at the beginning of 2017 that has no counterpart in image B and may be due to short-term microlensing that we did not correct for.
+### 2612.06074 (131507 chars, 3 hits)
+- We note that interstellar extinction makes a source appear fainter, which lowers the signal-to-noise ratio of its RP spectra and can leave it unclassified, but it does not appear to move sources between the C-rich and O-rich classes (Sect.
+- Such confirmation should come from specific science case studies on the full DR4 sample of LPV candidates, a task left to the scientific community at large.
+- The next Gaia data release, DR5 (not before end of 2030), will again roughly double the time baseline and the number of epochs, improving the detection of small-amplitude variables and the characterisation of the longest periods.
+### 2612.03525 (192420 chars, 7 hits)
+- 9 provides a summary of our results and outlines directions for future work in light of upcoming Gaia data releases.
+- In contrast, binarity in RR Lyrae stars remain largely unexplored, lacking a similarly robust reference sample.
+- This is due to the current pipeline lacking a dedicated p2_o field for RRL stars, a structural limitation that will be addressed in Data Release 5 (DR5).
+- This highlights the need for a revision and better fine-tuning of the phi_rise limits in the -band to adopt for Gaia DR5.
+- 7.2 RR Lyrae stars with large or null errors for the main parameters A number of issues were identified in the DR4 vari_rrlyrae table, most of which can be traced back to mapping errors in the export code for parameters produced by the SOS Cep&RRL pipeline, and in a few cases likely to bugs within the pipeline itself that will require code updates for DR5.
+- Therefore, these 7297 sources should be treated with caution, as they may contain misclassifications and contamination from other variability types.
+- Looking ahead to Gaia DR5, the longer observational baseline and the full deployment of new modules —such as the RRL binarity analysis— will further expand the scientific reach and return of the Gaia RRL sample.
+### 2612.03559 (212320 chars, 1 hits)
+- These additional modes are typically designated as "X" (1OX) features, as their underlying physical origin remains to be confirmed.
+### 2612.03531 (315315 chars, 10 hits)
+- Despite the necessary approximations and caveats—some inherent to the intrinsic limitations of the PW(Z) framework itself or linked to the specific formulations adopted in this work (see Sect.
+- We did not apply sigma clipping.
+- In addition, the photometric distance uncertainties, , were inflated by to take into account the excess of variance in the reduced chi-square of the calibration fit, the origin of which deserves further investigation.
+- However, the dispersion of the normalised differences of the DCEPs, , shows a residual excess of variance that requires further investigation.
+- As before, if confirmed, this trend requires further investigation.
+- Following the examples illustrated above, it is easy to derive transformations optimally suited for other types of variable or constant stars, connecting the preferred set of sources and target magnitudes, once these can be obtained from XPSP, subject to the caveats and following the indications provided in Bellazzini and others (2026) and Montegriffo and others (2026) .
+- Whether this behaviour has an astrophysical origin or results from selection effects remains to be clarified.
+- In addition, the dispersion of the normalized differences of the DCEPs, , evidences a residual excess of variance, which will require further investigation.
+- We provide a set of legacy products for the community (Sect.
+- By combining the impending Gaia DR4 and DR5 releases with deep time-domain surveys like the just started LSST@VRO, massive spectroscopic campaigns with 4MOST and WEAVE, and the unparallel infrared precision of JWST, will make it possible to unravel the complex structure, formation and evolution of our home Galaxy.
+### 2612.03994 (136004 chars, 12 hits)
+- Future Gaia DR5 developments will further automate and expand the census of PMS variables.
+- 8 , we summarize our main findings and discuss future developments for Gaia DR5.
+- To provide the scientific community with the most complete and robust dataset, this paper unifies both subsets into a single master catalog of 563 candidates, which serves as the foundation for all subsequent physical validations.
+- While precise asteroseismic modeling will inevitably require dedicated high-cadence follow-up photometry, users are highly encouraged to prioritize targets with flags 1 and 2, whose physical candidacy as pulsators is robustly confirmed by our visual inspection.
+- Photometric light curves were queried within a search radius of 21 arcsec, utilizing both the official mission pipeline (SPOC) and community-contributed products (QLP, TASOC, CDIPS, and GSFC-ELEANOR-LITE) to maximize the sample coverage.
+- We emphasize that we did not perform any custom detrending, product-specific optimization, or manual quality control to account for the irregular photometric variability typically induced by thick circumstellar disks in PMS stars.
+- Conversely, community pipelines relying on Full Frame Images (FFIs), such as QLP, exhibited a significantly lower match rate (11.5%).
+- To facilitate future follow-up observations and community use, we release the complete, unified catalog of our analyzed PMS oscillators electronically at the CDS.
+- Ultimately, the publication of this comprehensively validated catalog provides the asteroseismic community with a high-quality, homogeneous sample of intermediate-mass pulsaating young stars.
+- Looking ahead to Gaia Data Release 5 (DR5), we plan to significantly expand the capabilities and robustness of the PMSoscillator pipeline.
+- In the DR5 pipeline, this purely spectroscopic plane will serve as a primary indicator of youth, replacing a large portion of the a posteriori selection currently relying on ALLWISE infrared excesses and making the pipeline significantly more autonomous against environmental blending.
+- Given that DR5 will cover a temporal baseline roughly twice as long as DR4, we anticipate an unprecedented frequency resolution for asteroseismic modeling, paving the way for a substantial increase in the volume and quality of the analyzed pulsating young stellar population.
+### 2612.04044 (92972 chars, 5 hits)
+- We did not consider the fourfold parallax degeneracy, as it is not relevant for most events in our sample given the sparse sampling of the Gaia light curves ( Smith et al.
+- We did not undertake a systematic search for binary lenses or sources, or fit binary models.
+- Extreme fitted parameters can flag events requiring further investigation, but are not unique indicators of binarity.
+- Conversely, some lenses classified as stellar may be white dwarfs, but distinguishing them from stars is beyond the scope of this work.
+- Several further applications of this catalogue are beyond the scope of the present work.
+### 2612.04279 (161485 chars, 8 hits)
+- We therefore encourage an independent reanalysis of the orbital solutions, together with follow-up ground-based observations to establish the nature of the unseen companions.
+- We did not consider other types of NSS solutions, such as astrometric accelerations, spectroscopic trends, multiple orbits, or resolved pairs, which require an additional detailed analysis.
+- We did not pursue any further analysis of these sources for which the nature can be assessed with RV follow-up.
+- We encourage further follow-up to understand the system better.
+- A detailed analysis of this fascinating binary is beyond the scope of this paper.
+- We have to wait for Gaia DR5 ( Brown 2026 , e.g.) , which will further increase the BH binary sample, to further study the mass distribution of BH in binaries with optical companions.
+- These factors are expected to become better known with Gaia DR5.
+- Based on observations made with the Mercator Telescope, operated on the island of La Palma by the Flemish Community, at the Spanish Observatorio del Roque de los Muchachos of the Instituto de Astrofisica de Canarias.
+### 2612.04293 (149300 chars, 3 hits)
+- The median relative uncertainty of the adopted Bayesian distances is 0.35, indicating that individual distance estimates, particularly for faint sources, should be treated with caution.
+- We did not investigate the origin of these differences, which may include binarity, rapid rotation, or template mismatch.
+- The invalid Gaia RVs are thus consistent with independent measurements for a majority of the stars, but individual absolute values should be treated with caution.
+### 2612.04025 (205517 chars, 8 hits)
+- The weighting factor is included to give the line-of-sight velocity sample for the LMC similar statistical power to the proper motion sample, as we found that the line-of-sight sample was rather poorly fit if we did not do this.
+- Fitting velocity profiles that include kinematic asymmetries is beyond the scope of this PVP.
+- (2021) ; assessing the impact of this effect on the inferred velocity dispersions is beyond the scope of this work.
+- A detailed investigation of the origin of these differences, including residual astrometric systematics and sample-selection effects, is beyond the scope of this performance-verification analysis.
+- Further improvements are expected with the longer astrometric baseline of Gaia DR5.
+- The proper motion field also exhibits a possible signature of rotation; distinguishing between genuine rotation, non-radial tidal stripping, and more complex substructured kinematics is beyond the scope of this work.
+- This calibration is beyond the scope of this work.
+- red stars), which remains to be studied in subsequent studies.
+### 2612.03738 (245841 chars, 9 hits)
+- 10 concludes our paper with final remarks on the use of Gaia DR4 for future work on star clusters.
+- An important caveat concerning very crowded clusters is discussed in Sect.
+- 3.5 Caveats on the obtained memberships An important caveat concerns the LOWESS-based photometric flag.
+- Modelling the gradient is beyond the scope of this paper, but the size and precision of the new DR4 OC sample will allow an in-depth investigation of this important property of the Galactic disc.
+- We did not additionally filter on RUWE to avoid penalising on binary stars: the RUWE thresholds used to flag binarity in Gaia DR2 and DR3 are calibrated to those releases ( Castro-Ginard et al., 2024 ) , and an equivalent for DR4 will depend on its own observation timeline and has not yet been characterised.
+- A deep analysis of the completeness of the Gaia catalogue in the fields surrounding these GCs is beyond the scope of the present paper.
+- The reported caveats and limitations should be kept in mind; for example, the photometric cleaning can misclassify genuine members in the most crowded clusters (Sect.
+- We did not model its shape or break here.
+- The resulting sample of WD hosted by OCs remains modest, and its fuller characterisation is left to future work.
+### 2612.03650 (182603 chars, 2 hits)
+- A better precision on the mass estimates can be obtained through the direct joint fit of the epoch astrometric and spectroscopic data, but we did not attempt it here.
+- The radial-velocity information from our resolved pairs has not been studied in this paper due to the extra step required to take into account the radial-velocity shift induced by the astrometric motion (see Sect.
+### 2612.03619 (238270 chars, 10 hits)
+- We did not correct for this jump in radial velocity compared to HARPS 2003, as it has a negligible impact on our astrometric models.
+- Although we did not fit separately the individual parallaxes of the two stars, they were derived from their three-dimensional orbital motion around their barycentre.
+- The computation of an orbital solution for such configurations remains possible, but it would require a specific methodology and ideally the inclusion of radial velocity time series, which is beyond the scope of the present work.
+- In particular, we did not simultaneously fit the radial velocity time series, which would provide important complementary evidence regarding the origin of the periodicity of the detected wobble.
+- We did not find any such correlation, and we conclude that the flares do not significantly affect the position of the photocentre of Proxima.
+- The extended coverage that will be offered by Gaia DR5 will result in a further improvement of the orbital parameters.
+- Their determination will strongly benefit from the longer time baseline provided by the upcoming Gaia DR5.
+- The durations of the Gaia DR4 and DR5 measurement windows are shown as vertical green lines.
+- Gaia DR5, which will be based on 10.5 years of observations, will further increase these capabilities inherent in Gaia epoch astrometry data.
+- This research has made use of Astropy available at http://www.astropy.org/ , a community-developed core Python package for astronomy ( Astropy Collaboration et al.
+### 2612.03434 (235464 chars, 6 hits)
+- We did not remove sources without magnitudes because WDs are bluer than the main sequence at the same value of and we expect the main sequence to be more affected than the WD sequence by missing values.
+- We did not find simple ways (other than hard cuts in the CAMD) to retain the fraction of SEAPipe sources on the main sequence and remove the contamination at the faint end, and opted for excluding these sources with SEAPipe astrometry.
+- We encourage the catalogue users to explore possibilities to recover main sequence sources with SEAPipe astrometry while avoiding the distortion introduced by the contamination.
+- It shows several features outside the realm of the GBMS catalogue that we do not investigate here.
+- With the introduction of epoch data in Gaia DR4, the astronomical community now has the tools to independently inspect and evaluate complex systems and fields.
+- 2005 ) is required for full evaluation, which is beyond the scope of this paper.
+### 2612.03167 (255575 chars, 8 hits)
+- The first month of the nominal mission, with observations made in the EPSL mode, was not used for the astrometry in DR2, DR3, and DR4 but may possibly be incorporated in the final release, DR5, which will be using data acquired up to the end of observations on 15 January 2025.
+- Further investigation identified three separate conditions, each of which greatly increases the risk of having an unreliable solution: a large , a small , and a duplicated, unblended source in the ecliptic zone.
+- 5.1.4 A caveat on SM epoch astrometry An important caveat concerns the epoch astrometry for SM observations.
+- Users of the data are encouraged to investigate which selections are best adapted to their specific scientific questions, bearing in mind that any filtering that improves the quality of the source parameters could at the same time be a scientific disadvantage for stellar population studies, or exclude some object types entirely.
+- 8 Improvements for Gaia DR5 At the time of writing of this paper, work on the processing of Cycle 5 data has already started.
+- A great effort will be dedicated to reduce the systematic errors as much as possible before the astrometric solution for Gaia DR5 is realised.
+- Gaia DR5 will use the complete set of observations obtained during the scientific operations of Gaia , extending the observational time span to almost 10.5 yr.
+- 34 34 34 https://www.nhr-verein.de/unsere-partner The authors gratefully acknowledge the computing resources and technical support provided by the ESA Space HPC, which facilitated extensive investigations related to the DR4 processing and the development and testing of improvements for DR5.
+### 2612.02820 (115524 chars, 10 hits)
+- With the astrometric time series for all sources published in Gaia DR4, this work lays the foundation for subsequent astrometric orbit exploration by the scientific community that will result in the first comprehensive census and population study of temperate giant exoplanets.
+- 6.1 , a detailed evaluation of the completeness of the exoplanet pipeline is beyond the scope of this paper, but Gaia Collaboration et al.
+- A more detailed physical characterisation of these candidates and the identification of twin-binary stars that also have very small mass functions goes beyond the scope of this paper, but a first discussion of these Gaia DR4 systems can be found in ( Gaia Collaboration et al., 2026b ; Gaia Collaboration et al., 2026c ) .
+- This paper offers guidance to the scientific community for developing alternative pipelines.
+- 6.2 Parameter space not covered by this pipeline Independently of pipeline implementation aspects, the scientific community will be able to search for exoplanets in a parameter space not covered by this pipeline.
+- Neither of these constraints applies to the community.
+- To put this number into perspective, we need to distinguish several related ensembles: (a) the number of astrometric exoplanet candidates identified by the Gaia consortium and published with Gaia DR4; (b) the number of astrometric exoplanet candidates that can be identified in the Gaia DR4 astrometry by the scientific community; and (c) the number of Gaia DR4 astrometric exoplanets that will be confirmed by community analyses and a follow-up of ensembles (a) and (b).
+- The ensemble (b) will be compiled by the community in the years following Gaia DR4 and its size will depend on the usual trade-off between completeness and purity.
+- Ensemble (c) will likely take a decade to be completed, because many of the low-S/N and long-period candidates identified in Gaia DR4 may be refined with Gaia DR5 and the optimisation of signal extraction and confirmation will require time and resources.
+- This research has made use of the SIMBAD database, operated at CDS, Strasbourg, France ( Wenger et al., 2000 ) , of astropy , a community-developed core Python package for Astronomy ( Astropy Collaboration et al., 2013 ) , scipy ( Jones et al., 2001 ) , numpy ( Oliphant, 2007 ) , ipython ( Pérez and Granger, 2007 ) , pandas ( Reback et al., 2022 ) , matplotlib ( Hunter, 2007 ) , and astroquery ( Ginsburg et al., 2019 ) , and of pystrometry , an open source Python package for astrometry time-series analysis ( Sahlmann, 2019 ) .
+### 2612.02782 (81380 chars, 4 hits)
+- A remaining caveat is that the internally validated sample may still contain some more complex hierarchical systems.
+- We did not use OrbitalAlternative or other NSS solution types as confirmation of the preliminary astrometric orbit adopted by LIA.
+- Their physical interpretation, however, requires a more detailed treatment of the primary-star properties, the flux-ratio assumptions, and possible systematic uncertainties in both the astrometric and LIA solutions and is therefore beyond the scope of this paper.
+- For primary masses of order solar, this regime naturally overlaps with the low-mass stellar companion and brown-dwarf domain ( Gaia Collaboration et al., 2026c ; Gaia Collaboration et al., 2026d , e.g.) , although we do not attempt to assign precise companion masses here, as this would require independent constraints on .
+### 2612.06171 (273098 chars, 16 hits)
+- Caveats on the metallicity scale.
+- We provide in the Gaia archive tables the various samples defined in this study as well as statistical criteria for all solutions that can be used by the community to design adapted filters for various science cases.
+- These tables facilitate the analyses presented here and allow the community to select samples suited to their scientific objectives.
+- We define two lists for further investigation: the Gaia astrometric objects of interest ( Gaia -ASOI; ) and the Gaia brown dwarf astrometric objects of interest ( Gaia -BDASOI; ).
+- For convenience, we provide a set of complementary quantities for all solution_type present in the merged sample, enabling the community to apply dedicated filters or construct more advanced merit functions suited to their scientific objectives.
+- 2.2 and Appendix A ) remain available for further investigation of excluded sources and for the development of alternative selections suited to other scientific objectives.
+- Such analyses are beyond the scope of this work.
+- These operational mass intervals organize targets for further investigation and do not imply a definitive physical classification as planets, brown dwarfs, or stars.
+- 4.3.1 First-order completeness correction While an in-depth study of the completeness of the detections and the intrinsic occurrence rates of companions is beyond the scope of this paper, we propose a first-order correction of the raw companion mass (and mass-ratio) histogram in the gold sample shown in Fig.
+- We did not interpret this feature: only 101 gold hosts lie below , where the completeness is below 0.5 and falls to about 0.01 at (Appendix E ).
+- Caveats on the metallicity scale.
+- Only a few systems do not pass this criterion, and would thus require further investigation.
+- The caveats of the method are discussed in Delisle (2026) .
+- We discuss here the main caveat, which is is that astrometry is slightly more sensitive to pole-on orbits than edge-on orbits, because for a given semimajor axis, a pole-on orbit being two-dimensional will have a factor of increase in the S/N compared to an edge-on orbit ( Arenou et al., 2023 , see) .
+- However, this goes beyond the scope of this study.
+- The delivered membership probabilities ( ), model-predicted contamination estimates ( ), and host and companion parameters provide the community with the information needed to select samples for different scientific objectives.
+### 2612.06165 (201438 chars, 9 hits)
+- These efforts are expected to continue after Gaia DR4, but remain beyond the scope of our current study.
+- Our goal here is to make a first assessment of what can be done with the Gaia -CRF4 data and draw the perspective for the final Gaia DR5, and to assess whether the effect could bias the determination of the acceleration of the Solar System.
+- 2026 ) , we decided to remove the sources with from further investigation.
+- This is quite encouraging, because magnitude and colour are otherwise prominent factors on which the systematic errors in Gaia DR4 astrometry depend ( Hernandez et al.
+- We demonstrated that the cosmological proper motion does not affect the distance-independent glide at the level important for Gaia DR4 (and also at the expected accuracy of Gaia DR5).
+- On the other hand, given the expected improvements in astrometric accuracy, the formal uncertainty of the parameter could drop to about for Gaia DR5, enabling a more serious discussion of the cosmological proper motion in that release.
+- Gaia DR5, expected around 2031, represents the final step in the Gaia data processing.
+- With an expected improvement in the accuracy of the proper motions by a factor of , Gaia DR5 will certainly permit significant improvements to the discussions in this work and could reveal further astrophysical effects lurking in the Gaia astrometry.
+- This work made use of Astropy : 5 5 5 https://www.astropy.org a community-developed core Python package and an ecosystem of tools and resources for astronomy ( Astropy Collaboration et al.
+### 2612.05281 (86004 chars, 3 hits)
+- The framework is directly transferable to future releases and to wide-field surveys such as the LSST.
+- For all confirmed sources, published in the dedicated vari_rrlyrae table, these parameters provide the community with a comprehensive dataset combining robust pulsation properties and physical insights ( Clementini et al., 2016 ; Clementini et al., 2019 ; Clementini et al., 2023 , see) .
+- This automated methodology sets a strong foundation for the future final Gaia data release, DR5, where larger and more complex datasets will benefit from an even more performant validation pipeline.
+### 2612.06217 (115958 chars, 6 hits)
+- For epoch astrometry, we did not adopt the used_by_agis_al criterion, as AGIS (Astrometric Global Iterative Solution; the main Gaia astrometric pipeline) cuts off outliers from the 5-parameter solution ( Lindegren et al., 2012 ) .
+- Further observations of the source (e.g., high-precision imaging or spectroscopy) would also help constrain its 5-parameter solution and in turn lens parameters; in particular, Gaia DR5 will provide a 2 longer baseline and significantly tighten constraints on the astrometric solution.
+- As the community gains more experience with Gaia DR4 time-series astrometry, a better understanding of such contamination and its mitigation is expected to emerge.
+- with the Gaia DR5 baseline, are needed to determine its nature.
+- Instead, further investigation of this event is required, e.g., by analysing observations on the image level.
+- In the discussion of our events, we have indicated particularly promising directions for future work, including image-level processing of Gaia DR4 epoch_image data, the use of archival datasets and follow-up observations.
+### 2612.04329 (47180 chars, 1 hits)
+- Since four of the 953 SPB candidates already occur in DR3-TESS, we did not include them in this second sample, which we call DR4-TESS.
+### 2612.06296 (33828 chars, 0 hits)
+### 2612.06266 (124681 chars, 2 hits)
+- 65 ), which coordinates a broader queue of RV programs using the scheduling algorithms developed for ‘KPF-Community Cadence’ [ 84 , 62 , 63 , 108 ] .
+- We examined the 15 measurements from the ensemble analysis for strong evidence of equipartition, which we did not find (consult Figure 4 ) but cannot rule out.
+### 2612.06229 (71283 chars, 3 hits)
+- A caveat to this study is that we did not model the effect of the Galactic bar on the velocity ellipse.
+- This discrepancy, which may arise from differences in data, sample selection or modelling, deserves further investigation.
+- Future work should include the effect of the Galactic bar and investigate the patterns of produced by produced by other types of spiral arms, such as tidally induced kinematic spiral arms and manifold-driven spiral arms.
+### 2612.06135 (49029 chars, 3 hits)
+- Beas suggests that more streams remain to be found in Gaia DR4 in regions crowded by the halo foreground and other known streams.
+- We consider it likely to be part of Beas and leave its further characterization to future work.
+- We therefore treat this orbit as approximate, and leave a more detailed dynamical model that includes both branches to future work.
+### 2612.06011 (51507 chars, 0 hits)
+### 2612.05617 (85999 chars, 2 hits)
+- The parameter space of possible triples that could have produced the system is sufficiently broad that we defer evolutionary models to future work.
+- Astrometry from Gaia DR5 will tighten the Gaia -only constraints significantly, probably exceeding the precision of the current joint fit.
+### 2612.04810 (27407 chars, 1 hits)
+- Coupling fixed-effects offset elimination with uncertainty-stratified noise floors suppresses both variable-sample leakage of persistent jet offsets and bright-source overweighting, offering a general framework for sub- frame-stability monitoring with Gaia DR5 and the broadband VLBI Global Observing System (VGOS).
+### 2612.04725 (47542 chars, 0 hits)
+### 2612.04724 (59959 chars, 0 hits)
+### 2612.04723 (90949 chars, 0 hits)
+### 2612.04516 (71560 chars, 1 hits)
+- While their simultaneous usage of low-amplitude long period variable (LA-LPV) candidates in the Gaia DR3 and a couple of MW-like fiducial -body models showed that the dipole pattern is a significant kinematic signature of the Galactic bar, it still remains to be fully understood whether we can use the dipole feature as a robust and reliable kinematic diagnostic to constrain (some of) the properties of a bar.
+### 2612.04307 (71603 chars, 3 hits)
+- Their formation channel, isolated binaries or star clusters, remains a key open question.
+- As a caveat, gaiamock only models the detection of an astrometric orbit.
+- 4.3 Caveats -body simulations of star clusters are computationally expensive and the computing time scales approximately with ( Aarseth, 2003 ; Wang et al., 2020a ) .
+### 2612.03621 (72039 chars, 4 hits)
+- In particular, the significant reduction in the recovered -mode dipole suggests that the rotation signal obtained from the individual-source analysis should be treated with caution when interpreting it as a possible physical rotation of the reference frame.
+- This agreement is encouraging, since HDC and VSH probe the quadrupolar structure through different statistical representations of the PM field.
+- Therefore, the observed quadrupole is best regarded as a candidate GW-like astrometric signature whose physical interpretation requires further investigation and additional tests of the Gaia astrometric systematics.
+- Further investigation of residual large-scale astrometric systematics is therefore essential before attributing the observed quadrupolar patterns to a GW signal.
+### 2612.02630 (108709 chars, 2 hits)
+- [62] describe acceleration catalogues as a largely unexplored resource, but examined only 11 such stars, selected for large accelerations both in the plane of the sky and along the line of sight.
+- (Nominal RUWE thresholds for well-behaved single stars in DR4 and DR5 have been derived by F.
+### 2612.01029 (161043 chars, 2 hits)
+- Although the numerical results may change with later Gaia data, the calibration and inference methodology developed here is not specific to DR3 and can be applied to future releases.
+- Posterior distributions of companion-light contributions may also inform future analyses, including the construction of training samples for machine-learning methods; their utility in this context remains to be tested.
+### 2611.24561 (120791 chars, 4 hits)
+- We did not require Gaia baseline coverage both before and after the magnified part of the light curve.
+- We did not impose a strict threshold during this initial stage.
+- We did not automatically reject formally negative blend fluxes.
+- Other events in the sample have been cross-matched with entries in other catalogues ( Mróz et al., 2020 ; Medford et al., 2023 , e.g.) ; however, because they have not been studied extensively on an individual basis, they were retained in the sample.
+### 2611.21510 (97587 chars, 0 hits)

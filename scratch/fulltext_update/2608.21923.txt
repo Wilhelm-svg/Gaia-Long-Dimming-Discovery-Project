@@ -1,0 +1,2957 @@
+  
+ 
+ 
+ WISE J005128.08+645651.7: An enigmatic R Coronae Borealis star 
+ 
+ 
+ 
+ 
+   
+ 
+ 
+  // Restore the saved color scheme preference, or
+  // enact the browser preference if "automatic", 
+  // without expecting DOM load to have completed.
+  //
+  // Also restore any saved readingmode and ToC display preferences.
+  function initializeReadingPreferences() {
+    let saved_theme = localStorage.getItem("ar5iv_theme") || "automatic";
+    if (saved_theme === "automatic") {
+      if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        saved_theme = "dark";
+      }
+    }
+    if (saved_theme == "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      document.documentElement.setAttribute("data-theme", "light");
+    }
+
+    const tocDisplay = localStorage.getItem('arxiv_html_paper_toc_display');
+    if (tocDisplay) {
+      document.documentElement.setAttribute("data-toc-display", tocDisplay);
+    }
+    const readingMode = localStorage.getItem('arxiv_html_paper_reading_mode');
+    if (readingMode) {
+      document.documentElement.setAttribute("data-reading-mode", readingMode);
+    }
+  }
+  // Run as soon as JS starts, to minimize repainting
+  initializeReadingPreferences();
+ 
+ 
+ 
+ 
+ 
+ 
+  
+  
+  /* Reading mode hides the chrome and the empty .arxiv-html-header marker: the pinned JS reads
+     the marker's display to know which way to toggle. The marker draws no box. */
+  .arxiv-html-header { display: contents; }
+  html[data-reading-mode="enabled"] :is(.arxiv-html-site-chrome, .arxiv-html-header, .ds-site-footer) { display: none; }
+  /* The paper controls' icons are blocks, so they sit centred (the pinned JS shows the theme
+     icon by making its span a block). */
+  .arxiv-html-site-chrome .ds-site-header-tools svg { display: block; width: 18px; height: 18px; flex-shrink: 0; fill: currentColor; }
+  /* ar5iv dims every image in dark mode and puts it on a white wash, for paper figures;
+     arXiv's own render as they are (the logo on the bar, the funder logos on their white
+     chips). Important: ar5iv's dark rules are unlayered, as specific as
+     :root:not([data-theme]) img:not(.ltx_no_dark_filter). */
+  :is(.ds-site-header, .ds-site-footer) img { filter: none !important; }
+  .ds-site-header img { background-color: transparent !important; }
+
+  /* Wide (the theme's 1280px): the theme lays the body out as a grid whose full-width top rows
+     were the band's and its sticky reader bar's. The band takes the first and scrolls away; the
+     header, the paper's bar (no site navigation, the paper's controls), takes the second and
+     stays in view, the one sticky bar, with the anchor clearance that requires (DESIGN-POLICIES).
+     The controls show their names. */
+  @media (min-width: 1280px) {
+    html { scroll-padding-top: 80px; }
+    .arxiv-html-site-chrome { display: contents; }
+    .arxiv-html-site-chrome > #ds-announcement { grid-area: announce; }
+    .arxiv-html-site-chrome > .ds-site-header { grid-area: header; position: sticky; top: 0; z-index: 3; }
+    .arxiv-html-site-chrome .tool-icon { display: none; }
+  }
+  /* Narrow: the header scrolls away, and the controls show icons (names kept for screen
+     readers; Why HTML? goes). The theme's contents panel is fixed below where its old sticky
+     bar was, and hidden only once the reader has closed it, so until then it is an invisible box
+     over the header and the paper: it shows only while open, under the chrome, in its place in
+     the page. The paper's footer (build logs, reporting instructions) keeps the text's side
+     inset; the theme gives it none, so it met the screen edges. */
+  @media (max-width: 1279px) {
+    .arxiv-html-site-chrome .tool-wide { display: none; }
+    .arxiv-html-site-chrome .tool-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    html:not([data-toc-display="block"]) .ltx_page_navbar { display: none; }
+    .ltx_page_navbar { position: absolute; top: auto; }
+    .arxiv-html-footer { padding-inline: 1rem; }
+  }
+  
+ 
+ Skip to main content 
+ 
+   
+     
+       Report GitHub Issue 
+       × 
+     
+
+     
+       Title: 
+       
+
+       Content selection saved. Describe the issue below: 
+
+       Description: 
+        
+     
+
+     
+       Submit without GitHub 
+       Submit in GitHub 
+     
+   
+  
+  
+  
+  
+ 
+    
+   
+     
+   
+   
+     
+         
+     
+   
+      Why HTML? 
+     
+          Report Issue 
+          
+           Back to Abstract 
+     
+     
+          Download PDF 
+          
+           Contents 
+     
+     
+          Reading mode 
+     
+     
+                         Colour theme 
+       
+  
+  
+ 
+ 
+   Abstract   
+    1  Introduction   
+    2  WISE J005128.08+645651.7   
+    3  Photometry   
+    4  Eclipses   
+    5  RCB fading event   
+    6  SED   
+    7  Spectroscopy   
+    8  Model of the atmosphere   
+    9  Interpretation and discussion  
+ 
+    9.1  RCB fadings versus eclipses   
+    9.2  Model of the dust disk and its transit   
+  
+    10  Conclusions  
+ 
+   Acknowledgements   
+  
+   References   
+    A  Basic properties of the star   
+    B  More detailed information about the spectra and spectral lines.   
+  
+ 
+ 
+ 
+   
+    License: CC BY 4.0
+   
+   
+arXiv:2608.21923v1 [astro-ph.SR] 22 Aug 2026 
+  
+ 
+ WISE J005128.08+645651.7: An enigmatic R Coronae Borealis star 
+ 
+ 
+ J. Budaj
+   
+  Affiliation:  Astronomical Institute, Slovak Academy of Sciences,
+05960 Tatranská Lomnica, Slovak Republic
+ 
+  Email:   budaj@ta3.sk 
+    
+     
+ K. Bernhard
+   
+  Affiliation:  Bundesdeutsche Arbeitsgemeinschaft für Veränderliche Sterne e.V. (BAV), Berlin, Germany
+    
+     
+ I. Hubeny
+   
+  Affiliation:  The University of Arizona, Steward Observatory, 933 North Cherry Avenue, Tucson, AZ 85719, USA
+     
+ Received ???? ??, ????; accepted ???? ??, ???? 
+
+  Abstract 
+    
+  Context.  R Coronae Borealis (RCB) stars are hydrogen-deficient and carbon-rich (HdC) supergiants that likely originate from a merger of two white dwarfs. As such they are not expected to be members of close binary systems, in agreement with current observations. 
+    
+  Aims.  We test the above hypothesis and search for eclipses of RCB stars that could be due to a companion. 
+    
+  Methods.  We exploited old archival photometric data from Harvard photographic plates (DASCH) as well as modern-era photometric surveys such as Gaia, ASAS-SN, and ZTF to search for eclipses, and conducted follow-up spectroscopic observations. 
+    
+  Results.  We found one RCB star (WISE J005128.08+645651.7) that features two 3.5 yr long dimming events. We argue that these may be eclipses separated by an orbital period of 66 yr and that the star is an eclipsing binary candidate. The next eclipse is predicted for 2080. If confirmed, this would be the first RCB star in a binary system, the second-longest orbital period of any known eclipsing binary, and the longest duration of an eclipse. Light curve simulations support the idea that the eclipses could be caused by a dusty disk around the companion.
+The star shows unusually large pulsations. Our follow-up spectroscopy indicates a stellar temperature of about 11000 K, the presence of sharp emission lines (including forbidden lines) during the normal brightness, and extremely strong diffuse interstellar bands. The star is likely surrounded by a hotter chromosphere and an extended low-density nebula.
+We calculated atmosphere models of the star. Models feature a density inversion and the derived chemical composition is compatible with some cool extreme He stars (EHe).
+The star constitutes a bridge between the classical RCB, hot RCB, and EHe stars. 
+    
+  Conclusions.  Future research is encouraged to confirm or refute the binary nature of the star and search for other RCB binaries. 
+  
+ 
+ 
+ Key Words.  Accretion, accretion disks – binaries: eclipsing – Stars: carbon – supergiants 
+ 
+ 
+  1  Introduction 
+
+ 
+ R Coronae Borealis (RCB) stars are a type of hydrogen-deficient carbon (HdC) star  ( 19 ;  18 ) .
+Such stars show no or only weak hydrogen lines and absorption features of C  I , CN, CO, or C  2  .
+However, helium is by far the most abundant element in their atmospheres  ( 3 )  and many RCB stars
+feature He  I  10830 emission or absorption features.
+Their prototype, R CrB, is one of the first variable stars known and has been studied for more than two centuries  ( 70 ) .
+Nevertheless, these stars are very rare and their numbers increased significantly only very recently.
+As of 2025 we only know of about 162 RCB stars  ( 22 ) .   84   estimated that there should be no more than 500 RCB stars in the Galaxy.
+RCB stars are supergiants with F-G spectral types, temperatures of about 5000-8000 K, and absolute magnitudes of      −  5   ≤   M  V   ≤   −  3.5    -5\leq M_{\rm V}\leq-3.5    mag.
+They are characterized by extreme irregular fadings (by up to 9 magnitudes in the V band), which is due to ejections and subsequent carbon dust condensation. These dimming events have a typical “reverse nova-like” shape and last from weeks to years before the star gradually returns to its original brightness as the dust dissipates.
+In connection with that, all RCB stars feature an infrared (IR) excess caused by a warm dust with temperatures of about 400-1000 K  ( 87 ) .
+They also show pulsations with periods of 30-100 days and amplitudes on the order of 0.1 mag  ( 53 ;  69 ) .
+There is a separate, even smaller group of about five stars labeled as hot RCB stars. These also feature RCB-like fadings but their temperatures are of about 15-20 kK. They have emission lines and low surface gravity but seem to be fainter in the V band (     M  V   ≈   −  3    M_{\rm V}\approx-3    mag), and their radii almost compare to those of main-sequence stars of similar temperatures. They are quite heterogeneous. Some of them may be the progeny of cool RCBs as they shrink and evolve toward hotter temperatures and some resemble Wolf-Rayet central stars of planetary nebulae  ( 25 ;  84 ;  85 ) .
+For completeness, one has to note that there are two other similar groups of stars called dustless HdC (dLHdC) stars and extreme helium (EHe) stars  ( 23 ) . The dLHdC stars are another subgroup of HdC stars that are very similar to RCB stars but that do not show dust obscuration events or IR excess.
+EHe stars are hotter relatives of HdC stars that show strong He lines but no evidence of dust. 
+ 
+ 
+ The origin of such rare HdC stars is not well understood.
+They are likely the product of a merger of two white dwarfs (WDs): a CO and a He WD, which is referred to as a double degenerate scenario  ( 92 ;  36 ;  18 ) . The merger is followed by a short-lived cool supergiant phase. Their masses are expected to be in the range
+of 0.6-1.1     M  ⊙   M_{\odot}     ( 85 ) . Pulsations of these stars can be used to curb the stellar masses and they do not seem to contradict the merger scenario  ( 93 ) .
+An alternative hypothesis is that at least some RCB stars may originate from a final helium shell flash in the central star of a planetary nebula  ( 77 ;  42 ) .
+A consequence of the merger scenario is that RCBs are not expected to be found in binary systems. Indeed, to our knowledge, no RCB binary stars are known  ( 75 ;  45 ) . This is quite unfortunate because binary stars can provide the most reliable masses of the stars, which is a fundamental and decisive parameter in stellar evolution. However, one must admit that detecting an RCB star in a binary is not easy. Given the size of these stars, the orbits will have long periods with low amplitude radial velocity curves. RCB stars do show variability in radial velocities of about 10-20 km     s   −  1    s^{-1}     ( 52 ;  28 ) . However, this variability is mainly associated with pulsations or large turbulent elements rather than with stellar companions. 
+ 
+ 
+ All of this motivated us to search for possible companions of RCB stars via eclipses. As these stars are supergiants, the orbital periods will be long and the eclipsing objects will have to be huge too.
+There are objects such as this and    ϵ  \epsilon    Aur is a famous example. Although this is not an RCB star itself, it is in many respects similar. It is an F supergiant and also features pulsations with the period of about 70 days similar to RCB stars. The star shows regular peculiar eclipses every 27 yr  ( 55 ) . The eclipses are about 0.8 mag deep, last for about 2 yr, and are slightly asymmetric, with a flat bottom or even with a mid-eclipse brightening. They are caused by a huge dark dusty disk  ( 50 )  harboring an unseen B-type star  ( 39 ) . The mid-eclipse brightening is not due to an inclined disk, as was believed for a long time, but due to flared co-planar disk geometry and forward scattering on dust  ( 11 ) . The radii of the supergiant and the disk are about 240     R  ⊙   R_{\odot}    and 2.8 au, respectively  ( 49 ) .
+There are other examples of such long-period eclipsing binaries or stars eclipsed by the disk or ring-like structures such as EE Cep  ( 59 ) ,    η  \eta    Gem  ( 90 ) , Gaia17bpp  ( 91 ) , AZ Cas  ( 31 ) , OGLE-LMC-ECL-11893  ( 26 ) , ASAS J140748-3945.7  ( 58 ;  48 ) , OGLE-BLG182.1.162852  ( 76 ) , ASASSN-21js  ( 73 ) , and ASASSN-24fw  ( 46 ;  63 ;  97 ;  81 ) , the record holder being
+TYC 2505-672-1, which is an M giant eclipsed by a huge disk with a diameter of about 1.7-6.3 au surrounding a hot source. Its orbital period is 69 yr and only two total eclipses (lasting 3.45 yr) were observed so far  ( 78 ;  54 ) . The beginning of the next eclipse is scheduled in 2080.
+We found ourselves looking, therefore, for analogs of    ϵ  \epsilon    Aur among RCB stars in archival photometric data and we had to go into the distant past. We inspected about 234 stars that were classified as RCB stars or candidates in the VSX catalog. We found two eclipse-like events of one RCB star, which is the subject of this paper. 
+ 
+ 
+ 
+  2  WISE J005128.08+645651.7 
+
+ 
+ Our star (WISE J005128.08+645651.7) was classified as an RCB candidate by   64  ,
+who found an RCB-like fading event with a 1.5 magnitude drop around MJD 51500 in the Northern Sky Variability Survey (NSVS) database  ( 95 )  and semi-regular pulsations with a predominant period of about 30 d.
+The ASAS-SN survey detected a 1.2 magnitude drop around MJD 57100, which was interpreted as an RCB fading event, and the star was also classified as RCB:  ( 44 ) .   84   included the star in their list of RCB candidates based on its IR excess and brightness.
+The RCB classification was confirmed by   47   based on the IR spectra. Its IR spectrum shows blueshifted helium absorption, no hydrogen absorption lines, and several emission lines. Similar to other hot RCB stars, the emission lines are double-peaked, which were interpreted as an equatorial outflow. However, this star does not show the optical emission lines seen in other hot RCBs. Authors state that it is hot and pulsating with a tentative period of about 30 days.
+  23   noted that this star “appears to border between the warmest HdCs and the coolest EHe stars.” Their low-resolution spectra covering red part of the optical region resemble the HdC0 spectral class. 
+ 
+ 
+ The basic properties of the star were taken from the  Gaia  Data Release 3  ( 30 )  and are summarized in Table   4  . Other designations are NSVS J0051273+645649, GSC 04025-00779, and IRAS 00483+6440. According to  Gaia , the star is at the distance of about 6500 pc, close to the Galactic plane, in the constellation of Cassiopeia. The distance from   4   is slightly smaller (5300 pc).
+As we shall see below, these distances are not very reliable, and we shall revisit the distance in Sec.   6  . The stellar field centered on the star is shown in Fig.   17  . The star is clearly seen in DSS2-blue and was barely detected in Galex in the near-ultraviolet (NUV) region. It becomes the dominant source in IR WISE passbands. Its RUWE value is 1.5, indicating departures from a single star solution usually caused by an unresolved companion.
+To estimate the dust extinction toward the star, we consulted 3D dust extinction maps from   34  . The extinction at this distance and in this direction is significant and amounts to A(g)=3.4 mag. However, we shall revisit this extinction in Sect.   6   too. 
+ 
+ 
+ 
+  3  Photometry 
+
+ 
+ We compiled the archival photometric observations of this star in several passbands from different sources. Digital Access to a Sky Century at Harvard (DASCH)  ( 35 )  has the longest baseline of 82 yr from 1899 to 1982. It has recently provided the community with its data release 7 (DR7). These are data from the photographic plates corresponding to the B filter.
+ASAS-SN  ( 82 ;  16 )  contains about two years of data in filter V covering the eclipse-like event.
+Similarly Gaia DR2  ( 29 ;  30 )  contains two years of data that cover the event in three filters: G, BP, and RP.
+Data from the Zwicky Transient Facility (ZTF)  ( 6 )  have the best precision, extend over 6.5 yr, and come in two filters, ZTF-r and ZTF-g.
+The ATLAS project  ( 89 ;  38 )  contains 10 yr of data in two filters: ATLAS-o and ATLAS-c.
+The Wide-field Infrared Survey Explorer (WISE) and NEOWISE  ( 96 ;  57 )  provide
+about 14 yr of data in two filters, W1 and W2, centered at about 3.4 and 4.6 micron, respectively.
+For bright sources, the W1 and W2 magnitudes are affected by partial saturation and increased scatter. Following the official NEOWISE Explanatory Supplement, we applied the tabulated saturation correction by adding it to the measured magnitudes in order to obtain corrected values. The correction is magnitude-dependent and leads to a slightly flatter long-term brightness evolution in both passbands.
+Palomar Gattini-IR (PGIR)  ( 62 )  survey provides 4 yr of observations in the J band in the IR region. Northern Sky Variability Survey (NSVS)  ( 94 )  monitored this object for about 10 months and detected an RCB-like event. These data cover the optical region without any filter using a red sensitive CCD. 
+ 
+ 
+ The DASCH data are displayed in Fig.   1  . The magnitudes and corresponding uncertainties were taken from the DASCH homepage. One can see a 1 mag deep drop in the brightness that occurred around MJD 33000. All digitized plates in the vicinity of the event were visually inspected, as well as analyzed using the Aperture Photometry Tool (APT) version 3.0.9  ( 51 ) . This resulted in two additional data points that were not detected by the automated object recognition but that could be evaluated using APT.
+Similarly, we added two further data points evaluated using APT near MJD 45000. In Sect.   4   we argue that this drop in the brightness around MJD 33000 is in fact an eclipse. The two latter data points near MJD 45000 were used for the period analysis to exclude solutions corresponding to half the true orbital period. 
+ 
+ 
+  
+    
+  Figure 1:  Historic light curve from DASCH photographic plates. An arrow points to the event that occurred in 1949 and that is most likely an eclipse. 
+ 
+ 
+ Modern-era photometric data are shown in Fig.   2  . Observations in ATLAS-o filter are not shown there for clarity but are seen, for example, in Fig.   12  .
+One can see the eclipse-like event at MJD 57000 in the optical region that is described in more detail in Sect.   4  .
+Infrared data do not show the eclipse but a wave with a period of about 7 yr and an amplitude of about 0.5 mag. 
+ 
+ 
+  
+    
+  Figure 2:  Modern era photometry of the star in different filters.
+Some filters were offset for clarity and the shift in magnitudes is indicated in the label. 
+ 
+ 
+  
+    
+  Figure 3:  Pulsations seen in ZTF-r and ZTF-g data. Magnitudes in ZTF-r were offset by 1.5 mag to enable an overlay with the ZTF-g data. 
+ 
+ 
+ Apart from the eclipse-like event one can observe faster semi-regular variability with the amplitudes up to 0.3 mag and periods from 20 to 40 days mentioned already by   64  . This is best seen in ZTF data and shown in Fig.   3  . The amplitude in ZTF-g seems slightly higher than in ZTF-r.
+This kind of variability is most likely due to pulsations and is typical of RCB stars.
+An analysis of the ZTF-g data using the Lomb–Scargle GLS method in  Peranso   ( 66 )  reveals semi-regular pulsations with a dominant period of about 33.6 days and a peak-to-peak amplitude sometimes reaching up to 0.4 mag. Such an amplitude is unusually large, but it does not exceed those of RY Sgr, which shows the largest known pulsational amplitude among hydrogen-deficient stars.
+The dominant period of pulsations of RY Sgr is 37.79 days  ( 21 ) , with a variable semi-amplitude of the corresponding best-fit sinusoid of about 0.05–0.25 mag according to   68  . The ASAS-3    V  V    data  ( 71 )  and AAVSO observations  ( 1 )  also reveal individual pulsation cycles with larger peak-to-peak amplitudes, reaching up to 1 mag in    V  V   , which reflects both the doubling from semi- to full amplitude and the presence of additional variations. 
+ 
+ 
+ 
+  4  Eclipses 
+
+ 
+ The latest eclipse-like event was recorded in Gaia and ASAS-SN data. It is shown in Fig.   4  . We refer to it also as the “Gaia eclipse” to distinguish it from the “DASCH eclipse” detected in DASCH data. As can be seen, these data cover most of the eclipse but
+part of the ingress is missing. Assuming that the eclipse is symmetric, the whole eclipse would last about 3.5 yr, which is comparable to the eclipse duration of TYC 2505-672-1  ( 78 ) .
+The eclipse features a flat-bottomed part that lasts for about 3.5 months. It is also similar to TYC 2505-672-1 and it indicates a total eclipse during which one of the components is fully eclipsed. Alternatively, such a flat-bottomed eclipse might be caused by a nonspherical body such as an edge-on disk, which does not have to occult the whole star, as in the case of    ϵ  \epsilon    Aur  ( 11 ;  49 ) .
+The depth of the eclipse varies with wavelength and is deeper at shorter wavelengths
+(1.4 mag in the Gaia BP filter versus 1.1 mag in the Gaia RP filter). This indicates that it is the hotter and smaller but more luminous component that is eclipsed during this eclipse. If the eclipse were total, it would result in the luminosity ratios of the hotter and cooler objects of about 1.7 and 2.6 at RP and BP passbands, respectively. However, as we shall see below in Sect.   5  , the eclipse is most likely not a total eclipse. 
+ 
+ 
+ The center of the Gaia eclipse is at MJD 57071(2), which is February 2015.
+If we assume that the DASCH event on MJD 33000 is also an eclipse and phase both eclipses together then we get an orbital period of 24006(2) days, i.e., 65.7 yr, and the center of the DASCH eclipse at MJD 33065, which is May 1949. Consequently, the center of the next eclipse is predicted on MJD 81077, which is November 2080, but the beginning of eclipse would be about 2 yr earlier. Coincidentally, this is also in the same year as TYC 2505-672-1. The orbital period of 65.7 yr is very long. In fact, it would be the eclipsing binary with the second longest orbital period known, after TYC 2505-672-1 (69 yr), but before
+   ϵ  \epsilon    Aur (27 yr).
+In Fig.   5   we show the two eclipses phased with the above-mentioned period.
+DASCH data seem to match the Gaia eclipse very well including its duration and out-of-eclipse brightness. That is why we think the DASCH event is another eclipse.
+The ephemeris for the minima is 
+ 
+
+  
+  
+       M  ​  J  ​  D   =    57071  ​   (  2  )    +    24006  ​   (  2  )    ×  E     .   MJD=57071(2)+24006(2)\times E.    
+  
+  (1)    
+ 
+ However, note the behavior of ZTF data in Fig.   5  . They indicate that the egress part of the eclipse may be even longer, about 4 yr, which would make the disk significantly bigger. 
+ 
+ 
+ To investigate whether fractional periods — specifically p/2, p/3, p/4, and p/5 — could be plausible, the digitized DASCH plates from the relevant epochs were visually inspected and analyzed with APT, similar to the eclipse event around MJD 33000. As a result, periods from p/2 to p/5 can be excluded. Even shorter periods (¡11 years) are ruled out by modern photometric data of Gaia, ASAS-SN, and ZTF.
+The two (and only) data points near a possible secondary eclipse at phases 0.493 and 0.498
+(MJD 44912, 14.83 mag and MJD 45026, 15.31 mag, respectively) may indicate a shallow secondary eclipse with an amplitude of about 0.2–0.3 mag.
+However, the evidence of a secondary minimum is currently insufficient to draw a definitive conclusion.
+Apart from the two above-mentioned primary eclipses and a possible shallow secondary minimum, we do not see any evidence of further dimming events in the available data, with the exception of the event at MJD 51500 described in Sect.   5  . 
+ 
+ 
+  
+    
+  Figure 4:  Gaia eclipse in three Gaia and one ASAS-SN passbands.
+Values in different filters were offset to match the egress wing of the ASAS-SN-V filter and the offset is indicated in the label. 
+ 
+ 
+  
+    
+  Figure 5:  Gaia and DASCH eclipses phased with the orbital period of 65.7 yr.
+For clarity, only the DASCH data contain error bars.
+Values in different filters were offset to match the egress wing of the ASAS-SN-V filter. 
+ 
+ 
+ 
+  5  RCB fading event 
+
+ 
+  
+    
+  Figure 6:  RCB fading in NSVS data that occurred in 1999 (in orange with errors) in comparison with the Gaia eclipse in 2015 (Gaia/RP-red, Gaia/G-green, and ASAS-SN/V-olive). Values in different filters were offset by the magnitude values indicated in their labels. 
+ 
+ 
+ Apart from the two potential eclipses, our star shows fading events that are typical distinguishing characteristics of the RCB phenomenon. Unlike eclipses, RCB fadings usually feature much more complicated shapes with a steep ingress followed by a more gradual egress, often with additional multiple fadings  ( 80 ;  22 ) .
+One such event, recorded in NSVS and already noticed by   64  , occurred in 1999 at MJD 51500 and is shown in Fig.   6   in comparison with the Gaia eclipse.
+The data show a brightness drop of about 1.6 mag with a flat bottom, making it the deepest feature recorded for this star.
+Its ingress is much steeper than that of the eclipse and its depth is 0.5 mag deeper than the eclipse in the Gaia RP filter.
+NSVS uses broadband CCDs that are sensitive in the red optical region similar to the Gaia RP passband.
+This deep fading event means that the eclipse event is not a total eclipse, i.e., the RCB star is not fully eclipsed during the eclipse.
+Assuming that we have a binary star with the 1.6 mag fading and that the primary RCB component is fully hidden during the fading, one could estimate the maximal contribution of the secondary to the total light,       I  2   /   (    I  1   +   I  2    )    ≈  0.23   I_{2}/(I_{1}+I_{2})\approx 0.23   , or a minimal luminosity ratio of the two stars in the NSVS passband of about       I  1   /   I  2    =  3.4   I_{1}/I_{2}=3.4    . 
+ 
+ 
+ 
+  6  SED 
+
+ 
+ A spectral energy distribution (SED) can shed light on the nature and properties of the star.
+We collected photometric observations of the star in different filters using the VOSA tool  ( 5 ) . In addition, the star was marginally detected by GALEX  ( 61 )  in the NUV band. Using the gPhoton database of GALEX photons  ( 60 ) , we estimated its brightness in this band as a 21.0 ± 0.3 mag source.
+Furthermore, we downloaded the SWIFT images  ( 79 )  and analyzed them using the Aperture Photometry Tool  ( 51 ) . As a result, we estimated the brightness of the star in the UVW2 passband to be     22.1  ±  0.4   22.1\pm 0.4    mag.
+Unfortunately, the SWIFT image was taken just during the Gaia eclipse. This means that the UVW2 brightness out of the eclipse is likely at least 1.4 mag (which is the depth of eclipse in Gaia BP passband) brighter. We then added these two points manually to the SED. 
+ 
+ 
+ The observed SED is displayed in Fig.   7  .
+It clearly shows two peaks: one in the optical and the other in the IR region referred to as an IR excess, which is typical for RCB stars.
+The star is experiencing brightness fluctuations and as a result of that the observed error bars do not represent the real uncertainties very well.
+The Gaia distance to the star is not very reliable.
+  86   found that in RCB stars that had declines during the Gaia observations, such as our star, the astrometric fits are not valid due to the Gaia point spread function chromaticity effect in both shape and centroid.
+For these reasons we refrained from using the Gaia distance and the extinction from   34  . 
+ 
+ 
+  
+    
+  Figure 7:  SED of the star. Photometric observations are in blue.
+A two black body fit with the reddening is in brown.  
+ 
+ 
+ To get a more reasonable estimate of these parameters, we tried a slightly different approach. Based on absolute magnitudes of RCB and hot RCB stars, we assumed an absolute magnitude of the RCB star of      M  V   =    −  4   ±  0.5    M_{\rm V}=-4\pm 0.5    mag. Using a bolometric correction of      B  ​  C   =   −  0.44    BC=-0.44    mag  ( 67 ) , one gets a bolometric absolute magnitude of     M  =    M  V   +   B  ​  C    =   −  4.44    M=M_{\rm V}+BC=-4.44    mag. Adopting a temperature of the star obtained in Sec.   8  
+from the model atmospheres and spectroscopy, which is about      T  eff   =  11 000   T_{\rm eff}=11\,000    K, one gets a star radius of     R  =   19  ±   5  ​   R  ⊙      R=19\pm 5\,R_{\odot}   . We then created a two black body model with the extinction according to   14   and fit it to the observed photometry. The distance, extinction, and parameters of the second black body were the free parameters, while the radius and temperature of the star (first black body) were fixed.
+Due to the variability of the source, we added a uniform relative error (11-17%) to each point in quadrature to the observed errors to ensure that the reduced     χ  2   \chi^{2}    is about one.
+The SED fitting resulted in a distance of 5100   ±  \pm   1200 pc, an extinction of E(B-V)=1.29 mag (     A  V   =  4.00   A_{\rm V}=4.00    mag assuming      R  V   =  3.1   R_{\rm V}=3.1   ), and the following parameters of the second black body:
+      T  2   =   750  ​  K    ,    R  2   =   1500  ​   R  ⊙     ,    L  2   =   700  ​   L  ⊙      T_{2}=750\,{\rm K},R_{2}=1500\,R_{\odot},L_{2}=700\,L_{\odot}   .
+The fixed parameters of the first black body were
+      T  1   =   11 000  ​  K    ,    R  1   =   19  ​   R  ⊙     ,    L  1   =   4700  ​   L  ⊙      T_{1}=11\,000\,{\rm K},R_{1}=19\,R_{\odot},L_{1}=4700\,L_{\odot}   .
+The fit is shown in Fig.   7  .
+The extinction in the V band is one magnitude stronger than derived from the 3D maps of   34  , which predict essentially constant extinction beyond 6500 pc.
+The first black body represents the RCB star. The second black body represents the dust envelope around the RCB star. It is huge (7 au) and its temperature is in agreement with IR excess in RCB stars that is caused by warm dust.  1    1 
+             1 
+            
+            
+          This second black body should not be confused with the dusty disk that we invoke in Sec.   9.2   to produce eclipses. Such disk will be too small and too cold to be seen in the SED.   
+Note that such black body fitting presumes an optically thick “solid surface” sphere. In reality, the dust is likely to be optically thin, at least at the edges, which means that the real extent of the dust envelope must be even bigger.
+If it were not spherical, but for example a disk-like structure, then its radius would be even bigger, a few tens of astronomical units.
+A saddle point between the black bodies is at about 2 micron, indicating that an
+eclipse of the small optical source at the shorter wavelengths will not affect the flux from the extended IR source at wavelengths beyond 2 micron. The existence of this saddle point and the fact that the IR excess is well reproduced with a single black body indicates that this dust cloud is fairly uniform and lacks smaller and hotter particles as well as large cool grains (at large distances). 
+ 
+ 
+ The IR excess can be used to estimate the minimum amount of dust necessary to produce it.
+The amount of dust depends on the dust cloud geometry, its temperature, chemical composition, particle size, and optical depth; therefore, it is a highly degenerate problem. If the dust were optically thick, one could estimate its temperature and surface area, but not its mass (similarly to the black body fitting applied above). However, assuming that the dust is optically thin would make IR excess independent of the geometry and dependent on the dust mass, which would provide a lower limit on the amount of dust.
+We used a simple radiative transfer code Shellspec  ( 12 )  to fit the IR excess. We assumed a distance of 5100 pc, E(B-V)=1.29 mag,       T  1   =   11000  ​  K    ,    R  1   =   19  ​   R  ⊙      T_{1}=11000\,{\rm K},R_{1}=19\,R_{\odot}   , and that the dust is made of spherical homogeneous carbon grains of various sizes ranging from 1 to 30 micron. The carbon dust opacities were taken from   8  . We did not consider smaller particles because they are optically active mainly in the optical region and would strongly attenuate the light from the star.
+The lower limit on the total amount of carbon dust we obtained is      1 10   −  8    ​   M  ⊙   ​   (    3 10   −  3    ​   M  ⊕    )    1\,10^{-8}M_{\odot}(3\,10^{-3}M_{\oplus})    for 1 mic particles and      5 10   −  7    ​   M  ⊙   ​   (   0.2  ​   M  ⊕    CLOSE    5\,10^{-7}M_{\odot}(0.2M_{\oplus}   ) for 30 mic particles. 
+ 
+ 
+ 
+  7  Spectroscopy 
+
+ 
+ We observed the star with 2.56 m NOT telescope located at Canary Islands over three nights. More detailed information about the spectra can be found in Table   5  .
+We used FIES  ( 83 ) , a high-resolution Echelle spectrograph in its lower-resolution mode with a fiber diameter of 2.5” and with 1x1 binning.
+Each night we obtained 3x15 min exposures of the target plus standard ThAr and flat-field frames. During the observations the airmass was about 1.3-1.5.
+The spectra were reduced using the automatic pipeline. Spectra from the first two nights do not differ significantly so all six exposures were subsequently co-added into one spectrum, removing the cosmic rays, and corrected for an averaged heliocentric velocity of about +13.6 km s  -1  . This first spectrum has maximum S/N       ≈  40   \approx 40   , R=25000, and covers the interval 3820-9120 Å. The three exposures from the last night were co-added separately into a second spectrum in a similar way and corrected for an averaged heliocentric velocity of +3.2 km s  -1   . 
+ 
+ 
+  
+    
+  Figure 8:  Strong C  II  lines and an absence of hydrogen lines confirm that this is a hot HdC star. The spectrum was shifted to the laboratory frame and the synthetic spectrum is shown for comparison. 
+ 
+ 
+  
+    
+  Figure 9:  Spectrum features strong and broad DIBs as well as two forbidden [OI] 6300 emission lines (the one shifted to the blue is from the star, the sharper one shifted to the red is telluric). The spectrum of the star was shifted to the laboratory frame and the synthetic spectrum is shown for comparison. 
+ 
+ 
+ The first spectrum of the star shows strong absorption lines of He  I , C  I-II , N  I-II , O  I , Ne  I , Mg  II , Al  II , Si  II , S  II , Fe  I-II , and Ca  II . Some of these lines were already identified in the low resolution optical spectrum of the star obtained by   23  . A few selected lines are listed in Tables   6   and   7   together with their equivalent widths and radial velocities. The radial velocity of the star from these lines is about      −  90.8   ±  0.3   -90.8\pm 0.3    km s  -1  , which is quite high for the star close to Galactic plane.
+Hydrogen lines are not detected (see Fig.   8  ), which confirms that this is a hydrogen-deficient star. The presence of a fading event, IR excess, and high luminosity ranks this star among RCB stars. The presence of He  I , Ne  I , and strong C  II  lines confirms the findings of   23   that this star is a transition between the hottest HdC and coolest EHe stars. At the same time, it is significantly cooler than a small group of hot RCB stars  ( 25 ;  84 ) . 
+ 
+ 
+ Apart from the stellar lines we observe forbidden telluric emission lines ([OI] 5577, 6300, and 6364) and interstellar Na  I  D absorption lines. Surprisingly, we also observe forbidden [OI] 6300 emission from the star, which indicates the presence of a weakly ionized low density oxygen-rich nebula around the star (see Fig.   9  ). The emission line is narrow and dominated by the instrumental broadening. It means that the rotation or expansion velocity of the nebula cannot be larger than 18 km s  -1  .
+A similar but broad forbidden emission lines are sometimes seen in RCB stars during deep declines. Hot RCB stars, with temperatures of about 15-20 kK, do show forbidden emission lines during maximum light  ( 25 ) . Their forbidden lines are mainly lines from ionized species originating in the ionized low-density nebula. Hence our star, which is cooler and which features neutral forbidden lines, is bridging the properties of RCB and hot RCB stars. Namely, the nebula properties may represent an “evolution” sequence ranging from almost invisible in RCB stars (visible only when the star is attenuated) to becoming visible during maximum light in neutral forbidden lines of our star, toward more ionized nebulae of hot RCB stars. 
+ 
+ 
+ Finally, one can see several wide and strong diffuse interstellar bands (DIBs, see Fig.   9  ). Actually, these are some of the strongest DIBs ever observed  ( 20 ;  56 ) . They may be caused by large carbon-bearing molecules  ( 13 )  but their exact origin is not known, so this star may help to shed the light on this mystery too.
+The equivalent widths of these DIBs are listed in Table   1  . The strengths of the DIBs correlates with the presence of dust in the interstellar medium. That is why they can be used to estimate the interstellar extinction.
+We used the calibration of   56   and the resulting E(B-V) values are also listed in Table   1  .
+All three weaker DIBs give consistent values of about 0.90-0.96, which are in excellent agreement
+with the values we found previously based on the distance and 3D extinction maps of   34  .
+However, the two strongest DIBs (5780 and 6284) give significantly stronger extinction, which would result in much higher temperature and luminosity of the RCB star. A possible explanation is that DIB 5780 is too strong and is in the extrapolation regime of   56   calibration and the DIB 6284 is affected by telluric lines. Alternatively, these DIBs might also be affected by the circumstellar dust with different properties than the interstellar dust because our star is an RCB star.
+Sodium Na  I  D lines might also be used to trace the interstellar absorption.
+These lines are very strong and have very complicated shapes with about five blueshifted absorption components
+located at about -13, -46, -69, -92, and -126 km s  -1  . Their EQWs are also listed in the Table   1  .
+Using the calibration of   72  , one would get unrealistically high values of extinction from these lines.
+There are also three sharp absorption lines at about 7662-7765Å and three similar absorption lines increasing in strength at about 7696-7699Å. These are most likely three components of the K  I  7665, 7669Å resonance doublet, which have similar properties to the three strongest components of Na  I  D lines. 
+ 
+ 
+  Table 1:  
+DIBs and Na  I  D lines.  2    2 
+             2 
+            
+            
+           Notes.  The columns are the wavelength, the equivalent widths (both in Angströms), and E(B-V) in magnitudes based on the calibration of   56  .    
+ 
+ 
+ 
+ Wavelength 
+ EQW 
+ E(B-V)  
+ 
+ 
+ 
+ 5779.70 
+ 1.20 
+ 2.61  
+ 
+ 5796.83 
+ 0.16 
+ 0.94  
+ 
+ 6283.16 
+ 1.79 
+ 1.99  
+ 
+ 6613.35 
+ 0.19 
+ 0.90  
+ 
+ 7223.64 
+ 0.24 
+ 0.96  
+ 
+ NaI D 2 5890 
+ 1.86 
+ -  
+ 
+ NaI D 1 5896 
+ 1.68 
+ -  
+ 
+ 
+ 
+ 
+  
+    
+  Figure 10:  Second spectrum (2025-10-29) features sharp Fe  II  emission lines that are slightly shifted to the blue and superimposed on the underlying broader absorption lines.
+The spectra of the star were shifted to the laboratory frame and the synthetic spectrum is shown for comparison. 
+ 
+ 
+  
+    
+  Figure 11:  Second spectrum (vertically offset for clarity) also features sharp Ca  II  emission lines that are slightly shifted to the blue and superimposed on the underlying broader absorption with a strong blue wing. The spectra of the star were shifted to the laboratory frame and the synthetic spectrum is shown for comparison. 
+ 
+ 
+  
+    
+  Figure 12:  Brightness of the star in ATLAS-c and ATLAS-o filters during the time when the spectra were taken (black arrows). Values in ATLAS-c filters were offset and the shift in magnitudes is indicated in the label. 
+ 
+ 
+ The second spectrum obtained four months later is similar to the first spectrum described above. However, now we identified numerous sharp emission lines; for example, at 5325, 5991, 6238, 6247, 6416, 6432, 6516, 7449, 7462, 7515, 8402, 8433, and 8468 Å. These are mainly low-excitation Fe  II  lines (see Fig.   10  ). Their radial velocities and equivalent widths are listed in Table   8  . It seems that their strength increases with the wavelength and their average radial velocity is      −  98.1   ±  0.5   -98.1\pm 0.5    km s  -1  . All these lines coincide with the radial velocity of the star but are slightly shifted to the blue. Their half-width is not larger than 18 km s  -1   and is mainly determined by the spectral resolution or instrumental broadening. They likely originate from the denser partially ionized regions close to the star or a sort of a chromosphere (temperature inversion). The increased emission is sometimes accompanied by an occurrence of an underlying broader absorption. This indicates some phenomenon cooling the photosphere and transferring the energy to the slowly expanding chromosphere. Again, such emission lines are usually seen in RCB stars during deep declines but here we observe them during the maximum light. Hot RCB stars may show emission lines at maximum light, but they are usually stronger, broader, double-peaked C  II , He  I , O  I , and Fe  II  lines that likely originate from a disk wind  ( 25 ;  84 ) . Hence, our star with transient, weak, and sharp Fe  II  emission may represent an evolutionary link between RCB and hot RCB stars. The brightness of the star is illustrated in Fig.   12  . There is no significant fading of the star or significant pulsation activity at the moment when the second spectrum was taken. However, there might have been a weak dimming event between the spectra seen in ATLAS-o filter. In the future, it might be interesting to study these lines and their variability in more detail to see whether they are associated with some other phenomena. Similar sharp emission features were detected in the cores of broader Ca  II  IR absorption lines, which also show an enhanced absorption in the blue wing as seen in Fig.   11  .
+In addition to the above-mentioned [OI] 6300, in this second spectrum we also detected a weak forbidden emission line [OI] 5577 from the star.
+Apart from that, some blended absorption spectral features at 5018, 5169, 6148, 6157, and 6455 Å significantly changed their shapes. 
+ 
+ 
+ 
+  8  Model of the atmosphere 
+
+ 
+ To estimate the properties of the star, such as its temperature and chemical composition, we calculated a sequence of atmosphere models using the code TLUSTY  ( 40 ;  41 ) .
+This is a state-of-the-art code well known for not being restricted to the local thermodynamical equilibrium (LTE). However, it has never been used to calculate atmosphere models of such HdC supergiants. That is why we briefly describe the basic assumptions and setup. We used the version 209v, which was modified by IH to model hydrogen-deficient, helium- and metal-rich atmospheres of WDs  ( 9 ) . These are 1D models assuming hydrostatic, radiative, and convective equilibrium. It was difficult to converge the models, which is why we restricted ourselves to LTE only. We assumed line blanketing from iron lines and continuum opacities arising from these ions:
+H  I , He  I , C  I-II , O  I-II , Mg  II , Al  II-III , Si  II-III , and Fe  I-III . The convective transport of energy was not very strong, which is why we turned it off completely. Molecules were not considered either. The optically thick part of the atmosphere features a density inversion (see Fig.  13  ).
+It was noticed before by   2   and was associated with the ionization of He and the resulting decrease in the mean molecular weight. This density inversion may be driving pulsations via the so-called strange mode instability  ( 32 ) .
+Our 1D static atmosphere models only represent an approximation of the true behavior of the star, which will require a more detailed analysis in the future, but we feel that they are sufficient for the purpose of the present study. 
+ 
+ 
+ Synthetic spectra from the atmosphere models were calculated using the code SYNSPEC  ( 41 ) . These were compared with the observed spectra and new atmosphere models and new spectra were calculated and iterated to fit the observations changing the abundance of one chemical element at the time. In this way both the synthetic spectra and the atmosphere models are consistent with the chemical composition. Taking into account the instrumental broadening, we estimated the projected rotational velocity,     v  ​   sin  ⁡  i    v\sin i   , of the star of about 10-20 km s  -1  .
+Based on the synthetic spectra, the effective temperature of the star is approximately 10000-12000 K
+(see e.g., a comparison of our C  I-II  lines from Fig.   8   with Fig. 1 of   65  ).
+Our final model has      T  eff   =  11200   T_{\rm eff}=11200    K,      log  ⁡  g   =  1.3   \log g=1.3    (cgs) K, and microturbulence of 8 km s  -1    ( 3 ) . The chemical composition corresponding to this model is given in Table   2   in the form of an abundance of some element,    E  E   , defined as number densities relative to helium: 
+ 
+
+  
+  
+       A  ⁡   (  E  )    =    log  ⁡    N  ⁡   (  E  )     N  ⁡   (   H  ​  e   )      +  12    .   A(E)=\log\frac{N(E)}{N(He)}+12.    
+  
+  (2)    
+ 
+ Note that abundances of RCB stars,     A  ⁡   (   R  ​  C  ​  B   )    A(RCB)   , are often given in a slightly different scale. Assuming that the mass fraction of hydrogen is negligible, these abundances can be expressed as 
+ 
+
+  
+  
+       A  ⁡   (   R  ​  C  ​  B   )    =    log  ⁡    N  ⁡   (  E  )     N  ⁡   (   H  ​  e   )      +  11.52    .   A(RCB)=\log\frac{N(E)}{N(He)}+11.52.    
+  
+  (3)    
+ 
+ The scale is shifted by about 0.48 dex. This unconventional scaling is motivated by the assumption that RCB stars originated from initially normal stars with approximately solar chemical composition. Nuclear reactions changed their chemical composition, but the total number of nucleons remained conserved. We can compare the chemical composition of our star with the chemical composition of the hottest RCB star V3795 Sgr (     T  eff   =  8000   T_{\rm eff}=8000    K) and the coolest EHe star BD1 ∘ 4381 (     T  eff   =  8500   T_{\rm eff}=8500    K) from the sample of   3  . The abundances are displayed in Fig.  14  . As can be seen, our star is slightly more enriched in CNO elements, but its overall chemical composition resembles that of BD1 ∘ 4381 quite well. 
+ 
+ 
+ Synthetic spectra are shown in Figs.   8  ,   9  ,   10  , and   11  . Synthetic Fe  II  lines from low excitation lines are too deep. Many of these occur in emission in our second spectrum. Most of the C  I  lines in synthetic spectra are too strong, which confirms the so-called carbon problem  ( 3 ) . 
+ 
+ 
+ 
+ 
+  
+        
+  
+      
+  Figure 13:  
+Atmosphere models. The temperature structure is in the upper panel. A close look at the density inversion is in the lower panel. 
+ 
+ 
+  Table 2:  
+Chemical composition of the stellar atmosphere. 
+ 
+ 
+ 
+ Element 
+ A  
+ 
+ 
+ 
+ H 
+ ¡6.00  
+ 
+ He 
+ 12.00  
+ 
+ C 
+ 10.00  
+ 
+ N 
+ 8.70  
+ 
+ O 
+ 9.48  
+ 
+ Ne 
+ 8.48  
+ 
+ Mg 
+ 6.30  
+ 
+ Al 
+ 5.78  
+ 
+ Si 
+ 6.30  
+ 
+ P 
+ 5.11  
+ 
+ S 
+ 7.00  
+ 
+ Ca 
+ 5.00  
+ 
+ Ti 
+ 3.85  
+ 
+ Cr 
+ 4.48  
+ 
+ Fe 
+ 6.48  
+ 
+ Ni 
+ 5.48  
+ 
+ 
+ 
+ 
+  
+    
+  Figure 14:  
+Abundances of our star (red asterisks) compared to the hottest RCB and the coolest EHe stars (circles) from the sample of   3  . 
+ 
+ 
+ 
+  9  Interpretation and discussion 
+
+ 
+  9.1  RCB fadings versus eclipses 
+
+ 
+ From the very beginning, we labeled the two dimming events that occurred in 1949 and 2015 as eclipse-like events. However, we cannot completely rule out the possibility that these are the usual fading events typical of an RCB star. A rule of thumb is that three eclipses are necessary to definitely confirm the eclipses. This is especially true for dusty eclipses, which may change their shapes but not the period. In our case, one will have to wait till 2080 for such confirmation. At present we argue that: typical fading events are 1-9 mag deep with a median depth of about 4.6 mag; they are highly asymmetric with a steep ingress and shallow egress; and only 6% of isolated fadings are longer than 2 yr  ( 22 ) . The RCB fading events in the optical are usually accompanied by a response in the IR region, which does not seem to be the case here. Our eclipses would be fairly unusual fading events.
+We would like to note that the Gaia DR3 astrometric fit would not be sensitive to such a long binary star period. Hence, it is no surprise that the star is not included in the Gaia DR3 Part 3. Non-single stars catalog  ( 30 ) . That is why we proceeded with an analysis as if it were an eclipsing binary star. 
+ 
+ 
+ To get an idea of the size of the system, we assumed the mass of our RCB star to be about      M  1  ⋆   =  1   M_{1}^{\star}=1    M ⊙  and that the mass of the companion is similar, i.e.,      M  2  ⋆   =  1   M_{2}^{\star}=1    M ⊙ . Given the orbital period of 66 yr, the separation of stars, assuming circular orbits, would be about 20 au. Assuming the minimum masses for the two stars to be about      M  1  ⋆   =  0.6   M_{1}^{\star}=0.6    M ⊙  and      M  2  ⋆   =  0.1   M_{2}^{\star}=0.1    M ⊙  would shrink their separation to 14 au. Pushing the mass of the companion to the limits and assuming masses of 6 M ⊙ 
+and 1 M ⊙  for the companion and RCB star, respectively, the separation would be about 31 au.
+These values are slightly larger than the size of the dust cloud produced by the RCB star (7 au), which is the second black body causing the IR excess (see Sec.   6  ).
+However, the SED model assumed a spherical and optically thick object. In reality the dust cloud will be optically thin, at least at the edges, and hence larger. It means that the stellar companion will likely be close to the edge of this dust cloud. One might speculate that a spherical dust cloud around the RCB star, which causes the IR excess, overflows the Roche lobe, creating a dusty disk around the companion.
+There is likely an inner hole in the dust cloud due to dust sublimation in the vicinity of such a hot and luminous RCB supergiant. Assuming a sublimation temperature of carbon dust of 1400 K, gray dust opacity, and a luminosity of the RCB star of 4700     L  ⊙   L_{\odot}   , the dust snow line would be located at about 2.7 au. 
+ 
+ 
+ Assuming the circular orbit of the stars at the separation of     a  =  20   a=20    au, one would get a mutual velocity of the stars,     v  =    2  ​  π  ​  a   /  P    v=2\pi a/P   , of about 9 km s  -1  . Then the sum of the radii of both components would be       R  1  ⋆   +   R  2  ⋆    =   v  ​   t  e     R^{\star}_{1}+R^{\star}_{2}=vt_{e}    and assuming a duration of the second half of the eclipse of about      t  e   =  1.7   t_{e}=1.7    yr would result in       R  1  ⋆   +   R  2  ⋆    =  3.3   R^{\star}_{1}+R^{\star}_{2}=3.3    au. The size of the RCB star is much smaller than that; hence, the radius of the secondary component would be about      R  2  ⋆   ≈  3.2   R^{\star}_{2}\approx 3.2    au. If the occulting object were a star, it would have to be a supergiant and would clearly dominate the SED at longer wavelengths.
+For example if its temperature were T=2000 K then its luminosity at such a radius would be 7000     L  ⊙   L_{\odot}   . We would see it in the SED and in the spectra, but we do not. This means that the occulting object cannot be a star but is most likely a cool dusty disk. Its luminosity seems to be too low to explain the second black body from Sec.  6  . Given the smooth shape of the egress of the eclipse, the disk is likely optically thin at the edges. Assuming the duration of the egress to be about 4.1 yr (see Sec.   4   or Fig.   5  ) would result in a record-breaking disk radius of about 7.9 au or even bigger if the masses of the components were higher than 1 M ⊙ .
+Obviously, the dust disk will be centered around the companion object with the mass     M  2  ⋆   M_{2}^{\star}    and be supported by its gravity. The dust would likely originate from the RCB star and could be transferred to the Roche lobe of the companion by the stellar wind and radiation pressure.
+Assuming the disk radius of 3.2 au means that the relative Hill sphere of the companion     H  =    R  2  ⋆   /  a    H=R^{\star}_{2}/a    is larger than      3.2  /  20   =  0.16   3.2/20=0.16   . From this, based on the analytical approximation of the effective Roche lobe radius by   27  , it follows that the mass ratio of the companion must be larger than       M  2  ⋆   /   M  1  ⋆    =  0.05   M^{\star}_{2}/M^{\star}_{1}=0.05   . Given the masses of RCB stars, this means that the companion could also be a massive brown dwarf but a red dwarf star would statistically be the most likely. 
+ 
+ 
+ The very long orbital period indicates that we are very fortunate to find a system with such an edge-on inclination to observe the eclipses. The probability of eclipses depends on the size of the RCB star,     R  1  ⋆   R^{\star}_{1}   , and vertical extent of the disk,     H  D   H_{D}   , and is about      (    R  1  ⋆   +   H  D    )   /  a   (R^{\star}_{1}+H_{D})/a   .
+To cause such a deep eclipse, the vertical extent of the disk must be comparable to the size of the RCB star or larger. However, the flat bottom of the eclipse indicates that a small piece of RCB star may still be visible during the eclipse. Hence, assuming that the vertical extent of the disk is about the same as the size of the RCB star and     a  =  20   a=20    au we get an estimate of the probability of eclipses of about 0.01.
+This would mean that there likely are many more non-eclipsing systems of this kind. 
+ 
+ 
+ 
+  9.2  Model of the dust disk and its transit 
+
+ 
+ To verify the feasibility of our interpretation, namely that the eclipse is caused by the transit of a huge dusty disk in front of the RCB star, we developed the following model
+of the disk and eclipse.
+We used the radiative transfer code Shellspec  ( 12 )  to calculate the light curves. The code was modified to account for dust particles with an optional grain size.
+We assumed a dusty disk made of homogeneous spherical carbon grains. Their opacities were the ones of   8  , which are based on the refractive index measurements from   43  .
+Following on our estimates above, it was assumed that the disk has a radius of 3.2 au and is
+orbiting the RCB star on a circular orbit with a separation of about 20 au and an orbital period of about 66 yr.
+We assumed the properties of the RCB star from Sect.   6   (      T  1   =   11000  ​  K    ,    R  1   =   19  ​   R  ⊙      T_{1}=11000\,{\rm K},R_{1}=19\,R_{\odot}   ,      E  ⁡   (   B  −  V   )    =  1.29   E(B-V)=1.29    mag).
+The limb darkening of the RCB star was treated using the quadratic limb darkening law and the limb darkening coefficients were taken from   17  . 
+ 
+ 
+ The Shellspec code offers a few predefined structures. We used a disk-like structure called the NEBULA. It is composed of gas and dust, but we turned off the gas opacity because it is usually much smaller than the dust opacity. The disk properties are described in the cylindrical coordinates     (  r  ,  z  )   (r,z)    aligned with the disk. It has the following radial temperature behavior, which is identical for both gas and dust: 
+ 
+
+  
+  
+       T  ⁡   (  r  )    =    T   i  ​  n    ​    (   r  /   r  in    )    e  ​  t  ​  m  ​  p      ,   T(r)=T_{in}(r/r_{\rm in})^{etmp},    
+  
+  (4)    
+ 
+ where     T   i  ​  n    T_{in}    is the temperature at the inner disk radius,     r  in   r_{\rm in}   ,
+which we put equal to the carbon dust condensation temperature of 1400 K  ( 33 ) .
+Such temperature behavior is expected for irradiated disks with a typical value of      e  ​  t  ​  m  ​  p   =   −  0.5    etmp=-0.5   .
+The dust temperature and its thermal radiation do not play a crucial role in the optical domain. 
+ 
+ 
+ Vertical density profiles of gas and dust, as well as the thickness of the disk, are controlled
+by the scale height,    H  H   , which is a function of radius,
+Keplerian velocity,    v  v   , and the speed of sound,     c  s   c_{\rm s}   : 
+ 
+
+  
+  
+       H  ⁡   (  r  )    =    h  e   ​     c  s   ​   (  r  )     v  ⁡   (  r  )     ​  r    .   H(r)=h_{\rm e}\frac{c_{\rm s}(r)}{v(r)}r.    
+  
+  (5)    
+ 
+ Such behavior is expected for steady-state circular accretion disks.
+We introduced an extra free parameter,     h  e   h_{\rm e}   , which might be adjusted to fit the observations, expand the pressure scale height, and for example mimic the effect of turbulence,
+chemical composition, or the mass of the central body.
+We assumed a circular Keplerian velocity: 
+ 
+
+  
+  
+       v  ⁡   (  r  )    =    G  ​    M  2  ⋆   r      ,   v(r)=\sqrt{G\frac{M^{\star}_{2}}{r}},    
+  
+  (6)    
+ 
+ where    G  G    is the gravitational constant and     M  2  ⋆   M^{\star}_{2}    is the unknown mass in the center of the disk, which we assumed to be      M  2  ⋆   =   1  ​   M  ⊙     M^{\star}_{2}=1M_{\odot}   .
+The speed of sound is 
+ 
+
+  
+  
+        c  s   ​   (  r  )    =     γ  ​  k  ​  T  ​   (  r  )    /  μ     ,   c_{\rm s}(r)=\sqrt{\gamma kT(r)/\mu},    
+  
+  (7)    
+ 
+ where    γ  \gamma    is an adiabatic index,    k  k    is the Boltzmann constant, and    μ  \mu    is the mean molecular weight.
+We assumed that the surface dust density,     Σ  r   \Sigma_{r}   , varies as a power law: 
+ 
+
+  
+  
+       Σ  r   =    Σ   r  in    ​    (   r  /   r  in    )    e  ​  d  ​  e  ​  n      ,   \Sigma_{r}=\Sigma_{r_{\rm in}}(r/r_{\rm in})^{eden},    
+  
+  (8)    
+ 
+ where      r  in   ,   Σ   r  in    ,   e  ​  d  ​  e  ​  n    r_{\rm in},\Sigma_{r_{\rm in}},eden    are the inner radius of the disk, a surface density at that point, and a density exponent, respectively.
+Further, we assumed the Gaussian vertical density distribution that is
+typical of steady-state gas-pressure dominated accretion disks: 
+ 
+
+  
+  
+       ρ  ⁡   (  r  ,  z  )    =    ρ  ⁡   (  r  ,  0  )    ​   exp  ⁡   (   −    z  2    2  ​   H  2      )      .   \rho(r,z)=\rho(r,0)\exp\left(-\frac{z^{2}}{2H^{2}}\right).    
+  
+  (9)    
+ 
+ Its mid-plane gas or dust density,     ρ  ⁡   (  r  ,  0  )    \rho(r,0)   , was determined (as a function of
+the distance) from the surface density and the vertical scale height,
+   H  H   , using the relation 
+ 
+
+  
+  
+       Σ  r   =     2  ​  π    ​  H  ​   (  r  )   ​  ρ  ​   (  r  ,  0  )     .   \Sigma_{r}=\sqrt{2\pi}H(r)\rho(r,0).    
+  
+  (10)    
+ 
+ Our disk has a flared geometry, which means that it gets thicker at larger distances from its center. We assumed that the disk and RCB star suffer the same interstellar extinction as in the Sect.   6  . During an eclipse of a bright star by dust, it is important to consider the non-isotropic scattering of light because we are in the forward scattering regime (star-dust-observer aligned), which may be very strong  ( 11 ) . We took it into account using the dust phase functions from   8  . In this particular case of carbon grains, we found that it is not very important. Once we have such a 3D model of the dusty disk, we let it transit the RCB star. The Shellspec code solves a simple radiative transfer along the line of sight and computes emerging intensities. They are shown in the form of a 2D image in Fig.   16  . These intensities are integrated over the 2D image to get the fluxes. Fluxes as a function of time constitute the light curve. 
+ 
+ 
+ We investigated different inner disk radii, mid-plane dust densities, radial density exponents, vertical pressure scale heights, and dust grain radii and their effects on the eclipse light curve.
+We found a model that can describe the observed eclipse reasonably well.
+The properties of this model are summarized in the Table   3  , the model light curves are shown in Fig.   15  , and the 2D image of the central part of the eclipse is shown in Fig.   16  .
+As can be seen, such disk transits can be used to study the disk and dust properties. For example
+its radial density exponent of 0.95 is in agreement with the values found earlier (1.0-0.6) by   10   and   7   for the gas accretion disks around early-type stars. It is slightly smaller than the exponent of the radial surface density profile in the minimum-mass solar nebula model of 1.5  ( 37 )  or the similar exponent derived for other stars with multiple planets based on the so-called minimum-mass extrasolar nebula model (1.6-1.75)  ( 15 ;  24 ) .
+The vertical pressure scale height of the disk depends also on the mass of the body inside the disk and the value of      h  e   =  2   h_{e}=2    indicates that the observed vertical density structure is in reasonable agreement with the steady-state model of the disk.
+Carbon grains with a typical size of about 0.06 micron seem to represent the color dependence of the central part of the eclipse best. The total mass of these grains
+in the disk is about      M  D   =    1 10   −  12    ​   M  ⊙   ​   (    4 10   −  7    ​   M  ⊕    )     M_{D}=1\,10^{-12}M_{\odot}(4\,10^{-7}M_{\oplus})   . This is at least 4 orders of magnitude less than the minimum amount of dust causing the IR excess (see Sec.   6  ). Based on the eclipse at optical wavelengths, we cannot exclude the presence of bigger grains that are significantly less active in the optical region. It is apparent that this dusty disk is a different dust structure than the one causing the IR excess, given that its size and mass are insufficient to produce the observed excess. 
+ 
+ 
+ One could also propose that the central flat part of the eclipse is a classical total eclipse. Assuming     a  =  20   a=20    au, this would require a secondary star with a radius of about     80  ​   R  ⊙    80R_{\odot}    and brightness in the optical region comparable to the RCB star. We should see such a secondary star in the spectra but we do not. At the same time, it is not in accord with a dimming event that is deeper than the eclipse. We therefore do not consider this total eclipse scenario to be plausible. Nevertheless, the situation may be more complicated with such a secondary star embedded inside the dark dusty disk. There are so many unknowns about this system, which is why our pure dark dusty disk model should be considered only as a demonstration that works reasonably well.
+We certainly do not claim that it is the only possible model. The main unknown is the object in the center of the disk. It could affect the central part of the eclipse significantly. 
+ 
+ 
+  Table 3:  Parameters of the eclipsing disk and stars. 
+ 
+ 
+ 
+ Param. 
+ Value  
+ 
+ Disk  
+ 
+      r  in   ​   [   R  ⊙   ]    r_{\rm in}[R_{\odot}]    
+ 40  
+ 
+      r  out   ​   [   R  ⊙   ]    r_{\rm out}[R_{\odot}]    
+ 600  
+ 
+     h  e   h_{\rm e}    [] 
+ 2  
+ 
+ i [deg] 
+ 90.  
+ 
+     T   i  ​  n    T_{in}    [K] 
+ 1400  
+ 
+ etmp [] 
+ -0.5  
+ 
+      ρ  ⁡   (   r  in   ,  0  )    ​   [   g  /   cm  3    ]    \rho(r_{\rm in},0)\rm[g/cm^{3}]    
+ 6.7     10   −  18    10^{-18}     
+ 
+ eden [] 
+ -0.95  
+ 
+     r   g  ​  r  ​  a  ​  i  ​  n    r_{grain}    [mic] 
+ 0.06  
+ 
+      M  D   ​   [   M  ⊕   ]    M_{D}[M_{\oplus}]    
+     4 10   −  7    4\,10^{-7}     
+ 
+ Stars  
+ 
+      R  1  ⋆   ​   [   R  ⊙   ]    R^{\star}_{1}[R_{\odot}]    
+ 19  
+ 
+      M  1  ⋆   ​   [   M  ⊙   ]    M^{\star}_{1}[M_{\odot}]    
+ 1  
+ 
+      T  1  ⋆   ​   [  K  ]    T^{\star}_{1}[K]    
+ 11000  
+ 
+      M  2  ⋆   ​   [   M  ⊙   ]    M^{\star}_{2}[M_{\odot}]    
+ 1  
+ 
+ a [au] 
+ 20  
+ 
+ E(B-V) [mag] 
+ 1.29  
+ 
+ 
+ 
+ 
+  
+    
+  Figure 15:  Comparison of the eclipse observations with our model. All observations and models were offset to the same level. Observations are: Gaia/RP-red, Gaia/BP-blue, ASAS-SN/V-green. 
+ 
+ 
+  
+   
+  Figure 16:  Eclipse of the RCB star (blue circle) at Gaia RP passband and phase -0.0012. The picture zooms on the central part of the disk. Colors are coupled to the logarithm of the observed intensity in erg cm  -2   s  -1   Hz  -1   sterad  -1  . 
+ 
+ 
+ 
+ 
+  10  Conclusions 
+
+ 
+ The main conclusions of this work are summarized below. 
+ 
+ 
+ 
+  •  
+ 
+ We searched for eclipse-like events in RCB stars that might be indicative of a binary companion
+and found one star of this kind. If confirmed this would be the first binary RCB star.
+Unfortunately, the nature of the companion is not known and it could be a star or even a brown dwarf. 
+  
+  •  
+ 
+ The star features three major dimming events. An event that occurred in 1999 is an RCB fading event.
+However, a more than 3 yr long dimming event centered on February 2015 is likely an eclipse of the RCB star by a dusty disk associated with the companion. Another dimming event centered on May 1949 is probably the same primary eclipse. This would mean that this RCB star is an eclipsing binary with the second-longest orbital period of about 66 yr and possibly with the largest dust disk. 
+  
+  •  
+ 
+ We developed a model of the disk and of the eclipse. The model
+can reproduce a ram ♈-like shape of the eclipse, its duration, and its color dependence reasonably well. The dusty disk is made of small carbon grains, its radius is more than 3 au (possibly exceeding 8 au), and contains about      10   −  12    ​   M  ⊙   ​   (    4 10   −  7    ​   M  ⊕    )    10^{-12}M_{\odot}(4\,10^{-7}M_{\oplus})    of dust. It was demonstrated that such transiting dusty disks offer us a unique opportunity to determine the radial and vertical structure of the disk. 
+  
+  •  
+ 
+ The star has a clear IR excess. It is common for RCB stars and is due to their dusty envelopes.
+The fact that IR excess is well described by a single black body clearly separated from the radiation in the optical region indicates that IR excess is caused by particles larger than 1 micron while smaller and hotter particles are depleted. The size of the dusty envelope is larger than 7 au, with the total amount of dust more than      1 10   −  8    ​   M  ⊙   ​   (    3 10   −  3    ​   M  ⊕    )    1\,10^{-8}M_{\odot}(3\,10^{-3}M_{\oplus})   . IR brightness is variable with a possible period of about 7 yr. 
+  
+  •  
+ 
+ The follow-up spectroscopy confirms that the primary source of light is a hydrogen-deficient carbon-rich star. It features strong He  I , Ne  I , and C  II  absorption lines. Apart from that, we detected sharp Fe  II  emission lines, which likely originate from a hotter chromosphere-like region. They are variable and accompanied by an underlying broader absorption, indicating that heating of the chromosphere is associated with cooling underneath. We also detected narrow forbidden [OI] emission lines during maximum brightness, which indicate the presence of a vast low-density oxygen-rich nebula. The star features extremely strong DIBs. 
+  
+  •  
+ 
+ Atmospheric models indicate a strong density inversion in the deeper layers and temperature of about 11000 K. Its chemical composition resembles some cool EHe stars. 
+  
+  •  
+ 
+ We also confirmed exceptionally strong pulsation activity of the star. 
+  
+ 
+ 
+ 
+ With its temperature of 11000 K, RCB and EHe-like abundances, and the presence of emission lines, this star is bridging the properties and evolution of cool and hot RCBs as well as EHe stars.
+It may also offer an important hint about the nature of RCB stars, which are supposed to be merger products, and hence not present in close binary systems.
+The probability of such eclipses at such long orbital periods is quite small (about 1%).
+Hence, we encourage researchers to search for other similar non-eclipsing RCB binaries.
+If RCB stars are mergers, then this was originally a triple star. One might speculate and suggest that the existence of a third star is not an accident. It might have absorbed the angular momentum from the inner close binary, shortening its orbital period and thus facilitating formation of the merger. The short period and contact binaries (some of which are precursors of the common envelope phase) are well known to reside in triple or multiple systems and the distant companion might have helped to shorten their orbital periods  ( 74 ;  88 ) . 
+ 
+ 
+ Data availability 
+
+ 
+ The NOT spectra presented in this article are archived at the CDS (unistra.fr) and can be accessed via []. 
+ 
+ 
+ Acknowledgements. 
+Authors would like to thank Prof. Geoffrey Clayton for valuable comments that helped to improve the manuscript significantly, Dr. Richard Komžík for his help with data mining, Dr. John Telting for his advice and info about the FIES instrument, and Prof. Martin Asplund for explaining details of his abundance scale.
+JB was supported by the VEGA 2/0033/26 and APVV-24-0160 grants.
+This work has made use of data provided by Digital Access to a Sky Century @ Harvard (DASCH), which has been partially supported by NSF grants AST-0407380, AST-0909073, and AST-1313370. Work on DASCH Data Release 7 received support from the Smithsonian American Women’s History Initiative Pool.
+Based on observations obtained with the Samuel Oschin Telescope 48-inch and the 60-inch Telescope at the Palomar Observatory as part of the Zwicky Transient Facility project.
+ZTF is supported by the National Science Foundation under Grants No. AST-1440341 and AST-2034437 and a collaboration including current partners Caltech, IPAC, the Weizmann Institute for Science, the Oskar Klein Center at Stockholm University, the University of Maryland, Deutsches Elektronen-Synchrotron and Humboldt University, the TANGO Consortium of Taiwan, the University of Wisconsin at Milwaukee, Trinity College Dublin, Lawrence Livermore National Laboratories, IN2P3, University of Warwick, Ruhr University Bochum, Northwestern University and former partners the University of Washington, Los Alamos National Laboratories, and Lawrence Berkeley National Laboratories.
+Operations are conducted by COO, IPAC, and UW.
+This publication makes use of data products from the Wide-field Infrared Survey Explorer, which is a joint project of the University of California, Los Angeles, and the Jet Propulsion Laboratory/California Institute of Technology, funded by the National Aeronautics and Space Administration.
+This publication also makes use of data products from NEOWISE, which is a project of the Jet Propulsion Laboratory/California Institute of Technology, funded by the Planetary Science Division of the National Aeronautics and Space Administration.
+This work has made use of data from the European Space Agency (ESA) mission
+ Gaia  ( https://www.cosmos.esa.int/gaia ), processed by the  Gaia 
+Data Processing and Analysis Consortium (DPAC,
+ https://www.cosmos.esa.int/web/gaia/dpac/consortium ). Funding for the DPAC
+has been provided by national institutions, in particular the institutions
+participating in the  Gaia  Multilateral Agreement.
+This publication makes use of VOSA,
+developed under the Spanish Virtual Observatory project supported
+from the Spanish MICINN through grant AyA2008-02156.
+This research has made use of the International Variable Star Index (VSX) database, operated at AAVSO, Cambridge, Massachusetts, USA.
+IRAF is distributed by the National Optical Astronomy Observatory, which is operated by the Association of Universities for Research in Astronomy (AURA) under cooperative agreement with the National Science Foundation.
+Based on observations made with the Nordic Optical Telescope, owned in collaboration by the University of Turku and Aarhus University, and operated jointly by Aarhus University, the University of Turku and the University of Oslo, representing Denmark, Finland and Norway, the University of Iceland and Stockholm University at the Observatorio del Roque de los Muchachos, La Palma, Spain, of the Instituto de Astrofisica de Canarias. The NOT data were obtained under program ID 71-405.
+
+ 
+ 
+ 
+ 
+ References 
+
+ 
+  AAVSO (2025) 
+  AAVSO 
+ 
+  AAVSO international database .
+ 
+ Note:  Available at:  https://www.aavso.org/data-download Accessed 18 Nov 2025 
+ 
+ Cited by:   §3  .
+  
+  Asplund  et al.  (1997) 
+  M. Asplund, B. Gustafsson, D. Kiselman, and K. Eriksson 
+ 
+  Line-blanketed model atmospheres for R Coronae Borealis stars and hydrogen-deficient carbon stars. .
+ 
+  A&amp;A   318 ,  pp. 521–534 .
+ 
+ External Links:   ADS entry  
+ 
+ Cited by:   §8  .
+  
+  Asplund  et al.  (2000) 
+  M. Asplund, B. Gustafsson, D. L. Lambert, and N. K. Rao 
+ 
+  The R Coronae Borealis stars - atmospheres and abundances .
+ 
+  A&amp;A   353 ,  pp. 287–310 .
+ 
+ External Links:   ADS entry  
+ 
+ Cited by:   §1  ,
+  Figure 14  ,
+  §8  ,
+  §8  ,
+  §8  .
+  
+  Bailer-Jones  et al.  (2021) 
+  C. A. L. Bailer-Jones, J. Rybizki, M. Fouesneau, M. Demleitner, and R. Andrae 
+ 
+  Estimating Distances from Parallaxes. V. Geometric and Photogeometric Distances to 1.47 Billion Stars in Gaia Early Data Release 3 .
+ 
+  AJ   161  ( 3 ),  pp. 147 .
+ 
+ External Links:   Document ,
+ 2012.05220 ,
+ ADS entry  
+ 
+ Cited by:   §2  ,
+  footnote 3  .
+  
+  Bayo  et al.  (2008) 
+  A. Bayo, C. Rodrigo, D. Barrado Y Navascués, E. Solano, R. Gutiérrez, M. Morales-Calderón, and F. Allard 
+ 
+  VOSA: virtual observatory SED analyzer. An application to the Collinder 69 open cluster .
+ 
+  A&amp;A   492  ( 1 ),  pp. 277–287 .
+ 
+ External Links:   Document ,
+ 0808.0270 ,
+ ADS entry  
+ 
+ Cited by:   §6  .
+  
+  Bellm  et al.  (2019) 
+  E. C. Bellm, S. R. Kulkarni, M. J. Graham, R. Dekany, R. M. Smith, R. Riddle, F. J. Masci, G. Helou, T. A. Prince, S. M. Adams, C. Barbarino, T. Barlow, J. Bauer, R. Beck, J. Belicki, R. Biswas, N. Blagorodnova, D. Bodewits, B. Bolin, V. Brinnel, T. Brooke, B. Bue, M. Bulla, R. Burruss, S. B. Cenko, C. Chang, A. Connolly, M. Coughlin, J. Cromer, V. Cunningham, K. De, A. Delacroix, V. Desai, D. A. Duev, G. Eadie, T. L. Farnham, M. Feeney, U. Feindt, D. Flynn, A. Franckowiak, S. Frederick, C. Fremling, A. Gal-Yam, S. Gezari, M. Giomi, D. A. Goldstein, V. Z. Golkhou, A. Goobar, S. Groom, E. Hacopians, D. Hale, J. Henning, A. Y. Q. Ho, D. Hover, J. Howell, T. Hung, D. Huppenkothen, D. Imel, W. Ip, Ž. Ivezić, E. Jackson, L. Jones, M. Juric, M. M. Kasliwal, S. Kaspi, S. Kaye, M. S. P. Kelley, M. Kowalski, E. Kramer, T. Kupfer, W. Landry, R. R. Laher, C. Lee, H. W. Lin, Z. Lin, R. Lunnan, M. Giomi, A. Mahabal, P. Mao, A. A. Miller, S. Monkewitz, P. Murphy, C. Ngeow, J. Nordin, P. Nugent, E. Ofek, M. T. Patterson, B. Penprase, M. Porter, L. Rauch, U. Rebbapragada, D. Reiley, M. Rigault, H. Rodriguez, J. van Roestel, B. Rusholme, J. van Santen, S. Schulze, D. L. Shupe, L. P. Singer, M. T. Soumagnac, R. Stein, J. Surace, J. Sollerman, P. Szkody, F. Taddia, S. Terek, A. Van Sistine, S. van Velzen, W. T. Vestrand, R. Walters, C. Ward, Q. Ye, P. Yu, L. Yan, and J. Zolkower 
+ 
+  The Zwicky Transient Facility: System Overview, Performance, and First Results .
+ 
+  PASP   131  ( 995 ),  pp. 018002 .
+ 
+ External Links:   Document ,
+ 1902.01932 ,
+ ADS entry  
+ 
+ Cited by:   §3  .
+  
+  Brož  et al.  (2021) 
+  M. Brož, D. Mourard, J. Budaj, P. Harmanec, H. Schmitt, I. Tallon-Bosc, D. Bonneau, H. Božić, D. Gies, and M. Šlechta 
+ 
+  Optically thin circumstellar medium in the    β  \beta    Lyr A system .
+ 
+  A&amp;A   645 ,  pp. A51 .
+ 
+ External Links:   Document ,
+ 2010.05541 ,
+ ADS entry  
+ 
+ Cited by:   §9.2  .
+  
+  Budaj  et al.  (2015) 
+  J. Budaj, M. Kocifaj, R. Salmeron, and I. Hubeny 
+ 
+  Tables of phase functions, opacities, albedos, equilibrium temperatures, and radiative accelerations of dust grains in exoplanets .
+ 
+  MNRAS   454 ,  pp. 2–27 .
+ 
+ External Links:   1505.08013 ,
+ Document ,
+ ADS entry  
+ 
+ Cited by:   §6  ,
+  §9.2  ,
+  §9.2  .
+  
+  Budaj  et al.  (2022) 
+  J. Budaj, A. Maliuk, and I. Hubeny 
+ 
+  WD 1145+017: Alternative models of the atmosphere, dust clouds, and gas rings .
+ 
+  A&amp;A   660 ,  pp. A72 .
+ 
+ External Links:   Document ,
+ 2203.07520 ,
+ ADS entry  
+ 
+ Cited by:   §8  .
+  
+  Budaj  et al.  (2005) 
+  J. Budaj, M. T. Richards, and B. Miller 
+ 
+  A Study of Synthetic and Observed H   α  \alpha    Spectra of TT Hydrae .
+ 
+  ApJ   623 ,  pp. 411–424 .
+ 
+ External Links:   astro-ph/0501108 ,
+ Document ,
+ ADS entry  
+ 
+ Cited by:   §9.2  .
+  
+  Budaj (2011) 
+  J. Budaj 
+ 
+  Effects of dust on light-curves of    ϵ  \epsilon    Aurigae-type stars .
+ 
+  A&amp;A   532 ,  pp. L12 .
+ 
+ External Links:   1107.3517 ,
+ Document ,
+ ADS entry  
+ 
+ Cited by:   §1  ,
+  §4  ,
+  §9.2  .
+  
+  Budaj (2019) 
+  J. Budaj 
+ 
+  Shellspec39 - A Tool for Modelling the Spectra, Light Curves, and Images of Interacting Binaries and Exoplanets .
+ 
+ In  Radiative Signatures from the Cosmos ,   K. Werner, C. Stehle, T. Rauch, and T. Lanz (Eds.) ,
+ 
+  Astronomical Society of the Pacific Conference Series , Vol.  519 ,  pp. 87 .
+ 
+ External Links:   Document ,
+ 2105.00346 ,
+ ADS entry  
+ 
+ Cited by:   §6  ,
+  §9.2  .
+  
+  Campbell  et al.  (2015) 
+  E. K. Campbell, M. Holz, D. Gerlich, and J. P. Maier 
+ 
+  Laboratory confirmation of C      60   {}_{60}         +   {}^{+}    as the carrier of two diffuse interstellar bands .
+ 
+  Nature   523  ( 7560 ),  pp. 322–323 .
+ 
+ External Links:   Document ,
+ ADS entry  
+ 
+ Cited by:   §7  .
+  
+  Cardelli  et al.  (1989) 
+  J. A. Cardelli, G. C. Clayton, and J. S. Mathis 
+ 
+  The relationship between infrared, optical, and ultraviolet extinction .
+ 
+  ApJ   345 ,  pp. 245–256 .
+ 
+ External Links:   Document ,
+ ADS entry  
+ 
+ Cited by:   §6  .
+  
+  Chiang and Laughlin (2013) 
+  E. Chiang and G. Laughlin 
+ 
+  The minimum-mass extrasolar nebula: in situ formation of close-in super-Earths .
+ 
+  MNRAS   431  ( 4 ),  pp. 3444–3455 .
+ 
+ External Links:   Document ,
+ 1211.1673 ,
+ ADS entry  
+ 
+ Cited by:   §9.2  .
+  
+  Christy  et al.  (2023) 
+  C. T. Christy, T. Jayasinghe, K. Z. Stanek, C. S. Kochanek, T. A. Thompson, B. J. Shappee, T. W. -S. Holoien, J. L. Prieto, S. Dong, and W. Giles 
+ 
+  The ASAS-SN catalogue of variable stars X: discovery of 116 000 new variable stars using G-band photometry .
+ 
+  MNRAS   519  ( 4 ),  pp. 5271–5287 .
+ 
+ External Links:   Document ,
+ 2205.02239 ,
+ ADS entry  
+ 
+ Cited by:   §3  .
+  
+  Claret and Bloemen (2011) 
+  A. Claret and S. Bloemen 
+ 
+  Gravity and limb-darkening coefficients for the Kepler, CoRoT, Spitzer, uvby, UBVRIJHK, and Sloan photometric systems .
+ 
+  A&amp;A   529 ,  pp. A75 .
+ 
+ External Links:   Document ,
+ ADS entry  
+ 
+ Cited by:   §9.2  .
+  
+  Clayton (2012) 
+  G. C. Clayton 
+ 
+  What Are the R Coronae Borealis Stars? .
+ 
+  J. of the AAVSO   40  ( 1 ),  pp. 539 .
+ 
+ External Links:   Document ,
+ 1206.3448 ,
+ ADS entry  
+ 
+ Cited by:   §1  ,
+  §1  .
+  
+  Clayton (1996) 
+  G. C. Clayton 
+ 
+  The R Coronae Borealis Stars .
+ 
+  PASP   108 ,  pp. 225 .
+ 
+ External Links:   Document ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Cox  et al.  (2005) 
+  N. L. J. Cox, L. Kaper, B. H. Foing, and P. Ehrenfreund 
+ 
+  Diffuse interstellar bands of unprecedented strength in the line of sight towards high-mass X-ray binary ¡ASTROBJ¿4U 1907+09¡/ASTROBJ¿ .
+ 
+  A&amp;A   438  ( 1 ),  pp. 187–199 .
+ 
+ External Links:   Document ,
+ ADS entry  
+ 
+ Cited by:   §7  .
+  
+  Crause  et al.  (2007) 
+  L. A. Crause, W. A. Lawson, and A. A. Henden 
+ 
+  Pulsation-decline relationships in R Coronae Borealis stars .
+ 
+  MNRAS   375  ( 1 ),  pp. 301–306 .
+ 
+ External Links:   Document ,
+ ADS entry  
+ 
+ Cited by:   §3  .
+  
+  Crawford  et al.  (2025) 
+  C. L. Crawford, J. Soon, G. C. Clayton, P. Tisserand, T. R. Bedding, C. J. Clark, and C. Lee 
+ 
+  A comprehensive study of the dust declines in R Coronae Borealis stars .
+ 
+  MNRAS   537  ( 3 ),  pp. 2635–2646 .
+ 
+ External Links:   Document ,
+ 2412.16393 ,
+ ADS entry  
+ 
+ Cited by:   §1  ,
+  §5  ,
+  §9.1  .
+  
+  Crawford  et al.  (2023) 
+  C. L. Crawford, P. Tisserand, G. C. Clayton, J. Soon, M. Bessell, P. Wood, D. A. García-Hernández, A. J. Ruiter, and I. R. Seitenzahl 
+ 
+  A spectral classification system for hydrogen-deficient carbon stars .
+ 
+  MNRAS   521  ( 2 ),  pp. 1674–1699 .
+ 
+ External Links:   Document ,
+ 2210.04416 ,
+ ADS entry  
+ 
+ Cited by:   §1  ,
+  §2  ,
+  §7  .
+  
+  Dai  et al.  (2020) 
+  F. Dai, J. N. Winn, K. Schlaufman, S. Wang, L. Weiss, E. A. Petigura, A. W. Howard, and M. Fang 
+ 
+  California-Kepler Survey. IX. Revisiting the Minimum-mass Extrasolar Nebula with Precise Stellar Parameters .
+ 
+  AJ   159  ( 6 ),  pp. 247 .
+ 
+ External Links:   Document ,
+ 2004.04847 ,
+ ADS entry  
+ 
+ Cited by:   §9.2  .
+  
+  De Marco  et al.  (2002) 
+  O. De Marco, G. C. Clayton, F. Herwig, D. L. Pollacco, J. S. Clark, and D. Kilkenny 
+ 
+  What Are the Hot R Coronae Borealis Stars? .
+ 
+  AJ   123  ( 6 ),  pp. 3387–3408 .
+ 
+ External Links:   Document ,
+ astro-ph/0203136 ,
+ ADS entry  
+ 
+ Cited by:   §1  ,
+  §7  ,
+  §7  ,
+  §7  .
+  
+  Dong  et al.  (2014) 
+  S. Dong, B. Katz, J. L. Prieto, A. Udalski, S. Kozlowski, R. A. Street, D. M. Bramich, Y. Tsapras, M. Hundertmark, C. Snodgrass, K. Horne, M. Dominik, and R. Figuera Jaimes 
+ 
+  OGLE-LMC-ECL-11893: The Discovery of a Long-period Eclipsing Binary with a Circumstellar Disk .
+ 
+  ApJ   788 ,  pp. 41 .
+ 
+ External Links:   1401.1195 ,
+ Document ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Eggleton (1983) 
+  P. P. Eggleton 
+ 
+  Aproximations to the radii of Roche lobes. .
+ 
+  ApJ   268 ,  pp. 368–369 .
+ 
+ External Links:   Document ,
+ ADS entry  
+ 
+ Cited by:   §9.1  .
+  
+  Feast  et al.  (2019) 
+  M. W. Feast, R. F. Griffin, G. H. Herbig, and P. A. Whitelock 
+ 
+  R Coronae Borealis: radial velocity and other observations, 1950-2007 .
+ 
+  MNRAS   482  ( 3 ),  pp. 4174–4187 .
+ 
+ External Links:   Document ,
+ 1810.10823 ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Gaia Collaboration  et al.  (2016) 
+  Gaia Collaboration, T. Prusti, J. H. J. de Bruijne, A. G. A. Brown, A. Vallenari, C. Babusiaux, C. A. L. Bailer-Jones, U. Bastian, M. Biermann, D. W. Evans, L. Eyer, F. Jansen, C. Jordi, S. A. Klioner, U. Lammers, L. Lindegren, X. Luri, F. Mignard, D. J. Milligan, C. Panem, V. Poinsignon, D. Pourbaix, S. Randich, G. Sarri, P. Sartoretti, H. I. Siddiqui, C. Soubiran, V. Valette, F. van Leeuwen, N. A. Walton, C. Aerts, F. Arenou, M. Cropper, R. Drimmel, E. Høg, D. Katz, M. G. Lattanzi, W. O’Mullane, E. K. Grebel, A. D. Holland, C. Huc, X. Passot, L. Bramante, C. Cacciari, J. Castañeda, L. Chaoul, N. Cheek, F. De Angeli, C. Fabricius, R. Guerra, J. Hernández, A. Jean-Antoine-Piccolo, E. Masana, R. Messineo, N. Mowlavi, K. Nienartowicz, D. Ordóñez-Blanco, P. Panuzzo, J. Portell, P. J. Richards, M. Riello, G. M. Seabroke, P. Tanga, F. Thévenin, J. Torra, S. G. Els, G. Gracia-Abril, G. Comoretto, M. Garcia-Reinaldos, T. Lock, E. Mercier, M. Altmann, R. Andrae, T. L. Astraatmadja, I. Bellas-Velidis, K. Benson, J. Berthier, R. Blomme, G. Busso, B. Carry, A. Cellino, G. Clementini, S. Cowell, O. Creevey, J. Cuypers, M. Davidson, J. De Ridder, A. de Torres, L. Delchambre, A. Dell’Oro, C. Ducourant, Y. Frémat, M. García-Torres, E. Gosset, J. -L. Halbwachs, N. C. Hambly, D. L. Harrison, M. Hauser, D. Hestroffer, S. T. Hodgkin, H. E. Huckle, A. Hutton, G. Jasniewicz, S. Jordan, M. Kontizas, A. J. Korn, A. C. Lanzafame, M. Manteiga, A. Moitinho, K. Muinonen, J. Osinde, E. Pancino, T. Pauwels, J. -M. Petit, A. Recio-Blanco, A. C. Robin, L. M. Sarro, C. Siopis, M. Smith, K. W. Smith, A. Sozzetti, W. Thuillot, W. van Reeven, Y. Viala, U. Abbas, A. Abreu Aramburu, S. Accart, J. J. Aguado, P. M. Allan, W. Allasia, G. Altavilla, M. A. Álvarez, J. Alves, R. I. Anderson, A. H. Andrei, E. Anglada Varela, E. Antiche, T. Antoja, S. Antón, B. Arcay, A. Atzei, L. Ayache, N. Bach, S. G. Baker, L. Balaguer-Núñez, C. Barache, C. Barata, A. Barbier, F. Barblan, M. Baroni, D. Barrado y Navascués, M. Barros, M. A. Barstow, U. Becciani, M. Bellazzini, G. Bellei, A. Bello García, V. Belokurov, P. Bendjoya, A. Berihuete, L. Bianchi, O. Bienaymé, F. Billebaud, N. Blagorodnova, S. Blanco-Cuaresma, T. Boch, A. Bombrun, R. Borrachero, S. Bouquillon, G. Bourda, H. Bouy, A. Bragaglia, M. A. Breddels, N. Brouillet, T. Brüsemeister, B. Bucciarelli, F. Budnik, P. Burgess, R. Burgon, A. Burlacu, D. Busonero, R. Buzzi, E. Caffau, J. Cambras, H. Campbell, R. Cancelliere, T. Cantat-Gaudin, T. Carlucci, J. M. Carrasco, M. Castellani, P. Charlot, J. Charnas, P. Charvet, F. Chassat, A. Chiavassa, M. Clotet, G. Cocozza, R. S. Collins, P. Collins, G. Costigan, F. Crifo, N. J. G. Cross, M. Crosta, C. Crowley, C. Dafonte, Y. Damerdji, A. Dapergolas, P. David, M. David, P. De Cat, F. de Felice, P. de Laverny, F. De Luise, R. De March, D. de Martino, R. de Souza, J. Debosscher, E. del Pozo, M. Delbo, A. Delgado, H. E. Delgado, F. di Marco, P. Di Matteo, S. Diakite, E. Distefano, C. Dolding, S. Dos Anjos, P. Drazinos, J. Durán, Y. Dzigan, E. Ecale, B. Edvardsson, H. Enke, M. Erdmann, D. Escolar, M. Espina, N. W. Evans, G. Eynard Bontemps, C. Fabre, M. Fabrizio, S. Faigler, A. J. Falcão, M. Farràs Casas, F. Faye, L. Federici, G. Fedorets, J. Fernández-Hernández, P. Fernique, A. Fienga, F. Figueras, F. Filippi, K. Findeisen, A. Fonti, M. Fouesneau, E. Fraile, M. Fraser, J. Fuchs, R. Furnell, M. Gai, S. Galleti, L. Galluccio, D. Garabato, F. García-Sedano, P. Garé, A. Garofalo, N. Garralda, P. Gavras, J. Gerssen, R. Geyer, G. Gilmore, S. Girona, G. Giuffrida, M. Gomes, A. González-Marcos, J. González-Núñez, J. J. González-Vidal, M. Granvik, A. Guerrier, P. Guillout, J. Guiraud, A. Gúrpide, R. Gutiérrez-Sánchez, L. P. Guy, R. Haigron, D. Hatzidimitriou, M. Haywood, U. Heiter, A. Helmi, D. Hobbs, W. Hofmann, B. Holl, G. Holland, J. A. S. Hunt, A. Hypki, V. Icardi, M. Irwin, G. Jevardat de Fombelle, P. Jofré, P. G. Jonker, A. Jorissen, F. Julbe, A. Karampelas, A. Kochoska, R. Kohley, K. Kolenberg, E. Kontizas, S. E. Koposov, G. Kordopatis, P. Koubsky, A. Kowalczyk, A. Krone-Martins, M. Kudryashova, I. Kull, R. K. Bachchan, F. Lacoste-Seris, A. F. Lanza, J. -B. Lavigne, C. Le Poncin-Lafitte, Y. Lebreton, T. Lebzelter, S. Leccia, N. Leclerc, I. Lecoeur-Taibi, V. Lemaitre, H. Lenhardt, F. Leroux, S. Liao, E. Licata, H. E. P. Lindstrøm, T. A. Lister, E. Livanou, A. Lobel, W. Löffler, M. López, A. Lopez-Lozano, D. Lorenz, T. Loureiro, I. MacDonald, T. Magalhães Fernandes, S. Managau, R. G. Mann, G. Mantelet, O. Marchal, J. M. Marchant, M. Marconi, J. Marie, S. Marinoni, P. M. Marrese, G. Marschalkó, D. J. Marshall, J. M. Martín-Fleitas, M. Martino, N. Mary, G. Matijevič, T. Mazeh, P. J. McMillan, S. Messina, A. Mestre, D. Michalik, N. R. Millar, B. M. H. Miranda, D. Molina, R. Molinaro, M. Molinaro, L. Molnár, M. Moniez, P. Montegriffo, D. Monteiro, R. Mor, A. Mora, R. Morbidelli, T. Morel, S. Morgenthaler, T. Morley, D. Morris, A. F. Mulone, T. Muraveva, I. Musella, J. Narbonne, G. Nelemans, L. Nicastro, L. Noval, C. Ordénovic, J. Ordieres-Meré, P. Osborne, C. Pagani, I. Pagano, F. Pailler, H. Palacin, L. Palaversa, P. Parsons, T. Paulsen, M. Pecoraro, R. Pedrosa, H. Pentikäinen, J. Pereira, B. Pichon, A. M. Piersimoni, F. -X. Pineau, E. Plachy, G. Plum, E. Poujoulet, A. Prša, L. Pulone, S. Ragaini, S. Rago, N. Rambaux, M. Ramos-Lerate, P. Ranalli, G. Rauw, A. Read, S. Regibo, F. Renk, C. Reylé, R. A. Ribeiro, L. Rimoldini, V. Ripepi, A. Riva, G. Rixon, M. Roelens, M. Romero-Gómez, N. Rowell, F. Royer, A. Rudolph, L. Ruiz-Dern, G. Sadowski, T. Sagristà Sellés, J. Sahlmann, J. Salgado, E. Salguero, M. Sarasso, H. Savietto, A. Schnorhk, M. Schultheis, E. Sciacca, M. Segol, J. C. Segovia, D. Segransan, E. Serpell, I. -C. Shih, R. Smareglia, R. L. Smart, C. Smith, E. Solano, F. Solitro, R. Sordo, S. Soria Nieto, J. Souchay, A. Spagna, F. Spoto, U. Stampa, I. A. Steele, H. Steidelmüller, C. A. Stephenson, H. Stoev, F. F. Suess, M. Süveges, J. Surdej, L. Szabados, E. Szegedi-Elek, D. Tapiador, F. Taris, G. Tauran, M. B. Taylor, R. Teixeira, D. Terrett, B. Tingley, S. C. Trager, C. Turon, A. Ulla, E. Utrilla, G. Valentini, A. van Elteren, E. Van Hemelryck, M. van Leeuwen, M. Varadi, A. Vecchiato, J. Veljanoski, T. Via, D. Vicente, S. Vogt, H. Voss, V. Votruba, S. Voutsinas, G. Walmsley, M. Weiler, K. Weingrill, D. Werner, T. Wevers, G. Whitehead, Ł. Wyrzykowski, A. Yoldas, M. Žerjal, S. Zucker, C. Zurbach, T. Zwitter, A. Alecu, M. Allen, C. Allende Prieto, A. Amorim, G. Anglada-Escudé, V. Arsenijevic, S. Azaz, P. Balm, M. Beck, H. -H. Bernstein, L. Bigot, A. Bijaoui, C. Blasco, M. Bonfigli, G. Bono, S. Boudreault, A. Bressan, S. Brown, P. -M. Brunet, P. Bunclark, R. Buonanno, A. G. Butkevich, C. Carret, C. Carrion, L. Chemin, F. Chéreau, L. Corcione, E. Darmigny, K. S. de Boer, P. de Teodoro, P. T. de Zeeuw, C. Delle Luche, C. D. Domingues, P. Dubath, F. Fodor, B. Frézouls, A. Fries, D. Fustes, D. Fyfe, E. Gallardo, J. Gallegos, D. Gardiol, M. Gebran, A. Gomboc, A. Gómez, E. Grux, A. Gueguen, A. Heyrovsky, J. Hoar, G. Iannicola, Y. Isasi Parache, A. -M. Janotto, E. Joliet, A. Jonckheere, R. Keil, D. -W. Kim, P. Klagyivik, J. Klar, J. Knude, O. Kochukhov, I. Kolka, J. Kos, A. Kutka, V. Lainey, D. LeBouquin, C. Liu, D. Loreggia, V. V. Makarov, M. G. Marseille, C. Martayan, O. Martinez-Rubi, B. Massart, F. Meynadier, S. Mignot, U. Munari, A. -T. Nguyen, T. Nordlander, P. Ocvirk, K. S. O’Flaherty, A. Olias Sanz, P. Ortiz, J. Osorio, D. Oszkiewicz, A. Ouzounis, M. Palmer, P. Park, E. Pasquato, C. Peltzer, J. Peralta, F. Péturaud, T. Pieniluoma, E. Pigozzi, J. Poels, G. Prat, T. Prod’homme, F. Raison, J. M. Rebordao, D. Risquez, B. Rocca-Volmerange, S. Rosen, M. I. Ruiz-Fuertes, F. Russo, S. Sembay, I. Serraller Vizcaino, A. Short, A. Siebert, H. Silva, D. Sinachopoulos, E. Slezak, M. Soffel, D. Sosnowska, V. Straižys, M. ter Linden, D. Terrell, S. Theil, C. Tiede, L. Troisi, P. Tsalmantza, D. Tur, M. Vaccari, F. Vachier, P. Valles, W. Van Hamme, L. Veltz, J. Virtanen, J. -M. Wallut, R. Wichmann, M. I. Wilkinson, H. Ziaeepour, and S. Zschocke 
+ 
+  The Gaia mission .
+ 
+  A&amp;A   595 ,  pp. A1 .
+ 
+ External Links:   Document ,
+ 1609.04153 ,
+ ADS entry  
+ 
+ Cited by:   §3  .
+  
+  Gaia Collaboration  et al.  (2023) 
+  Gaia Collaboration, A. Vallenari, A. G. A. Brown, T. Prusti, J. H. J. de Bruijne, F. Arenou, C. Babusiaux, M. Biermann, O. L. Creevey, C. Ducourant, D. W. Evans, L. Eyer, R. Guerra, A. Hutton, C. Jordi, S. A. Klioner, U. L. Lammers, L. Lindegren, X. Luri, F. Mignard, C. Panem, D. Pourbaix, S. Randich, P. Sartoretti, C. Soubiran, P. Tanga, N. A. Walton, C. A. L. Bailer-Jones, U. Bastian, R. Drimmel, F. Jansen, D. Katz, M. G. Lattanzi, F. van Leeuwen, J. Bakker, C. Cacciari, J. Castañeda, F. De Angeli, C. Fabricius, M. Fouesneau, Y. Frémat, L. Galluccio, A. Guerrier, U. Heiter, E. Masana, R. Messineo, N. Mowlavi, C. Nicolas, K. Nienartowicz, F. Pailler, P. Panuzzo, F. Riclet, W. Roux, G. M. Seabroke, R. Sordo, F. Thévenin, G. Gracia-Abril, J. Portell, D. Teyssier, M. Altmann, R. Andrae, M. Audard, I. Bellas-Velidis, K. Benson, J. Berthier, R. Blomme, P. W. Burgess, D. Busonero, G. Busso, H. Cánovas, B. Carry, A. Cellino, N. Cheek, G. Clementini, Y. Damerdji, M. Davidson, P. de Teodoro, M. Nuñez Campos, L. Delchambre, A. Dell’Oro, P. Esquej, J. Fernández-Hernández, E. Fraile, D. Garabato, P. García-Lario, E. Gosset, R. Haigron, J. -L. Halbwachs, N. C. Hambly, D. L. Harrison, J. Hernández, D. Hestroffer, S. T. Hodgkin, B. Holl, K. Janßen, G. Jevardat de Fombelle, S. Jordan, A. Krone-Martins, A. C. Lanzafame, W. Löffler, O. Marchal, P. M. Marrese, A. Moitinho, K. Muinonen, P. Osborne, E. Pancino, T. Pauwels, A. Recio-Blanco, C. Reylé, M. Riello, L. Rimoldini, T. Roegiers, J. Rybizki, L. M. Sarro, C. Siopis, M. Smith, A. Sozzetti, E. Utrilla, M. van Leeuwen, U. Abbas, P. Ábrahám, A. Abreu Aramburu, C. Aerts, J. J. Aguado, M. Ajaj, F. Aldea-Montero, G. Altavilla, M. A. Álvarez, J. Alves, F. Anders, R. I. Anderson, E. Anglada Varela, T. Antoja, D. Baines, S. G. Baker, L. Balaguer-Núñez, E. Balbinot, Z. Balog, C. Barache, D. Barbato, M. Barros, M. A. Barstow, S. Bartolomé, J. -L. Bassilana, N. Bauchet, U. Becciani, M. Bellazzini, A. Berihuete, M. Bernet, S. Bertone, L. Bianchi, A. Binnenfeld, S. Blanco-Cuaresma, A. Blazere, T. Boch, A. Bombrun, D. Bossini, S. Bouquillon, A. Bragaglia, L. Bramante, E. Breedt, A. Bressan, N. Brouillet, E. Brugaletta, B. Bucciarelli, A. Burlacu, A. G. Butkevich, R. Buzzi, E. Caffau, R. Cancelliere, T. Cantat-Gaudin, R. Carballo, T. Carlucci, M. I. Carnerero, J. M. Carrasco, L. Casamiquela, M. Castellani, A. Castro-Ginard, L. Chaoul, P. Charlot, L. Chemin, V. Chiaramida, A. Chiavassa, N. Chornay, G. Comoretto, G. Contursi, W. J. Cooper, T. Cornez, S. Cowell, F. Crifo, M. Cropper, M. Crosta, C. Crowley, C. Dafonte, A. Dapergolas, M. David, P. David, P. de Laverny, F. De Luise, and R. De March 
+ 
+  Gaia Data Release 3. Summary of the content and survey properties .
+ 
+  A&amp;A   674 ,  pp. A1 .
+ 
+ External Links:   Document ,
+ 2208.00211 ,
+ ADS entry  
+ 
+ Cited by:   §2  ,
+  §3  ,
+  §9.1  ,
+  footnote 3  .
+  
+  Galan  et al.  (2012) 
+  C. Galan, T. Tomov, M. Mikolajewski, E. Swierczynski, P. Wychudzki, A. Bondar, D. Kolev, T. Brozek, K. Drozd, and K. Ilkiewicz 
+ 
+  Call for observations of the AZ Cas eclipse and periastron passage of 2012-2014 .
+ 
+  Information Bulletin on Variable Stars   6027 ,  pp. 1 .
+ 
+ External Links:   ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Gautschy and Glatzel (1990) 
+  A. Gautschy and W. Glatzel 
+ 
+  On Highly Non-Adiabatic Stellar Pulsations and the Origin of Strange Modes .
+ 
+  MNRAS   245 ,  pp. 597 .
+ 
+ External Links:   Document ,
+ ADS entry  
+ 
+ Cited by:   §8  .
+  
+  Goeres and Sedlmayr (1992) 
+  A. Goeres and E. Sedlmayr 
+ 
+  The envelopes of R Coronae Borealis stars. I. A physical model of the decline events due to dust formation. .
+ 
+  A&amp;A   265 ,  pp. 216 .
+ 
+ External Links:   ADS entry  
+ 
+ Cited by:   §9.2  .
+  
+  Green  et al.  (2019) 
+  G. M. Green, E. Schlafly, C. Zucker, J. S. Speagle, and D. Finkbeiner 
+ 
+  A 3D Dust Map Based on Gaia, Pan-STARRS 1, and 2MASS .
+ 
+  ApJ   887  ( 1 ),  pp. 93 .
+ 
+ External Links:   Document ,
+ 1905.02734 ,
+ ADS entry  
+ 
+ Cited by:   §2  ,
+  §6  ,
+  §6  ,
+  §7  ,
+  footnote 3  .
+  
+  Grindlay  et al.  (2012) 
+  J. Grindlay, S. Tang, E. Los, and M. Servillat 
+ 
+  Opening the 100-Year Window for Time-Domain Astronomy .
+ 
+ In  New Horizons in Time Domain Astronomy ,   E. Griffin, R. Hanisch, and R. Seaman (Eds.) ,
+ 
+  IAU Symposium , Vol.  285 ,  pp. 29–34 .
+ 
+ External Links:   Document ,
+ 1211.1051 ,
+ ADS entry  
+ 
+ Cited by:   §3  .
+  
+  Han (1998) 
+  Z. Han 
+ 
+  The formation of double degenerates and related objects .
+ 
+  MNRAS   296  ( 4 ),  pp. 1019–1040 .
+ 
+ External Links:   Document ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Hayashi (1981) 
+  C. Hayashi 
+ 
+  Structure of the Solar Nebula, Growth and Decay of Magnetic Fields and Effects of Magnetic and Turbulent Viscosities on the Nebula .
+ 
+  Progress of Theoretical Physics Supplement   70 ,  pp. 35–53 .
+ 
+ External Links:   Document ,
+ ADS entry  
+ 
+ Cited by:   §9.2  .
+  
+  Heinze  et al.  (2018) 
+  A. N. Heinze, J. L. Tonry, L. Denneau, H. Flewelling, B. Stalder, A. Rest, K. W. Smith, S. J. Smartt, and H. Weiland 
+ 
+  A First Catalog of Variable Stars Measured by the Asteroid Terrestrial-impact Last Alert System (ATLAS) .
+ 
+  AJ   156  ( 5 ),  pp. 241 .
+ 
+ External Links:   Document ,
+ 1804.02132 ,
+ ADS entry  
+ 
+ Cited by:   §3  .
+  
+  Hoard  et al.  (2010) 
+  D. W. Hoard, S. B. Howell, and R. E. Stencel 
+ 
+  Taming the Invisible Monster: System Parameter Constraints for epsilon Aurigae from the Far-ultraviolet to the Mid-infrared .
+ 
+  ApJ   714  ( 1 ),  pp. 549–560 .
+ 
+ External Links:   Document ,
+ 1003.3694 ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Hubeny (1988) 
+  I. Hubeny 
+ 
+  A computer program for calculating non-LTE model stellar atmospheres .
+ 
+  Computer Physics Communications   52 ,  pp. 103–132 .
+ 
+ External Links:   Document ,
+ ADS entry  
+ 
+ Cited by:   §8  .
+  
+  Hubeny  et al.  (2021) 
+  I. Hubeny, C. Allende Prieto, Y. Osorio, and T. Lanz 
+ 
+  TLUSTY and SYNSPEC Users’s Guide IV: Upgraded Versions 208 and 54 .
+ 
+  arXiv e-prints ,  pp. arXiv:2104.02829 .
+ 
+ External Links:   2104.02829 ,
+ ADS entry  
+ 
+ Cited by:   §8  ,
+  §8  .
+  
+  Iben  et al.  (1996) 
+  I. Iben, A. V. Tutukov, and L. R. Yungelson 
+ 
+  On the Origin of Hydrogen-deficient Supergiants and Their Relation to R Coronae Borealis Stars and Non-DA White Dwarfs .
+ 
+  ApJ   456 ,  pp. 750 .
+ 
+ External Links:   Document ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Jager  et al.  (1998) 
+  C. Jager, H. Mutschke, and T. Henning 
+ 
+  Optical properties of carbonaceous dust analogues .
+ 
+  A&amp;A   332 ,  pp. 291–299 .
+ 
+ External Links:   ADS entry  
+ 
+ Cited by:   §9.2  .
+  
+  Jayasinghe  et al.  (2018) 
+  T. Jayasinghe, C. S. Kochanek, K. Z. Stanek, B. J. Shappee, T. W. -S. Holoien, T. A. Thompson, J. L. Prieto, S. Dong, M. Pawlak, J. V. Shields, G. Pojmanski, S. Otero, C. A. Britt, and D. Will 
+ 
+  The ASAS-SN catalogue of variable stars I: The Serendipitous Survey .
+ 
+  MNRAS   477  ( 3 ),  pp. 3145–3163 .
+ 
+ External Links:   Document ,
+ 1803.01001 ,
+ ADS entry  
+ 
+ Cited by:   §2  .
+  
+  Jeffery  et al.  (2020) 
+  C. S. Jeffery, N. K. Rao, and D. L. Lambert 
+ 
+  SALT revisits DY Cen: a rapidly evolving strontium-rich single helium star .
+ 
+  MNRAS   493  ( 3 ),  pp. 3565–3579 .
+ 
+ External Links:   Document ,
+ 2002.03931 ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  JoHantgen  et al.  (2024) 
+  B. JoHantgen, D. M. Rowan, K. Z. Stanek, J. Callahan, C. S. Kochanek, S. A. Petz, and B. J. Shappee 
+ 
+  ASASSN-24fw: A Main Sequence Star with a Deep Dimming Event .
+ 
+  The Astronomer’s Telegram   16833 ,  pp. 1 .
+ 
+ External Links:   ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Karambelkar  et al.  (2021) 
+  V. R. Karambelkar, M. M. Kasliwal, P. Tisserand, K. De, S. Anand, M. C. B. Ashley, A. Delacroix, M. Hankins, J. E. Jencson, R. M. Lau, D. McKenna, A. Moore, E. O. Ofek, R. M. Smith, R. Soria, J. Soon, S. Tinyanont, T. Travouillon, and Y. Yao 
+ 
+  Census of R Coronae Borealis Stars. I. Infrared Light Curves from Palomar Gattini IR .
+ 
+  ApJ   910  ( 2 ),  pp. 132 .
+ 
+ External Links:   Document ,
+ 2012.11629 ,
+ ADS entry  
+ 
+ Cited by:   §2  .
+  
+  Kenworthy and Mamajek (2015) 
+  M. A. Kenworthy and E. E. Mamajek 
+ 
+  Modeling Giant Extrasolar Ring Systems in Eclipse and the Case of J1407b: Sculpting by Exomoons? .
+ 
+  ApJ   800  ( 2 ),  pp. 126 .
+ 
+ External Links:   Document ,
+ 1501.05652 ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Kloppenborg  et al.  (2015) 
+  B. K. Kloppenborg, R. E. Stencel, J. D. Monnier, G. H. Schaefer, F. Baron, C. Tycner, R. T. Zavala, D. Hutter, M. Zhao, X. Che, T. A. ten Brummelaar, C. D. Farrington, R. Parks, H. A. McAlister, J. Sturmann, L. Sturmann, P. J. Sallave-Goldfinger, N. Turner, E. Pedretti, and N. Thureau 
+ 
+  Interferometry of ɛ Aurigae: Characterization of the Asymmetric Eclipsing Disk .
+ 
+  ApJS   220  ( 1 ),  pp. 14 .
+ 
+ External Links:   Document ,
+ 1508.01909 ,
+ ADS entry  
+ 
+ Cited by:   §1  ,
+  §4  .
+  
+  Kloppenborg  et al.  (2010) 
+  B. Kloppenborg, R. Stencel, J. D. Monnier, G. Schaefer, M. Zhao, F. Baron, H. McAlister, T. ten Brummelaar, X. Che, C. Farrington, E. Pedretti, P. J. Sallave-Goldfinger, J. Sturmann, L. Sturmann, N. Thureau, N. Turner, and S. M. Carroll 
+ 
+  Infrared images of the transiting disk in the ɛ Aurigae system .
+ 
+  Nature   464  ( 7290 ),  pp. 870–872 .
+ 
+ External Links:   Document ,
+ 1004.2464 ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Laher  et al.  (2012) 
+  R. R. Laher, V. Gorjian, L. M. Rebull, F. J. Masci, J. W. Fowler, G. Helou, S. R. Kulkarni, and N. M. Law 
+ 
+  Aperture Photometry Tool .
+ 
+  PASP   124  ( 917 ),  pp. 737 .
+ 
+ External Links:   Document ,
+ ADS entry  
+ 
+ Cited by:   §3  ,
+  §6  .
+  
+  Lawson and Cottrell (1997) 
+  W. A. Lawson and P. L. Cottrell 
+ 
+  The radial velocity variations of cool hydrogen-deficient carbon stars .
+ 
+  MNRAS   285  ( 2 ),  pp. 266–276 .
+ 
+ External Links:   Document ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Lawson and Kilkenny (1996) 
+  W. A. Lawson and D. Kilkenny 
+ 
+  The observational characterization of hydrogen-deficient carbon stars as pulsating stars .
+ 
+ In  Hydrogen Deficient Stars ,   C. S. Jeffery and U. Heber (Eds.) ,
+ 
+  Astronomical Society of the Pacific Conference Series , Vol.  96 ,  pp. 349 .
+ 
+ External Links:   ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Lipunov  et al.  (2016) 
+  V. Lipunov, E. Gorbovskoy, V. Afanasiev, A. Tatarnikova, D. Denisenko, D. Makarov, N. Tiurina, V. Krushinsky, A. Vinokurov, P. Balanutsa, A. Kuznetsov, O. Gress, Yu. Sergienko, V. Yurkov, A. Gabovich, A. Tlatov, V. Senik, V. Vladimirov, and E. Popova 
+ 
+  Discovery of an unusual bright eclipsing binary with the longest known period: TYC 2505-672-1/MASTER OT J095310.04+335352.8 .
+ 
+  A&amp;A   588 ,  pp. A90 .
+ 
+ External Links:   Document ,
+ 1602.06010 ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Ludendorff (1903) 
+  H. Ludendorff 
+ 
+  Untersuchungen über den Lichtwechsel von ɛ Aurigae .
+ 
+  Astronomische Nachrichten   164  ( 6 ),  pp. 81 .
+ 
+ External Links:   Document ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Luna  et al.  (2008) 
+  R. Luna, N. L. J. Cox, M. A. Satorre, D. A. García Hernández, O. Suárez, and P. García Lario 
+ 
+  A search for diffuse bands in the circumstellar envelopes of post-AGB stars .
+ 
+  A&amp;A   480  ( 1 ),  pp. 133–148 .
+ 
+ External Links:   Document ,
+ 0711.1843 ,
+ ADS entry  
+ 
+ Cited by:   §7  ,
+  footnote 2  .
+  
+  Mainzer  et al.  (2011) 
+  A. Mainzer, J. Bauer, T. Grav, J. Masiero, R. M. Cutri, J. Dailey, P. Eisenhardt, R. S. McMillan, E. Wright, R. Walker, R. Jedicke, T. Spahr, D. Tholen, R. Alles, R. Beck, H. Brandenburg, T. Conrow, T. Evans, J. Fowler, T. Jarrett, K. Marsh, F. Masci, H. McCallon, S. Wheelock, M. Wittman, P. Wyatt, E. DeBaun, G. Elliott, D. Elsbury, I. Gautier, S. Gomillion, D. Leisawitz, C. Maleszewski, M. Micheli, and A. Wilkins 
+ 
+  Preliminary Results from NEOWISE: An Enhancement to the Wide-field Infrared Survey Explorer for Solar System Science .
+ 
+  ApJ   731  ( 1 ),  pp. 53 .
+ 
+ External Links:   Document ,
+ 1102.1996 ,
+ ADS entry  
+ 
+ Cited by:   §3  .
+  
+  Mamajek  et al.  (2012) 
+  E. E. Mamajek, A. C. Quillen, M. J. Pecaut, F. Moolekamp, E. L. Scott, M. A. Kenworthy, A. Collier Cameron, and N. R. Parley 
+ 
+  Planetary Construction Zones in Occultation: Discovery of an Extrasolar Ring System Transiting a Young Sun-like Star and Future Prospects for Detecting Eclipses by Circumsecondary and Circumplanetary Disks .
+ 
+  AJ   143  ( 3 ),  pp. 72 .
+ 
+ External Links:   Document ,
+ 1108.4070 ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Mikolajewski and Graczyk (1999) 
+  M. Mikolajewski and D. Graczyk 
+ 
+  Is the eclipsing variable EE CEP a cousin of epsilon Aur? .
+ 
+  MNRAS   303  ( 3 ),  pp. 521–524 .
+ 
+ External Links:   Document ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Million  et al.  (2016) 
+  C. Million, S. W. Fleming, B. Shiao, M. Seibert, P. Loyd, M. Tucker, M. Smith, R. Thompson, and R. L. White 
+ 
+  gPhoton: The GALEX Photon Data Archive .
+ 
+  ApJ   833  ( 2 ),  pp. 292 .
+ 
+ External Links:   Document ,
+ 1609.09492 ,
+ ADS entry  
+ 
+ Cited by:   §6  .
+  
+  Morrissey  et al.  (2007) 
+  P. Morrissey, T. Conrow, T. A. Barlow, T. Small, M. Seibert, T. K. Wyder, T. Budavári, S. Arnouts, P. G. Friedman, K. Forster, D. C. Martin, S. G. Neff, D. Schiminovich, L. Bianchi, J. Donas, T. M. Heckman, Y. Lee, B. F. Madore, B. Milliard, R. M. Rich, A. S. Szalay, B. Y. Welsh, and S. K. Yi 
+ 
+  The Calibration and Data Products of GALEX .
+ 
+  ApJS   173  ( 2 ),  pp. 682–697 .
+ 
+ External Links:   Document ,
+ 0706.0755 ,
+ ADS entry  
+ 
+ Cited by:   §6  .
+  
+  Murakawa  et al.  (2024) 
+  S. Murakawa, K. De, M. C. B. Ashley, N. Earley, L. A. Hillenbrand, M. M. Kasliwal, R. M. Lau, A. M. Moore, J. L. Sokoloski, and R. Soria 
+ 
+  The First Palomar Gattini-IR Catalog of J-band Light Curves: Construction and Public Data Release .
+ 
+  PASP   136  ( 10 ),  pp. 104501 .
+ 
+ External Links:   Document ,
+ 2406.01720 ,
+ ADS entry  
+ 
+ Cited by:   §3  .
+  
+  Nair and Denisenko (2024) 
+  V. R. B. Nair and D. Denisenko 
+ 
+  ASASSN-24fw Estimated End of Eclipse Time .
+ 
+  The Astronomer’s Telegram   16919 ,  pp. 1 .
+ 
+ External Links:   ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Otero  et al.  (2014) 
+  S. Otero, S. Hümmerich, K. Bernhard, and I. Sozynski 
+ 
+  New R Coronae Borealis and DY Persei Star Candidates and Other Related Objects Found in Photometric Surveys .
+ 
+  J. of the AAVSO   42  ( 1 ),  pp. 13 .
+ 
+ External Links:   Document ,
+ 1406.6676 ,
+ ADS entry  
+ 
+ Cited by:   §2  ,
+  §3  ,
+  §5  .
+  
+  Pandey  et al.  (2001) 
+  G. Pandey, N. Kameswara Rao, D. L. Lambert, C. S. Jeffery, and M. Asplund 
+ 
+  Abundance analyses of cool extreme helium stars .
+ 
+  MNRAS   324  ( 4 ),  pp. 937–959 .
+ 
+ External Links:   Document ,
+ astro-ph/0101518 ,
+ ADS entry  
+ 
+ Cited by:   §8  .
+  
+  Paunzen and Vanmunster (2016) 
+  E. Paunzen and T. Vanmunster 
+ 
+  Peranso - Light curve and period analysis software .
+ 
+  Astronomische Nachrichten   337  ( 3 ),  pp. 239 .
+ 
+ External Links:   Document ,
+ 1602.05329 ,
+ ADS entry  
+ 
+ Cited by:   §3  .
+  
+  Pecaut and Mamajek (2013) 
+  M. J. Pecaut and E. E. Mamajek 
+ 
+  Intrinsic Colors, Temperatures, and Bolometric Corrections of Pre-main-sequence Stars .
+ 
+  ApJS   208  ( 1 ),  pp. 9 .
+ 
+ External Links:   Document ,
+ 1307.2657 ,
+ ADS entry  
+ 
+ Cited by:   §6  .
+  
+  Percy and Dembski (2018) 
+  J. R. Percy and K. H. Dembski 
+ 
+  A Study of Pulsation and Fadings in some R Coronae Borealis (RCB) Stars .
+ 
+  J. of the AAVSO   46  ( 2 ),  pp. 127 .
+ 
+ External Links:   Document ,
+ 1809.04484 ,
+ ADS entry  
+ 
+ Cited by:   §3  .
+  
+  Percy (2023) 
+  J. R. Percy 
+ 
+  Studies of R CrB Star Pulsation Using ASAS-SN Photometry .
+ 
+  J. of the AAVSO   51  ( 1 ),  pp. 64 .
+ 
+ External Links:   ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Pigott and Englefield (1797) 
+  E. Pigott and H. C. Englefield 
+ 
+  On the Periodical Changes of Brightness of Two Fixed Stars. By Edward Pigott, Esq. Communicated by Sir Henry C. Englefield, Bart. F. R. S. .
+ 
+  Philosophical Transactions of the Royal Society of London Series I   87 ,  pp. 133–141 .
+ 
+ External Links:   ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Pojmanski (2002) 
+  G. Pojmanski 
+ 
+  The All Sky Automated Survey. Catalog of Variable Stars. I. 0 h - 6 hQuarter of the Southern Hemisphere .
+ 
+  Acta Astron.   52 ,  pp. 397–427 .
+ 
+ External Links:   Document ,
+ astro-ph/0210283 ,
+ ADS entry  
+ 
+ Cited by:   §3  .
+  
+  Poznanski  et al.  (2012) 
+  D. Poznanski, J. X. Prochaska, and J. S. Bloom 
+ 
+  An empirical relation between sodium absorption and dust extinction .
+ 
+  MNRAS   426  ( 2 ),  pp. 1465–1474 .
+ 
+ External Links:   Document ,
+ 1206.6107 ,
+ ADS entry  
+ 
+ Cited by:   §7  .
+  
+  Pramono  et al.  (2024) 
+  T. H. Pramono, M. A. Kenworthy, and R. van Boekel 
+ 
+  ASASSN-21js: A multi-year transit of a ringed disc .
+ 
+  A&amp;A   688 ,  pp. L11 .
+ 
+ External Links:   Document ,
+ 2408.06744 ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Pribulla and Rucinski (2006) 
+  T. Pribulla and S. M. Rucinski 
+ 
+  Contact Binaries with Additional Components. I. The Extant Data .
+ 
+  AJ   131  ( 6 ),  pp. 2986–3007 .
+ 
+ External Links:   Document ,
+ astro-ph/0601610 ,
+ ADS entry  
+ 
+ Cited by:   §10  .
+  
+  Rao and Lambert (1993) 
+  N. K. Rao and D. L. Lambert 
+ 
+  On the Absolute Magnitude of V482 Cygni, an R Coronae Borealis Star .
+ 
+  PASP   105 ,  pp. 574 .
+ 
+ External Links:   Document ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Rattenbury  et al.  (2015) 
+  N. J. Rattenbury, Ł. Wyrzykowski, Z. Kostrzewa-Rutkowska, A. Udalski, S. Kozłowski, M. K. Szymański, G. Pietrzyński, I. Soszyński, R. Poleski, K. Ulaczyk, J. Skowron, P. Pietrukowicz, P. Mróz, and D. Skowron 
+ 
+  OGLE-BLG182.1.162852: an eclipsing binary with a circumstellar disc .
+ 
+  MNRAS   447 ,  pp. L31–L34 .
+ 
+ External Links:   1410.2643 ,
+ Document ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Renzini (1990) 
+  A. Renzini 
+ 
+  Evolutionary scenarios for R CrB stars. .
+ 
+ In  Confrontation Between Stellar Pulsation and Evolution ,   C. Cacciari and G. Clementini (Eds.) ,
+ 
+  Astronomical Society of the Pacific Conference Series , Vol.  11 ,  pp. 549–556 .
+ 
+ External Links:   ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Rodriguez  et al.  (2016) 
+  J. E. Rodriguez, K. G. Stassun, M. B. Lund, R. J. Siverd, J. Pepper, S. Tang, S. Kafka, B. S. Gaudi, K. E. Conroy, T. G. Beatty, D. J. Stevens, B. J. Shappee, and C. S. Kochanek 
+ 
+  An Extreme Analogue of ɛ Aurigae: An M-giant Eclipsed Every 69 Years by a Large Opaque Disk Surrounding a Small Hot Source .
+ 
+  AJ   151  ( 5 ),  pp. 123 .
+ 
+ External Links:   Document ,
+ 1601.00135 ,
+ ADS entry  
+ 
+ Cited by:   §1  ,
+  §4  .
+  
+  Roming  et al.  (2009) 
+  P. W. A. Roming, T. S. Koch, S. R. Oates, B. L. Porterfield, D. E. Vanden Berk, P. T. Boyd, S. T. Holland, E. A. Hoversten, S. Immler, F. E. Marshall, M. J. Page, J. L. Racusin, D. P. Schneider, A. A. Breeveld, P. J. Brown, M. M. Chester, A. Cucchiara, M. DePasquale, C. Gronwall, S. D. Hunsberger, N. P. M. Kuin, W. B. Landsman, P. Schady, and M. Still 
+ 
+  The First Swift Ultraviolet/Optical Telescope GRB Afterglow Catalog .
+ 
+  ApJ   690  ( 1 ),  pp. 163–188 .
+ 
+ External Links:   Document ,
+ 0809.4193 ,
+ ADS entry  
+ 
+ Cited by:   §6  .
+  
+  Schaefer (2024) 
+  B. E. Schaefer 
+ 
+  Light curves for 10 R Coronae Borealis stars for longer than a century: secular evolution, dip statistics, and a general model for the shape of isolated light-curve dips .
+ 
+  MNRAS   527  ( 3 ),  pp. 9274–9289 .
+ 
+ External Links:   Document ,
+ 2312.01843 ,
+ ADS entry  
+ 
+ Cited by:   §5  .
+  
+  Shah  et al.  (2026) 
+  S. Shah, J. P. Marshall, C. del Burgo, G. Hajdu, I. Rebollido, B. Pilecki, A. Mahabal, S. T. Zeegers, B. E. Reddy, F. Kemper, M. M. Kasliwal, V. Karambelkar, M. J. Graham, S. G. Djorgovski, and D. Stern 
+ 
+  The nature of ASASSN-24fw’s occultation: modelling the event as dimming by optically thick rings around a substellar companion .
+ 
+  MNRAS   546  ( 3 ),  pp. staf2251 .
+ 
+ External Links:   Document ,
+ 2511.02581 ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Shappee  et al.  (2014) 
+  B. J. Shappee, J. L. Prieto, D. Grupe, C. S. Kochanek, K. Z. Stanek, G. De Rosa, S. Mathur, Y. Zu, B. M. Peterson, R. W. Pogge, S. Komossa, M. Im, J. Jencson, T. W. -S. Holoien, U. Basu, J. F. Beacom, D. M. Szczygieł, J. Brimacombe, S. Adams, A. Campillay, C. Choi, C. Contreras, M. Dietrich, M. Dubberley, M. Elphick, S. Foale, M. Giustini, C. Gonzalez, E. Hawkins, D. A. Howell, E. Y. Hsiao, M. Koss, K. M. Leighly, N. Morrell, D. Mudd, D. Mullins, J. M. Nugent, J. Parrent, M. M. Phillips, G. Pojmanski, W. Rosing, R. Ross, D. Sand, D. M. Terndrup, S. Valenti, Z. Walker, and Y. Yoon 
+ 
+  The Man behind the Curtain: X-Rays Drive the UV through NIR Variability in the 2013 Active Galactic Nucleus Outburst in NGC 2617 .
+ 
+  ApJ   788  ( 1 ),  pp. 48 .
+ 
+ External Links:   Document ,
+ 1310.2241 ,
+ ADS entry  
+ 
+ Cited by:   §3  .
+  
+  Telting  et al.  (2014) 
+  J. H. Telting, G. Avila, L. Buchhave, S. Frandsen, D. Gandolfi, B. Lindberg, H. C. Stempels, S. Prins, and NOT staff 
+ 
+  FIES: The high-resolution Fiber-fed Echelle Spectrograph at the Nordic Optical Telescope .
+ 
+  Astronomische Nachrichten   335  ( 1 ),  pp. 41 .
+ 
+ External Links:   Document ,
+ ADS entry  
+ 
+ Cited by:   §7  .
+  
+  Tisserand  et al.  (2020) 
+  P. Tisserand, G. C. Clayton, M. S. Bessell, D. L. Welch, D. Kamath, P. R. Wood, P. Wils, Ł. Wyrzykowski, P. Mróz, and A. Udalski 
+ 
+  A plethora of new R Coronae Borealis stars discovered from a dedicated spectroscopic follow-up survey .
+ 
+  A&amp;A   635 ,  pp. A14 .
+ 
+ External Links:   Document ,
+ 1809.01743 ,
+ ADS entry  
+ 
+ Cited by:   §1  ,
+  §2  ,
+  §7  ,
+  §7  .
+  
+  Tisserand  et al.  (2022) 
+  P. Tisserand, C. L. Crawford, G. C. Clayton, A. J. Ruiter, V. Karambelkar, M. S. Bessell, I. R. Seitenzahl, M. M. Kasliwal, J. Soon, and T. Travouillon 
+ 
+  The dawn of a new era for dustless HdC stars with Gaia eDR3 .
+ 
+  A&amp;A   667 ,  pp. A83 .
+ 
+ External Links:   Document ,
+ 2112.07693 ,
+ ADS entry  
+ 
+ Cited by:   §1  ,
+  §1  .
+  
+  Tisserand  et al.  (2024) 
+  P. Tisserand, C. L. Crawford, J. Soon, G. C. Clayton, A. J. Ruiter, and I. R. Seitenzahl 
+ 
+  HdC and EHe stars through the prism of Gaia DR3. Evolution of RV amplitude and dust formation rate with effective temperature .
+ 
+  A&amp;A   684 ,  pp. A130 .
+ 
+ External Links:   Document ,
+ 2309.10139 ,
+ ADS entry  
+ 
+ Cited by:   §6  .
+  
+  Tisserand (2012) 
+  P. Tisserand 
+ 
+  Tracking down R Coronae Borealis stars from their mid-infrared WISE colours .
+ 
+  A&amp;A   539 ,  pp. A51 .
+ 
+ External Links:   Document ,
+ 1110.6579 ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Tokovinin  et al.  (2006) 
+  A. Tokovinin, S. Thomas, M. Sterzik, and S. Udry 
+ 
+  Tertiary companions to close spectroscopic binaries .
+ 
+  A&amp;A   450  ( 2 ),  pp. 681–693 .
+ 
+ External Links:   Document ,
+ astro-ph/0601518 ,
+ ADS entry  
+ 
+ Cited by:   §10  .
+  
+  Tonry  et al.  (2018) 
+  J. L. Tonry, L. Denneau, A. N. Heinze, B. Stalder, K. W. Smith, S. J. Smartt, C. W. Stubbs, H. J. Weiland, and A. Rest 
+ 
+  ATLAS: A High-cadence All-sky Survey System .
+ 
+  PASP   130  ( 988 ),  pp. 064505 .
+ 
+ External Links:   Document ,
+ 1802.00879 ,
+ ADS entry  
+ 
+ Cited by:   §3  .
+  
+  Torres and Sakano (2022) 
+  G. Torres and K. Sakano 
+ 
+     η  \eta    Geminorum: an eclipsing semiregular variable star orbited by a companion surrounded by an extended disc .
+ 
+  MNRAS   516  ( 2 ),  pp. 2514–2521 .
+ 
+ External Links:   Document ,
+ 2208.07375 ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Tzanidakis  et al.  (2023) 
+  A. Tzanidakis, J. R. A. Davenport, E. C. Bellm, and Y. Wang 
+ 
+  Gaia17bpp: A Giant Star with the Deepest and Longest Known Dimming Event .
+ 
+  ApJ   955  ( 1 ),  pp. 69 .
+ 
+ External Links:   Document ,
+ 2306.12409 ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Webbink (1984) 
+  R. F. Webbink 
+ 
+  Double white dwarfs as progenitors of R Coronae Borealis stars and type I supernovae. .
+ 
+  ApJ   277 ,  pp. 355–360 .
+ 
+ External Links:   Document ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Wong and Bildsten (2024) 
+  T. L. S. Wong and L. Bildsten 
+ 
+  The Asteroseismological Richness of RCB and dLHdC Stars .
+ 
+  ApJ   962  ( 1 ),  pp. 20 .
+ 
+ External Links:   Document ,
+ 2311.10158 ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Woźniak  et al.  (2004a) 
+  P. R. Woźniak, W. T. Vestrand, C. W. Akerlof, R. Balsano, J. Bloch, D. Casperson, S. Fletcher, G. Gisler, R. Kehoe, K. Kinemuchi, B. C. Lee, S. Marshall, K. E. McGowan, T. A. McKay, E. S. Rykoff, D. A. Smith, J. Szymanski, and J. Wren 
+ 
+  Northern Sky Variability Survey: Public Data Release .
+ 
+  AJ   127  ( 4 ),  pp. 2436–2449 .
+ 
+ External Links:   Document ,
+ astro-ph/0401217 ,
+ ADS entry  
+ 
+ Cited by:   §3  .
+  
+  Woźniak  et al.  (2004b) 
+  P. R. Woźniak, S. J. Williams, W. T. Vestrand, and V. Gupta 
+ 
+  Identifying Red Variables in the Northern Sky Variability Survey .
+ 
+  AJ   128  ( 6 ),  pp. 2965–2976 .
+ 
+ External Links:   Document ,
+ ADS entry  
+ 
+ Cited by:   §2  .
+  
+  Wright  et al.  (2010) 
+  E. L. Wright, P. R. M. Eisenhardt, A. K. Mainzer, M. E. Ressler, R. M. Cutri, T. Jarrett, J. D. Kirkpatrick, D. Padgett, R. S. McMillan, M. Skrutskie, S. A. Stanford, M. Cohen, R. G. Walker, J. C. Mather, D. Leisawitz, I. Gautier, I. McLean, D. Benford, C. J. Lonsdale, A. Blain, B. Mendez, W. R. Irace, V. Duval, F. Liu, D. Royer, I. Heinrichsen, J. Howard, M. Shannon, M. Kendall, A. L. Walsh, M. Larsen, J. G. Cardon, S. Schick, M. Schwalm, M. Abid, B. Fabinsky, L. Naes, and C. Tsai 
+ 
+  The Wide-field Infrared Survey Explorer (WISE): Mission Description and Initial On-orbit Performance .
+ 
+  AJ   140  ( 6 ),  pp. 1868–1881 .
+ 
+ External Links:   Document ,
+ 1008.0031 ,
+ ADS entry  
+ 
+ Cited by:   §3  .
+  
+  Zakamska  et al.  (2026) 
+  N. L. Zakamska, G. A. Pallathadka, D. Bizyaev, J. Merc, J. E. Owen, H. Reggiani, K. C. Schlaufman, K. Bąkowska, S. Bednarz, K. Bernacki, A. Gurgul, K. R. Hall, F. Hambsch, B. Joachimczyk, K. Kotysz, S. Kurowski, A. Liakos, P. J. Mikołajczyk, E. Pakštienė, G. Pojmański, A. Popowicz, D. E. Reichart, Ł. Wyrzykowski, J. Zdanavičius, M. Żejmo, P. Zieliński, and S. Zola 
+ 
+  ASASSN-24fw: Candidate Gas-rich Circumsecondary Disk Occultation of a Main-sequence Star .
+ 
+  AJ   171  ( 2 ),  pp. 95 .
+ 
+ External Links:   Document ,
+ 2507.05367 ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+ 
+ 
+ 
+  Appendix A  Basic properties of the star 
+
+ 
+ 
+ 
+  
+ 
+       
+  
+ 
+     
+  Figure 17:  Stellar field in the vicinity of the star in different filters:
+DSS2-blue (top-left),
+DSS2-red (top-right),
+WISE-W1 (bottom-left), and
+WISE-W3 (bottom-right).
+Our star is in the center.
+Images are 6’x6’. North is up, East is left. 
+ 
+ 
+  Table 4:  
+Properties of the star.   3    3 
+             3 
+            
+            
+           Notes.  References: (1) -  30  ,
+(2) -  4  ,
+(3) -  34  ,
+(4) -this paper.    
+ 
+ 
+ 
+ Property 
+ Value 
+ Ref.  
+ 
+ 
+ 
+ Gaia ID 
+ Gaia DR3 524436985982459904 
+ 1  
+ 
+ RA(2016) [deg] 
+ 12.8669915300 
+ 1  
+ 
+ DEC(2016) [deg] 
+ +64.9476987988 
+ 1  
+ 
+ l [deg] 
+ 122.9351028116 
+ 1  
+ 
+ b [deg] 
+ 2.0759489845 
+ 1  
+ 
+ pmRA [mas/yr] 
+      −  1.516   ±  0.015   -1.516\pm 0.015    
+ 1  
+ 
+ pmDEC [mas/yr] 
+     0.236  ±  0.019   0.236\pm 0.019    
+ 1  
+ 
+ Gaia G 
+ 13.145 
+ 1  
+ 
+ Gaia BP 
+ 14.324 
+ 1  
+ 
+ Gaia RP 
+ 12.050 
+ 1  
+ 
+ Gaia BP-RP 
+ 2.274 
+ 1  
+ 
+    π  \pi    [mas] 
+     0.155  ±  0.015   0.155\pm 0.015    
+ 1  
+ 
+ Dist. [pc] 
+     6500  ±  650   6500\pm 650    
+ 1  
+ 
+ Dist. [pc] 
+     5300  ±  500   5300\pm 500    
+ 2  
+ 
+ Dist. [pc] 
+ 5100   ±  \pm    1200 
+ 4  
+ 
+ RUWE 
+ 1.5 
+ 1  
+ 
+ E(g-r) 
+ 0.96 
+ 3  
+ 
+ A(g) 
+ 3.377 
+ 3  
+ 
+ A(r) 
+ 2.512 
+ 3  
+ 
+ E(B-V) 
+ 0.942 
+ 3  
+ 
+ A(V) 
+ 2.920 
+ 3  
+ 
+ E(B-V) 
+ 1.29 
+ 4  
+ 
+ A(V) 
+ 4.00 
+ 4  
+ 
+ T eff  [K] 
+ 11200    ±  \pm    1000 
+ 4  
+ 
+     v  ​   sin  ⁡  i    v\sin i    [km s  -1  ] 
+ 15    ±  \pm    5 
+ 4  
+ 
+ 
+ 
+ 
+ 
+  Appendix B  More detailed information about the spectra and spectral lines. 
+
+ 
+  Table 5:  
+Information about the spectra.   4    4 
+             4 
+            
+            
+           Notes.  The first two nights are referred to as ”1st spectrum” and the 3rd night is referred to as ”2nd spectrum”.    
+ 
+ 
+ 
+ Date 
+ Time (UT) 
+ JD 
+ Exposure  
+ 
+ yyyy-mm-dd 
+ hh:mm:ss 
+ [d] 
+ [s]  
+ 
+ 
+ 
+ 2025-06-27 
+ 04:29:10 
+ 2460853.69 
+ 3x900  
+ 
+ 2025-06-29 
+ 04:20:33 
+ 2460855.68 
+ 3x900  
+ 
+ 2025-10-29 
+ 21:55:58 
+ 2460978.42 
+ 3x900  
+ 
+ 
+ 
+ 
+  Table 6:  
+List of selected lines suitable for radial velocity and equivalent width measurements from the 1st spectrum.  5    5 
+             5 
+            
+            
+           Notes.  The columns are the laboratory wavelength, equivalent widths (both in Angströms), radial velocity in km s  -1  , and chemical element identification (s.e.-stellar emission, t.e.-telluric emission).    
+ 
+ 
+ 
+ Wavel. 
+ EQW 
+ RV 
+ Ion  
+ 
+ 
+ 
+ 4173.461 
+ 0.463 
+ -88.14 
+ FeII  
+ 
+ 4351.769 
+ 0.464 
+ -85.49 
+ FeII  
+ 
+ 4387.929 
+ 0.135 
+ -89.57 
+ HeI  
+ 
+ 4390.55 
+ 0.182 
+ -86.58 
+ MgII  
+ 
+ 4471.498 
+ 0.324 
+ -85.95 
+ HeI  
+ 
+ 4481.20 
+ 0.742 
+ -88.37 
+ MgII  
+ 
+ 4571.968 
+ 0.269 
+ -94.29 
+ TiII?  
+ 
+ 4713.148 
+ 0.210 
+ -89.69 
+ HeI  
+ 
+ 4762.433 
+ 0.307 
+ -93.35 
+ CI  
+ 
+ 4775.897 
+ 0.159 
+ -94.41 
+ CI  
+ 
+ 4876.436 
+ 0.186 
+ -93.45 
+ CrII  
+ 
+ 4921.931 
+ 0.365 
+ -87.53 
+ HeI  
+ 
+ 5004.195 
+ 0.098 
+ -89.08 
+ FeII  
+ 
+ 5015.678 
+ 0.179 
+ -88.28 
+ HeI  
+ 
+ 5045.099 
+ 0.115 
+ -92.10 
+ NII  
+ 
+ 5052.167 
+ 0.187 
+ -95.83 
+ CI  
+ 
+ 5056.14 
+ 0.440 
+ -93.62 
+ SiII  
+ 
+ 5216.859 
+ 0.211 
+ -89.13 
+ FeII  
+ 
+ 5260.259 
+ 0.259 
+ -91.64 
+ FeII  
+ 
+ 5330.735 
+ 0.330 
+ -91.84 
+ OI  
+ 
+ 5387.063 
+ 0.104 
+ -91.16 
+ FeII  
+ 
+ 5429.988 
+ 0.164 
+ -93.64 
+ FeII  
+ 
+ 5436.862 
+ 0.236 
+ -92.69 
+ OI  
+ 
+ 5506.195 
+ 0.214 
+ -89.84 
+ FeII  
+ 
+ 5554.963 
+ 0.190 
+ -94.01 
+ OI  
+ 
+ 5577.31 
+ -0.759 
+ 15.43 
+ [OI]t.e.  
+ 
+ 5606.151 
+ 0.123 
+ -91.50 
+ SII  
+ 
+ 5875.692 
+ 0.372 
+ -89.80 
+ HeI  
+ 
+ 5881.895 
+ 0.069 
+ -88.99 
+ NeI  
+ 
+ 5944.834 
+ 0.120 
+ -94.91 
+ NeI  
+ 
+ 5978.930 
+ 0.226 
+ -90.76 
+ SiII  
+ 
+ 6014.830 
+ 0.193 
+ -93.11 
+ CI  
+ 
+ 6016.449 
+ 0.085 
+ -93.68 
+ CI  
+ 
+ 6046.388 
+ 0.254 
+ -94.35 
+ OI  
+ 
+ 6143.063 
+ 0.185 
+ -90.19 
+ NeI  
+ 
+ 6163.594 
+ 0.104 
+ -93.19 
+ NeI  
+ 
+ 6300.31 
+ -0.150 
+ -92.31 
+ [OI]s.e.  
+ 
+ 6300.31 
+ -0.090 
+ 13.04 
+ [OI]t.e.  
+ 
+ 6334.428 
+ 0.139 
+ -92.29 
+ NeI  
+ 
+ 
+ 
+ 
+  Table 7:  
+Continuation of Table   6  . 
+ 
+ 
+ 
+ Wavel. 
+ EQW 
+ RV 
+ Ion  
+ 
+ 
+ 
+ 6347.109 
+ 0.667 
+ -86.01 
+ SiII  
+ 
+ 6371.371 
+ 0.480 
+ -89.64 
+ SiII  
+ 
+ 6402.246 
+ 0.264 
+ -90.89 
+ NeI  
+ 
+ 6484.808 
+ 0.054 
+ -91.12 
+ NI  
+ 
+ 6506.528 
+ 0.187 
+ -90.31 
+ NeI  
+ 
+ 6532.882 
+ 0.068 
+ -89.53 
+ NeI  
+ 
+ 6545.97 
+ 0.124 
+ -89.17 
+ MgII  
+ 
+ 6578.052 
+ 0.583 
+ -87.14 
+ CII  
+ 
+ 6582.882 
+ 0.504 
+ -90.08 
+ CII  
+ 
+ 6598.953 
+ 0.104 
+ -91.45 
+ NeI  
+ 
+ 6678.154 
+ 0.347 
+ -88.75 
+ HeI  
+ 
+ 6783.907 
+ 0.110 
+ -90.77 
+ CII  
+ 
+ 7032.413 
+ 0.193 
+ -91.36 
+ NeI  
+ 
+ 7042.083 
+ 0.306 
+ -89.78 
+ AlII  
+ 
+ 7056.712 
+ 0.260 
+ -96.18 
+ AlII  
+ 
+ 7156.701 
+ 0.494 
+ -91.78 
+ OI  
+ 
+ 7231.333 
+ 0.281 
+ -88.97 
+ CII  
+ 
+ 7281.349 
+ 0.104 
+ -90.17 
+ HeI  
+ 
+ 7423.641 
+ 0.263 
+ -93.08 
+ NI  
+ 
+ 7442.298 
+ 0.345 
+ -94.50 
+ NI  
+ 
+ 7468.312 
+ 0.377 
+ -91.97 
+ NI  
+ 
+ 7771.944 
+ 0.675 
+ -85.75 
+ OI  
+ 
+ 7774.166 
+ 0.569 
+ -84.49 
+ OI  
+ 
+ 7775.388 
+ 0.556 
+ -86.06 
+ OI  
+ 
+ 7877.054 
+ 0.132 
+ -91.91 
+ MgII  
+ 
+ 7896.204 
+ 0.142 
+ -93.13 
+ MgII  
+ 
+ 7943.164 
+ 0.273 
+ -91.11 
+ OI+NeI  
+ 
+ 7947.358 
+ 0.724 
+ -89.59 
+ OI  
+ 
+ 8115.225 
+ 0.090 
+ -88.25 
+ MgII  
+ 
+ 8133.097 
+ 0.089 
+ -89.94 
+ CaII?  
+ 
+ 8184.861 
+ 0.388 
+ -95.27 
+ NI  
+ 
+ 8210.715 
+ 0.303 
+ -93.84 
+ NI  
+ 
+ 8216.336 
+ 0.389 
+ -92.90 
+ NI  
+ 
+ 8242.389 
+ 0.450 
+ -90.64 
+ NI  
+ 
+ 8446. 
+ 0.880 
+ - 
+ OI  
+ 
+ 8680.282 
+ 0.649 
+ -94.60 
+ NI  
+ 
+ 8683.403 
+ 0.477 
+ -94.91 
+ NI  
+ 
+ 8686.149 
+ 0.577 
+ -84.84 
+ NI  
+ 
+ 8820.423 
+ 0.603 
+ -89.73 
+ OI  
+ 
+ 
+ 
+ 
+  Table 8:  
+The same as in Table   6   but for sharp emission lines measured from the 2nd spectrum. 
+ 
+ 
+ 
+ Wavel. 
+ EQW 
+ RV 
+ Ion  
+ 
+ 
+ 
+ 5325.55 
+ -0.055 
+ -95.59 
+ FeII  
+ 
+ 5991.38 
+ -0.142 
+ -98.02 
+ FeII  
+ 
+ 6238.39 
+ -0.102 
+ -99.76 
+ FeII  
+ 
+ 6247.56 
+ -0.118 
+ -100.24 
+ FeII  
+ 
+ 6416.92 
+ -0.110 
+ -99.04 
+ FeII  
+ 
+ 6432.68 
+ -0.133 
+ -97.78 
+ FeII  
+ 
+ 6516.08 
+ -0.211 
+ -98.69 
+ FeII  
+ 
+ 7449.34 
+ -0.114 
+ -98.03 
+ FeII  
+ 
+ 7462.41 
+ -0.202 
+ -98.10 
+ FeII  
+ 
+ 7515.83 
+ -0.102 
+ -95.53 
+ FeII  
+ 
+ 7533.37 
+ -0.140 
+ -98.33 
+ FeII  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+   
+    Experimental support, please
+     view the build logs 
+    for errors. Generated by
+     
+       
+        L
+         A 
+        T
+         E 
+       
+       xml 
+       
+     .
+   
+   
+     Instructions for reporting errors 
+     We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+      support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+      methods listed below: 
+     
+       Click the "Report Issue"  ( 
+             
+           )  button, located in the page header. 
+     
+      Tip:  You can select the relevant text first, to include it in your report. 
+     Our team has already identified  the following issues . We appreciate your time reviewing and reporting rendering errors we
+      may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+      should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+      all. 
+     Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a  list of packages that need conversion , and welcome  developer contributions . 
+   
+  
+   
+     
+       
+        We gratefully acknowledge support from our   major funders  ,
+          member institutions   ,    ,
+        and all contributors.
+       
+       
+         About   &middot; 
+         Help   &middot; 
+         Contact   &middot; 
+         Subscribe   &middot; 
+         Copyright   &middot; 
+         Privacy   &middot; 
+         Accessibility   &middot; 
+         Operational Status  (opens in new tab)  
+       
+     
+   
+  
+   
+      
+       
+     
+   
+  
+ 

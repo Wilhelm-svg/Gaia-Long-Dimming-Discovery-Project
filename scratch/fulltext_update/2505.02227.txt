@@ -1,0 +1,2646 @@
+  
+ 
+ 
+ The 2023 outburst of the Gaia alerted EXor Gaia23bab 
+ 
+ 
+ 
+   
+ 
+ 
+  // Restore the saved color scheme preference, or
+  // enact the browser preference if "automatic", 
+  // without expecting DOM load to have completed.
+  //
+  // Also restore any saved readingmode and ToC display preferences.
+  function initializeReadingPreferences() {
+    let saved_theme = localStorage.getItem("ar5iv_theme") || "automatic";
+    if (saved_theme === "automatic") {
+      if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        saved_theme = "dark";
+      }
+    }
+    if (saved_theme == "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      document.documentElement.setAttribute("data-theme", "light");
+    }
+
+    const tocDisplay = localStorage.getItem('arxiv_html_paper_toc_display');
+    if (tocDisplay) {
+      document.documentElement.setAttribute("data-toc-display", tocDisplay);
+    }
+    const readingMode = localStorage.getItem('arxiv_html_paper_reading_mode');
+    if (readingMode) {
+      document.documentElement.setAttribute("data-reading-mode", readingMode);
+    }
+  }
+  // Run as soon as JS starts, to minimize repainting
+  initializeReadingPreferences();
+ 
+ 
+ 
+ 
+ 
+ 
+  
+  
+  /* Reading mode hides the chrome and the empty .arxiv-html-header marker: the pinned JS reads
+     the marker's display to know which way to toggle. The marker draws no box. */
+  .arxiv-html-header { display: contents; }
+  html[data-reading-mode="enabled"] :is(.arxiv-html-site-chrome, .arxiv-html-header, .ds-site-footer) { display: none; }
+  /* The paper controls' icons are blocks, so they sit centred (the pinned JS shows the theme
+     icon by making its span a block). */
+  .arxiv-html-site-chrome .ds-site-header-tools svg { display: block; width: 18px; height: 18px; flex-shrink: 0; fill: currentColor; }
+  /* ar5iv dims every image in dark mode and puts it on a white wash, for paper figures;
+     arXiv's own render as they are (the logo on the bar, the funder logos on their white
+     chips). Important: ar5iv's dark rules are unlayered, as specific as
+     :root:not([data-theme]) img:not(.ltx_no_dark_filter). */
+  :is(.ds-site-header, .ds-site-footer) img { filter: none !important; }
+  .ds-site-header img { background-color: transparent !important; }
+
+  /* Wide (the theme's 1280px): the theme lays the body out as a grid whose full-width top rows
+     were the band's and its sticky reader bar's. The band takes the first and scrolls away; the
+     header, the paper's bar (no site navigation, the paper's controls), takes the second and
+     stays in view, the one sticky bar, with the anchor clearance that requires (DESIGN-POLICIES).
+     The controls show their names. */
+  @media (min-width: 1280px) {
+    html { scroll-padding-top: 80px; }
+    .arxiv-html-site-chrome { display: contents; }
+    .arxiv-html-site-chrome > #ds-announcement { grid-area: announce; }
+    .arxiv-html-site-chrome > .ds-site-header { grid-area: header; position: sticky; top: 0; z-index: 3; }
+    .arxiv-html-site-chrome .tool-icon { display: none; }
+  }
+  /* Narrow: the header scrolls away, and the controls show icons (names kept for screen
+     readers; Why HTML? goes). The theme's contents panel is fixed below where its old sticky
+     bar was, and hidden only once the reader has closed it, so until then it is an invisible box
+     over the header and the paper: it shows only while open, under the chrome, in its place in
+     the page. The paper's footer (build logs, reporting instructions) keeps the text's side
+     inset; the theme gives it none, so it met the screen edges. */
+  @media (max-width: 1279px) {
+    .arxiv-html-site-chrome .tool-wide { display: none; }
+    .arxiv-html-site-chrome .tool-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    html:not([data-toc-display="block"]) .ltx_page_navbar { display: none; }
+    .ltx_page_navbar { position: absolute; top: auto; }
+    .arxiv-html-footer { padding-inline: 1rem; }
+  }
+  
+ 
+ Skip to main content 
+ 
+   
+     
+       Report GitHub Issue 
+       × 
+     
+
+     
+       Title: 
+       
+
+       Content selection saved. Describe the issue below: 
+
+       Description: 
+        
+     
+
+     
+       Submit without GitHub 
+       Submit in GitHub 
+     
+   
+  
+  
+  
+  
+ 
+    
+   
+     
+   
+   
+     
+         
+     
+   
+      Why HTML? 
+     
+          Report Issue 
+          
+           Back to Abstract 
+     
+     
+          Download PDF 
+          
+           Contents 
+     
+     
+          Reading mode 
+     
+     
+                         Colour theme 
+       
+  
+  
+ 
+ 
+   Abstract   
+    I  Introduction   
+    II  Observations  
+ 
+    II.1  Photometry   
+    II.2  Spectroscopy   
+  
+    III  Results  
+ 
+    III.1  Light and color variations   
+    III.2  Line detections   
+    III.3  Revised stellar parameters   
+    III.4  Accretion parameters   
+    III.5  Hydrogen lines  
+ 
+    III.5.1  Brackett decrements   
+    III.5.2  Balmer and Paschen decrements   
+  
+    III.6  Ca  ii , He  i , and O  i  lines   
+  
+    IV  Discussion   
+    V  Summary  
+ 
+   Acknowledgements   
+  
+    A  Photometry   
+    B  Line identification   
+    C  Line parameters   
+   References   
+  
+ 
+ 
+ 
+   
+    License: CC BY 4.0
+   
+   
+arXiv:2505.02227v1 [astro-ph.SR] 04 May 2025 
+  
+ 
+ The 2023 outburst of the  Gaia  alerted EXor Gaia23bab    Facilities:  NOT, LBT, IRTF, BHTOM.space    
+ 
+  
+ Zsófia Nagy
+ 
+               
+    
+  Affiliation:  Konkoly Observatory, HUN-REN Research Centre for Astronomy and Earth Sciences 
+ Konkoly-Thege Miklós út 15-17, H-1121 Budapest, Hungary
+ 
+  Affiliation:  CSFK, MTA Centre of Excellence, Konkoly-Thege Miklós út 15-17, 1121 Budapest, Hungary
+ 
+  Email:   nagy.zsofia@csfk.org 
+    
+      
+ Ágnes Kóspál
+ 
+               
+    
+  Affiliation:  Konkoly Observatory, HUN-REN Research Centre for Astronomy and Earth Sciences 
+ Konkoly-Thege Miklós út 15-17, H-1121 Budapest, Hungary
+ 
+  Affiliation:  CSFK, MTA Centre of Excellence, Konkoly-Thege Miklós út 15-17, 1121 Budapest, Hungary
+ 
+  Affiliation:  ELTE Eötvös Loránd University, Institute of Physics and Astronomy, Pázmány Péter sétány 1A, Budapest 1117, Hungary
+    
+     
+ Péter Ábrahám
+   
+  Affiliation:  Konkoly Observatory, HUN-REN Research Centre for Astronomy and Earth Sciences 
+ Konkoly-Thege Miklós út 15-17, H-1121 Budapest, Hungary
+ 
+  Affiliation:  CSFK, MTA Centre of Excellence, Konkoly-Thege Miklós út 15-17, 1121 Budapest, Hungary
+ 
+  Affiliation:  ELTE Eötvös Loránd University, Institute of Physics and Astronomy, Pázmány Péter sétány 1A, Budapest 1117, Hungary
+ 
+  Affiliation:  Department of Astrophysics, University of Vienna, Türkenschanzstr. 17, 1180, Vienna, Austria
+    
+      
+ Teresa Giannini
+ 
+               
+    
+  Affiliation:  INAF-Osservatorio Astronomico di Roma, via di Frascati 33, 00078, Monte Porzio Catone, Italy
+    
+      
+ Mária Kun
+ 
+               
+    
+  Affiliation:  Konkoly Observatory, HUN-REN Research Centre for Astronomy and Earth Sciences 
+ Konkoly-Thege Miklós út 15-17, H-1121 Budapest, Hungary
+ 
+  Affiliation:  CSFK, MTA Centre of Excellence, Konkoly-Thege Miklós út 15-17, 1121 Budapest, Hungary
+    
+      
+ Manuele Gangi
+ 
+               
+    
+  Affiliation:  ASI, Italian Space Agency, Via del Politecnico snc, 00133 Rome, Italy
+ 
+  Affiliation:  INAF – Osservatorio Astronomico di Roma, Via Frascati 33, 00078 Monte Porzio Catone, Italy
+    
+      
+ Fernando Cruz-Sáenz de Miera
+ 
+               
+    
+  Affiliation:  Institut de Recherche en Astrophysique et Planétologie, Université de Toulouse, UT3-PS, OMP, CNRS, 9 av. du Colonel Roche, 31028 Toulouse Cedex 4, France
+ 
+  Affiliation:  Konkoly Observatory, HUN-REN Research Centre for Astronomy and Earth Sciences 
+ Konkoly-Thege Miklós út 15-17, H-1121 Budapest, Hungary
+ 
+  Affiliation:  CSFK, MTA Centre of Excellence, Konkoly-Thege Miklós út 15-17, 1121 Budapest, Hungary
+    
+      
+ Michael Kuhn
+ 
+               
+    
+  Affiliation:  Centre for Astrophysics Research, University of Hertfordshire, College Lane, Hatfield, AL10 9AB, UK
+    
+      
+ Michał Siwak
+ 
+               
+    
+  Affiliation:  Mt. Suhora Astronomical Observatory, University of the National Education Commission, ul. Podchorażych 2, 30-084 Kraków, Poland
+ 
+  Affiliation:  Konkoly Observatory, HUN-REN Research Centre for Astronomy and Earth Sciences 
+ Konkoly-Thege Miklós út 15-17, H-1121 Budapest, Hungary
+ 
+  Affiliation:  CSFK, MTA Centre of Excellence, Konkoly-Thege Miklós út 15-17, 1121 Budapest, Hungary
+    
+     
+ Máté Szilágyi
+   
+  Affiliation:  Konkoly Observatory, HUN-REN Research Centre for Astronomy and Earth Sciences 
+ Konkoly-Thege Miklós út 15-17, H-1121 Budapest, Hungary
+ 
+  Affiliation:  CSFK, MTA Centre of Excellence, Konkoly-Thege Miklós út 15-17, 1121 Budapest, Hungary
+    
+      
+ Eleonora Fiorellino
+ 
+               
+    
+  Affiliation:  Instituto de Astrofísica de Canarias, IAC, Vía Láctea s/n, 38205 La Laguna (S.C.Tenerife), Spain
+ 
+  Affiliation:  Departamento de Astrofísica, Universidad de La Laguna, 38206 La Laguna (S.C.Tenerife), Spain
+    
+      
+ Simone Antoniucci
+ 
+               
+    
+  Affiliation:  INAF-Osservatorio Astronomico di Roma, via di Frascati 33, 00078, Monte Porzio Catone, Italy
+    
+      
+ Katia Biazzo
+ 
+               
+    
+  Affiliation:  INAF-Osservatorio Astronomico di Roma, via di Frascati 33, 00078, Monte Porzio Catone, Italy
+    
+      
+ Attila Bódi
+ 
+               
+    
+  Affiliation:  Konkoly Observatory, HUN-REN Research Centre for Astronomy and Earth Sciences 
+ Konkoly-Thege Miklós út 15-17, H-1121 Budapest, Hungary
+ 
+  Affiliation:  CSFK, MTA Centre of Excellence, Konkoly-Thege Miklós út 15-17, 1121 Budapest, Hungary
+ 
+  Affiliation:  Department of Astrophysical Sciences, Princeton University, 4 Ivy Lane, Princeton, NJ 08544, USA
+    
+      
+ Zsófia Bora
+ 
+               
+    
+  Affiliation:  Konkoly Observatory, HUN-REN Research Centre for Astronomy and Earth Sciences 
+ Konkoly-Thege Miklós út 15-17, H-1121 Budapest, Hungary
+ 
+  Affiliation:  CSFK, MTA Centre of Excellence, Konkoly-Thege Miklós út 15-17, 1121 Budapest, Hungary
+ 
+  Affiliation:  ELTE Eötvös Loránd University, Institute of Physics and Astronomy, Pázmány Péter sétány 1A, Budapest 1117, Hungary
+    
+      
+ Borbála Cseh
+ 
+               
+    
+  Affiliation:  Konkoly Observatory, HUN-REN Research Centre for Astronomy and Earth Sciences 
+ Konkoly-Thege Miklós út 15-17, H-1121 Budapest, Hungary
+ 
+  Affiliation:  CSFK, MTA Centre of Excellence, Konkoly-Thege Miklós út 15-17, 1121 Budapest, Hungary
+ 
+  Affiliation:  MTA-ELTE Lendület "Momentum" Milky Way Research Group, Hungary
+    
+      
+ Marek Dróżdż
+ 
+               
+    
+  Affiliation:  Mt. Suhora Astronomical Observatory, University of the National Education Commission, ul. Podchorażych 2, 30-084 Kraków, Poland
+    
+     
+ Ágoston Horti-Dávid
+   
+  Affiliation:  ELTE Eötvös Loránd University, Institute of Physics and Astronomy, Pázmány Péter sétány 1A, Budapest 1117, Hungary
+ 
+  Affiliation:  Konkoly Observatory, HUN-REN Research Centre for Astronomy and Earth Sciences 
+ Konkoly-Thege Miklós út 15-17, H-1121 Budapest, Hungary
+ 
+  Affiliation:  CSFK, MTA Centre of Excellence, Konkoly-Thege Miklós út 15-17, 1121 Budapest, Hungary
+    
+     
+ András Péter Joó
+   
+  Affiliation:  Konkoly Observatory, HUN-REN Research Centre for Astronomy and Earth Sciences 
+ Konkoly-Thege Miklós út 15-17, H-1121 Budapest, Hungary
+ 
+  Affiliation:  CSFK, MTA Centre of Excellence, Konkoly-Thege Miklós út 15-17, 1121 Budapest, Hungary
+ 
+  Affiliation:  ELTE Eötvös Loránd University, Institute of Physics and Astronomy, Pázmány Péter sétány 1A, Budapest 1117, Hungary
+    
+      
+ Csilla Kalup
+ 
+               
+    
+  Affiliation:  Konkoly Observatory, HUN-REN Research Centre for Astronomy and Earth Sciences 
+ Konkoly-Thege Miklós út 15-17, H-1121 Budapest, Hungary
+ 
+  Affiliation:  CSFK, MTA Centre of Excellence, Konkoly-Thege Miklós út 15-17, 1121 Budapest, Hungary
+ 
+  Affiliation:  ELTE Eötvös Loránd University, Institute of Physics and Astronomy, Pázmány Péter sétány 1A, Budapest 1117, Hungary
+    
+     
+ Krzysztof Kotysz
+   
+  Affiliation:  Astronomical Institute, University of Wrocław, ul. M. Kopernika 11, 51-622 Wrocław, Poland
+    
+     
+ Levente Kriskovics
+   
+  Affiliation:  Konkoly Observatory, HUN-REN Research Centre for Astronomy and Earth Sciences 
+ Konkoly-Thege Miklós út 15-17, H-1121 Budapest, Hungary
+ 
+  Affiliation:  CSFK, MTA Centre of Excellence, Konkoly-Thege Miklós út 15-17, 1121 Budapest, Hungary
+    
+      
+ Gábor Marton
+ 
+               
+    
+  Affiliation:  Konkoly Observatory, HUN-REN Research Centre for Astronomy and Earth Sciences 
+ Konkoly-Thege Miklós út 15-17, H-1121 Budapest, Hungary
+ 
+  Affiliation:  CSFK, MTA Centre of Excellence, Konkoly-Thege Miklós út 15-17, 1121 Budapest, Hungary
+    
+      
+ Przemysław J. Mikołajczyk
+ 
+               
+    
+  Affiliation:  Warsaw University Observatory, Al. Ujazdowskie 4, 00-478 Warsaw, Poland
+ 
+  Affiliation:  Astronomical Institute, University of Wrocław, ul. M. Kopernika 11, 51-622 Wrocław, Poland
+    
+      
+ Brunella Nisini
+ 
+               
+    
+  Affiliation:  INAF-Osservatorio Astronomico di Roma, via di Frascati 33, 00078, Monte Porzio Catone, Italy
+    
+      
+ András Pál
+ 
+               
+    
+  Affiliation:  Konkoly Observatory, HUN-REN Research Centre for Astronomy and Earth Sciences 
+ Konkoly-Thege Miklós út 15-17, H-1121 Budapest, Hungary
+ 
+  Affiliation:  CSFK, MTA Centre of Excellence, Konkoly-Thege Miklós út 15-17, 1121 Budapest, Hungary
+    
+      
+ Bálint Seli
+ 
+               
+    
+  Affiliation:  Konkoly Observatory, HUN-REN Research Centre for Astronomy and Earth Sciences 
+ Konkoly-Thege Miklós út 15-17, H-1121 Budapest, Hungary
+ 
+  Affiliation:  CSFK, MTA Centre of Excellence, Konkoly-Thege Miklós út 15-17, 1121 Budapest, Hungary
+ 
+  Affiliation:  ELTE Eötvös Loránd University, Institute of Physics and Astronomy, Pázmány Péter sétány 1A, Budapest 1117, Hungary
+    
+      
+ Ádám Sódor
+ 
+               
+    
+  Affiliation:  Konkoly Observatory, HUN-REN Research Centre for Astronomy and Earth Sciences 
+ Konkoly-Thege Miklós út 15-17, H-1121 Budapest, Hungary
+ 
+  Affiliation:  CSFK, MTA Centre of Excellence, Konkoly-Thege Miklós út 15-17, 1121 Budapest, Hungary
+    
+      
+ László Szabados
+ 
+               
+    
+  Affiliation:  Konkoly Observatory, HUN-REN Research Centre for Astronomy and Earth Sciences 
+ Konkoly-Thege Miklós út 15-17, H-1121 Budapest, Hungary
+ 
+  Affiliation:  CSFK, MTA Centre of Excellence, Konkoly-Thege Miklós út 15-17, 1121 Budapest, Hungary
+    
+     
+ Norton Olivér Szabó
+   
+  Affiliation:  ELTE Eötvös Loránd University, Institute of Physics and Astronomy, Pázmány Péter sétány 1A, Budapest 1117, Hungary
+ 
+  Affiliation:  Konkoly Observatory, HUN-REN Research Centre for Astronomy and Earth Sciences 
+ Konkoly-Thege Miklós út 15-17, H-1121 Budapest, Hungary
+ 
+  Affiliation:  CSFK, MTA Centre of Excellence, Konkoly-Thege Miklós út 15-17, 1121 Budapest, Hungary
+    
+      
+ Zsófia Marianna Szabó
+ 
+               
+    
+  Affiliation:  Max Planck Institute for Radio Astronomy, Auf dem Hügel 69, 53121 Bonn, Germany
+ 
+  Affiliation:  Scottish Universities Physics Alliance (SUPA), School of Physics and Astronomy, University of St Andrews, North Haugh, St Andrews, KY16 9SS, UK
+ 
+  Affiliation:  Konkoly Observatory, HUN-REN Research Centre for Astronomy and Earth Sciences 
+ Konkoly-Thege Miklós út 15-17, H-1121 Budapest, Hungary
+ 
+  Affiliation:  CSFK, MTA Centre of Excellence, Konkoly-Thege Miklós út 15-17, 1121 Budapest, Hungary
+    
+     
+ Róbert Szakáts
+   
+  Affiliation:  Konkoly Observatory, HUN-REN Research Centre for Astronomy and Earth Sciences 
+ Konkoly-Thege Miklós út 15-17, H-1121 Budapest, Hungary
+ 
+  Affiliation:  CSFK, MTA Centre of Excellence, Konkoly-Thege Miklós út 15-17, 1121 Budapest, Hungary
+    
+     
+ Vázsony Varga
+   
+  Affiliation:  ELTE Eötvös Loránd University, Institute of Physics and Astronomy, Pázmány Péter sétány 1A, Budapest 1117, Hungary
+ 
+  Affiliation:  Konkoly Observatory, HUN-REN Research Centre for Astronomy and Earth Sciences 
+ Konkoly-Thege Miklós út 15-17, H-1121 Budapest, Hungary
+ 
+  Affiliation:  CSFK, MTA Centre of Excellence, Konkoly-Thege Miklós út 15-17, 1121 Budapest, Hungary
+    
+      
+ József Vinkó
+ 
+               
+    
+  Affiliation:  Konkoly Observatory, HUN-REN Research Centre for Astronomy and Earth Sciences 
+ Konkoly-Thege Miklós út 15-17, H-1121 Budapest, Hungary
+ 
+  Affiliation:  CSFK, MTA Centre of Excellence, Konkoly-Thege Miklós út 15-17, 1121 Budapest, Hungary
+ 
+  Affiliation:  ELTE Eötvös Loránd University, Institute of Physics and Astronomy, Pázmány Péter sétány 1A, Budapest 1117, Hungary
+    
+      
+ Łukasz Wyrzykowski
+ 
+               
+    
+  Affiliation:  Warsaw University Observatory, Al. Ujazdowskie 4, 00-478 Warsaw, Poland
+    
+      
+ Paweł Zieliński
+ 
+               
+    
+  Affiliation:  Institute of Astronomy, Faculty of Physics, Astronomy and Informatics, Nicolaus Copernicus University in Toruń,
+ ul. Grudziądzka 5, 87-100 Toruń, Poland
+     
+
+  Abstract 
+    
+ Episodic accretion is a fundamental process in the build-up of the stellar mass. EX Lupi-type eruptive young stars (EXors) represent one of the main types of episodic accretion.
+We study the recently discovered EXor Gaia23bab during its 2023 outburst.
+We obtained optical and near-infrared photometry and spectroscopy to probe the variation of the physical properties of Gaia23bab during its recent outburst. We also collected archival photometry to study a previous outburst of the star.
+We used several accretion tracers, including the Ca  ii  triplet, He  i , and various hydrogen lines from the Paschen and Brackett series, to measure the accretion rate during the outburst.
+The accretion rate is consistent with       ∼    2.0  ×   10   −  7     ​   M  ⊙     \sim 2.0\times 10^{-7}M_{\odot}        yr   −  1    \rm{yr}^{-1}   .
+Comparing the line fluxes of the hydrogen Brackett series to predictions of Case B theory suggests excitation temperatures of 5000 – 10000 K and electron densities of     10  9   10^{9}    –    10  10   10^{10}     cm  -3  .
+Comparison to the predictions of a model for T Tauri stars revealed that the fluxes of the Balmer series are consistent with temperatures of 5000 – 12500 K and a hydrogen density of     10  8   10^{8}    cm  -3  , while the fluxes of the Paschen series are consistent with temperatures in the range between 10000 and 12500 K and a hydrogen density of     10  11   10^{11}    cm  -3  .
+The derived temperatures and densities confirm that Gaia23bab is a prototypical EXor, not only due to its accretion rate, but also based on the best fit temperatures and densities revealed by the detected hydrogen lines. 
+  
+ 
+ 
+ Keywords:  Eruptive variable stars(476) – Stellar accretion(1578) – Pre-main sequence stars(1290)
+– Star formation(1569)
+ 
+ 
+ ;———————————————— 
+ 
+ 
+  I  Introduction 
+
+ 
+ Low-amplitude short term photometric variability (   ∼  \sim   0.2 mag over hours to weeks) has been detected in    ∼  \sim   50% of young stellar objects (YSOs,   47  ). A subclass of YSOs, called young eruptive stars, shows much larger variability amplitudes of 2-5 mag at optical and infrared wavelengths on longer timescales, from months to a century  [ 22 ,  2 ] .
+Young eruptive stars experience outburst events, during which their luminosity increases by up to two orders of magnitude. The outbursts are caused by a sudden increase of the mass accretion rate from the circumstellar disk onto the stellar surface, rising from     10   −  10    10^{-10}   –    10   −  8    10^{-8}        M  ⊙   M_{\odot}    yr  -1   in quiescence to     10   −  6    10^{-6}   –    10   −  4    10^{-4}        M  ⊙   M_{\odot}    yr  -1   in outburst.
+Recent works suggest that episodic accretion is a common process of star formation (e.g.   Fischer et al. [14]   and references therein).
+Young eruptive stars have traditionally been classified into two main types: EX Lupi-type (EXor) objects  [ 27 ]  and FU Orionis-type (FUor) objects  [ 25 ] . 
+ 
+ 
+ Our understanding of the physics of eruptive young stars and their role in the star formation process is still incomplete. There are several open questions, as recently reviewed by   Fischer et al. [14]  . What is the role of variable accretion in determining the stellar mass? Do all stars experience episodic accretion? What are the triggering mechanisms of events of episodic accretion? What physical processes lead to the end of outbursts? How can we investigate these processes based on the observed variability? What is the role of episodic accretion in the process of planet formation?
+To better investigate these open questions, it is important to identify new such objects as well as monitor the photometric and spectroscopic properties of the known eruptive YSOs.
+An opportunity to find new cases of eruptive young stars, as well as monitor the brightness of already identified targets, is provided by the  Gaia  Photometric Science Alerts system  [ 32 ]  with its 4   π  \pi    sky coverage and approximately monthly cadence, and it already resulted in several discoveries.
+Gaia17bpi  [ 29 ] , Gaia18dvy  [ 63 ] , and Gaia21elv  [ 51 ]  were identified as FUors, Gaia18dvz  [ 30 ] , Gaia20eae  [ 8 ,  16 ] , and Gaia19fct  [ 54 ]  were identified as EXors. Some sources showed both FUor and EXor characteristics, such as Gaia19ajj  [ 28 ] , Gaia19bey  [ 31 ] , Gaia21bty  [ 61 ] , and Gaia18cjb  [ 13 ] .
+Another young star, Gaia20fgx, showed brightness variations similar to EXors, but its accretion rate turned out to be lower than the typical values for EXors  [ 50 ] . 
+ 
+ 
+ Gaia23bab triggered the  Gaia  Alerts system on 2023 March 6 due to its 2 mag brightening. This source was previously known as a YSO candidate  [ 45 ] .
+The source is also known as SPICY 97589  [ 38 ] , and was suggested to be an EXor candidate based on photometric data by   Kuhn et al. [37]  . Recently,   Giannini et al. [19]   confirmed the EXor nature of the source based on spectroscopy.
+  Kuhn et al. [37]   and   Giannini et al. [19]   found its spectral index to be consistent with typical values of Class II sources.
+  Kuhn et al. [37]   investigated that Gaia23bab is part of the cluster G38.3-0.9, and estimated its distance to be 900   ±  \pm   45 pc based on Gaia DR3  [ 15 ]  parallaxes of six cluster members. 
+ 
+ 
+ In this paper, we continue the analysis of   Giannini et al. [19]  . We provide revised stellar parameters. Based on these stellar parameters we calculate the accretion properties at two epochs during the 2023 outburst. We probe the excitation conditions traced by the H  i  lines at three epochs, and discuss the detections of other species such as Ca  ii , He  i , and O  i .
+We discuss the photometric and spectroscopic data used in this paper in Sect.   II  , present results on revised stellar parameters, color variations, line detections, accretion rates, H  i  excitation, and physical properties probed by the Ca  ii , He  i , and O  i  lines in Sect.   III  , discuss them in Sect.   IV  , and summarize them in Sect.   V  . 
+ 
+ 
+ 
+  II  Observations 
+
+ 
+  II.1  Photometry 
+
+ 
+ We obtained optical photometric observations of Gaia23bab with the 80 cm Ritchey-Chrétien telescope (RC80) at the Piszkéstető Mountain Station of Konkoly Observatory (Hungary).
+The RC80 telescope was equipped with an FLI PL230 CCD camera, 0    .  ′′   \farcs   55 pixel scale,       18  ​   .  ′   ​  8   ×  18   ​   .  ′   ​  8   18\farcm 8\times 18\farcm 8    field of view (FoV), Johnson     B  ​  V   BV    and Sloan      g  ′   ​   r  ′   ​   i  ′    g^{\prime}r^{\prime}i^{\prime}    filters.
+We typically obtained 3 images in each filter. We first applied CCD reduction including bias, flatfield, and dark current corrections. Then we performed aperture photometry for the science target and several comparison stars in the FoV using an aperture radius of 2    .  ′′   \farcs   75.
+We selected those comparison stars from the APASS9 catalog  [ 24 ]  that were within 6    .  ′   \farcm   5 of the target and which were mostly constant, i.e., the rms of their    V  V   -band observations from the ASAS-SN Photometry Database  [ 58 ,  34 ]  were below 0.1 mag. The APASS9 catalog provided Bessell     B  ​  V   BV    and Sloan      g  ′   ​   r  ′   ​   i  ′    g^{\prime}r^{\prime}i^{\prime}    magnitudes for the comparison stars. We used the comparison stars for the photometric calibration by fitting a linear color term. Magnitudes taken with the same filter on the same night were averaged. The final uncertainties are the quadratic sum of the formal uncertainties of the aperture photometry, the photometric calibration, and the scatter of the individual magnitudes that were averaged per night.
+The results can be found in Tables   3   and   4   in the Appendix. 
+ 
+ 
+ Observations were performed with the 60 cm Carl-Zeiss telescope at Mount Suhora Observatory of the Cracow Pedagogical University (Poland).
+The telescope at Mount Suhora was equipped with an Apogee Aspen-47 camera, 1    .  ′′   \farcs   116 pixel scale,       19  ​   .  ′   ​  0   ×  19   ​   .  ′   ​  0   19\farcm 0\times 19\farcm 0    FoV, and Johnson     B  ​  V  ​  R  ​  I   BVRI    filters. After standard reduction steps on bias, dark and flatfield, these observations were uploaded to the BHTOM service  1    1 
+               1 
+              
+              
+              
+            BHTOM - Black Hole TOM:  https://bhtom.space    , where they were converted to standard magnitudes.
+The results are shown in Tab.   5   in the Appendix. 
+ 
+ 
+ We used the NOTCam instrument on the Nordic Optical Telescope on 2023 March 14 and 15 to obtain NIR photometry (Program ID: 66-109; PI: F. Cruz-Sáenz de Miera). The instrument includes a     1024  ×  1024   1024\times 1024    pixel HgCdTe Rockwell Science Center “HAWAII” array, and for wide-field (WF) imaging it has a      4  ′   ×   4  ′    4^{\prime}\times 4^{\prime}    FoV (pixel scale: 0    .  ′′   \farcs   234). We obtained 5 images in each of the     J  ​  H  ​   K  S    JHK_{S}    bands with 4 s exposures. The data were reduced using our own IDL routines. Data reduction steps included sky subtraction, flat-fielding, and co-adding exposures by dither position and filter. To calibrate the photometry, we used the Two Micron All Sky Survey (2MASS) catalog  [ 11 ] . The instrumental magnitudes of the target and all good-quality 2MASS stars in the field were extracted using an aperture radius of 2  ′′   in all filters. We determined a constant offset between the instrumental and the 2MASS magnitudes by averaging typically 20-30 stars.
+The resulting magnitudes are     J  =   13.560  ±  0.022    J=13.560\pm 0.022    mag,     H  =   12.382  ±  0.013    H=12.382\pm 0.013    mag,      K  s   =   11.583  ±  0.022    K_{s}=11.583\pm 0.022    mag. 
+ 
+ 
+ We also took     J  ​  H  ​   K  s    JHK_{s}    images of Gaia23bab with the infrared guiding camera of SpeX, a medium-resolution infrared spectrograph  [ 57 ]  on the NASA Infrared Telescope Facility (IRTF) on Mauna Kea, Hawai’i (USA) on 2023 September 1 (Program ID: 2023B037; PI: Á. Kóspál) using a 5-point dither pattern and 5 s exposures. We used the dithering to make a sky image which we subtracted from the shifted and co-added images. Finally we obtained aperture photometry for Gaia23bab and several other stars in the approximately      1  ′   ×   1  ′    1^{\prime}\times 1^{\prime}    FoV as comparison stars. We used 2MASS for the photometric calibration. The resulting magnitudes are     J  =   13.546  ±  0.056    J=13.546\pm 0.056    mag,     H  =   12.443  ±  0.097    H=12.443\pm 0.097    mag,      K  s   =   11.593  ±  0.095    K_{s}=11.593\pm 0.095    mag. 
+ 
+ 
+ In addition to our own photometry, we used archival optical and infrared photometry.
+We used mid-infrared photometry from the Wide-field Infrared Survey Explorer ( WISE ,   70  ) and  NEOWISE   [ 42 ]  surveys from the NASA/IPAC Infrared Science Archive.  NEOWISE  observed the full sky on average twice per year with multiple exposures per epoch. For a comparison with the photometry from other instruments, we computed the average of multiple exposures of each season.
+We derived the average of the uncertainties of the single exposures (err1). We also calculated the standard deviation of the points we averaged per season (err2). For the error of the data points averaged per epoch we used the maximum of err1 and err2. 
+ 
+ 
+ We downloaded    G  G    band photometry from the  Gaia  Science Alerts Index website. We used    r  r    and    g  g    band photometry from the Data Release 21 of the Zwicky Transient Facility (ZTF;   46  ).
+We ignore the data points that have catflag = 32768, as these are likely affected by clouds and/or the Moon.
+We also downloaded    o  o    (“orange”, 560–820 nm) and    c  c    (“cyan”, 420–650 nm) band magnitudes from the Asteroid Terrestrial-impact Last Alert System (ATLAS,   66  ,   62  ,   23  ) survey using the ATLAS Forced Photometry web service  [ 59 ] . Data points fainter than 20 mag were not considered in our analysis, given the ATLAS limiting magnitude of    ∼  \sim   20 mag  [ 66 ] . 
+ 
+ 
+ 
+  II.2  Spectroscopy 
+
+ 
+ We used the NOT/NOTCam to obtain intermediate-resolution (    R  =  2500   R=2500   )     J  ​  H  ​  K   JHK    spectra on 2023 March 14/15 (Program ID: 66-109; PI: F. Cruz-Sáenz de Miera). We used the ABBA nodding pattern along the slit. The exposure time was 1176 s in each band.
+The nearby telluric standard star HIP86349 was observed right before the target observation for telluric correction.
+The raw data were reduced using IRAF  [ 65 ]  for sky subtraction, flat-fielding, bad-pixel removal, aperture tracing, and wavelength calibration. Argon and xenon lamp spectra were used for the wavelength calibration. Hydrogen lines in the spectra of the telluric standard were removed, and then the spectra were normalized. The target spectrum was divided by the normalized telluric spectrum to correct for the telluric lines. 
+ 
+ 
+ We obtained another near-infrared spectrum of Gaia23bab using IRTF/SpeX on 2023 September 1 (Program ID: 2023B037; PI: Á. Kóspál). We utilized the SXD grating with the      0  ​   .  ′′   ​  8   ×   15  ′′    0\farcs 8\times 15^{\prime\prime}    slit, covering the 0.69–2.57   μ  \,\mu   m wavelength range with a spectral resolution of     R  =  800   R=800   . The total integration time was 2160 s, split into several exposures to avoid saturation and to enable proper sky subtraction and cosmic hit rejection. For telluric correction, we observed the A0-type star 5 Vul using the same instrument setup and at the same airmass (1.04) as the science target, with a total integration time of 720 s. We reduced the data using Spextool  [ 10 ,  67 ] . Reduction steps included flatfield correction, wavelength calibration using argon arc spectra, the subtraction of the images taken at the A and B nod positions along the slit for sky subtraction, calculation of a spatial profile along the slit length, the extraction of the 1D spectra in an aperture positioned at the peak of the spatial profile, the combination of the individual exposures, telluric correction and flux calibration, and the merging of the individual orders. Contemporaneous photometric observations were used for flux calibration. 
+ 
+ 
+ 
+ 
+  III  Results 
+
+ 
+  III.1  Light and color variations 
+
+ 
+ The top panel of Figure   1   shows the  Gaia     G  G   ,  (NEO)WISE , and ATLAS light curve of Gaia23bab. In addition to the 2023 outburst, an earlier outburst in 2017 is also seen in the light curve with a duration of about one year (  37 ,  19  ). The amplitude (   ∼  \sim   2 mag in the  Gaia     G  G   -band) is similar for both outbursts. The bottom panel of Fig.   1   includes the ZTF photometry and the data obtained after the  Gaia  alert using the Piszkéstető RC80 telescope.
+Based on the ATLAS and the Piszkéstető RC80 photometry, Gaia23bab finished its outburst and is back in quiescence. To quantitatively compare the two outbursts, we fitted Gaussians in different bands: in  WISE      W  ​  1   W1   ,     W  ​  2   W2   , and  Gaia     G  G    for the 2017 outburst, and additionally in ZTF    r  r    for the 2023 outburst. The results of the Gaussian fitting is shown in Table   1   and the fitted Gaussians are shown in Figure   1  . The duration of the 2023 outburst is longer than that of the 2017 outburst. The amplitude of the outbursts is similar in  Gaia     G  G   , but larger for the 2023 outburst in the  WISE  bands. The duration of both outbursts is longer based on the  WISE  light curves than in the optical based on  Gaia  and ZTF. However, the cadence of the  WISE  light curve is lower than that of the optical light curves. 
+ 
+ 
+ 
+          
+  Figure 1:   Top panel:   Gaia     G  G   ,  WISE , and ATLAS light curve of Gaia23bab. The red arrow shows the date of the  Gaia  alert. The lines show the epochs of the NOT, LBT, and IRTF spectra.
+ Bottom panel:  ZTF, Piszkéstető RC80, and Mt. Suhora light curve of Gaia23bab.
+Gaussians fitted to the outbursts are shown in both light curves.
+ 
+ 
+ 
+ Figure   2   shows the     [   g  −  r   ]   [g-r]    vs.    g  g    color-magnitude diagram based on the ZTF data, which mostly corresponds to the brightening phase of the 2023 outburst. These data show that the color of the brightening is mostly gray.
+The     [   r  −  i   ]   [r-i]    vs.    r  r    color-magnitude diagram based on photometry obtained with the Piszkestető RC80 telescope as well as the     [   R  −  I   ]   [R-I]    vs.    V  V    and     [   V  −  R   ]   [V-R]    vs.    V  V    color-magnitude diagrams based on Mt. Suhora data (Fig.   2  ) during the maximum and the fading phase of the outburst show color variations related to changes in the extinction. 
+ 
+ 
+ Photometry from the ATLAS survey is available during both outbursts, which allows a comparison of the color evolution of the 2017 and 2023 outbursts (Fig.   3  ). For a comparison of the    o  o    and    c  c    magnitudes, we interpolated the light curves at the same epochs, and averaged the data points in 3 day bins. As seen in Fig.   3  , both color-magnitude diagrams show color variations which may be partly related to variable circumstellar extinction. Therefore, in addition to the similar amplitude and duration, both outbursts show similar color variations, as was also suggested by     [   r  −  i   ]   [r-i]    vs.     [   g  −  r   ]   [g-r]    color-color diagrams investigated by   Giannini et al. [19]  . 
+ 
+ 
+ Figure   4   shows a color-magnitude diagram based on the  WISE      W  ​  1   W1   
+and     W  ​  2   W2    bands. The source is generally redder when brighter, which is the opposite of what we expect from extinction-related variability, which would cause redder colors when the source is fainter, as also suggested by   Giannini et al. [19]  .
+Since the     W  ​  1   W1    and     W  ​  2   W2    fluxes originate from the inner regions of the disk, this variability indicates the variations of these disk regions. The areas of the inner disk regions may have increased due to the outburst. 
+ 
+ 
+ Figure   5   shows the [    J  −  H   J-H   ] vs. [    H  −   K  S    H-K_{S}   ] color-color diagrams based on 2MASS photometry, Large Binocular Telescope (LBT) photometry from   Giannini et al. [19]   obtained during the 2023 outburst, the data point obtained with the NOT around the brightest state of the 2023 outburst, and the IRTF data point obtained during the fading phase of the 2023 outburst.
+For a comparison, we plotted the [    J  −  H   J-H   ] and [    H  −   K  S    H-K_{S}   ] colors for the EXor sample of   Lorenzetti et al. [41]  , except for PV Cep, as its [    J  −  H   J-H   ] and [    H  −   K  S    H-K_{S}   ] values are outside of the plotted range due to very high extinction.
+The [    J  −  H   J-H   ] vs. [    H  −   K  S    H-K_{S}   ] colors of Gaia23bab at the different epochs are consistent with those of the sample of EXors. 
+ 
+ 
+  Table 1:  Characteristic timescales and amplitudes of the outbursts in different bands obtained using a Gaussian fitting. 
+ 
+ 
+ 
+ Outburst, band 
+ Amplitude (mag) 
+ Center (MJD-57000) 
+ FWHM (days)  
+ 
+ 
+ 
+ 2017  WISE      W  ​  1   W1    
+ 1.1   ±  \pm   0.1 
+ 962   ±  \pm   16 
+ 244   ±  \pm   37  
+ 
+ 2017  WISE      W  ​  2   W2    
+ 1.3   ±  \pm   0.1 
+ 976   ±  \pm   12 
+ 267   ±  \pm   24  
+ 
+ 2017  Gaia     G  G    
+ 2.3   ±  \pm   0.2 
+ 968   ±  \pm   10 
+ 175   ±  \pm   12  
+ 
+ 2023  WISE      W  ​  1   W1    
+ 1.6   ±  \pm   0.2 
+ 2970   ±  \pm   50 
+ 400   ±  \pm   60  
+ 
+ 2023  WISE      W  ​  2   W2    
+ 1.7   ±  \pm   0.2 
+ 2970   ±  \pm   50 
+ 380   ±  \pm   60  
+ 
+ 2023  Gaia     G  G    
+ 2.3   ±  \pm   0.1 
+ 2996   ±  \pm   10 
+ 337   ±  \pm   17  
+ 
+ 2023 ZTF    r  r    
+ 2.7   ±  \pm   0.3 
+ 3005   ±  \pm   45 
+ 330   ±  \pm   25  
+ 
+ 
+ 
+ 
+ 
+                   
+  Figure 2:  
+ Top left panel:  Color-magnitude diagram based on ZTF    g  g    and    r  r    magnitudes mostly during the brightening phase of the 2023 outburst.
+ Top right panel:  Color-magnitude diagram during the fading phase of the outburst based on follow-up photometry using the Piszkéstető RC80 telescope.
+ Bottom panels:     V  V    vs.     [   R  −  I   ]   [R-I]    and    V  V    vs.     [   V  −  R   ]   [V-R]    color-magnitude diagrams based on Mt. Suhora photometry covering mostly the fading phase.
+ 
+ 
+ 
+ 
+         
+  Figure 3:  
+Color-magnitude diagrams during the 2017 ( left panel ) and 2023 ( right panel ) outbursts based on    o  o    and    c  c    magnitudes from the ATLAS survey. The typical error of the data points is plotted in the lower right corner of the figures.
+ 
+ 
+  
+  Figure 4:  Color-magnitude diagram based on  WISE      W  ​  1   W1    and     W  ​  2   W2    data, covering both the 2017 and 2023 outbursts. 
+ 
+   
+  Figure 5:  (    J  −  H   J-H   ) versus (    H  −   K  S    H-K_{S}   ) color–color diagram.
+The solid curve shows the colors of the zero-age main-sequence, and the dotted line
+represents the giant branch  [ 5 ] . The long-dashed lines
+delimit the area occupied by the reddened normal stars  [ 6 ] .
+The dash–dotted line is the locus of unreddened classical T Tauri stars (CTTS)  [ 48 ]  and the grey shaded band borders the area of the reddened     K  S   K_{S}   -excess stars.
+The black dots correspond to the EXor sample from   Lorenzetti et al. [41]  , the smaller grey dots correspond to the young stellar cluster NGC 7023 from   Szilágyi et al. [64]  .
+ 
+ 
+ 
+ 
+  III.2  Line detections 
+
+ 
+ The first spectrum observed with the NOT was taken on 2023 March 14/15 soon after the  Gaia  alert was issued on 2023 March 6, close to the maximum brightness of the source. The second spectrum observed on 2023 September 1 with the IRTF was obtained during the fading of the source. Therefore, these spectra represent two different phases of the outburst. For comparison, we include in our analysis the spectrum of   Giannini et al. [19]   obtained with the LBT between the NOT and IRTF epochs, on 2023 May 28/29, when the source was already fading.
+Figure   6   shows the NOT, LBT, and IRTF spectra and a spectrum of EX Lupi from   Kóspál et al. [35]   – the prototype of EXors – during outburst. The lines identified in the spectra are shown in Figures   12   and   13   in Appendix   B  , and their equivalent widths are shown in Tables   6   and   7  . The profiles of the hydrogen lines are shown in Figures   14   and   15   in the Appendix.
+The IRTF spectrum has the widest wavelength coverage as seen in Fig.   6  , however, as it was already taken during the fading phase, there are some lines which were detected at the earlier epochs, but not in the IRTF spectrum, such as the CO bandhead. The Na  i  doublet lines at 2.2    μ  \mu   m, which are also tracing the disk, are only tentatively detected in the IRTF spectrum, while are clearly seen at the earlier epochs.
+Several accretion tracers are detected such as the Ca  ii  triplet, He  i  and hydrogen lines from the Paschen series covered by the LBT and IRTF spectra, and from the Brackett series detected at each epoch from Br20 to Br   γ  \gamma   , with the exception of the Br9 and Br   δ  \delta    lines which are only covered by the IRTF spectrum.
+Several metallic lines were detected at each epoch, such as those of Na, Mg, Fe, Si, Ca, Al, C, and O.
+The [Fe  ii ] line at 1.644    μ  \mu   m, a shock excited line, is detected at each epoch, however, it is blended with the Br12 line.   Giannini et al. [19]   reports the weak detection of another shock tracer, the H 2  line at 2.1218    μ  \mu   m, but it is not detected at the other two epochs. 
+ 
+   
+  Figure 6:  Comparison of the NOT, LBT, and IRTF spectra of Gaia23bab with that of EX Lupi from  [ 35 ] . 
+ 
+ 
+ 
+  III.3  Revised stellar parameters 
+
+ 
+ In   Giannini et al. [19]   an estimate of the stellar parameters was obtained based on the extinction and near-infrared 2MASS photometry in the quiescent phase.
+On 2024 April 11, a quiescence spectrum of Gaia23bab was obtained with the two spectrographs MODS (optical) and LUCI (near-infrared) mounted on the 8.4m Large Binocular Telescope (Arizona, USA). This spectrum will be presented in a forthcoming paper, and here we report the analysis of the optical continuum used to determine the spectral type of Gaia23bab (Figure   7  ).
+The spectrum presents the TiO molecular bands at    ∼  \sim   720 nm which can be fitted with an M1 stellar template. In addition, the spectral slope is fitted by assuming A       V   =  3.2  ±  0.5   {}_{V}=3.2\pm 0.5    mag.
+Knowing the spectral type, we can then estimate the stellar luminosity from the observed magnitudes corrected for the extinction and assuming a bolometric correction (BC). We used the value BC  J  =1.74 in the    J  J    band estimated for     5  −  30   5-30    Myr stars by   Pecaut &amp; Mamajek [55]  . From the same paper, we also took the effective temperature (     T  eff   =  3630   T_{\rm{eff}}=3630    K) corresponding to M1 stars.
+The stellar luminosity (    L  ⋆   L_{\star}   ) is then computed as log(     L  ⋆   /   L  ⊙    L_{\star}/L_{\odot}   )=    0.4  ​   (    M   bol  ,  ⊙    −   M  bol    )    0.4(M_{{\rm{bol}},\odot}-M_{\rm{bol}})   , where      M   bol  ,  ⊙    =  4.74   M_{{\rm{bol}},\odot}=4.74     [ 43 ]  and     M  bol   M_{\rm{bol}}    is the intrinsic bolometric magnitude,      M  bol   =     m  J   −   5  ​   log  ⁡   (    d  /  10   ​   (  pc  )    )      +   BC  J    =  5.08   M_{\rm{bol}}=m_{J}-5\log(d/10({\rm{pc}}))+{\rm{BC}}_{J}=5.08   .
+This results in      L  ⋆   =   0.72  ±  0.07    L_{\star}=0.72\pm 0.07        L  ⊙   L_{\odot}   .
+Then, the stellar radius is derived from     L  ⋆   L_{\star}    and     T  eff   T_{\rm{eff}}   , assuming that the source emits as a black-body. We estimate      R  ⋆   =   2.3  ±   0.2  ​   R  ⊙      R_{\star}=2.3\pm 0.2~R_{\odot}   .
+Finally, mass is derived from the evolutionary tracks of   Siess et al. [60]   as      M  ⋆   =   0.40  ±   0.05  ​   M  ⊙      M_{\star}=0.40\pm 0.05~M_{\odot}   . 
+ 
+  
+  Figure 7:  Part of the Gaia23bab spectrum obtained with the LBT in quiescence and the best fitting photospheric template. 
+ 
+ 
+ 
+  III.4  Accretion parameters 
+
+ 
+ In the following section, we derive the accretion rates based on several accretion tracers observed in the NOT and IRTF spectra.
+The line fluxes shown in Table   2   can be converted to line luminosities after extinction correction as      L  line   =   4  ​  π  ​   d  2   ​   f  line     L_{\rm{line}}=4\pi d^{2}f_{\rm{line}}   , where    d  d    is the distance to the source, and     f  line   f_{\rm{line}}    is the extinction-corrected flux of the lines.
+We assume the distance of     900  ±  45   900\pm 45    pc estimated by   Kuhn et al. [37]  .
+For the IRTF epoch, we considered different     A  V   A_{V}    values, as the accretion rates derived from the different lines are supposed to be the same for the right     A  V   A_{V}   . There are only two accretion tracers at the NOT epoch, therefore we assume an     A  V   A_{V}    of     3.2  ±  0.5   3.2\pm 0.5    mag for this epoch, as was derived in Sect.   III.3  .
+We convert the line luminosities to accretion luminosities using the relations derived by   Alcalá et al. [1]  .
+The accretion luminosities can then be converted to accretion rates using the formula 
+ 
+
+  
+  
+       M  ˙   acc   =   1.25  ​     L  acc   ​   R  ⋆     G  ​   M  ⋆       \dot{M}_{\rm{acc}}=1.25\frac{L_{\rm{acc}}R_{\star}}{GM_{\star}}    
+    
+ 
+ for which an inner-disk radius of 5     R  ⋆   R_{\star}    was assumed  [ 21 ] .
+We assume the stellar radius and mass derived in Sect.   III.3  .
+We derive an accretion luminosity of 0.9   ±  \pm   0.2     L  ⊙   L_{\odot}    and an accretion rate of      (   2.0  ±  0.5   )   ×   10   −  7     (2.0\pm 0.5)\times 10^{-7}        M  ⊙   M_{\odot}    yr  -1   for a best fitting     A  V   A_{V}    of 3.6 mag at the epoch of the IRTF spectrum. This value is the average value based on all the accretion tracers observed in the IRTF spectrum as shown in Fig.   8  , and its error is the standard deviation.
+At the epoch of the NOT spectrum, only the Pa   β  \beta    and Br   γ  \gamma    lines are available to measure the accretion luminosity and rate,
+which are    ∼  \sim   0.8     L  ⊙   L_{\odot}    and    ∼  \sim   1.4     L  ⊙   L_{\odot}    and     1.9  ∼   10   −  7     1.9\sim 10^{-7}        M  ⊙   M_{\odot}    yr  -1   and     3.2  ∼   10   −  7     3.2\sim 10^{-7}        M  ⊙   M_{\odot}    yr  -1  , respectively.
+The accretion rates estimated at the NOT and IRTF epochs are similar to the value of      (   2.5  ±  0.6   )   ×   10   −  7     (2.5\pm 0.6)\times 10^{-7}        M  ⊙   M_{\odot}    yr  -1   derived by   Giannini et al. [19]   for the epoch of the LBT spectrum, and imply that the accretion rate did not change significantly during the outburst. 
+ 
+   
+  Figure 8:  The accretion rates derived based on the accretion tracers detected in the IRTF spectrum when assuming an     A  V   A_{V}    of 3.6 mag and stellar parameters derived in Sect.   III.3  . 
+ 
+ 
+  Table 2:  Fluxes of the lines (not corrected for extinction) which are used to estimate the accretion parameters from the NOT and IRTF spectra. 
+ 
+ 
+ 
+ Species 
+     λ  tab   \lambda_{\rm{tab}}    
+    F  F   (NOT) 
+    F  F   (IRTF)  
+ 
+  
+ (   μ  \mu   m) 
+ (    10   −  15    10^{-15}    erg s  -1   cm  -2  )  
+ 
+ 
+ 
+ Ca  ii  
+ 0.8498 
+ – 
+ 33.6   ±  \pm   5.0  
+ 
+ Ca  ii  
+ 0.8542 
+ – 
+ 37.8   ±  \pm   5.7  
+ 
+ Ca  ii  
+ 0.8662 
+ – 
+ 35.0   ±  \pm   5.3  
+ 
+ H  i  (Pa10) 
+ 0.9015 
+ – 
+ 3.8   ±  \pm   0.6  
+ 
+ H  i  (Pa9) 
+ 0.9229 
+ – 
+ 5.5   ±  \pm   0.8  
+ 
+ H  i  (Pa8) 
+ 0.9546 
+ – 
+ 7.3   ±  \pm   1.1  
+ 
+ H  i  (Pa   δ  \delta   ) 
+ 1.0049 
+ – 
+ 10.2   ±  \pm   1.5  
+ 
+ He  i  
+ 1.0830 
+ – 
+ 10.7   ±  \pm   1.6  
+ 
+ H  i  (Pa   γ  \gamma   ) 
+ 1.0938 
+ – 
+ 14.7   ±  \pm   2.2  
+ 
+ H  i  (Pa   β  \beta   ) 
+ 1.2821 
+ 36.0   ±  \pm   5.4 
+ 24.5   ±  \pm   3.7  
+ 
+ H  i  (Br   γ  \gamma   ) 
+ 2.1661 
+ 15.4   ±  \pm   2.3 
+ 12.0   ±  \pm   1.8  
+ 
+ 
+ 
+ 
+ 
+  III.5  Hydrogen lines 
+
+ 
+ Strengths of the hydrogen lines provide information about the physical conditions – temperatures and densities – of the emitting medium. In the following, we compare the observed Brackett, Paschen, and Balmer decrements to model predictions. We use extinction-corrected fluxes, for which we assume an     A  V   A_{V}    of 3.6   ±  \pm   0.4 mag, which is based on the accretion rate estimate at the IRTF epoch and the assumption that the     A  V   A_{V}    did not change significantly between the epochs, which is consistent with the result of the fitting by a stellar template in Sect.   III.3  . 
+ 
+ 
+  III.5.1  Brackett decrements 
+
+ 
+ To estimate excitation conditions based on the line strengths of the Brackett series, we compare the observed values to the predictions of Case B theory  [ 33 ] .
+Case B theory assumes that the emitting plasma is opaque to Ly   α  \alpha    photons and optically thin for higher transition lines.
+The   Hummer &amp; Storey [33]   models are available for electron densities of 10 2 , 10 3 , 10 4 , 10 5 , 10 6 , 10 7 , 10 8 , 10 9 , and 10  10   cm  -3   and for temperatures of 1000, 3000, 5000, 7500, 10000, and 12500 K. To find the best fitting model(s) at the three epochs, we applied     χ  2   \chi^{2}    minimization.
+The results for the three epochs are shown in Fig.   9  .
+The best fit temperature is 5000 K and the best fit electron density is 10 9  cm  -3   at the NOT and LBT epochs.
+The flux ratios at the IRTF epoch can be better fitted with an electron density of 10  10   cm  -3  , and are consistent with temperatures of 7500 K and 10000 K.
+The best fit parameters at the NOT and LBT epochs are similar to those found using the same method for the eruptive young star V899 Mon  [ 53 ] .
+The results for each epoch for Gaia23bab differ from the results of   Kóspál et al. [35]   for EX Lupi, who found a best fit temperature of 10000 K and an electron density of     10  7   10^{7}    cm  -3  .
+However, Case B theory has been applied to investigate the excitation conditions of several other young stellar objects (e.g.   4  ,   52  ,   56  ,   68  ,   36  ;   69  ), and the estimated temperatures and densities both span a huge range, with values of     T  =   1000  −  20,000    T=1000-20,000    K and electron densities in the range between     10  7   10^{7}    and     10  13   10^{13}    cm  -3  . Due to the large range of best fit parameters, and the assumptions of the method, the validity of Case B theory for circumstellar environments of T Tauri stars has been questioned  [ 12 ] . 
+ 
+ 
+ 
+                 
+  Figure 9:  
+Excitation diagrams for the hydrogen Brackett series for the NOT, LBT, and IRTF spectra. The fluxes have been normalized by the flux of the Br   γ  \gamma    line.
+The red line shows the best fitting model at the NOT and LBT epochs, and the blue lines show the best fitting models at the IRTF epoch.
+ 
+ 
+ 
+ 
+  III.5.2  Balmer and Paschen decrements 
+
+ 
+ Local line excitation calculations have been developed by   Kwan &amp; Fischer [40]   for conditions appropriate
+for winds and accretion flows of T Tauri stars. These calculations give predictions for the Balmer and Paschen series.
+Predictions for the Balmer decrements (ratios from H15 to H   α  \alpha    with respect to H   β  \beta   ) in the model are given for densities 8    &lt;  &lt;    log(n  H  ) (cm  -3  )    &lt;  &lt;    12.4 and temperatures between 3750 and 15,000 K.
+Predictions for the Paschen decrements by   Edwards et al. [12]   (ratios from Pa   γ  \gamma    to Pa12 with respect to Pa   β  \beta   ) are available for a range of densities (8    &lt;  &lt;    log(n  H  ) (cm  -3  )    &lt;  &lt;    12.4) and temperatures (5000-20,000 K).
+The Paschen decrements for Gaia23bab are covered by the LBT and IRTF spectra, while the Balmer decrement is covered by the LBT spectrum. 
+ 
+ 
+ Fluxes of the Balmer series are most consistent with a density of n  H   =     10  8   10^{8}    cm  -3  .
+For this density, models with temperatures between 3750 K and 12500 K can reproduce the observed flux ratios. A temperature of 3750 K is unlikely since it is below the stellar temperature (see Sect.   III.3  ), therefore, the range of temperatures consistent with the Balmer decrement is likely to be between 5000 K and 12500 K.
+Figure   10   shows models with n  H   =     10  8   10^{8}    cm  -3   and 5000 K as well as 12500 K. It also demonstrates, that the observed flux ratios cannot be fitted with any other H density. 
+ 
+ 
+ At both epochs, the fluxes of the Paschen series are closest to the predictions of a model with    T  T   =10000 K and n  H   =     10  11   10^{11}    cm  -3   as well as to a model with    T  T   =12500 K and n  H   =     10  11   10^{11}    cm  -3   (Fig.   10  ). As a comparison, we plotted other models with different temperatures and densities. A model with the same temperature (10000 K) and a density of     10  12   10^{12}    cm  -3   is outside of the plotted ranges. 
+ 
+ 
+ The large range of temperatures found to be consistent with the fluxes of the Balmer series for Gaia23bab is similar to those derived for the sample of EXors studied by   Giannini et al. [18]  , however, the best fit density is lower than those found for that EXor sample.
+The best fit density of n  H   =     10  11   10^{11}    cm  -3   found for the Paschen series for Gaia23bab was only found in a few cases in the sample of  [ 18 ] , such as PV Cep, DR Tau, and iPTF15afq.
+The densities and temperatures found from the Balmer and Paschen decrements for Gaia23bab are similar to those measured for other EXors. The best fit temperatures are consistent with the range that can be expected for H  i  emission in accretion columns (    T  =   6000  −  20,000    T=6000-20,000    K; e.g.   44  ;   49  ). 
+ 
+ 
+ 
+                 
+  Figure 10:  Excitation diagrams for the hydrogen Balmer series normalized to the flux of the H   β  \beta    line based on the LBT spectrum (top), and the Paschen series normalized to the flux of the Pa   β  \beta    line based on the LBT (middle) and IRTF during the outburst (bottom) spectra.
+The overplotted lines correspond to model predictions from   Kwan &amp; Fischer [40]   and   Edwards et al. [12]  .
+ 
+ 
+ 
+ 
+ 
+  III.6  Ca  ii , He  i , and O  i  lines 
+
+ 
+ The Ca  ii  triplet, the He  i , and O  i  lines are also related to the accretion process, but may trace different regions of the accretion flow compared to the H  i  lines. Certain ratios of these lines may include additional information on excitation conditions in Gaia23bab. Based on the data presented here, we analyse the Pa   γ  \gamma   /10,830 He  i  ratio as well as the Ca  ii  8498 / O  i  8446 and the Ca  ii  8498 / Pa   γ  \gamma    ratios and compare them to predictions of the   Kwan &amp; Fischer [40]   models. 
+ 
+ 
+ The 10,830 He  i  line which is observed in the LBT and IRTF spectra is the only allowed radiative transition following the 5876 He  i  transition. The comparison of the 10,830 He  i  line to Pa   γ  \gamma    is straightforward due to the proximity of their wavelengths, as well as due to their density dependence shown in   Kwan &amp; Fischer [40]   in their Figure 8.
+The Pa   γ  \gamma   /He  i  ratio is    ∼  \sim   1.9 at the LBT epoch and    ∼  \sim   1.4 at the IRTF epoch.
+Based on Figure 8 of   Kwan &amp; Fischer [40]  , these line ratios are mostly consistent with H densities between     10  10   10^{10}    and     10  11   10^{11}    cm  -3  .
+The change in the Pa   γ  \gamma   /He  i  ratio between the LBT and IRTF epochs could result from decreased optical depth (see Figure 8 in   40  ).
+Pa   γ  \gamma   /He  i  10830 ratios    &gt;  &gt;   1 are not typical of CTTS (e.g., Figure 10 in   40  ). The Pa   γ  \gamma   /He  i  10830 ratio was also found to be below 1 for another EXor, V1741 Sgr  [ 39 ] . 
+ 
+ 
+ We can compare the Ca  ii  triplet lines to Pa   γ  \gamma   , as it is a strong hydrogen line not far in wavelength, and to O  i  8446 due to its proximity in wavelength as well as its relation to hydrogen excitation via Ly   β  \beta    fluorescence.
+The Ca  ii  8498 / O  i  8446 as well as the Ca  ii  8498 / Pa   γ  \gamma    line ratios have similar dependencies on    N  N   (H) and    T  T    and have been found to belong to two main groups  [ 40 ] : for one of these groups the Ca  ii  8498 / O  i  8446 and Ca  ii  8498 / Pa   γ  \gamma    line ratios are close to or less than 1, and for the other group they are larger than 5. For Gaia23bab the Ca  ii  8498 / O  i  8446 line ratios are    ∼  \sim   14.3 and    ∼  \sim   12.4, and the Ca  ii  8498 / Pa   γ  \gamma    line ratios are    ∼  \sim   3.7 and    ∼  \sim   4.5 for the LBT and the IRTF epochs, respectively. Therefore, they are mostly consistent with the second group mentioned by   Kwan &amp; Fischer [40]  , and require H densities of    ∼  \sim   10  12   cm  -3   and temperatures    ≲  \lesssim   7500 K. This higher density component compared to the results from the hydrogen lines may be related to the disk boundary layer, as Ca  ii  line emission may also be related to that in addition to the accretion column  [ 40 ] .
+In addition, the ratios of the Ca  ii  triplet lines are close to 1 at both epochs, which implies that they are optically thick. According to the models of   Azevedo et al. [3]  , the 0.8542    μ  \mu   m line is the strongest, which is consistent with the observations for Gaia23bab. 
+ 
+ 
+ 
+ 
+  IV  Discussion 
+
+ 
+ Here we compare the properties of Gaia23bab to those of other EXors and eruptive YSOs. The wavelengths of the Br   γ  \gamma    and CO 2-0 lines are close enough that differences in veiling and extinction can be ignored.
+These diagnostics were previously used for other (eruptive) young stars (  7  ,   53  ).
+In Fig.   11   we compare the equivalent widths of the Br   γ  \gamma    and CO 2-0 lines measured for Gaia23bab and other EXors. Another peculiar eruptive YSO, which represents an intermediate case between EXors and FUors, with an emission line spectrum (V899 Mon,   53  ) is also included, as well as the Class I type YSO IRAS 04239+2436  [ 20 ] .
+The general trend of increasing CO emission for increasing Br   γ  \gamma    emission, which was already seen for other young stars (e.g.   7  ), is also seen for the plotted EXors. Among the plotted examples, the equivalent widths of Gaia23bab are closest to those of IRAS 04239+2436  [ 20 ]  and to PV Cep at some of the observed epochs  [ 41 ] . 
+ 
+ 
+ Another key diagnostic of EXors is the Na  i  feature at 2.206    μ  \mu   m. Given that it is close to the Br   γ  \gamma    and CO 2-0 lines, their flux ratios can be directly compared as they are not affected by extinction effects. The first ionization potential of sodium is low (5.1 eV), therefore it can be present near low-mass late-type stars, such as CTTS and EXors, and in regions which are shielded from ionizing photons around earlier-type stars, such as in disks. As hydrogen is neutral in the Na +  region, a low value of the Br   γ  \gamma   /Na  i  ratio suggests low ionization and the presence of higher density regions.
+In the right panel of Fig.   11  , we plot the CO 2-0/Na  i  ratio versus the Br   γ  \gamma   /Na  i  ratio for the same sample as used to compare the Br   γ  \gamma    and CO 2-0 equivalent widths.
+The CO 2-0/Na  i  is in the range between 2 and 5 for most EXors, including Gaia23bab. Most Br   γ  \gamma   /Na  i  ratios are also low, which was interpreted by   Lorenzetti et al. [41]   as it is because the role of the circumstellar disc dominates.
+Gaia23bab shows one of the highest CO 2-0/Na  i  as well as Br   γ  \gamma   /Na  i  ratio among the plotted sample.
+It is interesting to note that V899 Mon, a peculiar eruptive YSO with an emission line spectrum has a CO 2-0/Na  i  ratio well above the range where most EXors are. In the case of the Class I type YSO IRAS 04239+2436, both the CO 2-0/Na  i  and the Br   γ  \gamma   /Na  i  ratios are outside of the range that most EXors in the figure represent. 
+ 
+ 
+ In addition to its spectral features and accretion rate, the recurrence of the outbursts also points to an EXor origin.
+In addition to the two well-defined outbursts seen in the light curves in Fig.   1  , another earlier outburst was identified in Pan-STARRS data between 2012 April and 2014 June  [ 19 ] . As mentioned in Sect.   III.1   and in   Giannini et al. [19]  , the two outbursts seen in the  Gaia  light curve have a similar amplitude and color variation. A direct comparison of these two outbursts with the earlier seen in the Pan-STARRS data is not possible due to the low number of data points which do not allow to precisely derive the amplitude and timescale of that earlier outburst. However, based on the parameters given in Table 1 of   Giannini et al. [19]  , this earlier outburst might also be comparable to the two outbursts seen in the  Gaia  light curve. These two outbursts have different durations: comparing the FWHM values fitted to the light curves in Sect.   III.1  , the 2023 brightening was a factor of 1.5–2 longer than the one in 2017. 
+ 
+ 
+ According to the recent definition of accretion-related events by   Fischer et al. [14]  , the accretion events with an amplitude of 1–2.5 mag are referred to as bursts, while the accretion events with an amplitude above 2.5 mag are called outbursts. According to this definition, the brightening events of Gaia23bab are closer to bursts, as their amplitudes are only above 2.5 in ZTF bands (see Sect.   III.1   and   19  ).   Cruz-Sáenz de Miera et al. [9]   present in their Fig. 1 the long-term light curve of EX Lupi, the prototype of EXors. During the    ∼  \sim   130 years covered by the light curve, only three outbursts (according to the   Fischer et al. [14]   definition) are seen, however, there are many – at least 19 – bursts with similar amplitudes to those produced by Gaia23bab in 2017 and 2023. Other EXors with long-term light curves include VY Tau, which had 14 outbursts between 1940 and 1970  [ 26 ] , as well as V1118 Ori, which had at least five outbursts over 30 years  [ 17 ] .
+In order to better constrain the timescales, amplitude, and recurrence timescales of EXor (out)bursts, their long-term monitoring with ongoing and future surveys such as ZTF and the Legacy Survey of Space and Time (LSST) is important. 
+ 
+ 
+ 
+           
+  Figure 11:  Comparison between the equivalent widths of the Br   γ  \gamma    line and the CO 2-0 line for EXors and other eruptive YSOs with an emission line spectrum. References: EX Lupi  [ 35 ] , Gaia20eae  [ 8 ] , V899 Mon  [ 53 ] , XZ Tau, UZ Tau E, DR Tau, V1118 Ori, NY Ori, PV Cep  [ 41 ] , IRAS 04239+2436  [ 20 ] . 
+ 
+ 
+ 
+  V  Summary 
+
+ 
+ We analysed the physical properties of an EXor, Gaia23bab, which was recently discovered based on  Gaia  Photometric Science Alerts. We studied its 2023 outburst using NIR spectra collected at three different epochs during the outburst. We also measured NIR and optical photometry during the outburst, and collected archival photometry, which included an earlier (2017) outburst of the target. Our main results can be summarized as follows: 
+ 
+ 
+ ATLAS    o  o    and    c  c    data reveal a similar color evolution of the source during both the 2017 and the 2023 outbursts, which may partly be related to changes in circumstellar extinction. 
+ 
+ 
+ The spectra obtained at the three epochs during the 2023 outburst all show typical EXor signatures, with some apparent changes between the epochs, such as the non-detection of the CO bandhead and the only tentative detection of the Na  i  doublet lines at the epoch during the fading of the source. 
+ 
+ 
+ At two different epochs during the outburst we found the accretion rate to be consistent with    ∼  \sim   2   ×  \times   10  -7       M  ⊙   M_{\odot}    yr  -1  . A similar value was found by   Giannini et al. [19]   for a third epoch during the outburst, suggesting that the accretion rate did not change significantly during the outburst. 
+ 
+ 
+ A comparison of the fluxes of the Brackett series to predictions of Case B theory resulted in a best fit temperature of 5000 K and a best fit electron density was     10  9   10^{9}    cm  -3   at the NOT and LBT epochs, and temperatures of 7500 K and 10000 K and an electron density of     10  10   10^{10}    cm  -3   at the IRTF epoch. These values are consistent with earlier works on EXors and other types of eruptive YSOs. 
+ 
+ 
+ In comparison to the predictions of the   Kwan &amp; Fischer [40]   model, the observed Balmer decrement is consistent with temperatures of 5000 – 12500 K and a hydrogen density of     10  8   10^{8}    cm  -3  .
+At the LBT and IRTF epochs, the fluxes of the Paschen series are closest to a model with n  H   of     10  11   10^{11}    cm  -3   and are consistent with temperatures of 10000 – 12500 K. 
+ 
+ 
+ The Ca  ii  8498 / O  i  8446 as well as the Ca  ii  8498 / Pa   γ  \gamma    line ratios are likely to trace a component with H densities of    ∼  \sim   10  12   cm  -3   and temperatures    ≲  \lesssim   7500 K, which may be related to the disk boundary layer. 
+ 
+ 
+ Gaia23bab shows physical properties of a prototypical EXor, not only based on its accretion rate, but also based on the excitation conditions traced by its hydrogen lines. Monitoring its future outbursts will provide more information on how the physical conditions in a classical EXor change between outbursts. 
+ 
+ We acknowledge the Hungarian National Research, Development and Innovation Office grant OTKA FK 146023.
+We acknowledge support from the ESA PRODEX contract nr. 4000132054.
+G. M. and Zs. N. were supported by the János Bolyai Research Scholarship of the Hungarian Academy of Sciences.
+G.M is funded by the European Union’s Horizon 2020 research and innovation programme under grant agreement No. 101004141.
+This work was also supported by the NKFIH NKKP grant ADVANCED 149943 and the NKFIH excellence grant TKP2021-NKTA-64. Project no.149943 has been implemented with the support provided by the Ministry of Culture and Innovation of Hungary from the National Research, Development and Innovation Fund, financed under the NKKP ADVANCED funding scheme.
+Based on observations made with the Nordic Optical Telescope, owned in collaboration by the University of Turku and Aarhus University, and operated jointly by Aarhus University, the University of Turku and the University of Oslo, representing Denmark, Finland and Norway, the University of Iceland and Stockholm University at the Observatorio del Roque de los Muchachos, La Palma, Spain, of the Instituto de Astrofisica de Canarias.
+This work was supported by the OPTICON-RadioNet Pilot (ORP) of the European Union’s Horizon 2020 research and innovation programme under grant agreement No 101004719.
+This work has made use of data from the Asteroid Terrestrial-impact Last Alert System (ATLAS) project. The Asteroid Terrestrial-impact Last Alert System (ATLAS) project is primarily funded to search for near Earth asteroids through NASA grants NN12AR55G, 80NSSC18K0284, and 80NSSC18K1575; byproducts of the NEO search include images and catalogs from the survey area. This work was partially funded by Kepler/K2 grant J1944/80NSSC19K0112 and HST GO-15889, and STFC grants ST/T000198/1 and ST/S006109/1. The ATLAS science products have been made possible through the contributions of the University of Hawaii Institute for Astronomy, the Queen’s University Belfast, the Space Telescope Science Institute, the South African Astronomical Observatory, and The Millennium Institute of Astrophysics (MAS), Chile.
+We acknowledge ESA  Gaia , DPAC and the Photometric Science Alerts Team ( http://gsaweb.ast.cam.ac.uk/alerts ).
+BHTOM.space has been based on the open-source TOM Toolkit by LCO and has been developed with funding from the European Union’s Horizon 2020 and Horizon Europe research and innovation programmes under grant agreements No 101004719 (OPTICON-RadioNet Pilot, ORP) and No 101131928 (ACME).
+The operation of the RC80 telescope was supported by the project GINOP 2.3.2-15-2016-00033 of the Hungarian government, funded by the European Union.
+This paper uses observations made at the Mount Suhora Astronomical Observatory, Poland.
+This research was supported by the ‘SeismoLab’ KKP-137523 Élvonal grant of the Hungarian Research, Development and Innovation Office (NKFIH).
+Zs. B. was supported by the ÚNKP 22-2 New National Excellence Program of the Ministry for Culture and Innovation from the source of the National Research, Development and Innovation Fund.
+B. S. and L. K. acknowledge the support of the Hungarian National Research, Development and Innovation Office grants KKP-143986 (Élvonal).
+L. K. acknowledges the support of the Hungarian National Research, Development and Innovation Office grant OTKA PD-134784.
+N. O. Sz. thanks the financial support provided by the undergraduate research assistant program of Konkoly Observatory.
+Zs. M. Sz. acknowledges funding from a St. Leonards scholarship from the University of St. Andrews.
+Zs. M. Sz. is a member of the International Max Planck Research School (IMPRS) for Astronomy and Astrophysics at the Universities of Bonn and Cologne.
+F. C. S. M. received financial support from the European Research Council (ERC) under the European Union’s Horizon 2020 research and innovation programme (ERC Starting Grant "Chemtrip", grant agreement No 949278).
+E. F. has been partially supported by project AYA2018-RTI-096188-B-I00 from the Spanish Agencia Estatal de Investigación and by Grant Agreement 101004719 of the EU project ORP.
+
+ 
+ 
+ 
+  Appendix A  Photometry 
+
+ 
+  Table 3:  RC80 photometry of Gaia23bab. 
+ 
+ 
+ 
+ JD 
+    V  V    
+    r  r    
+    i  i    
+ JD 
+    V  V    
+    r  r    
+    i  i     
+ 
+ 
+ 
+ 2460013.63 
+ 17.98   ±  \pm   0.15 
+ 17.15   ±  \pm   0.05 
+ 15.84   ±  \pm   0.03 
+ 2460194.37 
+ 19.56   ±  \pm   0.21 
+ 18.71   ±  \pm   0.07 
+ 17.15   ±  \pm   0.03  
+ 
+ 2460020.61 
+ 17.88   ±  \pm   0.08 
+ 17.00   ±  \pm   0.03 
+ 15.75   ±  \pm   0.02 
+ 2460195.42 
+ 19.96   ±  \pm   0.35 
+ 18.59   ±  \pm   0.09 
+ 17.03   ±  \pm   0.05  
+ 
+ 2460021.61 
+ 17.98   ±  \pm   0.33 
+ 17.37   ±  \pm   0.10 
+ 16.07   ±  \pm   0.04 
+ 2460196.35 
+ 19.77   ±  \pm   0.21 
+ 18.70   ±  \pm   0.07 
+ 17.10   ±  \pm   0.03  
+ 
+ 2460022.62 
+ 18.25   ±  \pm   0.09 
+ 17.38   ±  \pm   0.04 
+ 16.04   ±  \pm   0.02 
+ 2460197.39 
+ 19.76   ±  \pm   0.31 
+ 18.73   ±  \pm   0.09 
+ 17.18   ±  \pm   0.05  
+ 
+ 2460025.62 
+ 18.20   ±  \pm   0.10 
+ 17.16   ±  \pm   0.03 
+ 15.81   ±  \pm   0.02 
+ 2460198.41 
+ 19.79   ±  \pm   0.30 
+ 18.77   ±  \pm   0.12 
+ 17.16   ±  \pm   0.04  
+ 
+ 2460026.58 
+ 17.79   ±  \pm   0.07 
+ 16.87   ±  \pm   0.02 
+ 15.58   ±  \pm   0.02 
+ 2460200.38 
+ 19.56   ±  \pm   0.23 
+ 18.85   ±  \pm   0.11 
+ 17.14   ±  \pm   0.04  
+ 
+ 2460027.59 
+ 18.25   ±  \pm   1.35 
+ 17.02   ±  \pm   0.22 
+ 15.64   ±  \pm   0.09 
+ 2460205.36 
+ 20.05   ±  \pm   0.84 
+ 18.99   ±  \pm   0.17 
+ 17.18   ±  \pm   0.05  
+ 
+ 2460029.58 
+ 18.32   ±  \pm   0.19 
+ 17.29   ±  \pm   0.05 
+ 16.01   ±  \pm   0.03 
+ 2460217.36 
+ 20.32   ±  \pm   1.20 
+ 18.88   ±  \pm   0.19 
+ 17.16   ±  \pm   0.06  
+ 
+ 2460031.60 
+ 18.30   ±  \pm   0.13 
+ 17.34   ±  \pm   0.05 
+ 15.99   ±  \pm   0.02 
+ 2460220.35 
+ 19.87   ±  \pm   0.45 
+ 18.72   ±  \pm   0.11 
+ 17.16   ±  \pm   0.04  
+ 
+ 2460032.61 
+ 18.21   ±  \pm   0.13 
+ 17.31   ±  \pm   0.04 
+ 15.96   ±  \pm   0.02 
+ 2460224.34 
+ 20.55   ±  \pm   0.61 
+ 19.34   ±  \pm   0.15 
+ 17.46   ±  \pm   0.05  
+ 
+ 2460045.54 
+ 18.09   ±  \pm   0.14 
+ 17.07   ±  \pm   0.06 
+ 15.78   ±  \pm   0.03 
+ 2460226.30 
+ 19.41   ±  \pm   0.45 
+ 18.80   ±  \pm   0.23 
+ 17.24   ±  \pm   0.06  
+ 
+ 2460047.52 
+ 17.54   ±  \pm   0.24 
+ 16.81   ±  \pm   0.06 
+ 15.55   ±  \pm   0.02 
+ 2460236.29 
+ 19.84   ±  \pm   1.29 
+ 19.32   ±  \pm   0.63 
+ 17.63   ±  \pm   0.17  
+ 
+ 2460054.53 
+ 17.82   ±  \pm   0.08 
+ 17.00   ±  \pm   0.03 
+ 15.67   ±  \pm   0.05 
+ 2460430.50 
+ 20.97   ±  \pm   0.45 
+ 20.08   ±  \pm   0.16 
+ 17.75   ±  \pm   0.04  
+ 
+ 2460055.53 
+ 17.83   ±  \pm   0.07 
+ 16.93   ±  \pm   0.03 
+ 15.65   ±  \pm   0.02 
+ 2460431.53 
+ 22.64   ±  \pm   1.95 
+ 21.39   ±  \pm   0.47 
+ 17.84   ±  \pm   0.05  
+ 
+ 2460058.52 
+ 18.06   ±  \pm   0.11 
+ 17.14   ±  \pm   0.03 
+ 15.83   ±  \pm   0.02 
+ 2460432.55 
+ 21.87   ±  \pm   1.06 
+ 19.93   ±  \pm   0.15 
+ 17.80   ±  \pm   0.09  
+ 
+ 2460060.49 
+ 18.76   ±  \pm   1.03 
+ 17.14   ±  \pm   0.12 
+ 15.83   ±  \pm   0.07 
+ 2460449.47 
+ 21.36   ±  \pm   0.85 
+ 22.16   ±  \pm   1.38 
+ 18.06   ±  \pm   0.07  
+ 
+ 2460062.52 
+ 17.85   ±  \pm   0.08 
+ 16.96   ±  \pm   0.03 
+ 15.70   ±  \pm   0.02 
+ 2460461.52 
+ 21.71   ±  \pm   0.78 
+ 21.82   ±  \pm   0.73 
+ 17.95   ±  \pm   0.09  
+ 
+ 2460064.56 
+ 18.13   ±  \pm   0.07 
+ 17.20   ±  \pm   0.04 
+ 15.88   ±  \pm   0.02 
+ 2460478.50 
+ 20.66   ±  \pm   0.79 
+ 20.01   ±  \pm   0.24 
+ 17.81   ±  \pm   0.05  
+ 
+ 2460065.50 
+ 18.06   ±  \pm   0.09 
+ 17.20   ±  \pm   0.03 
+ 15.85   ±  \pm   0.02 
+ 2460479.44 
+ 20.80   ±  \pm   0.38 
+ 20.21   ±  \pm   0.18 
+ 17.81   ±  \pm   0.04  
+ 
+ 2460069.50 
+ 18.19   ±  \pm   0.18 
+ 17.19   ±  \pm   0.07 
+ 15.92   ±  \pm   0.03 
+ 2460480.40 
+ 21.36   ±  \pm   0.84 
+ 22.31   ±  \pm   1.84 
+ 16.97   ±  \pm   1.28  
+ 
+ 2460097.53 
+ 18.03   ±  \pm   0.05 
+ 17.14   ±  \pm   0.03 
+ 15.80   ±  \pm   0.02 
+ 2460481.41 
+ 20.49   ±  \pm   0.46 
+ 20.13   ±  \pm   0.26 
+ 17.68   ±  \pm   0.05  
+ 
+ 2460098.50 
+ 18.00   ±  \pm   0.14 
+ 17.14   ±  \pm   0.05 
+ 15.78   ±  \pm   0.02 
+ 2460486.49 
+ … 
+ 20.32   ±  \pm   0.26 
+ 17.82   ±  \pm   0.06  
+ 
+ 2460099.51 
+ 18.12   ±  \pm   0.11 
+ 17.32   ±  \pm   0.04 
+ 15.94   ±  \pm   0.02 
+ 2460497.49 
+ 21.28   ±  \pm   0.45 
+ 20.21   ±  \pm   0.15 
+ 17.86   ±  \pm   0.04  
+ 
+ 2460109.53 
+ 18.14   ±  \pm   0.05 
+ 17.26   ±  \pm   0.03 
+ 15.96   ±  \pm   0.02 
+ 2460498.40 
+ 21.26   ±  \pm   0.46 
+ 20.35   ±  \pm   0.16 
+ 17.82   ±  \pm   0.03  
+ 
+ 2460110.48 
+ 18.13   ±  \pm   0.05 
+ 17.25   ±  \pm   0.03 
+ 15.94   ±  \pm   0.02 
+ 2460500.46 
+ 20.46   ±  \pm   0.24 
+ 19.73   ±  \pm   0.11 
+ 17.73   ±  \pm   0.03  
+ 
+ 2460113.48 
+ 18.58   ±  \pm   0.08 
+ 17.70   ±  \pm   0.03 
+ 16.31   ±  \pm   0.02 
+ 2460501.42 
+ 21.22   ±  \pm   0.51 
+ 20.12   ±  \pm   0.15 
+ 17.87   ±  \pm   0.04  
+ 
+ 2460114.55 
+ 18.77   ±  \pm   0.12 
+ 17.68   ±  \pm   0.06 
+ 16.25   ±  \pm   0.03 
+ 2460502.44 
+ … 
+ 20.17   ±  \pm   0.40 
+ 17.80   ±  \pm   0.09  
+ 
+ 2460115.47 
+ 18.42   ±  \pm   0.07 
+ 17.49   ±  \pm   0.03 
+ 16.12   ±  \pm   0.02 
+ 2460503.45 
+ 21.42   ±  \pm   1.69 
+ … 
+ 17.72   ±  \pm   0.26  
+ 
+ 2460116.51 
+ 18.38   ±  \pm   0.06 
+ 17.45   ±  \pm   0.03 
+ 16.09   ±  \pm   0.02 
+ 2460505.44 
+ 20.30   ±  \pm   0.42 
+ 19.36   ±  \pm   0.24 
+ 17.69   ±  \pm   0.07  
+ 
+ 2460118.51 
+ 17.68   ±  \pm   0.05 
+ 16.82   ±  \pm   0.02 
+ 15.55   ±  \pm   0.01 
+ 2460506.47 
+ 20.13   ±  \pm   0.23 
+ 19.92   ±  \pm   0.15 
+ 17.67   ±  \pm   0.05  
+ 
+ 2460122.50 
+ 17.78   ±  \pm   0.04 
+ 16.89   ±  \pm   0.02 
+ 15.58   ±  \pm   0.01 
+ 2460507.53 
+ 19.40   ±  \pm   0.45 
+ 20.69   ±  \pm   0.62 
+ 17.74   ±  \pm   0.08  
+ 
+ 2460126.45 
+ 17.95   ±  \pm   0.10 
+ 17.04   ±  \pm   0.03 
+ 15.72   ±  \pm   0.03 
+ 2460510.46 
+ 20.05   ±  \pm   0.36 
+ 20.15   ±  \pm   0.36 
+ 17.75   ±  \pm   0.07  
+ 
+ 2460128.39 
+ 17.75   ±  \pm   0.09 
+ 16.88   ±  \pm   0.04 
+ 15.58   ±  \pm   0.02 
+ 2460511.49 
+ 20.34   ±  \pm   1.00 
+ 19.45   ±  \pm   0.28 
+ 17.75   ±  \pm   0.09  
+ 
+ 2460135.42 
+ 18.83   ±  \pm   0.10 
+ 17.90   ±  \pm   0.04 
+ 16.55   ±  \pm   0.02 
+ 2460513.47 
+ 18.98   ±  \pm   0.38 
+ 18.41   ±  \pm   0.26 
+ 17.37   ±  \pm   0.20  
+ 
+ 2460137.56 
+ 18.75   ±  \pm   0.23 
+ 17.67   ±  \pm   0.09 
+ 16.36   ±  \pm   0.09 
+ 2460514.53 
+ … 
+ 19.58   ±  \pm   0.38 
+ 17.80   ±  \pm   0.11  
+ 
+ 2460141.40 
+ 19.16   ±  \pm   0.13 
+ 18.18   ±  \pm   0.05 
+ 16.70   ±  \pm   0.03 
+ 2460516.47 
+ … 
+ 21.66   ±  \pm   1.27 
+ 17.93   ±  \pm   0.11  
+ 
+ 2460143.41 
+ 18.53   ±  \pm   0.09 
+ 17.63   ±  \pm   0.03 
+ 16.27   ±  \pm   0.02 
+ 2460518.49 
+ 20.73   ±  \pm   0.36 
+ 20.87   ±  \pm   0.32 
+ 18.03   ±  \pm   0.06  
+ 
+ 2460145.43 
+ 18.75   ±  \pm   0.10 
+ 17.80   ±  \pm   0.05 
+ 16.40   ±  \pm   0.02 
+ 2460519.48 
+ 21.66   ±  \pm   0.77 
+ 19.83   ±  \pm   0.13 
+ 17.94   ±  \pm   0.07  
+ 
+ 2460146.38 
+ 18.54   ±  \pm   0.10 
+ 17.75   ±  \pm   0.04 
+ 16.39   ±  \pm   0.02 
+ 2460520.49 
+ … 
+ 20.37   ±  \pm   0.27 
+ 17.97   ±  \pm   0.07  
+ 
+ 2460171.42 
+ 18.74   ±  \pm   0.07 
+ 17.80   ±  \pm   0.03 
+ 16.45   ±  \pm   0.02 
+ 2460521.52 
+ 20.66   ±  \pm   0.43 
+ 20.19   ±  \pm   0.21 
+ 17.82   ±  \pm   0.04  
+ 
+ 2460177.38 
+ 18.92   ±  \pm   0.12 
+ 18.11   ±  \pm   0.04 
+ 16.68   ±  \pm   0.02 
+ 2460522.48 
+ 21.45   ±  \pm   0.66 
+ 20.08   ±  \pm   0.14 
+ 17.90   ±  \pm   0.05  
+ 
+ 2460178.38 
+ 19.10   ±  \pm   0.15 
+ 18.19   ±  \pm   0.06 
+ 16.70   ±  \pm   0.04 
+ 2460523.52 
+ 19.77   ±  \pm   0.57 
+ 19.80   ±  \pm   0.53 
+ 18.10   ±  \pm   0.21  
+ 
+ 2460179.46 
+ 19.53   ±  \pm   0.57 
+ 18.28   ±  \pm   0.15 
+ 16.75   ±  \pm   0.05 
+ 2460526.47 
+ 20.80   ±  \pm   0.71 
+ 19.92   ±  \pm   0.25 
+ 18.11   ±  \pm   0.08  
+ 
+ 2460180.39 
+ 18.90   ±  \pm   0.13 
+ 17.97   ±  \pm   0.05 
+ 16.60   ±  \pm   0.02 
+ 2460528.51 
+ 19.50   ±  \pm   0.16 
+ 20.02   ±  \pm   0.18 
+ 17.98   ±  \pm   0.06  
+ 
+ 2460181.40 
+ 19.14   ±  \pm   0.12 
+ 18.22   ±  \pm   0.06 
+ 16.80   ±  \pm   0.04 
+ 2460530.47 
+ 19.09   ±  \pm   1.72 
+ 18.97   ±  \pm   1.36 
+ 17.06   ±  \pm   0.58  
+ 
+ 2460182.37 
+ 19.06   ±  \pm   0.12 
+ 18.18   ±  \pm   0.05 
+ 16.76   ±  \pm   0.02 
+ 2460532.51 
+ 20.06   ±  \pm   0.23 
+ 20.82   ±  \pm   0.32 
+ 17.95   ±  \pm   0.07  
+ 
+ 2460184.39 
+ 19.06   ±  \pm   0.23 
+ 18.17   ±  \pm   0.12 
+ 16.81   ±  \pm   0.07 
+ 2460533.43 
+ 21.19   ±  \pm   0.44 
+ 20.06   ±  \pm   0.13 
+ 17.91   ±  \pm   0.04  
+ 
+ 2460193.37 
+ 19.99   ±  \pm   0.30 
+ 19.02   ±  \pm   0.10 
+ 17.27   ±  \pm   0.04 
+ 2460534.42 
+ … 
+ 20.16   ±  \pm   0.29 
+ 17.93   ±  \pm   0.08  
+ 
+ 
+ 
+ 
+  Table 4:  RC80 photometry of Gaia23bab. 
+ 
+ 
+ 
+ JD 
+    V  V    
+    r  r    
+    i  i     
+ 
+ 
+ 
+ 2460536.47 
+ 22.11   ±  \pm   1.41 
+ 20.01   ±  \pm   0.18 
+ 17.88   ±  \pm   0.09  
+ 
+ 2460537.45 
+ … 
+ 19.75   ±  \pm   0.31 
+ 17.73   ±  \pm   0.07  
+ 
+ 2460538.45 
+ 22.61   ±  \pm   2.07 
+ 20.17   ±  \pm   0.18 
+ 17.78   ±  \pm   0.11  
+ 
+ 2460539.46 
+ … 
+ 20.02   ±  \pm   0.20 
+ 17.90   ±  \pm   0.07  
+ 
+ 2460545.42 
+ 21.35   ±  \pm   0.99 
+ 19.45   ±  \pm   0.16 
+ 17.71   ±  \pm   0.08  
+ 
+ 2460546.41 
+ 20.70   ±  \pm   0.43 
+ 19.83   ±  \pm   0.15 
+ 17.77   ±  \pm   0.04  
+ 
+ 2460547.45 
+ 20.26   ±  \pm   0.44 
+ 19.94   ±  \pm   0.30 
+ 17.89   ±  \pm   0.07  
+ 
+ 2460548.44 
+ 21.50   ±  \pm   1.26 
+ 21.86   ±  \pm   1.68 
+ 18.00   ±  \pm   0.08  
+ 
+ 2460551.44 
+ 20.40   ±  \pm   0.53 
+ 20.06   ±  \pm   0.27 
+ 18.98   ±  \pm   0.14  
+ 
+ 2460552.44 
+ 20.47   ±  \pm   0.31 
+ 20.01   ±  \pm   0.17 
+ 17.82   ±  \pm   0.04  
+ 
+ 2460553.45 
+ 21.73   ±  \pm   1.21 
+ 20.01   ±  \pm   0.18 
+ 18.04   ±  \pm   0.09  
+ 
+ 2460554.43 
+ 19.87   ±  \pm   0.69 
+ 20.25   ±  \pm   0.52 
+ 17.80   ±  \pm   0.09  
+ 
+ 2460558.42 
+ 21.50   ±  \pm   1.11 
+ 20.24   ±  \pm   0.27 
+ 17.88   ±  \pm   0.06  
+ 
+ 
+ 
+ 
+  Table 5:  Mt Suhora photometry of Gaia23bab. 
+ 
+ 
+ 
+ MJD 
+    V  V    
+    R  R    
+    I  I     
+ 
+ 
+ 
+ 60020.15 
+ 17.73   ±  \pm   0.03 
+ 16.41   ±  \pm   0.02 
+ 14.91   ±  \pm   0.02  
+ 
+ 60021.13 
+ 18.18   ±  \pm   0.06 
+ 16.97   ±  \pm   0.06 
+ 15.34   ±  \pm   0.05  
+ 
+ 60062.07 
+ 17.69   ±  \pm   0.04 
+ 16.52   ±  \pm   0.05 
+ 15.08   ±  \pm   0.04  
+ 
+ 60076.05 
+ 17.92   ±  \pm   0.04 
+ 16.67   ±  \pm   0.04 
+ 15.26   ±  \pm   0.03  
+ 
+ 60092.03 
+ 17.91   ±  \pm   0.05 
+ 16.50   ±  \pm   0.02 
+ 15.21   ±  \pm   0.04  
+ 
+ 60139.97 
+ 18.53   ±  \pm   0.13 
+ 17.32   ±  \pm   0.08 
+ 15.65   ±  \pm   0.05  
+ 
+ 60140.03 
+ 18.72   ±  \pm   0.09 
+ 17.49   ±  \pm   0.07 
+ 15.76   ±  \pm   0.05  
+ 
+ 60144.01 
+ 18.30   ±  \pm   0.06 
+ 16.98   ±  \pm   0.05 
+ 15.55   ±  \pm   0.05  
+ 
+ 60145.00 
+ 18.42   ±  \pm   0.06 
+ 17.12   ±  \pm   0.05 
+ 15.65   ±  \pm   0.05  
+ 
+ 60145.98 
+ 18.35   ±  \pm   0.05 
+ 17.08   ±  \pm   0.03 
+ 15.60   ±  \pm   0.03  
+ 
+ 60153.88 
+ 18.22   ±  \pm   0.08 
+ 16.79   ±  \pm   0.03 
+ 15.35   ±  \pm   0.03  
+ 
+ 60164.85 
+ 18.05   ±  \pm   0.04 
+ 16.58   ±  \pm   0.02 
+ 15.32   ±  \pm   0.04  
+ 
+ 60166.89 
+ 18.08   ±  \pm   0.03 
+ 16.81   ±  \pm   0.03 
+ 15.45   ±  \pm   0.04  
+ 
+ 60170.88 
+ 18.58   ±  \pm   0.07 
+ 17.38   ±  \pm   0.08 
+ 15.81   ±  \pm   0.06  
+ 
+ 60171.83 
+ 18.58   ±  \pm   0.07 
+ 17.18   ±  \pm   0.06 
+ 15.61   ±  \pm   0.03  
+ 
+ 60179.97 
+ 18.61   ±  \pm   0.11 
+ 17.26   ±  \pm   0.05 
+ 15.52   ±  \pm   0.04  
+ 
+ 60180.97 
+ 18.96   ±  \pm   0.08 
+ 17.44   ±  \pm   0.03 
+ 15.67   ±  \pm   0.03  
+ 
+ 60193.83 
+ 19.56   ±  \pm   0.09 
+ 18.00   ±  \pm   0.05 
+ 16.17   ±  \pm   0.05  
+ 
+ 60215.86 
+ … 
+ 17.93   ±  \pm   0.10 
+ 15.98   ±  \pm   0.04  
+ 
+ 60216.78 
+ … 
+ 18.02   ±  \pm   0.08 
+ 15.95   ±  \pm   0.04  
+ 
+ 60221.77 
+ 19.79   ±  \pm   0.27 
+ 18.02   ±  \pm   0.07 
+ 16.23   ±  \pm   0.04  
+ 
+ 60234.75 
+ 19.90   ±  \pm   0.15 
+ 18.32   ±  \pm   0.08 
+ 16.59   ±  \pm   0.07  
+ 
+ 60255.72 
+ 20.06   ±  \pm   0.19 
+ 18.23   ±  \pm   0.07 
+ 16.13   ±  \pm   0.06  
+ 
+ 60497.92 
+ 21.18   ±  \pm   0.29 
+ 19.07   ±  \pm   0.11 
+ 16.79   ±  \pm   0.10  
+ 
+ 60528.86 
+ 20.71   ±  \pm   0.15 
+ 19.25   ±  \pm   0.10 
+ 17.10   ±  \pm   0.12  
+ 
+ 
+ 
+ 
+ 
+  Appendix B  Line identification 
+
+ 
+ 
+                 
+  Figure 12:  Comparison of the NOT and IRTF spectra to those of EX Lupi during its outburst  [ 35 ] . 
+ 
+ 
+ 
+           
+  Figure 13:  Comparison of the NOT and IRTF spectra to those of EX Lupi during its outburst  [ 35 ] . 
+ 
+ 
+ 
+           
+  Figure 14:  The H  i  Paschen lines detected in the spectra of Gaia23bab. 
+ 
+ 
+ 
+               
+  Figure 15:  The H  i  Brackett lines detected in the spectra of Gaia23bab. 
+ 
+ 
+ 
+  Appendix C  Line parameters 
+
+ 
+  Table 6:  Equivalent widths of the spectral features detected at the LBT and IRTF epochs. The lines marked with    ∗  *    are most likely blended at least at one of the epochs. Lines for which no equivalent widths are provided are either not covered by the data (–). 
+ 
+ 
+ 
+ Species 
+     λ  tab   \lambda_{\rm{tab}}    (   μ  \mu   m) 
+ EW(LBT) (Å) 
+ EW(IRTF) (Å)  
+ 
+ 
+ 
+ Fe I 
+ 0.8388 
+      −  4.8   ±  0.2   -4.8\pm 0.2    
+      −  7.5   ±  0.5   -7.5\pm 0.5     
+ 
+ O I 
+ 0.8446 
+      −  3.5   ±  0.1   -3.5\pm 0.1    
+      −  5.0   ±  0.5   -5.0\pm 0.5     
+ 
+ Ca II 
+ 0.8498 
+      −  50.0   ±  1.0   -50.0\pm 1.0    
+      −  62.0   ±  2.0   -62.0\pm 2.0     
+ 
+ Ca II 
+ 0.8542 
+      −  54.0   ±  1.0   -54.0\pm 1.0    
+      −  69.0   ±  1.0   -69.0\pm 1.0     
+ 
+ Ca II 
+ 0.8662 
+      −  53.5   ±  2.0   -53.5\pm 2.0    
+      −  62.0   ±  2.0   -62.0\pm 2.0     
+ 
+ H I (Pa14) 
+ 0.8601 
+      −  0.9   ±  0.3   -0.9\pm 0.3    
+      −  0.9   ±  0.1   -0.9\pm 0.1     
+ 
+ H I (Pa13)* 
+ 0.8667 
+      −  1.9   ±  0.4   -1.9\pm 0.4    
+      −  2.0   ±  0.3   -2.0\pm 0.3     
+ 
+ H I (Pa12) 
+ 0.8753 
+      −  4.2   ±  0.3   -4.2\pm 0.3    
+      −  4.1   ±  0.3   -4.1\pm 0.3     
+ 
+ H I (Pa11) 
+ 0.8865 
+      −  6.1   ±  0.3   -6.1\pm 0.3    
+      −  4.7   ±  0.5   -4.7\pm 0.5     
+ 
+ H I (Pa10) 
+ 0.9015 
+      −  6.2   ±  0.3   -6.2\pm 0.3    
+      −  4.9   ±  0.3   -4.9\pm 0.3     
+ 
+ H I (Pa9)* 
+ 0.9232 
+      −  9.4   ±  0.5   -9.4\pm 0.5    
+      −  7.5   ±  0.1   -7.5\pm 0.1     
+ 
+ H I (Pa8) 
+ 0.9546 
+      −  8.8   ±  0.2   -8.8\pm 0.2    
+      −  7.5   ±  0.3   -7.5\pm 0.3     
+ 
+ H I (Pa   δ  \delta   ) 
+ 1.0052 
+      −  12.5   ±  0.6   -12.5\pm 0.6    
+      −  11.3   ±  0.5   -11.3\pm 0.5     
+ 
+ He I 
+ 1.0830 
+      −  7.0   ±  0.4   -7.0\pm 0.4    
+      −  10.0   ±  0.1   -10.0\pm 0.1     
+ 
+ H I (Pa   γ  \gamma   ) 
+ 1.0941 
+      −  13.6   ±  0.5   -13.6\pm 0.5    
+      −  13.5   ±  0.3   -13.5\pm 0.3     
+ 
+ O I 
+ 1.1290 
+ – 
+      −  4.7   ±  0.3   -4.7\pm 0.3     
+ 
+ Fe I 
+ 1.1610 
+ – 
+      −  1.1   ±  0.1   -1.1\pm 0.1     
+ 
+ Fe I 
+ 1.1641 
+ – 
+      −  1.9   ±  0.1   -1.9\pm 0.1     
+ 
+ Fe I 
+ 1.1693 
+ – 
+      −  1.0   ±  0.2   -1.0\pm 0.2     
+ 
+ C I 
+ 1.1757 
+ – 
+      −  1.9   ±  0.1   -1.9\pm 0.1     
+ 
+ Fe I 
+ 1.1786 
+ – 
+      −  0.8   ±  0.2   -0.8\pm 0.2     
+ 
+ Mg I 
+ 1.1831 
+ – 
+      −  3.1   ±  0.1   -3.1\pm 0.1     
+ 
+ 
+ 
+ 
+  Table 7:  Equivalent widths of the spectral features detected at the NOT, LBT, and IRTF epochs. The lines marked with    ∗  *    are most likely blended at least at one of the epochs. Lines for which no equivalent widths are provided are either not covered by the data (–) or cannot be derived as it is either not detected or is blended (…). 
+ 
+ 
+ 
+ Species 
+     λ  tab   \lambda_{\rm{tab}}    (   μ  \mu   m) 
+ EW(NOT) (Å) 
+ EW(LBT) (Å) 
+ EW(IRTF) (Å)  
+ 
+ 
+ 
+ Si I 
+ 1.2035 
+      −  4.4   ±  0.1   -4.4\pm 0.1    
+      −  2.2   ±  0.1   -2.2\pm 0.1    
+      −  1.8   ±  0.2   -1.8\pm 0.2     
+ 
+ Si I 
+ 1.2274 
+      −  3.0   ±  0.2   -3.0\pm 0.2    
+      −  1.9   ±  0.2   -1.9\pm 0.2    
+      −  0.9   ±  0.1   -0.9\pm 0.1     
+ 
+ H I (Pa   β  \beta   ) 
+ 1.2821 
+      −  31.0   ±  2.0   -31.0\pm 2.0    
+      −  25.0   ±  0.6   -25.0\pm 0.6    
+      −  21.5   ±  0.2   -21.5\pm 0.2     
+ 
+ Al I 
+ 1.3127 
+      −  2.9   ±  0.2   -2.9\pm 0.2    
+      −  2.5   ±  0.2   -2.5\pm 0.2    
+ …  
+ 
+ Al I 
+ 1.3154 
+      −  3.1   ±  0.2   -3.1\pm 0.2    
+      −  2.4   ±  0.2   -2.4\pm 0.2    
+ …  
+ 
+ Fe I 
+ 1.4547 
+ – 
+ – 
+      −  1.9   ±  0.2   -1.9\pm 0.2     
+ 
+ Mg I 
+ 1.4882 
+ – 
+ – 
+      −  0.9   ±  0.1   -0.9\pm 0.1     
+ 
+ Mg I 
+ 1.5029 
+      −  5.4   ±  0.3   -5.4\pm 0.3    
+ – 
+ …  
+ 
+ Mg I 
+ 1.5044 
+      −  5.6   ±  0.3   -5.6\pm 0.3    
+ – 
+ …  
+ 
+ H I (Br20) 
+ 1.5195 
+      −  1.2   ±  0.2   -1.2\pm 0.2    
+      −  0.8   ±  0.2   -0.8\pm 0.2    
+      −  0.4   ±  0.1   -0.4\pm 0.1     
+ 
+ H I (Br19) 
+ 1.5265 
+      −  1.3   ±  0.2   -1.3\pm 0.2    
+      −  1.3   ±  0.2   -1.3\pm 0.2    
+      −  0.5   ±  0.1   -0.5\pm 0.1     
+ 
+ Fe I 
+ 1.5299 
+      −  1.6   ±  0.1   -1.6\pm 0.1    
+      −  0.6   ±  0.2   -0.6\pm 0.2    
+      −  0.5   ±  0.1   -0.5\pm 0.1     
+ 
+ H I (Br18) 
+ 1.5346 
+      −  1.7   ±  0.2   -1.7\pm 0.2    
+      −  1.8   ±  0.2   -1.8\pm 0.2    
+      −  0.6   ±  0.1   -0.6\pm 0.1     
+ 
+ H I (Br17) 
+ 1.5443 
+      −  1.8   ±  0.2   -1.8\pm 0.2    
+      −  1.9   ±  0.2   -1.9\pm 0.2    
+      −  0.9   ±  0.1   -0.9\pm 0.1     
+ 
+ H I (Br16) 
+ 1.5561 
+      −  2.3   ±  0.2   -2.3\pm 0.2    
+      −  2.8   ±  0.2   -2.8\pm 0.2    
+      −  1.0   ±  0.1   -1.0\pm 0.1     
+ 
+ H I (Br15) 
+ 1.5705 
+      −  2.6   ±  0.2   -2.6\pm 0.2    
+      −  2.8   ±  0.3   -2.8\pm 0.3    
+      −  1.1   ±  0.1   -1.1\pm 0.1     
+ 
+ Mg I* 
+ 1.5745 
+      −  2.1   ±  0.2   -2.1\pm 0.2    
+ … 
+ …  
+ 
+ Mg I* 
+ 1.5770 
+      −  1.8   ±  0.2   -1.8\pm 0.2    
+ … 
+ …  
+ 
+ H I (Br14)* 
+ 1.5885 
+      −  6.3   ±  0.2   -6.3\pm 0.2    
+      −  10.3   ±  0.3   -10.3\pm 0.3    
+      −  1.8   ±  0.1   -1.8\pm 0.1     
+ 
+ H I (Br13) 
+ 1.6114 
+      −  4.0   ±  0.2   -4.0\pm 0.2    
+      −  5.1   ±  0.2   -5.1\pm 0.2    
+      −  1.8   ±  0.1   -1.8\pm 0.1     
+ 
+ H I (Br12)* 
+ 1.6412 
+      −  4.6   ±  0.1   -4.6\pm 0.1    
+      −  5.5   ±  0.3   -5.5\pm 0.3    
+      −  2.4   ±  0.2   -2.4\pm 0.2     
+ 
+ H I (Br11) 
+ 1.6811 
+      −  5.2   ±  0.2   -5.2\pm 0.2    
+      −  6.3   ±  0.2   -6.3\pm 0.2    
+      −  3.2   ±  0.2   -3.2\pm 0.2     
+ 
+ H I (Br10) 
+ 1.7367 
+      −  6.4   ±  0.2   -6.4\pm 0.2    
+      −  7.6   ±  0.3   -7.6\pm 0.3    
+      −  4.3   ±  0.2   -4.3\pm 0.2     
+ 
+ H I (Br9) 
+ 1.8179 
+ – 
+ – 
+      −  6.7   ±  0.2   -6.7\pm 0.2     
+ 
+ H I (Pa   α  \alpha   ) 
+ 1.8756 
+ – 
+ – 
+      −  34.0   ±  1.0   -34.0\pm 1.0     
+ 
+ H I (Br   δ  \delta   ) 
+ 1.9451 
+ – 
+ – 
+      −  6.8   ±  0.2   -6.8\pm 0.2     
+ 
+ Ca I 
+ 1.9782 
+ – 
+ – 
+      −  0.9   ±  0.1   -0.9\pm 0.1     
+ 
+ He I 
+ 2.0587 
+ … 
+ – 
+      −  1.2   ±  0.1   -1.2\pm 0.1     
+ 
+ Na I 
+ 2.2062 
+ … 
+      −  1.6   ±  0.2   -1.6\pm 0.2    
+ …  
+ 
+ Na I 
+ 2.2090 
+ … 
+      −  2.2   ±  0.2   -2.2\pm 0.2    
+ …  
+ 
+ H I (Br   γ  \gamma   ) 
+ 2.1661 
+      −  14.1   ±  0.5   -14.1\pm 0.5    
+      −  16.5   ±  0.4   -16.5\pm 0.4    
+      −  11.0   ±  1.0   -11.0\pm 1.0     
+ 
+ CO 2-0 
+ 2.2992 
+      −  15.0   ±  0.5   -15.0\pm 0.5    
+      −  15.2   ±  0.5   -15.2\pm 0.5    
+ …  
+ 
+ 
+ 
+ 
+ 
+ References 
+
+ 
+      
+  [1] 
+ 
+Alcalá, J. M., Manara, C. F., Natta, A., et al. 2017, A&amp;A, 600,
+A20, doi:   10.1051/0004-6361/201629929  
+
+  
+      
+  [2] 
+ 
+Audard, M., Ábrahám, P., Dunham, M. M., et al. 2014, in
+Protostars and Planets VI, ed. H. Beuther, R. S. Klessen, C. P.
+Dullemond, &amp; T. Henning, 387,
+doi:   10.2458/azu_uapress_9780816531240-ch017  
+
+  
+      
+  [3] 
+ 
+Azevedo, R., Calvet, N., Hartmann, L., et al. 2006, A&amp;A, 456, 225,
+doi:   10.1051/0004-6361:20054315  
+
+  
+      
+  [4] 
+ 
+Bary, J. S., Matt, S. P., Skrutskie, M. F., et al. 2008, ApJ, 687,
+376, doi:   10.1086/591487  
+
+  
+      
+  [5] 
+ 
+Bessell, M. S., &amp; Brett, J. M. 1988, PASP, 100, 1134,
+doi:   10.1086/132281  
+
+  
+      
+  [6] 
+ 
+Cardelli, J. A., Clayton, G. C., &amp; Mathis, J. S. 1989, ApJ, 345, 245,
+doi:   10.1086/167900  
+
+  
+      
+  [7] 
+ 
+Connelley, M. S., &amp; Greene, T. P. 2010, AJ, 140, 1214,
+doi:   10.1088/0004-6256/140/5/1214  
+
+  
+      
+  [8] 
+ 
+Cruz-Sáenz de Miera, F., Kóspál, Á., Ábrahám, P.,
+et al. 2022, ApJ, 927, 125, doi:   10.3847/1538-4357/ac477f  
+
+  
+      
+  [9] 
+ 
+Cruz-Sáenz de Miera, F., Kóspál, Á., Abrahám, P.,
+et al. 2023, A&amp;A, 678, A88, doi:   10.1051/0004-6361/202347063  
+
+  
+      
+  [10] 
+ 
+Cushing, M. C., Vacca, W. D., &amp; Rayner, J. T. 2004, PASP, 116, 362,
+doi:   10.1086/382907  
+
+  
+      
+  [11] 
+ 
+Cutri, R. M., Skrutskie, M. F., van Dyk, S., et al. 2003, 2MASS All
+Sky Catalog of point sources. (NASA/IPAC Infrared Science Archive)
+
+  
+      
+  [12] 
+ 
+Edwards, S., Kwan, J., Fischer, W., et al. 2013, ApJ, 778, 148,
+doi:   10.1088/0004-637X/778/2/148  
+
+  
+      
+  [13] 
+ 
+Fiorellino, E., Ábrahám, P., Kóspál, Á., et al.
+2024, A&amp;A, 686, A160, doi:   10.1051/0004-6361/202347777  
+
+  
+      
+  [14] 
+ 
+Fischer, W. J., Hillenbrand, L. A., Herczeg, G. J., et al. 2023, in
+Astronomical Society of the Pacific Conference Series, Vol. 534, Protostars
+and Planets VII, ed. S. Inutsuka, Y. Aikawa, T. Muto, K. Tomida, &amp;
+M. Tamura, 355, doi:   10.48550/arXiv.2203.11257  
+
+  
+      
+  [15] 
+ 
+Gaia Collaboration, Vallenari, A., Brown, A. G. A., et al. 2023, A&amp;A,
+674, A1, doi:   10.1051/0004-6361/202243940  
+
+  
+      
+  [16] 
+ 
+Ghosh, A., Sharma, S., Ninan, J. P., et al. 2022, ApJ, 926, 68,
+doi:   10.3847/1538-4357/ac41c2  
+
+  
+      
+  [17] 
+ 
+Giannini, T., Giunta, A., Lorenzetti, D., et al. 2020, A&amp;A, 637, A83,
+doi:   10.1051/0004-6361/202037695  
+
+  
+      
+  [18] 
+ 
+Giannini, T., Giunta, A., Gangi, M., et al. 2022, ApJ, 929, 129,
+doi:   10.3847/1538-4357/ac5a49  
+
+  
+      
+  [19] 
+ 
+Giannini, T., Schisano, E., Nisini, B., et al. 2024, ApJ, 967, 41,
+doi:   10.3847/1538-4357/ad39e2  
+
+  
+      
+  [20] 
+ 
+Greene, T. P., &amp; Lada, C. J. 1996, ApJ, 461, 345, doi:   10.1086/177061  
+
+  
+      
+  [21] 
+ 
+Hartmann, L., Calvet, N., Gullbring, E., &amp; D’Alessio, P. 1998, ApJ,
+495, 385, doi:   10.1086/305277  
+
+  
+      
+  [22] 
+ 
+Hartmann, L., &amp; Kenyon, S. J. 1996, ARA&amp;A, 34, 207,
+doi:   10.1146/annurev.astro.34.1.207  
+
+  
+      
+  [23] 
+ 
+Heinze, A. N., Tonry, J. L., Denneau, L., et al. 2018, AJ, 156, 241,
+doi:   10.3847/1538-3881/aae47f  
+
+  
+      
+  [24] 
+ 
+Henden, A. A., Levine, S., Terrell, D., &amp; Welch, D. L. 2015, in
+American Astronomical Society Meeting Abstracts, Vol. 225, American
+Astronomical Society Meeting Abstracts #225, 336.16
+
+  
+      
+  [25] 
+ 
+Herbig, G. H. 1977, ApJ, 217, 693, doi:   10.1086/155615  
+
+  
+      
+  [26] 
+ 
+—. 1990, ApJ, 360, 639, doi:   10.1086/169151  
+
+  
+      
+  [27] 
+ 
+—. 2008, AJ, 135, 637, doi:   10.1088/0004-6256/135/2/637  
+
+  
+      
+  [28] 
+ 
+Hillenbrand, L. A., Reipurth, B., Connelley, M., Cutri, R. M., &amp;
+Isaacson, H. 2019, AJ, 158, 240, doi:   10.3847/1538-3881/ab4e16  
+
+  
+      
+  [29] 
+ 
+Hillenbrand, L. A., Contreras Peña, C., Morrell, S., et al. 2018,
+ApJ, 869, 146, doi:   10.3847/1538-4357/aaf414  
+
+  
+      
+  [30] 
+ 
+Hodapp, K. W., Reipurth, B., Pettersson, B., et al. 2019, AJ, 158,
+241, doi:   10.3847/1538-3881/ab471a  
+
+  
+      
+  [31] 
+ 
+Hodapp, K. W., Denneau, L., Tucker, M., et al. 2020, AJ, 160, 164,
+doi:   10.3847/1538-3881/abad96  
+
+  
+      
+  [32] 
+ 
+Hodgkin, S. T., Harrison, D. L., Breedt, E., et al. 2021, A&amp;A, 652,
+A76, doi:   10.1051/0004-6361/202140735  
+
+  
+      
+  [33] 
+ 
+Hummer, D. G., &amp; Storey, P. J. 1987, MNRAS, 224, 801,
+doi:   10.1093/mnras/224.3.801  
+
+  
+      
+  [34] 
+ 
+Jayasinghe, T., Stanek, K. Z., Kochanek, C. S., et al. 2019, MNRAS,
+485, 961, doi:   10.1093/mnras/stz444  
+
+  
+      
+  [35] 
+ 
+Kóspál, Á., Ábrahám, P., Goto, M., et al. 2011,
+ApJ, 736, 72, doi:   10.1088/0004-637X/736/1/72  
+
+  
+      
+  [36] 
+ 
+Kraus, S., Monnier, J. D., Che, X., et al. 2012, ApJ, 744, 19,
+doi:   10.1088/0004-637X/744/1/19  
+
+  
+      
+  [37] 
+ 
+Kuhn, M. A., Benjamin, R. A., Ishida, E. E. O., et al. 2023, Research
+Notes of the American Astronomical Society, 7, 57,
+doi:   10.3847/2515-5172/acc4c9  
+
+  
+      
+  [38] 
+ 
+Kuhn, M. A., de Souza, R. S., Krone-Martins, A., et al. 2021, ApJS,
+254, 33, doi:   10.3847/1538-4365/abe465  
+
+  
+      
+  [39] 
+ 
+Kuhn, M. A., Hillenbrand, L. A., Connelley, M. S., et al. 2024, MNRAS,
+529, 2630, doi:   10.1093/mnras/stae205  
+
+  
+      
+  [40] 
+ 
+Kwan, J., &amp; Fischer, W. 2011, MNRAS, 411, 2383,
+doi:   10.1111/j.1365-2966.2010.17863.x  
+
+  
+      
+  [41] 
+ 
+Lorenzetti, D., Larionov, V. M., Giannini, T., et al. 2009, ApJ, 693,
+1056, doi:   10.1088/0004-637X/693/2/1056  
+
+  
+      
+  [42] 
+ 
+Mainzer, A., Bauer, J., Grav, T., et al. 2011, ApJ, 731, 53,
+doi:   10.1088/0004-637X/731/1/53  
+
+  
+      
+  [43] 
+ 
+Mamajek, E. E., Torres, G., Prsa, A., et al. 2015, arXiv e-prints,
+arXiv:1510.06262.
+
+ 
+   https://arxiv.org/abs/1510.06262  
+
+  
+      
+  [44] 
+ 
+Martin, S. C. 1996, ApJ, 470, 537, doi:   10.1086/177886  
+
+  
+      
+  [45] 
+ 
+Marton, G., Tóth, L. V., Paladini, R., et al. 2016, MNRAS, 458,
+3479, doi:   10.1093/mnras/stw398  
+
+  
+      
+  [46] 
+ 
+Masci, F. J., Laher, R. R., Rusholme, B., et al. 2019, PASP, 131,
+018003, doi:   10.1088/1538-3873/aae8ac  
+
+  
+      
+  [47] 
+ 
+Megeath, S. T., Gutermuth, R., Muzerolle, J., et al. 2012, AJ, 144,
+192, doi:   10.1088/0004-6256/144/6/192  
+
+  
+      
+  [48] 
+ 
+Meyer, M. R., Calvet, N., &amp; Hillenbrand, L. A. 1997, AJ, 114, 288,
+doi:   10.1086/118474  
+
+  
+      
+  [49] 
+ 
+Muzerolle, J., Calvet, N., &amp; Hartmann, L. 2001, ApJ, 550, 944,
+doi:   10.1086/319779  
+
+  
+      
+  [50] 
+ 
+Nagy, Z., Ábrahám, P., Kóspál, Á., et al. 2022,
+MNRAS, 515, 1774, doi:   10.1093/mnras/stac1915  
+
+  
+      
+  [51] 
+ 
+Nagy, Z., Park, S., Ábrahám, P., et al. 2023, MNRAS, 524,
+3344, doi:   10.1093/mnras/stad2019  
+
+  
+      
+  [52] 
+ 
+Nisini, B., Antoniucci, S., &amp; Giannini, T. 2004, A&amp;A, 421, 187,
+doi:   10.1051/0004-6361:20034386  
+
+  
+      
+  [53] 
+ 
+Park, S., Kóspál, Á., Cruz-Sáenz de Miera, F., et al.
+2021, ApJ, 923, 171, doi:   10.3847/1538-4357/ac29c4  
+
+  
+      
+  [54] 
+ 
+Park, S., Kóspál, Á., Ábrahám, P., et al. 2022,
+ApJ, 941, 165, doi:   10.3847/1538-4357/aca01e  
+
+  
+      
+  [55] 
+ 
+Pecaut, M. J., &amp; Mamajek, E. E. 2013, ApJS, 208, 9,
+doi:   10.1088/0067-0049/208/1/9  
+
+  
+      
+  [56] 
+ 
+Podio, L., Garcia, P. J. V., Bacciotti, F., et al. 2008, A&amp;A, 480,
+421, doi:   10.1051/0004-6361:20078694  
+
+  
+      
+  [57] 
+ 
+Rayner, J. T., Toomey, D. W., Onaka, P. M., et al. 2003, PASP, 115,
+362, doi:   10.1086/367745  
+
+  
+      
+  [58] 
+ 
+Shappee, B. J., Prieto, J. L., Grupe, D., et al. 2014, ApJ, 788, 48,
+doi:   10.1088/0004-637X/788/1/48  
+
+  
+      
+  [59] 
+ 
+Shingles, L., Smith, K. W., Young, D. R., et al. 2021, Transient Name
+Server AstroNote, 7, 1
+
+  
+      
+  [60] 
+ 
+Siess, L., Dufour, E., &amp; Forestini, M. 2000, A&amp;A, 358, 593.
+
+ 
+   https://arxiv.org/abs/astro-ph/0003477  
+
+  
+      
+  [61] 
+ 
+Siwak, M., Hillenbrand, L. A., Kóspál, Á., et al. 2023,
+MNRAS, 524, 5548, doi:   10.1093/mnras/stad2135  
+
+  
+      
+  [62] 
+ 
+Smith, K. W., Smartt, S. J., Young, D. R., et al. 2020, PASP, 132,
+085002, doi:   10.1088/1538-3873/ab936e  
+
+  
+      
+  [63] 
+ 
+Szegedi-Elek, E., Ábrahám, P., Wyrzykowski, Ł., et al. 2020,
+ApJ, 899, 130, doi:   10.3847/1538-4357/aba129  
+
+  
+      
+  [64] 
+ 
+Szilágyi, M., Kun, M., &amp; Ábrahám, P. 2021, MNRAS, 505,
+5164, doi:   10.1093/mnras/stab1496  
+
+  
+      
+  [65] 
+ 
+Tody, D. 1986, in Society of Photo-Optical Instrumentation Engineers (SPIE)
+Conference Series, Vol. 627, Instrumentation in astronomy VI, ed. D. L.
+Crawford, 733, doi:   10.1117/12.968154  
+
+  
+      
+  [66] 
+ 
+Tonry, J. L., Denneau, L., Heinze, A. N., et al. 2018, PASP, 130,
+064505, doi:   10.1088/1538-3873/aabadf  
+
+  
+      
+  [67] 
+ 
+Vacca, W. D., Cushing, M. C., &amp; Rayner, J. T. 2003, PASP, 115, 389,
+doi:   10.1086/346193  
+
+  
+      
+  [68] 
+ 
+Vacca, W. D., &amp; Sandell, G. 2011, ApJ, 732, 8,
+doi:   10.1088/0004-637X/732/1/8  
+
+  
+      
+  [69] 
+ 
+Whelan, E. T., Bonito, R., Antoniucci, S., et al. 2014, A&amp;A, 565, A80,
+doi:   10.1051/0004-6361/201322037  
+
+  
+      
+  [70] 
+ 
+Wright, E. L., Eisenhardt, P. R. M., Mainzer, A. K., et al. 2010, AJ,
+140, 1868, doi:   10.1088/0004-6256/140/6/1868  
+
+  
+    
+ 
+ 
+ 
+ 
+ 
+ 
+   
+    Experimental support, please
+     view the build logs 
+    for errors. Generated by
+     
+       
+        L
+         A 
+        T
+         E 
+       
+       xml 
+       
+     .
+   
+   
+     Instructions for reporting errors 
+     We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+      support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+      methods listed below: 
+     
+       Click the "Report Issue"  ( 
+             
+           )  button, located in the page header. 
+     
+      Tip:  You can select the relevant text first, to include it in your report. 
+     Our team has already identified  the following issues . We appreciate your time reviewing and reporting rendering errors we
+      may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+      should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+      all. 
+     Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a  list of packages that need conversion , and welcome  developer contributions . 
+   
+  
+   
+     
+       
+        We gratefully acknowledge support from our   major funders  ,
+          member institutions   ,    ,
+        and all contributors.
+       
+       
+         About   &middot; 
+         Help   &middot; 
+         Contact   &middot; 
+         Subscribe   &middot; 
+         Copyright   &middot; 
+         Privacy   &middot; 
+         Accessibility   &middot; 
+         Operational Status  (opens in new tab)  
+       
+     
+   
+  
+   
+      
+       
+     
+   
+  
+ 

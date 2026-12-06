@@ -1,0 +1,34 @@
+{
+ "train_rows": 215,
+ "rv_rows": 210,
+ "binary_frac": 0.0,
+ "method": "binned median (class x G x BP-RP) robust z; no fitted model",
+ "T1_auc_binary_rv_z": null,
+ "T1_pass": false,
+ "train_rv_z_robust_sd": 1.0,
+ "T3_auc_rare_joint_nov": 0.9555555555555556,
+ "T3_rho_G": -0.17755656108597284,
+ "T3_pass": true,
+ "pool_rv_low_n": 0,
+ "pool_rv_low_class_mix": {},
+ "pool_rv_high_n": 13,
+ "pool_rv_high_class_mix": {
+  "SOLARLIKE": 12,
+  "NONE": 1
+ },
+ "pool_astro_high_n": 21,
+ "pool_astro_high_class_mix": {
+  "SOLARLIKE": 14,
+  "NONE": 3,
+  "ECL": 2,
+  "RR": 1,
+  "CP": 1
+ },
+ "pool_joint_n": 60,
+ "pool_joint_class_mix": {
+  "SOLARLIKE": 51,
+  "NONE": 7,
+  "RS": 1,
+  "ECL": 1
+ }
+}

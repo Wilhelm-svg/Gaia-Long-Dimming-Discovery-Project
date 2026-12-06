@@ -1,0 +1,444 @@
+  
+ 
+ 
+ Gaia22eor: Symbiotic star V2756 Sgr detected in a deep eclipse 
+ 
+ 
+ 
+   
+ 
+ 
+  // Restore the saved color scheme preference, or
+  // enact the browser preference if "automatic", 
+  // without expecting DOM load to have completed.
+  //
+  // Also restore any saved readingmode and ToC display preferences.
+  function initializeReadingPreferences() {
+    let saved_theme = localStorage.getItem("ar5iv_theme") || "automatic";
+    if (saved_theme === "automatic") {
+      if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        saved_theme = "dark";
+      }
+    }
+    if (saved_theme == "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      document.documentElement.setAttribute("data-theme", "light");
+    }
+
+    const tocDisplay = localStorage.getItem('arxiv_html_paper_toc_display');
+    if (tocDisplay) {
+      document.documentElement.setAttribute("data-toc-display", tocDisplay);
+    }
+    const readingMode = localStorage.getItem('arxiv_html_paper_reading_mode');
+    if (readingMode) {
+      document.documentElement.setAttribute("data-reading-mode", readingMode);
+    }
+  }
+  // Run as soon as JS starts, to minimize repainting
+  initializeReadingPreferences();
+ 
+ 
+ 
+ 
+ 
+ 
+  
+  
+  /* Reading mode hides the chrome and the empty .arxiv-html-header marker: the pinned JS reads
+     the marker's display to know which way to toggle. The marker draws no box. */
+  .arxiv-html-header { display: contents; }
+  html[data-reading-mode="enabled"] :is(.arxiv-html-site-chrome, .arxiv-html-header, .ds-site-footer) { display: none; }
+  /* The paper controls' icons are blocks, so they sit centred (the pinned JS shows the theme
+     icon by making its span a block). */
+  .arxiv-html-site-chrome .ds-site-header-tools svg { display: block; width: 18px; height: 18px; flex-shrink: 0; fill: currentColor; }
+  /* ar5iv dims every image in dark mode and puts it on a white wash, for paper figures;
+     arXiv's own render as they are (the logo on the bar, the funder logos on their white
+     chips). Important: ar5iv's dark rules are unlayered, as specific as
+     :root:not([data-theme]) img:not(.ltx_no_dark_filter). */
+  :is(.ds-site-header, .ds-site-footer) img { filter: none !important; }
+  .ds-site-header img { background-color: transparent !important; }
+
+  /* Wide (the theme's 1280px): the theme lays the body out as a grid whose full-width top rows
+     were the band's and its sticky reader bar's. The band takes the first and scrolls away; the
+     header, the paper's bar (no site navigation, the paper's controls), takes the second and
+     stays in view, the one sticky bar, with the anchor clearance that requires (DESIGN-POLICIES).
+     The controls show their names. */
+  @media (min-width: 1280px) {
+    html { scroll-padding-top: 80px; }
+    .arxiv-html-site-chrome { display: contents; }
+    .arxiv-html-site-chrome > #ds-announcement { grid-area: announce; }
+    .arxiv-html-site-chrome > .ds-site-header { grid-area: header; position: sticky; top: 0; z-index: 3; }
+    .arxiv-html-site-chrome .tool-icon { display: none; }
+  }
+  /* Narrow: the header scrolls away, and the controls show icons (names kept for screen
+     readers; Why HTML? goes). The theme's contents panel is fixed below where its old sticky
+     bar was, and hidden only once the reader has closed it, so until then it is an invisible box
+     over the header and the paper: it shows only while open, under the chrome, in its place in
+     the page. The paper's footer (build logs, reporting instructions) keeps the text's side
+     inset; the theme gives it none, so it met the screen edges. */
+  @media (max-width: 1279px) {
+    .arxiv-html-site-chrome .tool-wide { display: none; }
+    .arxiv-html-site-chrome .tool-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    html:not([data-toc-display="block"]) .ltx_page_navbar { display: none; }
+    .ltx_page_navbar { position: absolute; top: auto; }
+    .arxiv-html-footer { padding-inline: 1rem; }
+  }
+  
+ 
+ Skip to main content 
+ 
+   
+     
+       Report GitHub Issue 
+       × 
+     
+
+     
+       Title: 
+       
+
+       Content selection saved. Describe the issue below: 
+
+       Description: 
+        
+     
+
+     
+       Submit without GitHub 
+       Submit in GitHub 
+     
+   
+  
+  
+  
+  
+ 
+    
+   
+     
+   
+   
+     
+         
+     
+   
+      Why HTML? 
+     
+          Report Issue 
+          
+           Back to Abstract 
+     
+     
+          Download PDF 
+          
+           Contents 
+     
+     
+          Reading mode 
+     
+     
+                         Colour theme 
+       
+  
+  
+ 
+ 
+   Abstract   
+    I  Introduction   
+    II  Photometric behavior   
+    III  Gaia low-resolution spectroscopy   
+    IV  Conclusions  
+ 
+   Acknowledgements   
+  
+   References   
+  
+ 
+ 
+ 
+   
+    License: arXiv.org perpetual non-exclusive license
+   
+   
+arXiv:2212.03919v1 [astro-ph.SR] 07 Dec 2022 
+  
+ 
+ Gaia22eor: Symbiotic star V2756 Sgr detected in a deep eclipse 
+ 
+  
+ Jaroslav Merc
+ 
+               
+    
+  Affiliation:  Astronomical Institute, Faculty of Mathematics and Physics, Charles University
+ V Holešovičkách 2, 180 00 Prague, Czech Republic
+ 
+  Corresponding author:  Jaroslav Merc
+    
+     
+ Hamish Barker
+   
+  Affiliation:  Rutherford Street Observatory, Nelson, New Zealand
+ 
+  Affiliation:  Variable Stars South Group
+    
+      
+ Rudolf Gális
+ 
+               
+    
+  Affiliation:  Institute of Physics, Faculty of Science, P. J. Šafárik University
+ Park Angelinum 9, 040 01 Košice, Slovak Republic
+     
+
+  Abstract 
+    
+ V2756 Sgr is a long-known S-type symbiotic binary that was recently detected in    ∼  \sim    1 mag eclipse-like fading by the  Gaia  satellite. This behavior was reported as a Gaia Science Alert under the designation Gaia22eor. V2756 Sgr has not been reported as an eclipsing symbiotic system. In this contribution, we have investigated the recent light curves of this target obtained by  Gaia  and ASAS-SN survey and supplemented these data by the photometry from the ASAS survey and DASCH archive. In addition, low-resolution BP/RP spectra from  Gaia  were examined. Based on the presented analysis, we conclude that the observed fading is indeed an eclipse of the hot component of V2756 Sgr by the cool giant. The data also allowed us to refine the orbital period to 725    ±  \pm    3 days. 
+  
+ 
+ 
+ Keywords:  Symbiotic binary stars (1674) — Eclipsing binary stars (444) — Photometry (1234) — Gaia (2360)
+ 
+ 
+  I  Introduction 
+
+ 
+ V2756 Sgr (=AS 293;     α  2000   \alpha_{2000}    = 18:14:34.52,      δ  2000   \delta_{2000}    = -29:49:23.99 ) was known as an emission-line star since 1950s  [ 11 ] . Later,   Herbig [6]   classified it as a possible symbiotic system. He noted a strong continuum spectrum, prominent Balmer lines, and He II 4686 Å  in emission. The spectrum presented by   Allen [1]   showed an M-type continuum and emission lines with ionization potential up to 114 eV (Raman-scattered O VI lines), undoubtedly confirming the symbiotic nature of V2756 Sgr. 
+ 
+ 
+ Our attention was drawn to this object when it was detected in    ∼  \sim    1 mag fading (in    G  G    filter) by the  Gaia  satellite. This behavior was reported in the form of the Gaia Science Alert  [ 7 , GSA;]  on November 14, 2022 (under the designation Gaia22eor). In this contribution, we present the investigation of the light curves of V2756 Sgr from the ASAS survey  [ 14 ] , the ASAS-SN survey  [ 15 ,  9 ] , the DASCH archive of digitized glass photographic plates of the Harvard College Observatory  [ 10 ] , and of the data obtained by the  Gaia  satellite
+that are available at the GSA webpage  1    1 
+             1 
+            
+            
+            
+          http://gsaweb.ast.cam.ac.uk/alerts/alert/Gaia22eor/   . 
+ 
+  
+  Figure 1:  Photometry of V2756 Sgr.  Panel A:  Long-term light curve of V2756 Sgr covering the period of the years 2001 - 2022, constructed on the basis of data from ASAS, ASAS-SN, and  Gaia  . Vertical gray lines show the eclipse times.  Panel B:  Part of the light curve of V2756 Sgr phased with    P  P    = 725 days showing the observed eclipses.  Panel C:  Periodograms of the data from selected surveys.The vertical solid and dotted lines denote the periods of 725 days (orbital) and 480 days  [ 5 , given by] , respectively.  
+ 
+ 
+ 
+  II  Photometric behavior 
+
+ 
+ Photometric observations of V2756 Sgr were first examined by   Hoffleit [8]  . She analyzed    ∼  \sim    350 plates obtained at the Maria Mitchell Observatory and claimed that the star varies with a period of 243 days. More recently,   Gromadzki et al. [5]   analyzed the light curve of V2756 Sgr obtained by the ASAS survey and suggested the orbital period of this symbiotic binary to be 480    ±  \pm    19 days. 
+ 
+ 
+  Gaia  observed V2756 Sgr since March 2015. Some degree of variability has been well visible in the light curve since the beginning of observations (Fig.   1  A). However, the most prominent change is the recent (2022) fading of    &gt;  &gt;    1 mag in the    G  G    filter (reported as a GSA). No previous deep fadings are seen in this dataset. 
+ 
+ 
+ Given very long gaps in the  Gaia  observations, we supplemented these data with the observations obtained by the ASAS-SN survey. The light curve in the    g  g    filter (Fig.   1  A) revealed two other similar events (observed in 2018 and 2020) at a time when no  Gaia  observations were available. We attributed these brightness drops to the eclipses between the components of the symbiotic system. Using the eclipses, we obtained the orbital period of V2756 Sgr, which is 725    ±  \pm    3 days. The timescale is similar to the orbital variability observed in other S-type symbiotic binaries  [ 12 ,  5 , e.g.,] . The estimated duration of the eclipse is    ∼  \sim    115 days. 
+ 
+ 
+ No fadings are seen in the ASAS-SN    V  V    observations. It turned out that this was just due to an unfortunate coincidence. The system’s orbital period is very close to two years (   ∼  \sim    1.98 years), and the eclipse in the year 2016 occurred at a time when V2756 Sgr was not observable due to the solar conjunction. Later (2018, 2020, 2022), the beginnings of the eclipses were covered by the ASAS-SN observations at the very end of the observing season (just before the annual seasonal gap; Fig.   1  B). 
+ 
+ 
+ Interestingly, this is the very same reason why   Gromadzki et al. [5]   did not report on the presence of eclipses in this system and why their value of the orbital period is different from ours. They used ASAS observations, and during the period covered by these data, most of the eclipses occurred during the seasonal gaps (Fig.   1  A). Only one eclipse (2003) was partly covered (its second half; Fig.   1  B), which was not sufficient to reveal the eclipsing nature of V2756 Sgr. 
+ 
+ 
+ Besides the search for the eclipses in the available light curves, we also performed a period analysis of the data from DASCH (   g  g    filter), ASAS-SN (   g  g    filter), and ASAS (   V  V    filter) using the ‘date compensated’ discrete Fourier transform  [ 2 ]  in the Peranso software  [ 13 ] . All three datasets revealed a significant period of around 460 days, close to the value obtained by   Gromadzki et al. [5]  . This variability might be connected with semi-regular pulsations of the cool component; however, it is rather long for typical giants in S-type symbiotic binaries. In addition, a period that is close to the orbital one was detected in all three light curves (   ∼  \sim    730 days in the DASCH data, slightly longer in ASAS-SN and ASAS datasets; Fig.   1  C). 
+ 
+ 
+ 
+  III  Gaia low-resolution spectroscopy 
+
+ 
+ Uncalibrated low-resolution BP/RP slitless spectra  [ 3 ,  4 , R    ∼  \sim    100; see more in]  are available directly at the GSA website for all transients alerted by  Gaia . Even though these data are neither calibrated to physical units nor wavelengths, they provide excellent information on the possible spectral variability, e.g., color changes during the detected brightenings/fadings. 
+ 
+ 
+ The observations for V2756 Sgr (see the GSA website for the spectra) typically show a prominent red continuum (TiO bands of the cool component are well detectable in the RP spectra even with the low-resolution of  Gaia ), a hot continuum, and a strong H   α  \alpha    emission line. Other emission lines are not detectable with such resolution. The data obtained during the last eclipse clearly show that the star became significantly redder. During the eclipse, the TiO bands became more prominent and were detectable even in the BP part of the spectrum. Such behavior confirms that the hot component of V2756 Sgr, together with the surrounding ionized nebula, is eclipsed by the cool component. 
+ 
+ 
+ 
+  IV  Conclusions 
+
+ 
+ V2756 Sgr was previously not known as an eclipsing symbiotic system, but it was recently detected in an eclipse-like fading by  Gaia . Our investigation of the  Gaia  photometric and spectroscopic data and the light curves from ASAS, ASAS-SN, and DASCH allowed us not only to confirm the eclipsing nature of this binary but also to refine its orbital period to 725    ±  \pm    3 days. By unlucky coincidence - the orbital period is very close to 2 years, and the eclipses occur around the time of the solar conjunction - not a single eclipse of this system has been observed from its beginning to the end until now. The approximate time of the next mid-eclipse of V2756 Sgr is JD    ∼  \sim    2 460 635 (November 20, 2024). 
+ 
+ We acknowledge ESA Gaia, DPAC, and the Photometric Science Alerts Team. This research was supported by the  Slovak Research and Development Agency  (APVV-20-0148).
+
+ 
+ 
+ 
+ References 
+
+ 
+      
+  [1] 
+ 
+Allen, D. A. 1984, PASA, 5, 369, doi:   10.1017/S1323358000017215  
+
+  
+      
+  [2] 
+ 
+Ferraz-Mello, S. 1981, AJ, 86, 619, doi:   10.1086/112924  
+
+  
+      
+  [3] 
+ 
+Gaia Collaboration, Prusti, T., de Bruijne, J. H. J., et al. 2016,
+A&amp;A, 595, A1, doi:   10.1051/0004-6361/201629272  
+
+  
+      
+  [4] 
+ 
+Gaia Collaboration, Vallenari, A., Brown, A. G. A., et al. 2022, arXiv
+e-prints, arXiv:2208.00211.
+
+ 
+   https://arxiv.org/abs/2208.00211  
+
+  
+      
+  [5] 
+ 
+Gromadzki, M., Mikołajewska, J., &amp; Soszyński, I. 2013, Acta Astron.,
+63, 405.
+
+ 
+   https://arxiv.org/abs/1312.6063  
+
+  
+      
+  [6] 
+ 
+Herbig, G. H. 1969, Proceedings of the National Academy of Science, 63, 1045,
+doi:   10.1073/pnas.63.4.1045  
+
+  
+      
+  [7] 
+ 
+Hodgkin, S. T., Harrison, D. L., Breedt, E., et al. 2021, A&amp;A, 652,
+A76, doi:   10.1051/0004-6361/202140735  
+
+  
+      
+  [8] 
+ 
+Hoffleit, D. 1970, Information Bulletin on Variable Stars, 469, 1
+
+  
+      
+  [9] 
+ 
+Kochanek, C. S., Shappee, B. J., Stanek, K. Z., et al. 2017, PASP,
+129, 104502, doi:   10.1088/1538-3873/aa80d9  
+
+  
+      
+  [10] 
+ 
+Laycock, S., Tang, S., Grindlay, J., et al. 2010, AJ, 140, 1062,
+doi:   10.1088/0004-6256/140/4/1062  
+
+  
+      
+  [11] 
+ 
+Merrill, P. W., &amp; Burwell, C. G. 1950, ApJ, 112, 72,
+doi:   10.1086/145319  
+
+  
+      
+  [12] 
+ 
+Mikołajewska, J. 2012, Baltic Astronomy, 21, 5,
+doi:   10.1515/astro-2017-0352  
+
+  
+      
+  [13] 
+ 
+Paunzen, E., &amp; Vanmunster, T. 2016, Astronomische Nachrichten, 337, 239,
+doi:   10.1002/asna.201512254  
+
+  
+      
+  [14] 
+ 
+Pojmanski, G. 1997, Acta Astron., 47, 467.
+
+ 
+   https://arxiv.org/abs/astro-ph/9712146  
+
+  
+      
+  [15] 
+ 
+Shappee, B. J., Prieto, J. L., Grupe, D., et al. 2014, ApJ, 788, 48,
+doi:   10.1088/0004-637X/788/1/48  
+
+  
+    
+ 
+ 
+ 
+ 
+ 
+ 
+   
+    Experimental support, please
+     view the build logs 
+    for errors. Generated by
+     
+       
+        L
+         A 
+        T
+         E 
+       
+       xml 
+       
+     .
+   
+   
+     Instructions for reporting errors 
+     We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+      support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+      methods listed below: 
+     
+       Click the "Report Issue"  ( 
+             
+           )  button, located in the page header. 
+     
+      Tip:  You can select the relevant text first, to include it in your report. 
+     Our team has already identified  the following issues . We appreciate your time reviewing and reporting rendering errors we
+      may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+      should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+      all. 
+     Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a  list of packages that need conversion , and welcome  developer contributions . 
+   
+  
+   
+     
+       
+        We gratefully acknowledge support from our   major funders  ,
+          member institutions   ,    ,
+        and all contributors.
+       
+       
+         About   &middot; 
+         Help   &middot; 
+         Contact   &middot; 
+         Subscribe   &middot; 
+         Copyright   &middot; 
+         Privacy   &middot; 
+         Accessibility   &middot; 
+         Operational Status  (opens in new tab)  
+       
+     
+   
+  
+   
+      
+       
+     
+   
+  
+ 

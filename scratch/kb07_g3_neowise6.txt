@@ -1,0 +1,11 @@
+## Gaia17akq
+rows 0
+## Gaia19apf
+rows 3
+             mjd  n      w1  w1sd      w2  w2sd   w1w2     date
+visit                                                          
+971    58296.223  1  16.811   NaN  14.320   NaN  2.491  2018-06
+975    58500.105  1  16.321   NaN  14.762   NaN  1.559  2019-01
+995    59755.409  1  16.336   NaN  14.836   NaN  1.500  2022-06
+## Gaia19dss
+rows 0

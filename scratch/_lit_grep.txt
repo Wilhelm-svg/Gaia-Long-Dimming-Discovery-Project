@@ -1,0 +1,32 @@
+﻿audard_yso.txt
+audard_yso_kw.txt
+bredall2020.txt
+bredall2020_kw.txt
+chornay_cls.txt
+cols_extra.csv
+fetch_html.py
+gavras_dr4.txt
+gavras_dr4_kw.txt
+hedges2018.txt
+hedges2018_kw.txt
+hu2026.txt
+johantgen.txt
+kw.py
+lucas2024.txt
+mirabelli_yso.txt
+mirabelli_yso_kw.txt
+petz1.txt
+petz2.txt
+schmidt2022.txt
+schmidt2022_kw.txt
+tables.txt
+tzanidakis.txt
+tzanidakis_w.txt
+_tmp.txt
+---
+tzanidakis.txt:367: ZTF18aaypgug (also reported as Gaia19aow 41 ). Upon closer inspection of the ZTF- $gr$ light curve of ZTF18aaypgug near the start of 2019, the identified source exhibited a $>$ 1.5 mag dimming event
+tzanidakis.txt:630: 2022. t ${}_{\text{dip}}$ 15 15 15 Mean time of the deepest dip. N ${}_{\text{Dips}}$ (mag) (mag) (kpc) (MJD) 4319330107178019200 288.43875 13.36944 4.288 0.678 2.091 58643.299 1.0 3121854222422204544
+tzanidakis.txt:653: true main-sequence dippers. Table 4: Summary table of potential contaminant candidates. RA (deg) Dec (deg) Reference Comments 288.43875 $+13.36945$ [ 60 ] Possible planetary nebulae. Marked with H
+tzanidakis_w.txt:362: (also reported as Gaia19aow 41 ). Upon closer inspection of the ZTF- g ? r light curve of ZTF18aaypgug near the start of 2019, the identified source exhibited a &gt; 1.5 mag dimming event that lasted
+tzanidakis_w.txt:627: (MJD) 4319330107178019200 288.43875 13.36944 4.288 0.678 2.091 58643.299 1.0 3121854222422204544 93.59962 -0.25528 7.026 1.243 0.86 58787.517 1.0 446400591305341056 49.02593 54.09025 3.696 0.781 1.104
+tzanidakis_w.txt:650: Dec (deg) Reference Comments 288.43875 + 13.36945 [ 60 ] Possible planetary nebulae. Marked with H a excess emission discussed in Section IV.7 . 49.02592 + 54.09026 [ 169 ] Flagged as potential class

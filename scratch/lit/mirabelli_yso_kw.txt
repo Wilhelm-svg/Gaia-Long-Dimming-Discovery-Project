@@ -1,0 +1,47 @@
+7: binaries 6.2.8 Long trends 6.3 Comparison across surveys 6.3.1 High-cadence space-based surveys 6.3.2 Comparison with ZTF 7 Summary and conclusions Acknowledgements References A Details on light curve
+52: cadence surveys such as the Kepler mission K2 ( Cody and Hillenbrand, 2018 ; Venuti et al., 2021 ; Cody et al., 2022 ) , but also ground-based surveys such as the Zwicky Transient Facility (
+62: indices for GDR3, with timescales derived using generalised Lomb-Scargle periodograms or structure functions. We also discuss the cases without reliable timescale or those where the timescale is too
+77: ESA Archive () . 2.2.1 Epoch data from the literature In Sect. 6 , we compare our results with previous literature investigating YSO variability using K2 and ZTF light curves. In Cody et al. (2022) ,
+78: K2 light curves were employed to study sources in the Taurus star-forming region, with 61 sources in common with our YSO sample; light curves were provided to us through private communication with the
+92: variability (Sect. 3.5 ). Fig. 2 summarises the pre-processing and filtering steps we employed to ensure that only the most reliable light curves were kept in our sample. Our first cleaning step was
+101: angle effects would require assumptions such as the underlying variability signal having a sinusoidal waveform, which are not reliable priors for YSO variability. Hence, instead of attempting to mask
+103: A.2 ). After this step, we deemed 34 793 light curves in the YSO sample as reliable for further analysis (44% of the full catalogue), and 479 936 in the GAPS sample (39%). 3.4 Outlier removal
+105: Cody et al. (2014) addressed this issue by 5 $\sigma$ -clipping the light curves. With the densely sampled light curves of CoRoT and K2, this approach was unlikely to remove relevant variability
+137: Fig. 4 summarises our workflow for timescale derivation: We first applied the generalised Lomb-Scargle periodogram to identify periodic timescales, assessing their reliability using the false alarm
+138: probability (Sect. 4.2.1 ). If no reliable periodic timescale was found, we then computed their structure function to derive an aperiodic timescale (Sect 4.2.2 ). Sources were discarded if neither
+143: light curve duration (900 days), with the frequency of the highest peak recorded as the most representative timescale of the light curve variability. The reliability of GLS timescales was evaluated
+154: days. The lower panel presents an example of a source for which no reliable timescale could be determined, because Gaia’s sparse sampling produces a blind interval in its SF. Following Hughes et al.
+159: $\epsilon$ , which ensures that each bin contains enough pairs for a reliable calculation ( Roelens et al., 2017 ) . If a populated bin initially has too few pairs, its size is increased symmetrically
+226: as CTTS in Sect. 5.3.1 in comparison with the total number of sources with $H\alpha$ information. ts-ratio indicates the ratio of sources with rotation against intermediate timescales. ptp indicates
+295: literature combined by type of survey, including high-cadence surveys ( Cody et al., 2014 ; Cody and Hillenbrand, 2018 ; Venuti et al., 2021 ; Cody et al., 2022 , CoRoT and K2;) and ground-based
+298: the secondary sample in grey. High-cadence space-based sources (CoRoT, K2) and ground-based ZTF results are shown in red and orange. Table 2: Incidence (in per cent) of the variability classes for
+299: GDR3 light curves in comparison with previous studies. 2 2 2 Notes. This Work Previous Studies a aa a aa $a$ The reported incidences from previous studies refer to the primary variability
+308: ground truth of visual inspection further hindered by the sparse light curves of Gaia, an alternative approach would be to review Q-M thresholds based on simulated light curves. Although beyond the
+315: regions, with much narrower age distributions in comparison with the GDR3 all-sky sample. Notably, Cody et al. (2022) attempted to interpret the frequency distribution of morphological classes in
+333: is still worth mentioning. First, L variables could be operationally defined as aperiodic, since their time scale was not resolvable over the duration of a survey. Although their lack of reliable
+345: of a distinct population of bursting variables in comparison with other surveys. 6.2 General properties of the morphological classes In this section, each variability morphological class is discussed
+375: e.g.) . We also considered adjusting the quasi-periodic/aperiodic Q index threshold to mitigate this effect, but verified that a lower Q index limit would result in reliable quasi-periodic light
+421: distributions of amplitude, with the distribution of earlier types (mean: $0.57\pm 0.06$ mag) shifted towards higher amplitudes in comparison with later type sources ( $0.38\pm 0.02$ mag). As defined
+428: the sparse cadence of Gaia is expected to yield an under-detection of variables with short-lived bursts. As reported by Cody et al. (2017) , only 1 burst out of 29 monitored with high-cadence K2 light
+453: consistency of Q and M indices across different surveys, we cross-matched our variable sample with previous Q-M studies using K2 ( Cody et al., 2022 ) and ZTF ( Hillenbrand et al., 2022 ; Wang et al.,
+456: observed by Cody et al. (2022) with K2 in Taurus (see Fig. 25 ). Hence, we limit our comparison to a qualitative discussion. Since K2 and GDR3 have very different cadences and time spans, our
+458: amplitudes were generally consistent across surveys, Q-M indices often had large enough differences to produce distinct morphological classes. Figure 25: Comparison between GDR3 (top) and K2 (bottom)
+459: light curves. The horizontal dashed black lines show the median magnitude, whereas average magnitudes were subtracted from the K2 light curves. Of the three symmetric sources in K2, only one was also
+461: in dominant variability mode or the result of different cadences of observations. Three B-variables in K2 were also B in GDR3. One of these sources is GDR3 3409319239697943296 (Fig. 25 ), which,
+462: although bursting in both surveys, was quasi-periodic in our study and aperiodic when observed by K2. Of the four dipping variables in K2, three were also dipping in GDR3. Cody et al. (2022) searched
+464: morphological classes matched to GDR3. An example is shown in Fig. 25 , where the QPD source GDR3 3406128761895775872 was attributed to the QPS and APD classes in the K2 analysis. 6.3.2 Comparison
+492: results with previous studies, including both high-cadence (CoRoT and K2) and ground-based surveys (ZTF), and discussed them at the individual and population levels. Although large survey-to-survey
+496: simulated data. Finally, Gaia DR4 will allow us to expand these results to an even broader all-sky coverage because the time span of the observations is longer and the calibration is improved.
+497: Acknowledgements. We acknowledge funding from the European Union’s Horizon 2020 research and innovation program (grant agreement No.101004141, NEMESIS). G.M. acknowledges support from the János Bolyai
+504: participating in the Gaia Multilateral Agreement. This research has made use of the SIMBAD database, operated at CDS, Strasbourg, France References Alencar, S. H. P. et al. (2010) Alencar, S. H. P.,
+565: M. E. Everett, and S. B. Howell A Continuum of Accretion Burst Behavior in Young Stars Observed by K2 . ApJ 836 ( 1 ), pp. 41 . External Links: Document , 1612.05599 , ADS entry Cited by: §A.4 ,
+566: §6.2.5 , §6.2.5 . Cody et al. (2022) A. M. Cody, L. A. Hillenbrand, and L. M. Rebull The many-faceted light curves of young disk-bearing stars in taurus as seen by k2 . The Astronomical Journal 163 (
+568: Hillenbrand The many-faceted light curves of young disk-bearing stars in upper sco –– oph observed by k2 campaign 2 . The Astronomical Journal 156 ( 2 ), pp. 71 . External Links: Document , Link Cited
+607: entry Cited by: §6.2.3 . Findeisen et al. (2015) K. Findeisen, A. M. Cody, and L. Hillenbrand Simulated Performance of Timescale Metrics for Aperiodic Light Curves . ApJ 798 ( 2 ), pp. 89 . External
+712: Kulkarni and Romanova (2008) A. K. Kulkarni and M. M. Romanova Accretion to magnetized stars through the Rayleigh-Taylor instability: global 3D simulations . MNRAS 386 ( 2 ), pp. 673–687 . External
+761: rotating magnetized stars: results of global 3D MHD simulations . MNRAS 430 ( 1 ), pp. 699–724 . External Links: Document , 1209.1161 , ADS entry Cited by: §6.2.3 . Roquette et al. (2020) J. Roquette,
+836: $3\sigma$ outlier, and it was thus identified as an outlier and removed from the light curve. Middle : an example with a preceding epoch beyond the $3\sigma$ level considered as a reliable variability
+837: feature. Left : Example with two successive epochs outside the $5\sigma$ level also considered as a reliable variability feature. We identified 735 sources (2% of the variable sample defined by Sect.
+839: idea that these are undersampled but reliable rapid burst variables. However, we find an overall homogeneous distribution of outlier behaviour with about $\sim 45\%$ flaring outliers versus $\sim
+844: the $5\sigma$ level but identified as part of a reliable variability feature. 636 light curves had outliers removed with this criteria. Appendix B Blind timescales In this Appendix, we investigate the
+862: low resolution ( De Angeli et al. 2023 , $R\sim 30-100$ ;) and its representation as Hermite function bases, where the identification of sources with large values of EW(H $\alpha$ ) are reliable, but

@@ -1,0 +1,348 @@
+﻿table_name,column_name,datatype,unit,description
+gaiadr4.all_source_flags,designation,char,,Unique source designation (unique across all Data Releases)
+gaiadr4.all_source_flags,phot_variable_best_class,char,,Photometric best variability class
+gaiadr4.all_source_flags,phot_variable_flag,char,,Photometric variability flag
+gaiadr4.all_source_flags,has_all_source_rvs_rv,boolean,,Flag indicating the availability of mean RV obtained from RVS
+gaiadr4.all_source_flags,has_all_source_rvs_vbroad,boolean,,Flag indicating the availability of mean vbroad obtained from RVS
+gaiadr4.all_source_flags,has_epoch_astrometry,boolean,,Flag indicating the availability of epoch astrometry
+gaiadr4.all_source_flags,has_epoch_image,boolean,,Flag indicating the availability of epoch images
+gaiadr4.all_source_flags,has_epoch_photometry,boolean,,Flag indicating the availability of epoch photometry
+gaiadr4.all_source_flags,has_epoch_rv,boolean,,Flag indicating the availability of epoch radial velocity
+gaiadr4.all_source_flags,has_epoch_rvs,short,,Flag indicating the availability of epoch RVS spectrum
+gaiadr4.all_source_flags,has_epoch_xp,boolean,,Flag indicating the availability of epoch BP/RP spectrum
+gaiadr4.all_source_flags,has_mcmc_gspphot,boolean,,Flag indicating the availability of GSP-Phot MCMC samples
+gaiadr4.all_source_flags,has_residual_image,boolean,,Flag indicating presence of reconstructed 2d image data
+gaiadr4.all_source_flags,has_rvs,short,,Flag indicating the availability of mean RVS spectrum
+gaiadr4.all_source_flags,has_xp,boolean,,Flag indicating the availability of mean BP/RP spectrum
+gaiadr4.all_source_flags,in_ap_chem,boolean,,Flag indicating the availability of chemo astrophysical parameters
+gaiadr4.all_source_flags,in_ap_class,boolean,,Flag for class astrophysical parameters from a Gaia-only processing
+gaiadr4.all_source_flags,in_ap_class_ir,boolean,,Flag for class astrophysical parameters from a Gaia+IR processing
+gaiadr4.all_source_flags,in_ap_emission,boolean,,Flag for emission star astrophysical parameters
+gaiadr4.all_source_flags,in_ap_hot,boolean,,Flag for hot star astrophysical parameters
+gaiadr4.all_source_flags,in_ap_rvs,boolean,,Flag indicating the availability of RVS astrophysical parameters
+gaiadr4.all_source_flags,in_ap_rvs_epoch,boolean,,Flag for RVS epoch astrophysical parameters
+gaiadr4.all_source_flags,in_ap_xp,boolean,,Flag indicating the availability of XP astrophysical parameters
+gaiadr4.all_source_flags,in_ap_xp_epoch,boolean,,Flag for XP epoch astrophysical parameters
+gaiadr4.all_source_flags,in_ap_xp_supp,boolean,,Flag for supplementary astrophysical parameters
+gaiadr4.all_source_flags,in_gaia_source,boolean,,Flag indicating presence in the main Gaia source catalogue
+gaiadr4.all_source_flags,in_galaxy_candidates,boolean,,Flag indicating presence in the galaxy candidates table
+gaiadr4.all_source_flags,in_qso_candidates,boolean,,Flag indicating presence in the QSO candidates table
+gaiadr4.all_source_flags,lens_num_components,int,,Number of components found in the lens candidates table
+gaiadr4.all_source_flags,non_single_star,short,,Flag indicating presence in the various Non-Single Star tables
+gaiadr4.all_source_flags,phot_variable_score,float,,Photometric variability score between 0 and 1
+gaiadr4.all_source_flags,random_index_as,long,,Random index for use when selecting subsets
+gaiadr4.all_source_flags,sea_env_flag,short,,Flag indicating the nature of the source environment
+gaiadr4.all_source_flags,solution_id,long,,Solution Identifier
+gaiadr4.all_source_flags,source_id,long,,Source Identifier
+gaiadr4.oa_neuron_information,classlabel,char,,Astronomical class estimated for the neuron
+gaiadr4.oa_neuron_information,template_name,char,,Name of the template used to describe the neuron
+gaiadr4.oa_neuron_information,distance_percentile68,float,,68th percentile value for the intra-neuron distance distribution
+gaiadr4.oa_neuron_information,pm_dec_mean,float,mas.yr**-1,Mean value of the proper motion in declination for the sources that belong to the neuron
+gaiadr4.oa_neuron_information,distance_fwhm_norm,float,,Normalized FWHM value for the intra-neuron distance distribution
+gaiadr4.oa_neuron_information,gal_latitude_min,float,deg,Minimum galactic latitude for the sources that belong to the neuron
+gaiadr4.oa_neuron_information,parallax_max,float,mas,Maximum parallax value for the sources that belong to the neuron
+gaiadr4.oa_neuron_information,som_id,long,,Self-Organised Map identifier
+gaiadr4.oa_neuron_information,intra_neuron_distance_std_dev,float,,Standard deviation of the squared Euclidean distance between each of the XP sources in the neuron and the neuron prototype
+gaiadr4.oa_neuron_information,pm_dec_min,float,mas.yr**-1,Minimum value of the proper motion in declination for the sources that belong to the neuron
+gaiadr4.oa_neuron_information,neuron_column_index,short,,Column index of the neuron in the Self-Organised Map lattice
+gaiadr4.oa_neuron_information,bp_transits_max,float,,Maximum value of the number of BP transits for the sources that belong to the neuron
+gaiadr4.oa_neuron_information,pm_ra_max,float,mas.yr**-1,Maximum value of the proper motion in right ascension for the sources that belong to the neuron
+gaiadr4.oa_neuron_information,distance_i_q_r,float,,Inter-Quartile Range value for the intra-neuron distance distribution
+gaiadr4.oa_neuron_information,ruwe_min,float,,Minimum value of the renormalised unit weight error for the sources that belong to the neuron
+gaiadr4.oa_neuron_information,neuron_id,long,,Neuron identifier
+gaiadr4.oa_neuron_information,inter_neuron_distance_max,float,,Maximum value of the squared Euclidean distance between the neuron XP prototype and the XP prototypes of its immediate neighbours
+gaiadr4.oa_neuron_information,pm_ra_mean,float,mas.yr**-1,Mean value of the proper motion in right ascension for the sources that belong to the neuron
+gaiadr4.oa_neuron_information,centroid_distance,float,,Squared Euclidean distance between the centroid XP spectrum and the neuron XP prototype
+gaiadr4.oa_neuron_information,hits,int,,Number of sources populating the neuron
+gaiadr4.oa_neuron_information,intra_neuron_distance_max,float,,Maximum squared Euclidean distance between each of the XP sources in the neuron and the neuron prototype
+gaiadr4.oa_neuron_information,bp_mag_std_dev,float,mag,Standard deviation of the BP-band magnitudes for the sources that belong to the neuron
+gaiadr4.oa_neuron_information,g_mag_min,float,mag,Minimum G-band magnitude value for the sources that belong to the neuron
+gaiadr4.oa_neuron_information,pm_dec_max,float,mas.yr**-1,Maximum value of the proper motion in declination for the sources that belong to the neuron
+gaiadr4.oa_neuron_information,distance_fwhm,float,,Full Width at Half Maximum value for the intra-neuron distance distribution
+gaiadr4.oa_neuron_information,inter_neuron_distance_mean,float,,Mean value of the squared Euclidean distance between the neuron XP prototype and the XP prototypes of its immediate neighbours
+gaiadr4.oa_neuron_information,pm_ra_std_dev,float,mas.yr**-1,Standard deviation of the proper motion in right ascension for the sources that belong to the neuron
+gaiadr4.oa_neuron_information,rp_mag_max,float,mag,Maximum RP-band magnitude value for the sources that belong to the neuron
+gaiadr4.oa_neuron_information,inter_neuron_distance_min,float,,Minimum value of the squared Euclidean distance between the neuron XP prototype and the XP prototypes of its immediate neighbours
+gaiadr4.oa_neuron_information,inter_neuron_distance_std_dev,float,,Standard deviation of the squared Euclidean distance between the neuron XP prototype and the XP prototypes of its immediate neighbours
+gaiadr4.oa_neuron_information,bp_mag_min,float,mag,Minimum BP-band magnitude value for the sources that belong to the neuron
+gaiadr4.oa_neuron_information,rp_transits_min,float,,Minimum value of the number of RP transits for the sources that belong to the neuron
+gaiadr4.oa_neuron_information,bp_transits_mean,float,,Mean value of the number of  BP transits for the sources that belong to the neuron
+gaiadr4.oa_neuron_information,intra_neuron_distance_mean,float,,Mean value of the squared Euclidean distance between each of the XP sources in the neuron and the neuron prototype
+gaiadr4.oa_neuron_information,bp_mag_max,float,mag,Maximum BP-band magnitude value for the sources that belong to the neuron
+gaiadr4.oa_neuron_information,bprp_colour_std_dev,float,mag,Standard deviation of the BP minus RP colours for the sources that belong to the neuron
+gaiadr4.oa_neuron_information,gal_latitude_std_dev,float,deg,Standard deviation of the galactic latitude values for the sources that belong to the neuron
+gaiadr4.oa_neuron_information,quality_category,short,,"Quality category assigned to the neuron, where 0 corresponds to the most homogeneous neurons and 6 to the most heterogeneous ones"
+gaiadr4.oa_neuron_information,solution_id,long,,Solution Identifier
+gaiadr4.oa_neuron_information,bp_transits_std_dev,float,,Standard deviation of the number of BP transits for the sources that belong to the neuron
+gaiadr4.oa_neuron_information,bprp_colour_max,float,mag,Maximum BP minus RP colour value for the sources that belong to the neuron
+gaiadr4.oa_neuron_information,intra_neuron_distance_min,float,,Minimum squared Euclidean distance between each of the XP sources in the neuron and the neuron prototype
+gaiadr4.oa_neuron_information,rp_mag_std_dev,float,mag,Standard deviation of the RP-band magnitudes for the sources that belong to the neuron
+gaiadr4.oa_neuron_information,bprp_colour_mean,float,mag,Mean of the BP minus RP colours for the sources that belong to the neuron
+gaiadr4.oa_neuron_information,bp_mag_mean,float,mag,Mean of the BP-band magnitudes for the sources that belong to the neuron
+gaiadr4.oa_neuron_information,rp_mag_min,float,mag,Minimum RP-band magnitude value for the sources that belong to the neuron
+gaiadr4.oa_neuron_information,g_mag_max,float,mag,Maximum G-band magnitude value for the sources that belong to the neuron
+gaiadr4.oa_neuron_information,bprp_colour_min,float,mag,Minimum BP minus RP colour value for the sources that belong to the neuron
+gaiadr4.oa_neuron_information,rp_mag_mean,float,mag,Mean of the RP-band magnitudes for the sources that belong to the neuron
+gaiadr4.oa_neuron_information,pm_dec_std_dev,float,mas.yr**-1,Standard deviation of the proper motion in declination for the sources that belong to the neuron
+gaiadr4.oa_neuron_information,gal_latitude_mean,float,deg,Mean galactic latitude for the sources that belong to the neuron
+gaiadr4.oa_neuron_information,distance_percentile25,float,,25th percentile value for the intra-neuron distance distribution
+gaiadr4.oa_neuron_information,g_mag_mean,float,mag,Mean of the G-band magnitudes for the sources that belong to the neuron
+gaiadr4.oa_neuron_information,gal_latitude_max,float,deg,Maximum galactic latitude for the sources that belong to the neuron
+gaiadr4.oa_neuron_information,pm_ra_min,float,mas.yr**-1,Minimum value of the proper motion in right ascension for the sources that belong to the neuron
+gaiadr4.oa_neuron_information,ruwe_max,float,,Maximum value of the renormalised unit weight error for the sources that belong to the neuron
+gaiadr4.oa_neuron_information,rp_transits_max,float,,Maximum value of the number of RP transits for the sources that belong to the neuron
+gaiadr4.oa_neuron_information,parallax_min,float,mas,Minimum parallax value for the sources that belong to the neuron
+gaiadr4.oa_neuron_information,template_distance,float,,Squared Euclidean distance between the reference XP template and the neuron XP prototype
+gaiadr4.oa_neuron_information,distance_percentile95,float,,95th percentile value for the intra-neuron distance distribution
+gaiadr4.oa_neuron_information,parallax_mean,float,mas,Mean parallax value for the sources that belong to the neuron
+gaiadr4.oa_neuron_information,g_mag_std_dev,float,mag,Standard deviation of the G-band magnitudes for the sources that belong to the neuron
+gaiadr4.oa_neuron_information,ruwe_std_dev,float,,Standard deviation of the renormalised unit weight error for the sources that belong to the neuron
+gaiadr4.oa_neuron_information,neuron_row_index,short,,Row index of the neuron in the Self-Organised Map lattice
+gaiadr4.oa_neuron_information,distance_skew,float,,Skewness value for the intra-neuron distance distribution
+gaiadr4.oa_neuron_information,parallax_std_dev,float,mas,Standard deviation of the parallax values for the sources that belong to the neuron
+gaiadr4.oa_neuron_information,bp_transits_min,float,,"Minimum value of the number of BP transits for the sources that belong to the neuron "
+gaiadr4.oa_neuron_information,centroid_id,long,,Identifier of the Gaia source that minimizes the classification distance to the neuron
+gaiadr4.oa_neuron_information,distance_kurtosis,float,,Kurtosis value for the intra-neuron distance distribution
+gaiadr4.oa_neuron_information,distance_percentile50,float,,50th percentile value for the intra-neuron distance distribution
+gaiadr4.oa_neuron_information,distance_percentile75,float,,75th percentile value for the intra-neuron distance distribution
+gaiadr4.oa_neuron_information,rp_transits_std_dev,float,,Standard deviation of the number of RP transits for the sources that belong to the neuron
+gaiadr4.oa_neuron_information,ruwe_mean,float,,Mean value of the renormalised unit weight error for the sources that belong to the neuron
+gaiadr4.oa_neuron_information,rp_transits_mean,float,,Mean value of the number of  RP transits for the sources that belong to the neuron
+gaiadr4.science_alerts,name,char,,Name of alert
+gaiadr4.science_alerts,solution_id,long,,Solution Identifier
+gaiadr4.science_alerts,source_id,long,,Unique source identifier (unique within a particular Data Release)
+gaiadr4.science_alerts,transit_id,long,,Alerting transit identifier
+gaiadr4.spurious_signal,phot_g_freq_sde,float,,Signal Detection Efficiency (SDE) of the frequency identified by Generalised Least Squares period search on G FoV timeseries
+gaiadr4.spurious_signal,phot_g_corr_exf,float,,G-band FoV photometry Spearman correlation with corrected flux excess factor
+gaiadr4.spurious_signal,astro_scanangle_ampl5,float,mas,Amplitude of the K5 component of the K35 scan angle model fit to astrometric along-scan timeseries
+gaiadr4.spurious_signal,phot_g_scanangle_ampl2,float,mag,Amplitude of the K2 component of the K024 scan angle model fit to G-band FoV photometry
+gaiadr4.spurious_signal,phot_g_scanangle_f2,float,,F2 of the K024 scan angle model fit to G-band FoV photometry
+gaiadr4.spurious_signal,astro_scanangle_red_chi2,float,,"Reduced Chi2 of the K35 scan angle model fit to astrometric along-scan timeseries, used to rescale the covariances"
+gaiadr4.spurious_signal,astro_scanangle_ampl3,float,mas,Amplitude of the K3 component of the K35 scan angle model fit to astrometric along-scan timeseries
+gaiadr4.spurious_signal,source_id,long,,Unique source identifier
+gaiadr4.spurious_signal,astro_scanangle_sig35,float,,Significance of the combined K3 and K5 component of the K35 scan angle model fit to astrometric along-scan timeseries
+gaiadr4.spurious_signal,astro_circ_scanangle_freq_offset,float,d**-1,"Frequency offset of the circular orbit+K35 scan angle model periodogram, with respect to the circular-only model frequency"
+gaiadr4.spurious_signal,phot_g_freq_ampl,float,,Normalised amplitude of the frequency identified by Generalised Least Squares period search on G FoV timeseries
+gaiadr4.spurious_signal,phot_g_freq_fap,float,,Log10 of the False Alarm Probability (FAP) of the frequency identified by Generalised Least Squares period search on G FoV timeseries
+gaiadr4.spurious_signal,astro_circ_freq_fap,float,,Log10 of the False Alarm Probability (FAP) of the frequency identified by the circular orbital model periodogram
+gaiadr4.spurious_signal,astro_scanangle_ampl5_over_error,float,,Amplitude of the K5 component of the K35 scan angle model divided by its error
+gaiadr4.spurious_signal,astro_scanangle_ampl35_over_error,float,,Combined K3 and K5 component amplitude of the K35 scan angle model divided by its error
+gaiadr4.spurious_signal,solution_id,long,,Solution Identifier
+gaiadr4.spurious_signal,phot_g_n_obs_common_xp,short,,"Number of observations in common between FoV-G, BP and RP bands"
+gaiadr4.spurious_signal,phot_g_scanangle_ampl24_over_error,float,,Combined K2 and K4 component amplitude of the K024 scan angle model divided by its error
+gaiadr4.spurious_signal,phot_g_scanangle_sig4,float,,Significance of the K4 component of the K024 scan angle model fit to G-band FoV photometry
+gaiadr4.spurious_signal,phot_g_scanangle_ampl4,float,mag,Amplitude of the K4 component of the K024 scan angle model fit to G-band FoV photometry
+gaiadr4.spurious_signal,phot_g_scanangle_sig2,float,,Significance of the K2 component of the K024 scan angle model fit to G-band FoV photometry
+gaiadr4.spurious_signal,astro_circ_freq,float,d**-1,Frequency identified by the circular orbital model periodogram on astrometric along-scan timeseries
+gaiadr4.spurious_signal,astro_circ_scanangle_freq_fap,float,,Log10 of the False Alarm Probability (FAP) of the frequency identified by the circular orbit +K35 scan-angle model periodogram
+gaiadr4.spurious_signal,astro_n_obs,short,,Number of selected astrometric along-scan observations
+gaiadr4.spurious_signal,astro_scanangle_ampl35,float,mas,Combined K3 and K5 component amplitude of the K35 scan angle model fit to astrometric along-scan timeseries
+gaiadr4.spurious_signal,astro_scanangle_ampl3_over_error,float,,Amplitude of the K3 component of the K35 scan angle model divided by its error
+gaiadr4.spurious_signal,astro_scanangle_f2,float,,F2 of the K35 scan angle model fit astrometric along-scan timeseries
+gaiadr4.spurious_signal,astro_scanangle_sig3,float,,Significance of the K3 component of the K35 scan angle model fit to astrometric along-scan timeseries
+gaiadr4.spurious_signal,astro_scanangle_sig5,float,,Significance of the K5 component of the K35 scan angle model fit to astrometric along-scan timeseries
+gaiadr4.spurious_signal,phot_g_corr_ipd,float,,G-band FoV photometry Spearman correlation with IPD model
+gaiadr4.spurious_signal,phot_g_freq,float,d**-1,Frequency identified by Generalised Least Squares period search on G FoV timeseries
+gaiadr4.spurious_signal,phot_g_n_obs,short,,"Number of selected observations of G FoV transits, used in the photometry frequency fields"
+gaiadr4.spurious_signal,phot_g_n_obs_excl_epsl,short,,Number of G-band FoV photometry observations excluding EPSL
+gaiadr4.spurious_signal,phot_g_scanangle_ampl24,float,mag,Combined K2 and K4 component amplitude of the K024 scan angle model fit to G-band FoV photometry
+gaiadr4.spurious_signal,phot_g_scanangle_ampl2_over_error,float,,Amplitude of the K2 component of the K024 scan angle model divided by its error
+gaiadr4.spurious_signal,phot_g_scanangle_ampl4_over_error,float,,Amplitude of the K4 component of the K024 scan angle model divided by its error
+gaiadr4.spurious_signal,phot_g_scanangle_red_chi2,float,,"Reduced Chi2 of the K024 scan angle model fit to G-band FoV photometry, used to rescale the covariances"
+gaiadr4.spurious_signal,phot_g_scanangle_sig24,float,,Significance of the combined K2 and K4 component of the K024 scan angle model fit to G-band FoV photometry
+gaiadr4.vari_gvd_classifier_feature,gvd_probability,float,,GVD probability
+gaiadr4.vari_gvd_classifier_feature,outlier_median_g_fov_pval,float,,G mag outlier median right-tailed p-value
+gaiadr4.vari_gvd_classifier_feature,abbe_mag_g_fov_right_pval,float,,G mag right-tailed Abbe p-value
+gaiadr4.vari_gvd_classifier_feature,iqr_mag_g_fov_pval,float,,G mag IQR right-tailed p-value
+gaiadr4.vari_gvd_classifier_feature,reduced_chi_squared_mag_g_fov_pval,float,,G mag reduced chi-squared right-tailed p-value
+gaiadr4.vari_gvd_classifier_feature,stetson_mag_bp_rp_pval,float,,BP vs RP double-band Stetson right-tailed p-value
+gaiadr4.vari_gvd_classifier_feature,non_qso_prob,float,,Non-quasar variability metric
+gaiadr4.vari_gvd_classifier_feature,source_id,long,,Unique source identifier
+gaiadr4.vari_gvd_classifier_feature,log_std_dev_mag_g_fov,float,,Log10 of the standard deviation of per-FoV G mag
+gaiadr4.vari_gvd_classifier_feature,skewness_flux_g_fov_left_pval,float,,G flux left-tailed skewness p-value
+gaiadr4.vari_gvd_classifier_feature,kurtosis_mag_g_fov_right_pval,float,,G mag right-tailed kurtosis p-value
+gaiadr4.vari_gvd_classifier_feature,outlier_median_bp_rp_pval,float,,BP-RP colour mag outlier median right-tailed p-value
+gaiadr4.vari_gvd_classifier_feature,spearman_bp_rp_pval,float,,Spearman rank correlation right-tailed p-value between BP and RP time series
+gaiadr4.vari_gvd_classifier_feature,spearman_g_ipd,float,,Spearman rank correlation coefficient between G and IPD time series
+gaiadr4.vari_gvd_classifier_feature,abbe_mag_g_fov_left_pval,float,,G mag left-tailed Abbe p-value
+gaiadr4.vari_gvd_classifier_feature,log_std_dev_mag_g_ccd,float,,Log10 of the standard deviation of per-CCD G mag
+gaiadr4.vari_gvd_classifier_feature,median_mag_g_fov,float,mag,Median of G magnitudes
+gaiadr4.vari_gvd_classifier_feature,skewness_mag_g_fov_left_pval,float,,G mag left-tailed skewness p-value
+gaiadr4.vari_gvd_classifier_feature,std_dev_mag_bp_over_rp,float,,Ratio of the standard deviations in BP and RP mag
+gaiadr4.vari_gvd_classifier_feature,skewness_mag_g_fov_right_pval,float,,G mag right-tailed skewness p-value
+gaiadr4.vari_gvd_classifier_feature,outlier_median_g_rp_pval,float,,G-RP colour mag outlier median right-tailed p-value
+gaiadr4.vari_gvd_classifier_feature,median_mag_rp,float,mag,Median of RP magnitudes
+gaiadr4.vari_gvd_classifier_feature,kurtosis_mag_g_fov_left_pval,float,,G mag left-tailed kurtosis p-value
+gaiadr4.vari_gvd_classifier_feature,solution_id,long,,Solution Identifier
+gaiadr4.vari_gvd_classifier_feature,log_qso_var,float,,Quasar variability metric
+gaiadr4.vari_gvd_classifier_feature,median_mag_bp_minus_rp,float,mag,BP-RP colour mag using the medians of each band
+gaiadr4.vari_gvd_classifier_feature,abbe_folded_mag_g_fov,float,,G-mag folded Abbe value
+gaiadr4.vari_gvd_classifier_feature,stetson_mag_g_fov_pval,float,,G mag single-band Stetson right-tailed p-value
+gaiadr4.vari_gvd_classifier_feature,is_primary,float,,Flags photometric processing primary sources
+gaiadr4.vari_gvd_classifier_feature,log_range_mag_g_fov,float,,Log10 of the difference between the highest and the lowest G mag
+gaiadr4.vari_gvd_classifier_feature,pearson_bp_rp,float,,Pearson correlation coefficient between BP and RP time series
+gaiadr4.vari_short_timescale,variogram_char_timescales,float,d,Characteristic timescale(s) of variability
+gaiadr4.vari_short_timescale,variogram_values,double,mag**2,Variogram values associated with the characteristic timescale(s) of variability
+gaiadr4.vari_short_timescale,variogram_num_points,short,,Number of selected timescale(s) derived from the variogram
+gaiadr4.vari_short_timescale,frequency,double,d**-1,"Frequency search result for either G CCD, G FoV, BP or RP photometry"
+gaiadr4.vari_short_timescale,amplitude_estimate,float,mag,Amplitude estimate of all per-CCD G-band photometry (95th quantile - 5th quantile)
+gaiadr4.vari_short_timescale,mean_of_fov_abbe_values,float,,Mean of per-FoV Abbe values derived from per-CCD G-band photometry
+gaiadr4.vari_short_timescale,source_id,long,,Unique source identifier
+gaiadr4.vari_short_timescale,number_of_fov_transits,short,,Number of FoV transits with more than 7 CCD measurements after time series cleaning
+gaiadr4.vari_short_timescale,solution_id,long,,Solution Identifier
+gaiadr4.vari_summary,mean_obs_time_g_fov,double,d,Mean observation time for G FoV transits
+gaiadr4.vari_summary,mean_obs_time_grvs,double,d,Mean observation time for Grvs transits
+gaiadr4.vari_summary,mean_mag_rp,float,mag,Mean RP magnitude
+gaiadr4.vari_summary,mean_obs_time_rp,double,d,Mean observation time for RP observations
+gaiadr4.vari_summary,mean_obs_time_bp,double,d,Mean observation time for BP observations
+gaiadr4.vari_summary,mean_obs_time_gccd,double,d,Mean observation time for G CCD
+gaiadr4.vari_summary,in_vari_short_timescale,boolean,,Source is present in the variability table of short timescales
+gaiadr4.vari_summary,in_vari_unsupervised,boolean,,Source is present in the variability table of unsupervised classification
+gaiadr4.vari_summary,in_vari_cepheid,boolean,,Source is present in the variability table of Cepheids
+gaiadr4.vari_summary,stetson_mag_grvs,float,,Stetson Grvs variability index
+gaiadr4.vari_summary,range_mag_gccd,float,mag,Difference between the highest and lowest G CCD magnitudes
+gaiadr4.vari_summary,in_vari_flaring_star,boolean,,Source is present in the variability table of flaring stars
+gaiadr4.vari_summary,iqr_mag_rp,float,mag,Interquartile RP magnitude range
+gaiadr4.vari_summary,mean_mag_grvs,float,mag,Mean Grvs magnitude
+gaiadr4.vari_summary,in_vari_yso,boolean,,Source is present in the variability table of young stellar objects
+gaiadr4.vari_summary,in_vari_long_period_variable,boolean,,Source is present in the variability table of long-period variables
+gaiadr4.vari_summary,pearson_mag_g_rp,float,,Pearson correlation coefficient between G FoV and RP time series
+gaiadr4.vari_summary,mean_mag_bp,float,mag,Mean BP magnitude
+gaiadr4.vari_summary,abbe_mag_rp,float,,Abbe value for RP observations
+gaiadr4.vari_summary,min_mag_rp,float,mag,Minimum RP magnitude
+gaiadr4.vari_summary,median_mag_bp,float,mag,Median BP magnitude
+gaiadr4.vari_summary,iqr_mag_grvs,float,mag,Interquartile range for Grvs transits
+gaiadr4.vari_summary,in_vari_planetary_transit,boolean,,Source is present in the variability table of planetary transits
+gaiadr4.vari_summary,mad_mag_rp,float,mag,Median Absolute Deviation (MAD) for RP observations
+gaiadr4.vari_summary,std_dev_over_rms_err_mag_rp,float,,Signal-to-Noise RP estimate
+gaiadr4.vari_summary,time_duration_rp,float,d,Time duration of the RP time series
+gaiadr4.vari_summary,spearman_g_bp,float,,Spearman rank correlation coefficient between G and BP time series
+gaiadr4.vari_summary,std_dev_over_rms_err_mag_bp,float,,Signal-to-Noise BP estimate
+gaiadr4.vari_summary,outlier_median_g_fov,float,,Greatest absolute deviation from the G FoV median normalized by the error
+gaiadr4.vari_summary,in_vari_pms_oscillator,boolean,,Source is present in the variability table of pre-main-sequence oscillators
+gaiadr4.vari_summary,kurtosis_mag_rp,float,,Standardized unweighted RP magnitude kurtosis
+gaiadr4.vari_summary,skewness_mag_grvs,float,,Standardized unweighted Grvs magnitude skewness
+gaiadr4.vari_summary,in_vari_gvd_classifier_feature,boolean,,Source is present in the variability table of GVD classifier features
+gaiadr4.vari_summary,time_duration_bp,float,d,Time duration of the BP time series
+gaiadr4.vari_summary,kurtosis_flux_g_fov,float,,Standardized unweighted G FoV flux kurtosis
+gaiadr4.vari_summary,median_mag_gccd,float,mag,Median G CCD magnitude
+gaiadr4.vari_summary,mad_mag_gccd,float,mag,Median Absolute Deviation (MAD) for G CCD
+gaiadr4.vari_summary,std_dev_mag_g_fov,float,mag,Square root of the unweighted G FoV magnitude variance
+gaiadr4.vari_summary,stetson_mag_g_rp,float,,Two-band (G FoV and RP) Stetson variability index
+gaiadr4.vari_summary,abbe_mag_g_fov,float,,Abbe value for G FoV transits
+gaiadr4.vari_summary,outlier_median_rp,float,,Greatest absolute deviation from the RP median normalized by the error
+gaiadr4.vari_summary,mad_mag_grvs,float,mag,Median Absolute Deviation (MAD) for Grvs transits
+gaiadr4.vari_summary,max_mag_gccd,float,mag,Maximum G CCD magnitude
+gaiadr4.vari_summary,mad_mag_g_fov,float,mag,Median Absolute Deviation (MAD) for G FoV transits
+gaiadr4.vari_summary,median_mag_grvs,float,mag,Median Grvs magnitude
+gaiadr4.vari_summary,outlier_median_grvs,float,,Greatest absolute deviation from the Grvs median normalized by the error
+gaiadr4.vari_summary,min_mag_grvs,float,mag,Minimum Grvs magnitude
+gaiadr4.vari_summary,kurtosis_mag_bp,float,,Standardized unweighted BP magnitude kurtosis
+gaiadr4.vari_summary,time_duration_grvs,float,d,Time duration of the time series for Grvs transits
+gaiadr4.vari_summary,num_selected_rp,short,,Total number of RP observations selected for variability analysis
+gaiadr4.vari_summary,solution_id,long,,Solution Identifier
+gaiadr4.vari_summary,iqr_mag_gccd,float,mag,Interquartile range for G CCD
+gaiadr4.vari_summary,kurtosis_mag_gccd,float,,Standardized unweighted G CCD magnitude kurtosis
+gaiadr4.vari_summary,trimmed_range_mag_bp,float,mag,Trimmed difference between the highest and lowest BP magnitudes
+gaiadr4.vari_summary,num_selected_grvs,short,,Total number of Grvs transits selected for variability analysis
+gaiadr4.vari_summary,kurtosis_mag_g_fov,float,,Standardized unweighted G FoV magnitude kurtosis
+gaiadr4.vari_summary,kurtosis_flux_rp,float,,Standardized unweighted RP flux kurtosis
+gaiadr4.vari_summary,abbe_mag_bp,float,,Abbe value for BP observations
+gaiadr4.vari_summary,iqr_mag_bp,float,mag,Interquartile BP magnitude range
+gaiadr4.vari_summary,iqr_mag_g_fov,float,mag,Interquartile range for G FoV transits
+gaiadr4.vari_summary,std_dev_mag_grvs,float,mag,Square root of the unweighted Grvs magnitude variance
+gaiadr4.vari_summary,std_dev_over_rms_err_mag_g_fov,float,,Signal-to-Noise G FoV estimate
+gaiadr4.vari_summary,skewness_flux_rp,float,,Standardized unweighted RP flux skewness
+gaiadr4.vari_summary,mad_mag_bp,float,mag,Median Absolute Deviation (MAD) for BP observations
+gaiadr4.vari_summary,max_mag_rp,float,mag,Maximum RP magnitude
+gaiadr4.vari_summary,max_mag_bp,float,mag,Maximum BP magnitude
+gaiadr4.vari_summary,skewness_mag_gccd,float,,Standardized unweighted G CCD magnitude skewness
+gaiadr4.vari_summary,skewness_mag_g_fov,float,,Standardized unweighted G FoV magnitude skewness
+gaiadr4.vari_summary,kurtosis_flux_bp,float,,Standardized unweighted BP flux kurtosis
+gaiadr4.vari_summary,min_mag_g_fov,float,mag,Minimum G FoV magnitude
+gaiadr4.vari_summary,trimmed_range_mag_grvs,float,mag,Trimmed difference between the highest and lowest Grvs magnitudes
+gaiadr4.vari_summary,mean_flux_rp,float,'electron'.s**-1,Mean RP flux
+gaiadr4.vari_summary,max_mag_g_fov,float,mag,Maximum G FoV magnitude
+gaiadr4.vari_summary,abbe_mag_gccd,float,,Abbe value for G CCD
+gaiadr4.vari_summary,range_mag_grvs,float,mag,Difference between the highest and lowest Grvs magnitudes
+gaiadr4.vari_summary,std_dev_over_rms_err_mag_gccd,float,,Signal-to-Noise G CCD estimate
+gaiadr4.vari_summary,stetson_mag_rp,float,,Stetson RP variability index
+gaiadr4.vari_summary,time_duration_g_fov,float,d,Time duration of the time series for G FoV transits
+gaiadr4.vari_summary,kurtosis_mag_grvs,float,,Standardized unweighted Grvs magnitude kurtosis
+gaiadr4.vari_summary,std_dev_flux_rp,float,'electron'.s**-1,Square root of the unweighted RP flux variance
+gaiadr4.vari_summary,mean_mag_gccd,float,mag,Mean G CCD magnitude
+gaiadr4.vari_summary,min_mag_bp,float,mag,Minimum BP magnitude
+gaiadr4.vari_summary,max_mag_grvs,float,mag,Maximum Grvs magnitude
+gaiadr4.vari_summary,skewness_flux_bp,float,,Standardized unweighted BP flux skewness
+gaiadr4.vari_summary,source_id,long,,Unique source identifier
+gaiadr4.vari_summary,num_selected_gccd,short,,Total number of G CCD selected for variability analysis
+gaiadr4.vari_summary,median_flux_rp,float,'electron'.s**-1,Median RP flux
+gaiadr4.vari_summary,abbe_mag_grvs,float,,Abbe value for Grvs transits
+gaiadr4.vari_summary,in_vari_agn,boolean,,Source is present in the variability table of AGNs
+gaiadr4.vari_summary,in_vari_classifier_feature,boolean,,Source is present in the variability table of classifier features
+gaiadr4.vari_summary,in_vari_classifier_result,boolean,,Source is present in the variability table of classifier results
+gaiadr4.vari_summary,in_vari_compact_companion,boolean,,Source is present in the variability table of compact companions
+gaiadr4.vari_summary,in_vari_eclipsing_binary,boolean,,Source is present in the variability table of eclipsing binaries
+gaiadr4.vari_summary,in_vari_microlensing,boolean,,Source is present in the variability table of microlensing
+gaiadr4.vari_summary,in_vari_rotation_modulation,boolean,,Source is present in the variability table of rotation modulation
+gaiadr4.vari_summary,in_vari_rrlyrae,boolean,,Source is present in the variability table of RR Lyrae stars
+gaiadr4.vari_summary,mean_mag_g_fov,float,mag,Mean G FoV magnitude
+gaiadr4.vari_summary,median_mag_g_fov,float,mag,Median G FoV magnitude
+gaiadr4.vari_summary,median_mag_rp,float,mag,Median RP magnitude
+gaiadr4.vari_summary,min_mag_gccd,float,mag,Minimum G CCD magnitude
+gaiadr4.vari_summary,num_selected_bp,short,,Total number of BP observations selected for variability analysis
+gaiadr4.vari_summary,num_selected_g_fov,short,,Total number of G FOV transits selected for variability analysis
+gaiadr4.vari_summary,outlier_median_bp,float,,Greatest absolute deviation from the BP median normalized by the error
+gaiadr4.vari_summary,outlier_median_gccd,float,,Greatest absolute deviation from the G CCD median normalized by the error
+gaiadr4.vari_summary,pearson_mag_bp_rp,float,,Pearson correlation coefficient between BP and RP time series
+gaiadr4.vari_summary,pearson_mag_g_bp,float,,Pearson correlation coefficient between G FoV and BP time series
+gaiadr4.vari_summary,range_mag_bp,float,mag,Difference between the highest and lowest BP magnitudes
+gaiadr4.vari_summary,range_mag_g_fov,float,mag,Difference between the highest and lowest G FoV magnitudes
+gaiadr4.vari_summary,range_mag_rp,float,mag,Difference between the highest and lowest RP magnitudes
+gaiadr4.vari_summary,skewness_flux_g_fov,float,,Standardized unweighted G FoV flux skewness
+gaiadr4.vari_summary,skewness_mag_bp,float,,Standardized unweighted BP magnitude skewness
+gaiadr4.vari_summary,skewness_mag_rp,float,,Standardized unweighted RP magnitude skewness
+gaiadr4.vari_summary,spearman_bp_rp,float,,Spearman rank correlation coefficient between BP and RP time series
+gaiadr4.vari_summary,spearman_g_rp,float,,Spearman rank correlation coefficient between G and RP time series
+gaiadr4.vari_summary,std_dev_mag_bp,float,mag,Square root of the unweighted BP magnitude variance
+gaiadr4.vari_summary,std_dev_mag_gccd,float,mag,Square root of the unweighted G CCD magnitude variance
+gaiadr4.vari_summary,std_dev_mag_rp,float,mag,Square root of the unweighted RP magnitude variance
+gaiadr4.vari_summary,std_dev_over_rms_err_mag_grvs,float,,Signal-to-Noise Grvs estimate
+gaiadr4.vari_summary,stetson_mag_bp,float,,Stetson BP variability index
+gaiadr4.vari_summary,stetson_mag_bp_rp,float,,Two-band (BP and RP) Stetson variability index
+gaiadr4.vari_summary,stetson_mag_g_bp,float,,Two-band (G FoV and BP) Stetson variability index
+gaiadr4.vari_summary,stetson_mag_g_fov,float,,Stetson G FoV variability index
+gaiadr4.vari_summary,time_duration_gccd,float,d,Time duration of the time series for G CCD
+gaiadr4.vari_summary,trimmed_range_mag_gccd,float,mag,Trimmed difference between the highest and lowest G CCD magnitudes
+gaiadr4.vari_summary,trimmed_range_mag_g_fov,float,mag,Trimmed difference between the highest and lowest G FoV magnitudes
+gaiadr4.vari_summary,trimmed_range_mag_rp,float,mag,Trimmed difference between the highest and lowest RP magnitudes
+gaiadr4.vari_summary,mean_flux_bp,float,'electron'.s**-1,Mean BP flux
+gaiadr4.vari_summary,median_flux_g_fov,float,'electron'.s**-1,Median G FoV flux
+gaiadr4.vari_summary,std_dev_flux_g_fov,float,'electron'.s**-1,Square root of the unweighted G FoV flux variance
+gaiadr4.vari_summary,mean_flux_g_fov,float,'electron'.s**-1,Mean G FoV flux
+gaiadr4.vari_summary,median_flux_bp,float,'electron'.s**-1,Median BP flux
+gaiadr4.vari_summary,std_dev_flux_bp,float,'electron'.s**-1,Square root of the unweighted BP flux variance
+gaiadr4.vari_unsupervised,latent_coordinates,float,,Latent space mean coordinates
+gaiadr4.vari_unsupervised,latent_coordinates_error,float,,Latent space coordinates standard deviations
+gaiadr4.vari_unsupervised,model_name,char,,Name of the model used to compute the latent space coordinates
+gaiadr4.vari_unsupervised,solution_id,long,,Solution Identifier
+gaiadr4.vari_unsupervised,visualization_coordinate2,float,,Visualization space mean coordinate 2
+gaiadr4.vari_unsupervised,source_id,long,,Unique source identifier
+gaiadr4.vari_unsupervised,visualization_coordinate1_error,float,,Visualization space coordinate 1 standard deviation
+gaiadr4.vari_unsupervised,visualization_coordinate1,float,,Visualization space mean coordinate 1
+gaiadr4.vari_unsupervised,visualization_coordinate2_error,float,,Visualization space coordinate 2 standard deviation
+gaiadr4.vari_yso,timescale_method_g,char,,Method used to assign the variability timescale for the G band
+gaiadr4.vari_yso,periodicity_asymmetry_class_g,char,,Variability class based on the Q-M indices for the G band
+gaiadr4.vari_yso,colour_label,char,,Label of variability based on the G vs G-RP analysis
+gaiadr4.vari_yso,correlation_gvs_g_rp,float,,Spearman correlation between G and G-RP
+gaiadr4.vari_yso,timescale_g,float,d,Variability timescale for the G band
+gaiadr4.vari_yso,periodicity_index_g,float,,Periodicity (Q) index for the G band
+gaiadr4.vari_yso,source_id,long,,Unique source identifier
+gaiadr4.vari_yso,asymmetry_index_g,float,,Assymmetry (M) index for the G band
+gaiadr4.vari_yso,slope_gvs_g_rp_error,float,,Error of the slope in the G vs G-RP plane
+gaiadr4.vari_yso,slope_gvs_g_rp,float,,Fitted slope in the G vs G-RP plane
+gaiadr4.vari_yso,solution_id,long,,Solution Identifier
+gaiadr4.vari_yso,amplitude_g,float,mag,Variability amplitude for the G band
+
+D O N E  
+ 

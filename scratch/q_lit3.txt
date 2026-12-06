@@ -1,0 +1,14 @@
+au:Hillenbrand AND abs:Gaia AND abs:alert
+au:Contreras_Pena AND abs:Gaia
+abs:GLORIOUS AND abs:Gaia
+abs:"R Coronae Borealis" AND abs:"Gaia"
+au:Tisserand AND abs:"R Coronae Borealis"
+abs:"long-term fading" AND abs:Gaia
+abs:Gaia AND abs:dippers AND abs:"light curves"
+abs:"Gaia DR3" AND abs:"epoch photometry" AND abs:anomal
+abs:"Gaia DR3" AND abs:"light curves" AND abs:anomaly AND abs:variable
+abs:"Gaia" AND abs:"long-duration dimming"
+abs:Gaia AND abs:Boyajian
+abs:faders AND abs:"young stellar"
+abs:"Gaia" AND abs:"dimming" AND abs:"systematic search"
+abs:"Gaia DR3" AND abs:"dimming"

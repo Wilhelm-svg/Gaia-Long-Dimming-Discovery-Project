@@ -1,0 +1,5 @@
+len 123377
+References idx [938, 66870]
+community idx [6249, 13036]
+'sorbed into the solar-like variables in Gaia DR4 supervised classification. Conclusions. The learned representation provides an astrophysically meaningful description of Gaia variables that complements the supervised classification. We publish the latent coordinates and their projection so that the community can select, compare and explore Gaia variables on this basis. Key Words. Methods: data analysis – Methods: statistical – Methods: numerical – Stars: variables: general – Techniques: photomet'
+' multiple use cases: 1) selection of a particular type of variable source, complementary to the Gaia DR4 supervised classification results, 2) recovery of populations that the supervised classification does not isolate, which we demonstrate for the Doradus pulsators (Sec. 4.4 ), and 3) enabling the community to explore the latent space for astrophysical discovery, including the identification of sources that fit no supervised class. 2 Data 2.1 Input data The model ingests three Gaia DR4 products'

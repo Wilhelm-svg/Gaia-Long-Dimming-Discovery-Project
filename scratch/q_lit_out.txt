@@ -1,0 +1,252 @@
+
+# 17 hits: ti:Gaia AND ti:alerts
+2611.24561v1 2026-11-18 M. Wicker +74 | Gaia Science Alerts microlensing events with mass estimates verifiable in Gaia Data Release 4
+2611.14723v1 2026-11-10 Á. Kóspál +13 | The Gaia-alerted 2024--2025 brightening of V346 Nor
+2601.14932v1 2026-01-21 M. Dennefeld +13 | AGN in Gaia Alerts: from flares to Changing Look Quasars
+2601.10404v1 2026-01-15 Teresa Giannini +15 | Spectroscopic follow-up of Gaia alerted Young Stellar Object variables: the Large Binocular Telescope view
+2505.02227v1 2025-05-04 Zsófia Nagy +35 | The 2023 outburst of the Gaia alerted EXor Gaia23bab
+2411.09566v1 2024-11-14 Catalina Sáez-Carvajal +10 | New orbital periods of high-inclination dwarf novae based on Gaia Alerts photometry
+2307.01629v1 2023-07-04 Zsófia Nagy +28 | The Gaia alerted fading of the FUor-type star Gaia21elv
+2210.01431v1 2022-10-04 D. Mistry +3 | Machine Learning based search for Cataclysmic Variables within Gaia Science Alerts
+2207.02341v1 2022-07-05 Zsófia Nagy +20 | Photometric and spectroscopic study of the burst-like brightening of two Gaia-alerted young stellar objects
+2106.01394v1 2021-06-02 S. T. Hodgkin +110 | Gaia Photometric Science Alerts
+2103.10313v2 2021-03-18 Zsófia Nagy +28 | Dipper-like variability of the Gaia alerted young star V555 Ori
+2010.16337v1 2020-10-30 George Seabroke +10 | RVS Spectra of Gaia Photometric Science Alerts
+2005.09911v1 2020-05-20 Z. Huo +4 | Characterizing Some Gaia Alerts with LAMOST and SDSS
+1601.02827v2 2016-01-12 Łukasz Wyrzykowski | First year of the Gaia Science Alerts
+1210.5007v2 2012-10-18 Lukasz Wyrzykowski +4 | Photometric Science Alerts from Gaia
+1112.0187v1 2011-12-01 Lukasz Wyrzykowski +1 | Around Gaia Alerts in 20 questions
+0811.1808v1 2008-11-12 Lukasz Wyrzykowski +1 | Self-Organizing Maps. An application to the OGLE data and the Gaia Science Alerts
+
+# 3 hits: abs:"Gaia alert" AND (abs:fading OR abs:dimming OR abs:dip OR abs:dipping)
+2112.04140v1 2021-12-08 Fernando Cruz-Sáenz de Miera +23 | Recurrent strong outbursts of an EXor-like young eruptive star Gaia20eae
+2006.08078v1 2020-06-15 John R. Thorstensen +4 | Optical Studies of 8 AM Herculis-Type Cataclysmic Variable Stars
+2001.07446v1 2020-01-21 G. Cannizzaro +14 | Extreme variability in an active galactic nucleus: Gaia16aax
+
+# 5 hits: abs:"R Coronae Borealis" AND abs:Gaia
+2610.37404v1 2026-10-27 Patrick Tisserand +11 | The dearth of dustless HdC stars in the Magellanic Clouds: A metallicity-driven white dwarf merger mass effect
+2608.21923v1 2026-08-22 J. Budaj +2 | WISE J005128.08+645651.7: An enigmatic R Coronae Borealis star
+2309.10148v2 2023-09-18 P. Tisserand +5 | HdC and EHe stars through the prism of Gaia DR3: 3D distribution and Gaia's chromatic PSF effects
+2309.10139v2 2023-09-18 P. Tisserand +5 | HdC and EHe stars through the prism of Gaia DR3: Evolution of RV amplitude and dust formation rate with effective temperature
+2112.07693v4 2021-12-14 P. Tisserand +9 | The dawn of a new era for dustless HdC stars with GAIA eDR3
+
+# 2 hits: abs:"VY Scl" AND abs:Gaia
+2109.14514v2 2021-09-29 keith Inight +13 | ASAS J071404+7004.3 -- a close, bright nova-like cataclysmic variable with gusty winds
+1810.01472v1 2018-10-02 Kathryn E. Weil +2 | An Optical Study of Two VY Sculptoris-Type Cataclysmic Binary Stars: V704 And and RX J2338+431
+
+# 5 hits: abs:Gaia AND abs:"low state" AND abs:cataclysmic
+2506.18553v1 2025-06-23 S. Ok +3 | X-ray and Optical Analysis of the Prototype Polar AN UMa
+2408.14136v2 2024-08-26 A. I. Kolbin +21 | SRGe J194401.8+284452 -- an X-ray Cataclysmic Variable in the Field of the Gamma-Ray Source 4FGL J1943.9+2841
+2204.04603v1 2022-04-10 Taichi Kato | Gaia19bxc: possible polar below the period minimum
+2109.14514v2 2021-09-29 keith Inight +13 | ASAS J071404+7004.3 -- a close, bright nova-like cataclysmic variable with gusty winds
+1810.01472v1 2018-10-02 Kathryn E. Weil +2 | An Optical Study of Two VY Sculptoris-Type Cataclysmic Binary Stars: V704 And and RX J2338+431
+
+# 1 hits: abs:Gaia AND abs:"long-duration" AND (abs:dimming OR abs:occultation OR abs:dip)
+2502.05502v2 2025-02-08 Soumyadeep Bhattacharjee +15 | A ZTF Search for Circumstellar Debris Transits in White Dwarfs: Six New Candidates, one with Gas Disk Emission, identified in a Novel Metric Space
+
+# 10 hits: abs:Gaia AND abs:"dimming events"
+2609.28719v1 2026-09-23 Hema Anilkumar +6 | A comprehensive multi-wavelength study of two X-ray emitting Be stars
+2608.21923v1 2026-08-22 J. Budaj +2 | WISE J005128.08+645651.7: An enigmatic R Coronae Borealis star
+2603.10952v1 2026-03-11 Anastasios Tzanidakis +1 | Gaia-GIC-1: An Evolving Catastrophic Planetesimal Collision Candidate
+2508.03964v1 2025-08-05 Anastasios Tzanidakis +10 | A Systematic Search for Main-Sequence Dipper Stars Using the Zwicky Transient Facility
+2507.05367v3 2025-07-07 Nadia L. Zakamska +26 | ASASSN-24fw: Candidate circumplanetary disk occultation of a main-sequence star
+2405.11019v2 2024-05-17 G. Munoz-Sanchez +8 | Episodic mass loss in the very luminous red supergiant [W60] B90 in the Large Magellanic Cloud
+2209.05845v1 2022-09-13 Aviad Panahi +7 | Gaia-TESS synergy: Improving the identification of transit candidates
+2204.14163v1 2022-04-29 Eric Gaidos +8 | Planetesimals Around Stars with TESS (PAST): II. An M Dwarf "Dipper" Star with a Long-Lived Disk in the TESS Continuous Viewing Zone
+2201.12405v1 2022-01-28 R. Bischoff +15 | YETI follow-up observations of the T Tauri star CVSO30 with transit-like dips
+2010.02403v1 2020-10-06 Yuhei Takagi +5 | Revealing the spectroscopic variations of FU Orionis object V960 Mon with high-resolution spectroscopy
+
+# 3 hits: abs:Gaia AND abs:"fading" AND abs:"young stellar"
+2307.01629v1 2023-07-04 Zsófia Nagy +28 | The Gaia alerted fading of the FUor-type star Gaia21elv
+2008.03396v2 2020-08-07 Klaus W. Hodapp +12 | The Outburst of the Young Star Gaia19bey
+1904.04068v1 2019-04-08 C. Contreras Peña +2 | Determining the recurrence timescale of long-lasting YSO outbursts
+
+# 2 hits: abs:"Gaia" AND abs:"symbiotic" AND abs:alert
+2212.03919v1 2022-12-07 Jaroslav Merc +2 | Gaia22eor: Symbiotic star V2756 Sgr detected in a deep eclipse
+2009.14709v1 2020-09-30 J. Merc +22 | Gaia18aen: First symbiotic star discovered by Gaia
+
+# 60 hits: au:Hodgkin AND abs:Gaia
+2612.06191v1 2026-12-03  Gaia Collaboration +470 | Gaia Data Release 4. Content and Properties
+2612.06171v1 2026-12-03  Gaia Collaboration +452 | Gaia Data Release 4 : Exploring the brown-dwarf desert and the architectures of multiple systems from stellar companions down to giant planets
+2612.06165v1 2026-12-03  Gaia Collaboration +452 | Gaia Data Release 4: Global patterns in the quasar proper motions
+2612.04628v1 2026-12-02  Gaia Collaboration +451 | Gaia Data Release 4: Dynamical and physical properties of small bodies from epoch astrometry
+2612.04578v1 2026-12-02  Gaia Collaboration +448 | Gaia Data Release 4: Asteroid families as seen by Gaia
+2612.04293v1 2026-12-02  Gaia Collaboration +451 | Gaia Data Release 4: The multiplicity of massive and intermediate-mass stars
+2612.04279v1 2026-12-02  Gaia Collaboration +451 | Gaia Data Release 4: Dormant black holes discovered in binaries
+2612.04044v1 2026-12-02 Ł. Wyrzykowski +22 | Gaia Data Release 4. Microlensing events from all over the sky with photometry, astrometry, and lens masses
+2612.04025v1 2026-12-02  Gaia Collaboration +448 | Gaia Data Release 4: From the Magellanic Clouds to M31 and M33
+2612.03891v1 2026-12-02 D. L. Harrison +8 | Gaia Data Release 4: Diffuse light imaging
+2612.03738v1 2026-12-02  Gaia Collaboration +451 | Gaia Data Release 4: Star clusters: Detection, dynamics, and stellar variability
+2612.03650v1 2026-12-02  Gaia Collaboration +453 | Gaia Data Release 4 : Mass-luminosity relation
+2612.03619v1 2026-12-02  Gaia Collaboration +452 | Gaia Data Release 4: High-accuracy dynamics of the nearest stars
+2612.03531v1 2026-12-02  Gaia Collaboration +293 | Gaia Data Release 4: Classical pulsating stars, a gold mine for exploring the Milky Way in Space and Time
+2612.03434v1 2026-12-02  Gaia Collaboration +453 | Gaia Data Release 4: The bottom of the main sequence
+2612.02659v1 2026-12-01  Gaia Collaboration +448 | Gaia Data Release 4: Time delays in lensed quasars
+2606.26026v1 2026-06-24 Pavan Tanna +4 | Can giant impacts be directly detected in other star systems?
+2505.04699v2 2025-05-07 L. Delfini +3 | Star formation and accretion rates within 500 pc as traced by Gaia DR3 XP spectra
+2405.12335v2 2024-05-20 Dolev Bashi +2 | Close Binary Fractions in accreted and in-situ Halo Stars
+2404.10486v2 2024-04-16  Gaia Collaboration +414 | Discovery of a dormant 33 solar-mass black hole in pre-release Gaia astrometry
+2403.09006v3 2024-03-13 K. Howil +32 | Uncovering the Invisible: A Study of Gaia18ajz, a Candidate Black Hole Revealed by Microlensing
+2310.06551v2 2023-10-10  Gaia Collaboration +402 | Gaia Focused Product Release: Sources from Service Interface Function image analysis -- Half a million new sources in omega Centauri
+2310.06295v1 2023-10-10  Gaia Collaboration +400 | Gaia Focused Product Release: A catalogue of sources around quasars to search for strongly lensed quasars
+2310.06051v1 2023-10-09  Gaia Collaboration +406 | Gaia Focused Product Release: Radial velocity time series of long-period variables
+2310.05778v1 2023-10-09 Laura K. Rogers +24 | WD0141-675: A case study on how to follow-up astrometric planet candidates around white dwarfs
+2307.05212v2 2023-07-11 Sumedha Biswas +11 | Preparing for Gaia Searches for Optical Counterparts of Gravitational Wave Events during O4
+2307.01629v1 2023-07-04 Zsófia Nagy +28 | The Gaia alerted fading of the FUor-type star Gaia21elv
+2305.04621v1 2023-05-08 Gareth D. Smith +18 | NGTS clusters survey $-$ V: Rotation in the Orion Star-forming Complex
+2208.00211v1 2022-07-30  Gaia Collaboration +455 | Gaia Data Release 3: Summary of the content and survey properties
+2206.14132v1 2022-06-28 A. Kawash +15 | The Galactic Nova Rate: Estimates from the ASAS-SN and Gaia Surveys
+2206.12174v1 2022-06-24  Gaia Collaboration +446 | Gaia Data Release 3: Reflectance spectra of Solar System small bodies
+2206.06207v3 2022-06-13  Gaia Collaboration +455 | Gaia Data Release 3: Mapping the asymmetric disc of the Milky Way
+2206.06205v1 2022-06-13 P. Montegriffo +48 | Gaia Data Release 3: External calibration of BP/RP low-resolution spectroscopic data
+2206.06143v1 2022-06-13 F. De Angeli +53 | Gaia Data Release 3: Processing and validation of BP/RP low-resolution spectral data
+2206.06121v2 2022-06-13 Łukasz Wyrzykowski +14 | Gaia Data Release 3: Microlensing Events from All Over the Sky
+2206.06075v2 2022-06-13  Gaia Collaboration +447 | Gaia Data Release 3: Pulsations in main sequence OBAF-type stars
+2206.05870v1 2022-06-13  Gaia Collaboration +447 | Gaia Data Release 3: A Golden Sample of Astrophysical Parameters
+2206.05681v1 2022-06-12  Gaia Collaboration +446 | Gaia Data Release 3: The extragalactic content
+2206.05595v1 2022-06-11  Gaia Collaboration +449 | Gaia Data Release 3: Stellar multiplicity, a teaser for the hidden treasure
+2206.05534v1 2022-06-11  Gaia Collaboration +449 | Gaia Data Release 3: Chemical cartography of the Milky Way
+2204.12574v2 2022-04-26  Gaia Collaboration +450 | Gaia Early Data Release 3: The celestial reference frame (Gaia-CRF3)
+2203.15894v1 2022-03-29 Joshua T. Briegal +27 | Periodic stellar variability from almost a million NGTS light curves
+2201.00833v1 2022-01-03 P. Gandhi +8 | Astrometric excess noise in Gaia EDR3 and the search for X-ray binaries
+2112.01613v1 2021-12-02 K. A. Rybicki +68 | Single-lens mass measurement in the high-magnification microlensing event Gaia19bld located in the Galactic disc
+2111.08337v3 2021-11-16 Katarzyna Kruszyńska +31 | Lens parameters for Gaia18cbf -- a long gravitational microlensing event in the Galactic plane
+2107.01221v2 2021-07-02 Samuel Lai +9 | Infrared Excesses around Bright White Dwarfs from Gaia and unWISE. II
+2106.01394v1 2021-06-02 S. T. Hodgkin +110 | Gaia Photometric Science Alerts
+2105.14028v2 2021-05-28 Pascal M. Keller +6 | Eclipsing White Dwarf Binaries in Gaia and the Zwicky Transient Facility
+2103.10313v2 2021-03-18 Zsófia Nagy +28 | Dipper-like variability of the Gaia alerted young star V555 Ori
+2101.05811v2 2021-01-14  Gaia Collaboration +419 | Gaia Early Data Release 3: The Galactic anticentre
+2012.02036v1 2020-12-03  Gaia Collaboration +416 | Gaia Early Data Release 3: Acceleration of the solar system from Gaia astrometry
+2012.01916v1 2020-12-03 M. Riello +41 | Gaia Early Data Release 3: Photometric content and validation
+2012.01771v4 2020-12-03  Gaia Collaboration +419 | Gaia Early Data Release 3: Structure and properties of the Magellanic Clouds
+2012.01533v2 2020-12-02  Gaia Collaboration +425 | Gaia Early Data Release 3: Summary of the contents and survey properties
+2010.16337v1 2020-10-30 George Seabroke +10 | RVS Spectra of Gaia Photometric Science Alerts
+2009.14709v1 2020-09-30 J. Merc +22 | Gaia18aen: First symbiotic star discovered by Gaia
+2009.07277v1 2020-09-15 Poshak Gandhi +6 | Astrometric excess noise in Gaia DR2 and the search for X-ray emitting binaries
+2003.05467v1 2020-03-11 Vasily Belokurov +11 | Unresolved stellar companions with Gaia DR2 astrometry
+2002.04853v2 2020-02-12 Z. Kostrzewa-Rutkowska +17 | Electromagnetic counterparts to gravitational wave events from Gaia
+1912.07659v1 2019-12-16 L. Eyer +17 | Gaia's revolution in stellar variability
+
+# 18 hits: au:Kun_M AND abs:Gaia
+2404.10486v2 2024-04-16  Gaia Collaboration +414 | Discovery of a dormant 33 solar-mass black hole in pre-release Gaia astrometry
+2310.06551v2 2023-10-10  Gaia Collaboration +402 | Gaia Focused Product Release: Sources from Service Interface Function image analysis -- Half a million new sources in omega Centauri
+2310.06295v1 2023-10-10  Gaia Collaboration +400 | Gaia Focused Product Release: A catalogue of sources around quasars to search for strongly lensed quasars
+2310.06051v1 2023-10-09  Gaia Collaboration +406 | Gaia Focused Product Release: Radial velocity time series of long-period variables
+2208.00211v1 2022-07-30  Gaia Collaboration +455 | Gaia Data Release 3: Summary of the content and survey properties
+2207.01946v1 2022-07-05 P. Gavras +24 | Gaia Data Release 3: Cross-match of Gaia sources with variable objects from the literature
+2206.12174v1 2022-06-24  Gaia Collaboration +446 | Gaia Data Release 3: Reflectance spectra of Solar System small bodies
+2206.06416v1 2022-06-13 L. Eyer +57 | Gaia Data Release 3. Summary of the variability processing and analysis
+2206.06207v3 2022-06-13  Gaia Collaboration +455 | Gaia Data Release 3: Mapping the asymmetric disc of the Milky Way
+2206.06075v2 2022-06-13  Gaia Collaboration +447 | Gaia Data Release 3: Pulsations in main sequence OBAF-type stars
+2206.05870v1 2022-06-13  Gaia Collaboration +447 | Gaia Data Release 3: A Golden Sample of Astrophysical Parameters
+2206.05681v1 2022-06-12  Gaia Collaboration +446 | Gaia Data Release 3: The extragalactic content
+2206.05595v1 2022-06-11  Gaia Collaboration +449 | Gaia Data Release 3: Stellar multiplicity, a teaser for the hidden treasure
+2206.05534v1 2022-06-11  Gaia Collaboration +449 | Gaia Data Release 3: Chemical cartography of the Milky Way
+2204.12574v2 2022-04-26  Gaia Collaboration +450 | Gaia Early Data Release 3: The celestial reference frame (Gaia-CRF3)
+2106.01394v1 2021-06-02 S. T. Hodgkin +110 | Gaia Photometric Science Alerts
+2005.11537v2 2020-05-23 E. Szegedi-Elek +61 | Gaia 18dvy: a new FUor in the Cygnus OB3 association
+1905.03063v1 2019-05-08 G. Marton +10 | Identification of Young Stellar Object candidates in the $Gaia$ DR2 x AllWISE catalogue with machine learning methods
+
+# 36 hits: au:Marton_G AND abs:Gaia
+2612.06191v1 2026-12-03  Gaia Collaboration +470 | Gaia Data Release 4. Content and Properties
+2612.06171v1 2026-12-03  Gaia Collaboration +452 | Gaia Data Release 4 : Exploring the brown-dwarf desert and the architectures of multiple systems from stellar companions down to giant planets
+2612.06165v1 2026-12-03  Gaia Collaboration +452 | Gaia Data Release 4: Global patterns in the quasar proper motions
+2612.04628v1 2026-12-02  Gaia Collaboration +451 | Gaia Data Release 4: Dynamical and physical properties of small bodies from epoch astrometry
+2612.04578v1 2026-12-02  Gaia Collaboration +448 | Gaia Data Release 4: Asteroid families as seen by Gaia
+2612.04293v1 2026-12-02  Gaia Collaboration +451 | Gaia Data Release 4: The multiplicity of massive and intermediate-mass stars
+2612.04279v1 2026-12-02  Gaia Collaboration +451 | Gaia Data Release 4: Dormant black holes discovered in binaries
+2612.04025v1 2026-12-02  Gaia Collaboration +448 | Gaia Data Release 4: From the Magellanic Clouds to M31 and M33
+2612.03738v1 2026-12-02  Gaia Collaboration +451 | Gaia Data Release 4: Star clusters: Detection, dynamics, and stellar variability
+2612.03650v1 2026-12-02  Gaia Collaboration +453 | Gaia Data Release 4 : Mass-luminosity relation
+2612.03619v1 2026-12-02  Gaia Collaboration +452 | Gaia Data Release 4: High-accuracy dynamics of the nearest stars
+2612.03434v1 2026-12-02  Gaia Collaboration +453 | Gaia Data Release 4: The bottom of the main sequence
+2612.02659v1 2026-12-01  Gaia Collaboration +448 | Gaia Data Release 4: Time delays in lensed quasars
+2505.16320v2 2025-05-22 P. Huijse +20 | Learning novel representations of variable sources from multi-modal $\textit{Gaia}$ data via autoencoders
+2404.10486v2 2024-04-16  Gaia Collaboration +414 | Discovery of a dormant 33 solar-mass black hole in pre-release Gaia astrometry
+2310.06551v2 2023-10-10  Gaia Collaboration +402 | Gaia Focused Product Release: Sources from Service Interface Function image analysis -- Half a million new sources in omega Centauri
+2310.06295v1 2023-10-10  Gaia Collaboration +400 | Gaia Focused Product Release: A catalogue of sources around quasars to search for strongly lensed quasars
+2310.06051v1 2023-10-09  Gaia Collaboration +406 | Gaia Focused Product Release: Radial velocity time series of long-period variables
+2211.07987v2 2022-11-15 R. Szakáts +11 | Tidally locked rotation of the dwarf planet (136199) Eris discovered from long-term ground based and space photometry
+2208.00211v1 2022-07-30  Gaia Collaboration +455 | Gaia Data Release 3: Summary of the content and survey properties
+2207.01946v1 2022-07-05 P. Gavras +24 | Gaia Data Release 3: Cross-match of Gaia sources with variable objects from the literature
+2206.12174v1 2022-06-24  Gaia Collaboration +446 | Gaia Data Release 3: Reflectance spectra of Solar System small bodies
+2206.06416v1 2022-06-13 L. Eyer +57 | Gaia Data Release 3. Summary of the variability processing and analysis
+2206.06207v3 2022-06-13  Gaia Collaboration +455 | Gaia Data Release 3: Mapping the asymmetric disc of the Milky Way
+2206.06075v2 2022-06-13  Gaia Collaboration +447 | Gaia Data Release 3: Pulsations in main sequence OBAF-type stars
+2206.05870v1 2022-06-13  Gaia Collaboration +447 | Gaia Data Release 3: A Golden Sample of Astrophysical Parameters
+2206.05681v1 2022-06-12  Gaia Collaboration +446 | Gaia Data Release 3: The extragalactic content
+2206.05595v1 2022-06-11  Gaia Collaboration +449 | Gaia Data Release 3: Stellar multiplicity, a teaser for the hidden treasure
+2206.05534v1 2022-06-11  Gaia Collaboration +449 | Gaia Data Release 3: Chemical cartography of the Milky Way
+2204.12574v2 2022-04-26  Gaia Collaboration +450 | Gaia Early Data Release 3: The celestial reference frame (Gaia-CRF3)
+2201.12209v3 2022-01-28 I. Gezer +8 | Early recognition of Microlensing Events from Archival Photometry with Machine Learning Methods
+2106.01394v1 2021-06-02 S. T. Hodgkin +110 | Gaia Photometric Science Alerts
+2005.11537v2 2020-05-23 E. Szegedi-Elek +61 | Gaia 18dvy: a new FUor in the Cygnus OB3 association
+2005.08881v1 2020-05-18 J. L. Ortiz +80 | The large Trans-Neptunian Object 2002 TC$_{302}$ from combined stellar occultation, photometry and astrometry data
+1905.03063v1 2019-05-08 G. Marton +10 | Identification of Young Stellar Object candidates in the $Gaia$ DR2 x AllWISE catalogue with machine learning methods
+1804.09378v2 2018-04-25  Gaia Collaboration +452 | Gaia Data Release 2: Observational Hertzsprung-Russell diagrams
+
+# 13 hits: au:Tisserand AND abs:Gaia
+2610.37404v1 2026-10-27 Patrick Tisserand +11 | The dearth of dustless HdC stars in the Magellanic Clouds: A metallicity-driven white dwarf merger mass effect
+2610.34069v1 2026-10-25 Christian Wolf +5 | AllBRICQS: the All-sky BRIght, Complete Quasar Survey - Quasar Selection and Final Southern $G_{\rm RP}<16$ Sample
+2309.10148v2 2023-09-18 P. Tisserand +5 | HdC and EHe stars through the prism of Gaia DR3: 3D distribution and Gaia's chromatic PSF effects
+2309.10139v2 2023-09-18 P. Tisserand +5 | HdC and EHe stars through the prism of Gaia DR3: Evolution of RV amplitude and dust formation rate with effective temperature
+2209.09342v3 2022-09-19 Christopher A. Onken +5 | AllBRICQS: the All-sky BRIght, Complete Quasar Survey
+2112.07693v4 2021-12-14 P. Tisserand +9 | The dawn of a new era for dustless HdC stars with GAIA eDR3
+2106.01394v1 2021-06-02 S. T. Hodgkin +110 | Gaia Photometric Science Alerts
+2105.12215v2 2021-05-25 Christopher A. Onken +7 | Ultra-luminous high-redshift quasars from SkyMapper -- II. New quasars and the bright end of the luminosity function
+1910.05856v1 2019-10-13 Christian Wolf +8 | Ultra-luminous quasars at redshift $z>4.5$ from SkyMapper
+1805.04317v1 2018-05-11 Christian Wolf +7 | Discovery of the most ultra-luminous QSO using Gaia, SkyMapper and WISE
+1801.07834v1 2018-01-24 Christian Wolf +16 | SkyMapper Southern Survey: First Data Release (DR1)
+1604.07834v1 2016-04-26 Louise M. Howes +16 | The EMBLA Survey -- Metal-poor stars in the Galactic bulge
+1409.7952v2 2014-09-28 L. Howes +41 | The Gaia-ESO Survey: the most metal-poor stars in the Galactic bulge
+
+# 5 hits: abs:Gaia AND abs:"epoch photometry" AND (abs:dimming OR abs:fading OR abs:dips OR abs:dipper)
+2612.03385v1 2026-12-02 Avraham Binnenfeld +18 | Gaia Data Release 4: New transiting planet candidates and Gaia's view of known exoplanets
+2607.23612v1 2026-07-26 Daniel Rose | Disc Candidates in IC 2395: A WISE Survey of the Kinematically Confirmed Membership
+2606.26026v1 2026-06-24 Pavan Tanna +4 | Can giant impacts be directly detected in other star systems?
+2603.26662v1 2026-03-27 Alexander Plavin | Gaia Sees Blazars Move: Locating Optical Flares Using Astrometry
+2209.05845v1 2022-09-13 Aviad Panahi +7 | Gaia-TESS synergy: Improving the identification of transit candidates
+
+# 1 hits: abs:"Gaia DR3" AND (abs:dimming OR abs:dippers OR abs:fading) AND abs:"light curves"
+2610.40106v1 2026-10-29 Te Han +4 | Seven Years of TESS Precovery Observations of the Dwarf-planet Candidate 2026 ED$_{138}$
+
+# 32 hits: abs:"disk occultation" OR abs:"occulting disk" OR abs:"eclipsing disk"
+2608.10779v1 2026-08-11 Zhecheng Hu +4 | Bernhard-1: An Eccentric Binary Periodically Obscured by its Misaligned Circumbinary Disk
+2605.08470v1 2026-05-08 M. A. Urbanowicz +16 | Thirty Circumbinary Disk Occultation Systems (KH 15D-like stars) from the OGLE Project
+2601.16828v1 2026-01-23 Zhecheng Hu +3 | Six New Circumbinary Disk Occultation (CBO) Candidates from the Zwicky Transient Facility
+2507.19594v3 2025-07-25 B. JoHantgen +8 | A Systematic Search for Big Dippers in ASAS-SN
+2305.15308v1 2023-05-24  Auchère +81 | Beyond the disk: EUV coronagraphic observations of the Extreme Ultraviolet Imager on board Solar Orbiter
+2209.02458v2 2022-09-06 Tanuman Ghosh +1 | Spectral variability in NGC 1042 ULX1
+2207.11288v3 2022-07-22 Paul J. Groot | Satellite shadows through stellar occultations
+2206.00813v2 2022-06-02 Wei Zhu +10 | Two Candidate KH 15D-like Systems from the Zwicky Transient Facility
+2010.11199v1 2020-10-21 Dirk van Dam +23 | An Asymmetric Eclipse Seen Towards the Pre-Main Sequence Binary System V928 Tau
+1706.06105v2 2017-06-19 Samuel N. Mellon +3 | Angular Momentum Evolution of Young Stars in the Nearby Scorpius-Centaurus OB Association
+1608.00391v1 2016-08-01 Carmelo Arcidiacono +8 | Dark tip-tilt sensing
+1607.03115v2 2016-07-11 M. Ansdell +7 | Dipper disks not inclined towards edge-on orbits
+1508.04705v1 2015-08-19 L. M. Rebull +19 | YSOVAR: Mid-Infrared Variability in NGC 1333
+1508.01909v1 2015-08-08 Brian Kloppenborg +19 | Interferometry of $ε$ Aurigae: Characterization of the asymmetric eclipsing disk
+1502.03267v2 2015-02-11 J. Lillo-Box +6 | Kepler-447b: a hot-Jupiter with an extremely grazing transit
+1402.0073v3 2014-02-01 R. O. Parke Loyd +1 | Fluctuations and Flares in the Ultraviolet Line Emission of Cool Stars: Implications for Exoplanet Transit Observations
+1312.4878v1 2013-12-17 Cyrille Bazin | The solar interface from the photosphere to the chromosphere and corona : contribution of eclipses and EUV filtergrams
+1311.6955v1 2013-11-27 G. K. Skinner +3 | Science enabled by high precision inertial formation flying
+1308.2017v1 2013-08-09 Joseph E. Rodriguez +6 | Occultation of the T Tauri Star RW Aurigae A by its Tidally Disrupted Disk
+1205.0744v1 2012-05-03 Nat Gopalswamy +3 | The Relationship Between the Expansion Speed and Radial Speed of CMEs Confirmed Using Quadrature Observations of the 2011 February 15 CME
+1204.1334v1 2012-04-05 Catrina M. Hamilton +4 | Complex Variability of the H$α$ Emission Line Profile of the T Tauri Binary System KH 15D: The Influence of Orbital Phase, Occultation by the Circumbinary Disk, and Accretion Phenomenae
+1203.6511v1 2012-03-29 C. Muthumariappan +1 | 2D Monte-Carlo Radiative transfer modeling of the disk shaped secondary of Epsilon Aurigae
+1201.0173v1 2011-12-30 J. B. Hornbeck +15 | PDS 144: The First Confirmed Herbig Ae - Herbig Ae Wide Binary
+1108.1214v1 2011-08-04 Bradley E. Schaefer +36 | Eclipses During the 2010 Eruption of the Recurrent Nova U Scorpii
+1007.4212v1 2010-07-23 William Herbst +6 | The Light Curve of the Weakly-Accreting T Tauri Binary KH 15D from 2005-10: Insights into the Nature of its Protoplanetary Disk
+0910.0432v1 2009-10-02 C. Galan +59 | Multi-ring structure of the eclipsing disk in EE Cep - possible planets?
+0710.4524v1 2007-10-24 G. Michalek +2 | A new possibility to estimate the width, source location and velocity of halo CMEs
+astro-ph/0403488v1 2004-03-20 Nickolai Shaposhnikov +1 | On the nature of the flux variability during an expansion stage of a type I X-ray burst: Constraints on Neutron Star Parameters for 4U 1820-30
+astro-ph/0309734v2 2003-09-26 P. Barai +14 | Mass and Angular Momentum Transfer in the Massive Algol Binary RY Persei
+astro-ph/0307424v1 2003-07-24 D. W. Hoard +4 | Observations of the SW Sextantis star DW Ursae Majoris with the Far Ultraviolet Spectroscopic Explorer
+astro-ph/0104171v2 2001-04-10 R. Iaria +3 | Partially Absorbed Comptonization Spectrum from the Nearly Edge-on Source X 1822-371
+astro-ph/9812194v1 1998-12-10 E. I. Chiang +1 | Spectral Energy Distributions of Passive T Tauri Disks: Inclination
+
+# 2 hits: abs:Gaia AND abs:"Boyajian" OR abs:"KIC 8462852-like"
+2009.06760v2 2020-09-14 Juan Rafael Martínez-Galarza +6 | A method for finding anomalous astronomical light curves and their analogs
+1710.05000v3 2017-10-13 Michael Hippke +1 | The year-long flux variations in Boyajian's star are asymmetric or aperiodic
+
+# 1 hits: abs:"Gaia17bpp"
+2306.12409v1 2023-06-21 Anastasios Tzanidakis +3 | Discovery of Gaia17bpp, a Giant Star with the Deepest and Longest Known Dimming Event

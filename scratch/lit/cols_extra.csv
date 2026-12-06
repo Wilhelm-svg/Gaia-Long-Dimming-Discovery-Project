@@ -1,0 +1,82 @@
+table_name,column_name,description
+gaiadr4.spurious_signal,phot_g_freq_sde,Signal Detection Efficiency (SDE) of the frequency identified by Generalised Least Squares period search on G FoV timeseries
+gaiadr4.spurious_signal,phot_g_corr_exf,G-band FoV photometry Spearman correlation with corrected flux excess factor
+gaiadr4.spurious_signal,astro_scanangle_ampl5,Amplitude of the K5 component of the K35 scan angle model fit to astrometric along-scan timeseries
+gaiadr4.spurious_signal,phot_g_scanangle_ampl2,Amplitude of the K2 component of the K024 scan angle model fit to G-band FoV photometry
+gaiadr4.spurious_signal,phot_g_scanangle_f2,F2 of the K024 scan angle model fit to G-band FoV photometry
+gaiadr4.spurious_signal,astro_scanangle_red_chi2,"Reduced Chi2 of the K35 scan angle model fit to astrometric along-scan timeseries, used to rescale the covariances"
+gaiadr4.spurious_signal,astro_scanangle_ampl3,Amplitude of the K3 component of the K35 scan angle model fit to astrometric along-scan timeseries
+gaiadr4.spurious_signal,source_id,Unique source identifier
+gaiadr4.spurious_signal,astro_scanangle_sig35,Significance of the combined K3 and K5 component of the K35 scan angle model fit to astrometric along-scan timeseries
+gaiadr4.spurious_signal,astro_circ_scanangle_freq_offset,"Frequency offset of the circular orbit+K35 scan angle model periodogram, with respect to the circular-only model frequency"
+gaiadr4.spurious_signal,phot_g_freq_ampl,Normalised amplitude of the frequency identified by Generalised Least Squares period search on G FoV timeseries
+gaiadr4.spurious_signal,phot_g_freq_fap,Log10 of the False Alarm Probability (FAP) of the frequency identified by Generalised Least Squares period search on G FoV timeseries
+gaiadr4.spurious_signal,astro_circ_freq_fap,Log10 of the False Alarm Probability (FAP) of the frequency identified by the circular orbital model periodogram
+gaiadr4.spurious_signal,astro_scanangle_ampl5_over_error,Amplitude of the K5 component of the K35 scan angle model divided by its error
+gaiadr4.spurious_signal,astro_scanangle_ampl35_over_error,Combined K3 and K5 component amplitude of the K35 scan angle model divided by its error
+gaiadr4.spurious_signal,solution_id,Solution Identifier
+gaiadr4.spurious_signal,phot_g_n_obs_common_xp,"Number of observations in common between FoV-G, BP and RP bands"
+gaiadr4.spurious_signal,phot_g_scanangle_ampl24_over_error,Combined K2 and K4 component amplitude of the K024 scan angle model divided by its error
+gaiadr4.spurious_signal,phot_g_scanangle_sig4,Significance of the K4 component of the K024 scan angle model fit to G-band FoV photometry
+gaiadr4.spurious_signal,phot_g_scanangle_ampl4,Amplitude of the K4 component of the K024 scan angle model fit to G-band FoV photometry
+gaiadr4.spurious_signal,phot_g_scanangle_sig2,Significance of the K2 component of the K024 scan angle model fit to G-band FoV photometry
+gaiadr4.spurious_signal,astro_circ_freq,Frequency identified by the circular orbital model periodogram on astrometric along-scan timeseries
+gaiadr4.spurious_signal,astro_circ_scanangle_freq_fap,Log10 of the False Alarm Probability (FAP) of the frequency identified by the circular orbit +K35 scan-angle model periodogram
+gaiadr4.spurious_signal,astro_n_obs,Number of selected astrometric along-scan observations
+gaiadr4.spurious_signal,astro_scanangle_ampl35,Combined K3 and K5 component amplitude of the K35 scan angle model fit to astrometric along-scan timeseries
+gaiadr4.spurious_signal,astro_scanangle_ampl3_over_error,Amplitude of the K3 component of the K35 scan angle model divided by its error
+gaiadr4.spurious_signal,astro_scanangle_f2,F2 of the K35 scan angle model fit astrometric along-scan timeseries
+gaiadr4.spurious_signal,astro_scanangle_sig3,Significance of the K3 component of the K35 scan angle model fit to astrometric along-scan timeseries
+gaiadr4.spurious_signal,astro_scanangle_sig5,Significance of the K5 component of the K35 scan angle model fit to astrometric along-scan timeseries
+gaiadr4.spurious_signal,phot_g_corr_ipd,G-band FoV photometry Spearman correlation with IPD model
+gaiadr4.spurious_signal,phot_g_freq,Frequency identified by Generalised Least Squares period search on G FoV timeseries
+gaiadr4.spurious_signal,phot_g_n_obs,"Number of selected observations of G FoV transits, used in the photometry frequency fields"
+gaiadr4.spurious_signal,phot_g_n_obs_excl_epsl,Number of G-band FoV photometry observations excluding EPSL
+gaiadr4.spurious_signal,phot_g_scanangle_ampl24,Combined K2 and K4 component amplitude of the K024 scan angle model fit to G-band FoV photometry
+gaiadr4.spurious_signal,phot_g_scanangle_ampl2_over_error,Amplitude of the K2 component of the K024 scan angle model divided by its error
+gaiadr4.spurious_signal,phot_g_scanangle_ampl4_over_error,Amplitude of the K4 component of the K024 scan angle model divided by its error
+gaiadr4.spurious_signal,phot_g_scanangle_red_chi2,"Reduced Chi2 of the K024 scan angle model fit to G-band FoV photometry, used to rescale the covariances"
+gaiadr4.spurious_signal,phot_g_scanangle_sig24,Significance of the combined K2 and K4 component of the K024 scan angle model fit to G-band FoV photometry
+gaiadr4.vari_gvd_classifier_feature,gvd_probability,GVD probability
+gaiadr4.vari_gvd_classifier_feature,outlier_median_g_fov_pval,G mag outlier median right-tailed p-value
+gaiadr4.vari_gvd_classifier_feature,abbe_mag_g_fov_right_pval,G mag right-tailed Abbe p-value
+gaiadr4.vari_gvd_classifier_feature,iqr_mag_g_fov_pval,G mag IQR right-tailed p-value
+gaiadr4.vari_gvd_classifier_feature,reduced_chi_squared_mag_g_fov_pval,G mag reduced chi-squared right-tailed p-value
+gaiadr4.vari_gvd_classifier_feature,stetson_mag_bp_rp_pval,BP vs RP double-band Stetson right-tailed p-value
+gaiadr4.vari_gvd_classifier_feature,non_qso_prob,Non-quasar variability metric
+gaiadr4.vari_gvd_classifier_feature,source_id,Unique source identifier
+gaiadr4.vari_gvd_classifier_feature,log_std_dev_mag_g_fov,Log10 of the standard deviation of per-FoV G mag
+gaiadr4.vari_gvd_classifier_feature,skewness_flux_g_fov_left_pval,G flux left-tailed skewness p-value
+gaiadr4.vari_gvd_classifier_feature,kurtosis_mag_g_fov_right_pval,G mag right-tailed kurtosis p-value
+gaiadr4.vari_gvd_classifier_feature,outlier_median_bp_rp_pval,BP-RP colour mag outlier median right-tailed p-value
+gaiadr4.vari_gvd_classifier_feature,spearman_bp_rp_pval,Spearman rank correlation right-tailed p-value between BP and RP time series
+gaiadr4.vari_gvd_classifier_feature,spearman_g_ipd,Spearman rank correlation coefficient between G and IPD time series
+gaiadr4.vari_gvd_classifier_feature,abbe_mag_g_fov_left_pval,G mag left-tailed Abbe p-value
+gaiadr4.vari_gvd_classifier_feature,log_std_dev_mag_g_ccd,Log10 of the standard deviation of per-CCD G mag
+gaiadr4.vari_gvd_classifier_feature,median_mag_g_fov,Median of G magnitudes
+gaiadr4.vari_gvd_classifier_feature,skewness_mag_g_fov_left_pval,G mag left-tailed skewness p-value
+gaiadr4.vari_gvd_classifier_feature,std_dev_mag_bp_over_rp,Ratio of the standard deviations in BP and RP mag
+gaiadr4.vari_gvd_classifier_feature,skewness_mag_g_fov_right_pval,G mag right-tailed skewness p-value
+gaiadr4.vari_gvd_classifier_feature,outlier_median_g_rp_pval,G-RP colour mag outlier median right-tailed p-value
+gaiadr4.vari_gvd_classifier_feature,median_mag_rp,Median of RP magnitudes
+gaiadr4.vari_gvd_classifier_feature,kurtosis_mag_g_fov_left_pval,G mag left-tailed kurtosis p-value
+gaiadr4.vari_gvd_classifier_feature,solution_id,Solution Identifier
+gaiadr4.vari_gvd_classifier_feature,log_qso_var,Quasar variability metric
+gaiadr4.vari_gvd_classifier_feature,median_mag_bp_minus_rp,BP-RP colour mag using the medians of each band
+gaiadr4.vari_gvd_classifier_feature,abbe_folded_mag_g_fov,G-mag folded Abbe value
+gaiadr4.vari_gvd_classifier_feature,stetson_mag_g_fov_pval,G mag single-band Stetson right-tailed p-value
+gaiadr4.vari_gvd_classifier_feature,is_primary,Flags photometric processing primary sources
+gaiadr4.vari_gvd_classifier_feature,log_range_mag_g_fov,Log10 of the difference between the highest and the lowest G mag
+gaiadr4.vari_gvd_classifier_feature,pearson_bp_rp,Pearson correlation coefficient between BP and RP time series
+gaiadr4.vari_yso,timescale_method_g,Method used to assign the variability timescale for the G band
+gaiadr4.vari_yso,periodicity_asymmetry_class_g,Variability class based on the Q-M indices for the G band
+gaiadr4.vari_yso,colour_label,Label of variability based on the G vs G-RP analysis
+gaiadr4.vari_yso,correlation_gvs_g_rp,Spearman correlation between G and G-RP
+gaiadr4.vari_yso,timescale_g,Variability timescale for the G band
+gaiadr4.vari_yso,periodicity_index_g,Periodicity (Q) index for the G band
+gaiadr4.vari_yso,source_id,Unique source identifier
+gaiadr4.vari_yso,asymmetry_index_g,Assymmetry (M) index for the G band
+gaiadr4.vari_yso,slope_gvs_g_rp_error,Error of the slope in the G vs G-RP plane
+gaiadr4.vari_yso,slope_gvs_g_rp,Fitted slope in the G vs G-RP plane
+gaiadr4.vari_yso,solution_id,Solution Identifier
+gaiadr4.vari_yso,amplitude_g,Variability amplitude for the G band

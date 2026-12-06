@@ -1,0 +1,371 @@
+  
+ 
+ 
+ First year of the Gaia Science Alerts 
+ 
+ 
+ 
+   
+ 
+  // Restore the saved color scheme preference, or
+  // enact the browser preference if "automatic", 
+  // without expecting DOM load to have completed.
+  //
+  // Also restore any saved readingmode and ToC display preferences.
+  function initializeReadingPreferences() {
+    let saved_theme = localStorage.getItem("ar5iv_theme") || "automatic";
+    if (saved_theme === "automatic") {
+      if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        saved_theme = "dark";
+      }
+    }
+    if (saved_theme == "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      document.documentElement.setAttribute("data-theme", "light");
+    }
+
+    const tocDisplay = localStorage.getItem('arxiv_html_paper_toc_display');
+    if (tocDisplay) {
+      document.documentElement.setAttribute("data-toc-display", tocDisplay);
+    }
+    const readingMode = localStorage.getItem('arxiv_html_paper_reading_mode');
+    if (readingMode) {
+      document.documentElement.setAttribute("data-reading-mode", readingMode);
+    }
+  }
+  // Run as soon as JS starts, to minimize repainting
+  initializeReadingPreferences();
+ 
+ 
+ 
+ 
+ 
+ 
+  
+  
+  /* Reading mode hides the chrome and the empty .arxiv-html-header marker: the pinned JS reads
+     the marker's display to know which way to toggle. The marker draws no box. */
+  .arxiv-html-header { display: contents; }
+  html[data-reading-mode="enabled"] :is(.arxiv-html-site-chrome, .arxiv-html-header, .ds-site-footer) { display: none; }
+  /* The paper controls' icons are blocks, so they sit centred (the pinned JS shows the theme
+     icon by making its span a block). */
+  .arxiv-html-site-chrome .ds-site-header-tools svg { display: block; width: 18px; height: 18px; flex-shrink: 0; fill: currentColor; }
+  /* ar5iv dims every image in dark mode and puts it on a white wash, for paper figures;
+     arXiv's own render as they are (the logo on the bar, the funder logos on their white
+     chips). Important: ar5iv's dark rules are unlayered, as specific as
+     :root:not([data-theme]) img:not(.ltx_no_dark_filter). */
+  :is(.ds-site-header, .ds-site-footer) img { filter: none !important; }
+  .ds-site-header img { background-color: transparent !important; }
+
+  /* Wide (the theme's 1280px): the theme lays the body out as a grid whose full-width top rows
+     were the band's and its sticky reader bar's. The band takes the first and scrolls away; the
+     header, the paper's bar (no site navigation, the paper's controls), takes the second and
+     stays in view, the one sticky bar, with the anchor clearance that requires (DESIGN-POLICIES).
+     The controls show their names. */
+  @media (min-width: 1280px) {
+    html { scroll-padding-top: 80px; }
+    .arxiv-html-site-chrome { display: contents; }
+    .arxiv-html-site-chrome > #ds-announcement { grid-area: announce; }
+    .arxiv-html-site-chrome > .ds-site-header { grid-area: header; position: sticky; top: 0; z-index: 3; }
+    .arxiv-html-site-chrome .tool-icon { display: none; }
+  }
+  /* Narrow: the header scrolls away, and the controls show icons (names kept for screen
+     readers; Why HTML? goes). The theme's contents panel is fixed below where its old sticky
+     bar was, and hidden only once the reader has closed it, so until then it is an invisible box
+     over the header and the paper: it shows only while open, under the chrome, in its place in
+     the page. The paper's footer (build logs, reporting instructions) keeps the text's side
+     inset; the theme gives it none, so it met the screen edges. */
+  @media (max-width: 1279px) {
+    .arxiv-html-site-chrome .tool-wide { display: none; }
+    .arxiv-html-site-chrome .tool-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    html:not([data-toc-display="block"]) .ltx_page_navbar { display: none; }
+    .ltx_page_navbar { position: absolute; top: auto; }
+    .arxiv-html-footer { padding-inline: 1rem; }
+  }
+  
+ 
+ Skip to main content 
+ 
+   
+     
+       Report GitHub Issue 
+       × 
+     
+
+     
+       Title: 
+       
+
+       Content selection saved. Describe the issue below: 
+
+       Description: 
+        
+     
+
+     
+       Submit without GitHub 
+       Submit in GitHub 
+     
+   
+  
+  
+  
+  
+ 
+    
+   
+     
+   
+   
+     
+         
+     
+   
+      Why HTML? 
+     
+          Report Issue 
+          
+           Back to Abstract 
+     
+     
+          Download PDF 
+          
+           Contents 
+     
+     
+          Reading mode 
+     
+     
+                         Colour theme 
+       
+  
+  
+ 
+ 
+   Abstract   
+    1  Introduction   
+    2  Gaia Alerts detection system  
+ 
+    2.1  Detection   
+    2.2  Classification   
+    2.3  Spectral classification with BP/RP   
+  
+    3  First Year of Alerts   
+    4  Ground-based follow-up   
+    5  Conclusions  
+ 
+   Acknowledgements   
+  
+   References   
+  
+ 
+ 
+ 
+   
+    License: arXiv.org perpetual non-exclusive license
+   
+   
+arXiv:1601.02827v2 [astro-ph.IM] 14 Jan 2016 
+  
+ 
+ 
+ [OAUW]
+OAUW]Warsaw University Astronomical Observatory, Al. Ujazdowskie 4, 00-478 Warszawa, Poland 
+ 
+ First year of the Gaia Science Alerts 
+ 
+ 
+ Łukasz Wyrzykowski
+   
+  Affiliation:  [
+     
+
+  Abstract 
+    
+ Since mid 2014 Gaia mission delivers daily millions of observations of the whole sky. Among them we search for transient events, e.g., supernovae, microlensing events, cataclysmic variables, etc.
+In my talk I describe the near-real-time Gaia data processing pipeline for anomaly detection, show first scientific results from years 2014/2015 and describe the organization of the ground-based network for the photometric and spectroscopic follow-up of Gaia alerts. 
+  
+ 
+ 
+  1  Introduction 
+
+ 
+ Gaia is the premier ESA’s mission, launched in December 2013. Its primary goal is to observe more than one billion stars in the Milky Way and provide superb astrometry, photometry and astrophysical parameters for each one of them. Because the entire sky is being scanned multiple times (40 to 200 times, being 70 the average), Gaia is also a time-domain all-sky survey. Thanks to efficient on-board object detection system, Gaia is capable of autonomously detecting newly appearing objects, as contrary to its predecessor, the Hipparcos mission from 1990s. This feature of Gaia enables it to discover transient objects, which appear temporarily on the sky. The Gaia Science Alerts group, based in Cambridge (UK) and Warsaw (Poland), is given a task of rapid analysis of daily Gaia data deliveries. From an average of 50 million observations per day, the group needs to identify and characterize the anomalous or new astrophysical sources. These objects require imminent additional follow-up observations, as their scientific potential degrades very quickly and may be lost forever. This includes, for example, supernovae (SNe), cataclysmic variables (CVs), tidal disruption events (TDE), microlensing events and other rare and unusual astrophysical events. Over its 5 years mission, Gaia is expected to detect about 6000 supernovae of all types down to 19 mag, few thousands of CVs, a hundred TDEs and about a 1000 of photometric microlensing events.
+Here we present a brief summary of the operation of the first year of the Gaia Alerts and its results. 
+ 
+ 
+ 
+  2  Gaia Alerts detection system 
+
+ 
+ Gaia’s on-board instrument is a 1 Gigapixel camera, containing 106 CCDs. Due to constrains on the bandwidth and the fact that most of the sky is empty (for the satellite    ∼  \sim   20.5 limiting magnitude), Gaia does not transmit pixels, but just small cutouts (windows) around each detected source. During each scan, as the source crosses the focal plane (Gaia operates in a drift-scan mode), the position and brightness of each source is measured on 9 Astrometric Field (AF) CCDs, followed by low-dispersion blue and red spectro-photometers (called BP/RP) and, for stars brighter than 16 magnitudes, also by a high-dispersion radial velocity spectrographs (RVS). It takes about 45 seconds for a source to cross the focal plane. Because of the spinning of the satellite, the observations of the same source are likely to come from the second telescope after 106 minutes (unless the spin axis precesses away from that source). Another visit of the same part of the sky typically happens after 30 days, on average. Such sampling pattern is optimal for discovery, however additional follow-up observations are necessary in order to provide more detailed information and classification for each source. 
+ 
+ 
+  2.1  Detection 
+
+ 
+ The AlertPipe software is run in the Institute of Astronomy, Cambridge, each time there is a new delivery from the first data reduction, provided by the Initial Data Treatment (IDT) at ESAC (Spain). The data is being ingested into the database and the detection system is run. New transient detections may appear from two different sources: new source or old source alert. A new source alert is generated when a new object appears at a position with several previous non-detections. Old source alerts are raised when a variation on the source magnitude is perceived. Different criteria are applied in order to pre-select candidates for alerts. Figure 1 shows a schema of the detection process within AlertPipe. 
+ 
+  
+  Figure 1:  Gaia Science Alerts detection pipeline schema 
+ 
+ 
+ Each candidate is then analyzed internally, by using available Gaia data. If the object is new, has at least two detections and has no flags for being an artefact, it is labeled as TRANSIENT. If the object already has an observing history, but there are two consequent outlying observations, it is labeled as BUMP or DIP, depending on the direction of the anomaly (got brighter or fainter, respectively). 
+ 
+ 
+ 
+  2.2  Classification 
+
+ 
+ The contextual data can provide important information about the nature of an object. Each candidate surviving the detection step is then cross-matched with locally available archival databases. Those include SDSS, DSS2, GSC2, USNOB, Leda, Veron, OGLE and APASS among others. For example, bright stars are being identified in vicinity of a candidate alert and their position is used to rule out artefacts due to bright stars spikes. If a galaxy is present nearby to the position of the Gaia alert, then the candidate is classified as an extragalactic transient, most likely a supernova. If the archival image has no objects at a given position, an orphan transient is found, often caused by a supernova in a low luminous host or a cataclysmic variable. Cross-match is also performed against catalogues of known variable stars, e.g. from CRTS, ASAS or OGLE surveys. If an alert matches the position of a known variable star, it is further ignored and no alert is raised. 
+ 
+ 
+ 
+  2.3  Spectral classification with BP/RP 
+
+ 
+ An additional powerful feature of Gaia as a transient survey is the presence of low-resolution (R   ∼  \sim   100) BP/RP data. As shown in   Blagorodnova et al. (2014)  , Gaia’s BP/RP spectra can be used for unambiguous classification of transients into major classes, e.g. SNe, stars, AGN and CVs. Moreover, for objects brighter than    ∼  \sim   18.5 mag, the spectra can also be used for more detailed analysis of supernovae into types Ia/II and provide estimation on their redshift and epoch to peak brightness. 
+ 
+ 
+ 
+ 
+  3  First Year of Alerts 
+
+ 
+ Gaia Science Alerts have started its routine operation in July 2014 and the alerts has been reported on the web page: http://gaia.ac.uk/selected-gaia-science-alerts.
+Figure 2 shows the sky coverage obtained by Gaia in January 2016. By this date, the entire sky was observed at least once and some parts even significantly more often. This allowed for unambiguous detection of new sources using the information on the history of previous non-detections. The first confirmed supernova found by Gaia was Gaia14aaa (Fig. 3), discovered on 30 August 2014 in a region with relatively high cadence of observations. 
+ 
+ 
+ Since then, until mid-2015 Gaia has detected 274 transients. Vast majority of them were supernovae, primarily of Type Ia, however, there were also detections of cataclysmic variables and candidates for microlensing events.
+In September 2014 Gaia has detected a very rare type of cataclysmic variable of AM CVn-type (See Fig. 4 and   Campbell et al. 2015  ). 
+ 
+  
+  Figure 2:  Map of the sky coverage by Gaia in January 2016, colours indicating the number of observations collected so far. The stars mark the positions of all 274 alerts found during the first year of operation of the Gaia Science Alerts. From http://gsaweb.ast.cam.ac.uk/alerts/maps/alerts-equatorial-coverage-map.png. 
+ 
+  
+  Figure 3:  First Gaia’s supernova, Gaia14aaa. Upper left figure shows the light curve, where historic observations of the galaxy are at a level of 19 mag and the red vertical line shows the alert trigger at 17.3 mag. The BP/RP spectrum (upper right) indicated a good match to type Ia supernova (model shown by the black line). The confirmation image with the Liverpool Telescope was obtained a couple of days after the detection by Gaia (bottom panel). 
+ 
+  
+  Figure 4:  Gaia14aae, AM CVn-type transient, found by Gaia and ASAS-SN projects. 
+ 
+ 
+ 
+  4  Ground-based follow-up 
+
+ 
+ Apart from spectroscopic follow-up carried out on multiple telescopes around the world, the long-term multi-band photometric follow-up has been carried out by the network supported by the OPTICON FP7 EC’s grant. The network consists of about 15 active telescopes ranging in size from 0.5m to 2m  1    1 
+             1 
+            
+            
+          List of active partners: https://www.ast.cam.ac.uk/ioa/wikis/gsawgwiki/index.php/Verification_phase   . The photometric data is reduced and calibrated in an automated fashion using Cambridge Photometric Calibration Server  2    2 
+             2 
+            
+            
+          http://gsaweb.ast.cam.ac.uk/followup/    designed by Sergey Koposov and Lukasz Wyrzykowski. The server yields a roughly calibrated homogenous data from multiple telescopes and multiple observational configurations. An example of a follow-up light curve is shown in Fig. 5. 
+ 
+  
+  Figure 5:  Example of multii-site, multi-band photometric follow-up of Gaia15adb, SN Type Ia, carried out by the OPTICON-supported network of ground-based telescopes.  
+ 
+ 
+ 
+  5  Conclusions 
+
+ 
+ With the Gaia Science Alerts, Gaia has already started delivering interesting scientific results. The number of transients detected in the following years is expected to grow significantly, thanks to longer baseline of observations and continuous improvements being made to the detection pipeline and better data understanding. We would like to encourage everyone interested in Gaia transients to join the Gaia Science Alerts community in order to fully exploit the potential of this mission. More details, as well as archives of presentations from Gaia Science Alerts Workshops, held since 2010, are available on the website:
+http://www.ast.cam.ac.uk/ioa/wikis/gsawgwiki. 
+ 
+ 
+ Acknowledgements. This talk relies on work of numerous people. First I acknowledge the entire Data Processing and Analysis Consortium of Gaia (DPAC), and in particular Cambridge Gaia Science Alerts Group including: Simon Hodgkin, Guy Rixon, Diana Harrison, Arancha Delgado, Heather Campbell, Sergey Koposov, Nadia Blagorodnova, Morgan Fraser, Goska van Leeuven and many others. From Warsaw I would like to thank Zuzanna Kostrzewa-Rutkowska, Krzysztof Rybicki, Marzena Sniegowska, Krzysztof Ulaczyk, Michal Pawlak, Krystian Ilkiewicz, Aleksandra Hamanowicz, Jakub Klencki, Piotr Wielgorski and many others. We thank the entire Gaia Alerts follow-up network.
+This work has been supported by Polish NCN ’Harmonia’ grant No. 2012/06/M/ST9/00172 as well as OPTICON FP7 EC grant no. 312430 and Polish MNiSW W32/7.PR/2014.
+
+
+ 
+ 
+ 
+ References 
+
+ 
+      
+  Blagorodnova et al. (2014) 
+ 
+Blagorodnova, N., et al.,  GS-TEC: the Gaia spectrophotometry transient
+events classifier ,  MNRAS   442 , 327 (2014),
+ 1404.7150 
+
+  
+      
+  Campbell et al. (2015) 
+ 
+Campbell, H. C., et al.,  Total eclipse of the heart: the AM CVn
+Gaia14aae/ASSASN-14cn ,  MNRAS   452 , 1060 (2015),
+ 1507.04663 
+
+  
+    
+ 
+ 
+ 
+ 
+ 
+ 
+   
+    Experimental support, please
+     view the build logs 
+    for errors. Generated by
+     
+       
+        L
+         A 
+        T
+         E 
+       
+       xml 
+       
+     .
+   
+   
+     Instructions for reporting errors 
+     We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+      support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+      methods listed below: 
+     
+       Click the "Report Issue"  ( 
+             
+           )  button, located in the page header. 
+     
+      Tip:  You can select the relevant text first, to include it in your report. 
+     Our team has already identified  the following issues . We appreciate your time reviewing and reporting rendering errors we
+      may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+      should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+      all. 
+     Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a  list of packages that need conversion , and welcome  developer contributions . 
+   
+  
+   
+     
+       
+        We gratefully acknowledge support from our   major funders  ,
+          member institutions   ,    ,
+        and all contributors.
+       
+       
+         About   &middot; 
+         Help   &middot; 
+         Contact   &middot; 
+         Subscribe   &middot; 
+         Copyright   &middot; 
+         Privacy   &middot; 
+         Accessibility   &middot; 
+         Operational Status  (opens in new tab)  
+       
+     
+   
+  
+   
+      
+       
+     
+   
+  
+ 

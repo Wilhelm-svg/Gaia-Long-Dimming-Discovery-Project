@@ -1,0 +1,848 @@
+  
+ 
+ 
+ HdC and EHe stars through the prism of Gaia DR3: 
+ 
+ 
+ 
+   
+ 
+ 
+  // Restore the saved color scheme preference, or
+  // enact the browser preference if "automatic", 
+  // without expecting DOM load to have completed.
+  //
+  // Also restore any saved readingmode and ToC display preferences.
+  function initializeReadingPreferences() {
+    let saved_theme = localStorage.getItem("ar5iv_theme") || "automatic";
+    if (saved_theme === "automatic") {
+      if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        saved_theme = "dark";
+      }
+    }
+    if (saved_theme == "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      document.documentElement.setAttribute("data-theme", "light");
+    }
+
+    const tocDisplay = localStorage.getItem('arxiv_html_paper_toc_display');
+    if (tocDisplay) {
+      document.documentElement.setAttribute("data-toc-display", tocDisplay);
+    }
+    const readingMode = localStorage.getItem('arxiv_html_paper_reading_mode');
+    if (readingMode) {
+      document.documentElement.setAttribute("data-reading-mode", readingMode);
+    }
+  }
+  // Run as soon as JS starts, to minimize repainting
+  initializeReadingPreferences();
+ 
+ 
+ 
+ 
+ 
+ 
+  
+  
+  /* Reading mode hides the chrome and the empty .arxiv-html-header marker: the pinned JS reads
+     the marker's display to know which way to toggle. The marker draws no box. */
+  .arxiv-html-header { display: contents; }
+  html[data-reading-mode="enabled"] :is(.arxiv-html-site-chrome, .arxiv-html-header, .ds-site-footer) { display: none; }
+  /* The paper controls' icons are blocks, so they sit centred (the pinned JS shows the theme
+     icon by making its span a block). */
+  .arxiv-html-site-chrome .ds-site-header-tools svg { display: block; width: 18px; height: 18px; flex-shrink: 0; fill: currentColor; }
+  /* ar5iv dims every image in dark mode and puts it on a white wash, for paper figures;
+     arXiv's own render as they are (the logo on the bar, the funder logos on their white
+     chips). Important: ar5iv's dark rules are unlayered, as specific as
+     :root:not([data-theme]) img:not(.ltx_no_dark_filter). */
+  :is(.ds-site-header, .ds-site-footer) img { filter: none !important; }
+  .ds-site-header img { background-color: transparent !important; }
+
+  /* Wide (the theme's 1280px): the theme lays the body out as a grid whose full-width top rows
+     were the band's and its sticky reader bar's. The band takes the first and scrolls away; the
+     header, the paper's bar (no site navigation, the paper's controls), takes the second and
+     stays in view, the one sticky bar, with the anchor clearance that requires (DESIGN-POLICIES).
+     The controls show their names. */
+  @media (min-width: 1280px) {
+    html { scroll-padding-top: 80px; }
+    .arxiv-html-site-chrome { display: contents; }
+    .arxiv-html-site-chrome > #ds-announcement { grid-area: announce; }
+    .arxiv-html-site-chrome > .ds-site-header { grid-area: header; position: sticky; top: 0; z-index: 3; }
+    .arxiv-html-site-chrome .tool-icon { display: none; }
+  }
+  /* Narrow: the header scrolls away, and the controls show icons (names kept for screen
+     readers; Why HTML? goes). The theme's contents panel is fixed below where its old sticky
+     bar was, and hidden only once the reader has closed it, so until then it is an invisible box
+     over the header and the paper: it shows only while open, under the chrome, in its place in
+     the page. The paper's footer (build logs, reporting instructions) keeps the text's side
+     inset; the theme gives it none, so it met the screen edges. */
+  @media (max-width: 1279px) {
+    .arxiv-html-site-chrome .tool-wide { display: none; }
+    .arxiv-html-site-chrome .tool-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    html:not([data-toc-display="block"]) .ltx_page_navbar { display: none; }
+    .ltx_page_navbar { position: absolute; top: auto; }
+    .arxiv-html-footer { padding-inline: 1rem; }
+  }
+  
+ 
+ Skip to main content 
+ 
+   
+     
+       Report GitHub Issue 
+       × 
+     
+
+     
+       Title: 
+       
+
+       Content selection saved. Describe the issue below: 
+
+       Description: 
+        
+     
+
+     
+       Submit without GitHub 
+       Submit in GitHub 
+     
+   
+  
+  
+  
+  
+ 
+    
+   
+     
+   
+   
+     
+         
+     
+   
+      Why HTML? 
+     
+          Report Issue 
+          
+           Back to Abstract 
+     
+     
+          Download PDF 
+          
+           Contents 
+     
+     
+          Reading mode 
+     
+     
+                         Colour theme 
+       
+  
+  
+ 
+ 
+   Abstract   
+    1  Introduction   
+    2  Radial velocities  
+ 
+    2.1  Observed targets   
+    2.2  Intrinsic radio velocity variabilities observed in Gaia DR3   
+  
+    3  Evolution of radio velocity amplitude and dust production rate with effective temperature  
+ 
+    3.1  Radio velocity amplitude and effective temperature   
+    3.2  Dust formation rate evolution with effective temperature of R Coronae Borealis stars   
+  
+    4  Conclusion  
+ 
+   Acknowledgements   
+  
+   References   
+  
+ 
+ 
+ 
+   
+    License: CC BY-NC-ND 4.0
+   
+   
+arXiv:2309.10139v2 [astro-ph.SR] 16 Jan 2024 
+  
+ 
+ HdC and EHe stars through the prism of Gaia DR3:  
+    Preprint:  Patrick Tisserand;    
+ Evolution of RV amplitude and dust formation rate with effective temperature
+ 
+ 
+ 
+ P. Tisserand
+   
+  Affiliation:  Sorbonne Universités, UPMC Univ Paris 6 et CNRS, UMR 7095, Institut d’Astrophysique de Paris, IAP, F-75014 Paris, France
+    
+     
+ C. L. Crawford
+   
+  Affiliation:  Sydney Institute for Astronomy (SIfA), School of Physics, University of Sydney, NSW 2006, Australia
+    
+     
+ J. Soon
+   
+  Affiliation:  Research School of Astronomy and Astrophysics, Australian National University, Cotter Rd, Weston Creek ACT 2611, Australia
+    
+     
+ G. C. Clayton
+   
+  Affiliation:  Department of Physics &amp; Astronomy, Louisiana State University, Baton Rouge, LA 70803, USA
+    
+     
+ A. J. Ruiter
+   
+  Affiliation:  School of Science, University of New South Wales, Canberra, ACT 2600, Australia
+    
+     
+ I. R. Seitenzahl
+   
+  Email:   tisserand@iap.fr 
+ 
+  Affiliation:  School of Science, University of New South Wales, Canberra, ACT 2600, Australia
+     
+
+  Abstract 
+    
+  Context.  The Gaia DR3 release includes heliocentric radial velocity measurements and velocity variability indices for tens of millions of stars observed over 34 months. 
+    
+  Aims.  In this study, we utilise these indices to investigate the intrinsic radial velocity variations of Hydrogen-deficient Carbon (HdC) stars and Extreme Helium (EHe) stars across their large ranges of temperature and brightness. 
+    
+  Methods.  Taking advantage of the newly defined HdC temperature classes, we examine the evolution of the total velocity amplitude with effective temperature. Additionally, we analyse the variation in the dust production rate of R Coronae Borealis (RCB) stars with temperature using two different proxies for the photometric state of RCB stars: one from Gaia and another from the 2MASS survey. 
+    
+  Results.  Our observations revealed a trend in the evolution of the maximum radial velocity amplitude across each HdC temperature class. Similarly, we also observed a correlation between stellar temperature and the dust production rate. 
+    
+  Conclusions.  Interestingly, we possibly observed for the first time some variations of the intrinsic radial velocity amplitude and the dust production rate with HdC temperature class. If confirmed, these variations would indicate that the helium shell-burning giant stage starts with strong atmospheric motions that decrease in strength, up to    ∼  \sim   6000 K, before picking up again as the HdC star atmosphere shrinks further in size and reaches warmer temperatures. Moreover, the dust formation rate appears to be much higher in colder RCB stars compared to warmer ones. 
+  
+ 
+ 
+ Key Words.  Stars: carbon - chemically peculiar - supergiants - oscillations - evolution - techniques: radial velocities 
+ 
+ 
+  1  Introduction  
+
+ 
+ Hydrogen-deficient Carbon (HdC) stars are rare supergiant stars with an effective temperature (T  eff  ) ranging between 3500 and 8500 K  ( Crawford et al. 2023 ) . Accumulating evidence suggests a cataclysmic origin for these stars, which was originally theorised by   Webbink (1984) ;  Han (1998)  . Indeed, they are strongly suspected to result from the merger of one CO- and one He-rich white dwarf  ( Clayton 2012 ;  Jeffery et al. 2011 )  with a combined total mass between 0.6 and 1.1 solar masses  ( Tisserand et al. 2022 , see Fig.13) , as predicted by population synthesis simulations of close binary systems  ( Karakas et al. 2015 )  after various mass transfer phases. 
+ 
+ 
+ The HdC stars are categorised into two groups based on their dust production: the R Coronae Borealis (RCB) stars, known for their rapid and unpredictable photometric declines (up to 9 mag in V) caused by the emergence of newly formed dust clouds on the line of sight, and the dustless HdC (dLHdC) stars. However, distinguishing between RCB and dLHdC stars is not always straightforward. Some dLHdC stars, including F75, F152, C526, and A166, have been observed to produce a minor amount of dust, indicated by a weak IR excess signal  ( Tisserand et al. 2022 ) . Hence, it is conceivable that certain dLHdC stars could be RCB stars that have temporarily halted dust production. 
+ 
+ 
+ Typically, RCB stars exhibit an absolute magnitude within the range of -5       &lt;   M  V   &lt;     &lt;M_{V}&lt;    -3 mag, whereas dLHdC stars have been observed to be less luminous, on average, by approximately 2 mag  ( Tisserand et al. 2022 ) . This suggests dLHdC stars may have originated from white dwarf mergers of lower total mass. Spectroscopically, both groups share very similar characteristics, even if   Tisserand et al. (2022)   observed notable differences in nitrogen and hydrogen abundances in their low-resolution spectra. Indeed, in dLHdC stars’ atmosphere, these abundances appear to be respectively lower and higher than in RCB stars’ atmosphere, necessitating further confirmation through high-resolution spectroscopic follow-up observations. Additionally, dLHdC stars may possess an even lower O  16  /O  18   isotopic ratio  ( Karambelkar et al. 2022 )  compared to RCB stars  ( Clayton et al. 2007 ;  García-Hernández
+et al. 2010 ) , which is already near unity, approximately 500 times lower than the oxygen isotopic ratio measured in the sun. 
+ 
+ 
+ Extreme Helium (EHe) stars represent another category of supergiant stars characterised by atmospheres that are nearly devoid of hydrogen. They are hotter (T        e  ​  f  ​  f    &gt;   {}_{eff}&gt;   8500 K) than HdC stars, suggesting they are in an evolutionary phase following the helium shell-burning giant stage (i.e., HdC stars) before transitioning into heavy white dwarfs  ( Saio &amp; Jeffery 2002 ;  Zhang et al. 2014 ;  Schwab 2019 ) . On the cooler side (T        e  ​  f  ​  f    &lt;   {}_{eff}&lt;   3500 K), there is a growing suspicion that DYPer type stars, with DY Persei as the prototype, are associated with HdC stars  ( Začs et al. 2007 ;  Bhowmick et al. 2018 ;  García-Hernández
+et al. 2023 ) . However, detailed spectroscopic studies of DY Persei in the visible and infrared have revealed that it is less hydrogen deficient than HdC stars  ( Yakovina et al. 2009 ;  García-Hernández
+et al. 2013 ) . The DYPer type stars also produce dust but experience slower and shallower photometric declines compared to RCB stars. 
+ 
+ 
+ At maximum brightness, RCB stars demonstrate notable photometric variations caused by pulsations, with an amplitude spanning from 0.2 to 0.4 mag and periods ranging between 30 and 100 days  ( Lawson et al. 1994 ;  Lawson &amp; Cottrell 1997 ;  Alcock et al. 2001 ) . Conversely, dLHdC stars exhibit smaller photometric variations, typically around 0.1 mag, when they are detectable  ( Tisserand et al. 2022 ) . EHe stars, on the other hand, display irregular variations on shorter timescales, varying from 0.1 to approximately 25 days, with amplitudes generally less than 0.1 mag  ( Jeffery et al. 2020 ) . Lastly, DYPer type stars show irregular photometric variations, with a total amplitude ranging between 0.1 and 0.4 mag and a typical timescale of 20 to 100 days  ( Tisserand et al. 2009 ) . 
+ 
+ 
+ The first reported long-term extensive monitoring of an RCB star both photometrically and spectroscopically was published by   Alexander et al. (1972)  . They analysed the variations of RY Sgr between 1967 and 1970 during a deep decline and a rising phase. The radial velocity (RV) measurements accumulated during the rising phase showed some large variations, with a total amplitude of about 25 km s  -1  , confirming that the observed large periodic photometric oscillations of 0.5 mag amplitude and of    ∼  \sim   39 days are due to radial pulsation. This result was later confirmed by   Lawson et al. (1993) ;  Lawson &amp; Cottrell (1997)  , who studied the photometric and RV variations of 18 HdC stars and six cool EHe stars. They showed that large pulsations such as those in RY Sgr are rare and that there exists a wide range of behaviour. Some stars, such as RT Nor, even present a similar photometric amplitude to RY Sgr, but with a much lower RV amplitude. In summary, of the 14 RCB stars studied, ten presented an RV amplitude between 10 and 20 km s  -1  , while contrarily, no significant variability was found in dLHdC stars (   &lt;  &lt;   5 km s  -1  ).   Lawson &amp; Cottrell (1997)   concluded that the absence of dust formation in dLHdC stars may be due to their lower pulsation amplitude. The cool EHe stars have shown an RV amplitude similar to RCB stars (up to 20 km s  -1  ), despite having much lower photometric variations in V.   Jeffery et al. (1987)   confirmed the scale of the RV amplitude with two other EHe stars and linked these variations to the pulsations observed in these stars. 
+ 
+ 
+ The long-term RV variations of R CrB were studied by   Feast et al. (2019)   using four datasets covering the period between 1950 and 2007. The authors found that although R CrB does often exhibit light and velocity variations with a characteristic timescale of about 40 days, no coherent periodicity was detected in any of the datasets studied. The amplitudes and shapes of the velocity curves can vary significantly from cycle to cycle, which suggests that a coherent pulsation model is not applicable to R CrB. 
+ 
+ 
+ Regarding dust formation in RCB stars, it is currently believed that dust is created in association with large turbulent flows resulting from convective cells or the entire atmosphere in the case of RY Sgr  ( Feast et al. 2019 ) . Shock waves create the very localised conditions near the stellar surface (1.5-3 R ⋆ ) for a sufficient amount of time to allow for the formation of dust particles, which are then expelled by radiation pressure to form dust clouds  ( Woitke et al. 1996a ;  Clayton 1996 ) . Evidence of the existence of such shock waves has been exposed once by   Clayton et al. (1994)   following their spectroscopic monitoring of RY Sgr throughout a pulsation cycle. If these clouds form along our line of sight, they can obscure the photosphere. Ultimately, all dust clouds merge with the surrounding circumstellar dust shell at velocities between 200 and 400 km s  -1    ( Clayton et al. 2011 ;  García-Hernández
+et al. 2011 ;  Montiel et al. 2018 ) . It is worth noting that the exact details of the dust formation process in HdC stars are still not fully understood, and ongoing research in this area aims to gain a deeper understanding of the mechanisms involved. 
+ 
+ 
+ With DR3, the Gaia survey has released RV measurements and some RV variability indices for over 33 million sources down to GRVSmag  1    1 
+             1 
+            
+            
+          A narrow-band Vega-system magnitude defined from the transmittance of the Radial Velocity Spectrometer (RVS)  ( Sartoretti et al. 2023 )        ∼  \sim   14 magnitude  ( Seabroke et al. 2021 ;  Katz et al. 2023 ) , covering a temperature range between 3100 and 14500 K for stars brighter than the 12th magnitude and between 3100 and 6750 K for fainter stars  ( Katz et al. 2023 ) . Multiple epochs were observed, and a combined RV was calculated as the median of the time series for the brighter stars and as an average of cross-correlation functions for the faintest stars (see their Eq.2). The resulting RV precision achieved for these two samples of stars is approximately 1.3 and 6.4 km s  -1  . The RV time series have not been published yet. 
+ 
+ 
+ This article is published in association with another study that focuses on the distances, kinematics, and Galactic distribution of HdC, EHe, and DYPer type stars  ( Tisserand et al. 2023 ) . Here, the main objective is to analyse the intrinsic velocity variability of these stars (discussion in Sect.   2  ). In Section   3  , we present our observations on the evolution of the total RV amplitude and the dust production rate with the temperature class of HdC stars. Finally, we summarise and discuss our results in Section   4  . 
+ 
+ 
+ 
+  2  Radial velocities  
+
+ 
+ We analysed the published Gaia RVS parameters (see Table B.1 in   Katz et al. (2023)  ) in order to investigate possible biases arising from the wide range of effective temperatures as well as from their characteristic changes in brightness and colour. Velocity variability indices were used to examine the intrinsic RV variations in the atmospheres of HdC, EHe, and DYPer type stars. 
+ 
+ 
+  2.1  Observed targets 
+
+ 
+ We studied the results published in the Gaia DR3 release for the following targets of interest: 
+ 
+ 
+ 
+  -  
+ 
+ 
+ 129 and 34 known Galactic RCB and dLHdC stars listed in   Crawford et al. (2023, Tab.3)  . We added the only three known hot RCB stars, DY Cen, MV Sgr, and V348 Sgr, to the known Galactic RCB stars list. 
+  
+  -  
+ 
+ 
+ 16 Galactic EHe stars listed in   Jeffery et al. (2011, Tab.1)   and the two EHe stars, A208 and A798, revealed in   Tisserand et al. (2020)  . 
+  
+  -  
+ 
+ 
+ Four Galactic DYPer type stars, DY Persei itself, ASAS-DYPER-1 and -2  ( Tisserand et al. 2013 ) , and EROS2-CG-RCB-2  ( Tisserand et al. 2008 ) , which we named 2MASS J17524872-2845190 (abbreviated 2MASS J175248 hereafter) to avoid any confusion with the RCB group of stars. 
+  
+  -  
+ 
+ 
+ 28 known Magellanic RCB stars (see the complete list in   Crawford et al. (2023)  ). To that list, we added two known hot RCB stars, MACHO 11.8632.2507  ( Alcock et al. 1996 )  and WISE J053745.70-635330.8  ( Tisserand et al. 2020 ) . 
+  
+  -  
+ 
+ 
+ 23 Magellanic DYPer type stars  ( Tisserand et al. 2004 ;  Tisserand et al. 2009 ) . 
+  
+ 
+ 
+ 
+ 
+  2.2  Intrinsic radio velocity variabilities observed in Gaia DR3  
+
+ 
+ The Gaia DR3 release includes RV variability indices for stars brighter than the 12th magnitude in GRVS. One such parameter, the P-value (rv_chisq_pvalue), provides an indication of the stability of the radial velocity time series  ( Katz et al. 2023 ) . It ranges from zero to one, where lower values correspond to a higher probability of intrinsic RV variability. Stars with P-values close to one have velocity scatter consistent with measurement errors. Of the 69 bright Galactic targets published with RV measurements, 61 have an rv_chisq_pvalue below 0.5, indicating that they most likely have an RV time series with intrinsic variabilities (54 of which even have a value lower than 0.1). Among the other eight targets that are thus considered as possibly stable, four stand out due to their high P-value (   &gt;  &gt;   0.85), their number of visibility periods (i.e., the number of groups of observations separated by at least four days), and their number of transits, which are respectively greater than nine and ten. These targets are the dLHdC stars A226 and A249, the RCB star WISE J194218.38-203247.5, and the EHe star V4732 Sgr. No RV variability at the resolution of Gaia DR3 was detected over a total time span between    ∼  \sim   800 to 1000 days. The resulting errors on the median heliocentric RV values for these four stars range from 0.3 to 1.3 km s  -1  . We note that WISE J194218.38-203247.5 was actually going through a phase of high activity in dust production, as deduced from the numerous declines observed in its ASAS-SN  ( Shappee et al. 2014 )  and Catalina  ( Lee 2015 )  light curves. A decline around JD   ∼  \sim   2457000 is also detectable in its Gaia light curve. 
+ 
+ 
+ Another interesting parameter is the peak-to-peak RV amplitude, denoted as rv_amplitude_robust and referred to as RVamp hereafter. It is measured over the entire RV time series after removing spurious observations. This parameter allowed us to easily compare the extent of variability for each star and to study its correlation with other physical parameters. At first glance, we noticed that all stars, except for one, had an RVamp value lower than 30 km s  -1  . 
+ 
+ 
+ The exception was the dLHdC star F152, which was reported as having an extraordinarily high RVamp value of 471 km s  -1  . It was calculated from 57 Gaia transits over 24 visibility periods, which make F152 the most visited star among all our targets. F152 is located in the Galactic halo, towards the edge of the Large Magellanic Cloud, and it has an effective temperature ranging between 6800-7800 K  ( Crawford et al. 2023 ) . A special strategy was applied in the Gaia RVS processing to measure the radial velocity for such warm stars  ( Blomme et al. 2022 )  due to the presence of Paschen lines, which, in our case, do not exist  ( Tisserand et al. 2022 , see Fig.6) . However, from our mid-resolution 2.3m/WiFeS spectrum, we detected that some emissions were filling in the Ca II triplet absorption lines. Such weak emission was also seen with H  α  . We strongly suspect that the large RVamp value is incorrect and most likely due to some inaccurate measurements, most certainly resulting from the split of the three Ca II lines indirectly produced by the emission. Moreover, the error on the median RV value reported is about 14 km s  -1  , which is not coherent with the scale implied by the RVamp. 
+ 
+ 
+ The number of visibility periods for the remaining 68 bright stars mostly ranges from two to 17, with a peak at eight. Among the HdC stars, RY Sgr still has the largest recorded RV amplitude, 24 km s  -1  , followed by ASAS-RCB-6 at 20 km s  -1  . Similarly to RY Sgr, ASAS-RCB-6 shows large photometric pulsations in the visible, with a total amplitude that can reach up to    ∼  \sim   0.6 mag at maximum brightness. The largest RVamp value (except for that of F152) belongs to an EHe star, V354 Nor, with 29 km s  -1  . We note, though, that this star was also reported with a median RV error (    ∼  \sim   33 km s  -1  ) that is higher than its RVamp value. This is likely explained by differences in the measurements used in the time series to calculate both parameters. Some obvious outliers have been removed to compute RVamp. However, the resulting RVamp value still needs to be used carefully because V354 Nor has previously been observed twice, and both results indicated a lower velocity amplitude. From the first observation,   Jeffery et al. (1987)   reported eight measurements over a span of 350 days, but no significant RV variability was found, despite their capability to detect velocity variations down to 20 km s  -1  . From the second observation,   Lawson et al. (1993)   measured a velocity amplitude of the order of 10 km s  -1   with nine observations made over 55 days. Gaia DR3 has observed V354 Nor on 14 transits over eight visibility periods covering 770 days. Three other HdC stars, namely B564, NSV 11154, and ASAS-RCB-16, were found with an RVamp value lower than the error on RV. Therefore, their respective results should be treated with extra caution. 
+ 
+ 
+ We have checked the consistency of the RVamp values in Gaia DR3 against those found in the literature, particularly those listed by   Lawson &amp; Cottrell (1997)  . There is a clear agreement with the high amplitude recorded for RY Sgr, as well as for most of the other RCB stars whose RVamp values are typically in the range of 10-15 km s  -1  . Additionally, the low RV amplitude of RT Nor reported by   Lawson &amp; Cottrell (1997)   still holds. Gaia DR3 reported a low value of    ∼  \sim   8.6 km s  -1   after six visibility periods. However, we have also observed some discrepancies that can be explained by the number of visibility periods used in both studies. For example,   Lawson et al. (1994) ;  Lawson &amp; Cottrell (1997)   found a small RV amplitude of around 5 km s  -1   for UX Ant based on seven measurements taken over two months, whereas Gaia DR3 found a total amplitude of approximately 15 km s  -1   by doubling the number of measurements over a much longer period of time. We also observed the inverse with GU Sgr and V CrA, which respectively had only five and four visibility periods in Gaia DR3. With a low number of observations, RVamp will (almost) always be an under-estimate of the real value. 
+ 
+ 
+ 
+ 
+  3  Evolution of radio velocity amplitude and dust production rate with effective temperature  
+
+ 
+ A new classification system for HdC stars was defined by   Crawford et al. (2023)   based on the spectroscopic characteristic of the stars. The system sorts the stars into eight temperature classes ranging from zero to seven, with the higher values corresponding to colder HdC stars. We used this class index as a proxy for each HdC effective temperature. For simplicity in our study, we assigned an index value of -1 for all EHe stars, as they are of warmer temperature. 
+ 
+ 
+  3.1  Radio velocity amplitude and effective temperature 
+
+  
+  Figure 1:  Radial velocity peak-to-peak amplitude versus the temperature class of HdC stars determined at maximum brightness. EHe stars have been given a class of -1. In the left panel, the colour code indicates the type of supergiant star. The crosses are measurements obtained from the literature (see text), while the large dots are from Gaia DR3. The names of interesting targets with low or high RV amplitude have been added. The names WISE J1942-2032 and WISE J1757-0753 are abbreviations for the RCB stars WISE J194218.38-203247.5 and WISE J175749.76-075314.9. The typical Gaia DR3 error on RV amplitude for bright stars is shown near the colour legend. Stars presenting an RVamp value lower than their respective error on RV are indicated with a question mark (see discussion in Sect.   2.2  ). The right panel shows the same graph but colour-coded for the number of visibility periods for the stars observed by Gaia DR3. The stars with a low number are in dark red, while the ones with more than ten visibility periods are in blue. 
+ 
+ 
+ In Figure   1   (left), we plot RVamp versus the HdC temperature class. In the figure, we use interrogation symbols to indicate the four stars mentioned in Sect.   2.2   whose RVamp value is lower than the error on RV. In the case of the few stars for which no amplitude values were reported in Gaia, we used the ones found in the literature. For GU Sgr and V CrA, we used the amplitude values reported by   Lawson &amp; Cottrell (1997)  . We did not have a temperature class for V CrA, but as its effective temperature was estimated to be    ∼  \sim   6250 K by   Asplund et al. (2000)  , we temporarily assigned it an HdC2 class for the purposes of this analysis. We also include the results reported by   Lawson &amp; Cottrell (1997)   for the four bright dLHdC HD stars HD 137613, HD 148839, HD 173409, and HD 182040 (HdC temperature index of 4, 2, 2, and 2 resp.) with RVamp   ∼  \sim   5-6 km s  -1   (which is an upper limit), as well as the results for the RCB star HD 175893 (HdC4) with RVamp   ∼  \sim   8 km s  -1  . Finally, R CrB, an HdC1 star, was reported to have a peak-to-peak RV amplitude of    ∼  \sim   10 km s  -1   by   Feast et al. (2019)  , and   Jeffery et al. (1987)   observed amplitudes of    ∼  \sim   15 and    ∼  \sim   20 km s  -1   for the EHe stars V2244 Oph and V2076 Oph. Conversely, we note that 14 RCB stars have reported RVamp values in Gaia DR3, but their temperature classifications are not available in   Crawford et al. (2023)  . We did not include any of these stars in Fig.   1  , but for the four stars observed for more than eight visibility periods, we found a temperature estimate. These four stars are UW Cen, ASAS-RCB-12, OGLE-GC-RCB-1, and WISE J173737.07-072828.1, and they have the following respective RVamp values: 16.82, 7.83, 6.61, and 7.49 km s  -1  . The star UW Cen is a warm RCB star with an estimated effective temperature of 7500 K by   Asplund et al. (2000)  , suggesting it is likely an HdC0 or 1 star. ASAS-RCB-12 is considered a mild RCB star  ( Tisserand et al. 2013 ;  Crawford et al. 2023 ) , corresponding to an HdC temperature index between 2 and 4. OGLE-GC-RCB-1 exhibits a spectrum indicative of a cold RCB star  ( Tisserand et al. 2011 ) , thus endorsing indexes equal to or higher than five. There is no available temperature information from the literature for WISE J173737.07-072828.1; however, our spectrum suggests that it is also a cold RCB star. We note that none of the other ten RCB stars exhibit notably high velocity amplitude values. 
+ 
+ 
+ An interesting trend emerges from this graph. While there exists a large scatter in each HdC temperature class, one can observe that both the median amplitude value and the maximum amplitude recorded in each of these classes evolve with the temperature. First, we observed a decrease of the maximum from a high of    ∼  \sim   20 km s  -1   down to a level of    ∼  \sim   10 km s  -1   between the HdC6 and HdC3-4 classes followed by an increase up to 24 km s  -1   with RY Sgr, an HdC1 star. This last increase was observed with both RCB and dLHdC stars. 
+ 
+ 
+ To verify the validity of this trend, we examined the distribution of the number of visibility periods across the different HdC classes. Figure   1   (right) shows the same diagram as before but colour-coded according to the number of visibility periods. While all classes from one to six are affected by some members having a low number of visibility periods (i.e., less than five), the trend remains consistent when focussing only on stars with eight or more visibility periods. However, we noticed a possible caveat. On the colder side, only three measurements with RVamp   &gt;  &gt;   10 km s  -1   effectively make the trend we observed. Furthermore, among the mild temperature classes, the HdC3 class contains five dLHdC stars but only one RCB star (GU Sgr), so the observed trend may change as more data on RCB stars in that temperature range become available (four other RCB stars are currently known in that class). More RV measurements are therefore needed to confirm this initial observation. 
+ 
+ 
+ The intrinsic radial velocity variation of a star is related to its internal motions, which are in turn determined by the star’s internal structure and physical properties, including temperature, mass, and chemical composition. Past research  ( Alexander et al. 1972 ;  Lawson &amp; Cottrell 1997 )  has shown that RV variability in RCB stars seems to be driven in part by radial pulsation. However, variations in periods and amplitudes observed over time led   Feast et al. (2019)   to suggest that the photometric and velocity variations can be explained by the integrated effects of a small number of giant turbulent convective cells over the visible side of the star rather than a global pulsation. In the 0.7 to 0.9 solar mass double degenerate scenario, the first attempt to model irregular photometric and velocity variations in RCB stars was made by   Saio (2008)  . He showed that these variations could be due to radial and long-period non-radial pulsations simultaneously excited by strange-mode instability  ( Saio 2009 ) . Only RY Sgr seems to present pure radial pulsations. According to his model, the period of these pulsations increases with decreasing effective temperature. Such a period-temperature relationship was already reported by   Lawson et al. (1990)   with most of the HdC stars they monitored, again supporting the case of radial pulsations. 
+ 
+ 
+ We observe a phenomenon among HdC stars during their evolution from cold to hot phases. The large maximum RV amplitude values observed in cool (4000    &lt;  &lt;    T        e  ​  f  ​  f    &lt;   {}_{eff}&lt;    5000 K) and warm (T        e  ​  f  ​  f    &gt;   {}_{eff}&gt;   6000 K) HdC stars suggest the presence of favourable conditions to create broad atmospheric movement. These conditions appear to be gradually less satisfied between these two temperature ranges. There is also a significant scatter of RV amplitude values in every temperature class. This scatter may be attributed to differences in chemical compositions and masses or may simply be due to angular changes between the observer’s line of sight and the direction of the atmospheric motions. A dedicated study investigating the amplitude of photometric variations at maximum brightness would be beneficial to confirming the observed trend with effective temperature. 
+ 
+ 
+ 
+  3.2  Dust formation rate evolution with effective temperature of R Coronae Borealis stars 
+
+ 
+ The relationship between photometric variation due to atmospheric movement and the total amplitude of RV variations in RCB and dLHdC stars was discussed by   Lawson &amp; Cottrell (1997)  . The authors observed a threshold of 8-10 km s  -1   in velocity amplitude that separates these two groups of stars. They hypothesised that to create the ideal thermodynamic conditions necessary for dust formation, shock waves must be created at velocities higher than    ∼  \sim   10 km s  -1   in the photosphere. Such strong shock waves are essential in the physical mechanism presented by   Woitke et al. (1996a)   to temporarily provide the appropriate thermodynamical conditions for dust formation close to the photosphere of RCB stars (i.e., between 1.5 and 3 stellar radii, or R ⋆ ). After the shock, temperatures of the circumstellar envelope gas that is in a particular density interval can drop below 1500 K, which is appropriate for carbon nucleation, following a fast relaxation towards radiative equilibrium. They mentioned that in order to reach such gas temperatures, the shock wave velocity in the circumstellar envelope gas must respectively be at least 20 and 50 km s  -1   for radial distances of 3 and 1.5 R ⋆ . Furthermore, they underlined that small amplitude waves in the photosphere may steepen up to strong shock waves in the circumstellar envelope if the photospheric density gradient is large  ( Woitke et al. 1996b ) . 
+ 
+ 
+ We effectively confirm part of the findings of   Lawson &amp; Cottrell (1997)  : RCB stars generally exhibit larger RV amplitudes than dLHdC stars (Fig.   1  ), and most dLHdC stars have RVamp   &lt;  &lt;   10 km s  -1  . However, there are exceptions. Two of them, F75 and C526, present higher RVamp values but were also recently seen to create some dust at a low production rate  ( Tisserand et al. 2022 , See Fig.14, 15, 17) . On the other hand, two other dLHdC stars, B564 and B567, also exhibit such high RVamp values but no dust has been detected around them so far. We will continue to monitor their optical and IR photometric behaviour in order to detect any future dust creation events. Conversely, some RCB stars have low RVamp values (around 6 km s  -1  ) despite having been observed with more than nine visibility periods. Namely, these are NSV 11154, XX Cam, WISE J175749.76-075314.9, and WISE 194218.38-203247.5. They are all currently producing dust. An IR excess has been observed around all of them, and decline events have been observed in the past 10 years for all but one, XX Cam. Confirmation of the RVamp values of these targets will require additional measurements from the upcoming Gaia data release. 
+ 
+ 
+ Despite the different RVamp values observed between RCB and dLHdC stars, there is not a well defined threshold upon which dust would be produced. Subsequently, we investigated the dependence of the dust production rate on effective temperature by using the Gaia ratio of mean G flux to its standard error (RFG) as a proxy, which is a good indicator for revealing RCB stars that have undergone decline events during Gaia DR3 (see   Tisserand et al. (2023)   for a detailed discussion). A smaller value of RFG corresponds to more active photometric decline phenomena. In Figure   2  , we show a diagram similar to Figure   1   but colour-coded with the RFG ratio. Interestingly, we observed that the cold RCB stars (HdC 5 to 7) experience decline events more frequently. Here, the sample we used was limited to bright targets (GRVSmag   &lt;  &lt;   12 mag), as Gaia RV variability indices were only available for those stars. However, we found that our finding is also confirmed when including fainter RCB stars and all other RCB stars that did not have any Gaia RVS parameters released in our study. Figure   3   shows the RFG ratio versus the HdC temperature class for all HdC stars. The proportion of HdC stars with a low RFG ratio is higher in the cold HdC classes than in the warmer ones: respectively, 90% and 40% of the cold and warm HdC stars are below the RFG threshold of 150 used in   Tisserand et al. (2023)   to select RCB stars that underwent a photometric decline during Gaia DR3. 
+ 
+ 
+ Furthermore, we used the 2MASS dataset  ( Skrutskie et al. 2006 )  to test this result. The 2MASS survey has observed all RCB stars at different epochs, which could be considered as random for each star individually. We plotted the J-H versus H-K diagram colour-coded by the HdC class temperature (Figure   4  ). In the figure, the RCB stars are distributed along a curved line corresponding to all combinations of two blackbodies in various proportions, from all "star" to all "shell" (i.e., when the stars are fully obscured  ( Feast 1997 ) ). The high J-K colour index values correspond to elevated levels of infrared excess, which result from the presence of a substantial amount of dust along the line of sight of RCB stars. The RCB stars observed at epochs of maximum brightness are situated in the bottom-left side of the diagram, while those observed during the depth of their declines are located in the top-right side. We observed a clear correlation between the state of obscuration and the RCB star temperature. The RCB stars observed with a high level of infrared excess are more likely to be the coldest ones. This supports our initial observation that the cold RCB stars are more likely to be in a decline phase at any given time than the warmer RCB stars. 
+ 
+ 
+ We have observed indirect signs of a higher rate of dust formation events in cool HdC stars, it is therefore reasonable to expect that very cold RCB stars highly enshrouded by dust could exist and remain undetected. An example of such an RCB star could be EROS2-SMC-RCB-4, which has not yet been observed in a bright phase  ( Tisserand et al. 2009 ;  Tisserand et al. 2020 ) . 
+ 
+ 
+ Our observations suggest that the rate of dust production decreases as the effective temperature of HdC stars increases. This would indicate that the thermodynamic conditions necessary for producing dust particles become less favourable as the temperature increases and the atmosphere shrinks in size. Nevertheless, dust production activity is still possible in RCB stars with warm atmospheres, as they are seen to undergo decline events, although the occurrence of these events appears to be less frequent. 
+ 
+  
+  Figure 2:  Radial velocity peak-to-peak amplitude versus the temperature class of HdC and EHe stars determined at maximum brightness. The stars are colour-coded by the ratio RFG. A smaller value of RFG corresponds to a more active photometric decline phenomena in RCB stars. Only the bright HdC stars (GRVSmag   &lt;  &lt;   12 mag) were used. 
+ 
+  
+  Figure 3:  RFG ratio versus the temperature class of HdC stars for all HdC stars whose class has been defined  ( Crawford et al. 2023 ) . A -1 index has been given to EHe stars. The EHe (triangles), the dLHdC (diamonds), and the RCB (large dots) stars are plotted with a colour code that shows their GRVS magnitude group. The horizontal dotted line represents the threshold (RFG   &lt;  &lt;   150) used to select RCB stars that have undergone some photometric decline phases. The percentage of RCB stars that are above this threshold are indicated at the top of the diagram for each temperature class. 
+ 
+  
+  Figure 4:  Diagram of J-H vs H-K, after correction for interstellar extinction, for all Galactic RCB stars. The stars are colour-coded by HdC temperature class. 
+ 
+ 
+ 
+ 
+  4  Conclusion  
+
+ 
+ Gaia DR3 has provided valuable insights into the velocity variations of HdC star atmospheres. Our findings confirm the initial observations made by   Lawson &amp; Cottrell (1997)   that RCB stars exhibit larger total RV amplitudes compared to dLHdC stars. However, there is no clear threshold separating these two subgroups of HdC stars. 
+ 
+ 
+ We identified an interesting trend in the maximum RV amplitude observed within each HdC temperature class. The amplitude initially decreases from HdC6 to HdC3 and 4, but then rises again with warmer temperatures. This trend requires further confirmation from upcoming Gaia data releases as well through an increased number of visibility periods. If confirmed, this trend would suggest the existence of a general phenomenon during the evolution of HdC stars from a cold to a warm phase. The helium shell-burning giant stage seems to start with strong atmospheric motions that gradually diminish in intensity until reaching an effective temperature between 5000 and 6000 K. Subsequently, the atmospheric motions regain strength as the HdC star’s atmosphere shrinks at warmer temperatures. 
+ 
+ 
+ In relation to the dust production rate, we also observed a correlation with the effective temperature. Using two proxies to assess the photometric status of RCB stars, namely, one from Gaia and another from the 2MASS survey, we noted that cooler RCB stars are more likely to be in a decline phase at any given time compared to warmer RCB stars. Consequently, the dust production rate appears to be highest during the cold stages of HdC stars, particularly within the HdC 5 to 7 temperature classes. In contrast, at warmer temperatures, the thermodynamic conditions required for producing dust particles seem to occur less frequently. 
+ 
+ 
+ It is challenging to reconcile our observations regarding the trend of RV amplitude and the dust production rate with effective temperature. In the study of   Lawson &amp; Cottrell (1997)  , the authors proposed a necessary threshold of around 10 km s  -1   in RV amplitude in the photosphere to initiate shock waves that would generate conditions suitable for dust formation, while   Woitke et al. (1996a)   presented a physical mechanism in which shock waves in the circumstellar envelope of even higher velocities were necessary. The new series of Gaia RV measurements suggest that this phenomenon is more complex. Additionally, the situation is further complicated by the observed differences in chemical composition  ( Asplund et al. 2000 ;  Jeffery et al. 2011 ;  Crawford et al. 2022 )  and luminosity  ( Tisserand et al. 2022 )  among HdC stars, which can influence internal motions. Therefore, a more detailed analysis of the physical properties of these stars is necessary to elucidate the underlying mechanisms driving their RV variability and, consequently, their dust production rate. 
+ 
+ 
+ Acknowledgements. 
+We thank Frédéric Arenou for his insight on the Gaia datasets. PT personally thanks Tony Martin-Jones for his usual highly careful reading and comments. PT acknowledges also financial support from “Programme National de Physique Stellaire” (PNPS) of CNRS/INSU, France. AJR was supported by the Australian Research Council through award number FT170100243. We also thank the team located at Siding Spring Obser- vatory that keeps the 2.3m telescope and its instruments in good shape, as well as the engineer, computer and technician teams located at Mount Stromlo Observatory that have facilitated the observations.
+This work has made use of data from the European Space Agency (ESA) mission Gaia (https://www. cosmos.esa.int/gaia), processed by the Gaia Data Processing and Anal- ysis Consortium (DPAC, https://www.cosmos.esa.int/web/gaia/dpac/ consortium). Funding for the DPAC has been provided by national institutions, in particular the institutions participating in the Gaia Multilateral Agreement. This publication makes use of data products from the Two Micron All Sky Survey, which is a joint project of the University of Massachusetts and the Infrared Processing and Analysis Center/California Institute of Technology, funded by the National Aeronautics and Space Administration and the National Science Foundation. This research has made use of the SIMBAD database,operated at CDS, Strasbourg, France.
+
+ 
+ 
+ 
+ References 
+
+ 
+      
+  Alcock et al. (2001) 
+ 
+Alcock, C., Allsman, R. A., Alves, D. R., et al. 2001, ApJ, 554, 298
+
+  
+      
+  Alcock et al. (1996) 
+ 
+Alcock, C., Allsman, R. A., Alves, D. R., et al. 1996, ApJ, 470, 583
+
+  
+      
+  Alexander et al. (1972) 
+ 
+Alexander, J. B., Andrews, P. J., Catchpole, R. M., et al. 1972,
+MNRAS, 158, 305
+
+  
+      
+  Asplund et al. (2000) 
+ 
+Asplund, M., Gustafsson, B., Lambert, D. L., &amp; Rao, N. K. 2000, A&amp;A,
+353, 287
+
+  
+      
+  Bhowmick et al. (2018) 
+ 
+Bhowmick, A., Pandey, G., Joshi, V., &amp; Ashok, N. M. 2018, ApJ, 854,
+140
+
+  
+      
+  Blomme et al. (2022) 
+ 
+Blomme, R., Fremat, Y., Sartoretti, P., et al. 2022, arXiv e-prints,
+arXiv:2206.05486
+
+  
+      
+  Clayton (1996) 
+ 
+Clayton, G. C. 1996, PASP, 108, 225
+
+  
+      
+  Clayton (2012) 
+ 
+Clayton, G. C. 2012, Journal of the American Association of Variable Star
+Observers (JAAVSO), 40, 539
+
+  
+      
+  Clayton et al. (2007) 
+ 
+Clayton, G. C., Geballe, T. R., Herwig, F., Fryer, C., &amp; Asplund, M.
+2007, ApJ, 662, 1220
+
+  
+      
+  Clayton et al. (1994) 
+ 
+Clayton, G. C., Lawson, W. A., Cottrell, P. L., et al. 1994, ApJ, 432,
+785
+
+  
+      
+  Clayton et al. (2011) 
+ 
+Clayton, G. C., Sugerman, B. E. K., Stanford, S. A., et al. 2011, ApJ,
+743, 44
+
+  
+      
+  Crawford et al. (2022) 
+ 
+Crawford, C. L., Tisserand, P., Clayton, G. C., &amp; Munson, B. 2022,
+A&amp;A, 667, A85
+
+  
+      
+  Crawford et al. (2023) 
+ 
+Crawford, C. L., Tisserand, P., Clayton, G. C., et al. 2023, MNRAS,
+521, 1674
+
+  
+      
+  Feast (1997) 
+ 
+Feast, M. W. 1997, MNRAS, 285, 339
+
+  
+      
+  Feast et al. (2019) 
+ 
+Feast, M. W., Griffin, R. F., Herbig, G. H., &amp; Whitelock, P. A. 2019,
+MNRAS, 482, 4174
+
+  
+      
+  García-Hernández
+et al. (2010) 
+ 
+García-Hernández, D. A., Lambert, D. L., Kameswara Rao, N.,
+Hinkle, K. H., &amp; Eriksson, K. 2010, ApJ, 714, 144
+
+  
+      
+  García-Hernández
+et al. (2011) 
+ 
+García-Hernández, D. A., Rao, N. K., &amp; Lambert, D. L. 2011,
+ApJ, 739, 37
+
+  
+      
+  García-Hernández
+et al. (2013) 
+ 
+García-Hernández, D. A., Rao, N. K., &amp; Lambert, D. L. 2013,
+ApJ, 773, 107
+
+  
+      
+  García-Hernández
+et al. (2023) 
+ 
+García-Hernández, D. A., Rao, N. K., Lambert, D. L., et al.
+2023, ApJ, 948, 15
+
+  
+      
+  Han (1998) 
+ 
+Han, Z. 1998, MNRAS, 296, 1019
+
+  
+      
+  Jeffery et al. (2020) 
+ 
+Jeffery, C. S., Barentsen, G., &amp; Handler, G. 2020, MNRAS, 495, L135
+
+  
+      
+  Jeffery et al. (1987) 
+ 
+Jeffery, C. S., Drilling, J. S., &amp; Heber, U. 1987, MNRAS, 226, 317
+
+  
+      
+  Jeffery et al. (2011) 
+ 
+Jeffery, C. S., Karakas, A. I., &amp; Saio, H. 2011, MNRAS, 414, 3599
+
+  
+      
+  Karakas et al. (2015) 
+ 
+Karakas, A. I., Ruiter, A. J., &amp; Hampel, M. 2015, ApJ, 809, 184
+
+  
+      
+  Karambelkar et al. (2022) 
+ 
+Karambelkar, V., Kasliwal, M. M., Tisserand, P., et al. 2022, A&amp;A,
+667, A84
+
+  
+      
+  Katz et al. (2023) 
+ 
+Katz, D., Sartoretti, P., Guerrier, A., et al. 2023, A&amp;A, 674, A5
+
+  
+      
+  Lawson &amp; Cottrell (1997) 
+ 
+Lawson, W. A. &amp; Cottrell, P. L. 1997, MNRAS, 285, 266
+
+  
+      
+  Lawson et al. (1994) 
+ 
+Lawson, W. A., Cottrell, P. L., Kilkenny, D., et al. 1994, MNRAS, 271,
+919
+
+  
+      
+  Lawson et al. (1990) 
+ 
+Lawson, W. A., Cottrell, P. L., Kilmartin, P. M., &amp; Gilmore, A. C.
+1990, MNRAS, 247, 91
+
+  
+      
+  Lawson et al. (1993) 
+ 
+Lawson, W. A., Kilkenny, D., van Wyk, F., et al. 1993, MNRAS, 265, 351
+
+  
+      
+  Lee (2015) 
+ 
+Lee, C. H. 2015, A&amp;A, 575, A2
+
+  
+      
+  Montiel et al. (2018) 
+ 
+Montiel, E. J., Clayton, G. C., Sugerman, B. E. K., et al. 2018, AJ,
+156, 148
+
+  
+      
+  Saio (2008) 
+ 
+Saio, H. 2008, in Astronomical Society of the Pacific Conference Series, Vol.
+391, Hydrogen-Deficient Stars, ed. A. Werner &amp; T. Rauch, 69
+
+  
+      
+  Saio (2009) 
+ 
+Saio, H. 2009, Communications in Asteroseismology, 158, 245
+
+  
+      
+  Saio &amp; Jeffery (2002) 
+ 
+Saio, H. &amp; Jeffery, C. S. 2002, MNRAS, 333, 121
+
+  
+      
+  Sartoretti et al. (2023) 
+ 
+Sartoretti, P., Marchal, O., Babusiaux, C., et al. 2023, A&amp;A, 674, A6
+
+  
+      
+  Schwab (2019) 
+ 
+Schwab, J. 2019, ApJ, 885, 27
+
+  
+      
+  Seabroke et al. (2021) 
+ 
+Seabroke, G. M., Fabricius, C., Teyssier, D., et al. 2021, A&amp;A, 653,
+A160
+
+  
+      
+  Shappee et al. (2014) 
+ 
+Shappee, B., Prieto, J., Stanek, K. Z., et al. 2014, in American
+Astronomical Society Meeting Abstracts, Vol. 223, American Astronomical
+Society Meeting Abstracts #223, 236.03
+
+  
+      
+  Skrutskie et al. (2006) 
+ 
+Skrutskie, M. F., Cutri, R. M., Stiening, R., et al. 2006, AJ, 131,
+1163
+
+  
+      
+  Tisserand et al. (2020) 
+ 
+Tisserand, P., Clayton, G. C., Bessell, M. S., et al. 2020, A&amp;A, 635,
+A14
+
+  
+      
+  Tisserand et al. (2013) 
+ 
+Tisserand, P., Clayton, G. C., Welch, D. L., et al. 2013, A&amp;A, 551,
+A77
+
+  
+      
+  Tisserand et al. (2023) 
+ 
+Tisserand, P., Crawford, C., Soon, J., et al. 2023, Coming soon A&amp;A
+
+  
+      
+  Tisserand et al. (2022) 
+ 
+Tisserand, P., Crawford, C. L., Clayton, G. C., et al. 2022, A&amp;A, 667,
+A83
+
+  
+      
+  Tisserand et al. (2004) 
+ 
+Tisserand, P., Marquette, J. B., Beaulieu, J. P., et al. 2004, A&amp;A,
+424, 245
+
+  
+      
+  Tisserand et al. (2008) 
+ 
+Tisserand, P., Marquette, J. B., Wood, P. R., et al. 2008, A&amp;A, 481,
+673
+
+  
+      
+  Tisserand et al. (2009) 
+ 
+Tisserand, P., Wood, P. R., Marquette, J. B., et al. 2009, A&amp;A, 501,
+985
+
+  
+      
+  Tisserand et al. (2011) 
+ 
+Tisserand, P., Wyrzykowski, L., Wood, P. R., et al. 2011, A&amp;A, 529,
+A118
+
+  
+      
+  Webbink (1984) 
+ 
+Webbink, R. F. 1984, ApJ, 277, 355
+
+  
+      
+  Woitke et al. (1996a) 
+ 
+Woitke, P., Goeres, A., &amp; Sedlmayr, E. 1996a, A&amp;A, 313,
+217
+
+  
+      
+  Woitke et al. (1996b) 
+ 
+Woitke, P., Goeres, A., &amp; Sedlmayr, E. 1996b, in
+Astronomical Society of the Pacific Conference Series, Vol. 96, Hydrogen
+Deficient Stars, ed. C. S. Jeffery &amp; U. Heber, 83
+
+  
+      
+  Yakovina et al. (2009) 
+ 
+Yakovina, L. A., Pugach, A. F., &amp; Pavlenko, Y. V. 2009, Astronomy
+Reports, 53, 187
+
+  
+      
+  Začs et al. (2007) 
+ 
+Začs, L., Mondal, S., Chen, W. P., et al. 2007, A&amp;A, 472, 247
+
+  
+      
+  Zhang et al. (2014) 
+ 
+Zhang, X., Jeffery, C. S., Chen, X., &amp; Han, Z. 2014, MNRAS, 445, 660
+
+  
+    
+ 
+ 
+ 
+ 
+ 
+ 
+   
+    Experimental support, please
+     view the build logs 
+    for errors. Generated by
+     
+       
+        L
+         A 
+        T
+         E 
+       
+       xml 
+       
+     .
+   
+   
+     Instructions for reporting errors 
+     We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+      support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+      methods listed below: 
+     
+       Click the "Report Issue"  ( 
+             
+           )  button, located in the page header. 
+     
+      Tip:  You can select the relevant text first, to include it in your report. 
+     Our team has already identified  the following issues . We appreciate your time reviewing and reporting rendering errors we
+      may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+      should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+      all. 
+     Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a  list of packages that need conversion , and welcome  developer contributions . 
+   
+  
+   
+     
+       
+        We gratefully acknowledge support from our   major funders  ,
+          member institutions   ,    ,
+        and all contributors.
+       
+       
+         About   &middot; 
+         Help   &middot; 
+         Contact   &middot; 
+         Subscribe   &middot; 
+         Copyright   &middot; 
+         Privacy   &middot; 
+         Accessibility   &middot; 
+         Operational Status  (opens in new tab)  
+       
+     
+   
+  
+   
+      
+       
+     
+   
+  
+ 

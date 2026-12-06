@@ -1,0 +1,59 @@
+{
+ "source_id": 423817344029845632,
+ "gaia": {
+  "source_id": 4.238173440298456e+17,
+  "ra": 13.368083201971272,
+  "dec": 56.67248193556355,
+  "l": 123.21299941433467,
+  "b": -6.198157762077929,
+  "pmra": -2.179161470629132,
+  "pmdec": -1.3917594843371524,
+  "parallax": 0.2693636046313869,
+  "parallax_over_error": 4.2844377,
+  "phot_g_mean_mag": 17.902517,
+  "bp_rp": 1.9456882,
+  "ruwe": 1.0040901,
+  "ipd_frac_multi_peak": 0.0,
+  "teff": 5239.0103,
+  "logg": 3.6918,
+  "distance_gspphot": 3052.5632,
+  "phot_variable_best_class": null,
+  "phot_g_scanangle_sig24": 2.0051932,
+  "astro_scanangle_sig35": 1.5758122
+ },
+ "neighbours_within_5arcsec": [],
+ "gaia_alerts": [],
+ "vsx_error": "Expecting value: line 1 column 1 (char 0)",
+ "simbad_error": "HTTPSConnectionPool(host='simbad.harvard.edu', port=443): Read timed out. (read timeout=45)",
+ "allwise": {
+  "w1mpro": 12.806,
+  "w2mpro": 12.38,
+  "w3mpro": 12.26,
+  "w4mpro": 8.039,
+  "w3snr": 4.2,
+  "w4snr": -5.8
+ },
+ "neowise_w1_median_by_year": {
+  "2014.0": 12.95,
+  "2015.0": 12.96,
+  "2016.0": 12.82,
+  "2017.0": 12.79,
+  "2018.0": 12.83,
+  "2019.0": 13.04,
+  "2020.0": 12.98,
+  "2021.0": 12.93,
+  "2022.0": 12.9,
+  "2023.0": 12.85,
+  "2024.0": 12.84
+ },
+ "asassn_detections": 0,
+ "gaia_lc_G_median_by_year": {
+  "2014.0": 17.69,
+  "2015.0": 17.67,
+  "2016.0": 17.86,
+  "2017.0": 17.99,
+  "2018.0": 17.71,
+  "2019.0": 17.81,
+  "2020.0": 17.63
+ }
+}

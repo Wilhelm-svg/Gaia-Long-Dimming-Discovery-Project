@@ -1,0 +1,122 @@
+southern alert dimmers: 90
+{"Name": "Gaia20ahb", "verdict": "SM_NO_OVERLAP", "sm_n": 14, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_NO_OVERLAP"}
+{"Name": "Gaia20aew", "verdict": "SM_NO_OVERLAP", "sm_n": 31, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_NO_OVERLAP"}
+{"Name": "Gaia20aep", "verdict": "SM_NO_OVERLAP", "sm_n": 33, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": null}
+{"Name": "Gaia20adz", "verdict": "SM_NO_OVERLAP", "sm_n": 9, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_CONTRADICTS"}
+{"Name": "Gaia20ado", "verdict": "SM_NO_OVERLAP", "sm_n": 52, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_CONTRADICTS"}
+{"Name": "Gaia20acw", "verdict": "SM_NO_OVERLAP", "sm_n": 9, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_WEAK"}
+{"Name": "Gaia19flc", "verdict": "SM_NO_OVERLAP", "sm_n": 9, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_CONTRADICTS"}
+{"Name": "Gaia19fke", "verdict": "SM_NO_OVERLAP", "sm_n": 13, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_CONTRADICTS"}
+{"Name": "Gaia19fhp", "verdict": "SM_CONFIRMS", "sm_n": 33, "sm_pairs": 7, "sm_max_dSM": 0.49, "null_verdict": "SM_CONTRADICTS"}
+{"Name": "Gaia19evw", "verdict": "SM_NO_OVERLAP", "sm_n": 44, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_NO_OVERLAP"}
+{"Name": "Gaia19epi", "verdict": "SM_NO_OVERLAP", "sm_n": 20, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": null}
+{"Name": "Gaia19een", "verdict": "SM_NO_OVERLAP", "sm_n": 32, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_CONTRADICTS"}
+{"Name": "Gaia19edq", "verdict": "SM_NO_OVERLAP", "sm_n": 36, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_CONFIRMS"}
+{"Name": "Gaia19edi", "verdict": "SM_CONFIRMS", "sm_n": 31, "sm_pairs": 2, "sm_max_dSM": 2.71, "null_verdict": "SM_CONTRADICTS"}
+{"Name": "Gaia19dtj", "verdict": "SM_NO_DATA", "sm_n": 0, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": null}
+{"Name": "Gaia19dse", "verdict": "SM_NO_OVERLAP", "sm_n": 7, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_NO_OVERLAP"}
+{"Name": "Gaia19dsd", "verdict": "SM_NO_OVERLAP", "sm_n": 12, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_NO_OVERLAP"}
+{"Name": "Gaia19dsa", "verdict": "SM_NO_DATA", "sm_n": 0, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": null}
+{"Name": "Gaia19drw", "verdict": "SM_NO_OVERLAP", "sm_n": 28, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": null}
+{"Name": "Gaia19dre", "verdict": "SM_CONFIRMS", "sm_n": 47, "sm_pairs": 16, "sm_max_dSM": 1.54, "null_verdict": "SM_CONTRADICTS"}
+{"Name": "Gaia19dpy", "verdict": "SM_NO_DATA", "sm_n": 0, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": null}
+{"Name": "Gaia19dpn", "verdict": "SM_NO_OVERLAP", "sm_n": 25, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_CONTRADICTS"}
+{"Name": "Gaia19dnu", "verdict": "SM_NO_OVERLAP", "sm_n": 39, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_CONTRADICTS"}
+{"Name": "Gaia19dnm", "verdict": "SM_CONFIRMS", "sm_n": 50, "sm_pairs": 8, "sm_max_dSM": 0.83, "null_verdict": "SM_CONTRADICTS"}
+{"Name": "Gaia19dmu", "verdict": "SM_NO_OVERLAP", "sm_n": 27, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_NO_OVERLAP"}
+{"Name": "Gaia19dmg", "verdict": "SM_NO_OVERLAP", "sm_n": 11, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_NO_OVERLAP"}
+{"Name": "Gaia19dik", "verdict": "SM_NO_OVERLAP", "sm_n": 39, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_CONTRADICTS"}
+{"Name": "Gaia19dey", "verdict": "SM_NO_OVERLAP", "sm_n": 40, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_CONTRADICTS"}
+{"Name": "Gaia19cvt", "verdict": "SM_WEAK", "sm_n": 27, "sm_pairs": 12, "sm_max_dSM": 0.73, "null_verdict": "SM_WEAK"}
+{"Name": "Gaia19cux", "verdict": "SM_CONFIRMS", "sm_n": 17, "sm_pairs": 2, "sm_max_dSM": 0.8, "null_verdict": "SM_CONFIRMS"}
+{"Name": "Gaia19cnq", "verdict": "SM_NO_OVERLAP", "sm_n": 10, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_WEAK"}
+{"Name": "Gaia19cmx", "verdict": "SM_NO_OVERLAP", "sm_n": 6, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_NO_OVERLAP"}
+{"Name": "Gaia19cih", "verdict": "SM_WEAK", "sm_n": 143, "sm_pairs": 1, "sm_max_dSM": 0.37, "null_verdict": "SM_NO_OVERLAP"}
+{"Name": "Gaia19cgk", "verdict": "SM_NO_OVERLAP", "sm_n": 19, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_CONTRADICTS"}
+{"Name": "Gaia19cee", "verdict": "SM_NO_OVERLAP", "sm_n": 20, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_NO_OVERLAP"}
+{"Name": "Gaia19cbi", "verdict": "SM_NO_OVERLAP", "sm_n": 19, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_NO_OVERLAP"}
+{"Name": "Gaia19bvt", "verdict": "SM_NO_OVERLAP", "sm_n": 7, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": null}
+{"Name": "Gaia19bsk", "verdict": "SM_NO_OVERLAP", "sm_n": 35, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_CONFIRMS"}
+{"Name": "Gaia19bql", "verdict": "SM_CONFIRMS", "sm_n": 29, "sm_pairs": 3, "sm_max_dSM": 0.24, "null_verdict": "SM_CONFIRMS"}
+{"Name": "Gaia19bnp", "verdict": "SM_NO_OVERLAP", "sm_n": 3, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_NO_OVERLAP"}
+{"Name": "Gaia19bnj", "verdict": "SM_NO_OVERLAP", "sm_n": 5, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": null}
+{"Name": "Gaia19bne", "verdict": "SM_CONFIRMS", "sm_n": 41, "sm_pairs": 5, "sm_max_dSM": 1.22, "null_verdict": "SM_CONTRADICTS"}
+{"Name": "Gaia19bms", "verdict": "SM_NO_OVERLAP", "sm_n": 18, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_CONTRADICTS"}
+{"Name": "Gaia19bly", "verdict": "SM_NO_OVERLAP", "sm_n": 5, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_NO_OVERLAP"}
+{"Name": "Gaia19ber", "verdict": "SM_NO_OVERLAP", "sm_n": 31, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_NO_OVERLAP"}
+{"Name": "Gaia19bdy", "verdict": "SM_CONFIRMS", "sm_n": 45, "sm_pairs": 12, "sm_max_dSM": 1.45, "null_verdict": "SM_WEAK"}
+{"Name": "Gaia19axx", "verdict": "SM_NO_DATA", "sm_n": 0, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": null}
+{"Name": "Gaia19axm", "verdict": "SM_NO_OVERLAP", "sm_n": 5, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_WEAK"}
+{"Name": "Gaia19awk", "verdict": "SM_NO_OVERLAP", "sm_n": 26, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_CONFIRMS"}
+{"Name": "Gaia19avq", "verdict": "SM_NO_OVERLAP", "sm_n": 35, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_CONTRADICTS"}
+{"Name": "Gaia19avp", "verdict": "SM_NO_OVERLAP", "sm_n": 23, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_NO_OVERLAP"}
+{"Name": "Gaia19avb", "verdict": "SM_NO_OVERLAP", "sm_n": 25, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_CONTRADICTS"}
+{"Name": "Gaia19apf", "verdict": "SM_NO_OVERLAP", "sm_n": 53, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_CONTRADICTS"}
+{"Name": "Gaia19apd", "verdict": "SM_NO_OVERLAP", "sm_n": 25, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_CONTRADICTS"}
+{"Name": "Gaia19anm", "verdict": "SM_NO_DATA", "sm_n": 0, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": null}
+{"Name": "Gaia19ank", "verdict": "SM_NO_OVERLAP", "sm_n": 15, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_CONTRADICTS"}
+{"Name": "Gaia19anf", "verdict": "SM_NO_OVERLAP", "sm_n": 24, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_NO_OVERLAP"}
+{"Name": "Gaia19amz", "verdict": "SM_NO_OVERLAP", "sm_n": 42, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_NO_OVERLAP"}
+{"Name": "Gaia18dhi", "verdict": "SM_NO_OVERLAP", "sm_n": 1, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": null}
+{"Name": "Gaia18cww", "verdict": "SM_CONFIRMS", "sm_n": 50, "sm_pairs": 6, "sm_max_dSM": 0.86, "null_verdict": "SM_WEAK"}
+{"Name": "Gaia18cwk", "verdict": "SM_NO_OVERLAP", "sm_n": 23, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_CONTRADICTS"}
+{"Name": "Gaia18ctb", "verdict": "SM_CONFIRMS", "sm_n": 30, "sm_pairs": 8, "sm_max_dSM": 0.25, "null_verdict": "SM_CONFIRMS"}
+{"Name": "Gaia18cst", "verdict": "SM_NO_OVERLAP", "sm_n": 17, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_CONTRADICTS"}
+{"Name": "Gaia18crt", "verdict": "SM_NO_DATA", "sm_n": 0, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": null}
+{"Name": "Gaia18cht", "verdict": "SM_CONFIRMS", "sm_n": 23, "sm_pairs": 3, "sm_max_dSM": 0.81, "null_verdict": "SM_NO_OVERLAP"}
+{"Name": "Gaia18chr", "verdict": "SM_NO_OVERLAP", "sm_n": 9, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_NO_OVERLAP"}
+{"Name": "Gaia18cgo", "verdict": "SM_NO_OVERLAP", "sm_n": 241, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_WEAK"}
+{"Name": "Gaia18bjp", "verdict": "SM_NO_OVERLAP", "sm_n": 10, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_NO_OVERLAP"}
+{"Name": "Gaia18bgs", "verdict": "SM_NO_OVERLAP", "sm_n": 35, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_WEAK"}
+{"Name": "Gaia18bex", "verdict": "SM_NO_OVERLAP", "sm_n": 8, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": null}
+{"Name": "Gaia18bep", "verdict": "SM_NO_OVERLAP", "sm_n": 28, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_CONTRADICTS"}
+{"Name": "Gaia18auw", "verdict": "SM_NO_OVERLAP", "sm_n": 33, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_CONTRADICTS"}
+{"Name": "Gaia18aun", "verdict": "SM_NO_OVERLAP", "sm_n": 36, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_CONFIRMS"}
+{"Name": "Gaia18ajj", "verdict": "SM_NO_OVERLAP", "sm_n": 13, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_NO_OVERLAP"}
+{"Name": "Gaia17cmj", "verdict": "SM_NO_OVERLAP", "sm_n": 23, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_NO_OVERLAP"}
+{"Name": "Gaia17bns", "verdict": "SM_NO_OVERLAP", "sm_n": 23, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_CONFIRMS"}
+{"Name": "Gaia17akq", "verdict": "SM_NO_OVERLAP", "sm_n": 20, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_CONTRADICTS"}
+{"Name": "Gaia17agp", "verdict": "SM_NO_OVERLAP", "sm_n": 49, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_CONTRADICTS"}
+{"Name": "Gaia17afi", "verdict": "SM_CONFIRMS", "sm_n": 24, "sm_pairs": 3, "sm_max_dSM": 0.66, "null_verdict": "SM_CONTRADICTS"}
+{"Name": "Gaia17afh", "verdict": "SM_NO_OVERLAP", "sm_n": 11, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_NO_OVERLAP"}
+{"Name": "Gaia16bpa", "verdict": "SM_NO_OVERLAP", "sm_n": 32, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_CONFIRMS"}
+{"Name": "Gaia16bnj", "verdict": "SM_NO_OVERLAP", "sm_n": 63, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_CONTRADICTS"}
+{"Name": "Gaia16bhx", "verdict": "SM_NO_OVERLAP", "sm_n": 37, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_NO_OVERLAP"}
+{"Name": "Gaia16bgr", "verdict": "SM_NO_OVERLAP", "sm_n": 28, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_CONTRADICTS"}
+{"Name": "Gaia16bec", "verdict": "SM_NO_OVERLAP", "sm_n": 17, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_CONTRADICTS"}
+{"Name": "Gaia16bdw", "verdict": "SM_NO_OVERLAP", "sm_n": 8, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_NO_OVERLAP"}
+{"Name": "Gaia16bal", "verdict": "SM_NO_OVERLAP", "sm_n": 25, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_CONTRADICTS"}
+{"Name": "Gaia16auj", "verdict": "SM_NO_OVERLAP", "sm_n": 43, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_CONTRADICTS"}
+{"Name": "Gaia16asp", "verdict": "SM_NO_OVERLAP", "sm_n": 37, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_CONTRADICTS"}
+{"Name": "Gaia16aos", "verdict": "SM_NO_OVERLAP", "sm_n": 7, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": null}
+{
+  "positives": 90,
+  "with_overlap": 14,
+  "coverage": 0.15555555555555556,
+  "S1_confirm_frac": 0.8571428571428571,
+  "S1_ci95": [
+    0.600580922361363,
+    0.9599069262620787
+  ],
+  "S1_pass": true,
+  "null_trials": 76,
+  "S2_false_confirm_frac": 0.11842105263157894,
+  "S2_ci95": [
+    0.06356747118952921,
+    0.20999418088157157
+  ],
+  "S2_pass": false,
+  "verdict_counts": {
+    "SM_NO_OVERLAP": 70,
+    "SM_CONFIRMS": 12,
+    "SM_NO_DATA": 6,
+    "SM_WEAK": 2
+  },
+  "null_counts": {
+    "SM_CONTRADICTS": 34,
+    "SM_NO_OVERLAP": 25,
+    "SM_CONFIRMS": 9,
+    "SM_WEAK": 8
+  }
+}
+DONE

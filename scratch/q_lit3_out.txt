@@ -1,0 +1,81 @@
+
+# 2 hits: au:Hillenbrand AND abs:Gaia AND abs:alert
+2608.03503v3 2026-08-04 Zhen Guo +36 | Hot water emission during an outburst in a classical T Tauri star
+2502.09523v1 2025-02-13 Adolfo S. Carvalho +1 | Rosette Nebula Outburst Gaia 24djk from the Young Stellar Object V557 Mon
+
+# 6 hits: au:Contreras_Pena AND abs:Gaia
+2608.03503v3 2026-08-04 Zhen Guo +36 | Hot water emission during an outburst in a classical T Tauri star
+2406.16646v1 2024-06-24 R. K. Saito +145 | The VISTA Variables in the Vía Láctea eXtended (VVVX) ESO public survey: Completion of the observations and legacy
+2401.14470v1 2024-01-25 Zhen Guo +15 | Multi-wavelength detection of an ongoing FUOr-type outburst on a low-mass YSO
+1904.04068v1 2019-04-08 C. Contreras Peña +2 | Determining the recurrence timescale of long-lasting YSO outbursts
+1812.06640v1 2018-12-17 Lynne A. Hillenbrand +9 | Gaia 17bpi: An FU Ori Type Outburst
+1710.08919v1 2017-10-24 L. C. Smith +14 | VIRAC: The VVV Infrared Astrometric Catalogue
+
+# 0 hits: abs:GLORIOUS AND abs:Gaia
+
+# 5 hits: abs:"R Coronae Borealis" AND abs:"Gaia"
+2610.37404v1 2026-10-27 Patrick Tisserand +11 | The dearth of dustless HdC stars in the Magellanic Clouds: A metallicity-driven white dwarf merger mass effect
+2608.21923v1 2026-08-22 J. Budaj +2 | WISE J005128.08+645651.7: An enigmatic R Coronae Borealis star
+2309.10148v2 2023-09-18 P. Tisserand +5 | HdC and EHe stars through the prism of Gaia DR3: 3D distribution and Gaia's chromatic PSF effects
+2309.10139v2 2023-09-18 P. Tisserand +5 | HdC and EHe stars through the prism of Gaia DR3: Evolution of RV amplitude and dust formation rate with effective temperature
+2112.07693v4 2021-12-14 P. Tisserand +9 | The dawn of a new era for dustless HdC stars with GAIA eDR3
+
+# 21 hits: au:Tisserand AND abs:"R Coronae Borealis"
+2610.37404v1 2026-10-27 Patrick Tisserand +11 | The dearth of dustless HdC stars in the Magellanic Clouds: A metallicity-driven white dwarf merger mass effect
+2412.16393v2 2024-12-20 Courtney L. Crawford +6 | A Comprehensive Study of the Dust Declines in R Coronae Borealis Stars
+2412.03664v2 2024-12-04 Advait Mehla +7 | Oxygen Isotope Ratios in Hydrogen-Deficient Carbon Stars: A Correlation with Effective Temperature and Implications for White Dwarf Merger Outcomes
+2408.09700v1 2024-08-19 Courtney L. Crawford +5 | Modelling Hydrogen-deficient Carbon stars in MESA -- The effects of total mass and mass ratio
+2407.08653v1 2024-07-11 Viraj R. Karambelkar +20 | An infrared census of R Coronae Borealis Stars II -- Spectroscopic classifications and implications for the rate of low-mass white dwarf mergers
+2309.10148v2 2023-09-18 P. Tisserand +5 | HdC and EHe stars through the prism of Gaia DR3: 3D distribution and Gaia's chromatic PSF effects
+2309.10139v2 2023-09-18 P. Tisserand +5 | HdC and EHe stars through the prism of Gaia DR3: Evolution of RV amplitude and dust formation rate with effective temperature
+2112.07692v1 2021-12-14 Viraj Karambelkar +7 | R Coronae Borealis and dustless Hydrogen-deficient Carbon stars have different oxygen isotope ratios
+2112.07693v4 2021-12-14 P. Tisserand +9 | The dawn of a new era for dustless HdC stars with GAIA eDR3
+2112.07689v1 2021-12-14 Courtney L. Crawford +3 | Peculiar Hydrogen-deficient Carbon Stars: Strontium-Rich Stars and the s-Process
+2012.11629v1 2020-12-21 Viraj R. Karambelkar +18 | Census of R Coronae Borealis stars I: Infrared light curves from Palomar Gattini IR
+1809.01743v3 2018-09-05 P. Tisserand +9 | A plethora of new R Coronae Borealis stars discovered from a dedicated spectroscopic follow-up survey
+1809.01474v3 2018-09-05 P. Tisserand +2 | Tracking down R Coronae Borealis stars using the WISE All-Sky survey
+1808.00618v1 2018-08-02 Edward J. Montiel +8 | The Double Dust Envelopes of R Coronae Borealis Stars
+1211.2475v4 2012-11-11 P. Tisserand +5 | The ongoing pursuit of R Coronae Borealis stars: ASAS-3 survey strikes again
+1110.6579v1 2011-10-30 Patrick Tisserand | Tracking down R Coronae Borealis stars from their mid-infrared WISE colours
+1008.1945v1 2010-08-11 Geoffrey C. Clayton +17 | Herschel Observations of a Newly Discovered UX Ori Star in the Large Magellanic Cloud
+1007.0800v2 2010-07-06 P. Tisserand +10 | New R Coronae Borealis stars discovered in OGLE-III Galactic Bulge fields from their mid- and near- infrared properties
+0905.3224v1 2009-05-20 P. Tisserand +31 | New Magellanic Cloud R Coronae Borealis and DY Per type stars from the EROS-2 database: the connection between RCBs, DYPers and ordinary carbon stars
+0801.1680v1 2008-01-11 P. Tisserand +35 | R Coronae Borealis stars in the Galactic Bulge discovered by EROS-2
+astro-ph/0405551v1 2004-05-27 P. Tisserand +3 | EROS 2 photometry of probable R Coronae Borealis stars in the Small Magellanic Cloud
+
+# 0 hits: abs:"long-term fading" AND abs:Gaia
+
+# 5 hits: abs:Gaia AND abs:dippers AND abs:"light curves"
+2512.13277v1 2025-12-15 D. L. Neuhäuser +4 | Challenging historical novae: AT Cnc (1645), Te-11 (483), and M22 (BC 48) revisited
+2510.26449v1 2025-10-30 A. Empey +6 | The dance of dust: Investigating young stellar object dipper variability
+2508.03964v1 2025-08-05 Anastasios Tzanidakis +10 | A Systematic Search for Main-Sequence Dipper Stars Using the Zwicky Transient Facility
+2103.10313v2 2021-03-18 Zsófia Nagy +28 | Dipper-like variability of the Gaia alerted young star V555 Ori
+2005.10253v1 2020-05-20 L. G. Bouma +15 | PTFO 8-8695: Two Stars, Two Signals, No Planet
+
+# 0 hits: abs:"Gaia DR3" AND abs:"epoch photometry" AND abs:anomal
+
+# 3 hits: abs:"Gaia DR3" AND abs:"light curves" AND abs:anomaly AND abs:variable
+2610.16982v1 2026-10-12 Kasra Mokhtarpour +1 | A Quest for Changing-State AGNs
+2606.10623v2 2026-06-09 Shourya Khanna +4 | Rogue Ones: Orbital census of Galactic Cepheids and their Anomalies
+2404.07812v2 2024-04-11 A. S. Voloshina +13 | SNAD catalogue of M-dwarf flares from the Zwicky Transient Facility
+
+# 0 hits: abs:"Gaia" AND abs:"long-duration dimming"
+
+# 2 hits: abs:Gaia AND abs:Boyajian
+2009.06760v2 2020-09-14 Juan Rafael Martínez-Galarza +6 | A method for finding anomalous astronomical light curves and their analogs
+1710.05000v3 2017-10-13 Michael Hippke +1 | The year-long flux variations in Boyajian's star are asymmetric or aperiodic
+
+# 4 hits: abs:faders AND abs:"young stellar"
+2406.18303v1 2024-06-26 Jiaxun Li +1 | A population of mid-infrared large-amplitude variable young stellar objects from unTimely
+2002.12291v1 2020-02-27 Viktor Zivkov +13 | The VMC survey -- XXXVI. Young stellar variability in the Large Magellanic Cloud
+1809.04882v1 2018-09-13 G. D. C. Teixeira +10 | Photometric variability of massive young stellar objects. I
+1602.06269v2 2016-02-19 C. Contreras Peña +13 | Infrared spectroscopy of eruptive variable protostars from VVV
+
+# 2 hits: abs:"Gaia" AND abs:"dimming" AND abs:"systematic search"
+2508.03964v1 2025-08-05 Anastasios Tzanidakis +10 | A Systematic Search for Main-Sequence Dipper Stars Using the Zwicky Transient Facility
+2304.02499v2 2023-04-05 D. Tubín-Arenas +11 | Discovery of the lensed quasar eRASS1 J050129.5-073309 with $\textit{SRG}/$eROSITA and ${\it Gaia}$
+
+# 3 hits: abs:"Gaia DR3" AND abs:"dimming"
+2607.02965v1 2026-07-03 Daniel Rose | Star Formation in the NE-Circinus Molecular Cloud Complex
+2401.12206v1 2024-01-22 Guillaume Dubus +1 | Cataclysmic Variables and the disc instability model in the Gaia DR3 colour-magnitude diagram
+2208.04430v1 2022-08-08 Valeri V. Makarov | Differential proper motion spin of the Hipparcos and Gaia celestial reference frames

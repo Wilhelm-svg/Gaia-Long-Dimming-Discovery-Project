@@ -1,0 +1,102 @@
+### ti:"Tracking down R Coronae Borealis"
+  1809.01474v3 | 2018-09-05 | P. Tisserand; G. C. Clayton; D. L. Welch | Tracking down R Coronae Borealis stars using the WISE All-Sky survey | 
+  1110.6579v1 | 2011-10-30 | Patrick Tisserand | Tracking down R Coronae Borealis stars from their mid-infrared WISE colours | 
+### ti:"plethora of new R Coronae Borealis"
+  1809.01743v3 | 2018-09-05 | P. Tisserand; G. C. Clayton; M. S. Bessell | A plethora of new R Coronae Borealis stars discovered from a dedicated spectroscopic follow-up survey | published A&A 635, A14 (2020)
+### ti:"HdC and EHe stars through the prism"
+  2309.10148v2 | 2023-09-18 | P. Tisserand; C. L. Crawford; J. Soon | HdC and EHe stars through the prism of Gaia DR3: 3D distribution and Gaia's chromatic PSF effects | 
+  2309.10139v2 | 2023-09-18 | P. Tisserand; C. L. Crawford; J. Soon | HdC and EHe stars through the prism of Gaia DR3: Evolution of RV amplitude and dust formation rate with effective temperature | 
+### ti:"dawn of a new era for dustless HdC"
+  2112.07693v4 | 2021-12-14 | P. Tisserand; C. L. Crawford; G. C. Clayton | The dawn of a new era for dustless HdC stars with GAIA eDR3 | A&A 667, A83 (2022)
+### ti:"Comprehensive Study of the Dust Declines"
+  2412.16393v2 | 2024-12-20 | Courtney L. Crawford; Jamie Soon; Geoffrey C. Clayton | A Comprehensive Study of the Dust Declines in R Coronae Borealis Stars | 
+### ti:"DY Persei" AND au:Bhowmick
+  1802.06846v2 | 2018-02-19 | Anirban Bhowmick; Gajendra Pandey; Vishal Joshi | Are DY\,Persei stars cooler cousins of R Coronae Borealis stars? | 
+### ti:"DY Per"
+  0905.4344v1 | 2009-05-27 | L. A. Yakovina; A. V. Shavrina; Ya. V. Pavlenko | Analysis of the spectral energy distribution of the coolest RCrB type carbon star DY Per | 
+  1912.11470v1 | 2019-12-24 | Ivan L. Andronov; Kateryna D. Andrych; Lidia L. Chinarova | Multi-Algorithm Analysis Of The Semi-Regular Variable DY Per, The Prototype Of The Class Of Cool RCrB Variables | Annales Astronomiae Novae, vol.1, p. 179-190; 2020AANv....1..179A
+  0905.3224v1 | 2009-05-20 | P. Tisserand; P. R. Wood; J. B. Marquette | New Magellanic Cloud R Coronae Borealis and DY Per type stars from the EROS-2 database: the connection between RCBs, DYPers and ordinary carbon stars | 
+### ti:"Gaia Early Data Release 3: Photometric content and validation"
+  2012.01916v1 | 2020-12-03 | M. Riello; F. De Angeli; D. W. Evans | Gaia Early Data Release 3: Photometric content and validation | 
+### ti:"Gaia Data Release 3: Gaia scan-angle dependent signals"
+  2212.11971v4 | 2022-12-22 | B. Holl; C. Fabricius; J. Portell | Gaia Data Release 3: Gaia scan-angle dependent signals and spurious periods | A&A 674, A25 (2023)
+### ti:"Gaia Data Release 3: Epoch photometry"
+### ti:"Gaia Science Alerts" AND au:Hodgkin
+### ti:"Gaia Data Release 3: Photometric variability" 
+### ti:"Gaia Data Release 3: Summary of the variability processing"
+  2206.06416v1 | 2022-06-13 | L. Eyer; M. Audard; B. Holl | Gaia Data Release 3. Summary of the variability processing and analysis | 
+### ti:"Gaia17bpp"
+  2306.12409v1 | 2023-06-21 | Anastasios Tzanidakis; James R. A. Davenport; Eric C. Bellm | Discovery of Gaia17bpp, a Giant Star with the Deepest and Longest Known Dimming Event | 
+### ti:"VVV-WIT-08"
+  2106.05300v1 | 2021-06-09 | Leigh C. Smith; Sergey E. Koposov; Philip W. Lucas | VVV-WIT-08: the giant star that blinked | 
+### ti:"ASASSN-21co"
+  2107.00662v1 | 2021-07-01 | D. M. Rowan; K. Z. Stanek; Z. Way | ASASSN-21co: A detached eclipsing binary with an 11.9 year period | Res. Notes AAS 5 (2021) 147
+### ti:"Gaia21bcv"
+  2312.16367v1 | 2023-12-27 | Klaus W. Hodapp; Eric Gaidos; Matthew A. Kenworthy | An Episode of Occultation Events in Gaia21bcv | 
+### ti:"ASASSN-21qj"
+  2309.16969v1 | 2023-09-29 | Jonathan P. Marshall; Steve Ertel; Francisca Kemper | Sudden extreme obscuration of a Sun-like main-sequence star: evolution of the circumstellar dust around ASASSN-21qj | ApJ 954 140 (2023)
+### ti:"Gaia-GIC-1"
+  2603.10952v1 | 2026-03-11 | Anastasios Tzanidakis; James R. A. Davenport | Gaia-GIC-1: An Evolving Catastrophic Planetesimal Collision Candidate | 
+### all:"Gaia-GIC-1"
+  2603.10952v1 | 2026-03-11 | Anastasios Tzanidakis; James R. A. Davenport | Gaia-GIC-1: An Evolving Catastrophic Planetesimal Collision Candidate | 
+### ti:"epsilon Aurigae" AND ti:"interferometric"
+### ti:"long secondary periods" AND au:Soszynski
+  astro-ph/0701463v1 | 2007-01-16 | I. Soszynski | Long Secondary Periods and Binarity in Red Giant Stars | Astrophys.J.660:1486-1491,2007
+  2204.02832v1 | 2022-04-06 | I. Soszyński | Eppur si muove... On the Origin of Long Secondary Periods in Red Giant Stars | 
+  2103.12748v2 | 2021-03-23 | I. Soszyński; A. Olechowska; M. Ratajczak | Binarity as the Origin of Long Secondary Periods in Red Giant Stars | The Astrophysical Journal Letters 911 (2021) L22
+  1404.4390v1 | 2014-04-16 | I. Soszynski; A. Udalski | The Light Curve Shapes as a Key to Resolving the Origin of Long Secondary Periods in Red Giant Stars | 
+  0907.2975v1 | 2009-07-17 | C. P. Nicholls; P. R. Wood; M. -R. L. Cioni | Long Secondary Periods in Variable Red Giants | MNRAS 399 (2009) 2063-2078
+  2512.15874v1 | 2025-12-17 | P. Iwanek; D. M. Skowron; G. Pojmański | Bright Long Secondary Period Stars for Follow-up Observations | 
+### ti:"symbiotic" AND au:Merc AND ti:Gaia
+  2607.12690v1 | 2026-07-14 | Jaroslav Merc | Symbiotic binaries in the Gaia data. I. Known symbiotics in DR3 and FPR | Monthly Notices of the Royal Astronomical Society, 2026, Volume 546, Issue 3, id.stag125, 12 pp
+  2607.12699v1 | 2026-07-14 | Jaroslav Merc; Lionel Mulato; Joanna Mikołajewska | Symbiotic binaries in the Gaia data. II. Symbiotic candidates from general variability classification in DR3 | 
+  2009.14709v1 | 2020-09-30 | J. Merc; J. Mikołajewska; M. Gromadzki | Gaia18aen: First symbiotic star discovered by Gaia | A&A 644, A49 (2020)
+  2612.03528v1 | 2026-12-02 | Jaroslav Merc; Lorenzo Rimoldini; Nicholas Chornay | Gaia Data Release 4: Processing and validation of symbiotic star candidates | 
+  2604.24730v1 | 2026-04-27 | Lionel Mulato; Jaroslav Merc; Stéphane Charbonnel | Analysis of the Gaia DR3 planetary nebula candidates and the possible symbiotic stars among them | 
+### ti:"symbiotic" AND au:Akras
+  2301.08201v1 | 2023-01-19 | Stavros Akras | Where are the missing symbiotic stars? Uncovering hidden Symbiotic Stars in public catalogues | 
+  1701.08898v1 | 2017-01-31 | Stavros Akras | OVI 6830Å Imaging Polarimetry of Symbiotic Stars | 
+  1902.01451v1 | 2019-02-04 | Stavros Akras; Lizette Guzman-Ramirez; Marcelo L. Leal-Ferreira | A census of symbiotic stars in the 2MASS, WISE and Gaia surveys | 2019 ApJS 240 21A
+  2101.08806v1 | 2021-01-21 | Stavros Akras; Denise R. Gonçalves; Alvaro Alvarez-Candal | Discovery of five new Galactic symbiotic stars in the VPHAS+ survey | 
+  1701.08894v1 | 2017-01-31 | Stavros Akras; Lizette Guzman-Ramirez; Marcelo Leal-Ferreira | Reclassifying symbiotic stars with 2MASS and WISE: An atlas of spectral energy distribution | 
+  1901.03016v1 | 2019-01-10 | Stavros Akras; Marcelo L. Leal-Ferreira; Lizette Guzman-Ramirez | A machine learning approach for identification and classification of symbiotic stars using 2MASS and WISE | 
+### ti:"New Online Database of Symbiotic Variables"
+  2606.25623v1 | 2026-06-24 | Jaroslav Merc; Rudolf Gális; Marek Wolf | New Online Database of Symbiotic Variables: Catalog and Statistical Overview of Symbiotic Binaries | 
+  2006.02982v1 | 2020-06-04 | Jaroslav Merc; Rudolf Gális; Laurits Leedjärv | Yellow symbiotic star AG Draconis in the scope of the New Online Database of Symbiotic Variables | 
+### ti:"VY Sculptoris" 
+  astro-ph/0207084v2 | 2002-07-03 | Jean-Marie Hameury; Jean-Pierre Lasota | VY Sculptoris stars as magnetic CVs | Astron.Astrophys. 394 (2002) 231-240
+  1806.00097v1 | 2018-05-31 | L. Schmidtobreick; E. Mason; S. B. Howell | Catching VY Sculptoris in a low state | 
+  1410.0607v1 | 2014-10-02 | Stefan Huemmerich; Klaus Bernhard; Gregor Srdoc | 1SWASP J022916.91-395901.4 - a Possible New VY Sculptoris Variable in Eridanus | Open European Journal on Variable Stars, vol. 167 (2014), pp. 1-10
+  astro-ph/0002426v1 | 2000-02-23 | J. R. Murray; B. Warner; D. T. Wickramasinghe | Eccentric discs in binaries with intermediate mass ratios: Superhumps in the VY Sculptoris stars | Mon.Not.Roy.Astron.Soc. 315 (2000) 707
+  2502.00736v1 | 2025-02-02 | Klaus Bernhard; Christopher Lloyd; Peter Frank | ZTF J172132.75+445851.0: A Possible New Cataclysmic Variable of the VY Sculptoris Type | 
+  1810.01472v1 | 2018-10-02 | Kathryn E. Weil; John R. Thorstensen; Frank Haberl | An Optical Study of Two VY Sculptoris-Type Cataclysmic Binary Stars: V704 And and RX J2338+431 | 
+### ti:"cataclysmic variables" AND ti:"Gaia" AND au:Abril
+  1912.01531v1 | 2019-12-03 | Javier Abril; Linda Schmidtobreick; Alessandro Ederoclite | Disentangling Cataclysmic Variables in Gaia's HR-Diagram | 
+### ti:"150 pc" AND ti:"cataclysmic"
+### ti:"extinction coefficients" AND au:"Wang" AND ti:"Gaia"
+### ti:"Optical-mid-infrared extinction law"
+  1709.05989v1 | 2017-09-18 | Shu Wang; Biwei Jiang; He Zhao | The Optical -- Mid-infrared Extinction Law of the l=165 Sightline in the Galactic Plane: Diversity of Extinction Law in the Diffuse Interstellar Medium | 
+### ti:"Gaia" AND ti:"extinction" AND au:Casagrande
+  2601.10595v2 | 2026-01-15 | Jie Yu; Luca Casagrande; John A. Taylor | High-fidelity stellar extinction with Gaia and APOGEE -- I. The method and a new extinction curve | 
+### ti:"dippers" AND au:Cody
+  2106.02064v1 | 2021-06-03 | Noemi Roggero; Jérôme Bouvier; Luisa M. Rebull | The dipper population of Taurus seen with K2 | A&A 651, A44 (2021)
+  2109.10589v1 | 2021-09-22 | Kim Pouilly; Jérôme Bouvier; Evelyne Alecian | Beyond the dips of V807 Tau, a spectropolarimetric study of a dipper s magnetosphere | A&A 656, A50 (2021)
+  1703.02522v3 | 2017-03-07 | Joseph E. Rodriguez; Megan Ansdell; Ryan J. Oelkers | Identification of Young Stellar Variables with KELT for K2 I: Campaign 13 Taurus Dippers and Rotators | 
+  2604.22222v1 | 2026-04-24 | T. P. Freitas; J. Bouvier; B. Zaire | The circumstellar environment of the young, low-mass dipper star JH 223. Accretion and large-scale magnetic field topology | 
+### ti:"UX Ori" AND ti:"Gaia"
+### ti:"young stellar objects" AND ti:"WISE" AND au:Koenig
+  1506.05141v1 | 2015-06-16 | Xavier Koenig; Lynne Hillenbrand; Deborah Padgett | Spectroscopic Assessment of WISE-based Young Stellar Object Selection | 
+### ti:"Gaia Data Release 3: Analysis of the Gaia BP/RP spectra using the General Stellar Parameterizer"
+  2206.06138v1 | 2022-06-13 | R. Andrae; M. Fouesneau; R. Sordo | Gaia Data Release 3: Analysis of the Gaia BP/RP spectra using the General Stellar Parameterizer from Photometry | 
+### ti:"Gaia Data Release 3: Astrophysical parameters inference system"
+  2206.05864v1 | 2022-06-13 | O. L. Creevey; R. Sordo; F. Pailler | Gaia Data Release 3: Astrophysical parameters inference system (Apsis) I -- methods and content overview | A&A 674, A26 (2023)
+### ti:"Statistical Issues Often Overlooked"
+### ti:"long-period variable" AND ti:"Gaia Data Release 3"
+  2206.05745v2 | 2022-06-12 | T. Lebzelter; N. Mowlavi; I. Lecoeur-Taibi | Gaia Data Release 3: The second Gaia catalogue of Long-Period Variable candidates | A&A 674, A15 (2023)
+### ti:"Gaia Focused Product Release" AND ti:"long-period variables" ERROR no element found: line 1, column 0
+### ti:"eROSITA" AND ti:"first all-sky survey" AND ti:"X-ray catalogue" ERROR no element found: line 1, column 0
+### ti:"nova-like" AND ti:"low state" AND ti:"Gaia" ERROR no element found: line 1, column 0
+### ti:"VY Scl" AND ti:"low states" ERROR no element found: line 1, column 0
+### ti:"R Coronae Borealis" AND ti:"Gaia" AND ti:"chromatic" ERROR no element found: line 1, column 0
+### ti:"Gaia Data Release 3: Cataclysmic variables" ERROR no element found: line 1, column 0
+### ti:"Gaia Data Release 3" AND ti:"Specific processing and validation of all-sky RR Lyrae" ERROR no element found: line 1, column 0

@@ -1,0 +1,20 @@
+﻿total files: 3157
+total MB: 487,6
+data        312,5 MB
+results     101,6 MB
+scratch      73,0 MB
+docs          0,3 MB
+src           0,2 MB
+tests         0,0 MB
+--- files > 20 MB
+    25,6 MB  C:\Users\wmull\src\Gaia-Long-Dimming-Discovery-Project\data\bright_n40_s1.parquet
+    25,6 MB  C:\Users\wmull\src\Gaia-Long-Dimming-Discovery-Project\data\mm_bright_n40_s1.parquet
+    38,8 MB  C:\Users\wmull\src\Gaia-Long-Dimming-Discovery-Project\data\known_issue\gaia-dr4-known-issue-APValuesHalpha\fixed_Halpha_ap_xp_epoch.csv
+    22,1 MB  C:\Users\wmull\src\Gaia-Long-Dimming-Discovery-Project\results\bright_n40_s1_scored.parquet
+    23,5 MB  C:\Users\wmull\src\Gaia-Long-Dimming-Discovery-Project\results\bright_n40_s1_scored2.parquet
+    27,4 MB  C:\Users\wmull\src\Gaia-Long-Dimming-Discovery-Project\results\mm_bright_n40_s1_mm_scored.parquet
+    35,3 MB  C:\Users\wmull\src\Gaia-Long-Dimming-Discovery-Project\scratch\2612.04247.pdf
+--- git user
+Wilhelm Muller
+wmull21@gmail.com
+DONE

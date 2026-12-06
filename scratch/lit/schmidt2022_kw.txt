@@ -1,0 +1,42 @@
+5: normal F3V star KIC 8462852 (Boyajian’s star) was observed to exhibit infrequent dips in brightness that have not been satisfactorily explained. A previous paper reported the first results of a search
+7: with low rates of dipping, referred to as “slow dippers” in Paper I, have been identified. The dippers occupy a limited region of the HR diagram and an apparent clustering in space is found. This
+8: latter feature suggests that these stars are attractive targets for SETI searches. Keywords: stars:peculiar–stars:variable:general Table 1: The Dipper Candidates NSVS Sexegessimal NSVS ASAS-SN Number
+9: Designation $N_{dips}$ $D_{max}$ $N_{dips}$ $D_{max}$ $N_{humps}$ $T_{obs}$ $R_{dips}$ (1) (2) (3) (4) (5) (6) (7) (8) (9) mag mag days yr -1 1933490 J025354.50+534120.6 7 0.97 2 0.16 2 1210 0.6
+14: from the Kepler mission, citizen scientists of the Planet Hunters Project discovered several scattered groups of dips in the light curve of the otherwise constant F3V star KIC 8462858 [ 3 , a.k.a.
+15: Boyajian’s star;] . Another episode of dipping was observed four years later [ 2 ] . Additionally, Schaefer [13] showed that the star slowly dimmed over a century of Harvard archival plates. This
+21: declinations for a total coverage of 11,400 square degrees, a little more that a quarter of the entire sky. II The Candidates The identification of dipper candidates followed the procedures described
+22: in Paper I as clarified by Schmidt [15] . Briefly, the photometry from the Northern Sky Variable Survey [ 20 , NSVS;] was searched digitally for stars with dips that were at least $3\sigma_{cont}$
+23: below the continuum level 1 1 1 As in Paper I, we shall refer to the quiescent intervals between dips as the continuum. Its median magnitude will be denoted by $m_{cont}$ and the standard deviation of
+24: individual measurements about it, excluding the dips, by $\sigma_{cont}.$ . In the present project, 485 stars were selected from among the 2.7 million stars with acceptable NSVS photometry 2 2 2 For a
+25: star to be included in the initial computerized search for candidates its light curve was required to have at least 30 data points in the NSVS that met the criteria described by Wozniak et al. [20] to
+26: be deemed “good”. . The NSVS light curves and sky images for these stars were examined manually and stars were rejected according to criteria 1 and 2 from Schmidt [15] and criterion 3 from Paper I.
+27: Finally, light curves from the All Sky Automated Survey Survey for Supernovae [ 16 , 9 , ASAS-SN;] were downloaded and examined to reject further stars (criterion 4 from Paper I). The ASAS-SN
+29: observations has been adjusted to bring the continuum magnitudes of V and g into agreement. Table 1 is the final list of the 15 slow dipper candidates that satisfied all of the criteria. Their NSVS
+30: light curves are plotted in Figure 1. As in Paper I, we do not show the ASAS-SN light curves since they are essentially constant with a few isolated dips. In Paper I we identified six stars as rapid
+31: dippers. Since then, further information has appeared in the International Variable Star Index 3 3 3 https://www.aavso.org/vsx (VSX)that casts doubt on this category. Additionally, no rapid dippers
+33: in column 2. Column 3 lists the number of dips more than $3\sigma_{cont}$ below the continuum in the NSVS light curve, $N_{dips}$ , (including the dip that was used to identify the candidate) while
+35: $3\sigma_{cont}$ above the continuum in the ASAS-SN light curves, $N_{humps}$ , and column 8 gives the duration of coverage of the ASAS-SN data, $T_{obs}$ . This latter is essentially the total
+36: elapsed time of the observations minus the seasonal gaps. Column 9 contains the rate of dipping $R_{dips}=N_{dips}/T_{obs}$ , expressed in dips per year. Figure 1: The NSVS light curves for the stars
+37: classified as slow dippers. The upper horizontal line is the continuum level and the lower line is three standard deviations below it. III Discussion Table 2 presents other properties of the dipper
+38: candidates. The slow dippers from Paper I and Boyarjian’s star are also included with some updated information. The first column contains the NSVS number of each star. Columns 2 and 3 list the
+40: 4 and 5. The last three columns are explained below. III.1 Photometric Properties The ASAS-SN light curves have dipping rates, $R_{dips}$ , that range from 0.0 to 0.8 $yr^{-1}$ with an average of 0.4.
+41: A Kolmogorov-Smirnov test failed to demonstrate a statistically significant difference in the distributions of $R_{dips}$ between the slow dippers of Paper I and those of the present sample.
+42: Boyajian’s star also falls within the same range. This is consistent with the slow dippers from both papers and Boyajian’s star all being the same type of star. Table 2: Other Properties of the
+43: Candidates NSVS $\pi$ $\sigma_{\pi}$ $T_{eff}$ $Log(L/L_{\sun})$ $x^{\prime}$ $y^{\prime}$ $z^{\prime}$ (1) (2) (3) (4) (5) (6) (7) (8) mas K pc pc pc Stars from this paper 1933490 1.446 1.2% 3999
+51: of the HR diagram containing the slow dipper candidates from Paper I (large squares) and the dipper candidates from this paper (large circles). The small dots are the statistical sample from Gaia as
+52: described in Paper I. The two quadrilaterals delineated by light lines are the boxes defined in Paper I to encompass the dipper candidates. Figure 2: The HR diagram of the dipper candidates. Squares,
+53: circles, and a star represent slow dippers from Paper I, dipper candidates from the present paper, and Boyajian’s star, respectively. The small dots represent the statistical sample from Paper I. The
+55: dippers from the present sample fall outside of the boxes from Paper I. To reassess the significance of the grouping of these stars in the HR diagram, we have defined a larger rectangular box,
+56: delineated by bold lines, that encompasses all of the dippers; it is bounded by effective temperatures from 4000K to 7050K and logarithmic luminosities from -0.65 to 1.88. Twenty-nine of the 30 slow
+57: dippers from both studies fall within the box. The remaining one, NSVS 8233191, is not plotted because it lacks a luminosity in DR2. The larger box contains 66.8% of the statistical sample (compared
+61: two separate regions proposed previously. Figure 3: a) The distribution of the dipper candidates on the sky. The slow dippers are represented by circles, and Boyajian’s star by a star. The solid curve
+63: region. b) and c) The distribution of the slow dippers in the $x^{\prime}z^{\prime}$ and $x^{\prime}y^{\prime}$ planes, respectively. Filled circles denote stars between $\alpha=254\arcdeg$ and
+64: $303\arcdeg$ and open circles represent stars outside this region. Boyajian’s star is represented by a star and the sun by the usual symbol. III.3 Distribution on the Sky The locations of the dipper
+66: of 12 dippers (plus Boyajian’s star) between 254° and 303° of right ascension while the density of stars elsewhere is much sparser. We will consider the NSVS tiles 4 4 4 The NSVS was organized into
+72: between the two studies, the possibility that the clump resulted from a shift in the criteria can not be ruled out. To address this, we will take advantage of the fact that the clump is confined to
+74: declination strip at a time, there should be no systematic shift in the criteria between the two sides of the Paper I field. The 1,337,101 stars in the clump region represent 0.581 of the 2,302,237
+77: real. III.4 Spatial Distribution Using the EDR3 parallaxes we calculated the Cartesian coordinates of all the dipper candidates in a frame where the origin is at the sun, the $x^{\prime}$ axis is in
+84: consistent with these stars forming a physically significant group. Since no fully satisfactory explanation for the behavior of Boyajian’s star, and by extension the dipper candidates, has been found,
+90: With these considerations in mind, I suggest that the dippers in the clump and other stars in the same region would be appropriate targets for SETI searches. IV Conclusions 1. We have finished
+91: searching the region between $\delta$ = +22°and +68° for analogs to Boyajian’s star. This has yielded 15 more slow dippers. 2. No new rapid dippers were found in the present study. 3. With the
+92: addition of the new candidates, the dippers still occupy a restricted region of the HR diagram. 4. There is an over density of slow dippers in a region of the sky centered on

@@ -1,0 +1,6 @@
+IPHAS rows 1647, usable field stars 365
+IPHAS DR2 r-Ha vs r-i (epoch 2007-06): N field=261 in 0.3<rmi<1.6; locus at target rmi=0.67: 0.311; target rmha=0.48; residual=+0.169 = +3.5 x robust sd (0.048); field fraction as extreme: 0.0%
+VPHAS rows (primary, excl. target) 2244
+VPHAS+ DR2 r-Ha vs r-i: N field=335 in 0.3<ri<1.6; locus at target ri=0.63: 0.226; target rha=0.62; residual=+0.394 = +8.5 x robust sd (0.046); field fraction as extreme: 0.0%
+VPHAS+ DR2 u-g vs g-r (UV excess = negative residual): N field=106 in 0.4<gr<2.0; locus at target gr=1.02: 0.524; target ug=-0.58; residual=-1.104 = -6.8 x robust sd (0.162); field fraction as extreme: 0.0%
+VPHAS epochs of target: see MJDu/MJDHa columns in II/341 (not printed)

@@ -1,0 +1,177 @@
+## Gaia17akq
+{"VSXObjects":{"VSXObject":[{"Name":"Gaia17akq","AUID":"000-BMF-838","RA2000":"260.52217","Declination2000":"-42.45833","VariabilityType":"VAR","MaxMag":"17.9 G","MinMag":"19.5 G","Discoverer":"Gaia","Category":"Variable","OID":"477382","Constellation":"Sco"}]}}
+SIMBAD: 404 <!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f8fafc">
+  <title>Page unavailable â CDS</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-synthesis: none;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      background: #f8fafc;
+      color: #172b45;
+    }
+    .topline {
+      height: 5px;
+      background: linear-gradient(90deg, #1c4e83, #3c9db6);
+    }
+    .site-header {
+      padding: 34px clamp(24px, 7vw, 110px);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 700;
+      color: #54718f;
+    }
+    main {
+      width: min(1180px, 100%);
+      margin: auto;
+      padding: 48px clamp(24px, 7vw, 110px) 90px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(220px, 1fr);
+      align-items: center;
+      gap: clamp(40px, 7vw, 110px);
+    }
+    .status {
+      color: #2a7898;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      font-weight: 700;
+      margin: 0 0 18px;
+    }
+    .status::before {
+      content: "";
+      display: inline-block;
+    
+## Gaia19apf
+{"VSXObjects":{"VSXObject":[{"Name":"Gaia19apf","RA2000":"181.04791","Declination2000":"-49.82992","VariabilityType":"VAR","MaxMag":"16.4 G","MinMag":"18.2 G","Discoverer":"Gaia","Category":"Variable","OID":"686546","Constellation":"Cen"}]}}
+SIMBAD: 404 <!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f8fafc">
+  <title>Page unavailable â CDS</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-synthesis: none;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      background: #f8fafc;
+      color: #172b45;
+    }
+    .topline {
+      height: 5px;
+      background: linear-gradient(90deg, #1c4e83, #3c9db6);
+    }
+    .site-header {
+      padding: 34px clamp(24px, 7vw, 110px);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 700;
+      color: #54718f;
+    }
+    main {
+      width: min(1180px, 100%);
+      margin: auto;
+      padding: 48px clamp(24px, 7vw, 110px) 90px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(220px, 1fr);
+      align-items: center;
+      gap: clamp(40px, 7vw, 110px);
+    }
+    .status {
+      color: #2a7898;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      font-weight: 700;
+      margin: 0 0 18px;
+    }
+    .status::before {
+      content: "";
+      display: inline-block;
+    
+## Gaia19dss
+{"VSXObjects":{"VSXObject":[{"Name":"ZTF J190408.09+020844.7","RA2000":"286.03375","Declination2000":"2.14576","VariabilityType":"SR","Period":"33.8131667","Epoch":"2458268.8637","MaxMag":"16.015 r","MinMag":"(0.144) r","Discoverer":"Zwicky Transient Facility (ZTF)","Category":"Variable","OID":"1821397","Constellation":"Aql"},{"Name":"Gaia19dss","AUID":"000-BNG-453","RA2000":"286.03471","Declination2000":"2.14250","VariabilityType":"NL\/VY:","MaxMag":"18.0 G","MinMag":"20.0 G","Discoverer":"Gaia; B. Sesar et al.","Category":"Variable","OID":"844620","Constellation":"Aql"}]}}
+SIMBAD: 404 <!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f8fafc">
+  <title>Page unavailable â CDS</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-synthesis: none;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      background: #f8fafc;
+      color: #172b45;
+    }
+    .topline {
+      height: 5px;
+      background: linear-gradient(90deg, #1c4e83, #3c9db6);
+    }
+    .site-header {
+      padding: 34px clamp(24px, 7vw, 110px);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 700;
+      color: #54718f;
+    }
+    main {
+      width: min(1180px, 100%);
+      margin: auto;
+      padding: 48px clamp(24px, 7vw, 110px) 90px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(220px, 1fr);
+      align-items: center;
+      gap: clamp(40px, 7vw, 110px);
+    }
+    .status {
+      color: #2a7898;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      font-weight: 700;
+      margin: 0 0 18px;
+    }
+    .status::before {
+      content: "";
+      display: inline-block;
+    

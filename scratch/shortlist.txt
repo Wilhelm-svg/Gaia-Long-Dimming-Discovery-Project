@@ -1,0 +1,26 @@
+shortlist: 11
+  DataLink 9/9
+{"Name": "Gaia19cvt", "source_id": 5858401671681943552, "col_slope": 0.001, "col_slope_err": 0.026, "n_col_faint": 7, "colour": "GREY", "sm_n": 27, "verdict": "SM_WEAK", "sm_pairs": 12, "sm_max_dG": 4.17, "sm_max_dSM": 0.73, "vsx_name": "Gaia19cvt", "vsx_type": "NL/VY:"}
+{"Name": "Gaia19cbi", "source_id": 5310712325515083904, "col_slope": 0.182, "col_slope_err": 0.008, "n_col_faint": 21, "colour": "GREY", "sm_n": 19, "verdict": "SM_NO_OVERLAP", "vsx_name": "V0487 Vel", "vsx_type": "DYPer"}
+{"Name": "Gaia19epi", "source_id": 4061336747511224704, "col_slope": -0.123, "col_slope_err": 0.376, "n_col_faint": 4, "colour": "NA", "sm_n": 20, "verdict": "SM_NO_OVERLAP", "vsx_name": "USNO-B1.0 0624-0714832", "vsx_type": "ZAND:"}
+{"Name": "Gaia19bis", "source_id": 5952026151942675328, "col_slope": 0.747, "col_slope_err": 0.139, "n_col_faint": 6, "colour": "DUST_LIKE", "sm_n": 24, "verdict": "SM_NO_OVERLAP", "vsx_name": "Gaia19bis", "vsx_type": "VAR"}
+{"Name": "Gaia18cdk", "source_id": 3446338524893294080, "col_slope": -0.318, "col_slope_err": 0.239, "n_col_faint": 3, "colour": "GREY", "vsx_name": "Gaia18cdk", "vsx_type": "YSO:"}
+{"Name": "Gaia17akq", "source_id": 5959498364248569088, "col_slope": 0.282, "col_slope_err": 0.121, "n_col_faint": 8, "colour": "PARTIAL", "sm_n": 20, "verdict": "SM_NO_OVERLAP", "vsx_name": "Gaia17akq", "vsx_type": "VAR"}
+{"Name": "Gaia19aow", "source_id": 4319330107178019200, "col_slope": 0.003, "col_slope_err": 0.081, "n_col_faint": 11, "colour": "GREY", "vsx_name": "Gaia19aow", "vsx_type": "VAR"}
+{"Name": "Gaia19dpn", "source_id": 6099341507268272384, "col_slope": 0.181, "col_slope_err": 0.05, "n_col_faint": 20, "colour": "GREY", "sm_n": 25, "verdict": "SM_NO_OVERLAP", "vsx_name": "Gaia19dpn", "vsx_type": "*"}
+{"Name": "Gaia19fir", "source_id": 6424491246195029888, "col_slope": 0.328, "col_slope_err": 0.236, "n_col_faint": 4, "colour": "PARTIAL", "sm_n": 4, "verdict": "SM_NO_OVERLAP", "vsx_name": null, "vsx_type": null}
+{"Name": "Gaia19ddq", "source_id": 1974731890040785664, "col_slope": null, "col_slope_err": null, "n_col_faint": null, "colour": "NA", "vsx_name": "NSV 13919", "vsx_type": "YSO"}
+{"Name": "Gaia19ddg", "source_id": 1716324662977343104, "col_slope": 0.14, "col_slope_err": 0.125, "n_col_faint": 13, "colour": "GREY", "vsx_name": null, "vsx_type": null}
+     Name best_class      gmag    bp_rp     abs_g        dec  depth  faint_span_d  col_slope    colour       verdict  sm_max_dSM               vsx_name vsx_type
+Gaia19cvt        NaN 16.616438 1.520566  1.827309 -66.348412  4.510        1485.1      0.001      GREY       SM_WEAK        0.73              Gaia19cvt   NL/VY:
+Gaia19cbi        RCB  7.612502 3.182638 -4.023909 -54.040920  4.056        1601.0      0.182      GREY SM_NO_OVERLAP         NaN              V0487 Vel    DYPer
+Gaia19epi       SYST 16.148031 5.513492  2.572216 -27.500438  3.348        1717.4     -0.123        NA SM_NO_OVERLAP         NaN USNO-B1.0 0624-0714832    ZAND:
+Gaia19bis        NaN 17.308662 1.380957  3.295703 -45.750697  2.110        1675.5      0.747 DUST_LIKE SM_NO_OVERLAP         NaN              Gaia19bis      VAR
+Gaia18cdk        NaN 18.957457 2.406671       NaN  30.857682  1.770         612.6     -0.318      GREY           NaN         NaN              Gaia18cdk     YSO:
+Gaia17akq        NaN 18.341946 2.026232       NaN -42.458342  1.730         566.7      0.282   PARTIAL SM_NO_OVERLAP         NaN              Gaia17akq      VAR
+Gaia19aow  SOLARLIKE 17.612175 1.554707  4.382778  13.369442  1.680          97.6      0.003      GREY           NaN         NaN              Gaia19aow      VAR
+Gaia19dpn  SOLARLIKE 17.413021 2.209395  8.050616 -44.891537  1.620         184.4      0.181      GREY SM_NO_OVERLAP         NaN              Gaia19dpn        *
+Gaia19fir        AGN 19.833883 0.653776       NaN -68.594886  1.264         800.9      0.328   PARTIAL SM_NO_OVERLAP         NaN                    NaN      NaN
+Gaia19ddq        NaN 16.459463 1.936279  6.763003  47.213607  1.188         555.8        NaN        NA           NaN         NaN              NSV 13919      YSO
+Gaia19ddg        AGN 18.873888 0.506907       NaN  77.319081  1.140         851.8      0.140      GREY           NaN         NaN                    NaN      NaN
+DONE

@@ -1,0 +1,2893 @@
+  
+ 
+ 
+ Gaia20dsk: A new MNor discovered by the GLORIOUS collaboration 
+ 
+ 
+ 
+   
+ 
+ 
+  // Restore the saved color scheme preference, or
+  // enact the browser preference if "automatic", 
+  // without expecting DOM load to have completed.
+  //
+  // Also restore any saved readingmode and ToC display preferences.
+  function initializeReadingPreferences() {
+    let saved_theme = localStorage.getItem("ar5iv_theme") || "automatic";
+    if (saved_theme === "automatic") {
+      if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        saved_theme = "dark";
+      }
+    }
+    if (saved_theme == "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      document.documentElement.setAttribute("data-theme", "light");
+    }
+
+    const tocDisplay = localStorage.getItem('arxiv_html_paper_toc_display');
+    if (tocDisplay) {
+      document.documentElement.setAttribute("data-toc-display", tocDisplay);
+    }
+    const readingMode = localStorage.getItem('arxiv_html_paper_reading_mode');
+    if (readingMode) {
+      document.documentElement.setAttribute("data-reading-mode", readingMode);
+    }
+  }
+  // Run as soon as JS starts, to minimize repainting
+  initializeReadingPreferences();
+ 
+ 
+ 
+ 
+ 
+ 
+  
+  
+  /* Reading mode hides the chrome and the empty .arxiv-html-header marker: the pinned JS reads
+     the marker's display to know which way to toggle. The marker draws no box. */
+  .arxiv-html-header { display: contents; }
+  html[data-reading-mode="enabled"] :is(.arxiv-html-site-chrome, .arxiv-html-header, .ds-site-footer) { display: none; }
+  /* The paper controls' icons are blocks, so they sit centred (the pinned JS shows the theme
+     icon by making its span a block). */
+  .arxiv-html-site-chrome .ds-site-header-tools svg { display: block; width: 18px; height: 18px; flex-shrink: 0; fill: currentColor; }
+  /* ar5iv dims every image in dark mode and puts it on a white wash, for paper figures;
+     arXiv's own render as they are (the logo on the bar, the funder logos on their white
+     chips). Important: ar5iv's dark rules are unlayered, as specific as
+     :root:not([data-theme]) img:not(.ltx_no_dark_filter). */
+  :is(.ds-site-header, .ds-site-footer) img { filter: none !important; }
+  .ds-site-header img { background-color: transparent !important; }
+
+  /* Wide (the theme's 1280px): the theme lays the body out as a grid whose full-width top rows
+     were the band's and its sticky reader bar's. The band takes the first and scrolls away; the
+     header, the paper's bar (no site navigation, the paper's controls), takes the second and
+     stays in view, the one sticky bar, with the anchor clearance that requires (DESIGN-POLICIES).
+     The controls show their names. */
+  @media (min-width: 1280px) {
+    html { scroll-padding-top: 80px; }
+    .arxiv-html-site-chrome { display: contents; }
+    .arxiv-html-site-chrome > #ds-announcement { grid-area: announce; }
+    .arxiv-html-site-chrome > .ds-site-header { grid-area: header; position: sticky; top: 0; z-index: 3; }
+    .arxiv-html-site-chrome .tool-icon { display: none; }
+  }
+  /* Narrow: the header scrolls away, and the controls show icons (names kept for screen
+     readers; Why HTML? goes). The theme's contents panel is fixed below where its old sticky
+     bar was, and hidden only once the reader has closed it, so until then it is an invisible box
+     over the header and the paper: it shows only while open, under the chrome, in its place in
+     the page. The paper's footer (build logs, reporting instructions) keeps the text's side
+     inset; the theme gives it none, so it met the screen edges. */
+  @media (max-width: 1279px) {
+    .arxiv-html-site-chrome .tool-wide { display: none; }
+    .arxiv-html-site-chrome .tool-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    html:not([data-toc-display="block"]) .ltx_page_navbar { display: none; }
+    .ltx_page_navbar { position: absolute; top: auto; }
+    .arxiv-html-footer { padding-inline: 1rem; }
+  }
+  
+ 
+ Skip to main content 
+ 
+   
+     
+       Report GitHub Issue 
+       × 
+     
+
+     
+       Title: 
+       
+
+       Content selection saved. Describe the issue below: 
+
+       Description: 
+        
+     
+
+     
+       Submit without GitHub 
+       Submit in GitHub 
+     
+   
+  
+  
+  
+  
+ 
+    
+   
+     
+   
+   
+     
+         
+     
+   
+      Why HTML? 
+     
+          Report Issue 
+          
+           Back to Abstract 
+     
+     
+          Download PDF 
+          
+           Contents 
+     
+     
+          Reading mode 
+     
+     
+                         Colour theme 
+       
+  
+  
+ 
+ 
+   Abstract   
+    1  Introduction   
+    2  Properties of Gaia20dsk  
+ 
+    2.1  Location and distance   
+    2.2  Light curve   
+  
+    3  Spectroscopic observations  
+ 
+    3.1  Photosphere of Gaia20dsk: Identification and subtraction   
+    3.2  Line profiles   
+  
+    4  Spectral energy distribution   
+    5  Analysis  
+ 
+    5.1  Accretion luminosities from the SED   
+    5.2  Accretion luminosities from empirical relationships   
+    5.3  Stellar parameters and mass accretion rate   
+  
+    6  Discussion   
+    7  Conclusion  
+ 
+   Acknowledgements   
+  
+   References   
+    A  ATLAS data filtering   
+    B  WISE data analysis  
+ 
+    B.1  Effect of contamination   
+    B.2  Data filtering   
+  
+    C  Line profiles and gaussian fits of accretion tracers   
+    D  Flux densities used for the SED   
+    E  Stellar parmeters and accretion properties   
+  
+ 
+ 
+ 
+   
+    License: arXiv.org perpetual non-exclusive license
+   
+   
+arXiv:2601.16826v1 [astro-ph.SR] 23 Jan 2026 
+  
+ 
+ Gaia20dsk: A new MNor discovered by the GLORIOUS collaboration 
+ 
+ 
+ Patrik E. Németh
+   
+  Affiliation:  Konkoly Observatory, HUN-REN Research Centre for Astronomy and Earth Sciences, MTA Centre of Excellence, Konkoly-Thege Miklós út 15-17, 1121 Budapest, Hungary
+ 
+  Affiliation:  Institute of Physics and Astronomy, ELTE Eötvös Loránd University, Pázmány Péter sétány 1/A, 1117 Budapest, Hungary
+    
+     
+ Fernando Cruz-Sáenz de Miera
+   
+  Affiliation:  Konkoly Observatory, HUN-REN Research Centre for Astronomy and Earth Sciences, MTA Centre of Excellence, Konkoly-Thege Miklós út 15-17, 1121 Budapest, Hungary
+ 
+  Affiliation:  Institut de Recherche en Astrophysique et Planétologie, Université de Toulouse, UT3-PS, OMP, CNRS, 9 av. du Colonel-Roche, 31028 Toulouse Cedex 4, France
+    
+     
+ Ágnes Kóspál
+   
+  Affiliation:  Konkoly Observatory, HUN-REN Research Centre for Astronomy and Earth Sciences, MTA Centre of Excellence, Konkoly-Thege Miklós út 15-17, 1121 Budapest, Hungary
+ 
+  Affiliation:  Institute of Physics and Astronomy, ELTE Eötvös Loránd University, Pázmány Péter sétány 1/A, 1117 Budapest, Hungary
+ 
+  Affiliation:  Max Planck Institute for Astronomy, Königstuhl 17, 69117 Heidelberg, Germany
+    
+     
+ Eleonora Fiorellino
+   
+  Affiliation:  Instituto de Astrofísica de Canarias, IAC, Vía Láctea s/n, 38205 La Laguna (S.C.Tenerife), Spain
+ 
+  Affiliation:  Departamento de Astrofísica, Universidad de La Laguna, 38206 La Laguna (S.C.Tenerife), Spain
+    
+     
+ Zsófia Nagy
+   
+  Affiliation:  Konkoly Observatory, HUN-REN Research Centre for Astronomy and Earth Sciences, MTA Centre of Excellence, Konkoly-Thege Miklós út 15-17, 1121 Budapest, Hungary
+    
+     
+ Máté Szilágyi
+   
+  Affiliation:  Konkoly Observatory, HUN-REN Research Centre for Astronomy and Earth Sciences, MTA Centre of Excellence, Konkoly-Thege Miklós út 15-17, 1121 Budapest, Hungary
+    
+     
+ Michal Siwak
+   
+  Affiliation:  Mt. Suhora Astronomical Observatory, University of the National Education Commission, ul. Podchorazych 2, 30-084 Krakow, Poland
+    
+     
+ Foteini Lykou
+   
+  Affiliation:  Konkoly Observatory, HUN-REN Research Centre for Astronomy and Earth Sciences, MTA Centre of Excellence, Konkoly-Thege Miklós út 15-17, 1121 Budapest, Hungary
+    
+     
+ Mária Kun
+   
+  Affiliation:  Konkoly Observatory, HUN-REN Research Centre for Astronomy and Earth Sciences, MTA Centre of Excellence, Konkoly-Thege Miklós út 15-17, 1121 Budapest, Hungary
+    
+     
+ Péter Ábrahám
+   
+  Affiliation:  Konkoly Observatory, HUN-REN Research Centre for Astronomy and Earth Sciences, MTA Centre of Excellence, Konkoly-Thege Miklós út 15-17, 1121 Budapest, Hungary
+    
+     
+ Zsófia Marianna Szabó
+   
+  Affiliation:  Konkoly Observatory, HUN-REN Research Centre for Astronomy and Earth Sciences, MTA Centre of Excellence, Konkoly-Thege Miklós út 15-17, 1121 Budapest, Hungary
+ 
+  Affiliation:  Scottish Universities Physics Alliance (SUPA), School of Physics and Astronomy, University of St Andrews, North Haugh, St Andrews, KY16 9SS, UK
+ 
+  Affiliation:  Max-Planck-Institut für Radioastronomie, Auf dem Hügel 69, 53121 Bonn, Germany
+    
+     
+ Teresa Giannini
+   
+  Affiliation:  INAF—Osservatorio Astronomico di Roma, Via di Frascati, 33, 00078 Monte Porzio Catone, Italy
+    
+     
+ Lukasz Wyrzykowski
+   
+  Affiliation:  ASI, Italian Space Agency, Vi del Politecnico snc, 00133 Rome, Italy
+ 
+  Affiliation:  Warsaw University Observatory, al. Ujazdowskie 4, 00-001 Warsaw
+Astrophysics Division, National Centre for Nuclear Research, Pasteura 7, 02-093, Warsaw, Poland
+     
+
+  Abstract 
+    
+  Context.  Among known young stellar objects (YSOs), those exhibiting the most dramatic increases in brightness due to sudden increase in mass accretion rate are eruptive young stars. Gaia20dsk is one of the Gaia-alerted young star candidates that has displayed a double, nonperiodic brightening resembling that of other young eruptive stars. 
+    
+  Aims.  The goal of this work is to determine the physical and accretion properties of Gaia20dsk to confirm its classification as an eruptive young star. 
+    
+  Methods.  We combined publicly available optical and near-infrared (NIR) photometry with our X-SHOOTER optical/NIR spectrum. In our analysis, we examined the optical and IR light curves from the bursts, reviewing the color-magnitude diagrams across different bands, reporting the detection of emission lines, and providing estimates of the star’s accretion rates during the burst. 
+    
+  Results.  The optical light curve shows two major and one brief brightening events with an maximum amplitude of    ∼  \sim    1.8 mag in the last five years.
+A classification based on spectral index indicates that Gaia20dsk is a flat-spectrum star.
+The X-SHOOTER spectrum exhibit emission lines characteristic of accreting low-to-intermediate-mass young stars, displaying features typical of MNor-type objects. The mass accretion rate is between        (   0.5  −  1.8   )   ×   10   −  6     ​   M  ⊙    /  yr   \rm(0.5-1.8)\times 10^{-6}\,M_{\odot}/yr   . 
+    
+  Conclusions.  Gaia20dsk is an eruptive YSO that exhibits photometric features similar to those of MNors, including its characteristic brightening amplitude and burst duration, along with similar spectroscopic features and accretion rates. 
+  
+ 
+ 
+ Key Words.  stars: formation; stars: medium-mass stars; stars: pre-main sequence; accretion
+ 
+ 
+ 
+  1  Introduction 
+
+ 
+ Young stellar objects (YSOs) display photometric variability in both optical and infrared (IR) bands over timescales ranging from minutes to centuries  ( Carpenter et al., 2001 ;  Siwak et al., 2018 ;  Herbst et al., 1994 ;  Kóspál et al., 2012 ;  Cody et al., 2014 ) .
+This variability can be attributed to fluctuations in accretion rates, changes in line-of-sight extinction, or the rotation of accretion hot or cold spots  ( Fischer et al., 2023 , for a review, see) . 
+ 
+ 
+ Among the YSOs, the eruptive young stars exhibit the largest increases in brightness.
+These events are caused by the sudden increase in the mass accretion rate.
+Historically, these stars have been separated into two classes based on the extent of their brightness variations and the duration of the events.
+EX Lupi-type objects (EXors) undergo outbursts of two to four magnitudes that last from a few months to a year and their mass delivery mechanism is consistent with magnetospheric accretion, albeit at a higher intensity  ( Jurdana-Šepić et al., 2018 ) .
+The spectra of EXors closely resemble those of Class II pre-main sequence stars or classical T Tauri stars (CTTS), which are dominated by emission lines.
+Their typical mass accretion rate during the outburst is on the order of      10   −  8    −    10   −  7    ​   M  ⊙   ​   yr   −  1      10^{-8}-10^{-7}\text{M}_{\odot}\text{yr}^{-1}   .
+In contrast, FU Orionis-type stars (FUors) experience brightenings of 2.5 to 6 magnitudes, with the rise to peak brightness taking from several months to years  ( Herbig, 1977 ) .
+Their typical mass accretion rate during the outburst is on the order of      10   −  5    −    10   −  4    ​   M  ⊙   ​   yr   −  1      10^{-5}-10^{-4}\text{M}_{\odot}\text{yr}^{-1}   .
+The spectral types of FUors vary by wavelength: F–G types are observed in the optical, while K–M types dominate in the near-IR (NIR,   Hartmann and Kenyon 1996 ;  Audard et al. 2014  ).
+This wavelength-dependent spectral type is well modeled by a steady-state viscous accretion disk  ( Liu et al., 2022 , e.g.,) . 
+ 
+ 
+ The traditional distinction between FUors and EXors has become increasingly blurred with the discovery of eruptive young stars that do not fit neatly into either category. A growing number of these objects exhibit intermediate properties in terms of outburst duration, mass accretion rate, and spectroscopic features; examples include V1647 Ori  ( Aspin and Reipurth, 2009 ) , WISE 1422   −  -   6115  ( Lucas et al., 2020 ) , and PTF14jg  ( Hillenbrand et al., 2019 ) .
+These stars have been referred to by various names in the literature and one of these classes is MNors  ( Contreras Peña et al., 2017 ) .
+We note that this classification is the same as the one referring to peculiar stars in   Connelley and Reipurth (2018)   and V1647 Ori–like objects in   Fischer et al. (2023)  . 
+ 
+ 
+ Despite these well-known examples, only a few dozen eruptive YSOs have been identified so far.
+Their numbers have increased thanks to large-scale surveys and transient detection programs, such as the Gaia alert system, which monitored the sky for sudden brightness variations as part of its
+operations, including accretion outbursts.
+The Gaia Photometric Science Alerts system announced a list of objects that experienced brightening or dimming in the Gaia    G  G    photometric band  ( Hodgkin et al., 2021 ) .
+When a source experienced a brightening or fading of at least 0.15 magnitudes or a deviation that was at least six times the standard deviation of the baseline flux, an alert was generated and made publicly available  1    1 
+             1 
+            
+            
+            
+           https://gsaweb.ast.cam.ac.uk/alerts    .
+Several eruptive YSOs have been discovered through this program, including
+Gaia18dvy  ( Szegedi-Elek et al., 2020 ) ,
+Gaia19fct  ( Park et al., 2022 ) ,
+Gaia20eae  ( Cruz-Sáenz de Miera et al., 2022 ) ,
+Gaia21elv  ( Nagy et al., 2023 ) ,
+Gaia21bty  ( Siwak et al., 2023 ) ,
+Gaia20bdk  ( Siwak et al., 2025 ) ,
+Gaia23bab  ( Giannini et al., 2024 ) , and
+Gaia18cjb  ( Fiorellino et al., 2024 ) .
+These sources have been studied and published by members of the Gaia Science Alerts to Find Eruptive Young Stellar Objects (GLORIOUS) collaboration, introduced here for the first time. 
+ 
+ 
+ In this paper, we propose Gaia20dsk as another outbursting young star.
+The paper is structured as follows.
+In Section   2  , we describe the properties of Gaia20dsk.
+In Section   3  , we present the data reduction of the spectrum and its results.
+In Section   4  , we examine the spectral energy distribution (SED) and Gaia20dsk behavior based on the     J  ​  H  ​   K  s    JHK_{\rm s}    color–color diagram, using this information to classify our source.
+Section   5   details our analyses, including the determination of physical properties, calculation of the mass accretion rate, and stellar parameters.
+Finally, in Section   6  , we discuss our findings. 
+ 
+ 
+ 
+  2  Properties of Gaia20dsk 
+
+ 
+  2.1  Location and distance 
+
+ 
+ The coordinates of Gaia20dsk are      α  J2000   =     17  h   ​    20  m   ​    20.13  s     \mathrm{\alpha}_{\rm J2000}\penalty\ =\penalty\ 17^{\mathrm{h}}\penalty\ 20^{\mathrm{m}}\penalty\ 20.13^{\mathrm{s}}    and      δ  J2000   =   −    35  ∘   ​   48  ​  ′  ​   17.78  ​  ″     \mathrm{\delta}_{\rm J2000}\penalty\ =\penalty\ -35^{\circ}\penalty\ 48\arcmin\penalty\ 17.78\arcsec   , placing it within NGC6334 (see left panel of Fig.   1  ), which is a well-known star-forming region  ( Persi and Tapia, 2008 ) .
+Gaia20dsk shares a similar proper motion in right ascension with other members of the group, but with a significantly larger proper motion in declination (see the third panel from the left of Fig.   1  ), suggesting that it is not a close member of this cluster. 
+ 
+  
+   Figure 1 :   Far left: Spatial distribution of clusters from   Hunt and Reffert (2023)   in the vicinity of Gaia20dsk (shown with a star), overlaid on the DECaPS dust map  ( Zucker et al., 2025 ) . The arrows indicate the proper motions of the cluster members. Left center: Distance distribution of the cluster members. The thick solid and dashed lines show the     d  BJ   d_{\rm BJ}    distance of Gaia20dsk and its uncertainties. Right center: Proper motion distribution of the cluster members and Gaia20dsk, shown with error bars. Far right: Cumulative reddening as a function of distance toward Gaia20dsk, based on the data from   Zucker et al. (2025)  . The red dash-dotted line indicates the most likely distance to Gaia20dsk, while the black solid and dashed lines represent     d  BJ   d_{\rm BJ}    and its uncertainties.  
+ 
+ 
+ To constrain the distance to Gaia20dsk, we used the 3D DECaPS dust map  ( Zucker et al., 2025 ) .
+The cumulative extinction along the line of sight shows a steep rise near 1700 pc (see the last panel of Fig.   1  ), which is consistent with the NGC6334 cluster distance of     1650   −  7    +  14    1650_{-7}^{+14}    pc  ( Hunt and Reffert, 2023 ) .
+Additionally,   Bailer-Jones et al. (2021)   reported a distance to Gaia20dsk of     2542   −  606    +  704    2542^{+704}_{-606}    pc.
+The estimate relies on photogeometric methods, utilizing Gaia parallax measurements along with Gaia    G  G    magnitude and      G  BP   −   G  RP    G_{\rm BP}-G_{\rm RP}    color data from Gaia EDR3.
+Owing to the embedded nature of YSOs, the use of the parallax of a single object to estimate its distance is highly uncertain.
+In the following, we describe how we used both the distance to NGC 6334 (    d  NGC   d_{\rm NGC}   ) from   Hunt and Reffert (2023)   and the   Bailer-Jones et al. (2021)   distance (    d  BJ   d_{\rm BJ}   ) to calculate the physical parameters of Gaia20dsk and its accretion. 
+ 
+ 
+ 
+  2.2  Light curve 
+
+ 
+ The multiband light curve of the Gaia20dsk is shown in Fig.   2  .
+The quiescent magnitude of the star is     G  ∼     G\sim   19 mag.
+Gaia20dsk began brightening in 2019 October and continued brightening for approximately one-and-a-half years before reaching a peak brightness level of 17.2 mag (    Δ  ​  G   \Delta G    = 1.8 mag).
+Gaia20dsk remained at that level until late 2021, when it began to dim.
+In 2022, the Gaia photometry showed a few bright points, suggesting another brightening event.
+Starting in 2023 February, the source brightened for the third time at a much faster rate than during the previous episodes and reached a peak of 17.4 mag.
+For the Gaia measurements, we calculated the uncertainties using the empirical method first presented in   Kruszyńska et al. (2022)  . 
+ 
+   
+   Figure 2 :   Gaia20dsk light curve. Gaia    G  G    photometry is represented by black dots, with error bars similar in size to or smaller than the data points. ATLAS    o  o    weekly median photometry is shown in orange. The WISE     W  ​  1   W1    and     W  ​  2   W2    bands are represented by blue and red dots, shifted by 9.5 mag for clarity. The dashed vertical line indicates the date of the X-SHOOTER measurements. The three triangles at the bottom of the plot mark the first major burst, which began in 2019 October (green); a short brightening event around 2022 February (blue). A second major burst that started in 2023 February (brown).  
+ 
+ 
+ We complemented our Gaia light curve with data from the Asteroid Terrestrial-impact Last Alert System (ATLAS;   Tonry et al. 2018  ), utilizing reduced photometry from the ATLAS Forced Photometry server  ( Shingles et al., 2021 ) .
+ATLAS has data in two photometric bands:    o  o    (     λ  eff   =  662.98   \lambda_{\rm eff}=662.98    nm) and    c  c    (     λ  eff   =  518.24   \lambda_{\rm eff}=518.24    nm).
+Gaia20dsk was only detected in the    o  o    band.
+To ensure that we used only high-quality photometry, we applied selection criteria based on the      c  ​  h  ​  i   /  N   chi/N    value (as reported by the ATLAS pipeline, which reflects the reduced     χ  2   \rm\chi^{2}    from the point spread function (PSF), fitting of individual measurements), signal-to-noise ratio (S/N), and the width at half maximum (FWHM) of the PSF fit.
+Details of this filtering process are provided in Appendix   A  .
+After refining the dataset, we computed weekly median values to improve the clarity of the light curve.
+The brightening in the    o  o    band was confirmed after a careful visual inspection of the target and the surrounding stars.
+The final    o  o    band light curve is shown in Fig.   2  .
+When Gaia20dsk was in quiescence, it was not detected in the    o  o    band.
+A brief brightening event that started in 2022 February (blue triangle in Fig.   2  ) was observed by ATLAS in the    o  o    band, although it was not fully captured by Gaia.
+The most recent brightening event, which began in early 2023, has remained in a plateau phase since mid-2023. 
+ 
+ 
+ We constructed the mid-IR (MIR) light curve of Gaia20dsk using NEOWISE  ( Mainzer et al., 2014 )  data.
+Given the relatively large beam size of WISE (     F  ​  W  ​  H  ​   M  W1    =   6.1  ​  ″    FWHM_{\rm W1}=6.1\arcsec   ,      F  ​  W  ​  H  ​   M  W2    =   6.4  ​  ″    FWHM_{\rm W2}=6.4\arcsec   ), flux contamination from foreground or background sources, or source blending, could affect the measured brightness  ( Ribas et al., 2014 ;  Dennihy et al., 2020 ) .
+To assess the potential contamination, we examined higher-resolution images from 2MASS  ( Skrutskie et al., 2006 ) , Spitzer  ( Werner et al., 2004 ) , and VIRAC  ( Smith et al., 2018 ) .
+We overplotted circles with radii of      1.3  ×  F   ​  W  ​  H  ​   M   W  ​  1     1.3\times FWHM_{W1}    and      1.3  ×  F   ​  W  ​  H  ​   M   W  ​  2     1.3\times FWHM_{W2}    around the coordinates of Gaia20dsk to simulate the WISE beam size (see Fig.   10  ).
+We defined this search area according to the WISE documentation  2    2 
+               2 
+              
+              
+              
+             https://wise2.ipac.caltech.edu/docs/release/allsky/expsup/sec4_4c.html    .
+The images revealed a stronger source near our defined search radius; however, the source is not entirely contained within it.
+Additionally, none of the images underwent an active deblending process, as indicated by the WISE  Active deblending  quality parameter  3    3 
+               3 
+              
+              
+              
+             https://wise2.ipac.caltech.edu/docs/release/neowise/expsup/sec2_1a.html#w1sat    .
+We find that the influence of this source on our data is negligible, and thus no correction was applied (see Appendix   B  ). 
+ 
+ 
+ After checking the images, we applied filtering based on the quality parameters provided by the NEOWISE-R Single Exposure (L1b) Source Table.
+The details of this filtering process are provided in Appendix   B  .
+Between 2020 August and 2021 March, Gaia20dsk brightened by 0.33  mag in     W  ​  1   W1    and by 0.5  mag in     W  ​  2   W2    (see Fig.   2  ).
+This event appears to have begun approximately five months after the first    G  G    brightening.
+The brightening event after 2023 was not as clear in the WISE bands as it was in the optical bands.
+The variability of the WISE light curve is discussed in Sect.   6  . 
+ 
+ 
+ 
+ 
+  3  Spectroscopic observations 
+
+ 
+ The spectrum of Gaia20dsk was obtained on 2022 June 12 using the X-SHOOTER instrument  ( Vernet et al., 2011 ) , an echelle spectrograph mounted on the ESO Very Large Telescope at the Paranal Observatory in Chile (Program ID: 108.22LN; PI: Cruz-Sáenz de Miera).
+By covering the spectral range from 300 to 2500 nm, this instrument can simultaneously observe the ultraviolet (UVB), visible (VIS), and NIR spectra.
+We used the 0.5″   ×  \times   11″, 0.4″   ×  \times   11″, and 0.4″   ×  \times   11″size slits, providing spectral resolutions of 9700, 18400, and 11600 in the UVB, VIS, and NIR arms, respectively.
+The exposure times for UVB, VIS, and NIR regions were 1492 s, 1536 s, and 1600 s, respectively.
+Gaia20dsk was also measured with the 5″   ×  \times   11″slit to correct for slit-losses and estimate the actual flux level by scaling the narrow slit spectrum to match the broad slit spectrum. 
+ 
+ 
+ The data were reduced using the X-SHOOTER pipeline  ( Modigliani et al., 2010 ) , and corrected for tellurics using MOLECFIT  ( Smette et al., 2015 ;  Kausch et al., 2015 ) .
+The median S/N in the UVB below 556 nm is approximately 0.15, whereas in the VIS range below 750 nm the median S/N is around 2.5.
+The spectrum (see Fig.   3  ) shows an increasing flux density toward longer wavelengths and exhibits several emission lines, nine of which are known magnetospheric accretion tracers  ( Alcalá et al., 2017 ) : H   β  \beta   , H   α  \alpha   , the Ca  II  IR triplet, Pa   δ  \delta   , Pa   γ  \gamma   , Pa   β  \beta   , and Br   γ  \gamma   .
+H   β  \beta    and H   α  \alpha    are in the portion of the spectrum with low S/N; therefore, we cannot accurately estimate their line fluxes and caution should be exercised when interpreting them. 
+ 
+   
+   Figure 3 :   X-SHOOTER spectrum of Gaia20dsk. The optical part is shown in gray, while the IR range is shown in red. The spectrum is not corrected for extinction. The noisy part below 7500 Å is not shown.   
+ 
+ 
+  3.1  Photosphere of Gaia20dsk: Identification and subtraction 
+
+ 
+ The shape and flux density of emission lines utilized to determine the mass accretion rate are contaminated by the stellar photosphere.
+The spectral lines flux density and shape are influenced by the continuum level of the star, mostly due to veiling  ( Hartmann et al., 2016 ) .
+To eliminate these effects, we subtracted the photospheric contribution from the Gaia20dsk spectrum. 
+ 
+ 
+ To characterize the photosphere of Gaia20dsk, we compared its spectrum to stellar templates from the third data release of the X-SHOOTER Spectral Library (XSL;   Verro et al. 2022  ), which contains 830 spectra of 683 stars.
+Because Gaia20dsk is likely a low- to intermediate-mass YSO, we selected template stars with properties characteristic of T Tauri stars  ( Schiavon et al., 1995 )  and Herbig Ae/Be stars  ( Alecian et al., 2013 ;  Montesinos et al., 2009 ) .
+Specifically, we kept stars with effective temperatures between 4000 and 15000 K, surface gravities (    log  ⁡  g   \log g   ) between 3.0 and 4.5, and metallicities between     −  0.5   -0.5    and     +  0.5   +0.5   .
+Applying these filters resulted in a subset of 125 XSL templates. 
+ 
+ 
+ We used a portion of the optical spectrum (8770-8840 Å) of Gaia20dsk to identify its photosphere.
+This section was chosen because it was the first region containing purely absorption lines (see Fig.   4  ) and because the effects of veiling are less pronounced at these short wavelengths.
+The comparison between Gaia20dsk and the 125 templates from the XSL was performed using continuum-normalized spectra.
+We applied the  fit_continuum  function from the  specutils  4    4 
+                  4  
+                
+                
+                
+               https://specutils.readthedocs.io/en/stable/      package to the 126 spectra (125 template + Gaia20dsk) in order to determine the continuum level for normalization. 
+ 
+ 
+ Before finding the best match between Gaia20dsk and the 125 XSL stars, we accounted for the veiling and rotation of accreting stars by applying these effects to each template spectrum.
+First, we applied a barycentric velocity correction (with the  astropy  Python package) for the spectral range of Gaia20dsk.
+The template spectra were then shifted into the same velocity frame as Gaia20dsk, removing relative radial-velocity offsets and enabling a direct comparison of their spectral features.
+The templates were subsequently broadened by increasing     v  ​   sin  ⁡  i    v\sin i    using the  rotBroad  function from the  PyAstronomy  package, which implements rotational broadening following   Gray (2005)  .
+Broadening was applied over grids of    v  v    and    i  i   , with    v  v    sampled from 0 to 85 km s  -1   in steps of 15 km s  -1  , and    i  i    from 0 ∘  to 90 ∘  in steps of 15 ∘ .
+For each broadening step, we applied a series of veiling factors from 0 to 5 in steps of 0.1, using the following equation, 
+ 
+
+  
+  
+       F  temp  veil   =     F  temp   +   v  λ     1  +   v  λ      ,   F_{\mathrm{temp}}^{\mathrm{veil}}=\dfrac{F_{\mathrm{temp}}+v_{\lambda}}{1+v_{\lambda}},    
+  
+  (1)    
+ 
+ where     F  temp   F_{\rm temp}    is the continuum-normalized spectrum of the template,     v  λ   v_{\lambda}    is the veiling factor, and     F  temp  veil   F_{\rm temp}^{\rm veil}    is the veiled flux density of the continuum-normalized template. 
+ 
+ 
+ We compared the Gaia20dsk spectrum to each veiled and broadened template, and computed a     χ  2   \chi^{2}   .
+Based on the     χ  2   \chi^{2}    minimization, two stars emerged as the best fitting templates with the same     χ  2   \chi^{2}   : HD 116544, and HD 188262.
+As a final decision, we adopted HD 188262. Using its effective temperature (    T  eff   T_{\rm eff}   ) together with the derived stellar luminosity of Gaia20dsk yields an age of 0.5–1.4 Myr (see Sect.   5  ), consistent with the expected evolutionary stage of a Class I or flat spectrum (FS) source  ( Evans et al., 2009 ) .
+By contrast, adopting the     T  eff   T_{\rm eff}    of HD 116544 implies a much younger age (&lt;0.2 Myr), characteristic of a Class 0 object  ( Evans et al., 2009 ) .
+Because Gaia20dsk is classified as a Class I or FS source (see Sect.   4  ) and its spectrum clearly shows photospheric absorption lines (which are not expected for Class 0 objects). Therefore, we adopted HD 188262 as the preferred template. 
+ 
+ 
+ The parameters that minimize     χ  2   \chi^{2}    for HD 188262 are a veiling factor of      v  λ   =  0.1   v_{\lambda}=0.1    and broadening factor of      v  ​   sin  ⁡  i    =   31  ​  km  ​   s   −  1      v\sin i=31\rm\,km\,s^{-1}   .
+HD 188262 has an effective temperature (    T  eff   T_{\rm eff}   )     5919  ±  93   5919\pm 93    K, with     log  ⁡  g   \log{g}    being 3.25, while [Fe/H] is 0.27  ( Arentsen et al., 2019 ) .
+We utilized this     T  eff   T_{\rm eff}    to determine the stellar parameters in Sect.   5.3  .
+In Fig.   4  , we show a portion of the Gaia20dsk spectrum alongside the best-fit template (top panel), the Ca  II  8542 Å line before subtraction (middle panel), and the same line after removal of the photospheric component (bottom panel). 
+ 
+ 
+ 
+                 
+   Figure 4 :   Top panel: Segment of the spectra of our target Gaia20dsk (in blue) and the best-fitting photosphere HD188262 (shown in magenta). See Sect.   3.1   for details.
+Middle panel: Example of one of the Ca  II  lines before correction with the best-fitting photosphere.
+The colors indicate the same sources as in the top panel.
+Bottom panel: Photosphere-subtracted accretion-tracing line.
+  
+ 
+ 
+ 
+  3.2  Line profiles 
+
+ 
+ The accretion tracer lines include H   β  \beta    (    λ  rest   \lambda_{\rm rest}    = 0.486 µm), H   α  \alpha    (    λ  rest   \lambda_{\rm rest}    = 0.656 µm), the Ca  II  triplet (    λ  rest   \lambda_{\rm rest}    = 0.849 µm, 0.852 µm, 0.866 µm), Pa   δ  \delta    (    λ  rest   \lambda_{\rm rest}    = 1.005 µm), Pa   γ  \gamma    (    λ  rest   \lambda_{\rm rest}    = 1.094 µm), Pa   β  \beta    (    λ  rest   \lambda_{\rm rest}    = 1.282 µm), and Br   γ  \gamma    (    λ  rest   \lambda_{\rm rest}    = 2.166 µm).
+Because veiling is wavelength-dependent, we determined it individually for each spectral line before the photosphere subtraction.
+For this, we used the photospheric template HD 188262 and the method described in Sect.   3.1  .
+We adopted the     v  ​   sin  ⁡  i    v\sin i    value derived in Sect.   3.1   and we applied Eq.   1   to compute the veiling.
+In practice, we measured the veiling from the nearby absorption features in the vicinity of each line, while excluding the emission components.
+On average, the veiling at the end of the VIS range was found to be around      ν  λ   ∼  0.5   \nu_{\lambda}\sim 0.5    (     ν  CaII   =   0.5  ±  0.1    \nu_{\mathrm{CaII}}=0.5\pm 0.1   ), increasing toward the NIR, reaching      ν  λ   ∼  3.5   \nu_{\lambda}\sim 3.5    (     ν   Pa  ​  δ    =   0.5  ±  0.1    \nu_{\mathrm{Pa\delta}}=0.5\pm 0.1   ,      ν   Pa  ​  γ    =   2.5  ±  0.1    \nu_{\mathrm{Pa\gamma}}=2.5\pm 0.1   ,      ν   Pa  ​  β    =   3.5  ±  0.6    \nu_{\mathrm{Pa\beta}}=3.5\pm 0.6   ) in the    J  J    band and up to      ν  λ   ∼  10   \nu_{\lambda}\sim 10    (     ν   Br  ​  γ    =   10.1  ±  2.5    \nu_{\mathrm{Br\gamma}}=10.1\pm 2.5   ) in the    K  K    band. 
+ 
+ 
+ After photosphere subtraction, most accretion tracer lines show slight blueshift of approximately     −  10   -10    to     −  15   -15    km s  -1  , whereas Ca  II  triplet lines show slight redshift of about     +  15   +15    km s  -1  .
+These shifts are smaller than the velocity resolution of the spectra (     Δ  ​   v  VIS    =  16   \Delta v_{\rm VIS}=16    km s  -1  ,      Δ  ​   v  NIR    =  26   \Delta v_{\rm NIR}=26    km s  -1  ) and should therefore be interpreted with caution.
+In the vicinity of Br   γ  \gamma    at 2.167 µm and H   β  \beta    at 0.486 µm, we identified a spectral peak that could not be associated with any well-known line. Therefore, we treat it as an artifact and excluded it from further analysis. 
+ 
+ 
+ Each of the corrected lines exhibits a single-peaked structure (see Figs. in Appendix   C  ).
+To determine the amplitude, central wavelength, and width of the line profile, we fit Gaussian functions to each of the lines.
+We fitted a single Gaussian for all lines using the Python  curve_fit  function, which performs a nonlinear least-squares optimization.
+In the cases where the line exhibited both broad and narrow components (Ca  II  triplet, Pa   δ  \delta   , Pa   γ  \gamma   , Pa   β  \beta   , Br   γ  \gamma   ), we fit two Gaussian components (examples shown in Figs.   13   -   19  ).
+The best-fit values are shown in Table   1  . 
+ 
+ 
+   Table 1 :   Best-fit parameters of the identified accretion-tracing lines.   5    5 
+               5 
+              
+              
+              
+             Notes.  
+    
+ 
+ 
+ 
+ Line 
+ Rest wavelength  
+                          a
+                        aa    
+                          a
+                        aa 
+                        a  a    
+                    
+                    
+                    
+                  The wavelengths are measured in air.   (Å) 
+ Peak position  
+                          b
+                        bb    
+                          b
+                        bb 
+                        b  b    
+                    
+                    
+                    
+                  Where the line shows both double and narrow components, we report the peak position for the narrow component.    (Å) 
+ Velocity shift (km s  -1  ) 
+ FWHM  
+                          c
+                        cc    
+                          c
+                        cc 
+                        c  c    
+                    
+                    
+                    
+                  When the line exhibits both broad and narrow components, we report each FWHM separately. In such cases, the column contains two values within brackets, where the first value corresponds to the broad component and the second to the narrow component.   (km s  -1  )  
+ 
+ 
+ 
+ H   β  \beta    
+ 4861.3 
+ 4861.1 
+    −  -   17   ±  \pm   2 
+ 60   ±  \pm   2  
+ 
+ H   α  \alpha    
+ 6562.8 
+ 6562.6 
+    −  -   9   ±  \pm   1 
+ 47   ±  \pm   1  
+ 
+ Ca  II  
+ 8498.0 
+ 8497.9 
+    +  +   16   ±  \pm   2 
+ [231   ±  \pm   4, 82   ±  \pm   5]  
+ 
+ Ca  II  
+ 8542.1 
+ 8541.9 
+    +  +   16   ±  \pm   1 
+ [247   ±  \pm   2, 42   ±  \pm   3]  
+ 
+ Ca  II  
+ 8662.1 
+ 8662.0 
+    +  +   13   ±  \pm   1 
+ [253   ±  \pm   6, 40   ±  \pm   4]  
+ 
+ Pa   δ  \delta    
+ 10049.8 
+ 10049.04 
+    −  -   13   ±  \pm   1 
+ [209   ±  \pm   8, 48   ±  \pm   2]  
+ 
+ Pa   γ  \gamma    
+ 10938.1 
+ 10937.8 
+    −  -   7   ±  \pm   1 
+ [245   ±  \pm   9, 32   ±  \pm   2]  
+ 
+ Pa   β  \beta    
+ 12818.1 
+ 12817.7 
+    −  -   10   ±  \pm   1 
+ [274   ±  \pm   5, 44   ±  \pm   1]  
+ 
+ Br   γ  \gamma    
+ 21655.3 
+ 21653.4 
+    −  -   8   ±  \pm   1 
+ [200   ±  \pm   4, 20   ±  \pm   3]  
+ 
+ 
+ 
+ 
+ The combined presence of a broad and narrow component is common in CTTS.
+The narrow component is thought to originate in the stellar chromosphere, while the broad component is associated with the infalling material  ( Herbig, 2008 ) .
+For Pa   δ  \delta   , we smoothed the spectrum to improve the S/N, as it was noisier than the other lines, complicating the continuum determination.
+The smoothing was performed by taking the mean flux density over three pixel wide bins. 
+ 
+ 
+ The two Balmer lines detected in our spectra, H   α  \alpha    and H   β  \beta   , both exhibit notably narrow profiles compared to the other emission lines (   ∼  \sim   250 km s  -1   on average).
+H   β  \beta    has a FWHM of 60   ±  \pm   1 km s  -1   (Fig.   11  ), whereas H   α  \alpha    is even narrower, with a FWHM of 47   ±  \pm   1 km  s  -1   (Fig.   12  ).
+The red wing of H   α  \alpha    displays shallow, elongated, and very weak emission features, which might be attributed to outflowing winds. 
+ 
+ 
+ Among the accretion tracers, the Ca  II  triplet lines are the strongest emission lines in the NIR spectra (Figs.   13   -   15  ).
+Furthermore, the Ca  II  8498  Å  line has the narrowest FWHM (231   ±  \pm   4 km s  -1  ) among the triplet, while Ca  II  8542  Å  and Ca  II  8662  Å  display similar FWHMs (247   ±  \pm   2 km s  -1   and 253   ±  \pm   6 km s  -1  ).
+Additionally, Ca  II  8498  Å  is the strongest among the triplet, while Ca  II  8662 is the weakest.
+A similar tendency was previously noted, for example by   Hamann and Persson (1992)   in their analysis of the Ca  II  triplet. 
+ 
+ 
+ In addition to the previous accretion-tracing lines, the spectrum also exhibits several jet-tracing lines, such as [S  II ] 6716 Å and [S  II ] 6731 Å, as well as outflow indicators such as [N  II ] 6548 Å and [N  II ] 6583 Å (see Figs.   20   -   23  ).
+We note that a double-peaked structure is visible in some forbidden lines, similar to that observed in EX Lupi during its outburst  ( Aspin et al., 2010 , e.g.,) .
+We detected the He  I  10 830  Å  (Fig.   24  ), which exhibits a broad absorption component that might arise from a stellar wind  ( Erkal et al., 2022 , e.g.,)  or from an outflow  ( Kwan and Fischer, 2011 , e.g.,) .
+The spectrum also shows the H 2  21218  Å  emission line (see Fig.   25  ), which is associated with shocks from molecular outflows  ( Contreras Peña et al., 2017 ) .
+We consider these lines to be beyond of the scope of this paper and are not discussed further. 
+ 
+ 
+ 
+ 
+  4  Spectral energy distribution 
+
+ 
+ We compiled the SED for Gaia20dsk using archival data from the VO SED Analyzer (VOSA) services  ( Bayo et al., 2008 )  and VizieR  ( Ochsenbein et al., 2000 ) .
+It includes archival photometric data from various surveys, including Gaia  ( Gaia Collaboration et al., 2023 ) , 2MASS  ( Skrutskie et al., 2006 ) , WISE  ( Wright et al., 2010 ) , Spitzer  ( Werner et al., 2004 ) , DENIS  ( Epchtein, 1994 ) , VIRAC  ( Smith et al., 2018 ) , and VPHAS+  ( Wright, 2016 ) .
+The flux densities used for the SED are listed in Appendix   D  . 
+ 
+ 
+ Figure   5   shows the full SED, with different instruments indicated by distinct colors.
+The X-SHOOTER spectrum is slightly smoothed for clarity, and synthetic photometry was calculated in the    I  I   ,    J  J   ,    H  H   , and     K  s   K_{\rm s}    bands to compare with the archival photometric data. 
+ 
+   
+   Figure 5 :   Gaia20dsk SED. Different colored dots denote different surveys, as explained in the legend. The synthetic photometry in    I  I   ,    J  J   ,    H  H   , and     K  s   K_{\rm s}    bands represented by the cyan color were computed from the X-SHOOTER spectrum (labeled X-S s.p.). The spectrum itself is plotted with reduced resolution for clarity. The points are not corrected for extinction. The sizes of the error bars are comparable to or smaller than the symbol size.   
+ 
+ 
+ Gaia20dsk shows differences exceeding 3   σ  \sigma    between synthetic photometry and archival data in the DENIS    I  I    and    J  J    bands and the 2MASS    J  J    and    H  H    bands.
+In the DENIS    J  J    and 2MASS    J  J    bands, the source dimmed by     0.24  ±  0.1   0.24\pm 0.1    mag between 1998 August 10 and October 29, then brightened by     0.29  ±  0.1   0.29\pm 0.1    mag by 1999 July 22.
+Without supporting spectroscopy, the significance of these events and whether they are due to changes in accretion or extinction remain unclear. 
+ 
+ 
+ We applied several photometric methods to classify Gaia20dsk.
+Using 2MASS and WISE measurements, we computed       [  H  ]   −   [   K  s   ]    =   1.24  ±  0.03    [H]-[K_{s}]=1.24\pm 0.03    mag and       [   W  ​  1   ]   −   [   W  ​  2   ]    =   1.32  ±  0.07    [W1]-[W2]=1.32\pm 0.07    mag, suggesting a Class I FS object when compared to Fig. 6 of   Koenig and Leisawitz (2014)  .
+Spitzer colors       [   I  ​  1   ]   −   [   I  ​  2   ]    =   0.685  ±  0.07    [I1]-[I2]=0.685\pm 0.07   ,       [   I  ​  1   ]   −   [   I  ​  3   ]    =   1.357  ±  0.04    [I1]-[I3]=1.357\pm 0.04   ,       [   I  ​  2   ]   −   [   I  ​  3   ]    =   0.672  ±  0.07    [I2]-[I3]=0.672\pm 0.07   , and       [   I  ​  2   ]   −   [   I  ​  4   ]    =   1.74  ±  0.07    [I2]-[I4]=1.74\pm 0.07    mag meet the criteria defined by   Gutermuth et al. (2008)   for a Class II star or slightly earlier.
+  Kuhn et al. (2021)   provided three equations for determining the spectral index    α  \alpha     ( Lada, 1987 )  using NIR photometry between 4 and 24 µm, where interstellar extinction is reduced.
+Although we lack measurements near 24 µm, we used the Spitzer      [   I  ​  2   ]   −   [   I  ​  4   ]    [I2]-[I4]    color and Equation 9 of   Kuhn et al. (2021)  :
+     α    [   I  ​  2   ]   −   [   I  ​  4   ]     ≈    1.64  ​   (    [   I  ​  2   ]   −   [   I  ​  4   ]    )    −  2.82    \alpha_{[I2]-[I4]}\approx 1.64([I2]-[I4])-2.82   .
+This gives a slope of      α    [   I  ​  2   ]   −   [   I  ​  4   ]     =   0.04  ±  0.07    \alpha_{[I2]-[I4]}=0.04\pm 0.07   , consistent with a FS classification (     −  0.3   ≤  α  &lt;  0.3   -0.3\leq\alpha&lt;0.3   ).
+Considering all three methods, Gaia20dsk has been classified as Class I or FS source. 
+ 
+ 
+ Objects occupy distinct regions in color–color diagrams and the position of a YSO in the     J  ,  H  ,  K   J,H,K    space provides insight into its evolutionary stage  ( Lada and Adams, 1992 , see e.g.,) .
+Comparing this position with the extinction vector allows us to assess whether light variation could be caused by extinction.
+In Fig.   6  , the measured     J  ,  H  ,  K   J,H,K    colors of Gaia20dsk are compared against those of other eruptive young stars: V1647 Ori  ( Acosta-Pulido et al., 2007 ) , EX Lupi  ( Juhász et al., 2012 ) , HBC 722 and VSX J205126.1+440523  ( Kóspál et al., 2011 ) , V2775 Ori  ( Caratti o Garatti et al., 2011 ) , and Gaia19bey  ( Hodapp et al., 2020 ) .
+Gaia20dsk 2MASS colors are depicted by a red filled circle, while the red star symbol represents the     J  ​  H  ​   K  s    JHK_{\rm s}    synthetic photometry we calculated from the X-SHOOTER spectrum and the open red square represents the VIRAC measurements.
+We note that to match the VIRAC    J  J   ,    H  H   ,     K  s   K_{\rm s}    data with 2MASS, we applied a color correction for VIRAC bands using the formulas derived by   González-Fernández et al. (2018)  .
+The cross symbols in the figure indicate the direction of extinction, signifying a measure of 1 magnitude of light attenuation in the    V  V    band.
+The red solid line connecting the 2MASS (filled red circle) and synthetic photometry (red star symbol) data points deviates from the extinction vector; thus, the discrepancy could be attributed to intrinsic variability.
+In this case, we used      R  V   =  3.1   R_{\rm V}=3.1    total-to-selective extinction ratio, but using different values (e.g.,      R  V   =  5.1   R_{\rm V}=5.1   ) does not affect this result.
+Gaia20dsk shows a similar trend to other sources, as it becomes bluer during bursts, a behavior we discuss in detail in Sect.   6  . 
+ 
+   
+   Figure 6 :      J  −  H   J-H     versus     H  −   K  s    H-K_{\rm s}    diagram.
+The main sequence is represented by a blue thick solid line  ( Pecaut and Mamajek, 2013 ) , the giant branch by a green dashed line  ( Koornneef, 1983 ) , and the reddening path (with      A  V   =  1   A_{\rm V}=1    mag steps) by gray cross symbols  ( Cardelli et al., 1989 ) .
+The T Tauri locus is shown as an orange dash-dotted line  ( Meyer et al., 1997 ) . Open squares denote quiescent colors, while filled squares represent outburst colors.
+For Gaia20dsk, the filled dot corresponds to the 2MASS measurements from 1998, the filled square to the VIRAC measurements (2010-2015), and the star symbol indicates synthetic photometry derived from the X-SHOOTER spectrum (2020). The error sizes are smaller than or comparable to the symbol sizes.  
+ 
+ 
+ In Fig.   7  , we present the NEOWISE      W  ​  1   −   W  ​  2    W1-W2    color curve, which shows Gaia20dsk becoming bluer leading up to the first major brightening event.
+The star reaches its maximum bluest color at the peak of this brightening event, which occurred between 2020 and 2021.
+Afterward, the star appears to begin to follow a trend of becoming redder, although this process was interrupted by two events during which the star became bluer.
+These bluer periods coincide with the brief burst and then the second major burst. 
+ 
+   
+   Figure 7 :   WISE      W  ​  1   −   W  ​  2    W1-W2    color curve. The panel illustrates how Gaia20dsk became bluer approaching the first major brightening event. Following this, two episodes of blueward color changes occur, superimposed on an overall reddening trend, which coincide with the brief and second major bursts.  
+ 
+ 
+   Table 2 :   Calculated accretion properties based on the SED and derived stellar parameters.  
+ 
+ 
+ 
+  
+     A  V   A_{\rm V}    
+     L   bol  ,  out   SED   L_{\mathrm{bol,\,out}}^{\mathrm{SED}}    
+     L   bol  ,  qui   SED   L_{\mathrm{bol,\,qui}}^{\mathrm{SED}}    
+     L  acc  SED   L_{\mathrm{acc}}^{\mathrm{SED}}    
+     M  acc  SED   M_{\mathrm{acc}}^{\mathrm{SED}}         
+     L  ⋆   \rm L_{\star}    
+     R  ⋆   \rm R_{\star}    
+     M  ⋆   \rm M_{\star}    
+ age  
+ 
+  
+ [mag] 
+ [    log  ⁡   (   L  ⊙   CLOSE    \rm log(L_{\odot}   )] 
+ [log(    L  ⊙   \rm L_{\odot}   )] 
+ [log(    L  ⊙   \rm L_{\odot}   )] 
+ [log(     M  ⊙   ​   yr   −  1     \rm M_{\odot}\,\mathrm{yr}^{-1}   )]      
+ [    L  ⊙   \rm L_{\odot}   ] 
+ [    R  ⊙   \rm R_{\odot}   ] 
+ [    M  ⊙   \rm M_{\odot}   ] 
+ [yr]  
+ 
+     d  NGC   d_{\rm NGC}    
+ 4.3 
+     2.00  ±  0.01   2.00\pm 0.01    
+     1.96  ±  0.01   1.96\pm 0.01    
+     0.90  ±  0.10   0.90\pm 0.10    
+      −  6.2   ±  0.2   -6.2\pm 0.2         
+     45   −  12    +  15    45^{+15}_{-12}    
+     6   −  0.7    +  0.8    6^{+0.8}_{-0.7}    
+     3.2   −  0.4    +  0.1    3.2^{+0.1}_{-0.4}    
+      (   1.4   −  0.1    +  0.6    )   ×   10  6    (1.4^{+0.6}_{-0.1})\times 10^{6}     
+ 
+     d  BJ   d_{\rm BJ}    
+ 5.4 
+     2.41  ±  0.23   2.41\pm 0.23    
+     2.36  ±  0.23   2.36\pm 0.23    
+     1.41  ±  0.90   1.41\pm 0.90    
+      −  5.6   ±  0.9   -5.6\pm 0.9         
+     110   −  49    +  88    110^{+88}_{-49}    
+     9.7   −  4    +  2    9.7^{+2}_{-4}    
+     4.3   −  1.2    +  0.7    4.3^{+0.7}_{-1.2}    
+      (   5   −  0.1    +  8    )   ×   10  5    (5^{+8}_{-0.1})\times 10^{5}     
+ 
+ 
+ 
+ 
+   Table 3 :   Accretion-tracing lines used to determine     L  acc   L_{\rm acc}    and     M  acc   M_{\rm acc}   .   6    6 
+             6 
+            
+            
+            
+           Notes.  Left side of the table corresponds to calculations based on     d  NGC   d_{\rm NGC}    and the right side to calculations based on     d  BJ   d_{\rm BJ}   . Data above the double line use coefficients from   Alcalá et al. (2014)  , while data below the line use the coefficients from   Fairlamb et al. (2017)  . See text for more details. The uncertainties for line fluxes and line luminosities are not listed as they are below 1%.    
+ 
+ 
+ 
+  
+  
+     d  NGC   d_{\rm NGC}    
+     d  BJ   d_{\rm BJ}     
+ 
+  
+     
+      
+ 
+ Line 
+     f  line   f_{\rm line}    
+      L  line   ×   10   +  24     L_{\rm line}\times 10^{+24}    
+     L  acc   L_{\rm acc}    
+      M  acc   ×   10   −  07     M_{\rm acc}\times 10^{-07}    
+      L  line   ×   10   +  25     L_{\rm line}\times 10^{+25}    
+     L  acc   L_{\rm acc}    
+      M  acc   ×   10   −  06     M_{\rm acc}\times 10^{-06}     
+ 
+  
+ [W m  -2  ] 
+ [W] 
+ [    L  ⊙   \rm L_{\odot}   ] 
+ [    M  ⊙   \rm M_{\odot}    yr  -1  ] 
+ [W] 
+ [    L  ⊙   \rm L_{\odot}   ] 
+ [    M  ⊙   \rm M_{\odot}    yr  -1  ]  
+ 
+ Pa   δ  \delta    
+     3.8  ×   10   −  17     3.8\times 10^{-17}    
+    1.2  1.2    
+     5.1   −  3.4    +  10.4    5.1^{+10.4}_{-3.4}    
+     4.1   −  2.8    +  8.5    4.1^{+8.5}_{-2.8}    
+    0.3  0.3    
+     15.0   −  9.9    +  29.3    15.0^{+29.3}_{-9.9}    
+     1.3   −  0.9    +  2.6    1.3^{+2.6}_{-0.9}     
+ 
+ Pa   γ  \gamma    
+     6.0  ×   10   −  17     6.0\times 10^{-17}    
+    1.9  1.9    
+     5.4   −  2.7    +  5.5    5.4^{+5.5}_{-2.7}    
+     4.4   −  2.2    +  4.5    4.4^{+4.5}_{-2.2}    
+    0.5  0.5    
+     16.0   −  7.8    +  15.4    16.0^{+15.4}_{-7.8}    
+     1.4   −  0.7    +  1.4    1.4^{+1.4}_{-0.7}     
+ 
+ Pa   β  \beta    
+     1.2  ×   10   −  16     1.2\times 10^{-16}    
+    4.0  4.0    
+     4.5   −  2.6    +  6.0    4.5^{+6.0}_{-2.6}    
+     3.7   −  2.1    +  4.9    3.7^{+4.9}_{-2.1}    
+    0.9  0.9    
+     11.3   −  6.4    +  14.5    11.3^{+14.5}_{-6.4}    
+     1.0   −  0.6    +  1.3    1.0^{+1.3}_{-0.6}     
+ 
+ Br   γ  \gamma    
+     2.0  ×   10   −  17     2.0\times 10^{-17}    
+    0.7  0.7    
+     5.4   −  4.0    +  15.1    5.4^{+15.1}_{-4.0}    
+     4.4   −  3.2    +  12.3    4.4^{+12.3}_{-3.2}    
+    0.1  0.1    
+     11.3   −  8.3    +  30.6    11.3^{+30.6}_{-8.3}    
+     1.0   −  0.7    +  2.7    1.0^{+2.7}_{-0.7}     
+ 
+    
+  
+  
+  
+  
+  
+  
+   
+ 
+    
+  
+  
+  
+  
+  
+  
+   
+ 
+ Pa   δ  \delta    
+     3.9  ×   10   −  17     3.9\times 10^{-17}    
+    1.3  1.3    
+     7.8   −  3.3    +  5.8    7.8^{+5.8}_{-3.3}    
+     6.2   −  2.7    +  4.6    6.2^{+4.6}_{-2.7}    
+    3.0  3.0    
+     23.1   −  9.3    +  15.6    23.1^{+15.6}_{-9.3}    
+     2.1   −  0.8    +  1.4    2.1^{+1.4}_{-0.8}     
+ 
+ Pa   γ  \gamma    
+     6.0  ×   10   −  17     6.0\times 10^{-17}    
+    2.0  2.0    
+     7.5   −  3.0    +  5.1    7.5^{+5.1}_{-3.0}    
+     5.9   −  2.4    +  4.1    5.9^{+4.1}_{-2.4}    
+    4.6  4.6    
+     22.1   −  8.4    +  13.6    22.1^{+13.6}_{-8.4}    
+     2.0   −  0.8    +  1.2    2.0^{+1.2}_{-0.8}     
+ 
+ Pa   β  \beta    
+     1.2  ×   10   −  16     1.2\times 10^{-16}    
+    4.0  4.0    
+     9.3   −  3.3    +  5.1    9.3^{+5.1}_{-3.3}    
+     7.4   −  2.6    +  4.1    7.4^{+4.1}_{-2.6}    
+    9.4  9.4    
+     27.7   −  9.0    +  13.4    27.7^{+13.4}_{-9.0}    
+     2.5   −  0.8    +  1.2    2.5^{+1.2}_{-0.8}     
+ 
+ Br   γ  \gamma    
+     1.6  ×   10   −  17     1.6\times 10^{-17}    
+    0.5  0.5    
+     5.4   −  3.0    +  6.6    5.4^{+6.6}_{-3.0}    
+     4.3   −  2.4    +  5.2    4.3^{+5.2}_{-2.4}    
+    1.2  1.2    
+     16.6   −  8.7    +  18.2    16.6^{+18.2}_{-8.7}    
+     1.5   −  0.8    +  1.6    1.5^{+1.6}_{-0.8}     
+ 
+ 
+ 
+ 
+ 
+  5  Analysis 
+
+ 
+ In this section, the stellar parameters of Gaia20dsk (e.g., luminosity, radius, age, and mass) as well as its accretion properties (e.g., accretion luminosity and accretion rate) are reported.
+For outbursting young stars, photometric data suggest an accretion outburst, but do not provide a confirmation.
+To confirm these outbursts, it is necessary to estimate the mass accretion rate during the bright phases of the event and compare it to an accretion rate measured during quiescence (if possible) or to a standard quiescent mass accretion rate.
+To calculate the mass accretion rate (    M  acc   M_{\rm acc}   ), we first need to estimate the accretion luminosity (    L  acc   L_{\rm acc}   ).
+We applied two methods to determine this:
+one based on the integration of the SED and the other on empirical relationships between the accretion luminosity and the luminosity of accretion tracer spectral lines. 
+ 
+ 
+  5.1  Accretion luminosities from the SED 
+
+ 
+ As a first approach, we used the quiescence and the burst SEDs to estimate     L  acc  SED   L_{\rm acc}^{\rm SED}   .
+Given that our source is classified as Class I or FS, the bolometric luminosity in quiescence,     L   bol  ,  qui   SED   L_{\mathrm{bol,\,qui}}^{\mathrm{SED}}   , arises from multiple components: the stellar photosphere, the accretion luminosity (which persists even during quiescence), and the surrounding circumstellar material, including the disk and envelope.
+During a burst, we assume the bolometric luminosity,     L   bol  ,  out   SED   L_{\mathrm{bol,\,out}}^{\mathrm{SED}}   , can be expressed as the sum of this quiescent luminosity and an additional accretion luminosity component,     L  acc  SED   L_{\mathrm{acc}}^{\mathrm{SED}}   , resulting from enhanced accretion, 
+ 
+
+  
+  
+       L   bol  ,  out   SED   =    L   bol  ,  qui   SED   +   L  acc  SED     .   \displaystyle L_{\mathrm{bol,\,out}}^{\mathrm{SED}}=L_{\mathrm{bol,\,qui}}^{\mathrm{SED}}+L_{\mathrm{acc}}^{\mathrm{SED}}.    
+  
+  (2)    
+ 
+ 
+ 
+ The burst SED was compiled using synthetic photometry, while the quiescent SED was constructed from VIRAC measurements.
+In both cases, WISE and Spitzer data were used for wavelengths beyond the    K  K    band, assuming that the SED shape remained unchanged at these longer wavelengths.
+This assumption was supported by the fact that the    K  K   -band photometry remained largely unchanged between burst and quiescence.
+Bolometric luminosities were estimated by fitting the data points with a spline function and integrating in the     log  ⁡  λ   \log\lambda   –    log  ⁡   F  λ    \log F_{\lambda}    plane.
+The longest available wavelength is 8 µm from Spitzer.
+Beyond this, we assumed the flux declines as     1  /   λ  2    1/\lambda^{2}    and we extrapolated the SED out to 100 µm.
+These bolometric luminosities should be considered lower limits because the lack of long-wavelength coverage may underestimate emission from possible colder material.
+Before integrating, we corrected for foreground extinction using interstellar     A  V   A_{V}    values from the DECaPS dust map  ( Zucker et al., 2025 ) .
+We did not correct for local extinction because that surrounding material re-radiates absorbed energy at longer wavelengths.
+Afterward, we integrated the SED and computed the bolometric luminosity using      L  bol   =   4  ​  π  ​   d  2   ​  F    L_{\rm bol}=4\pi d^{2}F   ,
+where    d  d    is the distance, and    F  F    is the integrated flux. 
+ 
+ 
+ Based on the calculations and assuming      d  NGC   =    1650   −  7    +  14    ​  pc    d_{\rm NGC}=1650^{+14}_{-7}\,\rm pc   , the bolometric luminosity increased from 92 to 100 L ⊙  as a result of the burst.
+Similarly, assuming      d  BJ   =    2542   −  606    +  704    ​  pc    d_{\rm BJ}=2542^{+704}_{-606}\,\rm pc   , it increased from 231 to 257 L ⊙ .
+These changes correspond to accretion luminosities of 8 and 26 L ⊙ , respectively.
+The calculated bolometric and accretion luminosities, as well as the     A  V   A_{\rm V}    values used, are listed in Table   2  . 
+ 
+ 
+ 
+  5.2  Accretion luminosities from empirical relationships 
+
+ 
+ To compare the     L  acc  SED   L^{\rm SED}_{\rm acc}    values computed in the previous subsection, we derived accretion luminosities under the assumption that mass is delivered onto the star via magnetospheric accretion.
+We measured the line fluxes,     f  line   f_{\rm line}   , of four accretion-tracing lines: Pa   δ  \delta   , Pa   γ  \gamma   , Pa   β  \beta   , and Br   γ  \gamma   , using the  line_flux  function from the  specutils  Python package.
+In these calculations we did not use the H   α  \alpha   , H   β  \beta    due to their potential contamination by non-accretion-related processes such as outflows. Additionally, we excluded the Ca  ii  triplet lines (8498Å, 8542Å, 8662Å) following the   Alcalá et al. (2017)   and   Fairlamb et al. (2017)   recommendations, as these lines are less reliable for deriving     L   a  ​  c  ​  c    L_{acc}   .
+The line luminosities were then calculated as       L  line   =   4  ​  π  ​   d  2   ​   f  line     ,   L_{\rm line}=4\pi d^{2}f_{\rm line},   
+where    d  d    is the distance to the star and     f  line   f_{\rm line}    is the extinction-corrected flux. 
+ 
+ 
+ The accretion luminosities were derived from     L  line   L_{\rm line}    using empirical relationships of the form 
+ 
+
+  
+  
+       log  ⁡   (    L  acc    L  ⊙    )    =    a  ​   log  ⁡   (    L  line    L  ⊙    )     +  b    ,   \log\left(\frac{L_{\rm acc}}{L_{\odot}}\right)=a\log\left(\frac{L_{\rm line}}{L_{\odot}}\right)+b,    
+  
+  (3)    
+ 
+ 
+ 
+ where the coefficients    a  a    and    b  b    were adopted from   Alcalá et al. (2017)   and   Fairlamb et al. (2017)  , who calibrated these relations for low-mass and intermediate-mass protostars, respectively. 
+ 
+ 
+ Before applying these relations, we corrected the line fluxes not only for foreground extinction, but also for local extinction toward Gaia20dsk.
+As no extinction value was previously reported for this source, we used the accretion luminosities to estimate     A  V   A_{V}    toward Gaia20dsk.
+In the absence of extinction (     A  V   =  0   A_{V}=0    mag), all accretion-tracing lines are expected to yield the same     L  acc   L_{\rm acc}   .
+Thus, we computed     L  acc   L_{\rm acc}    without extinction correction and searched for the value of     A  V   A_{V}    for which the corrected line luminosities produced consistent accretion luminosities across the different tracers.
+Extinction corrections were performed using the   Cardelli et al. (1989)   reddening law with      R  V   =  3.1   R_{V}=3.1   , implemented via the  CCM89  routine from the  dust_extinction  Python package.
+Our estimated extinction is      A  V   =   8.6  ±  1.7    A_{\rm V}=8.6\pm 1.7    mag, which we used during the calculations.
+Since the distance acts as a uniform scaling factor applied equally to all line luminosities, the two distance estimates yielded the same extinction value.
+We found that the derived     A  V   A_{\rm V}    is consistent regardless of whether the   Alcalá et al. (2017)   or   Fairlamb et al. (2017)   coefficients are used to compute     L  acc   L_{\rm acc}   . 
+ 
+ 
+ In addition, we estimated the visual extinction by projecting the source position from the 2020 measurements in the     J  −  H   J-H    vs.     H  −   K  s    H-K_{\rm s}    color–color diagram (red star in Fig.   6  ) onto the locus of unreddened CTTS  ( Meyer et al., 1997 )  along the reddening vector using the extinction law of   Cardelli et al. (1989)  .
+This gave      A  V   =   8.9  ±  1.9    A_{V}=8.9\pm 1.9    mag, consistent with the values obtained from the empirical relations.
+The measured line fluxes, line luminosities, and accretion luminosities for each tracer are listed in Table   6  . 
+ 
+ 
+ 
+  5.3  Stellar parameters and mass accretion rate 
+
+ 
+ To obtain accurate estimates of     M  acc   M_{\rm acc}   , we first need to constrain the stellar parameters, including stellar luminosity.
+The stellar luminosities were estimated following the method of   Fiorellino et al. (2021)  , which uses the    K  K    band photometry and bolometric correction to estimate the stellar luminosity.
+Because Gaia20dsk is a Class I source, its observed flux contains contributions from both the star and the circumstellar disk and envelope.
+To account for this excess, we included the    K  K    band veiling parameter,     r  K   r_{\rm K}   , in the calculation.
+This veiling was determined following the method described in Sect.   3.1  , adopting the     v  ​   sin  ⁡  i    v\sin i    value derived in Sect.   3.1   and using the spectral region around the Br   γ  \gamma    line (2.162–2.172 µm), excluding the emission component itself.
+The result is      r  K   =   10.1  ±  2.5    r_{\rm K}=10.1\pm 2.5   .
+We computed the bolometric magnitude as 
+ 
+
+  
+  
+       M  bol   =     B  ​   C  K    +   m  K   +   2.5  ​   log  ⁡   (   1  +   r  K    )      −   A  K   −   5  ​   log  ⁡   (    d   10  ​  pc     )       ,   \displaystyle M_{\rm bol}=BC_{\rm K}+m_{\rm K}+2.5\log(1+r_{\rm K})-A_{\rm K}-5\log\left(\frac{d}{10\,\mathrm{pc}}\right),    
+  
+  (4)    
+ 
+ where     B  ​   C  K    BC_{\rm K}    is the bolometric correction,
+    m  K   m_{\rm K}    is the brightness,
+    r  K   r_{\rm K}    is the veiling,
+    A  K   A_{\rm K}    is the extinction,
+and    d  d    is the distance
+(   K  K    in the subscript denotes quantities measured in the    K  K    band).
+We adopted      B  ​   C  K    =   1.33  ±   0.03  ​  mag     BC_{\rm K}=1.33\pm 0.03\,\mathrm{mag}    from   Pecaut and Mamajek (2013)  , corresponding to the effective temperature of      T  eff   =   5919  ±   93  ​  K     T_{\rm eff}=5919\pm 93\,\mathrm{K}    derived from our analysis (see Sect.   3.1  ).
+For the other parameters, we used      m  K   =   8.73  ±   0.01  ​  mag     m_{\rm K}=8.73\pm 0.01\,\mathrm{mag}    from synthetic photometry and      A  K   =   1.0  ±   0.2  ​  mag     A_{\rm K}=1.0\pm 0.2\,\mathrm{mag}   .
+We converted the     A  V   A_{\rm V}    values from Sect.   5.2   to    K  K    band extinction using the   Cardelli et al. (1989)   law.
+With these values, we obtained      M  bol   =    −  0.35   ±   0.65  ​  mag     M_{\rm bol}=-0.35\pm 0.65\,\mathrm{mag}    and     0.58  ±   0.32  ​  mag    0.58\pm 0.32\,\mathrm{mag}    for the two distance estimates,     d  BJ   d_{\rm BJ}    and     d  NGC   d_{\rm NGC}   , respectively. 
+ 
+ 
+ From the bolometric magnitude, we derive the stellar luminosity using 
+ 
+
+  
+  
+       log  ⁡   (     L  ⋆    L  ⊙     )    =   0.4  ​   (    M   bol  ,  ⊙    −   M  bol    )     ,   \displaystyle\log\left(\frac{L_{\star}}{L_{\odot}}\right)=0.4\left(M_{\rm bol,\odot}-M_{\rm bol}\right),    
+  
+  (5)    
+ 
+ where      M   bol  ,  ⊙    =   4.74  ​  mag    M_{\rm bol,\odot}=4.74\,\mathrm{mag}    is the solar bolometric luminosity.
+The resulting luminosities are approximately     110  ​   L  ⊙    110\,\rm L_{\odot}    for     d  BJ   d_{\rm BJ}    and     45  ​   L  ⊙    45\,\rm L_{\odot}    for     d  NGC   d_{\rm NGC}   .
+The exact numbers are presented in Table   2  .
+The stellar parameters were derived using the online tool provided by Lionel Siess  7    7 
+               7 
+              
+              
+              
+             http://www.astro.ulb.ac.be/~siess/pmwiki/pmwiki.php/WWWTools/HRDfind    , which implements the pre-main sequence evolutionary models of   Siess et al. (2000)  . 
+ 
+ 
+ We assumed a metallicity of     Z  =  0.02   Z=0.02   , but using different metallicity values did not significantly affect the results.
+This method provides estimates for the stellar mass and radius, yielding      M  ⋆   =   3.2  −   4.3  ​   M  ⊙      M_{\star}=3.2-4.3\rm\,M_{\odot}    and      R  ⋆   =   6  −   9.7  ​   R  ⊙      R_{\star}=6-9.7\rm\,R_{\odot}   , depending on the assumed distances. 
+ 
+ 
+ Finally, using the stellar parameters and the accretion luminosities derived earlier from the empirical relationships and from the SED, we computed the mass accretion rate with the standard magnetospheric accretion formula 
+ 
+
+  
+  
+        M  ˙   acc   =     (   1  −     R  ⋆    R  in      )    −  1    ​      L  acc   ​   R  ⋆     G  ​   M  ⋆       =   1.25  ​      L  acc   ​   R  ⋆     G  ​   M  ⋆        ,   \displaystyle\dot{M}_{\rm acc}=\left(1-\frac{R_{\star}}{R_{\rm in}}\right)^{-1}\frac{L_{\rm acc}R_{\star}}{GM_{\star}}=1.25\,\frac{L_{\rm acc}R_{\star}}{GM_{\star}},    
+  
+  (6)    
+ 
+ where    G  G    is the gravitational constant and the factor 1.25 assumes an inner disk truncation radius      R  in   =   5  ​   R  ⋆     R_{\rm in}=5\rm R_{\star}     ( Hartmann et al., 2016 ) . 
+ 
+ 
+ Figure   26   shows the extinction-corrected      M  ˙   acc   \dot{M}_{\mathrm{acc}}    for both distance estimates and both relationships.
+Table   2   presents the rates based on the SED and presents the stellar properties and Table   6   lists the rates derived from individual tracers. 
+ 
+   
+   Figure 8 :      L  acc   L_{\rm acc}     and     M  acc   M_{\rm acc}    based on SED,   Alcalá et al. (2017)   relationship, and on   Fairlamb et al. (2017)   relationship. The orange squares show the     L  acc   L_{\rm acc}   , while the blue dots show the corresponding     M  acc   M_{\rm acc}   . The presented accretion properties from the two aforementioned relationships are the mean values of the individual measurements of each accretion tracer line summarized in Table   3  .  
+ 
+ 
+ 
+ 
+  6  Discussion 
+
+ 
+ The results from Sect.   5.2   and Sect.   5.3   are presented in Fig.   8  .
+Points labeled   Alcalá et al. (2017)   and   Fairlamb et al. (2017)   show the average     L  acc   L_{\rm acc}    and     M  acc   M_{\rm acc}    from accretion-tracing lines (see Sect.   5.2  ).
+The results for each line used in the averaging are in Table   6  .
+Overall, the     L  acc   L_{\rm acc}    and     M  acc   M_{\rm acc}    values derived from the SED are consistent with those from the empirical relationships, supporting the conclusion that the observed brightening resulted from enhanced accretion.
+We note that spectroscopic follow-up, including a quiescent spectrum and a corresponding quiescent     M  acc   M_{\rm acc}    determination, would provide an independent check. This would further support the observed changes in accretion. 
+ 
+ 
+ Eruptive YSOs show a range of characteristics, but comparisons with similar objects help place Gaia20dsk in context.
+Gaia19bey, a MNor, is one such object, sharing characteristics with Gaia20dsk  ( Hodapp et al., 2020 ) .
+Both sources are embedded YSOs with similar classifications, namely: Gaia19bey is a Flat-spectrum source, while Gaia20dsk falls into the Class I or FS category.
+In terms of spectroscopic features, both objects exhibit strong H  I  emission lines along with a prominent Ca  II  IR triplet.
+Molecular hydrogen emission is also present in both spectra.
+Additionally, they occupy a similar region and exhibit comparable variations in the     J  −  H   J-H    versus     H  −   K  s    H-K_{\rm s}    color–color diagram (see Fig.   6  ).
+During its 2019 outburst, Gaia19bey exhibited an accretion rate of       1.5   −  0.7    +  1.9    ×   10   −  6     ​   M  ⊙   ​   yr   −  1     1.5^{+1.9}_{-0.7}\times 10^{-6}\,\mathrm{M_{\odot}}\,\mathrm{yr}^{-1}   .
+The mass accretion rates derived for Gaia20dsk are comparable,
+with      M  acc   =     5.4   −  2.3    +  4.1    ×   10   −  7     ​   M  ⊙   ​   yr   −  1      M_{\rm acc}=5.4^{+4.1}_{-2.3}\times 10^{-7}\,\mathrm{M_{\odot}\,yr^{-1}}    for     d  NGC   d_{\rm NGC}   
+and      M  acc   =     1.8   −  1.0    +  2.1    ×   10   −  6     ​   M  ⊙   ​   yr   −  1      M_{\rm acc}=1.8^{+2.1}_{-1.0}\times 10^{-6}\,\mathrm{M_{\odot}\,yr^{-1}}    for     d  BJ   d_{\rm BJ}   . 
+ 
+ 
+ Prior to late 2019, the star exhibited no changes in brightness since 2015, when the first Gaia measurements were taken.
+However, since then, Gaia20dsk has experienced two major burst events and one brief burst.
+During the first major burst, Gaia20dsk brightened by about 1.8 magnitudes in the    G  G    band, with a rate of 0.15 magnitudes per month for approximately one-and-a-half years, and the entire burst event lasted for two years.
+After the first burst, Gaia20dsk did not return to its previous brightness state.
+It is possible that the enhanced accretion rate did not revert to the quiescent stage, but only decreased.
+The duration of Gaia20dsk’s first major burst, of approximately two years, aligns with MNor-type variability timescales, namely, of       &gt;  1.5   &gt;1.5    years  ( Contreras Peña et al., 2017 ) . 
+ 
+ 
+ The WISE light curve shows only weak variability, with changes less pronounced than those seen in the optical bands.
+Our data do not allow firm conclusions regarding the origin of this behavior in Gaia20dsk.
+What we can conclude is that the WISE photometry of Gaia20dsk is not significantly affected by contamination from nearby sources, and that the NIR changes are not attributable to variable extinction, as supported by our color–color diagram analysis.
+Similar cases of weak NIR variability compared to the optical have been reported in other eruptive YSOs, such as Gaia18cjb, a Class I object  ( Fiorellino et al., 2024 ) , and EX Lupi during its 2022 outburst  ( Cruz-Sáenz de Miera et al., 2023 ) .
+However, the physical origin of such weak IR responses may differ from source to source. 
+ 
+ 
+ The NIR color light curve and color–color diagram show that Gaia20dsk became bluer during its burst events.
+This behavior is typical for young stars experiencing outbursts, as they often become bluer, shifting their position toward the T Tauri locus in the diagram  ( Lorenzetti et al., 2012 ;  Hodapp et al., 2019 , e.g.,) .
+The changes observed in Gaia20dsk are similar to those seen in other well-known young eruptive stars, such as V1647 Ori  ( Mosoni et al., 2013 , e.g.,) , Gaia19bey  ( Hodapp et al., 2020 )  and V2775 Ori  ( Caratti o Garatti et al., 2011 ) .
+Based on the VIRAC and 2MASS photometry, we conclude that the brightening observed in 1998 was a real physical event and not the result of changing extinction. This is supported by the fact that the observed variations do not follow the extinction path and show a bluer trend similar to that seen during the outburst of V2775 Ori (see Fig.   6  ).
+Additionally, Gaia20dsk’s 1998 flux densities (2MASS) were significantly higher than in 2020 (synthetic photometry), exceeding the 3   σ  \sigma    level and indicating a stronger burst 22 years earlier. 
+ 
+ 
+ The spectrum reveals a prominent H   α  \alpha    emission along with the [S  II ] lines at 6716 Å and 6731 Å.
+These features, taken together, typically indicate the presence of Herbig–Haro shocks  ( Hodapp et al., 2020 ) .
+Furthermore, the Ca  II  triplet lines are the strongest among the IR lines, a characteristic commonly observed in T Tauri stars  ( Muzerolle et al., 1998 , e.g.,) .
+Under optically thin conditions, the expected intensity ratio of these three Ca  II  lines is approximately 1:9:5, as reported by  ( Azevedo et al., 2006 )  for CTTS.
+In the case of Gaia20dsk, however, the observed ratio approaches unity, suggesting that the emission originates from a region that is a nearly optically thick.
+This behavior parallels that seen in Gaia19bey, which has been identified as a MNor.
+Notably, this star also displayed combined H   α  \alpha    and [S  II ] emission features.
+Our spectrum also exhibits emission from H 2  at 2.12 µm, which is associated with shocks caused by molecular outflows connected to the outburst event, which is an important characteristic of MNors  ( Contreras Peña et al., 2017 ) . 
+ 
+ 
+ 
+  7  Conclusion 
+
+ 
+ Our analysis of photometric and spectroscopic data indicates that Gaia20dsk has undergone an accretion outburst. Its properties do not clearly correspond to classical EXor or FUor categories; we propose that Gaia20dsk represents an intermediate case resembling that of MNors. Following the criteria defined by   Contreras Peña et al. (2017)   for this subclass, we compared Gaia20dsk’s characteristics to these standards: 
+ 
+ 
+ 1) SEDs corresponding to Class I or FS sources, which Gaia20dsk also satisfies (see Sect.   4  ). 
+ 
+ 
+ 2) Outburst durations lasting longer than 1.5 years, but shorter than those of FUors. Gaia20dsk meets this criterion, with its first major burst lasting over two years (see Fig.   2  ). 
+ 
+ 
+ 3) Spectroscopic features typical of eruptive variables. This is also true for Gaia20dsk, which shows accretion tracer lines common in outbursting YSOs (see Sect.   3.2  ).
+Although CO emission is absent, this does not contradict its classification, as CO lines may be suppressed by strong veiling or envelope emission  ( Contreras Peña et al., 2017 ) . 
+ 
+ 
+ 4) MNors typically exhibit H 2  emission at 2.122 µm. This emission line is detected in our spectrum as well (see Fig.   25  ). 
+ 
+ 
+ Furthermore, while it was not set as a formal criterion,   Contreras Peña et al. (2017)   found that MNors usually have a bolometric luminosity approximately one order of magnitude greater than their accretion luminosity. This feature is also observed in Gaia20dsk, where this ratio is roughly 0.1.
+In addition, another characteristic of MNors is that they have a high bolometric luminosity in the range of hundreds to thousands of     L  ☉   L_{\sun}   , which holds for Gaia20dsk in the case of     d   B  ​  J    d_{BJ}    distance (      ∼   230  −   260  ​   L  ⊙      \sim 230-260\rm\,L_{\odot}   ) and close to this limit in     d  NGC   d_{\rm NGC}    distance (      ∼   90  −   100  ​   L  ⊙      \sim 90-100\rm\,L_{\odot}   ). 
+ 
+ 
+ Considering these criteria and the fact that our source shows similarities with such objects as V1647 Ori, Gaia19bey, and Gaia18cjb (three stars known to be intermediate between EXors and FUors), we conclude that Gaia20dsk is a member of the MNor-type YSos. 
+ 
+ 
+ Acknowledgements. 
+
+ I dedicate this work to the memory of my beloved mother, Ibolya Nődl, whose love, guidance, and encouragement continue to inspire me. She was the one I loved the most, and her love, supports remain in my heart always.
+
+ We wish to thank the referee for a careful reading of this paper and for several major comments that significantly improved the conclusions.
+Fernando Cruz-Sáenz de Miera received financial support from the European Research Council (ERC) under the European Union’s Horizon 2020 research and innovation programme (ERC Starting Grant "Chemtrip", grant agreement No 949278).
+Z.N. was supported by the János Bolyai Research Scholarship of the Hungarian Academy of Sciences.
+Eleonora Fiorellino has been partially supported by project AYA2018-RTI-096188-B-I00 from the Spanish Agencia Estatal de Investigación and by Grant Agreement 101004719 of the EU project ORP.
+We acknowledge the Hungarian National Research, Development and Innovation Office grant OTKA FK 146023.
+This work was also supported by the NKFIH NKKP grant ADVANCED 149943 and the NKFIH excellence grant TKP2021-NKTA-64. Project no.149943 has been implemented with the support provided by the Ministry of Culture and Innovation of Hungary from the National Research, Development and Innovation Fund, financed under the NKKP ADVANCED funding scheme. We acknowledge support from the ESA PRODEX contract nr. 4000132054.
+Zsófia M. Szabó acknowledges funding from a St. Leonards scholarship from the University of St. Andrews. Zsófia M. Szabó of the International Max Planck Research School (IMPRS) for Astronomy and Astrophysics at the Universities of Bonn and Cologne.
+Lukasz Wyrzykowski acknowledges Polish National Science Centre grant DAINA 2024/52/L/ST9/00210 and the European Union’s Horizon Europe Research and Innovation programme ACME grant No 101131928.
+
+ This publication makes use of VOSA, developed under the Spanish Virtual Observatory project funded by MCIN/AEI/10.13039/501100011033/ through grant PID2020-112949GB-I00.
+This work has made use of data from the Asteroid Terrestrial-impact Last Alert System project primarily funded to search for near earth asteroids through NASA grants NN12AR55G, 80NSSC18K0284, and 80NSSC18K1575.
+This research has made use of the NASA/IPAC Infrared Science Archive, which is funded by the National Aeronautics and Space Administration and operated by the California Institute of Technology.
+We acknowledge ESA Gaia, DPAC and the Photometric Science Alerts Team.
+This publication makes use of data products from the Near-Earth Object Wide-field Infrared Survey Explorer. It is funded by the National Aeronautics and Space Administration.
+This research has made use of the SIMBAD database, operated at CDS, Strasbourg, France.
+This research has made use of the VizieR catalogue access tool, CDS, Strasbourg, France.
+
+ 
+ 
+ 
+ References 
+
+ 
+  Acosta-Pulido  et al.  (2007) 
+  J. A. Acosta-Pulido, M. Kun, P. Ábrahám, Á. Kóspál, Sz. Csizmadia, L. L. Kiss, A. Moór, L. Szabados, J. M. Benkő, R. Barrena Delgado, M. Charcos-Llorens, M. Eredics, Z. T. Kiss, A. Manchado, M. Rácz, C. Ramos Almeida, P. Székely, and M. J. Vidal-Núñez 
+ 
+  The 2004-2006 Outburst and Environment of V1647 Ori .
+ 
+  AJ   133  ( 5 ),  pp. 2020–2036 .
+ 
+ External Links:   Document ,
+ ADS entry  
+ 
+ Cited by:   §4  .
+  
+  Alcalá  et al.  (2017) 
+  J. M. Alcalá, C. F. Manara, A. Natta, A. Frasca, L. Testi, B. Nisini, B. Stelzer, J. P. Williams, S. Antoniucci, K. Biazzo, E. Covino, M. Esposito, F. Getman, and E. Rigliaco 
+ 
+  X-shooter spectroscopy of young stellar objects in Lupus. Accretion properties of class II and transitional objects .
+ 
+  A&amp;A   600 ,  pp. A20 .
+ 
+ External Links:   Document ,
+ 1612.07054 ,
+ ADS entry  
+ 
+ Cited by:   Figure 26  ,
+  Figure 26  ,
+  §3  ,
+  Figure 8  ,
+  Figure 8  ,
+  §5.2  ,
+  §5.2  ,
+  §5.2  ,
+  §6  .
+  
+  Alcalá  et al.  (2014) 
+  J. M. Alcalá, A. Natta, C. F. Manara, L. Spezzi, B. Stelzer, A. Frasca, K. Biazzo, E. Covino, S. Randich, E. Rigliaco, L. Testi, F. Comerón, G. Cupani, and V. D’Elia 
+ 
+  X-shooter spectroscopy of young stellar objects. IV. Accretion in low-mass stars and substellar objects in Lupus .
+ 
+  A&amp;A   561 ,  pp. A2 .
+ 
+ External Links:   Document ,
+ 1310.2069 ,
+ ADS entry  
+ 
+ Cited by:   footnote 6  .
+  
+  Alecian  et al.  (2013) 
+  E. Alecian, G. A. Wade, C. Catala, J. H. Grunhut, J. D. Landstreet, S. Bagnulo, T. Böhm, C. P. Folsom, S. Marsden, and I. Waite 
+ 
+  A high-resolution spectropolarimetric survey of Herbig Ae/Be stars - I. Observations and measurements .
+ 
+  MNRAS   429  ( 2 ),  pp. 1001–1026 .
+ 
+ External Links:   Document ,
+ 1211.2907 ,
+ ADS entry  
+ 
+ Cited by:   §3.1  .
+  
+  Antoniucci  et al.  (2014) 
+  S. Antoniucci, T. Giannini, G. Li Causi, and D. Lorenzetti 
+ 
+  On the Mid-infrared Variability of Candidate Eruptive Variables (EXors): A Comparison between Spitzer and WISE Data .
+ 
+  ApJ   782  ( 1 ),  pp. 51 .
+ 
+ External Links:   Document ,
+ 1401.1970 ,
+ ADS entry  
+ 
+ Cited by:   §B.1  .
+  
+  Arentsen  et al.  (2019) 
+  A. Arentsen, P. Prugniel, A. Gonneau, A. Lancon, S. C. Trager, R. F. Peletier, M. Lyubenova, Y. -P. Chen, J. Falcon-Barroso, P. Sanchez Blazquez, and A. Vazdekis 
+ 
+  VizieR Online Data Catalog: XSL atmospheric parameters (Arentsen+, 2019) .
+ 
+ Note:  VizieR On-line Data Catalog: J/A+A/627/A138. Originally published in: 2019A&amp;A…627A.138A 
+ 
+ External Links:   Document ,
+ ADS entry  
+ 
+ Cited by:   §3.1  .
+  
+  Aspin  et al.  (2010) 
+  C. Aspin, B. Reipurth, G. J. Herczeg, and P. Capak 
+ 
+  The 2008 Extreme Outburst of the Young Eruptive Variable Star EX Lupi .
+ 
+  ApJ   719  ( 1 ),  pp. L50–L55 .
+ 
+ External Links:   Document ,
+ 1007.4178 ,
+ ADS entry  
+ 
+ Cited by:   §3.2  .
+  
+  Aspin and Reipurth (2009) 
+  C. Aspin and B. Reipurth 
+ 
+  V1647 Orionis: Optical Photometric and Spectroscopic Monitoring Through the 2003-2006 Outburst .
+ 
+  AJ   138  ( 4 ),  pp. 1137–1158 .
+ 
+ External Links:   Document ,
+ 0907.4402 ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Audard  et al.  (2014) 
+  M. Audard, P. Ábrahám, M. M. Dunham, J. D. Green, N. Grosso, K. Hamaguchi, J. H. Kastner, Á. Kóspál, G. Lodato, M. M. Romanova, S. L. Skinner, E. I. Vorobyov, and Z. Zhu 
+ 
+  Episodic Accretion in Young Stars .
+ 
+ In  Protostars and Planets VI ,   H. Beuther, R. S. Klessen, C. P. Dullemond, and T. Henning (Eds.) ,
+ 
+  pp. 387–410 .
+ 
+ External Links:   Document ,
+ 1401.3368 ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Azevedo  et al.  (2006) 
+  R. Azevedo, N. Calvet, L. Hartmann, D. F. M. Folha, F. Gameiro, and J. Muzerolle 
+ 
+  Calcium II infrared triplet line models in classical T Tauri stars .
+ 
+  A&amp;A   456  ( 1 ),  pp. 225–234 .
+ 
+ External Links:   Document ,
+ 0712.2971 ,
+ ADS entry  
+ 
+ Cited by:   §6  .
+  
+  Bailer-Jones  et al.  (2021) 
+  C. A. L. Bailer-Jones, J. Rybizki, M. Fouesneau, M. Demleitner, and R. Andrae 
+ 
+  VizieR Online Data Catalog: Distances to 1.47 billion stars in Gaia EDR3 (Bailer-Jones+, 2021) .
+ 
+ Note:  VizieR On-line Data Catalog: I/352. Originally published in: 2021AJ….161..147B 
+ 
+ External Links:   ADS entry  
+ 
+ Cited by:   §2.1  .
+  
+  Bayo  et al.  (2008) 
+  A. Bayo, C. Rodrigo, D. Barrado Y Navascués, E. Solano, R. Gutiérrez, M. Morales-Calderón, and F. Allard 
+ 
+  VOSA: virtual observatory SED analyzer. An application to the Collinder 69 open cluster .
+ 
+  A&amp;A   492  ( 1 ),  pp. 277–287 .
+ 
+ External Links:   Document ,
+ 0808.0270 ,
+ ADS entry  
+ 
+ Cited by:   §4  .
+  
+  Caratti o Garatti  et al.  (2011) 
+  A. Caratti o Garatti, R. Garcia Lopez, A. Scholz, T. Giannini, J. Eislöffel, B. Nisini, F. Massi, S. Antoniucci, and T. P. Ray 
+ 
+  The outburst of an embedded low-mass YSO in L1641 .
+ 
+  A&amp;A   526 ,  pp. L1 .
+ 
+ External Links:   Document ,
+ 1012.0281 ,
+ ADS entry  
+ 
+ Cited by:   §4  ,
+  §6  .
+  
+  Cardelli  et al.  (1989) 
+  J. A. Cardelli, G. C. Clayton, and J. S. Mathis 
+ 
+  The Relationship between Infrared, Optical, and Ultraviolet Extinction .
+ 
+  ApJ   345 ,  pp. 245 .
+ 
+ External Links:   Document ,
+ ADS entry  
+ 
+ Cited by:   Figure 6  ,
+  Figure 6  ,
+  §5.2  ,
+  §5.2  ,
+  §5.3  .
+  
+  Carpenter  et al.  (2001) 
+  J. M. Carpenter, L. A. Hillenbrand, and M. F. Skrutskie 
+ 
+  Near-Infrared Photometric Variability of Stars toward the Orion A Molecular Cloud .
+ 
+  AJ   121  ( 6 ),  pp. 3160–3190 .
+ 
+ External Links:   Document ,
+ astro-ph/0102446 ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Cody  et al.  (2014) 
+  A. M. Cody, J. Stauffer, A. Baglin, G. Micela, L. M. Rebull, E. Flaccomio, M. Morales-Calderón, S. Aigrain, J. Bouvier, L. A. Hillenbrand, R. Gutermuth, I. Song, N. Turner, S. H. P. Alencar, K. Zwintz, P. Plavchan, J. Carpenter, K. Findeisen, S. Carey, S. Terebey, L. Hartmann, N. Calvet, P. Teixeira, F. J. Vrba, S. Wolk, K. Covey, K. Poppenhaeger, H. M. Günther, J. Forbrich, B. Whitney, L. Affer, W. Herbst, J. Hora, D. Barrado, J. Holtzman, F. Marchis, K. Wood, M. Medeiros Guimarães, J. Lillo Box, E. Gillen, A. McQuillan, C. Espaillat, L. Allen, P. D’Alessio, and F. Favata 
+ 
+  CSI 2264: Simultaneous Optical and Infrared Light Curves of Young Disk-bearing Stars in NGC 2264 with CoRoT and Spitzer—Evidence for Multiple Origins of Variability .
+ 
+  AJ   147  ( 4 ),  pp. 82 .
+ 
+ External Links:   Document ,
+ 1401.6582 ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Connelley and Reipurth (2018) 
+  M. S. Connelley and B. Reipurth 
+ 
+  A Near-infrared Spectroscopic Survey of FU Orionis Objects .
+ 
+  ApJ   861  ( 2 ),  pp. 145 .
+ 
+ External Links:   Document ,
+ 1806.08880 ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Contreras Peña  et al.  (2017) 
+  C. Contreras Peña, P. W. Lucas, R. Kurtev, D. Minniti, A. Caratti o Garatti, F. Marocco, M. A. Thompson, D. Froebrich, M. S. N. Kumar, W. Stimson, C. Navarro Molina, J. Borissova, T. Gledhill, and R. Terzi 
+ 
+  Infrared spectroscopy of eruptive variable protostars from VVV .
+ 
+  MNRAS   465  ( 3 ),  pp. 3039–3100 .
+ 
+ External Links:   Document ,
+ 1602.06269 ,
+ ADS entry  
+ 
+ Cited by:   §1  ,
+  §3.2  ,
+  §6  ,
+  §6  ,
+  §7  ,
+  §7  ,
+  §7  .
+  
+  Cruz-Sáenz de Miera  et al.  (2023) 
+  F. Cruz-Sáenz de Miera, Á. Kóspál, P. Abrahám, R. A. B. Claes, C. F. Manara, J. Wendeborn, E. Fiorellino, T. Giannini, B. Nisini, A. Sicilia-Aguilar, J. Campbell-White, J. M. Alcalá, A. Banzatti, Zs. M. Szabó, F. Lykou, S. Antoniucci, J. Varga, M. Siwak, S. Park, Zs. Nagy, and M. Kun 
+ 
+  Brightness and mass accretion rate evolution during the 2022 burst of EX Lupi .
+ 
+  A&amp;A   678 ,  pp. A88 .
+ 
+ External Links:   Document ,
+ 2308.02849 ,
+ ADS entry  
+ 
+ Cited by:   §6  .
+  
+  Cruz-Sáenz de Miera  et al.  (2022) 
+  F. Cruz-Sáenz de Miera, Á. Kóspál, P. Ábrahám, S. Park, Z. Nagy, M. Siwak, M. Kun, E. Fiorellino, Z. M. Szabó, S. Antoniucci, T. Giannini, B. Nisini, L. Szabados, L. Kriskovics, A. Ordasi, R. Szakáts, K. Vida, J. Vinkó, P. Zieliński, Ł. Wyrzykowski, D. García-Álvarez, M. Dróżdż, W. Ogłoza, and E. Sonbas 
+ 
+  Recurrent Strong Outbursts of an EXor-like Young Eruptive Star Gaia20eae .
+ 
+  ApJ   927  ( 1 ),  pp. 125 .
+ 
+ External Links:   Document ,
+ 2112.04140 ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Dennihy  et al.  (2020) 
+  E. Dennihy, J. Farihi, N. P. Gentile Fusillo, and J. H. Debes 
+ 
+  A Word to the WISE: Confusion is Unavoidable for WISE-selected Infrared Excesses .
+ 
+  ApJ   891  ( 1 ),  pp. 97 .
+ 
+ External Links:   Document ,
+ 2002.01021 ,
+ ADS entry  
+ 
+ Cited by:   §2.2  .
+  
+  Epchtein (1994) 
+  N. Epchtein 
+ 
+  DENIS: a deep near-infrared Southern Sky survey .
+ 
+  Experimental Astronomy   3  ( 1-4 ),  pp. 73–76 .
+ 
+ External Links:   Document ,
+ ADS entry  
+ 
+ Cited by:   §4  .
+  
+  Erkal  et al.  (2022) 
+  J. Erkal, C. F. Manara, P. C. Schneider, M. Vincenzi, B. Nisini, D. Coffey, J. M. Alcalá, D. Fedele, and S. Antoniucci 
+ 
+  The He I    λ  \lambda   10830 Å line as a probe of winds and accretion in young stars in Lupus and Upper Scorpius .
+ 
+  A&amp;A   666 ,  pp. A188 .
+ 
+ External Links:   Document ,
+ 2208.02940 ,
+ ADS entry  
+ 
+ Cited by:   §3.2  .
+  
+  Evans  et al.  (2009) 
+  N. J. Evans, M. M. Dunham, J. K. Jørgensen, M. L. Enoch, B. Merín, E. F. van Dishoeck, J. M. Alcalá, P. C. Myers, K. R. Stapelfeldt, T. L. Huard, L. E. Allen, P. M. Harvey, T. van Kempen, G. A. Blake, D. W. Koerner, L. G. Mundy, D. L. Padgett, and A. I. Sargent 
+ 
+  The Spitzer c2d Legacy Results: Star-Formation Rates and Efficiencies; Evolution and Lifetimes .
+ 
+  ApJS   181  ( 2 ),  pp. 321–350 .
+ 
+ External Links:   Document ,
+ 0811.1059 ,
+ ADS entry  
+ 
+ Cited by:   §3.1  .
+  
+  Fairlamb  et al.  (2017) 
+  J. R. Fairlamb, R. D. Oudmaijer, I. Mendigutia, J. D. Ilee, and M. E. van den Ancker 
+ 
+  A spectroscopic survey of Herbig Ae/Be stars with X-Shooter - II. Accretion diagnostic lines .
+ 
+  MNRAS   464  ( 4 ),  pp. 4721–4735 .
+ 
+ External Links:   Document ,
+ 1610.09636 ,
+ ADS entry  
+ 
+ Cited by:   Figure 26  ,
+  Figure 26  ,
+  Figure 8  ,
+  Figure 8  ,
+  §5.2  ,
+  §5.2  ,
+  §5.2  ,
+  §6  ,
+  footnote 6  .
+  
+  Fiorellino  et al.  (2024) 
+  E. Fiorellino, P. Ábrahám, Á. Kóspál, M. Kun, J. M. Alcalá, A. Caratti o Garatti, F. Cruz-Sáenz de Miera, D. García-Álvarez, T. Giannini, S. Park, M. Siwak, M. Szilágyi, E. Covino, G. Marton, Z. Nagy, B. Nisini, Z. Marianna Szabó, Z. Bora, B. Cseh, C. Kalup, M. Krezinger, L. Kriskovics, W. Ogłoza, A. Pál, Á. Sódor, E. Sonbas, R. Szakáts, K. Vida, J. Vinkó, L. Wyrzykowski, and P. Zielinski 
+ 
+  The enigma of Gaia18cjb: A possible rare hybrid of FUor and EXor properties .
+ 
+  A&amp;A   686 ,  pp. A160 .
+ 
+ External Links:   Document ,
+ 2403.08698 ,
+ ADS entry  
+ 
+ Cited by:   §1  ,
+  §6  .
+  
+  Fiorellino  et al.  (2021) 
+  E. Fiorellino, C. F. Manara, B. Nisini, S. Ramsay, S. Antoniucci, T. Giannini, K. Biazzo, J. Alcalà, and D. Fedele 
+ 
+  KMOS study of the mass accretion rate from Class I to Class II in NGC 1333 .
+ 
+  A&amp;A   650 ,  pp. A43 .
+ 
+ External Links:   Document ,
+ 2103.03863 ,
+ ADS entry  
+ 
+ Cited by:   §5.3  .
+  
+  Fischer  et al.  (2023) 
+  W. J. Fischer, L. A. Hillenbrand, G. J. Herczeg, D. Johnstone, A. Kospal, and M. M. Dunham 
+ 
+  Accretion Variability as a Guide to Stellar Mass Assembly .
+ 
+ In  Protostars and Planets VII ,   S. Inutsuka, Y. Aikawa, T. Muto, K. Tomida, and M. Tamura (Eds.) ,
+ 
+  Astronomical Society of the Pacific Conference Series , Vol.  534 ,  pp. 355 .
+ 
+ External Links:   Document ,
+ 2203.11257 ,
+ ADS entry  
+ 
+ Cited by:   §1  ,
+  §1  .
+  
+  Gaia Collaboration  et al.  (2023) 
+  Gaia Collaboration, A. Vallenari, A. G. A. Brown, T. Prusti, J. H. J. de Bruijne, F. Arenou, C. Babusiaux, M. Biermann, O. L. Creevey, C. Ducourant, D. W. Evans, L. Eyer, R. Guerra, A. Hutton, C. Jordi, S. A. Klioner, U. L. Lammers, L. Lindegren, X. Luri, F. Mignard, C. Panem, D. Pourbaix, S. Randich, P. Sartoretti, C. Soubiran, P. Tanga, N. A. Walton, C. A. L. Bailer-Jones, U. Bastian, R. Drimmel, F. Jansen, D. Katz, M. G. Lattanzi, F. van Leeuwen, J. Bakker, C. Cacciari, J. Castañeda, F. De Angeli, C. Fabricius, M. Fouesneau, Y. Frémat, L. Galluccio, A. Guerrier, U. Heiter, E. Masana, R. Messineo, N. Mowlavi, C. Nicolas, K. Nienartowicz, F. Pailler, P. Panuzzo, F. Riclet, W. Roux, G. M. Seabroke, R. Sordo, F. Thévenin, G. Gracia-Abril, J. Portell, D. Teyssier, M. Altmann, R. Andrae, M. Audard, I. Bellas-Velidis, K. Benson, J. Berthier, R. Blomme, P. W. Burgess, D. Busonero, G. Busso, H. Cánovas, B. Carry, A. Cellino, N. Cheek, G. Clementini, Y. Damerdji, M. Davidson, P. de Teodoro, M. Nuñez Campos, L. Delchambre, A. Dell’Oro, P. Esquej, J. Fernández-Hernández, E. Fraile, D. Garabato, P. García-Lario, E. Gosset, R. Haigron, J. -L. Halbwachs, N. C. Hambly, D. L. Harrison, J. Hernández, D. Hestroffer, S. T. Hodgkin, B. Holl, K. Janßen, G. Jevardat de Fombelle, S. Jordan, A. Krone-Martins, A. C. Lanzafame, W. Löffler, O. Marchal, P. M. Marrese, A. Moitinho, K. Muinonen, P. Osborne, E. Pancino, T. Pauwels, A. Recio-Blanco, C. Reylé, M. Riello, L. Rimoldini, T. Roegiers, J. Rybizki, L. M. Sarro, C. Siopis, M. Smith, A. Sozzetti, E. Utrilla, M. van Leeuwen, U. Abbas, P. Ábrahám, A. Abreu Aramburu, C. Aerts, J. J. Aguado, M. Ajaj, F. Aldea-Montero, G. Altavilla, M. A. Álvarez, J. Alves, F. Anders, R. I. Anderson, E. Anglada Varela, T. Antoja, D. Baines, S. G. Baker, L. Balaguer-Núñez, E. Balbinot, Z. Balog, C. Barache, D. Barbato, M. Barros, M. A. Barstow, S. Bartolomé, J. -L. Bassilana, N. Bauchet, U. Becciani, M. Bellazzini, A. Berihuete, M. Bernet, S. Bertone, L. Bianchi, A. Binnenfeld, S. Blanco-Cuaresma, A. Blazere, T. Boch, A. Bombrun, D. Bossini, S. Bouquillon, A. Bragaglia, L. Bramante, E. Breedt, A. Bressan, N. Brouillet, E. Brugaletta, B. Bucciarelli, A. Burlacu, A. G. Butkevich, R. Buzzi, E. Caffau, R. Cancelliere, T. Cantat-Gaudin, R. Carballo, T. Carlucci, M. I. Carnerero, J. M. Carrasco, L. Casamiquela, M. Castellani, A. Castro-Ginard, L. Chaoul, P. Charlot, L. Chemin, V. Chiaramida, A. Chiavassa, N. Chornay, G. Comoretto, G. Contursi, W. J. Cooper, T. Cornez, S. Cowell, F. Crifo, M. Cropper, M. Crosta, C. Crowley, C. Dafonte, A. Dapergolas, M. David, P. David, P. de Laverny, F. De Luise, R. De March, J. De Ridder, R. de Souza, A. de Torres, E. F. del Peloso, E. del Pozo, M. Delbo, A. Delgado, J. -B. Delisle, C. Demouchy, T. E. Dharmawardena, P. Di Matteo, S. Diakite, C. Diener, E. Distefano, C. Dolding, B. Edvardsson, H. Enke, C. Fabre, M. Fabrizio, S. Faigler, G. Fedorets, P. Fernique, A. Fienga, F. Figueras, Y. Fournier, C. Fouron, F. Fragkoudi, M. Gai, A. Garcia-Gutierrez, M. Garcia-Reinaldos, M. García-Torres, A. Garofalo, A. Gavel, P. Gavras, E. Gerlach, R. Geyer, P. Giacobbe, G. Gilmore, S. Girona, G. Giuffrida, R. Gomel, A. Gomez, J. González-Núñez, I. González-Santamaría, J. J. González-Vidal, M. Granvik, P. Guillout, J. Guiraud, R. Gutiérrez-Sánchez, L. P. Guy, D. Hatzidimitriou, M. Hauser, M. Haywood, A. Helmer, A. Helmi, M. H. Sarmiento, S. L. Hidalgo, T. Hilger, N. Hładczuk, D. Hobbs, G. Holland, H. E. Huckle, K. Jardine, G. Jasniewicz, A. Jean-Antoine Piccolo, Ó. Jiménez-Arranz, A. Jorissen, J. Juaristi Campillo, F. Julbe, L. Karbevska, P. Kervella, S. Khanna, M. Kontizas, G. Kordopatis, A. J. Korn, Á. Kóspál, Z. Kostrzewa-Rutkowska, K. Kruszyńska, M. Kun, P. Laizeau, S. Lambert, A. F. Lanza, Y. Lasne, J. -F. Le Campion, Y. Lebreton, T. Lebzelter, S. Leccia, N. Leclerc, I. Lecoeur-Taibi, S. Liao, E. L. Licata, H. E. P. Lindstrøm, T. A. Lister, E. Livanou, A. Lobel, A. Lorca, C. Loup, P. Madrero Pardo, A. Magdaleno Romeo, S. Managau, R. G. Mann, M. Manteiga, J. M. Marchant, M. Marconi, J. Marcos, M. M. S. Marcos Santos, D. Marín Pina, S. Marinoni, F. Marocco, D. J. Marshall, L. Martin Polo, J. M. Martín-Fleitas, G. Marton, N. Mary, A. Masip, D. Massari, A. Mastrobuono-Battisti, T. Mazeh, P. J. McMillan, S. Messina, D. Michalik, N. R. Millar, A. Mints, D. Molina, R. Molinaro, L. Molnár, G. Monari, M. Monguió, P. Montegriffo, A. Montero, R. Mor, A. Mora, R. Morbidelli, T. Morel, D. Morris, T. Muraveva, C. P. Murphy, I. Musella, Z. Nagy, L. Noval, F. Ocaña, A. Ogden, C. Ordenovic, J. O. Osinde, C. Pagani, I. Pagano, L. Palaversa, P. A. Palicio, L. Pallas-Quintela, A. Panahi, S. Payne-Wardenaar, X. Peñalosa Esteller, A. Penttilä, B. Pichon, A. M. Piersimoni, F. -X. Pineau, E. Plachy, G. Plum, E. Poggio, A. Prša, L. Pulone, E. Racero, S. Ragaini, M. Rainer, C. M. Raiteri, N. Rambaux, P. Ramos, M. Ramos-Lerate, P. Re Fiorentin, S. Regibo, P. J. Richards, C. Rios Diaz, V. Ripepi, A. Riva, H. -W. Rix, G. Rixon, N. Robichon, A. C. Robin, C. Robin, M. Roelens, H. R. O. Rogues, L. Rohrbasser, M. Romero-Gómez, N. Rowell, F. Royer, D. Ruz Mieres, K. A. Rybicki, G. Sadowski, A. Sáez Núñez, A. Sagristà Sellés, J. Sahlmann, E. Salguero, N. Samaras, V. Sanchez Gimenez, N. Sanna, R. Santoveña, M. Sarasso, M. Schultheis, E. Sciacca, M. Segol, J. C. Segovia, D. Ségransan, D. Semeux, S. Shahaf, H. I. Siddiqui, A. Siebert, L. Siltala, A. Silvelo, E. Slezak, I. Slezak, R. L. Smart, O. N. Snaith, E. Solano, F. Solitro, D. Souami, J. Souchay, A. Spagna, L. Spina, F. Spoto, I. A. Steele, H. Steidelmüller, C. A. Stephenson, M. Süveges, J. Surdej, L. Szabados, E. Szegedi-Elek, F. Taris, M. B. Taylor, R. Teixeira, L. Tolomei, N. Tonello, F. Torra, J. Torra, G. Torralba Elipe, M. Trabucchi, A. T. Tsounis, C. Turon, A. Ulla, N. Unger, M. V. Vaillant, E. van Dillen, W. van Reeven, O. Vanel, A. Vecchiato, Y. Viala, D. Vicente, S. Voutsinas, M. Weiler, T. Wevers, Ł. Wyrzykowski, A. Yoldas, P. Yvard, H. Zhao, J. Zorec, S. Zucker, and T. Zwitter 
+ 
+  Gaia Data Release 3. Summary of the content and survey properties .
+ 
+  A&amp;A   674 ,  pp. A1 .
+ 
+ External Links:   Document ,
+ 2208.00211 ,
+ ADS entry  
+ 
+ Cited by:   §4  .
+  
+  Giannini  et al.  (2024) 
+  T. Giannini, E. Schisano, B. Nisini, P. Ábrahám, S. Antoniucci, K. Biazzo, F. Cruz-Sáenz de Miera, E. Fiorellino, M. Gangi, A. Kóspál, M. Kuhn, E. Marini, Z. Nagy, and D. Paris 
+ 
+  Gaia23bab: A New EXor .
+ 
+  ApJ   967  ( 1 ),  pp. 41 .
+ 
+ External Links:   Document ,
+ 2404.01974 ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  González-Fernández  et al.  (2018) 
+  C. González-Fernández, S. T. Hodgkin, M. J. Irwin, E. González-Solares, S. E. Koposov, J. R. Lewis, J. P. Emerson, P. C. Hewett, A. K. Yoldaş, and M. Riello 
+ 
+  The VISTA ZYJHKs photometric system: calibration from 2MASS .
+ 
+  MNRAS   474  ( 4 ),  pp. 5459–5478 .
+ 
+ External Links:   Document ,
+ 1711.08805 ,
+ ADS entry  
+ 
+ Cited by:   §4  .
+  
+  Gray (2005) 
+  D. F. Gray 
+ 
+  The Observation and Analysis of Stellar Photospheres .
+ 
+ External Links:   Document ,
+ ADS entry  
+ 
+ Cited by:   §3.1  .
+  
+  Gutermuth  et al.  (2008) 
+  R. A. Gutermuth, P. C. Myers, S. T. Megeath, L. E. Allen, J. L. Pipher, J. Muzerolle, A. Porras, E. Winston, and G. Fazio 
+ 
+  Spitzer Observations of NGC 1333: A Study of Structure and Evolution in a Nearby Embedded Cluster .
+ 
+  ApJ   674  ( 1 ),  pp. 336–356 .
+ 
+ External Links:   Document ,
+ 0710.1860 ,
+ ADS entry  
+ 
+ Cited by:   §4  .
+  
+  Hamann and Persson (1992) 
+  F. Hamann and S. E. Persson 
+ 
+  Emission-Line Studies of Young Stars. I. The T Tauri Stars .
+ 
+  ApJS   82 ,  pp. 247 .
+ 
+ External Links:   Document ,
+ ADS entry  
+ 
+ Cited by:   §3.2  .
+  
+  Hartmann  et al.  (2016) 
+  L. Hartmann, G. Herczeg, and N. Calvet 
+ 
+  Accretion onto Pre-Main-Sequence Stars .
+ 
+  ARA&amp;A   54 ,  pp. 135–180 .
+ 
+ External Links:   Document ,
+ ADS entry  
+ 
+ Cited by:   §3.1  ,
+  §5.3  .
+  
+  Hartmann and Kenyon (1996) 
+  L. Hartmann and S. J. Kenyon 
+ 
+  The FU Orionis Phenomenon .
+ 
+  ARA&amp;A   34 ,  pp. 207–240 .
+ 
+ External Links:   Document ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Herbig (1977) 
+  G. H. Herbig 
+ 
+  Eruptive phenomena in early stellar evolution. .
+ 
+  ApJ   217 ,  pp. 693–715 .
+ 
+ External Links:   Document ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Herbig (2008) 
+  G. H. Herbig 
+ 
+  History and Spectroscopy of EXor Candidates .
+ 
+  AJ   135  ( 2 ),  pp. 637–648 .
+ 
+ External Links:   Document ,
+ ADS entry  
+ 
+ Cited by:   §3.2  .
+  
+  Herbst  et al.  (1994) 
+  W. Herbst, D. K. Herbst, E. J. Grossman, and D. Weinstein 
+ 
+  Catalogue of UBVRI Photometry of T Tauri Stars and Analysis of the Causes of Their Variability .
+ 
+  AJ   108 ,  pp. 1906 .
+ 
+ External Links:   Document ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Hillenbrand  et al.  (2019) 
+  L. A. Hillenbrand, A. A. Miller, J. M. Carpenter, M. M. Kasliwal, H. Isaacson, S. Tang, V. Joshi, D. P. K. Banerjee, and R. M. Cutri 
+ 
+  PTF14jg: The Remarkable Outburst and Post-burst Evolution of a Previously Anonymous Galactic Star .
+ 
+  ApJ   874  ( 1 ),  pp. 82 .
+ 
+ External Links:   Document ,
+ 1901.10693 ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Hodapp  et al.  (2020) 
+  K. W. Hodapp, L. Denneau, M. Tucker, B. J. Shappee, M. E. Huber, A. V. Payne, A. Do, C. Lin, M. S. Connelley, W. P. Varricatt, J. Tonry, K. Chambers, and E. Magnier 
+ 
+  The Outburst of the Young Star Gaia19bey .
+ 
+  AJ   160  ( 4 ),  pp. 164 .
+ 
+ External Links:   Document ,
+ 2008.03396 ,
+ ADS entry  
+ 
+ Cited by:   §4  ,
+  §6  ,
+  §6  ,
+  §6  .
+  
+  Hodapp  et al.  (2019) 
+  K. W. Hodapp, B. Reipurth, B. Pettersson, J. Tonry, L. Denneau, P. J. Vallely, B. J. Shappee, J. D. Armstrong, M. S. Connelley, C. S. Kochanek, M. Fausnaugh, R. Chini, M. Haas, and C. Sobrino Figaredo 
+ 
+  The New EXor Outburst of ESO-H   α  \alpha    99 Observed by Gaia ATLAS and TESS .
+ 
+  AJ   158  ( 6 ),  pp. 241 .
+ 
+ External Links:   Document ,
+ 1909.10636 ,
+ ADS entry  
+ 
+ Cited by:   §6  .
+  
+  Hodgkin  et al.  (2021) 
+  S. T. Hodgkin, D. L. Harrison, E. Breedt, T. Wevers, G. Rixon, A. Delgado, A. Yoldas, Z. Kostrzewa-Rutkowska, Ł. Wyrzykowski, M. van Leeuwen, N. Blagorodnova, H. Campbell, D. Eappachen, M. Fraser, N. Ihanec, S. E. Koposov, K. Kruszyńska, G. Marton, K. A. Rybicki, A. G. A. Brown, P. W. Burgess, G. Busso, S. Cowell, F. De Angeli, C. Diener, D. W. Evans, G. Gilmore, G. Holland, P. G. Jonker, F. van Leeuwen, F. Mignard, P. J. Osborne, J. Portell, T. Prusti, P. J. Richards, M. Riello, G. M. Seabroke, N. A. Walton, P. Ábrahám, G. Altavilla, S. G. Baker, U. Bastian, P. O’Brien, J. de Bruijne, T. Butterley, J. M. Carrasco, J. Castañeda, J. S. Clark, G. Clementini, C. M. Copperwheat, M. Cropper, G. Damljanovic, M. Davidson, C. J. Davis, M. Dennefeld, V. S. Dhillon, C. Dolding, M. Dominik, P. Esquej, L. Eyer, C. Fabricius, M. Fridman, D. Froebrich, N. Garralda, A. Gomboc, J. J. González-Vidal, R. Guerra, N. C. Hambly, L. K. Hardy, B. Holl, A. Hourihane, J. Japelj, D. A. Kann, C. Kiss, C. Knigge, U. Kolb, S. Komossa, Á. Kóspál, G. Kovács, M. Kun, G. Leto, F. Lewis, S. P. Littlefair, A. A. Mahabal, C. G. Mundell, Z. Nagy, D. Padeletti, L. Palaversa, A. Pigulski, M. L. Pretorius, W. van Reeven, V. A. R. M. Ribeiro, M. Roelens, N. Rowell, N. Schartel, A. Scholz, A. Schwope, B. M. Sipőcz, S. J. Smartt, M. D. Smith, I. Serraller, D. Steeghs, M. Sullivan, L. Szabados, E. Szegedi-Elek, P. Tisserand, L. Tomasella, S. van Velzen, P. A. Whitelock, R. W. Wilson, and D. R. Young 
+ 
+  Gaia Early Data Release 3. Gaia photometric science alerts .
+ 
+  A&amp;A   652 ,  pp. A76 .
+ 
+ External Links:   Document ,
+ 2106.01394 ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Hunt and Reffert (2023) 
+  E. L. Hunt and S. Reffert 
+ 
+  Improving the open cluster census. II. An all-sky cluster catalogue with Gaia DR3 .
+ 
+  A&amp;A   673 ,  pp. A114 .
+ 
+ External Links:   Document ,
+ 2303.13424 ,
+ ADS entry  
+ 
+ Cited by:   Figure 1  ,
+  Figure 1  ,
+  §2.1  .
+  
+  Juhász  et al.  (2012) 
+  A. Juhász, C. P. Dullemond, R. van Boekel, J. Bouwman, P. Ábrahám, J. A. Acosta-Pulido, Th. Henning, A. Kóspál, A. Sicilia-Aguilar, A. Jones, A. Moór, L. Mosoni, Zs. Regály, Gy. Szokoly, and N. Sipos 
+ 
+  The 2008 Outburst of EX Lup—Silicate Crystals in Motion .
+ 
+  ApJ   744  ( 2 ),  pp. 118 .
+ 
+ External Links:   Document ,
+ 1110.3754 ,
+ ADS entry  
+ 
+ Cited by:   §4  .
+  
+  Jurdana-Šepić  et al.  (2018) 
+  R. Jurdana-Šepić, U. Munari, S. Antoniucci, T. Giannini, and D. Lorenzetti 
+ 
+  Towards a better classification of unclear eruptive variables: the cases of V2492 Cyg, V350 Cep, and ASASSN-15qi .
+ 
+  A&amp;A   614 ,  pp. A9 .
+ 
+ External Links:   Document ,
+ 1801.10054 ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Kausch  et al.  (2015) 
+  W. Kausch, S. Noll, A. Smette, S. Kimeswenger, M. Barden, C. Szyszka, A. M. Jones, H. Sana, H. Horst, and F. Kerber 
+ 
+  Molecfit: A general tool for telluric absorption correction. II. Quantitative evaluation on ESO-VLT/X-Shooterspectra .
+ 
+  A&amp;A   576 ,  pp. A78 .
+ 
+ External Links:   Document ,
+ 1501.07265 ,
+ ADS entry  
+ 
+ Cited by:   §3  .
+  
+  Koenig and Leisawitz (2014) 
+  X. P. Koenig and D. T. Leisawitz 
+ 
+  A Classification Scheme for Young Stellar Objects Using the Wide-field Infrared Survey Explorer AllWISE Catalog: Revealing Low-density Star Formation in the Outer Galaxy .
+ 
+  ApJ   791  ( 2 ),  pp. 131 .
+ 
+ External Links:   Document ,
+ 1407.2262 ,
+ ADS entry  
+ 
+ Cited by:   §4  .
+  
+  Koornneef (1983) 
+  J. Koornneef 
+ 
+  Near-infrared photometry. II. Intrinsic colours and the absolute calibration from one to five micron. .
+ 
+  A&amp;A   128  ( 1 ),  pp. 84–93 .
+ 
+ External Links:   ADS entry  
+ 
+ Cited by:   Figure 6  ,
+  Figure 6  .
+  
+  Kóspál  et al.  (2011) 
+  Á. Kóspál, P. Ábrahám, J. A. Acosta-Pulido, M. J. Arévalo Morales, M. I. Carnerero, E. Elek, J. Kelemen, M. Kun, A. Pál, R. Szakáts, and K. Vida 
+ 
+  The outburst and nature of two young eruptive stars in the North America/Pelican Nebula Complex .
+ 
+  A&amp;A   527 ,  pp. A133 .
+ 
+ External Links:   Document ,
+ 1011.4009 ,
+ ADS entry  
+ 
+ Cited by:   §4  .
+  
+  Kóspál  et al.  (2012) 
+  Á. Kóspál, P. Ábrahám, J. A. Acosta-Pulido, C. P. Dullemond, Th. Henning, M. Kun, Ch. Leinert, A. Moór, and N. J. Turner 
+ 
+  Mid-infrared Spectral Variability Atlas of Young Stellar Objects .
+ 
+  ApJS   201  ( 2 ),  pp. 11 .
+ 
+ External Links:   Document ,
+ 1204.3473 ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Kruszyńska  et al.  (2022) 
+  K. Kruszyńska, Ł. Wyrzykowski, K. A. Rybicki, M. Maskoliūnas, E. Bachelet, N. Rattenbury, P. Mróz, P. Zieliński, K. Howil, Z. Kaczmarek, S. T. Hodgkin, N. Ihanec, I. Gezer, M. Gromadzki, P. Mikołajczyk, A. Stankevičiūtė, V. Čepas, E. Pakštienė, K. Šiškauskaitė, J. Zdanavičius, V. Bozza, M. Dominik, R. Figuera Jaimes, A. Fukui, M. Hundertmark, N. Narita, R. Street, Y. Tsapras, M. Bronikowski, M. Jabłońska, A. Jabłonowska, and O. Ziółkowska 
+ 
+  Lens parameters for Gaia18cbf - a long gravitational microlensing event in the Galactic plane .
+ 
+  A&amp;A   662 ,  pp. A59 .
+ 
+ External Links:   Document ,
+ 2111.08337 ,
+ ADS entry  
+ 
+ Cited by:   §2.2  .
+  
+  Kuhn  et al.  (2021) 
+  M. A. Kuhn, R. S. de Souza, A. Krone-Martins, A. Castro-Ginard, E. E. O. Ishida, M. S. Povich, L. A. Hillenbrand, and COIN Collaboration 
+ 
+  SPICY: The Spitzer/IRAC Candidate YSO Catalog for the Inner Galactic Midplane .
+ 
+  ApJS   254  ( 2 ),  pp. 33 .
+ 
+ External Links:   Document ,
+ 2011.12961 ,
+ ADS entry  
+ 
+ Cited by:   §4  .
+  
+  Kwan and Fischer (2011) 
+  J. Kwan and W. Fischer 
+ 
+  Origins of the H, He I and Ca II line emission in classical T Tauri stars .
+ 
+  MNRAS   411  ( 4 ),  pp. 2383–2425 .
+ 
+ External Links:   Document ,
+ 1010.3265 ,
+ ADS entry  
+ 
+ Cited by:   §3.2  .
+  
+  Lada and Adams (1992) 
+  C. J. Lada and F. C. Adams 
+ 
+  Interpreting Infrared Color-Color Diagrams: Circumstellar Disks around Low- and Intermediate-Mass Young Stellar Objects .
+ 
+  ApJ   393 ,  pp. 278 .
+ 
+ External Links:   Document ,
+ ADS entry  
+ 
+ Cited by:   §4  .
+  
+  Lada (1987) 
+  C. J. Lada 
+ 
+  Star formation: from OB associations to protostars. .
+ 
+ In  Star Forming Regions ,   M. Peimbert and J. Jugaku (Eds.) ,
+ 
+ Vol.  115 ,  pp. 1 .
+ 
+ External Links:   ADS entry  
+ 
+ Cited by:   §4  .
+  
+  Liu  et al.  (2022) 
+  H. Liu, G. J. Herczeg, D. Johnstone, C. Contreras-Peña, J. Lee, H. Yang, X. Zhou, S. Yoon, H. Lee, M. Kunitomo, and J. Jose 
+ 
+  Diagnosing FU Ori-like Sources: The Parameter Space of Viscously Heated Disks in the Optical and Near-infrared .
+ 
+  ApJ   936  ( 2 ),  pp. 152 .
+ 
+ External Links:   Document ,
+ 2207.13324 ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Lorenzetti  et al.  (2012) 
+  D. Lorenzetti, S. Antoniucci, T. Giannini, G. Li Causi, P. Ventura, A. A. Arkharov, E. N. Kopatskaya, V. M. Larionov, A. Di Paola, and B. Nisini 
+ 
+  On the Nature of EXor Accretion Events: An Infrequent Manifestation of a Common Phenomenology? .
+ 
+  ApJ   749  ( 2 ),  pp. 188 .
+ 
+ External Links:   Document ,
+ 1202.4136 ,
+ ADS entry  
+ 
+ Cited by:   §6  .
+  
+  Lucas  et al.  (2020) 
+  P. W. Lucas, J. Elias, S. Points, Z. Guo, L. C. Smith, B. Stecklum, E. Vorobyov, C. Morris, J. Borissova, R. Kurtev, C. Contreras Peña, N. Medina, D. Minniti, V. D. Ivanov, and R. K. Saito 
+ 
+  Discovery of a mid-infrared protostellar outburst of exceptional amplitude .
+ 
+  MNRAS   499  ( 2 ),  pp. 1805–1822 .
+ 
+ External Links:   Document ,
+ 2007.12056 ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Mainzer  et al.  (2014) 
+  A. Mainzer, J. Bauer, R. M. Cutri, T. Grav, J. Masiero, R. Beck, P. Clarkson, T. Conrow, J. Dailey, P. Eisenhardt, B. Fabinsky, S. Fajardo-Acosta, J. Fowler, C. Gelino, C. Grillmair, I. Heinrichsen, M. Kendall, J. D. Kirkpatrick, F. Liu, F. Masci, H. McCallon, C. R. Nugent, M. Papin, E. Rice, D. Royer, T. Ryan, P. Sevilla, S. Sonnett, R. Stevenson, D. B. Thompson, S. Wheelock, D. Wiemer, M. Wittman, E. Wright, and L. Yan 
+ 
+  Initial Performance of the NEOWISE Reactivation Mission .
+ 
+  ApJ   792  ( 1 ),  pp. 30 .
+ 
+ External Links:   Document ,
+ 1406.6025 ,
+ ADS entry  
+ 
+ Cited by:   §2.2  .
+  
+  Meyer  et al.  (1997) 
+  M. R. Meyer, N. Calvet, and L. A. Hillenbrand 
+ 
+  Intrinsic Near-Infrared Excesses of T Tauri Stars: Understanding the Classical T Tauri Star Locus .
+ 
+  AJ   114 ,  pp. 288–300 .
+ 
+ External Links:   Document ,
+ ADS entry  
+ 
+ Cited by:   Figure 6  ,
+  Figure 6  ,
+  §5.2  .
+  
+  Modigliani  et al.  (2010) 
+  A. Modigliani, P. Goldoni, F. Royer, R. Haigron, L. Guglielmi, P. François, M. Horrobin, P. Bristow, J. Vernet, S. Moehler, F. Kerber, P. Ballester, E. Mason, and L. Christensen 
+ 
+  The X-shooter pipeline .
+ 
+ In  Observatory Operations: Strategies, Processes, and Systems III ,   D. R. Silva, A. B. Peck, and B. T. Soifer (Eds.) ,
+ 
+  Society of Photo-Optical Instrumentation Engineers (SPIE) Conference Series , Vol.  7737 ,  pp. 773728 .
+ 
+ External Links:   Document ,
+ ADS entry  
+ 
+ Cited by:   §3  .
+  
+  Montesinos  et al.  (2009) 
+  B. Montesinos, C. Eiroa, A. Mora, and B. Merín 
+ 
+  Parameters of Herbig Ae/Be and Vega-type stars .
+ 
+  A&amp;A   495  ( 3 ),  pp. 901–917 .
+ 
+ External Links:   Document ,
+ 0811.3557 ,
+ ADS entry  
+ 
+ Cited by:   §3.1  .
+  
+  Mosoni  et al.  (2013) 
+  L. Mosoni, N. Sipos, P. Ábrahám, A. Moór, Á. Kóspál, Th. Henning, A. Juhász, M. Kun, Ch. Leinert, S. P. Quanz, Th. Ratzka, A. A. Schegerer, R. van Boekel, and S. Wolf 
+ 
+  Dynamics during outburst. VLTI observations of the young eruptive star V1647 Orionis during its 2003-2006 outburst .
+ 
+  A&amp;A   552 ,  pp. A62 .
+ 
+ External Links:   Document ,
+ 1302.1348 ,
+ ADS entry  
+ 
+ Cited by:   §6  .
+  
+  Muzerolle  et al.  (1998) 
+  J. Muzerolle, L. Hartmann, and N. Calvet 
+ 
+  Emission-Line Diagnostics of T Tauri Magnetospheric Accretion. I. Line Profile Observations .
+ 
+  AJ   116  ( 1 ),  pp. 455–468 .
+ 
+ External Links:   Document ,
+ ADS entry  
+ 
+ Cited by:   §6  .
+  
+  Nagy  et al.  (2023) 
+  Z. Nagy, S. Park, P. Ábrahám, Á. Kóspál, F. Cruz-Sáenz de Miera, M. Kun, M. Siwak, Z. M. Szabó, M. Szilágyi, E. Fiorellino, T. Giannini, J. Lee, J. Lee, G. Marton, L. Szabados, F. Vitali, J. Andrzejewski, M. Gromadzki, S. Hodgkin, M. Jabłońska, R. A. Mendez, J. Merc, O. Michniewicz, P. J. Mikołajczyk, U. Pylypenko, M. Ratajczak, Ł. Wyrzykowski, M. Zejmo, and P. Zieliński 
+ 
+  The Gaia alerted fading of the FUor-type star Gaia21elv .
+ 
+  MNRAS   524  ( 3 ),  pp. 3344–3356 .
+ 
+ External Links:   Document ,
+ 2307.01629 ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Ochsenbein  et al.  (2000) 
+  F. Ochsenbein, P. Bauer, and J. Marcout 
+ 
+  The VizieR database of astronomical catalogues .
+ 
+  A&amp;AS   143 ,  pp. 23–32 .
+ 
+ External Links:   Document ,
+ astro-ph/0002122 ,
+ ADS entry  
+ 
+ Cited by:   §4  .
+  
+  Park  et al.  (2022) 
+  S. Park, Á. Kóspál, P. Ábrahám, F. Cruz-Sáenz de Miera, E. Fiorellino, M. Siwak, Z. Nagy, T. Giannini, R. Carini, Z. M. Szabó, J. Lee, J. Lee, F. Vitali, M. Kun, B. Cseh, M. Krezinger, L. Kriskovics, A. Ordasi, A. Pál, R. Szakáts, K. Vida, and J. Vinkó 
+ 
+  Photometric and Spectroscopic Study of the EXor-like Eruptive Young Star Gaia19fct .
+ 
+  ApJ   941  ( 2 ),  pp. 165 .
+ 
+ External Links:   Document ,
+ 2211.02137 ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Pecaut and Mamajek (2013) 
+  M. J. Pecaut and E. E. Mamajek 
+ 
+  Intrinsic Colors, Temperatures, and Bolometric Corrections of Pre-main-sequence Stars .
+ 
+  ApJS   208  ( 1 ),  pp. 9 .
+ 
+ External Links:   Document ,
+ 1307.2657 ,
+ ADS entry  
+ 
+ Cited by:   Figure 6  ,
+  Figure 6  ,
+  §5.3  .
+  
+  Persi and Tapia (2008) 
+  P. Persi and M. Tapia 
+ 
+  Star Formation in NGC 6334 .
+ 
+ In  Handbook of Star Forming Regions, Volume II ,   B. Reipurth (Ed.) ,
+ 
+ Vol.  5 ,  pp. 456 .
+ 
+ External Links:   ADS entry  
+ 
+ Cited by:   §2.1  .
+  
+  Ribas  et al.  (2014) 
+  Á. Ribas, B. Merín, H. Bouy, and L. T. Maud 
+ 
+  Disk evolution in the solar neighborhood. I. Disk frequencies from 1 to 100 Myr .
+ 
+  A&amp;A   561 ,  pp. A54 .
+ 
+ External Links:   Document ,
+ 1312.0609 ,
+ ADS entry  
+ 
+ Cited by:   §2.2  .
+  
+  Schiavon  et al.  (1995) 
+  R. P. Schiavon, C. Batalha, and B. Barbuy 
+ 
+  Determination of atmospheric parameters of T Tauri stars. .
+ 
+  A&amp;A   301 ,  pp. 840 .
+ 
+ External Links:   Document ,
+ astro-ph/9502009 ,
+ ADS entry  
+ 
+ Cited by:   §3.1  .
+  
+  Shingles  et al.  (2021) 
+  L. Shingles, K. W. Smith, D. R. Young, S. J. Smartt, J. Tonry, L. Denneau, A. Heinze, H. Weiland, H. Flewelling, B. Stalder, A. Clocchiatti, F. Förster, G. Pignata, A. Rest, J. Anderson, C. Stubbs, and N. Erasmus 
+ 
+  Release of the ATLAS Forced Photometry server for public use .
+ 
+  Transient Name Server AstroNote   7 ,  pp. 1–7 .
+ 
+ External Links:   ADS entry  
+ 
+ Cited by:   §2.2  .
+  
+  Siess  et al.  (2000) 
+  L. Siess, E. Dufour, and M. Forestini 
+ 
+  An internet server for pre-main sequence tracks of low- and intermediate-mass stars .
+ 
+  A&amp;A   358 ,  pp. 593–599 .
+ 
+ External Links:   Document ,
+ astro-ph/0003477 ,
+ ADS entry  
+ 
+ Cited by:   §5.3  .
+  
+  Siwak  et al.  (2025) 
+  M. Siwak, Á. Kóspál, P. Ábrahám, G. Marton, P. Zieliński, M. Gromadzki, Ł. Wyrzykowski, Z. Nagy, M. Szilágyi, S. B. Potter, R. Sefako, H. L. Worters, D. A. H. Buckley, T. Giannini, E. Fiorellino, F. Cruz-Sáenz de Miera, M. Kun, Zs. M. Szabó, P. W. Lucas, J. Krzesiński, B. Zakrzewski, W. Ogłoza, A. Pál, B. Cseh, Á. Horti-Dávid, A. Joó, Cs. Kalup, L. Kriskovics, Á. Sódor, R. Szakáts, and J. Vinkó 
+ 
+  Gaia20bdk – New FU Ori-type star in the Sh 2-301 star-forming region .
+ 
+  A&amp;A   695 ,  pp. A130 .
+ 
+ External Links:   Document ,
+ 2412.07697 ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Siwak  et al.  (2018) 
+  M. Siwak, W. Ogloza, A. F. J. Moffat, J. M. Matthews, S. M. Rucinski, T. Kallinger, R. Kuschnig, C. Cameron, W. W. Weiss, J. F. Rowe, D. B. Guenther, and D. Sasselov 
+ 
+  Photometric variability of TW Hya from seconds to years as seen from space and the ground during 2013-2017 .
+ 
+  MNRAS   478  ( 1 ),  pp. 758–783 .
+ 
+ External Links:   Document ,
+ 1805.04547 ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Siwak  et al.  (2023) 
+  M. Siwak, L. A. Hillenbrand, Á. Kóspál, P. Ábrahám, T. Giannini, K. De, A. Moór, M. Szilágyi, J. Janík, C. Koen, S. Park, Z. Nagy, F. Cruz-Sáenz de Miera, E. Fiorellino, G. Marton, M. Kun, P. W. Lucas, A. Udalski, and Z. M. Szabó 
+ 
+  Gaia21bty: An EXor light curve exhibiting a FUor spectrum .
+ 
+  MNRAS   524  ( 4 ),  pp. 5548–5565 .
+ 
+ External Links:   Document ,
+ 2307.08802 ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Skrutskie  et al.  (2006) 
+  M. F. Skrutskie, R. M. Cutri, R. Stiening, M. D. Weinberg, S. Schneider, J. M. Carpenter, C. Beichman, R. Capps, T. Chester, J. Elias, J. Huchra, J. Liebert, C. Lonsdale, D. G. Monet, S. Price, P. Seitzer, T. Jarrett, J. D. Kirkpatrick, J. E. Gizis, E. Howard, T. Evans, J. Fowler, L. Fullmer, R. Hurt, R. Light, E. L. Kopan, K. A. Marsh, H. L. McCallon, R. Tam, S. Van Dyk, and S. Wheelock 
+ 
+  The Two Micron All Sky Survey (2MASS) .
+ 
+  AJ   131  ( 2 ),  pp. 1163–1183 .
+ 
+ External Links:   Document ,
+ ADS entry  
+ 
+ Cited by:   §2.2  ,
+  §4  .
+  
+  Smette  et al.  (2015) 
+  A. Smette, H. Sana, S. Noll, H. Horst, W. Kausch, S. Kimeswenger, M. Barden, C. Szyszka, A. M. Jones, A. Gallenne, J. Vinther, P. Ballester, and J. Taylor 
+ 
+  Molecfit: A general tool for telluric absorption correction. I. Method and application to ESO instruments .
+ 
+  A&amp;A   576 ,  pp. A77 .
+ 
+ External Links:   Document ,
+ 1501.07239 ,
+ ADS entry  
+ 
+ Cited by:   §3  .
+  
+  Smith  et al.  (2018) 
+  L. C. Smith, P. W. Lucas, R. Kurtev, R. Smart, D. Minniti, J. Borissova, H. R. A. Jones, Z. H. Zhang, F. Marocco, C. Contreras Peña, M. Gromadzki, M. A. Kuhn, J. E. Drew, D. J. Pinfield, and L. R. Bedin 
+ 
+  VIRAC: the VVV Infrared Astrometric Catalogue .
+ 
+  MNRAS   474  ( 2 ),  pp. 1826–1849 .
+ 
+ External Links:   Document ,
+ 1710.08919 ,
+ ADS entry  
+ 
+ Cited by:   §2.2  ,
+  §4  .
+  
+  Szegedi-Elek  et al.  (2020) 
+  E. Szegedi-Elek, P. Ábrahám, Ł. Wyrzykowski, M. Kun, Á. Kóspál, L. Chen, G. Marton, A. Moór, C. Kiss, A. Pál, L. Szabados, J. Varga, E. Varga-Verebélyi, C. Andreas, E. Bachelet, R. Bischoff, A. Bódi, E. Breedt, U. Burgaz, T. Butterley, J. M. Carrasco, V. Čepas, G. Damljanovic, I. Gezer, V. Godunova, M. Gromadzki, A. Gurgul, L. Hardy, F. Hildebrandt, S. Hoffmann, M. Hundertmark, N. Ihanec, R. Janulis, Cs. Kalup, Z. Kaczmarek, R. Könyves-Tóth, M. Krezinger, K. Kruszyńska, S. Littlefair, M. Maskoliūnas, L. Mészáros, P. Mikołajczyk, M. Mugrauer, H. Netzel, A. Ordasi, E. Pakštienė, K. A. Rybicki, K. Sárneczky, B. Seli, A. Simon, K. Šiškauskaitė, Á. Sódor, K. V. Sokolovsky, W. Stenglein, R. Street, R. Szakáts, L. Tomasella, Y. Tsapras, K. Vida, J. Zdanavičius, M. Zieliński, P. Zieliński, and O. Ziółkowska 
+ 
+  Gaia 18dvy: A New FUor in the Cygnus OB3 Association .
+ 
+  ApJ   899  ( 2 ),  pp. 130 .
+ 
+ External Links:   Document ,
+ 2005.11537 ,
+ ADS entry  
+ 
+ Cited by:   §1  .
+  
+  Tonry  et al.  (2018) 
+  J. L. Tonry, L. Denneau, A. N. Heinze, B. Stalder, K. W. Smith, S. J. Smartt, C. W. Stubbs, H. J. Weiland, and A. Rest 
+ 
+  ATLAS: A High-cadence All-sky Survey System .
+ 
+  PASP   130  ( 988 ),  pp. 064505 .
+ 
+ External Links:   Document ,
+ 1802.00879 ,
+ ADS entry  
+ 
+ Cited by:   §2.2  .
+  
+  Vernet  et al.  (2011) 
+  J. Vernet, H. Dekker, S. D’Odorico, L. Kaper, P. Kjaergaard, F. Hammer, S. Randich, F. Zerbi, P. J. Groot, J. Hjorth, I. Guinouard, R. Navarro, T. Adolfse, P. W. Albers, J. -P. Amans, J. J. Andersen, M. I. Andersen, P. Binetruy, P. Bristow, R. Castillo, F. Chemla, L. Christensen, P. Conconi, R. Conzelmann, J. Dam, V. de Caprio, A. de Ugarte Postigo, B. Delabre, P. di Marcantonio, M. Downing, E. Elswijk, G. Finger, G. Fischer, H. Flores, P. François, P. Goldoni, L. Guglielmi, R. Haigron, H. Hanenburg, I. Hendriks, M. Horrobin, D. Horville, N. C. Jessen, F. Kerber, L. Kern, M. Kiekebusch, P. Kleszcz, J. Klougart, J. Kragt, H. H. Larsen, J. -L. Lizon, C. Lucuix, V. Mainieri, R. Manuputy, C. Martayan, E. Mason, R. Mazzoleni, N. Michaelsen, A. Modigliani, S. Moehler, P. Møller, A. Norup Sørensen, P. Nørregaard, C. Péroux, F. Patat, E. Pena, J. Pragt, C. Reinero, F. Rigal, M. Riva, R. Roelfsema, F. Royer, G. Sacco, P. Santin, T. Schoenmaker, P. Spano, E. Sweers, R. Ter Horst, M. Tintori, N. Tromp, P. van Dael, H. van der Vliet, L. Venema, M. Vidali, J. Vinther, P. Vola, R. Winters, D. Wistisen, G. Wulterkens, and A. Zacchei 
+ 
+  X-shooter, the new wide band intermediate resolution spectrograph at the ESO Very Large Telescope .
+ 
+  A&amp;A   536 ,  pp. A105 .
+ 
+ External Links:   Document ,
+ 1110.1944 ,
+ ADS entry  
+ 
+ Cited by:   §3  .
+  
+  Verro  et al.  (2022) 
+  K. Verro, S. C. Trager, R. F. Peletier, A. Lançon, A. Gonneau, A. Vazdekis, P. Prugniel, Y. -P. Chen, P. R. T. Coelho, P. Sánchez-Blázquez, L. Martins, A. Arentsen, M. Lyubenova, J. Falcón-Barroso, and M. Dries 
+ 
+  The X-shooter Spectral Library (XSL): Data Release 3 .
+ 
+  A&amp;A   660 ,  pp. A34 .
+ 
+ External Links:   Document ,
+ 2110.10188 ,
+ ADS entry  
+ 
+ Cited by:   §3.1  .
+  
+  Wenger  et al.  (2000) 
+  M. Wenger, F. Ochsenbein, D. Egret, P. Dubois, F. Bonnarel, S. Borde, F. Genova, G. Jasniewicz, S. Laloë, S. Lesteven, and R. Monier 
+ 
+  The SIMBAD astronomical database. The CDS reference database for astronomical objects .
+ 
+  A&amp;AS   143 ,  pp. 9–22 .
+ 
+ External Links:   Document ,
+ astro-ph/0002110 ,
+ ADS entry  
+ 
+ Cited by:   §B.1  .
+  
+  Werner  et al.  (2004) 
+  M. W. Werner, T. L. Roellig, F. J. Low, G. H. Rieke, M. Rieke, W. F. Hoffmann, E. Young, J. R. Houck, B. Brandl, G. G. Fazio, J. L. Hora, R. D. Gehrz, G. Helou, B. T. Soifer, J. Stauffer, J. Keene, P. Eisenhardt, D. Gallagher, T. N. Gautier, W. Irace, C. R. Lawrence, L. Simmons, J. E. Van Cleve, M. Jura, E. L. Wright, and D. P. Cruikshank 
+ 
+  The Spitzer Space Telescope Mission .
+ 
+  ApJS   154  ( 1 ),  pp. 1–9 .
+ 
+ External Links:   Document ,
+ astro-ph/0406223 ,
+ ADS entry  
+ 
+ Cited by:   §2.2  ,
+  §4  .
+  
+  Wright  et al.  (2010) 
+  E. L. Wright, P. R. M. Eisenhardt, A. K. Mainzer, M. E. Ressler, R. M. Cutri, T. Jarrett, J. D. Kirkpatrick, D. Padgett, R. S. McMillan, M. Skrutskie, S. A. Stanford, M. Cohen, R. G. Walker, J. C. Mather, D. Leisawitz, I. Gautier, I. McLean, D. Benford, C. J. Lonsdale, A. Blain, B. Mendez, W. R. Irace, V. Duval, F. Liu, D. Royer, I. Heinrichsen, J. Howard, M. Shannon, M. Kendall, A. L. Walsh, M. Larsen, J. G. Cardon, S. Schick, M. Schwalm, M. Abid, B. Fabinsky, L. Naes, and C. Tsai 
+ 
+  The Wide-field Infrared Survey Explorer (WISE): Mission Description and Initial On-orbit Performance .
+ 
+  AJ   140  ( 6 ),  pp. 1868–1881 .
+ 
+ External Links:   Document ,
+ 1008.0031 ,
+ ADS entry  
+ 
+ Cited by:   §4  .
+  
+  Wright (2016) 
+  N. J. Wright 
+ 
+  Galactic Plane H   α  \alpha    Surveys: IPHAS and VPHAS+ .
+ 
+ In  The Universe of Digital Sky Surveys ,   N. R. Napolitano, G. Longo, M. Marconi, M. Paolillo, and E. Iodice (Eds.) ,
+ 
+  Astrophysics and Space Science Proceedings , Vol.  42 ,  pp. 55 .
+ 
+ External Links:   Document ,
+ 1507.02281 ,
+ ADS entry  
+ 
+ Cited by:   §4  .
+  
+  Zucker  et al.  (2025) 
+  C. Zucker, A. K. Saydjari, J. S. Speagle, and et al. 
+ 
+  A Deep, High-angular-resolution 3D Dust Map of the Southern Galactic Plane .
+ 
+  ApJ   992 ,  pp. 39 .
+ 
+ Cited by:   Figure 1  ,
+  Figure 1  ,
+  §2.1  ,
+  §5.1  .
+  
+ 
+ 
+ 
+  Appendix A  ATLAS data filtering 
+
+ 
+ To select reliable ATLAS photometry, we applied selection criteria based on the     χ  /  N   \rm\chi/N    value (which represents the reduced     χ  2   \rm\chi^{2}    PSF fitting of individual measurements), the S/N, and the FWHM of the PSF fit.
+First, we examined the     χ  /  N   \chi/N    distribution using histograms (upper panel of Fig.   9  ), which was well approximated by a double Gaussian fit.
+We focused on the narrow Gaussian component, i.e., the peak of the distribution, and set a filtering threshold at     μ  +   3  ​  σ    \mu+3\sigma   , where    μ  \mu    and    σ  \sigma    are the mean and standard deviation of the selected Gaussian.
+Only data points satisfying      χ  /  N   &lt;   μ  +   3  ​  σ     \chi/N&lt;\mu+3\sigma    were retained.
+A similar filtering approach was applied to the FWHM distribution (lower panel of Fig.   9  ).
+Additionally, we retained only measurements with S/N    &gt;  &gt;    3.5, calculated using the fluxes and uncertainties in the ATLAS tables.
+These three selection criteria were combined to refine the dataset before constructing the final light curve. 
+ 
+ 
+ 
+           
+   Figure 9 :   ATLAS filtering method for the    o  o    band. The histograms of     χ  /  N   \chi/N    and     F  ​  W  ​  H  ​  M   FWHM    were fit with two Gaussian functions. The solid line indicates the mean of the Gaussian closest to the major peak of the distribution. The dashed lines represent this mean value plus/minus the     1  ​  σ   1\sigma   ,     2  ​  σ   2\sigma   , and     3  ​  σ   3\sigma    standard deviation.  
+ 
+ 
+ 
+  Appendix B  WISE data analysis 
+
+ 
+  B.1  Effect of contamination 
+
+ 
+ A nearby source, located to the north of Gaia20dsk and with 2MASS ID 17202041–3548117
+(     α  2000   =    17  h   ​    20  m   ​    20.41  s     \alpha_{2000}=17^{\mathrm{h}}\penalty\ 20^{\mathrm{m}}\penalty\ 20.41^{\mathrm{s}}   ,      δ  2000   =   −    35  ∘   ​   48  ​  ′  ​   11.7  ​  ″     \delta_{2000}=-35^{\circ}\penalty\ 48\arcmin\penalty\ 11.7\arcsec   ), represents the strongest potential contaminant in the WISE bands.
+To date, very little is known about this source; a SIMBAD query  ( Wenger et al. 2000 )  using a 5″ search radius returned no results, making it difficult to draw firm conclusions about its nature or behavior.
+When contemporaneous measurements were available, the contaminating source was fainter by about 2 mag in the    J  J   ,    H  H   , and    K  K    bands (based on 2MASS and VIRAC data), and by approximately 3 mag in the Spitzer     I  ​  1   I1   ,     I  ​  2   I2    bands. 
+ 
+ 
+ Here, the "contamination effect" refers to the fraction of flux in the WISE beam that originates from nearby source.
+Since no direct WISE measurements are available for the contaminant, we estimated its flux by converting contemporaneous Spitzer measurements into the WISE system using the color transformations of   Antoniucci et al. (2014)  , and then into flux densities using the zeropoints from WISE documentation  8    8 
+               8 
+              
+              
+              
+             https://irsa.ipac.caltech.edu/data/WISE/docs/release/All-Sky/expsup/sec4_4h.html    . 
+ 
+ 
+ Assuming total flux measured by WISE is given by 
+ 
+ 
+ 
+
+  
+  
+       F   total  ,  Wx    =    F   G  ,  Wx    +   F   C  ,  Wx      ,   F_{\rm total,Wx}=F_{\rm G,Wx}+F_{\rm C,Wx},    
+  
+  (7)    
+ 
+ 
+ 
+ where     F   G  ,  Wx    F_{\rm G,Wx}    and     F   C  ,  Wx    F_{\rm C,Wx}    denote the intrinsic fluxes of Gaia20dsk without the contamination and the contaminant, respectively.
+Using the values from Table   4  ,      F   total  ,  W1    =    (   1.14  ±  0.06   )   ×   10   −  14      F_{\rm total,W1}=(1.14\pm 0.06)\times 10^{-14}    and
+     F   total  ,  W2    =     (   1.05  ±  0.07   )   ×   10   −  14     ​  erg  ​   s   −  1    ​   cm   −  2    ​   Å   −  1      F_{\rm total,W2}=(1.05\pm 0.07)\times 10^{-14}\ \rm erg\,s^{-1}\,cm^{-2}\,\AA^{-1}   , and the estimated contaminant fluxes of      F   C  ,  W1    =    (   6.67  ±  0.31   )   ×   10   −  16      F_{\rm C,W1}=(6.67\pm 0.31)\times 10^{-16}    and      F   C  ,  W2    =     (   4.80  ±  0.19   )   ×   10   −  16     ​  erg  ​   s   −  1    ​   cm   −  2    ​   Å   −  1      F_{\rm C,W2}=(4.80\pm 0.19)\times 10^{-16}\ \rm erg\,s^{-1}\,cm^{-2}\,\AA^{-1}   ,
+we obtain 
+ 
+ 
+ 
+
+  
+  
+       F   G  ,  W1    =     (   1.07  ±  0.06   )   ×   10   −  14     ​  erg  ​   s   −  1    ​   cm   −  2    ​   Å   −  1      ,   F_{\rm G,W1}=(1.07\pm 0.06)\times 10^{-14}\rm erg\,s^{-1}\,cm^{-2}\,\AA^{-1},    
+    
+ 
+ 
+
+  
+  
+       F   G  ,  W2    =     (   1.00  ±  0.07   )   ×   10   −  14     ​  erg  ​   s   −  1    ​   cm   −  2    ​   Å   −  1      .   F_{\rm G,W2}=(1.00\pm 0.07)\times 10^{-14}\ \rm erg\,s^{-1}\,cm^{-2}\,\AA^{-1}.    
+    
+ 
+ 
+ 
+ The flux of Gaia20dsk is about 16 and 21 times higher than the contaminant in W1 and W2, respectively. The contaminant contribution can also be expressed in magnitude, 
+ 
+ 
+ 
+
+  
+  
+        m  G   −   m  total    =   −   2.5  ​    log  10   ⁡   (    F  G    F  total    )       ,   m_{\rm G}-m_{\rm total}=-2.5\log_{10}\left(\frac{F_{\rm G}}{F_{\rm total}}\right),    
+  
+  (8)    
+ 
+ 
+ 
+ which quantifies by how much the measured Gaia20dsk magnitude would be brightened due to the contaminant.
+For our data, we find      Δ  ​  W  ​  1   ∼  0.08   \Delta W1\sim 0.08    mag and      Δ  ​  W  ​  2   ∼  0.04   \Delta W2\sim 0.04    mag.
+In other words, the presence of the contaminant would increase the observed brightness of Gaia20dsk by at most 0.08 mag in W1 and 0.04 mag in W2. 
+ 
+ 
+ We found time-series photometry only in ATLAS database.
+Applying the same filtering method as for Gaia20dsk, we determined that nearly all ATLAS points lie below the detection limit, and inspection of the corresponding images did not reveal the source. 
+ 
+ 
+ Any potential contamination in the WISE measurements is at most comparable to, or smaller than, the measurement uncertainties, and therefore the contaminant is not expected to significantly affect Gaia20dsk’s observed photometry.
+Additionally, WISE measures flux using PSF-fitting, which is less susceptible to contamination from nearby sources, and the contaminant only partially overlaps the beam. 
+ 
+ 
+ 
+              
+   Figure 10 :   Images of Gaia20dsk as observed by Spitzer     I  ​  2   I2    filter (top), 2MASS     K  s   K_{\rm s}    filter (middle), and VISTA     K  s   K_{\rm s}    filter (bottom). Circles with radii of     1.3  ×   FWHM  W2    1.3\times\mathrm{FWHM}_{\mathrm{W2}}    are overplotted to illustrate the WISE beam size.  
+ 
+ 
+ 
+  B.2  Data filtering 
+
+ 
+ To select the reliable WISE photometry, we first discarded measurements where the flux was smaller than its uncertainty.
+Afterward, we filtered out the measurements based on the following criteria:
+ cc_flags  is lowercase letter,  ph_qual  is not equal to ’X’,  w1rchi2 , and  w2rchi2  are less than 50;  qi_fact  is nonzero,  saa_sep  is higher than five,  moon_masked  is not one.
+The detailed description of these parameters is available from the database website  9    9 
+               9 
+              
+              
+              
+             https://wise2.ipac.caltech.edu/docs/release/neowise/expsup/sec2_1a.html    .
+Due to the brightening of Gaia20dsk being close to the saturation limits in each band, we applied a correction, which is available on the WISE website  10    10 
+               10 
+              
+              
+              
+             https://wise2.ipac.caltech.edu/docs/release/neowise/expsup/sec2_1civa.html    .
+Finally, we computed the median of multiple exposures of each season. 
+ 
+ 
+ 
+ 
+  Appendix C  Line profiles and gaussian fits of accretion tracers 
+
+   
+   Figure 11 :   Extinction-corrected, photosphere-subtracted, and continuum-subtracted line profile of H   β  \mathrm{\beta}    at 4861 Å. The red curve represents the best fit of the Gaussian(s), while several individual samples showing the range of uncertainties.  
+ 
+   
+   Figure 12 :   Same as Fig.   11  , but for H   α  \mathrm{\alpha}    at 6563 Å.  
+ 
+   
+   Figure 13 :   Same as Fig.   11  , but for Ca  II  at 8498 Å.  
+ 
+   
+   Figure 14 :   Same as Fig.   11  , but for Ca  II  at 8542 Å.  
+ 
+   
+   Figure 15 :   Same as Fig.   11  , but for Ca  II  at 8662 Å.  
+ 
+   
+   Figure 16 :   Similar to Fig.   11  , but for Pa   δ  \mathrm{\delta}    at 10 049 Å.The green vertical dashed lines indicate the boundaries within which we calculated the line flux.  
+ 
+   
+   Figure 17 :   Same as Fig.   16  , but for Pa   γ  \mathrm{\gamma}    at 10 938 Å.  
+ 
+   
+   Figure 18 :   Same as Fig.   16  , but for Pa   β  \mathrm{\beta}    at 12 818 Å.  
+ 
+   
+   Figure 19 :   Same as Fig.   16  , but for Br   γ  \mathrm{\gamma}    at 21 655 Å.  
+ 
+   
+   Figure 20 :   Extinction-corrected, photosphere-subtracted, continuum-subtracted line profile of [N  II ] at 6548   Å  .  
+ 
+   
+   Figure 21 :   Same as   20  , but for [N  II ] at 6583   Å  .  
+ 
+   
+   Figure 22 :   Same as   20  , but for [S  II ] at 6716   Å  .  
+ 
+   
+   Figure 23 :   Same as   20  , but for of [S  II ] at 6731   Å  .  
+ 
+   
+   Figure 24 :   Same as   20  , but for He  I  at 10 830   Å  .
+  
+ 
+   
+   Figure 25 :   Same as   20  , but for H 2  at 21 218   Å  .  
+ 
+  
+ 
+ 
+  Appendix D  Flux densities used for the SED 
+
+ 
+   Table 4 :   Archival and synthetic photometry of Gaia20dsk.   11    11 
+             11 
+            
+            
+            
+           Notes.  
+    
+ 
+ 
+ 
+ Filter 
+ Wv  
+                        a
+                      aa    
+                        a
+                      aa 
+                      a  a    
+                  
+                  
+                  
+                Effective wavelength of the photometry band    
+ Flux 
+ Mag.  
+ 
+  
+ [µm] 
+ [erg s  -1   cm  -2   Å  -1  ] 
+ [mag]  
+ 
+ 
+ 
+ Gaia     G  BP   G_{\rm BP}    
+    0.50  0.50    
+      (   3.08  ±  0.24   )   ×   10   −  17     (3.08\pm 0.24)\times 10^{-17}    
+     20.31  ±  0.09   20.31\pm 0.09     
+ 
+ Gaia    G  G    
+    0.59  0.59    
+      (   4.90  ±  0.06   )   ×   10   −  17     (4.90\pm 0.06)\times 10^{-17}    
+     19.27  ±  0.01   19.27\pm 0.01     
+ 
+ VPHAS+    r  r    
+    0.62  0.62    
+      (   2.63  ±  0.14   )   ×   10   −  17     (2.63\pm 0.14)\times 10^{-17}    
+     19.89  ±  0.06   19.89\pm 0.06     
+ 
+ VPHAS+    I  I    
+    0.75  0.75    
+      (   5.68  ±  0.15   )   ×   10   −  17     (5.68\pm 0.15)\times 10^{-17}    
+     18.45  ±  0.03   18.45\pm 0.03     
+ 
+ Gaia     G  RP   G_{\rm RP}    
+    0.77  0.77    
+      (   1.33  ±  0.03   )   ×   10   −  16     (1.33\pm 0.03)\times 10^{-16}    
+     17.43  ±  0.03   17.43\pm 0.03     
+ 
+ X-S    I  I     
+                        b
+                      bb    
+                        b
+                      bb 
+                      b  b    
+                  
+                  
+                  
+                Synthetic photometry from the X-SHOOTER spectrum.    
+    0.79  0.79    
+      (   4.18  ±  0.19   )   ×   10   −  16     (4.18\pm 0.19)\times 10^{-16}    
+     16.13  ±  0.05   16.13\pm 0.05     
+ 
+ DENIS    I  I     
+                        c
+                      cc    
+                        c
+                      cc 
+                      c  c    
+                  
+                  
+                  
+                From 1998 data.    
+    0.79  0.79    
+      (   8.51  ±  0.31   )   ×   10   −  16     (8.51\pm 0.31)\times 10^{-16}    
+     15.36  ±  0.04   15.36\pm 0.04     
+ 
+ DENIS    I  I     
+                        d
+                      dd    
+                        d
+                      dd 
+                      d  d    
+                  
+                  
+                  
+                From 1999 data.    
+    0.79  0.79    
+      (   1.09  ±  0.04   )   ×   10   −  15     (1.09\pm 0.04)\times 10^{-15}    
+     15.10  ±  0.04   15.10\pm 0.04     
+ 
+ VIRAC    Z  Z    
+    0.88  0.88    
+      (   1.86  ±  0.02   )   ×   10   −  16     (1.86\pm 0.02)\times 10^{-16}    
+     16.69  ±  0.01   16.69\pm 0.01     
+ 
+ VIRAC    Y  Y    
+    1.02  1.02    
+      (   3.42  ±  0.03   )   ×   10   −  16     (3.42\pm 0.03)\times 10^{-16}    
+     15.61  ±  0.01   15.61\pm 0.01     
+ 
+ DENIS    J  J     
+                        c
+                      cc    
+                        c
+                      cc 
+                      c  c    
+                  
+                  
+                  
+                From 1998 data.    
+    1.22  1.22    
+      (   5.59  ±  0.35   )   ×   10   −  15     (5.59\pm 0.35)\times 10^{-15}    
+     11.89  ±  0.07   11.89\pm 0.07     
+ 
+ DENIS    J  J     
+                        d
+                      dd    
+                        d
+                      dd 
+                      d  d    
+                  
+                  
+                  
+                From 1999 data.    
+    1.22  1.22    
+      (   7.32  ±  0.46   )   ×   10   −  15     (7.32\pm 0.46)\times 10^{-15}    
+     11.60  ±  0.07   11.60\pm 0.07     
+ 
+ 2MASS    J  J    
+    1.24  1.24    
+      (   6.84  ±  0.15   )   ×   10   −  15     (6.84\pm 0.15)\times 10^{-15}    
+     11.66  ±  0.02   11.66\pm 0.02     
+ 
+ X-S    J  J     
+                        b
+                      bb    
+                        b
+                      bb 
+                      b  b    
+                  
+                  
+                  
+                Synthetic photometry from the X-SHOOTER spectrum.    
+    1.24  1.24    
+      (   3.92  ±  0.06   )   ×   10   −  15     (3.92\pm 0.06)\times 10^{-15}    
+     12.26  ±  0.02   12.26\pm 0.02     
+ 
+ VIRAC    J  J    
+    1.25  1.25    
+      (   6.65  ±  0.06   )   ×   10   −  16     (6.65\pm 0.06)\times 10^{-16}    
+     14.13  ±  0.01   14.13\pm 0.01     
+ 
+ VIRAC    H  H    
+    1.63  1.63    
+      (   5.98  ±  0.05   )   ×   10   −  15     (5.98\pm 0.05)\times 10^{-15}    
+     10.71  ±  0.01   10.71\pm 0.01     
+ 
+ 2MASS    H  H    
+    1.66  1.66    
+      (   1.18  ±  0.02   )   ×   10   −  14     (1.18\pm 0.02)\times 10^{-14}    
+     9.97  ±  0.02   9.97\pm 0.02     
+ 
+ X-S    H  H     
+                        b
+                      bb    
+                        b
+                      bb 
+                      b  b    
+                  
+                  
+                  
+                Synthetic photometry from the X-SHOOTER spectrum.    
+    1.66  1.66    
+      (   9.01  ±  0.02   )   ×   10   −  15     (9.01\pm 0.02)\times 10^{-15}    
+     10.26  ±  0.01   10.26\pm 0.01     
+ 
+ VIRAC     K  s   K_{\rm s}    
+    2.14  2.14    
+      (   1.23  ±  0.05   )   ×   10   −  14     (1.23\pm 0.05)\times 10^{-14}    
+     8.88  ±  0.05   8.88\pm 0.05     
+ 
+ DENIS     K  s   K_{\rm s}     
+                        c
+                      cc    
+                        c
+                      cc 
+                      c  c    
+                  
+                  
+                  
+                From 1998 data.    
+    2.15  2.15    
+      (   1.68  ±  0.08   )   ×   10   −  14     (1.68\pm 0.08)\times 10^{-14}    
+     8.53  ±  0.05   8.53\pm 0.05     
+ 
+ DENIS     K  s   K_{\rm s}     
+                        d
+                      dd    
+                        d
+                      dd 
+                      d  d    
+                  
+                  
+                  
+                From 1999 data.    
+    2.15  2.15    
+      (   1.42  ±  0.09   )   ×   10   −  14     (1.42\pm 0.09)\times 10^{-14}    
+     8.71  ±  0.07   8.71\pm 0.07     
+ 
+ 2MASS     K  s   K_{\rm s}    
+    2.16  2.16    
+      (   1.39  ±  0.02   )   ×   10   −  14     (1.39\pm 0.02)\times 10^{-14}    
+     8.73  ±  0.02   8.73\pm 0.02     
+ 
+ X-S     K  s   K_{\rm s}     
+                        b
+                      bb    
+                        b
+                      bb 
+                      b  b    
+                  
+                  
+                  
+                Synthetic photometry from the X-SHOOTER spectrum.    
+    2.16  2.16    
+      (   1.40  ±  0.01   )   ×   10   −  14     (1.40\pm 0.01)\times 10^{-14}    
+     8.73  ±  0.01   8.73\pm 0.01     
+ 
+ WISE     W  ​  1   W1    
+    3.35  3.35    
+      (   1.14  ±  0.06   )   ×   10   −  14     (1.14\pm 0.06)\times 10^{-14}    
+     7.15  ±  0.06   7.15\pm 0.06     
+ 
+ Spitzer     I  ​  1   I1    
+    3.51  3.51    
+      (   1.18  ±  0.04   )   ×   10   −  14     (1.18\pm 0.04)\times 10^{-14}    
+     6.89  ±  0.04   6.89\pm 0.04     
+ 
+ Spitzer     I  ​  2   I2    
+    4.44  4.44    
+      (   8.97  ±  0.51   )   ×   10   −  15     (8.97\pm 0.51)\times 10^{-15}    
+     6.21  ±  0.06   6.21\pm 0.06     
+ 
+ WISE     W  ​  2   W2    
+    4.60  4.60    
+      (   1.05  ±  0.07   )   ×   10   −  14     (1.05\pm 0.07)\times 10^{-14}    
+     5.92  ±  0.08   5.92\pm 0.08     
+ 
+ Spitzer     I  ​  3   I3    
+    5.63  5.63    
+      (   6.58  ±  0.13   )   ×   10   −  15     (6.58\pm 0.13)\times 10^{-15}    
+     5.54  ±  0.02   5.54\pm 0.02     
+ 
+ Spitzer     I  ​  4   I4    
+    7.59  7.59    
+      (   5.28  ±  0.11   )   ×   10   −  15     (5.28\pm 0.11)\times 10^{-15}    
+     4.47  ±  0.02   4.47\pm 0.02     
+ 
+ 
+ 
+  
+ 
+ 
+  Appendix E  Stellar parmeters and accretion properties 
+
+ 
+ 
+ 
+   
+   
+   
+   
+   Figure 26 :   
+Mass accretion rate of Gaia20dsk per different accretion-tracing line and considering two different distances. The spectral lines are in order of ascending wavelength.
+The horizontal green and orange lines show the mean value of the calculated mass accretion rate considering     d  BJ   d_{\mathrm{BJ}}    and     d  NGC   d_{\mathrm{NGC}}   , respectively. The left panel shows the result based on   Alcalá et al. (2017)   coefficient, while the right panel shows the result based on the   Fairlamb et al. (2017)   coeeficient.
+  
+ 
+ 
+ 
+ 
+ 
+ 
+   
+    Experimental support, please
+     view the build logs 
+    for errors. Generated by
+     
+       
+        L
+         A 
+        T
+         E 
+       
+       xml 
+       
+     .
+   
+   
+     Instructions for reporting errors 
+     We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+      support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+      methods listed below: 
+     
+       Click the "Report Issue"  ( 
+             
+           )  button, located in the page header. 
+     
+      Tip:  You can select the relevant text first, to include it in your report. 
+     Our team has already identified  the following issues . We appreciate your time reviewing and reporting rendering errors we
+      may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+      should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+      all. 
+     Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a  list of packages that need conversion , and welcome  developer contributions . 
+   
+  
+   
+     
+       
+        We gratefully acknowledge support from our   major funders  ,
+          member institutions   ,    ,
+        and all contributors.
+       
+       
+         About   &middot; 
+         Help   &middot; 
+         Contact   &middot; 
+         Subscribe   &middot; 
+         Copyright   &middot; 
+         Privacy   &middot; 
+         Accessibility   &middot; 
+         Operational Status  (opens in new tab)  
+       
+     
+   
+  
+   
+      
+       
+     
+   
+  
+ 

@@ -1,0 +1,46 @@
+﻿   filter           mjd    mag_psf  e_mag_psf  flags
+10      i  56872.435856  17.453900     0.0303      0
+18      z  56872.436204  16.986800     0.0611      0
+11      i  56879.420845  17.325700     0.0395      0
+19      z  56879.421192  17.002300     0.0530      0
+6       i  57628.365289  17.850900     0.0416      3
+17      z  57628.366678  17.263700     0.0387      3
+8       i  57628.368079  17.858200     0.0308      3
+12      z  57628.369468  17.245700     0.0743      3
+0       g  58585.742789  19.122032     0.0304      0
+2       r  58585.744178  18.210302     0.0205      3
+7       i  58585.748356  17.408500     0.0262      3
+16      z  58585.749745  16.968400     0.0586      3
+1       g  58587.683125  19.271152     0.0268      3
+3       r  58587.684537  18.285107     0.0183      3
+5       i  58591.623854  17.478400     0.0417      3
+4       i  58928.795752  17.499600     0.0686      0
+14      z  58928.797164  17.104100     0.0848      0
+9       i  59465.372234  17.367500     0.0267      0
+15      z  59465.373646  16.924300     0.0368      0
+13      z  59465.375058  16.975700     0.0404      0
+{'sm_n': 20, 'verdict': 'SM_NO_OVERLAP'}
+Empty DataFrame
+Columns: []
+Index: []
+SM i t=1675 mag=17.45   Gaia before -  after 1710:17.97
+SM z t=1675 mag=16.99   Gaia before -  after 1710:17.97
+SM i t=1682 mag=17.33   Gaia before -  after 1710:17.97
+SM z t=1682 mag=17.00   Gaia before -  after 1710:17.97
+SM i t=2431 mag=17.85   Gaia before 2309:18.23  after 2444:18.79
+SM z t=2431 mag=17.26   Gaia before 2309:18.23  after 2444:18.79
+SM i t=2431 mag=17.86   Gaia before 2309:18.23  after 2444:18.79
+SM z t=2431 mag=17.25   Gaia before 2309:18.23  after 2444:18.79
+SM g t=3389 mag=19.12   Gaia before 3386:18.11  after 3546:18.11
+SM r t=3389 mag=18.21   Gaia before 3386:18.11  after 3546:18.11
+SM i t=3389 mag=17.41   Gaia before 3386:18.11  after 3546:18.11
+SM z t=3389 mag=16.97   Gaia before 3386:18.11  after 3546:18.11
+SM g t=3391 mag=19.27   Gaia before 3386:18.11  after 3546:18.11
+SM r t=3391 mag=18.29   Gaia before 3386:18.11  after 3546:18.11
+SM i t=3395 mag=17.48   Gaia before 3386:18.11  after 3546:18.11
+SM i t=3732 mag=17.50   Gaia before 3573:18.00  after -
+SM z t=3732 mag=17.10   Gaia before 3573:18.00  after -
+SM i t=4268 mag=17.37   Gaia before 3573:18.00  after -
+SM z t=4268 mag=16.92   Gaia before 3573:18.00  after -
+SM z t=4268 mag=16.98   Gaia before 3573:18.00  after -
+DONE

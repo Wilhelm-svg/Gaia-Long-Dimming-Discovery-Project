@@ -1,0 +1,14 @@
+-- service: https://gea.esac.esa.int/tap-server/tap
+-- fetched: 2026-12-06 00:56:18
+
+SELECT u.source_id, u.latent_coordinates AS z, u.latent_coordinates_error AS ze,
+       u.visualization_coordinate1 AS v1, u.visualization_coordinate2 AS v2,
+       u.visualization_coordinate1_error AS v1e, u.visualization_coordinate2_error AS v2e,
+       s.phot_g_scanangle_sig24 AS sig24, s.astro_scanangle_sig35 AS sig35,
+       g.ra, g.dec, g.l, g.b, g.phot_g_mean_mag AS gmag, g.bp_rp, g.parallax,
+       g.parallax_over_error AS plx_snr, g.ruwe, g.phot_variable_best_class AS best_class
+FROM gaiadr4.vari_unsupervised AS u
+LEFT OUTER JOIN gaiadr4.spurious_signal AS s ON s.source_id = u.source_id
+LEFT OUTER JOIN gaiadr4.gaia_source AS g ON g.source_id = u.source_id
+WHERE u.model_name = 'VADE_BRIGHT' AND u.source_id BETWEEN 3127749941208809472 AND 3130001741022494719
+

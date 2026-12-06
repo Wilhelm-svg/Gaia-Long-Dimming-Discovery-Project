@@ -1,0 +1,18 @@
+import sys, time; sys.path.insert(0, "src")
+import numpy as np, pandas as pd
+t0 = time.time()
+def T(m): print(f"{time.time()-t0:6.1f}s {m}", flush=True)
+ep = pd.read_parquet("data/ucd_halpha_fixed.parquet").rename(columns={"ew_espucd_halpha": "ew", "ew_espucd_halpha_uncertainty": "unc"})
+ep = ep[ep.ew.notna() & (ep.unc > 0) & (ep.flags_espucd <= 3)].copy()
+ep["med"] = ep.groupby("source_id").ew.transform("median")
+ep["z"] = (ep.ew - ep.med) / np.sqrt(ep.unc ** 2 + 0.68 ** 2)
+T("loaded")
+g = ep.groupby("source_id")
+a = g.z.size(); T("size")
+b = g.z.min(); T("min")
+c = g.z.apply(lambda z: int((z <= -5).sum())); T("lambda count")
+from ucd_halpha import robust_sd
+d = g.ew.apply(robust_sd); T("robust_sd")
+fl = pd.concat([pd.read_parquet(f) for f in sorted(__import__("glob").glob("data/cache/ucd_flare_*.parquet"))])
+T(f"flares {len(fl)}"); print(fl.head(3).to_string()); print(repr(fl.flares_time.iloc[0])[:300])
+print("DONE")

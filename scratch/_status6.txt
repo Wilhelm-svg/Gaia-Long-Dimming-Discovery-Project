@@ -1,0 +1,7 @@
+﻿census cache: 26
+alert_lc: 116
+lc: 98
+matched to DR4 within 1": 277
+  light curves 50/277
+  light curves 100/277
+southern alert dimmers: 90

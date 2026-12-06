@@ -1,0 +1,5 @@
+﻿27588 "C:\Users\wmull\src\Gaia-Long-Dimming-Discovery-Project\.venv\Scripts\python.exe" -u src\validate_skymapper.py 
+37408 "C:\Users\wmull\AppData\Local\Programs\Python\Python312\python.exe" -u src\validate_skymapper.py 
+28248 "C:\Users\wmull\src\Gaia-Long-Dimming-Discovery-Project\.venv\Scripts\python.exe" -u src\alert_census.py 
+6156 "C:\Users\wmull\AppData\Local\Programs\Python\Python312\python.exe" -u src\alert_census.py 
+78

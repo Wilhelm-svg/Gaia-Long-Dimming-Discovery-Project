@@ -1,0 +1,1654 @@
+  
+ 
+ 
+ Gaia18aen: First symbiotic star discovered by Gaia 
+ 
+ 
+ 
+ 
+   
+ 
+ 
+  // Restore the saved color scheme preference, or
+  // enact the browser preference if "automatic", 
+  // without expecting DOM load to have completed.
+  //
+  // Also restore any saved readingmode and ToC display preferences.
+  function initializeReadingPreferences() {
+    let saved_theme = localStorage.getItem("ar5iv_theme") || "automatic";
+    if (saved_theme === "automatic") {
+      if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        saved_theme = "dark";
+      }
+    }
+    if (saved_theme == "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      document.documentElement.setAttribute("data-theme", "light");
+    }
+
+    const tocDisplay = localStorage.getItem('arxiv_html_paper_toc_display');
+    if (tocDisplay) {
+      document.documentElement.setAttribute("data-toc-display", tocDisplay);
+    }
+    const readingMode = localStorage.getItem('arxiv_html_paper_reading_mode');
+    if (readingMode) {
+      document.documentElement.setAttribute("data-reading-mode", readingMode);
+    }
+  }
+  // Run as soon as JS starts, to minimize repainting
+  initializeReadingPreferences();
+ 
+ 
+ 
+ 
+ 
+ 
+  
+  
+  /* Reading mode hides the chrome and the empty .arxiv-html-header marker: the pinned JS reads
+     the marker's display to know which way to toggle. The marker draws no box. */
+  .arxiv-html-header { display: contents; }
+  html[data-reading-mode="enabled"] :is(.arxiv-html-site-chrome, .arxiv-html-header, .ds-site-footer) { display: none; }
+  /* The paper controls' icons are blocks, so they sit centred (the pinned JS shows the theme
+     icon by making its span a block). */
+  .arxiv-html-site-chrome .ds-site-header-tools svg { display: block; width: 18px; height: 18px; flex-shrink: 0; fill: currentColor; }
+  /* ar5iv dims every image in dark mode and puts it on a white wash, for paper figures;
+     arXiv's own render as they are (the logo on the bar, the funder logos on their white
+     chips). Important: ar5iv's dark rules are unlayered, as specific as
+     :root:not([data-theme]) img:not(.ltx_no_dark_filter). */
+  :is(.ds-site-header, .ds-site-footer) img { filter: none !important; }
+  .ds-site-header img { background-color: transparent !important; }
+
+  /* Wide (the theme's 1280px): the theme lays the body out as a grid whose full-width top rows
+     were the band's and its sticky reader bar's. The band takes the first and scrolls away; the
+     header, the paper's bar (no site navigation, the paper's controls), takes the second and
+     stays in view, the one sticky bar, with the anchor clearance that requires (DESIGN-POLICIES).
+     The controls show their names. */
+  @media (min-width: 1280px) {
+    html { scroll-padding-top: 80px; }
+    .arxiv-html-site-chrome { display: contents; }
+    .arxiv-html-site-chrome > #ds-announcement { grid-area: announce; }
+    .arxiv-html-site-chrome > .ds-site-header { grid-area: header; position: sticky; top: 0; z-index: 3; }
+    .arxiv-html-site-chrome .tool-icon { display: none; }
+  }
+  /* Narrow: the header scrolls away, and the controls show icons (names kept for screen
+     readers; Why HTML? goes). The theme's contents panel is fixed below where its old sticky
+     bar was, and hidden only once the reader has closed it, so until then it is an invisible box
+     over the header and the paper: it shows only while open, under the chrome, in its place in
+     the page. The paper's footer (build logs, reporting instructions) keeps the text's side
+     inset; the theme gives it none, so it met the screen edges. */
+  @media (max-width: 1279px) {
+    .arxiv-html-site-chrome .tool-wide { display: none; }
+    .arxiv-html-site-chrome .tool-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    html:not([data-toc-display="block"]) .ltx_page_navbar { display: none; }
+    .ltx_page_navbar { position: absolute; top: auto; }
+    .arxiv-html-footer { padding-inline: 1rem; }
+  }
+  
+ 
+ Skip to main content 
+ 
+   
+     
+       Report GitHub Issue 
+       × 
+     
+
+     
+       Title: 
+       
+
+       Content selection saved. Describe the issue below: 
+
+       Description: 
+        
+     
+
+     
+       Submit without GitHub 
+       Submit in GitHub 
+     
+   
+  
+  
+  
+  
+ 
+    
+   
+     
+   
+   
+     
+         
+     
+   
+      Why HTML? 
+     
+          Report Issue 
+          
+           Back to Abstract 
+     
+     
+          Download PDF 
+          
+           Contents 
+     
+     
+          Reading mode 
+     
+     
+                         Colour theme 
+       
+  
+  
+ 
+ 
+   Abstract   
+    1  Introduction   
+    2  Observations  
+ 
+    2.1  Spectroscopy   
+    2.2  Photometry   
+  
+    3  Results and discussion  
+ 
+    3.1  Spectral features and symbiotic classification   
+    3.2  Distance and reddening   
+    3.3  Cool component   
+    3.4  Hot component and outburst activity   
+  
+    4  Conclusions  
+ 
+   Acknowledgements   
+  
+   References   
+    A  Photometrical observation   
+  
+ 
+ 
+ 
+   
+    License: arXiv.org perpetual non-exclusive license
+   
+   
+arXiv:2009.14709v1 [astro-ph.SR] 30 Sep 2020 
+  
+ 
+  Gaia18aen: First symbiotic star discovered by  Gaia 
+ 
+ 
+ J. Merc
+   †    †  thanks:       
+  Email:   jaroslav.merc@student.upjs.sk 
+ 
+  Affiliation:  Astronomical Institute, Faculty of Mathematics and Physics, Charles University, V Holešovičkách 2, 180 00 Prague, Czechia
+ 
+  Affiliation:  Institute of Physics, Faculty of Science, P. J. Šafárik University, Park Angelinum 9, 040 01 Košice, Slovakia
+    
+     
+ J. Mikołajewska
+   
+  Affiliation:  Nicolaus Copernicus Astronomical Center, Polish Academy of Sciences, Bartycka 18, 00–716 Warsaw, Poland
+    
+     
+ M. Gromadzki
+   
+  Affiliation:  Astronomical Observatory, University of Warsaw, Al. Ujazdowskie 4, 00-478 Warszaw, Poland
+    
+     
+ C. Gałan
+   
+  Affiliation:  Nicolaus Copernicus Astronomical Center, Polish Academy of Sciences, Bartycka 18, 00–716 Warsaw, Poland
+    
+     
+ K. Iłkiewicz
+   
+  Affiliation:  Nicolaus Copernicus Astronomical Center, Polish Academy of Sciences, Bartycka 18, 00–716 Warsaw, Poland
+ 
+  Affiliation:  Department of Physics and Astronomy, Box 41051, Science Building, Texas Tech University, Lubbock, TX 79409-1051, USA
+    
+     
+ J. Skowron
+   
+  Affiliation:  Astronomical Observatory, University of Warsaw, Al. Ujazdowskie 4, 00-478 Warszaw, Poland
+    
+     
+ Ł. Wyrzykowski
+   
+  Affiliation:  Astronomical Observatory, University of Warsaw, Al. Ujazdowskie 4, 00-478 Warszaw, Poland
+    
+     
+ S. T. Hodgkin
+   
+  Affiliation:  Institute of Astronomy, University of Cambridge, Madingley Road CB3 0HA, Cambridge, UK
+    
+     
+ K. A. Rybicki
+   
+  Affiliation:  Astronomical Observatory, University of Warsaw, Al. Ujazdowskie 4, 00-478 Warszaw, Poland
+    
+     
+ P. Zieliński
+   
+  Affiliation:  Astronomical Observatory, University of Warsaw, Al. Ujazdowskie 4, 00-478 Warszaw, Poland
+    
+     
+ K. Kruszyńska
+   
+  Affiliation:  Astronomical Observatory, University of Warsaw, Al. Ujazdowskie 4, 00-478 Warszaw, Poland
+    
+     
+ V. Godunova
+   
+  Affiliation:  ICAMER Observatory of NASU, 27 Acad. Zabolotnoho str., Kyiv, 03143, Ukraine
+    
+     
+ A. Simon
+   
+  Affiliation:  Faculty of Physics, Taras Shevchenko National University of Kyiv, 4 Glushkova Ave., Kyiv, 03022, Ukraine
+    
+     
+ V. Reshetnyk
+   
+  Affiliation:  Faculty of Physics, Taras Shevchenko National University of Kyiv, 4 Glushkova Ave., Kyiv, 03022, Ukraine
+    
+     
+ F. Lewis
+   
+  Affiliation:  Faulkes Telescope Project, School of Physics, and Astronomy, Cardiff University, The Parade, Cardiff CF24 3AA, UK
+ 
+  Affiliation:  Astrophysics Research Institute, Liverpool John Moores University, 146 Brownlow Hill, Liverpool L3 5RF, UK
+    
+     
+ U. Kolb
+   
+  Affiliation:  School of Physical Sciences, The Open University, Walton Hall, Milton Keynes MK7 6AA, UK
+    
+     
+ M. Morrell
+   
+  Affiliation:  School of Physical Sciences, The Open University, Walton Hall, Milton Keynes MK7 6AA, UK
+    
+     
+ A. J. Norton
+   
+  Affiliation:  School of Physical Sciences, The Open University, Walton Hall, Milton Keynes MK7 6AA, UK
+    
+     
+ S. Awiphan
+   
+  Affiliation:  National Astronomical Research Institute of Thailand, 260, Moo 4, T. Donkaew, A. Mae Rim, Chiang Mai, 50180, Thailand
+    
+     
+ S. Poshyachinda
+   
+  Affiliation:  National Astronomical Research Institute of Thailand, 260, Moo 4, T. Donkaew, A. Mae Rim, Chiang Mai, 50180, Thailand
+    
+     
+ D. E. Reichart
+   
+  Affiliation:  Department of Physics and Astronomy, University of North Carolina at Chapel Hill, Chapel Hill, NC 27599, USA
+    
+     
+ M. Greet
+   
+  Affiliation:  Eastbury Community School, Hulse Avenue, Barking IG11 9UW, UK
+    
+     
+ J. Kolgjini
+   
+  Affiliation:  Eastbury Community School, Hulse Avenue, Barking IG11 9UW, UK
+     
+ Received August 24, 2026; accepted August 24, 2026 
+
+  Abstract 
+    
+  Context.  Besides the astrometric mission of the  Gaia  satellite, its repeated and high-precision measurements serve also as an all-sky photometric transient survey. The sudden brightenings of the sources are published as Gaia Photometric Science Alerts and are made publicly available allowing the community to photometrically and spectroscopically follow-up the object. 
+    
+  Aims.  The goal of this paper was to analyze the nature and derive the basic parameters of Gaia18aen, transient detected at the beginning of 2018. It coincides with the position of the emission line star WRAY 15-136. The brightening was classified as a "nova?" on the basis of subsequent spectroscopic observation. 
+    
+  Methods.  We have analyzed two spectra of Gaia18aen and collected the available photometry of the object covering the brightenings in 2018 and also the preceding and following periods of quiescence. Based on this observational data, we have derived the parameters of Gaia18aen and discussed the nature of the object. 
+    
+  Results.  Gaia18aen is the first symbiotic star discovered by  Gaia  satellite. The system is an S-type symbiotic star and consists of an M giant of a slightly super-solar metallicity, with T eff     ∼  \sim    3 500 K, a radius of    ∼  \sim    230 R   ☉  \sun   , and a high luminosity L    ∼  \sim    7 400 L   ☉  \sun   . The hot component is a hot white dwarf. We tentatively determined the orbital period of the system    ∼  \sim    487 days. The main outburst of Gaia18aen in 2018 was accompanied by a decrease in the temperature of the hot component. The first phase of the outburst was characterized by the high luminosity L    ∼  \sim    27 000 L   ☉  \sun   , which remained constant for about three weeks after the optical maximum, later followed by the gradual decline of luminosity and increase of temperature. Several re-brightenings have been detected on the timescales of hundreds of days. 
+  
+ 
+ 
+ Key Words.  binaries: symbiotic – techniques: photometric, spectroscopic – stars: individual: Gaia18aen 
+ 
+ 
+  1  Introduction 
+
+ 
+ Symbiotic stars are among the widest interacting binaries. They are consisting of a cool giant (or a supergiant) of a spectral type M (in yellow symbiotics K, rarely G) as the donor and a compact star, the most commonly a hot white dwarf (      ∼   10  5    \sim 10^{5}    K), as the accretor  ( Mikołajewska, 2007 ) . These binaries are usually embedded in the circumbinary nebula created by the winds of both components. Thanks to their properties, symbiotic stars can serve as unique astrophysical laboratories to study accretion processes, winds, or jets  ( Mikołajewska, 2012 ;  Munari, 2019 , for more information see e.g. reviews by) . 
+ 
+ 
+ Most of the symbiotic stars in the previous century were discovered serendipitously as a result of their strong outbursts or during the spectroscopic surveys based on their peculiar spectral appearance. In the recent years, several surveys focused especially on looking for new symbiotic stars - in the Milky Way  ( Miszalski et al., 2013 ;  Miszalski &amp; Mikołajewska, 2014 ;  Rodríguez-Flores et al., 2014 , e.g.)  and in the external galaxies  ( Gonçalves et al., 2008 ;  Gonçalves et al., 2012 ;  Gonçalves et al., 2015 ;  Kniazev et al., 2009 ;  Mikołajewska et al., 2014 ;  Mikołajewska et al., 2017 ;  Iłkiewicz et al., 2018b , e.g.) . 
+ 
+ 
+ Here we report on the first discovery of the symbiotic star, Gaia18aen, by the  Gaia  satellite.  Gaia18aen  (AT 2018id, WRAY 15-136) was previously classified as an emission line star by   Wray (1966)  . Its outburst was detected by the  Gaia  satellite and announced by the Gaia Science Alert  1    1 
+             1 
+            
+            
+          http://gsaweb.ast.cam.ac.uk/alerts/home     ( Wyrzykowski &amp; Hodgkin, 2012 ;  Hodgkin et al., 2013 ;  Wyrzykowski et al., 2014 , GSA;)  on January 17, 2018  ( Delgado et al., 2018 ) , when the star had the magnitude    G  G    = 11.33. It was referred to as a "bright emission-line star in Galactic plane which brightened by 1 magnitude" in the alert. Previous measurements of the  Gaia  satellite over the period from October 31, 2014, to November 3, 2017, shown the average magnitude of the star was 12.31    ±  \pm    0.10 with no significant changes. According to  Gaia  data, the star started to increase its brightness at the turn of November and December 2017. Observation obtained on December 3, 2017, revealed the star at the magnitude of 12.07 and object continued to brighten in the following weeks.   Kruszyńska et al. (2018)   suggested a "nova?" classification for the object based on the spectrum obtained by VLT/X-Shooter as a part of the program focused on spectroscopic classification of candidates for microlensing events. As it is discussed in this paper, the observed event was not a nova outburst, but a Z And-type outburst of a classical symbiotic star. 
+ 
+ 
+ This paper is organized as followed: in Section   2   we discuss observational data which were used for the classification of the object and analysis of its behavior and parameters, in Section   3   we describe spectra and light curves of the object, parameters of the symbiotic components and discuss its variability and outburst activity. 
+ 
+ 
+ 
+  2  Observations 
+
+ 
+  Table 1:  Basic properties of Gaia18aen. Data are from Gaia DR2  ( Gaia Collaboration et al., 2018 ) , 2MASS  ( Skrutskie et al., 2006 ) , and WISE  ( Wright et al., 2010 ) . 
+ 
+ 
+ 
+ Parameter 
+ Value  
+ 
+ 
+ 
+     α  2000   \alpha_{2000}    [h:m:s] 
+ 08:02:52.06  
+ 
+     δ  2000   \delta_{2000}    [d:m:s] 
+ -30:18:37.19  
+ 
+ l  2000   [deg] 
+ 247.674  
+ 
+ b  2000   [deg] 
+ +0.314  
+ 
+     μ  α   \mu_{\alpha}    [mas/yr] 
+ -1.691    ±  \pm    0.084  
+ 
+     μ  δ   \mu_{\delta}    [mas/yr] 
+ 4.140    ±  \pm    0.078  
+ 
+    π  \pi    [mas] 
+ 0.097    ±  \pm    0.054  
+ 
+    G  G    [mag] 
+ 12.441    ±  \pm    0.003  
+ 
+     B  ​  P   BP    [mag] 
+ 14.481    ±  \pm    0.019  
+ 
+     R  ​  P   RP    [mag] 
+ 11.089    ±  \pm    0.006  
+ 
+    J  J    [mag] 
+ 8.515    ±  \pm    0.027  
+ 
+    H  H    [mag] 
+ 7.189    ±  \pm    0.047  
+ 
+     K  S   K\rm_{S}    [mag] 
+ 6.680    ±  \pm    0.036  
+ 
+     W  ​  1   W1    [mag] 
+ 6.369    ±  \pm    0.042  
+ 
+     W  ​  2   W2    [mag] 
+ 6.359    ±  \pm    0.022  
+ 
+     W  ​  3   W3    [mag] 
+ 6.112    ±  \pm    0.014  
+ 
+     W  ​  4   W4    [mag] 
+ 5.817    ±  \pm    0.038  
+ 
+ 
+ 
+ 
+  2.1  Spectroscopy 
+
+ 
+ We collected two spectroscopic observations of Gaia18aen. The first is a sequence of three low-resolution spectra obtained with the SPectrograph for the Rapid Acquisition of Transients (SPRAT) mounted on the Liverpool Telescope at La Palma  ( Steele et al., 2004 )  on January 20, 2018, under the program XOL17B02 (PI: Hodgkin). The exposure time of each spectrum is 30 s. They have a wavelength range of 4 000 – 8 000 Å and the resolution     R  ∼  350   R\sim 350   . Spectra were extracted, wavelength calibrated, and flux calibrated using the SPRAT pipeline  ( Piascik et al., 2014 ) . In our analysis we used averaged spectrum. 
+ 
+ 
+ Another spectroscopic observation was obtained by VLT/X-Shooter  ( Vernet et al., 2011 ) . Two exposures were obtained in the A-B nodding mode on March 22, 2018, under the program 0100.D-0021 (PI: Wyrzykowski). We used slits width 1.0”, 0.7”, 0.6” what produced resolutions of 4 300, 11 000, 7 900, single exposures times were 91, 120, 10s in the UVB (2 989 - 5 560 Å), VIS (5 337 - 10 200 Å), and NIR (9 940 - 24 790 Å) arms, respectively. We reduced the spectra with the dedicated EsoReflex pipeline (v. 3.3.4). The spectrum was corrected for telluric features using the  MolecFit  package  ( Kausch et al., 2015 ;  Smette et al., 2015 ) . We found this tool the most efficient to work with VLT/X-Shooter data  ( Ulmer-Moll et al., 2019 , see) . The standard procedure was applied similar to those described for the VLT/X-Shooter observations by   Kausch et al. (2015)   through fitting to the atmospheric absorption features from molecules of H 2 O and O 2  in the visual range, and additionally CO 2  and CH 4  in near-infrared. 
+ 
+ 
+ VLT/X-Shooter spectrum of Gaia18aen is shown in Fig.   1  . A comparison of VLT/X-Shooter spectrum down-sampled to the resolution of the Liverpool Telescope spectrum is shown in Fig.   2  . The identification of the most prominent emission lines visible in the spectra of Gaia18aen is also shown in this figure. Detailed discussion of the spectral features is in Sec.   3.1  . 
+ 
+  
+  Figure 1:  VLT/X-Shooter spectrum of Gaia18aen obtained on March 22, 2018. Upper panel shows spectrum in the UBV arm, middle panel in VIS arm and bottom panel spectrum obtained in NIR arm. The spectrum has been corrected for the telluric features (see the text). 
+ 
+ 
+ 
+  2.2  Photometry 
+
+ 
+ To study the photometric behavior of Gaia18aen before, during, and after its 2018 outburst, we have collected all available photometric data from the databases of several surveys and from the literature to supplement the light curve in    G  G    filter obtained by  Gaia . Data covering the active stage of Gaia18aen are collected by various telescopes participating in the follow-up network arranged under the Time-Domain work package of the European Commission’s Optical Infrared Coordination Network for Astronomy (OPTICON) grant  2    2 
+               2 
+              
+              
+            https://www.astro-opticon.org/h2020/network/na4.html   : LCO 0.4-m, PROMPT 0.6-m, Terskol 0.6-m, and PIRATE robotic telescope  ( Kolb et al., 2018 ) . Data are available in    B  B   ,    V  V   ,    R  R   ,    i  i   ,    g  g    filters, and were calibrated using the Cambridge Photometric Calibration Server  ( Zieliński et al., 2019 ;  Zieliński et al., 2020 ) . The calibration process is described in Sec 2.1 of   Wyrzykowski et al. (2020)  . 
+ 
+ 
+ These are supplemented by the data from ASAS-SN survey  ( Shappee et al., 2014 ;  Kochanek et al., 2017 ,    V  V    and    g  g    filters, )  and with data in    V  V    and    I  I    from the OGLE IV survey  ( Udalski et al., 2015 )  covering mainly the pre-outburst phase (they are saturated during most of the outburst), ATLAS data in non-standard orange and cyan filters  ( Tonry et al., 2018 ) , and by the data from Bochum Survey of the Southern Galactic Disk  ( Haas et al., 2012 ;  Hackstein et al., 2015 )  in    r  r    and    i  i    filters. All our photometric data are given in Table   5   in the Appendix. 
+ 
+ 
+ Figure   7   shows the individual light curves of Gaia18aen obtained in various filters. We shifted the light curves to the same level for clarity; the values of these shifts are given in the figure legend. In Fig.   8  , part of the light curves showing the active stage of Gaia18aen in 2018 is shown. 
+ 
+ 
+ 
+ 
+  3  Results and discussion 
+
+ 
+  3.1  Spectral features and symbiotic classification 
+
+ 
+ Spectroscopic observations of Gaia18aen revealed its symbiotic nature, satisfying the conditions of   Belczyński et al. (2000)   - the presence of the absorption features of a late-type giant in the spectrum, and of the emission lines of ions with an ionization potential of at least 35 eV. This classification is further confirmed by the presence of the O  vi  in the VLT/X-Shooter spectrum (see Fig.   2  ). 
+ 
+ 
+ Symbiotic classification of Gaia18aen is also supported by its position in diagnostic diagram using [O  iii ] and Balmer lines fluxes and in the He  i  diagram  ( Iłkiewicz &amp; Mikołajewska, 2017 ;  Iłkiewicz et al., 2018a , for more details see e.g.) . In both diagrams  ( Iłkiewicz &amp; Mikołajewska, 2017 , see Fig. 1 and Fig. 4 in) , Gaia18aen is located in the region occupied solely by the symbiotic stars ([O  iii ]    λ  \lambda   5006/H   β  \beta    = 0.04, [O  iii ]    λ  \lambda   4363/H   γ  \gamma    = 0.13; log(He  i     λ  \lambda   6678/He  i     λ  \lambda   5876) = -0.45, log(He  i     λ  \lambda   7065/He  i     λ  \lambda   5876) = -0.18). 
+ 
+ 
+ In general, Gaia18aen shows an M-star continuum, superimposed with strong emission lines, mainly of H  i  and He  i . Comparison of both our spectra shown significant changes in the intensity of the emission lines throughout the outbursts, e.g. significant decrease in case of high ionization lines of He  ii , [O  iii ], [Fe  vii ] and O  vi  (see Sec.   3.4  ). For clarity of the comparison of both spectra (Fig.   2  ), we have down-sampled the spectrum which was obtained by VLT/X-Shooter to the resolution of the spectrum from the Liverpool Telescope (R    ≈  \approx    350). We have also applied an absolute flux scale to the Liverpool Telescope spectrum using the average    V  V    = 12.8 mag such that convolution of the spectrum with the Johnson    V  V    filter agrees with the    V  V    mag. Table   2   gives the emission-line fluxes that were measured by fitting Gaussian profiles to the calibrated spectra. 
+ 
+ 
+  Table 2:  Emission lines fluxes in       10   −  13    ​  erg  ​   s   −  1    ​   cm   −  2     .   \rm 10^{-13}\penalty\ erg\penalty\ s^{-1}\penalty\ cm^{-2}.     3    3 
+               3 
+              
+              
+             Notes.  * blended lines in the low resolution spectrum from 20/01/2018.    
+ 
+ 
+ 
+ Line 
+ Wavelength [Å] 
+ 2018-Jan-20 
+ 2018-Mar-22  
+ 
+  
+  
+ MJD 58 139 
+ MJD 58 200  
+ 
+ H   δ  \delta    
+ 4 101.73 
+ 3.4 
+ 0.6  
+ 
+ H   γ  \gamma    
+ 4 340.46 
+ 8.7 
+ 1.3  
+ 
+ [O  iii ] 
+ 4 363.21 
+ 0.0 
+ 0.2  
+ 
+ He  i  
+ 4 471.48 
+ 1.4 
+ 0.2  
+ 
+ N  iii /N  iii * 
+ 4 634.13/4 640.64 
+ 1.7 
+ 0.1/1.8  
+ 
+ He  ii  
+ 4 685.68 
+ 1.6 
+ 3.1  
+ 
+ He  i  
+ 4 713.15 
+ 1.8 
+ 0.1  
+ 
+ H   β  \beta    
+ 4 861.36 
+ 45.1 
+ 6.4  
+ 
+ He  i  
+ 4 921.93 
+ 1.4 
+ 0.2  
+ 
+ [O  iii ]/He  i * 
+ 5 006.84/5 015.68 
+ 3.5 
+ 0.3/0.2  
+ 
+ He  i  
+ 5 047.74 
+ 2.1 
+ &lt;0.1  
+ 
+ He  ii  
+ 5 411.52 
+ 0.6 
+ 0.5  
+ 
+ [Fe  vii ] 
+ 5 721.00 
+ 0.0 
+ 0.2  
+ 
+ He  i  
+ 5 875.65 
+ 29.4 
+ 3.8  
+ 
+ [Fe  vii ] 
+ 6 087.00 
+ 0.0 
+ 0.4  
+ 
+ H   α  \alpha    
+ 6 562.80 
+ 976.9 
+ saturated  
+ 
+ He  i  
+ 6 678.15 
+ 13.8 
+ 2.3  
+ 
+ Raman O  vi  
+ 6 825.00 
+ 0.0 
+ 0.5  
+ 
+ He  i  
+ 7 065.30 
+ 51.4 
+ 5.4  
+ 
+ He  i  
+ 7 281.35 
+ 6.2 
+ 0.8  
+ 
+ 
+ 
+ 
+  Table 3:  Positions, radial velocities and fluxes of identified emission lines in the VLT/X-Shooter spectrum of Gaia18aen obtained on March 22, 2018. Deredenned fluxes were calculated assuming E(B-V) = 1.2, R  V   = 3.1 and extinction law of   Cardelli et al. (1989)  . Radial velocities were heliocentric velocity corrected.  4    4 
+               4 
+              
+              
+             Notes.  This table is available in electronic format in the full form.    
+ 
+ 
+ 
+ Measured    λ  \lambda    [Å] 
+ Ion 
+ Reference    λ  \lambda    [Å] 
+ Flux [10  -14   erg s  -1   cm  -2  ] 
+ Radial velocity [km s  -1  ]  
+ 
+ 
+ 
+ … 
+ … 
+ … 
+ … 
+ …  
+ 
+ 4974.56 
+ [Fe  vi ] 
+ 4972.47 
+ 0.1 
+ 112.2  
+ 
+ 4990.38 
+ [Fe  vii ] 
+ 4988.56 
+ 0.1 
+ 94.8  
+ 
+ 5008.82 
+ [O  iii ] 
+ 5006.85 
+ 3.3 
+ 103.2  
+ 
+ 5017.49 
+ He  i  
+ 5015.68 
+ 2.1 
+ 93.6  
+ 
+ 5020.28 
+ Fe  ii  
+ 5018.43 
+ 1.3 
+ 96.0  
+ 
+ … 
+ … 
+ … 
+ … 
+ …  
+ 
+ 
+ 
+  
+  Figure 2:  Comparison of the two spectra of Gaia18aen obtained on January 20 and March 22, 2018 together with the identification of the major emission lines observed. 
+ 
+ 
+ 
+  3.2  Distance and reddening 
+
+ 
+  Gaia  DR2 gives for Gaia18aen a parallax     0.097  ±  0.054   0.097\pm 0.054    mas yr  -1  
+with goodness-of-fit statistic parameter  gofAL     ≈  \approx    37, that indicates a very poor fit to the data.   Bailer-Jones et al. (2018)   inferred the distance to the sources from Gaia DR2 using the Bayesian approach which is suitable also for the objects with poor precision of the parallax and even for negative parallaxes. They obtained for Gaia18aen the distance 5.8 kpc placed in the asymmetric confidence interval from 4.6 to 7.6 kpc. 
+ 
+   
+  Figure 3:  Line profiles of the Na  i  D1 (black) and Na  i  D2 (red). 
+ 
+ 
+ The Na  i  D1, D2 interstellar line profiles reveal two distinct components that allowed us to assume a Doppler splitting caused by at least two diffuse ISM clouds, which may be present along the line-of-sight  ( Siebenmorgen et al., 2020 , see) . In particular, radial velocities with respect to the local standard of rest, V LSR , derived from both Na  i  D1, D2 lines indicate a range of mean cloud velocities of    ∼  \sim    14 to 62 km s  -1   (Fig.   3  ). If the velocity is due to Galactic rotation it can be used to derive a lower limit to distance. In particular, the component with the maximum velocity, V LSR  = 62 km s  -1  , indicates d &gt;    ∼  \sim    6 kpc. The radial velocity of the red giant component transformed to LSR, V        g  ,  LSR    ∼   {}_{\rm g,LSR}\sim   81 km s  -1  , would indicate a distance of    ∼  \sim    8 kpc. However, this estimate should be considered as an upper limit because the radial velocity of the giant can be affected by unknown orbital motion and/or pulsation. 
+ 
+ 
+ As Gaia18aen is located in the Galactic disc (b = 0.314, Table   1  ), it is expected to be highly reddened. We estimate total Galactic extinction in its direction, E(B-V) = 1.17 using the maps of the Galactic extinction by   Schlegel et al. (1998)  , and E(B-V) = 1.03 from those by   Schlafly &amp; Finkbeiner (2011)  , however, there are important caveats about unreliable extinction estimates for this position. 
+ 
+ 
+ An independent reddening estimate can be derived from the emission line ratios (Table   3  ). The H  i  Balmer lines are reliable reddening indicators only for negligible self-absorption in the lower series members  ( Cox &amp; Mathews, 1969 ;  Netzer, 1975 , case B recombination; e.g.) . However, this is usually not the case for symbiotic stars  ( Mikołajewska et al., 1997 , e.g.)  where the reddening-free H   α  \alpha   /H   β  \beta    ratio is    ∼  \sim    5 - 10  ( Mikołajewska &amp; Kenyon, 1992 ;  Mikołajewska et al., 1995 ;  Proga et al., 1994 ;  Mikołajewska et al., 1997 , e.g.) . In fact, the values of H   α  \alpha   :H   β  \beta   :H   γ  \gamma   :H   δ  \delta    ratios measured in the spectrum of Gaia18aen are inconsistent with case B recombination for any reddening. Fortunately, we can use He  ii  lines which are less prone to optical depth effects. The most useful for the reddening estimate
+He  ii  Pickering line ratios (10124:5411:4542) and Pickering 10124 to Paschen 4686 ratio are consistent with case B and E(B-V) = 1.16    ±  \pm    0.01. Similar value, E(B-V) = 1.14, is indicated by the near IR H  i  Br   γ  \gamma   :Pa   δ  \delta    ratio whereas slightly higher E(B-V) = 1.25 provides better match of the synthetic cool giant spectra to the observed near IR spectrum (see Sec.   3.3  ). 
+ 
+ 
+ We have adopted d = 6 kpc and E(B-V) = 1.2 for the rest of this paper. 
+ 
+ 
+ 
+  3.3  Cool component 
+
+ 
+ The VLT/X-Shooter spectrum of Gaia18aen was used to derive atmospheric parameters and the information about the chemical composition of the atmosphere of the cool component. In order to put constraints on the physical parameters of the red giant’s atmosphere (mainly its temperature and metallicity) we used the BT-NextGen grid of the theoretical spectra   Allard et al. (2011)  , calculated using the solar abundances of   Asplund et al. (2009)   that are available from ’Theoretical spectra webserver’ at the SVO Theoretical Model Services  5    5 
+               5 
+              
+              
+            http://svo2.cab.inta-csic.es/theory/newov2/index.php   . Next, we used the 1D hydrostatic  MARCS  model atmospheres by   Gustafsson et al. (2008)   to perform a more detailed analysis of the chemical composition. 
+ 
+ 
+ We searched among several hundreds of BT-NextGen models in the range of
+parameters: T eff  = 2 900 – 4 800 K,      log  ⁡  g   =   −  0.5    \log{g}=-0.5    – 1.5, [M/H] =     −  2.5   -2.5    –     +  0.5   +0.5   , and [   α  \alpha   /H] =    0.0  0.0    –     +  0.4   +0.4   . All synthetic
+spectra were convolved with the Gaussian profile with the full width at half
+maximum corresponding to the velocity V = 149 km s  -1   to achieve the final resolution R   ∼  \sim   2 000. The VLT/X-Shooter spectrum of Gaia18aen was heliocentric velocity corrected by     −  14.554   -14.554    km s  -1   and for the red giant velocity, V g,hel  = 99 km s  -1  , derived from the absorption lines in the near IR spectrum, and then convolved with Gaussian profiles of     v  ​   sin  ⁡  i    v\sin{i}    = 145 km s  -1   and     v  ​   sin  ⁡  i    v\sin{i}    = 147.5 km s  -1   in the VIS and NIR ranges, respectively, to reduce its resolution to those of adopted for the model spectra. The observed spectrum was dereddened by E B-V  = 1.25 using   Cardelli et al. (1989)   reddening law and adopting total to selective absorption ratio R = 3.1 with use of  VOSpec  6    6 
+                  6  
+                
+                
+               https://www.cosmos.esa.int/web/esdc/vospec      Virtual
+Observatory tool. The adopted initial value E B-V  = 1.20 was
+replaced with E B-V  = 1.25 to achieve better compliance in the
+   J  J   -band region. 
+ 
+ 
+ Each spectrum was normalized with the flux value measured in a narrow (50 Å) range of the    K  K   -band region centered at 22 155 Å. The residuals were calculated for each pair of spectra (theoretical model and the observed spectrum) to obtain the     χ  2   \chi^{2}    value that characterizes the fit quality. Only selected ranges in the NIR of the    H  H   - and    K  K   -band regions were finally used in the residuals calculations to exclude the areas disturbed by some artifacts. Shorter wavelength region was not taken into account as in the case of symbiotic systems the visual range is strongly dominated by the contribution from the hot component and the nebula, and even in the    J  J   -band, there are present numerous, strong emission lines (see Table   3  ). 
+ 
+   
+  Figure 4:      χ  2   \chi^{2}    surface in the function of T eff  and [M/H]
+parameters. Two selected cases are distinguished with red (the best match)
+and magenta (with atmospheric parameters close to those obtained via
+spectral synthesis fit – see Fig.   5   and   6  ). 
+ 
+ 
+ The fit quality in the parameter space is illustrated in Fig.   4  . We obtain the strongest dependence on temperature. The best solutions are obtained for T       eff   ∼   {}_{\rm{eff}}\sim    3 500 K. In the case of the remaining parameters, there is significant degeneration and the minimum is not clearly defined, however, in the case of metallicity the near solar values seem to be preferred. Taking into account the values of the scale factor (generally in the range      S  f   =     S_{f}=    6.4 – 7.9       ×   10   −  19     \times 10^{-19}    in the case of the best matching models), we can limit the value of surface gravity      log  ⁡  g   ≈  0.0   \log{g}\approx 0.0    as the higher value could result in a too high mass of the giant. Fig.   5   shows the comparison of the VLT/X-Shooter spectrum with the synthetic model corresponding to the atmospheric parameters T eff  = 3 500 K,      log  ⁡  g   =  0.0   \log{g}=0.0   , [M/H] =    0.0  0.0   , and [   α  \alpha   /H] =    0.0  0.0    close to those finally preferred from the spectral synthesis. 
+ 
+ 
+ The elemental abundances of the particular elements were measured through the fit of the synthetic spectrum to the observed one in the    K  K   -band region. The observed spectrum has been normalized beforehand to the continuum level. We tested a number of the atmosphere models  ( Gustafsson et al., 2008 , MARCS;)  with temperature and surface gravity set to constant values as follows: T eff  = 3 500 K,      log  ⁡  g   =  0.0   \log{g}=0.0   . Various metallicities expressed in [Fe/H] were tested in the range     −  0.5   -0.5    –     +  0.5   +0.5    dex including a sample of alpha enhanced cases ([   α  \alpha   /Fe]       =   +  0.4    =+0.4    dex). The micro- (    ξ  t   \xi_{\rm t}   ) and macro- (    ζ  t   \zeta_{\rm t}   ) turbulence velocities, were set to 2 km s  -1   and 3 km s  -1  , respectively – the values typical for cool, Galactic red giants. The excitation potentials and     g  ​  f   gf    values for transitions in the case of atomic lines were taken from the Vienna Atomic Line Database  ( Kupka et al., 1999 ) . For the molecular data, we used line lists by   Goorvitch (1994)   for CO, R. L. Kurucz  7    7 
+               7 
+              
+              
+            http://kurucz.harvard.edu    for OH, and   Sneden et al. (2014)   for CN. The spectrum synthesis was run using the  WIDMO  code  ( Schmidt et al., 2006 )  with the method as described by   Gałan et al. (2017, and ref. therein)  . The best match was obtained for the model with slightly super-solar metallicity [Fe/H]       =   +  0.25    =+0.25    dex and [   α  \alpha   /Fe]       =  0.0   =0.0    dex with differences of abundances in relation to the model not larger than 0.11 dex in the case of elements that are best represented with atomic lines in the spectrum: Fe, Ti, Ca, and Na. The obtained abundances are listed in Table   4   and the synthetic fit to the observed spectrum is shown in Fig.   6  . 
+ 
+   
+  Figure 5:  Comparison of the VLT/X-Shooter spectrum and the synthetic model. The VLT/X-Shooter spectrum (black line) dereddened by E B-V  = 1.25 is compared with the synthetic model (magenta) corresponding to
+atmospheric parameters: T eff  = 3500 K,      log  ⁡  g   =  0.0   \log{g}=0.0   , [M/H] =
+   0.0  0.0   , and [   α  \alpha   /H] =    0.0  0.0   . The residuals - observations minus
+calculations - are shown at the bottom with gray line. The spectra were
+normalized to the flux level at the narrow range (   50  50    Å) centered at
+   22 155  22\,155    Å. The scale factor is      S  f   =    F   o  ​  b  ​  s    /   F   m  ​  o  ​  d  ​  e  ​  l     =   7.7  ×   10   −  19      S_{f}=F_{obs}/F_{model}=7.7\times 10^{-19}   . 
+ 
+ 
+    
+  
+  Figure 6:  VLT/X-Shooter spectrum of Gaia18aen (black line) and synthetic spectrum (magenta line) calculated using the final abundances (Table   4  ). 
+ 
+ 
+  Table 4:  Final values of abundances obtained from    K  K   -band region
+together with the formal fitting errors, and   12  C/  13  C isotopic
+ratio. The results for the two best-matching  MARCS  models with the
+same T eff  = 3 500 K,      log  ⁡  g   =  0.0   \log{g}=0.0   ,    [  [   Fe/H   ]  ]          =   +  0.25    =+0.25    dex
+and different abundances of the    α  \alpha    elements are presented on the left
+(    [  α   [\alpha   /Fe   ]  ]          =  0.0   =0.0    dex), and on the right (    [  α   [\alpha   /Fe   ]  ]          =   +  0.4    =+0.4    dex).  8    8 
+               8 
+              
+              
+             Notes.    a        log  ⁡   ϵ  ⁡   (  X  )     =    log  ⁡   (    N  ⁡   (  X  )    ​  N  ​    (  H  )    −  1     )    +  12.0    \log{\epsilon}(X)=\log{(N(X)N(H)^{-1})}+12.0   . Uncertainty is in 3    σ  \sigma   .
+   b   Relative to the Sun [   X  X   ] abundances in
+relation to the solar composition of   Asplund et al. (2009)  ;   Scott et al. (2015a) ;  Scott et al. (2015b)  .    
+ 
+ 
+ 
+ Model: 
+     [  α   [\alpha   /Fe   ]  ]   =   0.0  0.0    
+     [  α   [\alpha   /Fe   ]  ]   =    +  0.4   +0.4    
+   
+ 
+ Element 
+     log  ⁡  ε   \log\varepsilon   (   X  X   )  a   
+ [   X  X   ]  b   
+     log  ⁡  ε   \log\varepsilon   (   X  X   )  a   
+ [   X  X   ]  b       
+ Unit  
+ 
+ C 
+     7.40  ±  0.13   7.40\pm 0.13    
+      −  1.03   ±  0.18   -1.03\pm 0.18    
+     7.43  ±  0.07   7.43\pm 0.07    
+      −  1.00   ±  0.12   -1.00\pm 0.12        
+ dex  
+ 
+ N 
+     8.92  ±  0.35   8.92\pm 0.35    
+      +  1.09   ±  0.40   +1.09\pm 0.40    
+     9.52  ±  0.33   9.52\pm 0.33    
+      +  1.69   ±  0.38   +1.69\pm 0.38        
+ dex  
+ 
+ O 
+     8.03  ±  0.29   8.03\pm 0.29    
+      −  0.66   ±  0.34   -0.66\pm 0.34    
+     8.75  ±  0.28   8.75\pm 0.28    
+      +  0.06   ±  0.33   +0.06\pm 0.33        
+ dex  
+ 
+ Na 
+     6.52  ±  0.19   6.52\pm 0.19    
+      +  0.31   ±  0.23   +0.31\pm 0.23    
+     6.64  ±  0.24   6.64\pm 0.24    
+      +  0.43   ±  0.28   +0.43\pm 0.28        
+ dex  
+ 
+ Mg 
+     8.65  ±  0.13   8.65\pm 0.13    
+      +  1.06   ±  0.17   +1.06\pm 0.17    
+     8.70  ±  0.08   8.70\pm 0.08    
+      +  1.11   ±  0.12   +1.11\pm 0.12        
+ dex  
+ 
+ Si 
+     8.29  ±  0.36   8.29\pm 0.36    
+      +  0.78   ±  0.39   +0.78\pm 0.39    
+     8.12  ±  0.37   8.12\pm 0.37    
+      +  0.61   ±  0.40   +0.61\pm 0.40        
+ dex  
+ 
+ Ca 
+     6.59  ±  0.13   6.59\pm 0.13    
+      +  0.27   ±  0.16   +0.27\pm 0.16    
+     6.69  ±  0.19   6.69\pm 0.19    
+      +  0.37   ±  0.22   +0.37\pm 0.22        
+ dex  
+ 
+ Sc 
+     3.67  ±  0.18   3.67\pm 0.18    
+      +  0.51   ±  0.22   +0.51\pm 0.22    
+     3.69  ±  0.11   3.69\pm 0.11    
+      +  0.53   ±  0.15   +0.53\pm 0.15        
+ dex  
+ 
+ Ti 
+     5.23  ±  0.15   5.23\pm 0.15    
+      +  0.30   ±  0.19   +0.30\pm 0.19    
+     5.34  ±  0.15   5.34\pm 0.15    
+      +  0.41   ±  0.19   +0.41\pm 0.19        
+ dex  
+ 
+ V 
+     3.76  ±  0.35   3.76\pm 0.35    
+      −  0.13   ±  0.43   -0.13\pm 0.43    
+     3.72  ±  0.27   3.72\pm 0.27    
+      −  0.17   ±  0.35   -0.17\pm 0.35        
+ dex  
+ 
+ Fe 
+     7.81  ±  0.18   7.81\pm 0.18    
+      +  0.34   ±  0.22   +0.34\pm 0.22    
+     7.68  ±  0.14   7.68\pm 0.14    
+      +  0.21   ±  0.18   +0.21\pm 0.18        
+ dex  
+ 
+ Co 
+     5.23  ±  0.36   5.23\pm 0.36    
+      +  0.30   ±  0.41   +0.30\pm 0.41    
+     5.19  ±  0.54   5.19\pm 0.54    
+      +  0.26   ±  0.59   +0.26\pm 0.59        
+ dex  
+ 
+ Y 
+     2.28  ±  0.28   2.28\pm 0.28    
+      +  0.07   ±  0.33   +0.07\pm 0.33    
+     1.93  ±  0.23   1.93\pm 0.23    
+      −  0.28   ±  0.28   -0.28\pm 0.28        
+ dex  
+ 
+   12  C/  13  C 
+     10.0  ±  1.5   10.0\pm 1.5    
+     9.7  ±  1.6   9.7\pm 1.6    
+ 1  
+ 
+ 
+ 
+ 
+ The relative [Ti/Fe] = -0.04 abundance compared to metallicity ([Fe/H] = 0.34) is consistent with the membership in Galactic disk  (see  Gałan et al., 2017 , fig. 7)  whereas [Ti/Fe] ratio in relation to [Ti/H]
+suggests that Gaia18aen belongs to the disk population with the age       &lt;  7   &lt;7    Gyr  ( Bensby et al., 2014 , see) . Practically all derived abundances in relation to iron ([Na/Fe], [Ca/Fe], [Ti/Fe], [Y/Fe]) are consistent with those expected for the disk population  ( Bensby et al., 2014 ) . The only exception is [Mg/Fe] and [Si/Fe] that seems to indicate a large overabundance of these two elements. However, these abundances are less reliable, as they are based on a few weak lines in the case of Si  i  or a single relatively strong feature, which is split into the number of lines in the case of Mg  i . Our best solution for the model with [   α  \alpha   /Fe]       =  0.0   =0.0    dex resulted with suspiciously low oxygen abundance ([O/H]       =    −  0.66   ±  0.34    =-0.66\pm 0.34   ), that is difficult to explain by the models of evolution in the symbiotic systems. The second best-fit model obtained for the same atmospheric parameters and enhanced [   α  \alpha   /Fe]       =  0.4   =0.4    dex gives much more reliable value [O/H]       =    +  0.06   ±  0.33    =+0.06\pm 0.33    (Table   4  ). However, the abundances of oxygen and nitrogen as well as some other elements derived from atomic lines (e.g. Si, V, Co) can be burdened with large errors that can account for some peculiarities of the obtained composition. 
+ 
+ 
+   Skowron et al. (2019)   have mapped the shape of the Milky Way disk based on the distances to nearly 2 500 classical Cepheids. In their coordinate system (R,    ϕ  \phi   ; where R is the distance of the object from Galactic center and    ϕ  \phi    is the Galactocentric azimuth measured counterclockwise from
+    l  =   0  ∘    l=0^{\circ}   ), Gaia18aen would be placed at R   ∼  \sim   11.5 kpc and     ϕ  ∼   28  ∘    \phi\sim 28^{\circ}   . At this location, the disk is bent south, however, the displacement of Gaia18aen away from the central disk surface is only       ∼  0.2   \sim 0.2    kpc north that is in agreement with its disk membership. 
+ 
+ 
+ The near IR spectrum as well as 2MASS and     W  ​  I  ​  S  ​  E   WISE    colors are all consistent with a non-dusty S-type symbiotic system. The scaling factor resulting from our best model fit combined with the distance to Gaia18aen implies the red giant radius of       ∼   230  ​   R  ☉     \sim 230\,R_{\sun}    and luminosity of       ∼   7 400  ​   L  ☉     \sim 7\,400\,L_{\sun}    that places Gaia18aen among the brightest symbiotic giants  ( Mikołajewska, 2012 , e.g.) . 
+ 
+ 
+ The giants in S-type symbiotic systems often exhibit pulsations and moreover, S-type systems have orbital periods on such timescales  ( Gromadzki et al., 2013 ,    ∼  \sim    300 - 600 days;) , which should be detectable using the available data. We have therefore used out-of-outburst data (OGLE    I  I    and Gaia    G  G   , with data from the period JD    ∼  \sim    2 458 000 - 2 458 500 excluded and ATLAS    o  o    and    c  c   , Bochum    r  r    and    i  i   ) to search for any periodical changes. There are several clear minima in these quiescent light curves, around JD    ∼  \sim    2 455 910, 2 456 355, 2 457 345 and 2 458 820, respectively. The periodicity that fits this data is: 
+ 
+ 
+ 
+
+  
+  
+     Min  =    (   2 457 349.4  ±  8.3   )   +    (   486.9  ±  3.9   )   ×  E     {\rm Min}=(2\,457\,349.4\pm 8.3)+(486.9\pm 3.9)\times E    
+  
+  (1)    
+ 
+ 
+ 
+ ASAS-SN light curves were not used in this analysis, as their coverage is insufficient (especially in    g  g    filter) and/or their scatter is larger than the amplitude in the best dataset (combined ATLAS    o  o    and Gaia    G  G   ). The phased light curve in    g  g   , however, seems to show the same modulation whereas it is less obvious in    V  V   . The phased light curve in selected filters is shown in Fig.   9  . 
+ 
+ 
+ We tentatively attributed the 487-day modulation to the orbital period of the system. Assuming the total mass of the system is    ∼  \sim    2 - 3 M ☉   ( Mikołajewska, 2003 , i. e. similar to other symbiotic stars - see e.g.)  we estimate the binary separation to be about 1.5 - 1.7 AU. The red giant with a radius of    ∼  \sim    230 R ☉  could then fill its Roche lobe. While there is some indication for a secondary minimum due to ellipsoidal variability in the phased light curve (Fig.   9  ), a well-sampled, long-term light curve of Gaia18aen and/or measurements of giant’s radial velocities would be needed, to fully confirm this finding and to refine the period. 
+ 
+ 
+ The large scatter in quiescent light curves may be due to additional short-term variations with timescales of 50 - 200 days caused by stellar pulsations of the red giant component of the binary system. It can be either a semi-regular variable or so-called OSARG (OGLE Small Amplitude Red Giant). Thus, the red giant in Gaia18aen would be very similar to red giants in S-type symbiotic systems - also from this point of view  (see e.g.  Gromadzki et al., 2013 , for more details about light curves of S-type symbiotics) . 
+ 
+ 
+   
+  
+  Figure 7:  Light curves of Gaia18aen. Individual light curves in various filters were shifted to the level in the OGLE    V  V    filter for clarity, values of shifts are shown in the figure legend. Different colors denote different filters. 
+ 
+  
+  Figure 8:  Outbursts of Gaia18aen. The color are same as in Fig.   7  . Vertical dotted lines indicate the individual brightenings (denoted by numbers 0 - 5), described in the text in more details. The arrows show the times when the two spectra were obtained. 
+ 
+  
+  Figure 9:  Light curves in selected filters phased with the period of P = 486.9 days. Individual data-sets were shifted to the level in the OGLE    I  I    filter. 
+ 
+ 
+ 
+  3.4  Hot component and outburst activity 
+
+ 
+ The most prominent features in the light curves of Gaia18aen (Fig.   7  ) are the outbursts observed in 2018. In Fig.   8  , the part of the light curve showing the active stage is depicted. The light curves in various filters were shifted to the same level for clarity, in order to study the structure of the active stage. Individual brightenings are labeled by numbers 0 - 5. 
+ 
+ 
+ First small pre-outburst of about 0.5 mag in    V  V    filter (denoted 0) was detected at JD 2 458 089. It was followed by more prominent outburst (1) approximately after 27 days (JD 2 458 116) of gradual decline. The maximal brightness during this outburst was    ≈  \approx    11.2 mag in    V  V    filter (JD 2 458 119), thus the amplitude was about 3.3 mag in comparison with the quiescent V magnitude (OGLE V    ∼  \sim    14.5). The analysis of the combined light curves constructed from the observations in various filters revealed complex structure of this outburst with at least two another re-brightnenings which followed the first maximum. Approximately after 47 days (JD 2 458 163) after the first maximum Gaia18aen reached the magnitude similar to the brightness of the pre-outburst 0. Outburst denoted in this paper as 2 started after 57 days of a quasi-steady period (JD 2 458 220) and lasted for 35 days (until JD 2 458 255). The maximal brightness in    V  V    filter during this period was    ≈  \approx    12.5 mag. 
+ 
+ 
+ Third, small scale outburst was detected at JD 2 458 357. The amplitude of the outburst was much smaller than in the previous cases, however, the approximate duration was similar to the outburst 2. Up-to-now, the last two increases in brightness (denoted 4 and 5) have been detected at JD 2 458 470 and JD 2 458 503. It is worth noting that both brightenings were much shorter than the previous ones, 12 and 15 days, respectively. Moreover, the shape of at least the first one (4) looks suddenly interrupted which may indicate that both brightenings are part of a single outburst that is apparently interrupted by some obscuration process. Since JD 2 458 518, there were no other significant brightenings detected in the case of Gaia18aen. The amplitude of the outbursts and their duration resemble the behavior of typical classical symbiotic stars  ( Mikołajewska et al., 1995 ;  Mikołajewska &amp; Kenyon, 1996 ;  Merc et al., 2019 ;  Munari, 2019 , e.g. AG Dra, Z And; see e.g.) . Multiple outbursts with timescales similar to those observed in Gaia18aen are predicted also by some nova models  ( Hillman et al., 2014 ) . 
+ 
+ 
+ In addition to photometric evolution of the brightenings, we have analyzed two spectra of Gaia18aen, obtained during its activity. The first spectrum was obtained during a decline from the outburst 1, 20 days after the optical maximum when the optical brightness dropped by about 1.5 mag whereas the second one was obtained 81 days after this maximum when the optical brightness was in the period of low brightness (   V  V       ∼  \sim    14.0) in the middle between the first outburst and the re-brightening observed approximately after 100 days (see the arrows in Fig.   8   which are showing the times when the spectra were obtained). 
+ 
+ 
+ The comparison of the obtained spectra of Gaia18aen is shown in Fig.   2  . In Table   2  , we present the measured absolute fluxes of the most prominent emission lines detected in the optical part of the spectra. It is clear from the comparison, that the outburst activity of Gaia18aen was accompanied by the significant changes in its spectra. In general, the fluxes of emission lines of H  i  and He  i  decreased by a factor of    ∼  \sim    8, between the time when the first spectrum was obtained and the second spectrum obtained in the period between the outbursts, especially as a result of the decreasing continuum. In the same time, fluxes of high ionization lines are either much lower in the first spectrum of Gaia18aen (He  ii ), or the lines are even not detectable ([O  iii ], [Fe  vii ], and O  vi ). Such behavior indicates increasing ionization as the system declines from the outburst maximum, similar to those observed during symbiotic star outbursts  ( Kenyon et al., 1991 ;  Mikołajewska &amp; Kenyon, 1992 ;  Mikołajewska et al., 1995 ;  González-Riestra et al., 1999 ;  Leedjärv et al., 2016 ;  Merc et al., 2019 , e.g.) . 
+ 
+ 
+ The maximum optical magnitude recorded for Gaia18aen was    V  V    = 11.2 mag on JD 2 458 119. Assuming that most of the hot component continuum emission is shifted to the optical (a lower limit to L if not) and that during outburst m bol     ∼  \sim        V   h  ​  o  ​  t    V_{hot}   , we estimate the reddening corrected      m   bol  ,  0    ≈  7.5   m_{\rm bol,0}\approx 7.5   , and the absolute bolometric magnitude M bol     ∼  \sim    -6.4 mag which corresponds to L    ∼  \sim    28 000 L ☉ . This approach assumes that in case of Gaia18aen - like in other symbiotic stars - at the strong outburst maximum the optical bands are dominated by the A or F-type photosphere (T eff     ∼  \sim    9 000 K), rather than a nebular continuum that is confirmed by spectroscopic observations  ( Kenyon, 1986 ;  Mikołajewska &amp; Kenyon, 1992 , e.g.) . 
+ 
+ 
+ To estimate the temperature and luminosity of the hot component during the decline, we make use of the emission line fluxes. The minimum temperature is set by the maximum ionization potential (IP) observed in the spectrum, and the relation T [10 3  K]    ∼  \sim    IP      max   {}_{\text{max}}    [eV] found by   Murset &amp; Nussbaumer (1994)  , to give T    ∼  \sim    55 kK, and 114 kK, using the spectra obtained 20 and 81 days after the optical maximum, respectively. An upper limits for T of 80 kK and 155 kK for the first and second epoch, respectively, were derived from He  ii     λ  \lambda   4 868, He  i     λ  \lambda   5 876 and H   β  \beta    emission line ratios assuming Case B recombination  ( Iijima, 1981 ) . We estimate the luminosity of the hot component to be L    ∼  \sim    21 000 L ☉  and 5 200 L ☉ , for the first and second epoch, respectively, using equation 8 of   Kenyon et al. (1991)  . Similarly, equations 6 and 7 of   Mikołajewska et al. (1997)   give L(He  ii     λ  \lambda   4 868)    ∼  \sim    29 600 L ☉  and 5 890 L ☉ , and L(H   β  \beta   )    ∼  \sim    29 200 L ☉  and 5 340 L ☉  for the two epochs, respectively. 
+ 
+ 
+ All these estimates assume a black-body spectrum for the hot component and case B recombination for the emission lines and are accurate to only a factor of    ∼  \sim    2. They also assume d = 6 kpc and E(B-V) = 1.2. 
+ 
+ 
+ The evolution of the hot component in the HR diagram is shown in Fig.   10  . During the first phase of the main outburst, the hot component luminosity remained almost constant (at least from the optical maximum until our spectrum obtained 21 days after maximum). The temperature increased    ∼  \sim    10 times in the same period. This was later followed by a slight increase in temperature and a decline of luminosity. The outbursts of the classical symbiotic stars such as Z And, CI Cyg, or AX Per are typically accompanied by the decrease in the temperature during the optical maxima, while the luminosity remains roughly constant throughout the outburst  ( Mikołajewska, 2010 , see e.g. Fig. 1 in) . On the other hand, in case of AG Dra, luminosity may increase by a factor of 5 – 10 throughout its outburst  ( Mikołajewska et al., 1995 ) , that is similar to the case of Gaia18aen, when we compare the maximum phase with the period 81 days after maximum. 
+ 
+  
+  Figure 10:  Evolution of the hot component of Gaia18aen in the HR diagram throughout its outburst. Green symbol corresponds to the optical maximum, blue and orange symbols represent the values calculated using the datasets obtained 20 and 81 days after the outburst maximum, respectively. The solid curves with dots are steady models of   Nomoto et al. (2007)  . 
+ 
+ 
+ The high luminosity and temperature indicate that Gaia18aen could be detectable in soft X-rays. On the other hand, the object is highly reddened and probably therefore the source has not been reported in X-rays yet. 
+ 
+ 
+ 
+ 
+  4  Conclusions 
+
+ 
+ In this work, we have analyzed the photometric and spectroscopic observations of Gaia18aen, transient detected by the  Gaia  satellite at the beginning of the year 2018. Our main findings are as follows: 
+ 
+  •  
+ 
+ Gaia18aen is a classical symbiotic star, fulfilling the traditional criteria for symbiotic stars. Raman scattered O  vi  lines are observed in its spectra outside the outbursts. 
+  
+  •  
+ 
+ The system is located at the distance    ∼  \sim    6 kpc, 0.2 kpc from the central disk surface. 
+  
+  •  
+ 
+ The cool component of this symbiotic binary is an M giant with T eff     ∼  \sim    3 500 K of a slightly super-solar metallicity [Fe/H]       =   +  0.25    =+0.25    dex, with a radius of       ∼   230  ​   R  ☉     \sim 230\,R_{\sun}   . Its luminosity, L       ∼    7 400  ​   L  ☉     \sim\,7\,400\,L_{\sun}   , makes it one of the brightest symbiotic giants. The near IR spectrum and IR photometry from 2MASS and WISE are consistent with a non-dusty S-type symbiotic star. 
+  
+  •  
+ 
+ The system experienced an outburst of about 3.3 mag in 2018, followed by re-brightening detected approximately after 100, 240, and 350 days. At least the first outburst was accompanied by the increase of the hot component luminosity (L  h      ∼  \sim    28 000 L   ☉  \sun    at the optical maximum) and the decrease in temperature (A or F-type photosphere), in comparison with temperature    ∼  \sim    68 kK and    ∼  \sim    135 kK, and luminosity of    ∼  \sim    26 600 and 5 500 L   ☉  \sun   , corresponding to the observations obtained 20 and 81 days after the optical maximum, respectively. 
+  
+  •  
+ 
+ The outburst was accompanied by the changes in emission spectral lines typical for classical symbiotic stars. In outburst, higher fluxes of lower ionization lines of H  i  and He  i  have been observed, together with the decrease of intensity of high ionization lines of He  ii , [O  iii ], [Fe  vii ], and O  vi . 
+  
+  •  
+ 
+ The quiescent light curves of the object are characterized by a periodicity of approximately 487 days, which we tentatively attributed to the orbital modulation. The scatter in the light curves might be caused by stellar pulsations of the red giant with a period of 50 - 200 days, which are typical for cool components in S-type symbiotics. 
+  
+ 
+ 
+ 
+ These findings make Gaia18aen the first symbiotic star discovered by the  Gaia  satellite. 
+ 
+ 
+ Acknowledgements. 
+The research of JaM was supported by the Charles University, project GA UK No. 890120 and by internal grant VVGS-PF-2019-1047 of
+the Faculty of Science, P. J. Šafárik University in Košice. This research has been partly founded by the National Science Centre, Poland, through grant OPUS 2017/27/B/ST9/01940 to JM. MG and JS are supported by the Polish NCN MAESTRO grant 2014/14/A/ST9/00121. CG has been financed by Polish NCN grant SONATA No. DEC-2015/19/D/ST9/02974.
+ŁW acknowledges support from the Polish NCN grant Daina No. 2017/27/L/ST9/03221. ŁW and PZ acknowledge support from EC Horizon 2020 grant No 730890 (OPTICON).
+The Faulkes Telescope Project is an education partner of Las Cumbres Observatory (LCO). The Faulkes Telescopes are maintained and operated by LCO. We thank David Asher of Armagh Observatory for collecting part of the data.
+We acknowledge the use of the Cambridge Photometric Calibration Server (http://gsaweb.ast.cam.ac.uk/followup), developed by Sergey Koposov and maintained by Łukasz Wyrzykowski, Arancha Delgado, Paweł Zieliński, funded by the European Union’s Horizon 2020 research and innovation programme under grant agreement No 730890 (OPTICON).
+This work has made use of data from the European Space Agency (ESA) mission  Gaia  ( https://www.cosmos.esa.int/gaia ), processed by the  Gaia  Data Processing and Analysis Consortium (DPAC,  https://www.cosmos.esa.int/web/gaia/dpac/consortium ). Funding for the DPAC
+has been provided by national institutions, in particular the institutions participating in the  Gaia  Multilateral Agreement; the use of the SIMBAD and VIZIER databases, operated at CDS, Strasbourg, France; the data products from the Two Micron All Sky Survey, which is a joint project of the University of Massachusetts and the Infrared Processing and Analysis Center/California Institute of Technology, funded by the National Aeronautics and Space Administration and the National Science Foundation and the data products from the Wide-field Infrared Survey Explorer, which is a joint project of the University of California, Los Angeles, and the Jet Propulsion Laboratory/California Institute of Technology, funded by the National Aeronautics and Space Administration.
+
+ 
+ 
+ 
+ References 
+
+ 
+      
+  Allard et al. (2011) 
+ 
+Allard, F., Homeier, D., &amp; Freytag, B. 2011, in Astronomical Society of
+the Pacific Conference Series, Vol. 448, 16th Cambridge Workshop on Cool
+Stars, Stellar Systems, and the Sun, ed. C. Johns-Krull, M. K. Browning,
+&amp; A. A. West, 91
+
+  
+      
+  Asplund et al. (2009) 
+ 
+Asplund, M., Grevesse, N., Sauval, A. J., &amp; Scott, P. 2009, ARA&amp;A, 47,
+481
+
+  
+      
+  Bailer-Jones et al. (2018) 
+ 
+Bailer-Jones, C. A. L., Rybizki, J., Fouesneau, M., Mantelet, G., &amp;
+Andrae, R. 2018, AJ, 156, 58
+
+  
+      
+  Belczyński et al. (2000) 
+ 
+Belczyński, K., Mikołajewska, J., Munari, U., Ivison, R. J., &amp;
+Friedjung, M. 2000, A&amp;AS, 146, 407
+
+  
+      
+  Bensby et al. (2014) 
+ 
+Bensby, T., Feltzing, S., &amp; Oey, M. S. 2014, A&amp;A, 562, A71
+
+  
+      
+  Cardelli et al. (1989) 
+ 
+Cardelli, J. A., Clayton, G. C., &amp; Mathis, J. S. 1989, ApJ, 345, 245
+
+  
+      
+  Cox &amp; Mathews (1969) 
+ 
+Cox, D. P. &amp; Mathews, W. G. 1969, ApJ, 155, 859
+
+  
+      
+  Delgado et al. (2018) 
+ 
+Delgado, A., Harrison, D., Hodgkin, S., et al. 2018, Transient Name
+Server Discovery Report, 2018-84, 1
+
+  
+      
+  Gaia Collaboration et al. (2018) 
+ 
+Gaia Collaboration, Brown, A. G. A., Vallenari, A., et al. 2018, A&amp;A,
+616, A1
+
+  
+      
+  Gałan et al. (2017) 
+ 
+Gałan, C., Mikołajewska, J., Hinkle, K. H., &amp; Joyce, R. R. 2017,
+MNRAS, 466, 2194
+
+  
+      
+  Gonçalves et al. (2015) 
+ 
+Gonçalves, D. R., Magrini, L., de la Rosa, I. G., &amp; Akras, S.
+2015, MNRAS, 447, 993
+
+  
+      
+  Gonçalves et al. (2012) 
+ 
+Gonçalves, D. R., Magrini, L., Martins, L. P., Teodorescu, A. M.,
+&amp; Quireza, C. 2012, MNRAS, 419, 854
+
+  
+      
+  Gonçalves et al. (2008) 
+ 
+Gonçalves, D. R., Magrini, L., Munari, U., Corradi, R. L. M., &amp;
+Costa, R. D. D. 2008, MNRAS, 391, L84
+
+  
+      
+  González-Riestra et al. (1999) 
+ 
+González-Riestra, R., Viotti, R., Iijima, T., &amp; Greiner, J. 1999,
+A&amp;A, 347, 478
+
+  
+      
+  Goorvitch (1994) 
+ 
+Goorvitch, D. 1994, ApJS, 95, 535
+
+  
+      
+  Gromadzki et al. (2013) 
+ 
+Gromadzki, M., Mikołajewska, J., &amp; Soszyński, I. 2013, Acta Astron.,
+63, 405
+
+  
+      
+  Gustafsson et al. (2008) 
+ 
+Gustafsson, B., Edvardsson, B., Eriksson, K., et al. 2008, A&amp;A, 486,
+951
+
+  
+      
+  Haas et al. (2012) 
+ 
+Haas, M., Hackstein, M., Ramolla, M., et al. 2012, Astronomische
+Nachrichten, 333, 706
+
+  
+      
+  Hackstein et al. (2015) 
+ 
+Hackstein, M., Fein, C., Haas, M., et al. 2015, Astronomische
+Nachrichten, 336, 590
+
+  
+      
+  Hillman et al. (2014) 
+ 
+Hillman, Y., Prialnik, D., Kovetz, A., Shara, M. M., &amp; Neill, J. D.
+2014, MNRAS, 437, 1962
+
+  
+      
+  Hodgkin et al. (2013) 
+ 
+Hodgkin, S. T., Wyrzykowski, Ł., Blagorodnova, N., &amp; Koposov, S.
+2013, Philosophical Transactions of the Royal Society of London Series A,
+371, 20120239
+
+  
+      
+  Iijima (1981) 
+ 
+Iijima, T. 1981, in Photometric and Spectroscopic Binary Systems, 517
+
+  
+      
+  Iłkiewicz &amp; Mikołajewska (2017) 
+ 
+Iłkiewicz, K. &amp; Mikołajewska, J. 2017, A&amp;A, 606, A110
+
+  
+      
+  Iłkiewicz et al. (2018a) 
+ 
+Iłkiewicz, K., Mikołajewska, J., Miszalski, B., Kozłowski, S.,
+&amp; Udalski, A. 2018a, MNRAS, 476, 2605
+
+  
+      
+  Iłkiewicz et al. (2018b) 
+ 
+Iłkiewicz, K., Mikołajewska, J., Shara, M. M., et al.
+2018b, arXiv e-prints, arXiv:1811.06696
+
+  
+      
+  Kausch et al. (2015) 
+ 
+Kausch, W., Noll, S., Smette, A., et al. 2015, A&amp;A, 576, A78
+
+  
+      
+  Kenyon (1986) 
+ 
+Kenyon, S. J. 1986, The symbiotic stars
+
+  
+      
+  Kenyon et al. (1991) 
+ 
+Kenyon, S. J., Oliversen, N. A., Mikołajewska, J., et al. 1991, AJ,
+101, 637
+
+  
+      
+  Kniazev et al. (2009) 
+ 
+Kniazev, A. Y., Väisänen, P., Whitelock, P. A., et al. 2009,
+MNRAS, 395, 1121
+
+  
+      
+  Kochanek et al. (2017) 
+ 
+Kochanek, C. S., Shappee, B. J., Stanek, K. Z., et al. 2017, PASP,
+129, 104502
+
+  
+      
+  Kolb et al. (2018) 
+ 
+Kolb, U., Brodeur, M., Braithwaite, N., &amp; Minocha, S. 2018, Robotic
+Telescope, Student Research and Education Proceedings, 1, 127
+
+  
+      
+  Kruszyńska et al. (2018) 
+ 
+Kruszyńska, K., Gromadzki, M., Wyrzykowski, Ł., et al. 2018, The
+Astronomer’s Telegram, 11634, 1
+
+  
+      
+  Kupka et al. (1999) 
+ 
+Kupka, F., Piskunov, N., Ryabchikova, T. A., Stempels, H. C., &amp;
+Weiss, W. W. 1999, A&amp;AS, 138, 119
+
+  
+      
+  Leedjärv et al. (2016) 
+ 
+Leedjärv, L., Gális, R., Hric, L., Merc, J., &amp; Burmeister,
+M. 2016, MNRAS, 456, 2558
+
+  
+      
+  Merc et al. (2019) 
+ 
+Merc, J., Gális, R., &amp; Teyssier, F. 2019, Contributions of the
+Astronomical Observatory Skalnate Pleso, 49, 228
+
+  
+      
+  Mikołajewska (2003) 
+ 
+Mikołajewska, J. 2003, Astronomical Society of the Pacific Conference
+Series, Vol. 303, Orbital and Stellar Parameters of Symbiotic Stars, ed.
+R. L. M. Corradi, J. Mikołajewska, &amp; T. J. Mahoney, 9
+
+  
+      
+  Mikołajewska (2007) 
+ 
+Mikołajewska, J. 2007, Baltic Astronomy, 16, 1
+
+  
+      
+  Mikołajewska (2010) 
+ 
+Mikołajewska, J. 2010, arXiv e-prints, arXiv:1011.5657
+
+  
+      
+  Mikołajewska (2012) 
+ 
+Mikołajewska, J. 2012, Baltic Astronomy, 21, 5
+
+  
+      
+  Mikołajewska et al. (1997) 
+ 
+Mikołajewska, J., Acker, A., &amp; Stenholm, B. 1997, A&amp;A, 327, 191
+
+  
+      
+  Mikołajewska et al. (2014) 
+ 
+Mikołajewska, J., Caldwell, N., &amp; Shara, M. M. 2014, MNRAS, 444, 586
+
+  
+      
+  Mikołajewska &amp; Kenyon (1992) 
+ 
+Mikołajewska, J. &amp; Kenyon, S. J. 1992, AJ, 103, 579
+
+  
+      
+  Mikołajewska &amp; Kenyon (1996) 
+ 
+Mikołajewska, J. &amp; Kenyon, S. J. 1996, AJ, 112, 1659
+
+  
+      
+  Mikołajewska et al. (1995) 
+ 
+Mikołajewska, J., Kenyon, S. J., Mikolajewski, M., Garcia, M. R., &amp;
+Polidan, R. S. 1995, AJ, 109, 1289
+
+  
+      
+  Mikołajewska et al. (2017) 
+ 
+Mikołajewska, J., Shara, M. M., Caldwell, N., Iłkiewicz, K., &amp;
+Zurek, D. 2017, MNRAS, 465, 1699
+
+  
+      
+  Miszalski &amp; Mikołajewska (2014) 
+ 
+Miszalski, B. &amp; Mikołajewska, J. 2014, MNRAS, 440, 1410
+
+  
+      
+  Miszalski et al. (2013) 
+ 
+Miszalski, B., Mikołajewska, J., &amp; Udalski, A. 2013, MNRAS, 432,
+3186
+
+  
+      
+  Munari (2019) 
+ 
+Munari, U. 2019, arXiv e-prints, arXiv:1909.01389
+
+  
+      
+  Murset &amp; Nussbaumer (1994) 
+ 
+Murset, U. &amp; Nussbaumer, H. 1994, A&amp;A, 282, 586
+
+  
+      
+  Netzer (1975) 
+ 
+Netzer, H. 1975, MNRAS, 171, 395
+
+  
+      
+  Nomoto et al. (2007) 
+ 
+Nomoto, K., Saio, H., Kato, M., &amp; Hachisu, I. 2007, ApJ, 663, 1269
+
+  
+      
+  Piascik et al. (2014) 
+ 
+Piascik, A. S., Steele, I. A., Bates, S. D., et al. 2014, in Society of
+Photo-Optical Instrumentation Engineers (SPIE) Conference Series, Vol. 9147,
+Proc. SPIE, 91478H
+
+  
+      
+  Proga et al. (1994) 
+ 
+Proga, D., Mikołajewska, J., &amp; Kenyon, S. J. 1994, MNRAS, 268, 213
+
+  
+      
+  Rodríguez-Flores et al. (2014) 
+ 
+Rodríguez-Flores, E. R., Corradi, R. L. M., Mampaso, A., et al.
+2014, A&amp;A, 567, A49
+
+  
+      
+  Schlafly &amp; Finkbeiner (2011) 
+ 
+Schlafly, E. F. &amp; Finkbeiner, D. P. 2011, ApJ, 737, 103
+
+  
+      
+  Schlegel et al. (1998) 
+ 
+Schlegel, D. J., Finkbeiner, D. P., &amp; Davis, M. 1998, ApJ, 500, 525
+
+  
+      
+  Schmidt et al. (2006) 
+ 
+Schmidt, M. R., Začs, L., Mikołajewska, J., &amp; Hinkle, K. H.
+2006, A&amp;A, 446, 603
+
+  
+      
+  Scott et al. (2015a) 
+ 
+Scott, P., Asplund, M., Grevesse, N., Bergemann, M., &amp; Sauval, A. J.
+2015a, A&amp;A, 573, A26
+
+  
+      
+  Scott et al. (2015b) 
+ 
+Scott, P., Grevesse, N., Asplund, M., et al. 2015b, A&amp;A,
+573, A25
+
+  
+      
+  Shappee et al. (2014) 
+ 
+Shappee, B. J., Prieto, J. L., Grupe, D., et al. 2014, ApJ, 788, 48
+
+  
+      
+  Siebenmorgen et al. (2020) 
+ 
+Siebenmorgen, R., Krełowski, J., Smoker, J., Galazutdinov, G., &amp;
+Bagnulo, S. 2020, arXiv e-prints, arXiv:2006.12877
+
+  
+      
+  Skowron et al. (2019) 
+ 
+Skowron, D. M., Skowron, J., Mróz, P., et al. 2019, Science, 365,
+478
+
+  
+      
+  Skrutskie et al. (2006) 
+ 
+Skrutskie, M. F., Cutri, R. M., Stiening, R., et al. 2006, AJ, 131,
+1163
+
+  
+      
+  Smette et al. (2015) 
+ 
+Smette, A., Sana, H., Noll, S., et al. 2015, A&amp;A, 576, A77
+
+  
+      
+  Sneden et al. (2014) 
+ 
+Sneden, C., Lucatello, S., Ram, R. S., Brooke, J. S. A., &amp; Bernath,
+P. 2014, ApJS, 214, 26
+
+  
+      
+  Steele et al. (2004) 
+ 
+Steele, I. A., Smith, R. J., Rees, P. C., et al. 2004, SPIE Conference
+Series, Vol. 5489, The Liverpool Telescope: performance and first results,
+ed. J. Oschmann, Jacobus M., 679–692
+
+  
+      
+  Tonry et al. (2018) 
+ 
+Tonry, J. L., Denneau, L., Heinze, A. N., et al. 2018, PASP, 130,
+064505
+
+  
+      
+  Udalski et al. (2015) 
+ 
+Udalski, A., Szymański, M. K., &amp; Szymański, G. 2015, Acta Astron., 65,
+1
+
+  
+      
+  Ulmer-Moll et al. (2019) 
+ 
+Ulmer-Moll, S., Figueira, P., Neal, J. J., Santos, N. C., &amp;
+Bonnefoy, M. 2019, A&amp;A, 621, A79
+
+  
+      
+  Vernet et al. (2011) 
+ 
+Vernet, J., Dekker, H., D’Odorico, S., et al. 2011, A&amp;A, 536, A105
+
+  
+      
+  Wray (1966) 
+ 
+Wray, J. D. 1966, PhD thesis, NORTHWESTERN UNIVERSITY.
+
+  
+      
+  Wright et al. (2010) 
+ 
+Wright, E. L., Eisenhardt, P. R. M., Mainzer, A. K., et al. 2010, AJ,
+140, 1868
+
+  
+      
+  Wyrzykowski &amp; Hodgkin (2012) 
+ 
+Wyrzykowski, Ł. &amp; Hodgkin, S. 2012, in IAU Symposium, Vol. 285, New
+Horizons in Time Domain Astronomy, ed. E. Griffin, R. Hanisch, &amp;
+R. Seaman, 425–428
+
+  
+      
+  Wyrzykowski et al. (2014) 
+ 
+Wyrzykowski, Ł., Hodgkin, S., &amp; Blagorodnova, N. 2014, in
+Gaia-FUN-SSO-3, 31
+
+  
+      
+  Wyrzykowski et al. (2020) 
+ 
+Wyrzykowski, Ł., Mróz, P., Rybicki, K. A., et al. 2020, A&amp;A,
+633, A98
+
+  
+      
+  Zieliński et al. (2020) 
+ 
+Zieliński, P., Wyrzykowski, Ł., Mikolajczyk, P., Rybicki, K., &amp;
+Kolaczkowski, Z. 2020, arXiv e-prints, arXiv:2006.05160
+
+  
+      
+  Zieliński et al. (2019) 
+ 
+Zieliński, P., Wyrzykowski, Ł., Rybicki, K., et al. 2019,
+Contributions of the Astronomical Observatory Skalnate Pleso, 49, 125
+
+  
+    
+ 
+ 
+ 
+  Appendix A  Photometrical observation 
+
+ 
+  Table 5:  Photometrical observations of Gaia18aen.  9    9 
+             9 
+            
+            
+           Notes.  This table is available in electronic format in the full form.    
+ 
+ 
+ 
+ JD 24.. 
+ Mag 
+ Magerr 
+ Filter 
+ Source  
+ 
+ 
+ 
+ … 
+ … 
+ … 
+ … 
+ …  
+ 
+ 57840.54 
+ 14.18 
+ 0.03 
+    V  V    
+ ASAS-SN  
+ 
+ 57843.31 
+ 14.35 
+ 0.02 
+    c  c    
+ ATLAS  
+ 
+ 57843.33 
+ 14.33 
+ 0.02 
+    c  c    
+ ATLAS  
+ 
+ 57843.34 
+ 14.36 
+ 0.01 
+    c  c    
+ ATLAS  
+ 
+ 57843.38 
+ 14.38 
+ 0.02 
+    c  c    
+ ATLAS  
+ 
+ 57844.56 
+ 11.32 
+ 0.01 
+    I  I    
+ OGLE  
+ 
+ 57844.68 
+ 14.24 
+ 0.03 
+    V  V    
+ ASAS-SN  
+ 
+ 57844.68 
+ 14.21 
+ 0.03 
+    V  V    
+ ASAS-SN  
+ 
+ 57844.68 
+ 14.22 
+ 0.03 
+    V  V    
+ ASAS-SN  
+ 
+ … 
+ … 
+ … 
+ … 
+ …  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+   
+    Experimental support, please
+     view the build logs 
+    for errors. Generated by
+     
+       
+        L
+         A 
+        T
+         E 
+       
+       xml 
+       
+     .
+   
+   
+     Instructions for reporting errors 
+     We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+      support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+      methods listed below: 
+     
+       Click the "Report Issue"  ( 
+             
+           )  button, located in the page header. 
+     
+      Tip:  You can select the relevant text first, to include it in your report. 
+     Our team has already identified  the following issues . We appreciate your time reviewing and reporting rendering errors we
+      may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+      should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+      all. 
+     Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a  list of packages that need conversion , and welcome  developer contributions . 
+   
+  
+   
+     
+       
+        We gratefully acknowledge support from our   major funders  ,
+          member institutions   ,    ,
+        and all contributors.
+       
+       
+         About   &middot; 
+         Help   &middot; 
+         Contact   &middot; 
+         Subscribe   &middot; 
+         Copyright   &middot; 
+         Privacy   &middot; 
+         Accessibility   &middot; 
+         Operational Status  (opens in new tab)  
+       
+     
+   
+  
+   
+      
+       
+     
+   
+  
+ 

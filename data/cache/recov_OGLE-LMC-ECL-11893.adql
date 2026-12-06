@@ -1,0 +1,11 @@
+-- service: https://gea.esac.esa.int/tap-server/tap
+-- fetched: 2026-12-06 10:16:04
+SELECT TOP 1 g.source_id, g.phot_g_mean_mag AS gmag, g.bp_rp, g.parallax_over_error AS plx_snr,
+                g.ruwe, g.ipd_frac_multi_peak AS ipd_mp,
+                g.classprob_dsc_combmod_quasar AS p_qso, g.classprob_dsc_combmod_galaxy AS p_gal,
+                v.num_selected_g_fov AS n_g, v.range_mag_g_fov AS g_range, v.skewness_mag_g_fov AS g_skew,
+                v.abbe_mag_g_fov AS g_abbe, v.range_mag_bp AS bp_range, v.range_mag_rp AS rp_range,
+                g.phot_variable_best_class AS best_class
+                FROM gaiadr4.gaia_source AS g LEFT OUTER JOIN gaiadr4.vari_summary AS v ON v.source_id = g.source_id
+                WHERE CONTAINS(POINT('ICRS', g.ra, g.dec), CIRCLE('ICRS', 79.33825, -69.01547, 0.0005555555555555556)) = 1
+                ORDER BY g.phot_g_mean_mag

@@ -1,0 +1,47 @@
+{
+ "source_id": 423703952591102848,
+ "ra": 12.436208816223958,
+ "dec": 55.83718964995931,
+ "vizier_error": "504 Server Error: Gateway Time-out for url: https://vizier.cfa.harvard.edu/viz-bin/votable",
+ "ztf": {
+  "zg": {
+   "n": 1010,
+   "median": 19.69,
+   "p95": 20.48,
+   "max": 21.66,
+   "err": 0.088,
+   "mjd": [
+    58263,
+    60969
+   ],
+   "faint_frac_0.5": 0.118
+  },
+  "zi": {
+   "n": 44,
+   "median": 17.52,
+   "p95": 18.1,
+   "max": 18.75,
+   "err": 0.025,
+   "mjd": [
+    58387,
+    60295
+   ],
+   "faint_frac_0.5": 0.068
+  },
+  "zr": {
+   "n": 1906,
+   "median": 18.22,
+   "p95": 19.26,
+   "max": 20.07,
+   "err": 0.033,
+   "mjd": [
+    58257,
+    60969
+   ],
+   "faint_frac_0.5": 0.148
+  },
+  "paired_nights": 516,
+  "n_paired_dim_nights": 132,
+  "dg_dr_slope_dim": 1.17
+ }
+}

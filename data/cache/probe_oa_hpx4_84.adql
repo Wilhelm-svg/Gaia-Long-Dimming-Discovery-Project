@@ -1,0 +1,7 @@
+-- service: https://gea.esac.esa.int/tap-server/tap
+-- fetched: 2026-12-06 10:15:16
+SELECT a.source_id, a.classlabel_oa, a.neuron_oa_id, a.neuron_oa_dist, a.neuron_oa_dist_percentile_rank AS oa_rank,
+       a.flags_oa, g.phot_g_mean_mag AS gmag, g.bp_rp, g.parallax_over_error AS plx_snr, g.ruwe,
+       g.phot_variable_flag, g.classprob_dsc_combmod_star AS p_star
+FROM gaiadr4.ap_class AS a JOIN gaiadr4.gaia_source AS g ON g.source_id = a.source_id
+WHERE a.source_id BETWEEN 189151184349560832 AND 191402984163246079 AND a.neuron_oa_id IS NOT NULL

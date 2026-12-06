@@ -1,0 +1,3 @@
+-- service: https://gea.esac.esa.int/tap-server/tap
+-- fetched: 2026-12-06 17:24:05
+SELECT * FROM gaiadr4.vari_classifier_result WHERE source_id IN (5959498364248569088,6129723521808742656,4268452092069152000)

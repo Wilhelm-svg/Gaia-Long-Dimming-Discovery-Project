@@ -1,0 +1,2 @@
+﻿40424 "C:\Users\wmull\src\Gaia-Long-Dimming-Discovery-Project\.venv\Scripts\python.exe" scratch\wise_leads.py 
+31396 "C:\Users\wmull\AppData\Local\Programs\Python\Python312\python.exe" scratch\wise_leads.py 

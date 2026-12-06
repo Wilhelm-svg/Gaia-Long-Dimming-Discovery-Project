@@ -1,0 +1,15 @@
+{
+  "seed": 20261207,
+  "quiet_curves": 16,
+  "target_trials": 7200,
+  "null_trials": 24032,
+  "target_recall": 0.7623611111111112,
+  "null_false_positive": 0.009570572569906791,
+  "brightening_false_positive_by_shape": {
+    "box": 0.019166666666666665,
+    "triangle": 0.0
+  },
+  "J1_pass": true,
+  "J2_pass": true,
+  "J3_pass": true
+}

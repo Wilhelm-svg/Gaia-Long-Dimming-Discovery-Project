@@ -1,0 +1,4032 @@
+  
+ 
+ 
+ Spectroscopic follow-up of Gaia alerted YSO variables: the LBT view 
+ 
+ 
+ 
+   
+ 
+ 
+  // Restore the saved color scheme preference, or
+  // enact the browser preference if "automatic", 
+  // without expecting DOM load to have completed.
+  //
+  // Also restore any saved readingmode and ToC display preferences.
+  function initializeReadingPreferences() {
+    let saved_theme = localStorage.getItem("ar5iv_theme") || "automatic";
+    if (saved_theme === "automatic") {
+      if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        saved_theme = "dark";
+      }
+    }
+    if (saved_theme == "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      document.documentElement.setAttribute("data-theme", "light");
+    }
+
+    const tocDisplay = localStorage.getItem('arxiv_html_paper_toc_display');
+    if (tocDisplay) {
+      document.documentElement.setAttribute("data-toc-display", tocDisplay);
+    }
+    const readingMode = localStorage.getItem('arxiv_html_paper_reading_mode');
+    if (readingMode) {
+      document.documentElement.setAttribute("data-reading-mode", readingMode);
+    }
+  }
+  // Run as soon as JS starts, to minimize repainting
+  initializeReadingPreferences();
+ 
+ 
+ 
+ 
+ 
+ 
+  
+  
+  /* Reading mode hides the chrome and the empty .arxiv-html-header marker: the pinned JS reads
+     the marker's display to know which way to toggle. The marker draws no box. */
+  .arxiv-html-header { display: contents; }
+  html[data-reading-mode="enabled"] :is(.arxiv-html-site-chrome, .arxiv-html-header, .ds-site-footer) { display: none; }
+  /* The paper controls' icons are blocks, so they sit centred (the pinned JS shows the theme
+     icon by making its span a block). */
+  .arxiv-html-site-chrome .ds-site-header-tools svg { display: block; width: 18px; height: 18px; flex-shrink: 0; fill: currentColor; }
+  /* ar5iv dims every image in dark mode and puts it on a white wash, for paper figures;
+     arXiv's own render as they are (the logo on the bar, the funder logos on their white
+     chips). Important: ar5iv's dark rules are unlayered, as specific as
+     :root:not([data-theme]) img:not(.ltx_no_dark_filter). */
+  :is(.ds-site-header, .ds-site-footer) img { filter: none !important; }
+  .ds-site-header img { background-color: transparent !important; }
+
+  /* Wide (the theme's 1280px): the theme lays the body out as a grid whose full-width top rows
+     were the band's and its sticky reader bar's. The band takes the first and scrolls away; the
+     header, the paper's bar (no site navigation, the paper's controls), takes the second and
+     stays in view, the one sticky bar, with the anchor clearance that requires (DESIGN-POLICIES).
+     The controls show their names. */
+  @media (min-width: 1280px) {
+    html { scroll-padding-top: 80px; }
+    .arxiv-html-site-chrome { display: contents; }
+    .arxiv-html-site-chrome > #ds-announcement { grid-area: announce; }
+    .arxiv-html-site-chrome > .ds-site-header { grid-area: header; position: sticky; top: 0; z-index: 3; }
+    .arxiv-html-site-chrome .tool-icon { display: none; }
+  }
+  /* Narrow: the header scrolls away, and the controls show icons (names kept for screen
+     readers; Why HTML? goes). The theme's contents panel is fixed below where its old sticky
+     bar was, and hidden only once the reader has closed it, so until then it is an invisible box
+     over the header and the paper: it shows only while open, under the chrome, in its place in
+     the page. The paper's footer (build logs, reporting instructions) keeps the text's side
+     inset; the theme gives it none, so it met the screen edges. */
+  @media (max-width: 1279px) {
+    .arxiv-html-site-chrome .tool-wide { display: none; }
+    .arxiv-html-site-chrome .tool-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    html:not([data-toc-display="block"]) .ltx_page_navbar { display: none; }
+    .ltx_page_navbar { position: absolute; top: auto; }
+    .arxiv-html-footer { padding-inline: 1rem; }
+  }
+  
+ 
+ Skip to main content 
+ 
+   
+     
+       Report GitHub Issue 
+       × 
+     
+
+     
+       Title: 
+       
+
+       Content selection saved. Describe the issue below: 
+
+       Description: 
+        
+     
+
+     
+       Submit without GitHub 
+       Submit in GitHub 
+     
+   
+  
+  
+  
+  
+ 
+    
+   
+     
+   
+   
+     
+         
+     
+   
+      Why HTML? 
+     
+          Report Issue 
+          
+           Back to Abstract 
+     
+     
+          Download PDF 
+          
+           Contents 
+     
+     
+          Reading mode 
+     
+     
+                         Colour theme 
+       
+  
+  
+ 
+ 
+   Abstract   
+    I  Introduction   
+    II  The sample  
+ 
+    II.1  Public surveys photometry   
+    II.2  Distances   
+  
+    III  Observations and data reduction   
+    IV  Description of the light curves   
+    V  Extinction   
+    VI  Photometric analysis  
+ 
+    VI.1  SEDs   
+    VI.2  Color-color diagrams   
+  
+    VII  Spectroscopic analysis  
+ 
+    VII.1  Description of the spectra   
+    VII.2  Determination of the spectral type   
+    VII.3  Other stellar parameters   
+    VII.4  Accretion luminosity and mass accretion rate   
+  
+    VIII  Discussion  
+ 
+    VIII.1  Light curve analysis   
+    VIII.2  Accretion vs. Stellar parameters   
+  
+    IX  Summary and Conclusions   
+    A  Notes on the individual sources   
+    B  LBT photometry   
+    C  LBT spectra   
+    D  Line fluxes   
+   Acknowledgements   
+   References   
+  
+ 
+ 
+ 
+   
+    License: CC BY 4.0
+   
+   
+arXiv:2601.10404v1 [astro-ph.SR] 15 Jan 2026 
+  
+ 
+ Spectroscopic follow-up of Gaia alerted YSO variables: the LBT view 
+    Thanks:  Based on observations made with the  Large Binocular Telescope  operated by the  Fundación Galileo Galilei  (FGG) of the  Istituto Nazionale di Astrofisica  (INAF) at the  Observatorio del Roque de los Muchachos  (La Palma, Canary Islands, Spain), under programs A36TAC_22, XX, XX, XX (PI: S. Antoniucci).    
+ 
+  
+ Teresa Giannini
+ 
+               
+    
+  Affiliation:  INAF - Osservatorio Astronomico di Roma, Via di Frascati, 33, 00078, Monte Porzio Catone, Italy
+ 
+  Email:   teresa.giannini@inaf.it 
+    
+      
+ Manuele Gangi
+ 
+               
+    
+  Affiliation:  ASI, Italian Space Agency, Via del Politecnico snc, 00133, Rome, Italy
+    
+      
+ Fernando Cruz-Sáenz de Miera
+ 
+               
+    
+  Affiliation:  Institut de Recherche en Astrophysique et Planétologie, Université de Toulouse, UT3-PS, OMP, CNRS, 9 av. du Colonel Roche, 31028 Toulouse Cedex 4, France
+ 
+  Affiliation:  HUN-REN Research Centre for Astronomy and Earth Sciences, Konkoly Observatory,
+MTA Centre of Excellence, Konkoly Thege Miklós út 15-17., H-1121 Budapest, Hungary
+    
+      
+ Brunella Nisini
+ 
+               
+    
+  Affiliation:  INAF - Osservatorio Astronomico di Roma, Via di Frascati, 33, 00078, Monte Porzio Catone, Italy
+    
+     
+ Máté Szilágyi
+   
+  Affiliation:  HUN-REN Research Centre for Astronomy and Earth Sciences, Konkoly Observatory,
+MTA Centre of Excellence, Konkoly Thege Miklós út 15-17., H-1121 Budapest, Hungary
+    
+      
+ Katia Biazzo
+ 
+               
+    
+  Affiliation:  INAF - Osservatorio Astronomico di Roma, Via di Frascati, 33, 00078, Monte Porzio Catone, Italy
+    
+      
+ Ágnes Kóspál
+ 
+               
+    
+  Affiliation:  HUN-REN Research Centre for Astronomy and Earth Sciences, Konkoly Observatory,
+MTA Centre of Excellence, Konkoly Thege Miklós út 15-17., H-1121 Budapest, Hungary
+ 
+  Affiliation:  ELTE Eötvös Loránd University, Institute of Physics and Astronomy, Pázmány Péter sétány 1A, Budapest 1117, Hungary
+    
+     
+ Péter Ábrahám
+   
+  Affiliation:  HUN-REN Research Centre for Astronomy and Earth Sciences, Konkoly Observatory,
+MTA Centre of Excellence, Konkoly Thege Miklós út 15-17., H-1121 Budapest, Hungary
+ 
+  Affiliation:  ELTE Eötvös Loránd University, Institute of Physics and Astronomy, Pázmány Péter sétány 1A, Budapest 1117, Hungary
+    
+      
+ Simone Antoniucci
+ 
+               
+    
+  Affiliation:  INAF - Osservatorio Astronomico di Roma, Via di Frascati, 33, 00078, Monte Porzio Catone, Italy
+    
+      
+ Roberta Carini
+ 
+               
+    
+  Affiliation:  INAF - Osservatorio Astronomico di Roma, Via di Frascati, 33, 00078, Monte Porzio Catone, Italy
+    
+      
+ Eleonora Fiorellino
+ 
+               
+    
+  Affiliation:  Alma Mater Studiorum – Universitá di Bologna, Dipartimento di Fisica e Astronomia “Augusto Righi”, Via Gobetti 93/2, I-40129, Bologna, Italy
+ 
+  Affiliation:  INAF – Osservatorio Astronomico di Trieste, via Tiepolo 11, I-34143 Trieste
+    
+      
+ Adriana Gargiulo
+ 
+               
+    
+  Affiliation:  INAF – Istituto di Astrofisica Spaziale e Fisica Cosmica Milano, Via A. Corti 12, 20133 Milano, Italy
+    
+      
+ Ester Marini
+ 
+               
+    
+  Affiliation:  INAF - Osservatorio Astronomico di Roma, Via di Frascati, 33, 00078, Monte Porzio Catone, Italy
+    
+      
+ Zsófia Nagy
+ 
+               
+    
+  Affiliation:  HUN-REN Research Centre for Astronomy and Earth Sciences, Konkoly Observatory,
+MTA Centre of Excellence, Konkoly Thege Miklós út 15-17., H-1121 Budapest, Hungary
+    
+      
+ Maria Gabriela Navarro
+ 
+               
+    
+  Affiliation:  INAF - Osservatorio Astronomico di Roma, Via di Frascati, 33, 00078, Monte Porzio Catone, Italy
+    
+      
+ Fabrizio Vitali
+ 
+               
+    
+  Affiliation:  INAF - Osservatorio Astronomico di Roma, Via di Frascati, 33, 00078, Monte Porzio Catone, Italy
+     
+
+  Abstract 
+    
+ We analyzed optical/near-IR Large Binocular Telescope spectra of 16 sources alerted by Gaia between 2021 and 2024 due to significant photometric variability. Half of the spectra were taken during quiescence and the rest during a burst or at intermediate brightness.
+Our analysis of their ten-year light curves and photometric/spectroscopic features provide evidence that all 16 sources are accreting Young Stellar Objects (YSOs).
+One object, Gaia23bab, is a known EXor source. Other light curves either have peaks over a stable baseline, or significant variability throughout the entire observation period, suggesting multiple contributing processes.
+All spectra exhibit emission lines from accretion columns, and over half of them show atomic forbidden lines as signatures of outflowing gas. We determined stellar parameters, accretion luminosity (    L  acc   L_{\mathrm{acc}}    ) and mass accretion rate (     M  ˙   acc   \dot{M}_{\mathrm{acc}}    ) at different brightness phases. Only two sources showed variability primarily due to extinction.
+During quiescence, our sources exhibit     L  acc   L_{\mathrm{acc}}     and      M  ˙   acc   \dot{M}_{\mathrm{acc}}     values typical of T Tauri and Herbig Ae/Be (HAeBe) sources, supporting the hypothesis that any YSO may undergo episodic accretion. In bursts, the     L  acc   L_{\mathrm{acc}}     and      M  ˙   acc   \dot{M}_{\mathrm{acc}}     of sources with photometric variations exceeding 2 mag follow a shallower relation with stellar luminosity and mass, typical of known EXor sources.
+This group includes one Class I, one flat-spectrum, and two Class II sources. Notably, the other Class I source, Gaia24beh, shows an     L  acc   L_{\mathrm{acc}}     value about ten times higher than typical EXor bursts of the same mass. In the other cases,     L  acc   L_{\mathrm{acc}}     and      M  ˙   acc   \dot{M}_{\mathrm{acc}}     align with variability seen in T Tauri and HAeBe sources. 
+  
+ 
+ 
+ Keywords:  Eruptive variable stars(476) — Stellar accretion(1578) — Pre-main sequence stars(1290) — Star formation(1569)
+ 
+ 
+  I  Introduction 
+
+ 
+ Variability is a defining feature of accreting Young Stellar Objects (YSOs). Around 50% of YSOs are subject to short-term events, occurring on minute-to-day timescales with photometric oscillations of a few tenths of a magnitude (e.g. Megeath et al. 2012). This type of variability is typically associated with stellar activity such as surface spots, stellar flares, and coronal mass ejections. 
+ 
+ 
+ Superimposed on this, longer-term variability, ranging from months to years and even centuries, is sometimes observed (Fischer et al. 2023). This long-term variability is typically induced by changes in extinction caused by inner-disk warps and clumps (e.g. Kennedy et al. 2017), or by abrupt variations in the mass accretion rate (     M  ˙   acc   \dot{M}_{\mathrm{acc}}   ) from typical values of 10  -10  -10  -8   M  ⊙   yr  -1    to 10  -6  -10  -4   M  ⊙   yr  -1    (Hartmann &amp; Kenyon, 1996; Audard et al. 2014). Sources exhibiting this latter class of variability are known as Eruptive Young Stars (EYs). 
+ 
+ 
+ EYs encompass sources with diverse photometric and spectroscopic features. The original classification (Herbig 1977, 1989) was based on optical observations and identified two classes: FU Ori-type objects (FUors), which brighten by 4   −  -   5 magnitudes for decades or longer and exhibit spectra with absorption lines, and EX Lupi-type objects (EXors), which show repetitive bursts of 1   −  -   3 magnitudes lasting from months to one year, with spectra displaying emission lines.
+Until about twenty years ago, only a few dozen eruptive variables were known.
+In the last decade, photometric monitoring from surveys like
+Gaia  1    1 
+             1 
+            
+            
+            
+          https://www.esa.int/Science_Exploration/Space_Science/Gaia    (Gaia Collaboration et al. 2016),
+ZTF  2    2 
+             2 
+            
+            
+            
+          https://www.ztf.caltech.edu/    (Bellm et al.
+2019), Pan-STARSS  3    3 
+             3 
+            
+            
+            
+          https://outerspace.stsci.edu/display/PANSTARRS/    (Chambers et al. 2016), ASAS-SN  4    4 
+             4 
+            
+            
+            
+          https:www.astronomy.ohio-state.edu/asassn/    (Jayasinghe et al. 2018), VVV/VVVX  5    5 
+             5 
+            
+            
+            
+          https://vvvsurvey.org/    (Minniti et al. 2010), and
+AllWISE/NEOWISE  6    6 
+             6 
+            
+            
+            
+          https://www.nasa.gov/mission_pages/WISE/main/index.html    (Wright et al. 2010, Mainzer et al. 2011) has significantly increased both the
+observational cadence and the covered wavelength range.
+This has led to a more than threefold increase in the number of EYs, with hundreds of new candidates. This progress has facilitated the discovery of EYs at early evolutionary stages (e.g. Safron et al. 2015; Lee et al. 2021; Zakri et al. 2022) and across a wide mass range extending to high-mass protostars (e.g. Caratti o Garatti et al. 2017; Hunter et al. 2017). Aspin &amp; Reipurth (2003), and, more recently, Connelley &amp; Reipurth (2018) and Contreras-Peña et al. (2025) have defined, together with FUors and EXors, three more EYs sub-classes: FUor-like, namely objects that share with FUors the same absoprtion features but where no outburst has been observed, PVM (Peculiar/V1647Ori-like/MNors) sources, which appear intermediate between FUors and EXors, and Periodic objects, showing a quasi-periodic variability. 
+ 
+ 
+ The rising number of the discovered EYs has increased the interest of the community in the role that outbursts may have on the formation and evolution of the stellar-disk system. Outbursts, for instance, can modify the chemistry of disks and envelopes and influence the planet formation process. The elevated temperatures they induce in the disk can temporarily shift at larger disk radii the location of various ice snowlines (Hubbard 2017). Additionally, outbursts are believed to contribute over 20% of a star’s total mass (Fischer et al. 2019, Cruz-Sáenz de Miera et al. 2023, Giannini et al. 2024), and significantly impact the stellar luminosity. They also, at least partially, account for the wide spread observed in the relation between accretion and stellar luminosity (Fischer et al. 2023). 
+ 
+ 
+ The wide variety of photometric variability described above makes unlikely that a single cause can be responsible for the observed outbursts. Indeed, from the theoretical point of view, a large number of mechanisms have been proposed as the basis for outburst triggering, essentially falling into two main schools of thought: ’internal’ and ’external’ triggering. Internal triggering mechanisms involve processes within the star-disk system, such as: thermal viscous instability (Bell &amp; Lin 1994; Nayakshin et al. 2024), gravitational and magnetorotational instabilities (Zhu et al. 2009; Bae et al. 2014; Kadam et al.
+2020), disk fragmentation (Vorobyov &amp; Basu 2015), planet-disk interaction (Lodato &amp; Clarke 2004), and extreme evaporation of planets in hot thermally unstable protoplanetary disks (Nayakshin et al. 2023). External triggering mechanisms include: binary interactions (Bonnell &amp; Bastien 1992), capture of fragments of the native molecular cloud
+(Dullemond et al. 2019), and collisions of discs in stellar flybys (Borchert et al. 2022; Dong et al. 2022). 
+ 
+ 
+ While significant progress has been made in photometric observations and modeling, spectroscopic monitoring has not developed at a similar level (e.g. Contreras Peña et al. 2025; Giannini et al. 2022; Connelley &amp; Reipurth 2018), despite crucial for distinguishing between various types of variability and, consequently, for discovering genuine young eruptive variables.
+In the last decade, the Gaia Photometric Science Alert system  7    7 
+             7 
+            
+            
+            
+          https://gsaweb.ast.cam.ac.uk/alerts/alertsindex    (Hodgkin et al. 2021) has provided alerts of significant photometric variability for about 850 YSOs or candidates.
+In depth studies of the photometric and spectroscopic characteritics of Gaia-alerted sources have led to the identification of a number of new FUors (Gaia17bpi, Hillenbrand et al. 2018; Gaia18dvy, Szegedi-Elek et al. 2020; and Gaia21elv, Nagy et al. 2023) and EXors (Gaia18dvz, Hodapp et al. 2019; Gaia20eae, Cruz-Sáenz de Miera et al. 2022, Ghosh et al. 2022; Gaia19fct, Park et al. 2022; Gaia23bab, Giannini et al. 2024, Nagy et al. 2025) as well as sources belonging to new subclasses (Gaia19ajj, Hillenbrand et al. 2019; Gaia19bey, Hodapp et al. 2020; Gaia21bty, Siwak et al. 2023; Gaia18cjb, Fiorellino et al. 2024). 
+ 
+ 
+ This paper is aimed at examining the eruptive accretion phenomenon from a more statistical perspective, being based on Large Binocular Telescope (LBT) spectroscopic observations of a sample of 16 Gaia-alerted sources. Rather than focusing on an in-depth analysis of individual sources, our goal is to define the key photometric and spectroscopic characteristics that identify eruptive variables, specifically their light curve features and their accretion luminosity and mass accretion rate.
+Our paper is organized as follows: Section   II   presents our sample of Gaia-alerted sources and the all-sky surveys used for the photometric analysis; Section   III   describes the observations and data reduction procedures; Section   IV   presents the multi-wavelength light curves; Section   V  
+illustrates the methods adopted to compute the extinction in each source; Section   VI   describes the Spectral Energy Distribution of our sources, along with an analysis of the optical and infrared colors; Section   VII   presents the spectra and the determination of the stellar and accretion parameters; Section   VIII   discusses our results, and Section   IX   presents the conclusions. Additionally, in Appendix   A   we give notes on the individual sources and in Appendix   B   we present the photometric data. Finally, in Appendix   C   and   D  , the observed spectra and the tables of the line fluxes are shown. 
+ 
+ 
+ 
+  II  The sample 
+
+ 
+
+  Table 1:   The sample.  
+ 
+ 
+ 
+ 
+  ID  
+  Source  
+  R.A.(J2000.0)  
+  Decl.(J2000.0)  
+  Region  
+  Distance  
+  RUWE  
+  Gaia  
+  Simbad   
+ 
+ 
+ 
+  
+  
+  (h:m:s)  
+  (  ∘  : ′ :  ′′  )  
+  
+  (pc)  
+  
+  classification 1   
+  name   
+ 
+  1  
+  Gaia21bkw  
+  03:28:56.97  
+  +31:16:22.12  
+  NGC 1333  
+  265  a    
+  1.04  
+  YSO  
+  2MASS J03285694+3116222   
+ 
+  2  
+  Gaia22efa  
+  04:30:37.49  
+  +35:50:31.56  
+  Auriga-California  
+  532  
+  2.29  
+  YSO-c  
+  AKARI-IRC-V1 J0430375+355031   
+ 
+  3  
+  Gaia22bvi  
+  04:56:57.02  
+  +51:30:50.40  
+  L1438  
+  209  b    
+  2.16  
+  YSO  
+  V347 Aur   
+ 
+  4  
+  Gaia22ehn  
+  04:33:19.09  
+  +22:46:33.71  
+  LDN1536  
+  152  c    
+  4.82  
+  YSO-c  
+  IRAS 04303+2240   
+ 
+  5  
+  Gaia22dbd  
+  05:31:55.50  
+    −  -    02:52:19.27  
+  Orion  
+  345  
+  1.17  
+  YSO  
+  UCAC4 436-010349   
+ 
+  6  
+  Gaia21arv  
+  05:35:05.62  
+    −  -    05:29:22.38  
+  Orion  
+  390  
+  1.09  
+  YSO  
+  V407 Ori   
+ 
+  7  
+  Gaia23bri  
+  05:41:13.79  
+  +27:39:38.45  
+  -  
+  1586  
+  1.04  
+  YSO-c  
+  2MASS J05411378+2739385   
+ 
+  8  
+  Gaia21ebu  
+  06:31:36.86  
+  +04:51:04.32  
+  Rosette nebula  
+  1383  
+  1.62  
+  YSO  
+  V546 Mon   
+ 
+  9  
+  Gaia21aul  
+  18:30:06.18  
+  +00:42:33.30  
+  Serpens  
+  379  
+  2.74  
+  YSO  
+  IRAS 18275+0040   
+ 
+  10  
+  Gaia23bab  
+  19:04:26.68  
+  +04:23:57.37  
+  G38.3-0.9  
+  900  d    
+  1.00  
+  YSO-c  
+  2MASS J19042667+0423575   
+ 
+  11  
+  Gaia23dhi  
+  19:35:56.88  
+  +16:28:23.38  
+  -  
+  2735  
+  1.02  
+  YSO-c  
+  ZTF J193556.88+162823.4   
+ 
+  12  
+  Gaia24afw  
+  19:43:44.62  
+  +23:14:44.66  
+  -  
+  2150  
+  2.51  
+  YSO-c  
+  2MASS J19434462+2314447   
+ 
+  13  
+  Gaia21faq  
+  20:41:20.62  
+  +39:29:32.06  
+  Cygnus X  
+  1190  
+  6.42  
+  YSO-c  
+  [KMH2014] J204120.63+392931.95   
+ 
+  14  
+  Gaia24beh  
+  20:50:50.39  
+  +44:50:11.44  
+  Cygnus  
+  741  
+  1.07  
+  YSO  
+  [KW97] 50-20   
+ 
+  15  
+  Gaia21fji  
+  21:03:58.14  
+  +50:14:40.20  
+  L998  
+  225/626  c    
+  9.04  
+  YSO-c  
+  HBC727   
+ 
+  16  
+  Gaia21csu  
+  23:02:44.39  
+  +61:39:31.86  
+  LDN1218  
+  834  
+  1.45  
+  YSO  
+  ZTF J230247.47+613919.1   
+ 
+     
+  References.    a  Fiorellino et al. 2021;   b  Dahm &amp; Hillenbrand 2020;   c  Nagy et al., in preparation;   d  Giannini et al. 2024.
+  Note.   1 YSO-c stands for ’YSO candidate’. 
+      
+ 
+ 
+
+  Table 2:   Stellar parameters retrieved from the literature.  
+ 
+ 
+ 
+ 
+  Source  
+  Class  
+  A  V    
+  SpT  
+     T  eff   T_{\mathrm{eff}}    
+     L  ∗   L_{\mathrm{*}}    
+     L  acc   L_{\mathrm{acc}}    
+     M  ∗   M_{\mathrm{*}}    
+      M  ˙   acc   \dot{M}_{\mathrm{acc}}    
+  Ref.   
+ 
+ 
+ 
+  
+  
+  (mag)  
+  
+  (K)  
+  (L  ⊙  )  
+  (L  ⊙  )  
+  (M  ⊙  )  
+  (M  ⊙   yr  -1  )  
+   
+ 
+  Gaia21bkw  
+  II  
+  9.8  
+  M4  
+  3190  
+  0.45  
+    &lt;  &lt;     5 10  -3     q    
+  0.25  
+    &lt;  &lt;     1.5 10  -10     q    
+  1   
+ 
+  Gaia22bvi  
+  flat  
+  2-5  
+  M4  
+  3200  
+  -  
+  -  
+  0.35  
+  -  
+  2   
+ 
+  Gaia21arv  
+  flat  
+  -  
+  K3  
+  4180  
+  -  
+  -  
+  -  
+  -  
+  3,4   
+ 
+  Gaia23bab  
+  II  
+  5.5  b  -3.2  q    
+  M1  
+  3630  
+  0.72  
+  3.7  b    
+  0.4  
+  2 10  -7    b    
+  5,6   
+ 
+     
+ 
+  References.   1 - Fiorellino et al. 2021; 2 - Dahm &amp; Hillenbrand 2020; 3 - Kounkel et al. 2019; 4 - Großschedl et al. 2019; 5 - Giannini et al. 2024; 6 - Nagy et al. 2025. 
+  Note.      q   Value measured in quiescence;    b   Value measured in burst.  
+   
+ 
+ 
+ Our initial sample was derived from the publicly available Gaia alerts catalog, specifically selecting sources classified  8    8 
+             8 
+            
+            
+            
+          We considered both the Gaia ’class’ and ’comment’ columns in the Gaia Alert Index.    as ’YSO’ or ’YSO candidate’ (Hodgkin et al. 2021). While this selection increases the probability of focusing on genuine YSOs, it is important to note that a substantial number of potentially outbursting YSOs were likely excluded, as approximately 75% of Gaia alerts currently lack a definitive classification.
+From the initial set of about 850 objects, we further selected sources that showed a significant brightening (   ∼  \sim    1   −  -   2 mag) in the    G  G   -band during the period between 2021 and 2024. To ensure they are readily observable with the LBT, we further required them to be visible from the Northern hemisphere and have an average    G  G    magnitude    ≲  \lesssim    17.5. Approximately 60 objects met these criteria. Here we present a study of a subsample comprising 16 of these objects. Future observations are planned to extend the sample and will be presented in forthcoming papers.
+  
+ 
+ 
+ In Table   1   we present our sample. Along with the coordinates, location, and distance (Section   II.2  ), we include the Gaia RUWE  9    9 
+             9 
+            
+            
+            
+          The Gaia RUWE (re-normalised unit weight error) parameter is a powerful indicator of multiplicity. Typically, it approximates unity for well-behaved individual sources.    parameter, the classification (YSO or YSO candidate) obtained from the Gaia Alert Index, and the name provided in the Simbad  10    10 
+             10 
+            
+            
+            
+          https://simbad.cds.unistra.fr/simbad/sim-fid    database. Out of the 8 YSO candidates, 3 objects, namely Gaia22ehn, Gaia23bri, and Gaia21faq, are present in the catalogue of Marton et al. (2019), which indicates for them a probability of being a YSO of 80%, 96%, and 86%, respectively. 
+ Two of the investigated sources, Gaia22bvi and Gaia23bab, have been previously classified as eruptive variables. Gaia22bvi (i.e. V347 Aur), is an isolated pre-main sequence star exhibiting periodic brightness variations on timescales of    ∼  \sim    150 days likely related to accretion instabilities (Dahm &amp; Hillenbrand 2020). Gaia23bab is a new EXor that has experienced three outbursts of    ∼  \sim    2 mag in roughly 10 years (2013, 2017, and 2023, Giannini et al. 2024, Nagy et al. 2025). The spectrum discussed here was acquired after the most recent outburst in 2023, when the source had returned to a quiescent state.
+The remaining 14 objects are presented here for the first time. Only two of these objects, Gaia21bkw and Gaia21arv, have been mentioned in two articles not focused on variability studies. Specifically, Gaia21bkw is a low-mass source in Perseus and is part of a binary system with a separation    ∼  \sim    2″  (Fiorellino et al. 2021, source #174), while Gaia21arv is included in the APOGEE-2 survey, which examined close companions of YSOs in Orion (Kounkel et al. 2019). 
+ 
+ 
+ Table   2   summarizes the stellar and accretion parameters we compiled from the literature for these four sources (including their evolutionary class, visual extinction, spectral type, effective temperature, stellar and accretion luminosity, stellar mass and mass accretion rate). For the subsequent analysis, we will adopt the literature stellar parameters (    T  eff   T_{\mathrm{eff}}   ,     L  ∗   L_{\mathrm{*}}   ,     M  ∗   M_{\mathrm{*}}   ) of these sources . The extinction and accretion parameters, which are potentially variable, will be newly estimated using the LBT spectra. 
+ 
+ 
+ Assuming all our sources are YSOs, we have determined their evolutionary stage using near- and mid-infrared photometry from publicly available surveys (Section   II.1  ) obtained during their quiescent phases.
+We calculated the spectral index     α  =    d  ​   log  ⁡   (   λ  ​   F  λ    )      d  ​   log  ⁡   (  λ  )       \alpha=\frac{d\log(\lambda F_{\lambda})}{d\log(\lambda)}    using photometry at 2.16    μ  \mu   m from 2MASS  11    11 
+             11 
+            
+            
+            
+          https://irsa.ipac.caltech.edu/Missions/2mass.html    (Skrutskie et al. 2006) or LBT-LUCI  12    12 
+             12 
+            
+            
+            
+          https://scienceops.lbto.org/luci/    (Seifert et al. 2003) and either
+22    μ  \mu   m (AllWISE) or 24    μ  \mu   m (Spitzer-MIPS  13    13 
+             13 
+            
+            
+            
+          https://www.spitzer.caltech.edu/   , Rieke et al. 2004)). Based on the classification scheme by Greene &amp; Lada (1996), our sample includes 3 Class I sources (    α  &gt;  0.3   \alpha&gt;0.3   ), 2 flat spectrum sources (     −  0.3   ≤  α  ≤  0.3   -0.3\leq\alpha\leq 0.3   ), and 9 Class II sources (    α  ≤   −  0.3    \alpha\leq-0.3   ). For two sources, Gaia21arv and Gaia21csu, we could not compute    α  \alpha   . This was due to the absence of 22/24    μ  \mu   m photometry for Gaia21arv, and because quiescent near-infrared photometry is not available for Gaia21csu. The derived values of    α  \alpha    for the analyzed sources and the correspondent Class are presented in Table   5  . 
+ 
+ 
+  II.1  Public surveys photometry 
+
+ 
+ To better understand the historical variability of our targets, we have gathered data from several public photometric surveys, including optical data from Gaia, Pan-STARRS and ZTF and infrared data from NEOWISE. 
+ 
+ 
+ Pan-STARRS generally offers light curves in the     g  ​  r  ​  i  ​  z  ​  y   grizy    filters from 2009 to 2014, with measurements roughly every one to two years. Since 2015, optical light curves have been more frequently sampled in the Gaia    G  G    filter (    λ   e  ​  f  ​  f    \lambda_{eff}    = 6251.50 Å), typically with four to ten observations per year. The     g  ​  r  ​  i   gri    filters of ZTF have provided better sampling since 2018, with data points ranging from daily to monthly intervals. The NEOWISE survey provides the 3.4    μ  \mu   m and 4.6    μ  \mu   m magnitudes since mid-2014 until 2024, typically twice per year.
+Additional photometry is provided by 2MASS in the     J  ​  H  ​   K  s    JHK_{s}    bands, and, for some of our sources, by
+Akari  14    14 
+               14 
+              
+              
+              
+            https://www.ir.isas.jaxa.jp/AKARI/Archive/    (Murakami et al. 2007) at 9, 18, 65, 90, 140, and 160    μ  \mu   m, by AllWISE at 3.4, 4.6, 12, and 22    μ  \mu   m, and by Spitzer at 3.6, 4.5, 5.8, 8.0, and 24    μ  \mu   m. 
+ 
+ 
+ 
+  II.2  Distances 
+
+ 
+ As shown in Table   1  , distance estimates are available in the literature for Gaia21bkw, Gaia22bvi, Gaia22ehn, Gaia23bab, and Gaia21fji. For the other sources, we determined the distance using the following method. The distance of each source was estimated by considering the distance of the nearby clusters taken from Hunt &amp; Reffert (2024). In columns 1 to 3 of Figures   1   and   2   we show : 1) the spatial distribution of the cluster members and targets, including proper motions represented as arrows; 2) the distance distributions alongside the photogeometric distances of the targets, with their uncertainties, and, 3) the proper motion distributions.
+To further validate distances and potential cluster membership, we additionally examined the extinction distribution toward the targets (Figures   1   and   2  , column 4), using 3D dust maps from the Python package  dustmaps  (Green 2018). For YSOs with distances less than 1.2 kpc, we used the dust map of Edenhofer et al. (2024), for more distant YSOs, we used the dust map  Bayestar19  of Green et al. (2019). We also estimated and validated the distance by identifying the location where the derivative of the extinction vs. distance relation is largest. If multiple extinction rises are visible, we adopted the value closest to the cluster distance. In Appendix   A   we provide a detailed discussion of the distance determination for each source. 
+ 
+ 
+ 
+                             
+  Figure 1:    Columns 1-3 : Clusters from Hunt &amp; Reffert (2024) close to the target YSOs. Different clusters are depicted with different colors and symbols, as indicated on top. Col. 1: Spatial distribution of cluster members. The target YSO is shown as a blue circle. Arrows indicate proper motions. Col. 2: Histogram of the distance distribution. The solid and dashed vertical line represents the distance and its uncertainties of the target YSO from Bailer-Jones et al. (2021). Col. 3: Proper motion distribution with uncertainties. The target YSO is shown as a blue circle.  Column 4  : Extinction distribution along the line of sight toward the target. The solid vertical line shows the photogeometric distance from Bailer-Jones et al. (2021). Dashed vertical lines mark the distance of the largest extinction increase. See Section   II.2  . for details. 
+ 
+ 
+ 
+                                   
+  Figure 2:  Continuation of Figure   1  . 
+ 
+ 
+ 
+ 
+  III  Observations and data reduction 
+
+ 
+
+  Table 3:   Journal of observations.  
+ 
+ 
+ 
+ 
+  ID  
+  Source  
+  MODS  
+  LUCI   
+ 
+  
+  
+  Date  
+  MJD  
+  T  int   (B/R)  
+  Date  
+  MJD  
+  T  int   (zJ/HK)   
+ 
+  
+  
+  
+  
+  (s)  
+  
+  
+  (s)   
+ 
+ 
+ 
+  1  
+  Gaia21bkw  
+  2023 Mar 05  
+  60008  
+  -/1800  
+  2021 Oct 15  
+  59502.3  
+  3600/2700   
+ 
+  
+  
+  -  
+  -  
+  -  
+  2023 Feb 28  
+  60003.1  
+  600/600   
+ 
+  2  
+  Gaia22efa  
+  2023 Oct 17  
+  60234.4  
+  1800/1800  
+  2023 Nov 23  
+  60271.4  
+  450/375   
+ 
+  3  
+  Gaia22bvi  
+  2023 Oct 19  
+  60236.3  
+  1800/1800  
+  2023 Nov 22  
+  60270.5  
+  750/1200   
+ 
+  4  
+  Gaia22ehn  
+  2023 Oct 21  
+  60238.3  
+  1800/4500  
+  -  
+  -  
+  -   
+ 
+  5  
+  Gaia22dbd  
+  2024 Jan 10  
+  60319.3  
+  1800/1800  
+  2024 Jan 09  
+  60318.2  
+  1800/1800   
+ 
+  6  
+  Gaia21arv  
+  -  
+  -  
+  -  
+  2021 Oct 15  
+  59502.4  
+  1800/1800   
+ 
+  7  
+  Gaia23bri  
+  2023 Oct 19  
+  60236.4  
+  900/1800  
+  2023 Nov 23  
+  60271.4  
+  2925/-   
+ 
+  
+  
+  -  
+  -  
+  -  
+  2024 Jan 09  
+  60318.4  
+  4050/3600   
+ 
+  8  
+  Gaia21ebu  
+  2024 Jan 10  
+  60319.4  
+  1800/1800  
+  2024 Jan 09  
+  60318.3  
+  1800/1800   
+ 
+  9  
+  Gaia21aul  
+  2023 Jun 04  
+  60099.3  
+  600/600  
+  2023 Jun 04  
+  60099.2  
+  1780/160   
+ 
+  10  
+  Gaia23bab  
+  2024 Apr 11  
+  60411.5  
+  1800/4050  
+  2024 Apr 14  
+  60414.4  
+  1800/1800   
+ 
+  11  
+  Gaia23dhi  
+  2024 Jun 07  
+  60468.4  
+  1800/900  
+  2024 Jun 10  
+  60471.4  
+  900/900   
+ 
+  12  
+  Gaia24afw  
+  2024 Jun 07  
+  60468.5  
+  900/1800  
+  -  
+  -  
+  -   
+ 
+  13  
+  Gaia21faq  
+  2023 Jun 04  
+  60099.4  
+  1350/-  
+  2023 Jun 04  
+  60099.3  
+  550/1800   
+ 
+  14  
+  Gaia24beh  
+  2024 Jun 08  
+  60469.4  
+  1800/1800  
+  -  
+  -  
+  -   
+ 
+  15  
+  Gaia21fji  
+  2023 Oct 19  
+  60236.2  
+  1800/1800  
+  -  
+  -  
+  -   
+ 
+  16  
+  Gaia21csu  a    
+  2023 Oct 19  
+  60236.3  
+  1350/1800  
+  2024 Jan 09  
+  60318.1  
+  3600/3600   
+ 
+     
+ 
+  Notes.      a   For this source we obtained additional photometry on 2022 Dec 17 (MJD=59930).  
+   
+ 
+ 
+ Our observations were conducted between October 2021 and June 2024 as part of a filler program at the 8.4m Large Binocular Telescope, located at Mount Graham, Arizona, USA. We acquired optical and near-IR spectra of our targets using the Multi-Object Double Spectrograph (MODS  15    15 
+             15 
+            
+            
+            
+          https://scienceops.lbto.org/mods/   , Pogge et al. 2010) and the LBT Utility Camera in the Infrared (LUCI, Seifert et al. 2003), respectively. 
+ 
+ 
+ The journal of observations is given in Table   3  .
+We successfully obtained simultaneous optical and near-infrared spectra for Gaia21aul and Gaia21faq. Unfortunately, simultaneous observations for the other targets were not possible due to technical issues or unfavorable weather conditions. Spectra for Gaia22dbd, Gaia21ebu, Gaia23bab, and Gaia23dhi were obtained on subsequent or close nights.
+For Gaia21bkw, Gaia22efa, Gaia22bvi, Gaia23bri, and Gaia21csu, there is a separation of one to some months between the optical and near-infrared spectra. For the remaining targets (Gaia22ehn, Gaia21arv, Gaia24afw, Gaia24beh, and Gaia21fji) we have only obtained either the optical or the near-infrared spectrum. Additionally, we acquired an extra near-infrared spectrum for both Gaia21bkw and Gaia23bri. 
+ 
+ 
+ The MODS observations were conducted using the dual grating mode, which covers
+a spectral range of 350 to 950 nm across the Blue and Red channels. We used a
+0    .  ′′   \farcs   80 slit, resulting in a spectral resolution of     ℜ  ∼     \Re\,\sim    1500 in the Blue channel and     ℜ  ∼     \Re\,\sim    1800 in the Red channel. To minimize any wavelength-dependent effects on the slit transmission, the slit angle was aligned with the parallactic angle. The specific observation dates and the corresponding integration times can be found in Table   3  . 
+ 
+ 
+ LUCI observations were carried out with the G200 low-resolution grating coupled with the 0    .  ′′   \farcs   75 slit. Two datasets were acquired with the standard ABB’A’ nodding technique using the     z  ​  J   zJ    and     H  ​  K   HK    grisms. This resulted in a final spectrum spanning the 1.0   −  -   2.4    μ  \mu   m wavelength range, with a spectral resolution of     ℜ  ∼     \Re\,\sim    1500. The integration time for each
+individual source can be found in Table   3  . 
+ 
+ 
+ The data reduction process was carried out using the Spectroscopic Interactive Pipeline and
+Graphical Interface (SIPGI, Gargiulo et al. 2022), which is specifically developed for reducing long-slit MODS and LUCI spectra. 
+ 
+ 
+ For each MODS spectral image, the data reduction involved several steps: dark and bias correction, bad-pixel mapping, flat-fielding, and the extraction of the one-dimensional spectrum by integrating along the stellar trace in the spatial direction. Wavelength calibration was achieved using arc lamp spectra. 
+ 
+ 
+ To ensure accurate alignment between the Blue and Red spectral segments, we verified the inter-calibration by superimposing the spectral range of 5300 to 5900 Å  which is common to both channels. Our analysis indicated that the Blue and Red spectra were optimally aligned in all cases, without requiring any further corrections. 
+ 
+ 
+ The raw LUCI spectral images were cleaned for bad pixels, flat-fielded, sky-subtracted, and corrected for optical distortions
+in both the spatial and spectral directions. Telluric absorption features were subsequently removed using the normalized spectrum of a telluric standard star, from which its hydrogen recombination lines were also removed.
+Finally, wavelength calibration was performed using arc lamp spectra. 
+ 
+ 
+ Flux losses within the slits were accounted for by utilizing photometry from acquisition images in the     g  ​  r  ​  z  ​  i   grzi    and     J  ​  H  ​   K  s    JHK_{s}    bands, each obtained from the combination of 5 dithered frames.
+The photometric points of the target were obtained by using as references all the visible stars in the 6       ′   ×  6     ′    {}^{\prime}\times 6^{\prime}    (4       ′   ×  4     ′    {}^{\prime}\times 4^{\prime}   ) MODS (LUCI) field. For these reference stars, we accessed publicly available optical/near-IR photometry from either the Pan-STARRS catalog, or the 2MASS catalog. The resulting magnitudes are given in Appendix   B  . 
+ 
+ 
+ Given that the optical and near-infrared spectra for most sources were obtained several months apart, we chose not to re-align the MODS and LUCI spectra. This decision was made because a variability of a few tenths of magnitude could have occurred between the two observation dates. For the two sources with nearly simultaneous MODS and LUCI observations, the alignment between the optical and near-infrared spectra was within a few percent and no additional adjustments were necessary. 
+ 
+ 
+ 
+  IV  Description of the light curves 
+
+  
+  Figure 3:   Light curves of Gaia21bkw, Gaia22efa, Gaia22bvi, and Gaia22ehn. Symbols and colors identify data points from different surveys as reported in the legend.
+Black ticks indicate the date of January 1st of the year displayed on top. Vertical dashed lines mark the dates of the LBT observations (blue: MODS, red: LUCI, black: MODS/LUCI spectra taken in close dates). The green dot-dashed line marks the date of the Gaia alert. The red ticks on top indicate the dates of optical bursts (see also Table   7  ). 
+ 
+  
+  Figure 4:   Light curves of Gaia22dbd, Gaia21arv, Gaia23bri, and Gaia21ebu. Symbols and colors are the same as in Figure   3  . 
+ 
+  
+  Figure 5:   Light curves of Gaia21aul, Gaia23bab, Gaia23dhi, and Gaia24afw. Symbols and colors are the same as in Figure   3  . 
+ 
+  
+  Figure 6:   Light curves of Gaia21faq, Gaia24beh, Gaia21fji, and Gaia21csu. Symbols and colors are the same as in Figure   3  .  
+ 
+ 
+ The assembled light curves for the targets are presented in Figures   3     −  -     6  . These figures include photometric data gathered from public surveys (as detailed in Section   II.1  ) along with the LBT photometry provided in Appendix   B  . The NEOWISE light curves show a photometric point every six months, obtained by averaging the single-epoch photometry taken in each season. The single epoch data points have been checked for saturation and, in needed, corrected following the saturation corrections of Cutri et al. (2015). The AllWISE photometric data obtained in 2010 at 3.4    μ  \mu   m and 4.6    μ  \mu   m have also been shown for completeness. In the forthcoming Section   VIII.1   we will discuss these light curves from a general point of view, while here we present the light curves of the individual sources. 
+ 
+ 
+ 
+  •  
+ 
+  Gaia21bkw  was alerted by Gaia on March 19, 2021, due to a rapid brightening of 1 mag in the    G  G   -band. It’s worth noting that a prior burst event occurred in February 2020 but no alert was issued at that time.
+Following this initial alert, the source exhibited three additional burst episodes in January 2022, August 2022, and March 2023.
+The most recent event was the most significant, reaching a peak magnitude of 2.2 above the quiescent level of    ∼  \sim    19 mag in the    G  G   -band.
+All observed outbursts have had durations ranging from about six months to a year and have also been observed by NEOWISE, with amplitudes similar to those in the optical. The first LUCI spectrum was taken during a period of quiescence, while subsequent MODS/LUCI spectra were obtained during a rising phase of the last outburst, although not at its peak. 
+  
+  •  
+ 
+  Gaia22efa . The Gaia alert was issued on August 6, 2022, following a brightening event of approximately one magnitude. After this episode the source returned to a quiescent state before beginning to increase in brightness again in 2024. This new rise, which started after the conclusion of the Gaia mission, has been observed by ZTF in the    g  g    and    r  r    bands. Our observations cover the initial part of this renewed brightening phase. 
+  
+  •  
+ 
+  Gaia22bvi . The Gaia alert was released on April 22, 2022. However, the source had exhibited earlier brightness variations of smaller amplitudes, which were also detected by NEOWISE and ZTF. This latter, in particular, recorded two additional bursts in 2018 that were not sampled by Gaia. Our observations were conducted while the source was in a quiescent state. 
+  
+  •  
+ 
+  Gaia22ehn . This source displays significant variability, with peak-to-peak amplitudes reaching up to 4 magnitudes in the    G  G    band and 2 magnitudes in the NEOWISE bands. The alert was issued on October 10, 2022, but our observations, conducted approximately a year later, did not capture this peak as the source had returned to a quiescent state by then. Two further outbursts have occurred: the first in early 2015 at the beginning of the Gaia mission and a second in early 2018 particularly bright in the NEOWISE bands. 
+  
+  •  
+ 
+  Gaia22dbd . The source exhibited a significant brightening event in 2016 that lasted for about a year, which was not alerted by Gaia. After a period of roughly one year of reduced activity, the brightness steadily rose again, peaking in 2023, when the alert was issued. Our observations cover the initial part of a declining phase in January 2024. 
+  
+  •  
+ 
+  Gaia21arv . Gaia alerted this source on February 9, 2021. Two other peaks were observed in April 2016 and August 2023. The NEOWISE light curve shows a magnitude modulation of several tenths of magnitude in both the 3.4 and 4.6    μ  \mu   m filters, which is also noticeable in the Gaia and ZTF light curves. It appears to consist of a longer timescale variability component, with an amplitude of approximately 2 magnitudes and a duration of about 3 years, upon which a faster variability with a period of roughly 200 days and an amplitude of about 1 magnitude is superimposed. Our observations have been obtained during the fading phase after the 2021 burst. 
+  
+  •  
+ 
+  Gaia23bri . The alert was issued on April 27, 2023, but similar brightening events occurred between 2016 and 2019. The light curve shows stochastic variations, which are also visible in the NEOWISE light curve, though with a lower amplitude. We observed Gaia23bri with MODS around its last peak brightness and continued to monitor its decline over the following months using LUCI. 
+  
+  •  
+ 
+  Gaia21ebu . The Gaia light curve indicates an initial peak around April 2016, though the monitoring around this event was somewhat limited. Subsequently, in late 2018, the brightness began a gradual increase of approximately 1.7 magnitudes over three years. This rise culminated in a plateau phase, which triggered the alert. This plateau lasted for about two years, from 2021 to 2023, until the end of the Gaia monitoring. Subsequently, ZTF observed a sharp decline in brightness. Our LBT spectra were obtained at the onset of this new declining phase. Interestingly, the NEOWISE light curve exhibits a different behavior compared to the optical variations. Instead, it shows gradual fluctuations with an amplitude of about 2 magnitudes on timescales of roughly 1000 days, contrasting with the observed optical changes. 
+  
+  •  
+ 
+  Gaia21aul . This source presents lower amplitude variability. Noticeably,    g  g    and    r  r    band photometries recorded by PAN-STARRS during the 2009-2014 period appear to be at a lower brightness level compared to those measured by ZTF after 2017. The Gaia alert, issued on February 13, 2021, coincided with the peak of a gradual and sustained increase in brightness. Our observations were conducted during a period of lower brightness. The NEOWISE light curve exhibits irregular variability that does not follow the same pattern as the optical light curve. 
+  
+  •  
+ 
+  Gaia23bab . The light curve has been commented in detail by Giannini et al. (2024) and Nagy et al. (2025). Here we only remark that the new LBT spectra have been taken in the quiescent phase after the 2023 outburst. 
+  
+  •  
+ 
+  Gaia23dhi . This source exhibits irregular variability in both amplitude and timescale. The alert, issued on November 21st, 2023, does not show a definite peak in brightness. Our observations were conducted when the source was at an intermediate level of brightness. 
+  
+  •  
+ 
+  Gaia24afw . The light curve for this source appears to be relatively stable, showing a typical modulation of around 0.5 magnitudes. Notably, two bright peaks, each with an amplitude of approximately 1 magnitude and lasting about a month, were recorded in November 2016 and January 2024. The alert for this source was triggered following the latter peak, and our observations were conducted immediately after this event. 
+  
+  •  
+ 
+  Gaia21faq . This object exhibited an erratic brightening of approximately 2 magnitudes, a variability that is also clearly evident in the NEOWISE bands. The Gaia light curve shows three distinct peaks occurring around August 2015, January 2019, and September 2021, when the alert was issued. Subsequently, the source underwent a short period of fading before its brightness started to increase again, at which point we obtained our LBT spectra. 
+  
+  •  
+ 
+  Gaia24beh . Between 2014 and 2021, this source underwent erratic variability with a peak-to-peak amplitude reaching up to 3 magnitudes. Following this period, the brightness began to increase, culminating in a peak on April 2, 2024, which triggered the Gaia alert. Our observations roughly coincide with this peak. Furthermore, new ZTF photometry suggests that a sudden decline in brightness is currently underway. 
+  
+  •  
+ 
+  Gaia21fji . This source exhibits a continuous brightness modulation with a peak-to-peak amplitude exceeding 2 magnitudes. This variability is also noticeable in the NEOWISE light curve, although with a smaller amplitude. The MODS spectrum was obtained when the source was close to its minimum brightness. 
+  
+  •  
+ 
+  Gaia21csu . Also this source presents significant brightness variations, with peak-to-peak changes of more than 3 magnitudes in    G  G   . Peaks were registered in June 2015, October 2017 and October 2019. Following the last peak, the source started a continuous brightening trend, which triggered an alert on June 6, 2021. Since 2022, the light curve has reached a plateau phase, during which we acquired our LBT spectra. 
+  
+ 
+ 
+ 
+ 
+  V  Extinction 
+
+ 
+ As anticipated in Section   II  , the observed variability might be at least partially due to changes in extinction along the line of sight. Therefore, precisely measuring extinction during different brightness phases is essential to distinguish extinction- from accretion- driven variability. In this Section we introduce the three methods used to compute A  V  , deferring the detailed description of each method to the subsequent relevant Sections   VI.2  ,   VII.1  ,  and   VII.4  .
+Specifically, we used: 1) the ’photometric’ method, based on the analysis of the near-infrared colors (Section   VI.2  ), 2) the optical ’continuum-fitting’ method , which relies on the slope of the optical continuum (Section   VII.2  ), and 3) the ’line-fitting’ method, which considers the A  V    value providing consistency among different accretion lines (Section   VII.4  ). The resulting A  V    values, presented in Table   4  , generally agree within 1 magnitude.
+The ’continuum-fitting’ method provides A  V    with a typical uncertainty of 0.2   −  -   0.3 mag. The other two methods are less robust. The ’line-fitting’ method’s reliability depends heavily on the number of the observed emission lines and on the uncertainty in measured fluxes and adopted empirical relations. The ’photometric’ method assumes that the observed sources are low-mass T Tauri stars and that the effect of scattering as due to any residual circumstellar material is negligible. We estimate the uncertainty on A  V    of these two methods to be around 0.5   −  -   1 mag. As a general strategy, we will adopt the A  V    derived from the ’continuum’ method whenever possible, and the ’line fitting’ and ’photometric’ methods in the other cases. 
+ 
+ 
+ 
+  VI  Photometric analysis 
+
+ 
+  VI.1  SEDs 
+
+  
+  Figure 7:   Spectral Energy Distribution (SED) of Gaia21bkw (a), Gaia22efa (b), Gaia22bvi (c), and Gaia22ehn (d). Quiescence, intermediate and burst states are colored in red, green, and blue, respectively. Symbols have the following meaning. Crosses: PAN-STARRS; open squares: ZTF; filled squares: Gaia; filled triangles: LBT; filled circles: 2MASS; asterisks: AllWISE/NEOWISE; filled diamonds: Spitzer; open circles: Akari. The dotted line indicates the reddened black-body function representative of the stellar emission. The adopted temperature and extinction are reported as well. 
+ 
+  
+  Figure 8:   As in Figure   7   for Gaia22dbd (a), Gaia21arv (b), Gaia23bri (c), and Gaia21ebu (d). 
+ 
+  
+  Figure 9:   As in Figure   7   for Gaia21aul (a), Gaia23bab (b), Gaia23dhi (c), and Gaia24afw (d).  
+ 
+  
+  Figure 10:   As in Figure   7   for Gaia21faq (a), Gaia24beh (b), Gaia21fji (c), and Gaia21csu (d).  
+ 
+ 
+ Figures   7     −  -     10   show the Spectral Energy Distribution (SED) of our sources, obtained collecting LBT photometry and public archival data. The details of the SED of each source are commented in Appendix   A  , while here we give some general information. The red points represent the quiescence data, which have been taken typically in dates that may differ even by several years. In the case of multiple observations in a given band (specifically PAN-STARRS, ZTF, Gaia, and NEOWISE data) the plotted data points represent the average of the photometric measurements from the light-curve that do not exceed the historical standard deviation by more than 0.5 mag. The photometric points during burst phases are depicted in blue, while intermediate states are in green. For most of the sources, the quiescent photometric points extend up to 10-20    μ  \mu   m (AllWISE or Spitzer data), while the burst data typically extend
+up to    ∼  \sim    5    μ  \mu   m (NEOWISE data). 
+ 
+ 
+ First, it’s worth noting that all the sources display a Spectral Energy Distribution characteristic of a Young Stellar Object. Specifically, they show a peak in the near-infrared or at even longer wavelengths, along with a significant infrared excess. These characteristics strongly support the classification as YSOs of the objects classified by Gaia as ’YSO-candidates’ (see Table   1  ). 
+ 
+ 
+ We plot in the same figures the black-body function at the effective temperature (    T  eff   T_{\mathrm{eff}}   ) of the stellar
+photosphere (Section   VII.2  ) and reddened using the A  V    value measured during quiescence (Table   4  ). The
+black-body was normalized using the    J  J   -band photometry in the quiescent phase, with the assumption that at
+wavelengths around 1    μ  \mu   m the emission originating from the accretion shock and the disk is minimal
+compared to the emission from the stellar photosphere. 
+ 
+ 
+ For Gaia21bkw, Gaia22bvi, Gaia21arv, and Gaia23bab,     T  eff   T_{\mathrm{eff}}     was taken from the literature (Table   2  ), while the A  V    values in quiescence were estimated based on the near-infrared colors in the case of Gaia21bkw and Gaia21arv and from the continuum fitting in the case of Gaia22bvi and Gaia23bab.
+For the other sources observed in the optical range during quiescence,     T  eff   T_{\mathrm{eff}}     and A  V    were adopted from the continuum fitting method, as will be discussed in Section   VII.2  . This applies to Gaia22efa, Gaia22ehn, Gaia23bri, Gaia21aul, Gaia24afw, and Gaia21csu.
+For Gaia22dbd, Gaia21ebu, and Gaia21fji, which were observed either during a burst or in an intermediate brightness state, we estimated A  V    using the near-infrared 2MASS colors in quiescence (Section   VI.2  ). In the case of Gaia23dhi, which was observed with 2MASS during a burst, we estimated A  V    from the LUCI colors during an intermediate phase of brightening and used the same value also to redden the black-body function in quiescence. For these latter four sources we adopted the     T  eff   T_{\mathrm{eff}}     values determined as discussed in Section   VII.2  .
+Finally, note that for Gaia21faq and Gaia24beh, we were unable to constrain     T  eff   T_{\mathrm{eff}}     and therefore we did not attempt to plot the blackbody function (Section   VII.2  ). 
+ 
+ 
+ The integral under the black body is taken as an estimate of the stellar luminosity (    L  ∗   L_{\mathrm{*}}   ) and compared with that presented in the forthcoming Section   VII.3  . The two determinations differ in most cases by a few percent, the largest differences being in Gaia22efa, Gaia23bri, Gaia21aul and Gaia21fji (30   −  -   50%). 
+ 
+ 
+ 
+  VI.2  Color-color diagrams 
+
+ 
+ The [g   −  -   r] vs. [r   −  -   i] and [J   −  -   H] vs. [H   −  -   K  s  ] two-color diagrams for the targets are presented in Figure   11  . In these diagrams, data points are color-coded to represent different states: red for quiescent, green for intermediate, and blue for burst. The arrows in the plots indicate the direction of the extinction vector, following the reddening law of Cardelli et al. (1989). In the plots, the black segments connect data points of the same source observed in different brightness phases. It is noteworthy that most of these segments are not aligned with the extinction vector, which implies that changes in extinction play a relatively minor role in the observed variability.
+An A  V    estimate was obtained from the near-infrared colors by de-reddening the observed data until they overlap with the  locus  of the un-reddened T Tauri stars (Meyer et al. 1997), which is depicted with a dotted line in the right panel of Figure    11  . Based on this analysis, we conclude the following:
+1) in general, our sources are subject to visual extinction ranging from 0 to 10 mag; 2) these A  V    estimates may increase if the source were an Herbig Ae/Be star, whose  locus  is located at lower values of the [J   −  -   H] color (Hernández et al. 2005). As we will show in Section   VII.3   and Figure   15  , this prescription applies in particular to sources #9 and #15, whose A  V    estimate is given as a possible lower limit in Table   4  ; 3) the colors for sources #13 and, to a lesser extent #14, extend beyond the region of the observed T Tauri stars. For these sources, the A  V    estimated by ideally elongating the T Tauri straight line, should be taken with some caution. 
+ 
+ 
+ With some exceptions, both optical and near-infrared colors
+become bluer during burst phases. The average color differences observed between quiescence and bursts are as follows::    Δ  \Delta   ([g   −  -   r])=0.27   ±  \pm   0.08,    Δ  \Delta   ([r   −  -   i])=0.37   ±  \pm   0.12,    Δ  \Delta   ([J   −  -   H])=0.58   ±  \pm   0.23 and    Δ  \Delta   ([H   −  -   K  s  ])=0.50   ±  \pm   0.21. We interpret this blueing as evidence that the observed bursts are episodes of enhanced accretion. Indeed, this effect is commonly attributed to both the clearing of dust during the burst events (e.g., Hillenbrand et al. 2019) and the increasing contribution of accretion luminosity at UV wavelengths (e.g., Venuti et al. 2014). This interpretation is further supported by the smaller variation observed in the NEOWISE colors,    Δ  \Delta   ([     W  ​  1   −   W  ​  2    W1-W2   ])=0.05   ±  \pm   0.02, indicating that typically the outer regions of the disks are less affected by the burst heating. 
+ 
+  
+  Figure 11:   Left panel: two-color [g   −  -   r] vs. [r   −  -   i] plot. Red, green and blue dots indicate quiescent, intermediate and
+burst data points. Sources are identified by their ID, and black segments connect data of the same source. The dashed–dotted line is the  locus  of young stars
+with ages of 400–600 Myr (Kraus &amp; Hillenbrand 2007), while the
+dashed line shows the main-sequence stars. The arrow represents the
+direction of the extinction vector corresponding to A  V   = 1 mag (reddening law of Cardelli et al. 1989). In the bottom-right corner the typical error associated to the data points is shown.
+Right panel: two-color NIR [J   −  -   H] vs.
+[H   −  -   K  s  ] plot. Color code is the same as in the left panel.
+The dashed–dotted rectangle is the  locus  of un-reddened
+HAeBe stars (Hernández et al. 2005) and the dotted line is the  locus  of the un-reddened T Tauri stars (Meyer et al. 1997). The arrow indicates the
+direction of the extinction vector corresponding to A  V    = 5 mag. 
+ 
+ 
+ 
+ 
+  VII  Spectroscopic analysis 
+
+ 
+  VII.1  Description of the spectra 
+
+  
+  Figure 12:   MODS and LUCI spectra of Gaia23bab. Quiescence and burst (Giannini et al. 2024) spectra are colored in red and blue, respectively. Observation dates are indicated. Black stars are the photometric points in     g  ​  r  ​  i  ​  z  ​  J  ​  H  ​   K  s    grizJHK_{s}    filters obtained in the same night as the spectrum. The most important detected lines are labeled. 
+ 
+ 
+ We show in Figure   12   the spectrum of Gaia23bab, as an example of the observed spectra. This is the only object in our sample for which we have spectra from both its burst phase (as reported in Giannini et al. 2024) and its quiescent state.
+The MODS and LUCI spectra for all the remaining sources in our study can be
+found in Appendix   B  , Figures   18     −  -     32  . 
+ 
+ 
+ All the observed sources share two important characteristics that are typical of accreting YSO spectra: a rising continuum from the optical to the infrared wavelengths and the presence of permitted lines in emission.
+In particular, H   α  \alpha     is observed in emission in all targets, being partially absorbed in Gaia21ebu and Gaia23dhi. The strongest H I  lines are seen in burst spectra of Gaia24beh and Gaia21fji (both Class I sources), as well as Gaia23bab, as previously discussed in Giannini et al. (2024). Additionally, Ca II , O I , or He I  optical lines are detected in all spectra with the exception of Gaia22dbd, Gaia21ebu, Gaia24afw and Gaia21csu . 
+ 
+ 
+ More than half of the analyzed spectra exhibit signatures of outflowing gas. The [O I] 6300Å  line is detected in the spectra of ten objects (Gaia22bvi, Gaia22ehn, Gaia23bri, Gaia21aul, Gaia23bab, Gaia24afw, Gaia21faq, Gaia24beh,
+Gaia21fji, and Gaia21csu), and the [S II]  doublet at     λ  ​  λ   \lambda\lambda    6717, 6732 Å  in five objects (Gaia22ehn, Gaia21fji, Gaia21faq  Gaia24beh, and Gaia21csu). In addition, the [O II]  doublet at     λ  ​  λ   \lambda\lambda    7320, 7330 Å  and the [N II]  6584 Å  are detected in the spectrum of Gaia22ehn, while the [N I] 1.04    μ  \mu   m, and [Fe II] 1.25    μ  \mu   m lines are detected in the spectrum of Gaia21faq. 
+ 
+ 
+ The
+He I  at 1.08    μ  \mu   m is observed in emission or
+absorption in all LUCI spectra, with the exceptions
+of Gaia22dbd, Gaia21faq, and Gaia21csu.
+Additionally, we observe weak H 2   2.12    μ  \mu   m emission in Gaia21arv, Gaia23bab (during its burst phase), and Gaia21faq. Finally, the CO 2-0 or 3-1 bandheads and Na I  doublet at 2.2    μ  \mu   m are observed in absorption in Gaia21bkw, Gaia21arv, and in Gaia21csu, in emission in Gaia21faq and within the burst spectrum of Gaia23bab.
+ Line fluxes and their corresponding 1   σ  \sigma    uncertainties were calculated using the SPLOT task within IRAF. This method considers both the effective readout noise per pixel and the photon noise present in the spectral region encompassing the emission line. The fluxes of the main lines can be found in Appendix   C  . 
+ 
+ 
+ 
+  VII.2  Determination of the spectral type 
+
+ 
+ The first step of our study involves determining the stellar parameters of our sample sources, beginning with their spectral type (SpT).
+As detailed in Section   II   and Table   2  , this is currently known for only four sources: Gaia21bkw, Gaia22bvi, Gaia21arv and Gaia23bab. 
+ 
+ 
+ The standard approach for estimating SpT typically involves comparing optical photospheric lines with stellar templates. Simultaneously, extinction can be determined from the slope of the continuum. However, in cases of burst accretion, this method becomes complicated due to the presence of excess continuum emission in the UV and IR wavelengths. The UV excess is thought to originate from hot spots formed by the accretion shock on the surface of the star, while the IR excess is generated within the accretion disk itself. During periods of significant burst accretion, the UV-optical excess can become so prominent that in late-type stars the molecular bands visible in the quiescent spectrum may no longer be detectable. Consequently, a burst spectrum might be misclassified as belonging to an earlier spectral type with respect to the star’s actual quiescent classification.
+Examples include ASSASSN-13db, where the ratio     r  =     F  ​  l  ​  u  ​  x  ​   (   e  ​  x  ​  c  ​  e  ​  s  ​  s   )    /  F   ​  l  ​  u  ​  x  ​   (   s  ​  t  ​  a  ​  r   )     r=Flux(excess)/Flux(star)    (veiling) increases from 0.4 in quiescence to over 3 during a burst (Giannini et al. 2022), and Gaia23bab, where Giannini et al. (2024) incorrectly inferred a spectral type earlier than K due to the absence of optical molecular bands in the burst spectrum.
+For this reason in the present work we have focused our continuum fitting analysis only on quiescence spectra (Gaia22efa , Gaia22ehn , Gaia23bri , Gaia21aul , Gaia24afw , and Gaia21csu) and on spectra of other brightness phases that present prominent absorption features. These are the burst spectrum of Gaia21fji, and the intermediate state spectra of Gaia21ebu and Gaia23dhi, as they show H I  lines or the Na I  doublet at     λ  ​  λ   \lambda\lambda    5891, 5897 Å  in absorption, which are indicators of an early spectral type.
+Our fitting procedure considers SpT, A  V    and    r  r    as variables.
+The results of this fitting procedure are illustrated in Figures   13   and   14  . For late-type spectra we fitted the continuum portion within the 7000   –  –   7200 Å  range, which encompasses prominent TiO absorption bands. For early-type spectra, we fitted either the 3700   −  -   4500 Å  range, where several Balmer lines are located (in Gaia21aul and Gaia21fji), or the spectral region around the Na I  doublet at 5890 Å  (in Gaia21ebu and Gaia23dhi), following the method of Tripicchio et al. (1997) and Biazzo et al. (in preparation). 
+ 
+ 
+ As a strategy, we have first selected a number of BTSettl templates with
+temperature between 3000 and 7000 K (SpT F   −  -   M) and log    g  g    = 4.5. An A  V    between 0 and 20 mag (in steps of 0.2 mag) and a veiling between 0 and 5 (in steps of 0.1) are then applied to each template to find the values that best match the spectral features and the slope of the continuum observed in our stars. Typically, we derive SpT K   −  -   M, A  V    between 2 and 6 mag and     r  ≲     r\lesssim    3.0, with the exception of Gaia21aul and Gaia21fji, for which SpT is G1 and G0, respectively. 
+ A particular case is that of Gaia22dbd. The source was seen during an intermediate state and the spectrum does not present lines or bands in absorption. We have provisionally estimated the effective temperature by fitting the SED through the optical and    J  J    photometry in quiescence and assuming the A  V    derived from the near-infrared colors. Then, this is converted to spectral type using the value tabulated in Table 6 of Pecaut &amp; Mamajek (2013) for 5   −  -   30 Myr old stars. The estimated uncertainty is about two sub-classes. Finally, for Gaia21faq and Gaia24beh, we were unable to derive the SpT because their intermediate and burst spectra do not present absorption features and there are no optical points available during quiescence to fit the SED with a black-body function. 
+ 
+  
+  Figure 13:   Continuum fitting in the range 7000-7200 Å  of quiescence spectra (red). In all panels the spectral type of the best matching BTSettl model (black), and the fitted A  V    and veiling (   r  r   ) are labeled.  
+ 
+  
+  Figure 14:   Top: Fit of the spectral region around the Na I  doublet at 5890 Å  in the intermediate state spectra of Gaia21ebu and Gaia23dhi (green). Bottom: Fit of the spectral region around the H   γ  \gamma    line for the quiescence spectrum of Gaia21aul (red) and the burst spectrum of Gaia21fji (blue). In all panels the spectral type of the best matching BTSettl model (black) and the fitted A  V    and veiling (   r  r   ) are labeled.  
+ 
+ 
+ 
+  VII.3  Other stellar parameters 
+
+ 
+
+  Table 4:   Extinction determinations  
+ 
+ 
+ 
+ 
+ ID 
+ Source 
+ Quiescence 
+ Intermediate 
+ Outburst  
+ 
+  
+  
+ cont. 
+ lines 
+ col-col 
+ cont. 
+ lines 
+ col-col 
+ cont. 
+ lines 
+ col-col  
+ 
+ 
+ 
+ 1 
+ Gaia21bkw 
+ - 
+ 10.0 
+ 9.8 
+ 10.0 
+ 10.0 
+ 10 
+ - 
+ - 
+ -  
+ 
+ 2 
+ Gaia22efa 
+ 5.0 
+ 6.1 
+ 2 
+ - 
+ - 
+ - 
+ - 
+ - 
+ 2  
+ 
+ 3 
+ Gaia22bvi 
+ 3.2 
+ 2.8 
+ 3 
+ - 
+ - 
+ - 
+ - 
+ - 
+ -  
+ 
+ 4 
+ Gaia22ehn 
+ 6.0 
+ 5.0 
+ 5 
+ - 
+ - 
+ - 
+ - 
+ - 
+ -  
+ 
+ 5 
+ Gaia22dbd 
+ - 
+ - 
+ 7 
+ 2.2 
+ - 
+ - 
+ - 
+ - 
+ 1  
+ 
+ 6 
+ Gaia21arv 
+ - 
+ - 
+ 6 
+ 6.6  a   
+ - 
+ 6 
+ - 
+ - 
+ -  
+ 
+ 7 
+ Gaia23bri 
+ 2.4 
+ 2.3 
+ - 
+ - 
+ - 
+ 2.5 
+ - 
+ - 
+ -  
+ 
+ 8 
+ Gaia21ebu 
+ - 
+ - 
+ 3 
+ 2.0 
+ - 
+ 3.5 
+ - 
+ - 
+ -  
+ 
+ 9 
+ Gaia21aul 
+ 4.0 
+ 4.0 
+    ≳  \gtrsim   3 
+ - 
+ - 
+ - 
+ - 
+ - 
+ -  
+ 
+ 10 
+ Gaia23bab 
+ 3.2 
+ 4.3 
+ 3.5 
+ - 
+ - 
+ - 
+ 5.5 1  
+ - 
+ -  
+ 
+ 11 
+ Gaia23dhi 
+ - 
+ - 
+ - 
+ 2.0 
+ - 
+ 3 
+ - 
+ - 
+ 0  
+ 
+ 12 
+ Gaia24afw 
+ 4.0 
+ 5.0 
+ 4 
+ - 
+ - 
+ - 
+ - 
+ - 
+ -  
+ 
+ 13 
+ Gaia21faq 
+ - 
+ - 
+ 5 
+ 6.0 
+ 5.0 
+ 5 
+ - 
+ - 
+ -  
+ 
+ 14 
+ Gaia24beh 
+ - 
+ - 
+    ≳  \gtrsim   10 
+ - 
+ - 
+ - 
+ 5.2 
+ 5.2 
+ -  
+ 
+ 15 
+ Gaia21fji 
+ - 
+ - 
+ 10 
+ - 
+ - 
+ - 
+ 3.5 
+ 4.4 
+ -  
+ 
+ 16 
+ Gaia21csu 
+ 3.8 
+ 3.0 
+  
+ 1.4 
+ - 
+ 3 
+ - 
+ - 
+ 2.5  
+ 
+     
+ 
+  Note.    a  In this source we fitted the shape of the near-infrared continuum.
+ Reference. 1  Giannini et al. 2024. 
+   
+ 
+ 
+ Based on the spectral type of our sources, we derived other stellar parameters, including stellar luminosity, radius, and mass (Table   5  ). This derivation was performed using near-infrared photometry and considering extinction during the quiescent phase.
+Assuming that the    J  J   -band emission is minimally affected by accretion spots and emission of the circumstellar disk, we calculated the bolometric magnitude (    M  bol   M_{\mathrm{bol}}    ) using the formula: 
+ 
+
+  
+  
+      M   b  ​  o  ​  l    =      m  ⁡   (  J  )    +  5   −   5  ​   log  10   ​   [   d  ⁡   (   p  ​  c   )    ]     +   B  ​   C  J      M_{bol}=m(J)+5-5\log_{10}[d(pc)]+BC_{J}    
+  
+  (1)    
+ 
+ 
+ 
+ where     m  ⁡   (  J  )    m(J)    is the extinction-corrected    J  J    magnitude,     d  ⁡   (   p  ​  c   )    d(pc)    is the distance in parsecs, and     B  ​   C  J    BC_{J}    is the bolometric correction in the    J  J    band. For     B  ​   C  J    BC_{J}   , we adopted the values provided in Table 6 of Pecaut &amp; Mamajek (2013) for sources aged between 5 and 30 Myr. For our objects, which have spectral types ranging from G0 to M4, the corresponding     B  ​   C  J    BC_{J}    values are between 0.98 and 1.91. For Gaia21faq and Gaia24beh we were only able to determine a lower limit for     M  bol   M_{\mathrm{bol}}    . This is because we could not add a BC  J   correction in applying equation 1, as their spectral types are unknown.
+ An estimate of the stellar luminosity,     L  ∗   L_{\mathrm{*}}    , can be calculated as: 
+ 
+ 
+ 
+
+  
+  
+      l  ​  o  ​   g  10   ​   L  ∗    =   0.4  ​   [    M  bol   −   M  ⊙    ]     log_{10}L_{\mathrm{*}}=0.4[M_{\mathrm{bol}}-M_{\mathrm{\odot}}]    
+  
+  (2)    
+ 
+ 
+ 
+ where     M  ⊙   M_{\mathrm{\odot}}    represents the bolometric luminosity of the Sun, which is equal to 4.74 mag (Mamajek et al. 2015). 
+ 
+ 
+ Assuming black-body emission, the stellar radius (    R  ∗   R_{\mathrm{*}}   ) can be calculated using the formula: 
+ 
+ 
+ 
+
+  
+  
+      R  ∗   =      1  /  2   ​   T  eff  2    /      L  ∗   /  π   ​  σ      R_{\mathrm{*}}=\,1/2\,T_{\mathrm{eff}}^{2}/\sqrt{L_{\mathrm{*}}/\pi\sigma}    
+  
+  (3)    
+ 
+ 
+ 
+ where    σ  \sigma    is the Stefan-Boltzmann constant and     T  eff   T_{\mathrm{eff}}     is the effective temperature. This latter was derived based on the correspondence with the spectral type (SpT) from Pecaut &amp; Mamajek (2013). With the exception of Gaia22efa, Gaia21aul and Gaia21fji, stellar luminosities do not exceed a few solar luminosities, which aligns with the K   −  -   M spectral types determined from both the optical continua and SED fitting. 
+ 
+ 
+ The stellar masses have been determined by comparing     L  ∗   L_{\mathrm{*}}     and     T  eff   T_{\mathrm{eff}}     with the evolutionary tracks of Siess et al. (2000). As shown in Figure   15  , this comparison typically yields a mass range of 0.25   −  -   2.5 M  ⊙    and ages    ≲  \lesssim    5 Myrs. In the case of Gaia21fji (#15), the data corresponding to the two different distance determinations have been plotted in magenta and red (magenta:    d  d   =225 pc; red:    d  d   =600 pc). Both sets indicate this is an intermediate-mass object (    M  ∗   M_{\mathrm{*}}    = 2   −  -   3.5 M  ⊙   ) with age    ∼  \sim    1   −  -   5 Myr.
+  
+ 
+  
+  Figure 15:   Evolutionary tracks of Siess (2000) in the range 0.1   −  -   5.0 M  ⊙    (green filled lines) and for ages 0.1   −  -   10 Myrs (dashed blue lines). The data of the sources of our sample are plotted in red and labeled. In magenta is the point corresponding to the distance estimate of 225 pc for source #15 (Gaia2fji).  
+ 
+ 
+ 
+  VII.4  Accretion luminosity and mass accretion rate 
+
+ 
+
+  Table 5:   Stellar parameters  
+ 
+ 
+ 
+ 
+ ID 
+ Source 
+     α   2  −  24    \alpha_{2-24}    
+ Class 
+ SpT  a   
+     M  bol   M_{\mathrm{bol}}    
+     L  ∗   L_{\mathrm{*}}    
+     R  ∗   R_{\mathrm{*}}    
+     M  ∗   M_{\mathrm{*}}    
+ age  
+ 
+ 
+ 
+  
+  
+  
+  
+  
+ (M  ⊙  ) 
+ (L  ⊙  ) 
+ (R  ⊙  ) 
+ (M  ⊙  ) 
+ (Myr)  
+ 
+ 1 
+ Gaia21bkw 
+ -0.17 
+ flat 
+ M4 1  
+ 5.6 
+ 0.45 1  
+ 2.2 
+ 0.25 1  
+ 0.5-1  
+ 
+ 2 
+ Gaia22efa 
+ -0.47 
+ II 
+ K9 
+ 2.5 
+ 7.8 
+ 6.1 
+ 0.65 
+ 0.1  
+ 
+ 3 
+ Gaia22bvi 
+ -0.01 (0.05 2 ) 
+ flat 
+ M4 2  
+ 4.4 
+ 1.4 
+ 2.27 2  
+ 0.35 2  
+ 2  
+ 
+ 4 
+ Gaia22ehn 
+ -0.47 
+ II 
+ M4 
+ 5.3 
+ 0.6 
+ 2.5 
+ 0.25 
+ 0.5-1  
+ 
+ 5 
+ Gaia22dbd 
+ -0.34 
+ II 
+ M3-M4  a   
+ 5.9 
+ 0.35 
+ 1.9 
+ 0.25 
+ 1-2  
+ 
+ 6 
+ Gaia21arv 
+ - 
+ - 
+ K3 3  
+ 5.0 
+ 0.8 
+ 1.7 
+ 0.9 
+ 3  
+ 
+ 7 
+ Gaia23bri 
+ -0.53 
+ II 
+ K4 
+ 4.3 
+ 1.4 
+ 2.1 
+ 1.1 
+ 3  
+ 
+ 8 
+ Gaia21ebu 
+ -0.54 
+ II 
+ K1 
+ 3.4 
+ 3.4 
+ 2.5 
+ 1.8 
+ 5  
+ 
+ 9 
+ Gaia21aul 
+ -0.47 
+ II 
+ G1 
+ 1.8 
+ 15.3 
+ 3.6 
+ 2.5 
+ 5  
+ 
+ 10 
+ Gaia23bab 
+ -0.57 
+ II 
+ M1 4  
+ 5.1 
+ 0.72 4  
+ 2.3 4  
+ 0.4 4  
+ 1  
+ 
+ 11 
+ Gaia23dhi 
+ -0.61 
+ II 
+ K2 
+ 3.1 
+ 4.4 
+ 3.0 
+ 1.8 
+ 3  
+ 
+ 12 
+ Gaia24afw 
+ -0.81 
+ II 
+ M1 
+ 3.4 
+ 3.3 
+ 4.6 
+ 0.4 
+ 0.1-0.5  
+ 
+ 13 
+ Gaia21faq 
+ 1.6 
+ I 
+ - 
+    &gt;  &gt;   4.8 
+    &lt;  &lt;   0.9 
+ - 
+ - 
+ -  
+ 
+ 14 
+ Gaia24beh 
+ 1.1 
+ I 
+ - 
+    &gt;  &gt;   3.2 
+    &lt;  &lt;   4.2 
+ - 
+ - 
+ -  
+ 
+ 15 
+ Gaia21fji 
+ 0.54 
+ I 
+ G0 
+ 1.9   −  -    -0.23 
+ 6.4   −  -   46 
+ 2.3   −  -   6.2 
+ 2   −  -   3.5 
+ 1-5  
+ 
+ 16 
+ Gaia21csu 
+ - 
+ - 
+ M2 
+ 4.3 
+ 1.5 
+ 3.4 
+ 0.35 
+ 0.1  
+ 
+     
+ 
+  References. 1  Fiorellino et al. 2021;  2 Dahm &amp; Hillenbrand 2020;  3 Kounkel et al. 2019;  4 Nagy et al. 2024.
+ Notes.    a  SpT estimated by fitting the SED. 
+   
+ 
+ 
+
+  Table 6:   Accretion parameters  
+ 
+ 
+ 
+ 
+ ID 
+ Source 
+ Quiescence 
+ Intermediate 
+ Outburst  
+ 
+  
+  
+ log (    L  acc   L_{\mathrm{acc}}   ) 
+ log(     M  ˙   acc   \dot{M}_{\mathrm{acc}}   ) 
+ log (    L  acc   L_{\mathrm{acc}}   ) 
+ log(     M  ˙   acc   \dot{M}_{\mathrm{acc}}   ) 
+ log (    L  acc   L_{\mathrm{acc}}   ) 
+ log(     M  ˙   acc   \dot{M}_{\mathrm{acc}}   )  
+ 
+  
+  
+ (L  ⊙  ) 
+ (M  ⊙   yr  -1  ) 
+ (L  ⊙  ) 
+ (M  ⊙   yr  -1  ) ) 
+ (L  ⊙  ) 
+ (M  ⊙   yr  -1  )  
+ 
+ 
+ 
+ 1 
+ Gaia21bkw 
+    −  -   2.10 (S) 
+    −  -   8.55 (S) 
+    −  -   0.85 (S) 
+    −  -   7.31 (S) 
+    −  -   0.08 (P) 
+    −  -   6.54 (P)  
+ 
+ 2 
+ Gaia22efa 
+    −  -   0.36 (S) 
+    −  -   6.79 (S) 
+ - 
+ - 
+ - 
+ -  
+ 
+ 3 
+ Gaia22bvi 
+    −  -   1.13 (S) 
+    −  -   7.71 (S) 
+ - 
+ - 
+    −  -   0.22 (P) 
+    −  -   6.80 (P)  
+ 
+ 4 
+ Gaia22ehn 
+    −  -   1.33 (S) 
+    −  -   7.74 (S) 
+ - 
+ - 
+ 0.03 (P) 
+    −  -   6.35 (P)  
+ 
+ 5 
+ Gaia22dbd 
+    −  -   1.60 (P) 
+    −  -   8.02 (P) 
+    −  -   2.42 (S) 
+    −  -   8.84 (S) 
+    −  -   2.28 (P) 
+    −  -   8.70 (P)  
+ 
+ 6 
+ Gaia21arv 
+ - 
+  
+    −  -   1.28 (S) 
+    −  -   8.45 (S) 
+ - 
+ -  
+ 
+ 7 
+ Gaia23bri 
+    −  -   0.80 (S) 
+    −  -   7.92 (S) 
+    −  -   0.34 (S) 
+    −  -   7.20 (S) 
+ 0.00 (P) 
+    −  -   7.11 (P)  
+ 
+ 8 
+ Gaia21ebu 
+ - 
+ - 
+    &gt;  &gt;       −  -   1.7 (S) 
+    &gt;  &gt;      −  -   8.9 (S) 
+ - 
+ -  
+ 
+ 9 
+ Gaia21aul 
+    −  -   0.31 (S) 
+    −  -   7.51 (S) 
+ - 
+ - 
+ 0.41 (P) 
+    −  -   6.79 (P)  
+ 
+ 10 
+ Gaia23bab 
+    −  -   1.66 (S) 
+    −  -   8.30 (S) 
+ - 
+ - 
+ 0.64 (S) 
+    −  -   5.99 (S)  
+ 
+ 11 
+ Gaia23dhi 
+ - 
+ - 
+    &gt;  &gt;       −  -   1.8 (S) 
+    &gt;  &gt;      −  -   9.0 (S) 
+ - 
+ -  
+ 
+ 12 
+ Gaia24afw 
+    −  -   0.60 (S) 
+    −  -   6.98 (S) 
+ - 
+ - 
+    −  -   0.05 (P) 
+    −  -   6.43 (P)  
+ 
+ 13 
+ Gaia21faq 
+ - 
+ - 
+ 0.07 (S) 
+  
+ 0.22 (P) 
+ -  
+ 
+ 14 
+ Gaia24beh 
+ - 
+ - 
+ - 
+ - 
+ 2.00 (S) 
+ -  
+ 
+ 15 
+ Gaia21fji  g   
+ - 
+ - 
+ - 
+ - 
+ 0.17  a  -1.07  b   (S) 
+    −  -   7.26  a  -   −  -   6.13  b   (S)  
+ 
+ 16 
+ Gaia21csu 
+    −  -   1.7 (S) 
+    −  -   8.1 (S) 
+    −  -   1.62 (S) 
+    −  -   8.0 (S) 
+    −  -   1.30(P) 
+    −  -   7.71 (P)  
+ 
+     
+ 
+  Note. In parenthesis is indicated the method used to derive the A  V   : S:spectroscopy, P:photometry.   a  Computed assuming d=225 pc.   b  Computed assuming d=600 pc. 
+   
+ 
+ 
+ To determine if a source is a genuine EY, it is crucial to quantify its key accretion parameters, namely the accretion luminosity (    L  acc   L_{\mathrm{acc}}   ) and the mass accretion rate (     M  ˙   acc   \dot{M}_{\mathrm{acc}}   ), during both quiescent and burst phases.
+A robust method for calculating     L  acc   L_{\mathrm{acc}}     and      M  ˙   acc   \dot{M}_{\mathrm{acc}}     involves observing lines excited within the accretion columns.
+For sources where we have optical and/or near-infrared spectra, we have estimated     L  acc   L_{\mathrm{acc}}     based on its correlation with the luminosities (    L  i   L_{\mathrm{i}}    ) of specific accretion lines. 
+ 
+ 
+ This correlation is defined by the empirical relations (    L   acc  ⁡   (  i  )     L_{\mathrm{acc(i)}}     vs.     L  i   L_{\mathrm{i}}    ) established by Alcalá et al. (2014, 2017) for various H I  recombination lines from the Balmer, Paschen, and Brackett series, as well as for some He I , O I  and Ca II  lines. To determine     L  acc   L_{\mathrm{acc}}    , we have developed a grid of A  V    values ranging from 0 to 20 magnitudes (in increments of 0.2 magnitudes). For each A  V    value, we calculated the accretion luminosity derived from each line (    L   a  ​  c  ​  c  ​   (  i  )     L_{acc(i)}   ). The A  V    and     L  acc   L_{\mathrm{acc}}     (computed as the average of the individual     L   acc  ⁡   (  i  )     L_{\mathrm{acc(i)}}    ) pair that yields the minimum dispersion among the     L   a  ​  c  ​  c  ​   (  i  )     L_{acc(i)}    values is considered the most accurate estimate for these two quantities. We estimate a typical error on A  V    within 1.0 mag and on     L  acc   L_{\mathrm{acc}}     of 0.2   −  -   0.3 dex. 
+ 
+ 
+ With reference to Table   6  , we applied the method described above to
+all the spectra exhibiting accretion lines in emission. The accretion luminosity and
+mass accretion rate estimates for Gaia21ebu and Gaia23dhi should be considered lower limits due to
+partial absorption of the H I  lines in their spectra. In the case of Gaia21bkw we get a value for
+    L  acc   L_{\mathrm{acc}}     about a factor of 1.5 higher than that estimated by Fiorellino et al. (2021). This result is consistent with the source being in a fainter state during the Fiorellino et al. observation period. Specifically, their     J  ​  H  ​   K  s    JHK_{s}    photometries were approximately 0.2 magnitudes fainter than the LUCI values. 
+ 
+ 
+ As outlined in Section   II  , the majority of our sources have only been observed during a single brightness phase, predominantly during quiescence. Since it is fundamental to measure the variation of     L  acc   L_{\mathrm{acc}}     across quiescent and burst states, we have estimated     L  acc   L_{\mathrm{acc}}     using photometric data when spectral data for a particular phase is lacking. Specifically, we computed, as representative of     L   acc  ,  burst    L_{\mathrm{acc,burst}}   /    L   acc  ,  quiesc    L_{\mathrm{acc,quiesc}}     the de-reddened photometric ratio of     L   6000  ,  burst    L_{\mathrm{6000,burst}}   /    L   6000  ,  quiesc    L_{\mathrm{6000,quiesc}}     between the luminosity at    λ  \lambda       ∼  \sim    6000 Å  at the burst peak and during quiescence. The photometric bands used are the Gaia    G  G   -band and the ZTF, PAN-STARRS and MODS    r  r   -band.
+To validate this procedure we have applied the same method to sources for which we have line fitting results, finding agreement within 20   −  -   50%. 
+ 
+ 
+ In cases where a value for A  V    was not available for a specific phase, we have used the average of determinations from other phases. For these cases, our estimate of     L  acc   L_{\mathrm{acc}}     relies on the assumption that A  V    remains constant over time, which may not be accurate. For these sources, obtaining spectra for the missing phase(s) in the future would be beneficial to strengthen the results presented. 
+ 
+ 
+ Once     L  acc   L_{\mathrm{acc}}     is derived, the mass accretion rate      M  ˙   acc   \dot{M}_{\mathrm{acc}}     was estimated as 
+ 
+
+  
+  
+       M  ˙   acc   =       (   1  −    R  ∗   /   R  in     )    −  1    ​   L  acc   ​   R  ∗    /  G   ​   M  ∗     \dot{M}_{\mathrm{acc}}=(1-R_{\mathrm{*}}/R_{\rm in})^{-1}L_{\mathrm{acc}}R_{\mathrm{*}}/GM_{\mathrm{*}}    
+  
+  (4)    
+ 
+ (Gullbring et al. 1998), where R in  is the inner-disk radius, assumed    ∼  \sim    5    R  ∗   R_{\mathrm{*}}     (Hartmann et al. 1998), and G is the gravitational constant. 
+ 
+ 
+ We were able to determine     L  acc   L_{\mathrm{acc}}     and      M  ˙   acc   \dot{M}_{\mathrm{acc}}     both in quiescence and in outburst for nine sources. The two sources with the most remarkable variability are Gaia21bkw and Gaia23bab, in which     L  acc   L_{\mathrm{acc}}     and      M  ˙   acc   \dot{M}_{\mathrm{acc}}     increase by more than 2 orders of magnitude. In four sources (Gaia22bvi, Gaia22ehn, Gaia23bri, and Gaia21aul),     L  acc   L_{\mathrm{acc}}     and      M  ˙   acc   \dot{M}_{\mathrm{acc}}     vary of factors between 5 and 30, while in further two objects, Gaia24afw, and Gaia21csu, the variation is lower than a factor of 3. In Gaia22dbd, the observed variability appears to be due to extinction rather than accretion variability (   Δ  \Delta   A  V      ∼  \sim    6 mag). Indeed, the intrinsic accretion luminosity during burst is even lower than what is measured during the quiescent phase. Similarly, variable extinction may also play a role in the variability observed in Gaia21csu, since A  V    decreases by approximately one magnitude between the quiescent and burst phases. 
+ 
+ 
+ 
+ 
+  VIII  Discussion 
+
+ 
+  VIII.1  Light curve analysis 
+
+ 
+
+  Table 7:   Light curve analysis  
+ 
+ 
+ 
+ 
+  Source  
+    Δ  \Delta    G/   Δ  \Delta   W1  
+  Maximum  
+  Gaia  
+  Average  
+  Ris./Decl.  
+  Group   
+ 
+ 
+ 
+  
+  
+  amplitude  
+  peaks  
+  duration  
+  speed  
+   
+ 
+  
+  (mag)  
+  (mag)  
+  
+  (days)  
+  (mmag/d)  
+   
+ 
+  Gaia21bkw  
+  2.2/2.9  
+  2.3  
+  5  
+  284  
+  14/10  
+  A   
+ 
+  Gaia22efa  
+  1.1/0.5  
+  1.5  
+  1  
+  530  
+  20/9.5  
+  A   
+ 
+  Gaia22bvi  
+  2.1/1.2  
+  2.3  
+  5  a    
+  273  
+  13/12  
+  A   
+ 
+  Gaia22ehn  
+  2.9/2.7  
+  4.2  
+  3  b    
+  180  
+  27/22  
+  B   
+ 
+  Gaia22dbd  
+  1.3/0.5  
+  3.4  
+  1  
+  362  
+  9/40  
+  B   
+ 
+  Gaia21arv  
+  1.3/0.5  
+  2.2  
+  3  
+  637  
+  2.5/4  
+  B   
+ 
+  Gaia23bri  
+  2.1/0.5  
+  3.4  
+  5  
+  375  
+  11/10  
+  B   
+ 
+  Gaia21ebu  
+  1.2/0.9  
+  2.0  
+  1  
+  324  
+  8/7  
+  B   
+ 
+  Gaia21aul  
+  1.0/0.7  
+  2.9  
+  1  
+  551  
+  3/9  
+  B   
+ 
+  Gaia23bab  
+  2.3/1.4  
+  2.6  
+  2  c    
+  589  
+  11/8  
+  A   
+ 
+  Gaia23dhi  
+  1.6/0.8  
+  3.0  
+  -  
+  -  
+  -  
+  B   
+ 
+  Gaia24afw  
+  0.9/0.3  
+  1.2  
+  2  
+  106  
+  16/18  
+  A   
+ 
+  Gaia21faq  
+  1.4/1.2  
+  2.5  
+  3  
+  336  
+  6/3  
+  B   
+ 
+  Gaia24beh  
+  2.0/1.0  
+  3.9  
+  -  
+  -  
+  -  
+  B   
+ 
+  Gaia21fji  
+  2.0/1.0  
+  2.8  
+  -  
+  -  
+  -  
+  B   
+ 
+  Gaia21csu  
+  2.1/1.0  
+  3.3  
+  3  
+  372  
+  10/11  
+  B   
+ 
+     
+ 
+  Notes  .     Δ  \Delta    G :      G   p  ​  e  ​  a  ​  k    G_{peak}    -     G   m  ​  e  ​  d  ​  i  ​  a  ​  n    G_{median}    ;     Δ  \Delta    W1:      W  ​   1   p  ​  e  ​  a  ​  k     W1_{peak}    -     W  ​   1   m  ​  e  ​  d  ​  i  ​  a  ​  n     W1_{median}    ; Maximum amplitude:      G   m  ​  i  ​  n    G_{min}    -     G   m  ​  a  ​  x    G_{max}    ; Average duration: time elapsed between two subsequent quiescent levels; Rising/declining speed: time elapsed from quiescence to peak and viceversa.    a   Two peaks detected by ZTF;    b   One peak detected in W1/W2.   c   A further peak was detected by PAN-STARSS in 2013, just before the beginning of the Gaia mission.  
+   
+ 
+ 
+ In Section   IV  , we presented the light curves for each source in our sample, as shown in Figures    3     −  -     6  . We now broaden our discussion on these light curves, emphasizing the similarities and differences we observed throughout the ten-year Gaia dataset. One particularly interesting feature is the significant diversity in light curves, even among sources with comparable mass, age, and luminosity. This likely indicates that the mechanisms responsible for the observed variability are inherently varied and influenced by multiple factors. 
+ 
+ 
+ From a visual inspection of Figures    3     −  -     6  , and we can note that our sources can be broadly categorized into two main groups (Table   7  ). The first group (’A’), includes light curves displaying distinct peaks above a relatively stable baseline, such as the EXor source Gaia23bab. The second group (’B’) consists of sources displaying significant variability throughout the observation period, with some never achieving a stable state. This variability manifests in several ways, including irregular brightness fluctuations, dips, low-frequency modulation, or a continuous increase in brightness starting from a specific date with superposed higher-frequency variability. Alongside accretion variability, we observe low-amplitude variations with timescales of days, which likely originate from stellar activity and rotation, as well as regular or abrupt changes in extinction, potentially caused by warps, clumps within the disk, or geometrical effects (Venuti et al. 2015, Bouvier et al. 2007). 
+ 
+ 
+ It is also noteworthy that the mid-IR light curve does not always consistently reflect the trends seen in the Gaia data.
+For example, the W1/W2 light curve of Gaia22bvi shows a low-frequency modulation that is not present in the    G  G   -band data. Similarly, for Gaia22ehn, a burst detected in W1/W2 during 2018 has no counterpart in the    G  G    light curve. In the cases of Gaia21arv and in Gaia23dhi, brightness increases in    G  G   -band align with minima in W1/W2, while a burst detected in April 2016 in Gaia21ebu corresponds to a low-frequency rising and decreasing in the W1/W2 light curve. 
+ 
+ 
+ As a general observation, we note that the wide variety we see in the Gaia light curves is not reflected in the optical and infrared spectra, that all display the same emission lines. Similarly, the spectral energy distributions across our sample are uniformly characteristic of YSOs. 
+ 
+ 
+ To identify common features and properties within the light curves, we conducted a more quantitative analysis, the results of which are presented in Table   7  . To account for the fluctuations seen in the optical (   G  G   ) and mid-infrared (W1) light curves across different sources, we applied our analysis method to both the Gaia and NEOWISE datasets. First, to minimize the influence of outliers and burst events, we have taken as Gaia brightness baseline the median magnitude
+(G  median  ) during the ten-year of the operations.
+Then, we identified a ’Gaia peak’ (G  peak  ) as any event where the brightness, sampled by at least two photometric measurements, increased by at least one magnitude compared to the baseline level (   Δ  \Delta   G = G  peak   - G        m  ​  e  ​  d  ​  i  ​  a  ​  n    ≳   {}_{median}\gtrsim    1). Analogously, we have defined the peaks in the W1 band. Finally, we note that a similar analysis performed on the    r  r   -band ZTF data reveals the same peaks found with the Gaia data. The only exception is the presence of two additional peaks detected in the Gaia22bvi light curve between 2018 and 2019, during which no Gaia observations were performed.
+ The identified peaks are visually represented in Figures   3     −  -     6   with a thick red line.
+We underline that our definition excludes episodes of strong irregular variability, as well as phenomena characterized by a gradual increase in brightness or a sustained period of high brightness, as observed for example in Gaia22efa and Gaia21ebu.
+We classify as ’very active’, objects exhibiting at least an episode of brightness increase with    Δ  \Delta   G    ≳  \gtrsim    2 mag or    Δ  \Delta   W1    ≳  \gtrsim    1 mag, assuming that the amplitude of the variation decreases with the wavelength (e.g. Lorenzetti et al. 2007). As shown in the second column of Table   7  , these are Gaia21bkw, Gaia22bvi, Gaia22ehn, Gaia23bri, Gaia23bab, Gaia21faq, Gaia24beh, Gaia21fji, and Gaia21csu.
+According to the    α  \alpha    values and ages presented in Table   5  , this group of ’very active’ objects includes the three Class I and the two flat-spectrum sources, along with three Class II sources, almost all with ages    ≲  \lesssim    2 Myr. Conversely, the ’less active’ group is composed of six Class II sources, along with one source that has an unknown spectral index. These sources have ages ranging from 2 to 5 Myr, with the exception of Gaia22efa and Gaia24afw, which have ages less than 0.5 Myr. Gaia22efa, however, might be more active than one can think on the base of its ten-year light curve, as demonstrated by the steep rising in brightness occurring since last year. 
+ 
+ 
+ We also report in Table   7   the maximum amplitude (    G   m  ​  i  ​  n    G_{min}   -    G   m  ​  a  ​  x    G_{max}   ) in the Gaia light curve. When this value does not exceed    Δ  \Delta   G by more than 10   −  -   30 %, the light curve has a relatively constant baseline. Conversely, the light curve may exhibit irregular variability, dips, or a non-flat slope. As said, this latter case involves the majority of our sources.
+Another interesting aspect to consider is the frequency of enhanced brightness events.
+Notably, the objects categorized as ’very active’ also experience peak of brightness more frequently, typically with three to five peaks in 10 years. Conversely, with a couple of exceptions, the light curves of less active objects display just one peak.
+ Our analysis indicates that the burst duration generally falls between 200 and 600 days, and that both the rising and the declining speed are from a few to a dozen milli-magnitudes per day, with no significant difference observed between the more and less active source groups. This result is confirmed from the analysis of the ZTF light curves, whose optimal    ∼  \sim    2 days cadence is more suited for accurately capturing events with durations comparable to the sampling frequency. 
+ 
+ 
+ 
+  VIII.2  Accretion vs. Stellar parameters 
+
+ 
+ In this section, we will discuss the parameters derived from the emission lines, specifically the accretion luminosity and the mass accretion rate.
+Figure    16   shows     L  acc   L_{\mathrm{acc}}     versus     L  ∗   L_{\mathrm{*}}     for the quiescence (red) and burst (blue) phases of the sources in our sample. The most active sources are represented by filled circles, while others are shown with filled triangles. For comparison, the  loci  of accreting T Tauri stars in several star-forming regions (Manara et al. 2021) and HAeBe stars (Wichittanakom et al. 2020) are displayed as gray and green shaded areas, respectively. The dashed cyan line and shaded area represent the fit through a sample of nine historical EXors during burst (Giannini et al. 2024), shown with blue open circles. Additionally, quiescence data for 12 known EXors are plotted with red open circles. 
+ 
+ 
+ From this plot, we note several features:
+1. When in quiescence, all our sources, as well as known EXors, occupy the same parameter space as T Tauri or HAeBe stars.
+2. The variability observed in ’less active’ sources’ is consistent with that seen in T Tauri stars.
+3. During burst, four of the nine ’very active’ sources lie within the  locus  of EXor bursts, and two are at the upper end of the  locus  of T Tauri sources.
+4. The position of the Class I Gaia24beh (#14) is noteworthy, as its     L  acc   L_{\mathrm{acc}}     value is approximately one order of magnitude above the location of the EXor bursts. The Class I object Gaia21faq (#13) is within the  locus  of the EXors, while the     L  acc   L_{\mathrm{acc}}     of the other Class I source Gaia21fji (#15) appears consistent with an HAeBe star. 
+ 
+ 
+ The plot of      M  ˙   acc   \dot{M}_{\mathrm{acc}}     vs.     M  ∗   M_{\mathrm{*}}     shown in Figure   17   supports conclusions similar to those drawn from the     L  acc   L_{\mathrm{acc}}     vs.     L  ∗   L_{\mathrm{*}}     plot. In particular, all sources in their quiescent state are located within the parameter space of the T Tauri sources. During bursts, the ’very active’ objects are found to be on or slightly below the  locus  of EXor bursts, although with some exceptions.
+Unfortunately, we were unable to compute     M  ∗   M_{\mathrm{*}}     for the two Class I Gaia24beh and Gaia21faq, due to a lack of data needed to derive their spectral type and related parameters. For Gaia21fji, our estimates suggest values characteristic of intermediate-mass objects. 
+ 
+ 
+ From our analysis, we can draw two main conclusions. First, sources showing photometric variations of approximately 2 magnitudes in the optical are strong EY candidates. Second, when these objects are in quiescence, they do not show significant differences from classical T Tauri or HAeBe stars.
+Although our statistical sample is small, this finding supports the idea that all low- and intermediate-mass objects  may potentially  experience significant episodes of burst accretion.
+This variability could therefore be a key process contributing to the considerable spread observed in the relations between accretion and stellar parameters. 
+ 
+  
+  Figure 16:       L  acc   L_{\mathrm{acc}}     vs.     L  ∗   L_{\mathrm{*}}    . Sources in quiescence and in burst are colored in red and blue, respectively. Filled circles are sources with    Δ  \Delta    G    ≳  \gtrsim    2 or    Δ  \Delta    W1    ≳  \gtrsim    1, while triangles are sources with    Δ  \Delta    G    &lt;  &lt;    2 and    Δ  \Delta    W1    &lt;  &lt;    1. Gray and green shaded areas represent the  loci  of T Tauri (Manara et al. 2024) and HAeBe stars
+(Wichittanakom et al. 2020). The blue dotted line and the shaded area is the fit through a sample of historical EXor bursts (Giannini et al. 2024), plotted with blue (burst) and red (quiescence) open circles. The three Class I sources are indicated with their identification number, and the dotted line connects the data of source #15 for the two distance determinations. 
+ 
+  
+  Figure 17:        M  ˙   acc   \dot{M}_{\mathrm{acc}}     vs.     M  ∗   M_{\mathrm{*}}    . Colors and symbols have the same meaning as in Figure   16  . 
+ 
+ 
+ 
+ 
+  IX  Summary and Conclusions 
+
+ 
+ This paper presents the ten-year light curves and optical/near-infrared spectroscopic LBT follow-up for a sample of 16 sources alerted by Gaia between 2021 and 2024 (8 known YSOs and 8 YSO candidates). While our study was based on a small statistical sample and observations were limited by unfavorable atmospheric conditions and technical issues, we were able to achieve several key results, which are summarized below. 
+ 
+ 
+ 
+  1.  
+ 
+ In terms of spectral index, the sample is composed of three Class I sources, two flat spectrum sources, nine Class II sources, and two sources with unknown class. 
+  
+  2.  
+ 
+ The light curves of our sample can be classified into two distinct groups: those with clear peaks above a stable baseline (Gaia21bkw, Gaia22efa, Gaia22bvi, Gaia23bab, and Gaia24afw) and those exhibiting significant variability across the entire observation period (Gaia22ehn, Gaia22dbd, Gaia21arv, Gaia23bri, Gaia21ebu, Gaia21aul, Gaia23dhi, Gaia21faq, Gaia24beh, Gaia21fji, Gaia21csu). This complex nature of the light curves suggests that multiple processes likely contribute to the observed variability. 
+  
+  3.  
+ 
+ All sources display a SED characteristic of a YSO. Specifically, they show a peak in the near-infrared or even at longer wavelengths, along with a significant infrared excess. These characteristics strongly support the classification as genuine YSOs of the 8 objects classified by Gaia as ’YSO-candidates’. 
+  
+  4.  
+ 
+ Color-color diagrams indicate that the observed variability in most of the sources is primarily due to episodes of enhanced accretion, with changes in extinction playing a minor role. 
+  
+  5.  
+ 
+ The spectra show characteristics typical of YSOs, specifically a rising continuum in the optical range and the presence of emission lines. It is particularly notable that over half of the spectra display atomic forbidden lines. These lines are key indicators of gas in ejection, which is tightly linked to ongoing accretion. 
+  
+  6.  
+ 
+ We have derived the stellar parameters for most of our sources through the analysis of the continuum, emission lines, and SED. With the exception of Gaia21aul and Gaia21fji, which are intermediate-mass stars, our sample primarily consists of low-mass objects with Spectral Type K-M, and age from 0.1 to 5 Myr. 
+  
+  7.  
+ 
+ From the analysis of the light curves, we have identified as ’very active’ objects those exhibiting at least an episode of brightness increase with    Δ  \Delta   G   ≳  \gtrsim    2 mag, or    Δ  \Delta   W1   ≳  \gtrsim    1 mag. These sources not only show outbursts with the largest amplitudes but also experience brightness peaks more frequently, typically from three to five peaks within a ten-year period. This group includes the three Class I sources and the two flat-spectrum sources. 
+  
+  8.  
+ 
+ We have derived the accretion luminosity and the mass accretion rate in various phases of brightness from the luminosities of the accretion lines. For nine sources, we were able to determine these quantities during both quiescence and burst phases. Specifically, for Gaia21bkw and Gaia23bab, we observed an increase in accretion luminosity and mass accretion rate of more than two orders of magnitude during burst phases. In two sources (Gaia22dbd and Gaia21csu), the observed variability is likely mainly attributable to extinction variations. For the remaining sources, the increase in accretion parameters typically ranges from a factor of 5 to 30. 
+  
+  9.  
+ 
+ The plot     L  acc   L_{\mathrm{acc}}     vs.     L  ∗   L_{\mathrm{*}}     reveals that all our sources, when in quiescence, occupy the same parameter space as T Tauri or HAeBe stars. This result supports the idea that all low- and intermediate-mass objects may experience significant episodes of burst accretion. 
+  
+  10.  
+ 
+ When in burst, the ’very active’ sources fall in the parameter space of EXor bursts or close to the upper end of the T Tauri  locus , therefore being strong EY candidates. Notably, the Class I Gaia24beh exhibits an exceptionally high accretion luminosity, approximately an order of magnitude greater than EXors of comparable mass. Furthermore, the      M  ˙   acc   \dot{M}_{\mathrm{acc}}     vs.     M  ∗   M_{\mathrm{*}}     relation supports conclusions consistent with those drawn from     L  acc   L_{\mathrm{acc}}     vs.     L  ∗   L_{\mathrm{*}}     relation. 
+  
+ 
+ A significant advancement in our understanding of YSO variability is expected with the upcoming Legacy Survey on Space and Time (LSST  16    16 
+             16 
+            
+            
+            
+          https://rubinobservatory.org/   ), conducted by the Vera C. Rubin Observatory.
+The Rubin LSST’s rapid cadence and high sensitivity will allow for systematic coverage and monitoring of most known star-forming regions. When combined with spectroscopic monitoring
+from instruments like X-Shooter and SoXS at ESO, these observations will offer an unprecedented opportunity to determine the percentage of eruptive variables, especially in regions of moderate extinction. 
+ 
+ 
+ 
+  Appendix A  Notes on the individual sources 
+
+ 
+ In this Appendix we give some notes on the individual sources. Specifically,
+we report on : (a) distance determination with reference to Figures   1  -  2  ; (b) brightness level at the epoch of the LBT observation; (c) notes to the individual SED, with reference to Figures   7     −  -     10  . 
+ 
+   Gaia21bkw   
+ 
+ 
+  (a)  
+ 
+ Distance taken from the literature. 
+  
+  (b)  
+ 
+ Observed with LBT twice, once during quiescence and once in an intermediate state. 
+  
+  (c)  
+ 
+ SED with excess at wavelengths    ≳  \gtrsim    8    μ  \mu   m.
+The LBT photometric data in its quiescent state aligns well with the 2MASS , AllWISE, and Spitzer datasets. Furthermore, the data from the intermediate state show good agreement with the ZTF data. We also observe a blue excess. Notably, the Gaia photometric point during the burst phase does not match any other data points.
+A blackbody function (BB) with     T  eff   T_{\mathrm{eff}}     = 3190 K (as reported by Fiorellino et al. 2021), when reddened by     A  V   A_{V}    = 9.8 mag, provides a good fit to the quiescence photometric points across the optical to the mid-infrared range (Figure   7  , panel a). 
+  
+ 
+  
+   Gaia22efa   
+ 
+ 
+  (a)  
+ 
+ This star is in the Auriga-California Molecular cloud at distance between 450 and 510 pc. The source has a large distance of 922           +  619    −  187      {}_{-187}^{+619}   pc from Bailer-Jones et al. (2021, BJ21), and has a high RUWE of 2.29. The cluster NGC_1579 from Hunt &amp; Reffert (2024) has a median distance of 521 pc, while the extinction rises at 532 pc. We adopt this latter value as distance to Gaia22efa. 
+  
+  (b)  
+ 
+ Object observed during quiescence. 
+  
+  (c)  
+ 
+ The SED shows a notable excess at wavelengths greater than 3.4    μ  \mu   m (Figure   7  , panel b). The LUCI photometric data points are lower than the 2MASS data, which suggests a previous high brightness level that has not been observed since 2014. The BB function
+with     T  eff   T_{\mathrm{eff}}    = 3900 K, reddened by A  V   = 5.0 mag (as determined from the continuum fitting), provides a reasonable fit to the quiescent photometric data points across the optical to near-infrared spectrum. 
+  
+ 
+  
+   Gaia22bvi   
+ 
+ 
+  (a)  
+ 
+ Distance taken from the literature. 
+  
+  (b)  
+ 
+ Object observed in quiescence. 
+  
+  (c)  
+ 
+ The SED extends up to 160    μ  \mu   m based on Akari data and exhibits an excess at wavelengths longer than approximately 2.2    μ  \mu   m (as shown in Figure   7  , panel c). Our continuum fit indicates A  V   = 3.2 mag and     T  eff   T_{\mathrm{eff}}    = 3200 K, which aligns with the findings of Dahm &amp; Hillenbrand (2020). A BB function accurately fits the quiescent data from the optical range up to the    K  K    band photometry. Additionally, burst data are available from the Gaia, ZTF, and NEOWISE surveys. 
+  
+ 
+  
+   Gaia22ehn   
+ 
+ 
+  (a)  
+ 
+ The source is located in LDN 1536 in Taurus. We adopt the value estimated by Nagy et al. (in preparation) of 152 pc. 
+  
+  (b)  
+ 
+ Object observed in quiescence. 
+  
+  (c)  
+ 
+ The SED extends up to 160    μ  \mu   m (Akari data), showing excess at    λ  \lambda       ≳  \gtrsim    1.6    μ  \mu   m (Figure   7  , panel d). The BB fits nicely the optical and near-infrared photometries,     T  eff   T_{\mathrm{eff}}    = 3200 K and A  V   = 6.0 mag being derived from continuum fitting.
+The SED extends up to 160    μ  \mu   m based on Akari data and exhibits an excess at wavelengths longer than approximately 1.6    μ  \mu   m (as shown in Figure   7  , panel d). 
+  
+ 
+  
+   Gaia22dbd   
+ 
+ 
+  (a)  
+ 
+ We adopt the BJ21 distance of 345           +  7    −  5      {}_{-5}^{+7}    pc which matches that of Orion, where the source is located. 
+  
+  (b)  
+ 
+ This object was observed during an intermediate state of brightness. 
+  
+  (c)  
+ 
+ The photometric data in the SED (Figure   8  , panel a) correspond to four distinct brightness levels of the source. As can be seen, both blue and red excesses are present. In particular, the 2MASS data were acquired when the source was at its faintest state, and were specifically used by means of the [J-H] and [H-K  s  ] colors to determine A  V    = 7.0 mag during quiescence.     T  eff   T_{\mathrm{eff}}     has been estimated from the SED fit with a significant degree of uncertainty. 
+  
+ 
+  
+   Gaia21arv   
+ 
+ 
+  (a)  
+ 
+ The photogeometric distance is in agreement with that of Orion, where the object is located. The distance of 390   ±  \pm   12 pc is in agreement with the cluster NGC_1980. 
+  
+  (b)  
+ 
+ This object was observed solely with LUCI during a period of intermediate brightness. However, this brightness level does not appear to significantly exceed the 2MASS data points, which characterize its quiescent state. 
+  
+  (c)  
+ 
+ The SED shows a moderate excess that sharply decreases at mid-infrared wavelengths (Figure   8  , panel b). Our continuum fit yields     T  eff   T_{\mathrm{eff}}    = 4180 K, which aligns with the findings of Kounkel et al. (2019). The optical and    J  J   -band data are well-fitted by a BB function with a reddening of A  V    = 6.0 mag, consistent with the near-infrared colors. Additionally, the ZTF    g  g   -band photometry indicates a blue excess. 
+  
+ 
+  
+   Gaia23bri   
+ 
+ 
+  (a)  
+ 
+ Its BJ21 distance is 1974           +  671    −  396      {}_{-396}^{+671}    pc and its RUWE is 1.04. The proper motions in Fig.  1   suggest it can be a member of HSC_1421. Its median distance is 1514 pc. The spatial distribution and lower distance uncertainty also strengths this idea. The extinction rises at 1586 pc, which we adopt as distance. 
+  
+  (b)  
+ 
+ For this source we have an optical/near-infrared spectrum in quiescence and a near-infrared spectrum obtained when the source was in an intermediate brightness state, with magnitudes similar to those observed by 2MASS. 
+  
+  (c)  
+ 
+ This SED (Figure   8  , panel c) displays a remarkable infrared excess. A     T  eff   T_{\mathrm{eff}}    = 4330 K and A  V   =2.4 mag, as derived from the continuum fitting in quiescence, are used to plot the BB function, normalized to the LUCI datum in obtained in quiescence. This function is slightly above MODS and PAN-STARRS data points, maybe because the source was brighter at the time of LUCI observations. 
+  
+ 
+  
+   Gaia21ebu   
+ 
+ 
+  (a)  
+ 
+ The BJ21 distance is 1383           +  199    −  164      {}_{-164}^{+199}    pc. It is inside the Rosette Nebula (d    ∼  \sim    1300 pc) so the distance is in agreement with its location. The distance histogram agrees with the adopted distance as well. 
+  
+  (b)  
+ 
+ The source was observed in an intermediate state that shows little difference from both its quiescent and burst phases. 
+  
+  (c)  
+ 
+ The source exhibits an excess primarily in the AllWISE data at    λ  \lambda       ≳  \gtrsim    10    μ  \mu   m. A BB function, reddened by A  V   =3.0 mag as determined from the near-infrared colors, provides the best fit to the quiescence points for a temperature     T  eff   T_{\mathrm{eff}}    = 4900 K (as shown in   8  , panel d). 
+  
+ 
+  
+   Gaia21aul   
+ 
+ 
+  (a)  
+ 
+ The distance of 379           +  12    −  11      {}_{-11}^{+12}    pc from BJ21 aligns with the distance distribution of UPK_39 members. 
+  
+  (b)  
+ 
+ This object was observed during quiescence. 
+  
+  (c)  
+ 
+ The SED shows an excess extending up to 160    μ  \mu   m, based on Akari data. Our continuum fitting indicates     T  eff   T_{\mathrm{eff}}    = 5950 K and A  V   = 4.0 mag. The reddened BB function effectively fits the optical (Gaia, ZTF and MODS) and near-IR data. However, the PAN-STARRS data points are notably below the other observations, a trend also visible in the light curve. These data points can be accurately fitted using the same black body function, provided it is reddened by an A  V    of approximately 5 mag (Figure   9  , panel a). 
+  
+ 
+  
+   Gaia23bab   
+ 
+ 
+  (a)  
+ 
+ Distance taken from the literature. 
+  
+  (b)  
+ 
+ This source was observed both in quiescence and in burst. 
+  
+  (c)  
+ 
+ The SED in burst is already described in Giannini et al. (2024), while in this paper we present data obtained in quiescence (Figure   9  , panel b). The continuum fitting of the quiescence data provides     T  eff   T_{\mathrm{eff}}    = 3630 K and A  V   =3.2 mag. The reddened blackbody function fits the Gaia, MODS, LUCI, and 2MASS data. ZTF and PAN-STARRS photometries are below the fit, possibly due to source variability across the different surveys. 
+  
+ 
+  
+   Gaia23dhi   
+ 
+ 
+  (a)  
+ 
+ The photogeometric distance and the position angle of the proper motion vector suggests it is a member of HSC_432. We adopt the BJ21 distance of 2735           +  638    −  451      {}_{-451}^{+638}    pc. 
+  
+  (b)  
+ 
+ This object was observed during an intermediate state of brightness. 
+  
+  (c)  
+ 
+ The photometric data probe three distinct brightness levels, with the 2MASS data specifically representing the highest (Figure   9  , panel c). Through continuum fitting, we have estimated     T  eff   T_{\mathrm{eff}}    = 4800 K. The BB at this temperature, reddened by
+A  V   = 3.0 mag (as determined from near-infrared colors) provides a good fit to the optical Gaia, PAN-STARRS, and ZTF data. We have normalized this BB function using the photometric point in the    J  J   -band obtained with LUCI. 
+  
+ 
+  
+   Gaia24afw   
+ 
+ 
+  (a)  
+ 
+ Although the proper motion slightly differs to that of the cluster NGC_6823, distance suggests it is a member of it. We use the BJ21 distance of 2150           +  973    −  570      {}_{-570}^{+973}    pc. 
+  
+  (b)  
+ 
+ This object was observed during quiescence. 
+  
+  (c)  
+ 
+ The SED shows a peak around 3    μ  \mu   m, followed by a decline in the mid-infrared range, where a noticeable excess is present (Figure   9  , panel d). Our fit to the optical continuum indicates     T  eff   T_{\mathrm{eff}}    = 3630 K and A  V   = 4.0 mag. We have used these values to plot the reddened BB function, which provides a good fit through
+all the optical data. 
+  
+ 
+  
+   Gaia21faq   
+ 
+ 
+  (a)  
+ 
+ The star is in the Cygnus-X SFR at 1400 pc, which falls in the range of values from BJ21 (1190           +  474    −  258      {}_{-258}^{+474}    pc). 
+  
+  (b)  
+ 
+ This object has been observed during an intermediate state of brightness. 
+  
+  (c)  
+ 
+ The SED shows a steep increase with wavelengths up to approximately 3    μ  \mu   m, followed by a plateau at longer wavelengths (Figure   10  , panel a). The spectral index suggests that this is a Class I object. Analysis of 2MASS photometry indicates that Gaia21faq was in a fainter state about 30 years ago compared to its current brightness. Data from PAN-STARRS, ZTF, LBT, and AllWISE are consistent with each other, showing an intermediate brightness level relative to the peak of the Gaia light curve. The 2MASS colors indicate A  V   = 5.0 mag. A similar value is obtained from continuum fitting, suggesting that the extinction did not significantly change during the different brightness phases observed. No BB fit was performed. 
+  
+ 
+  
+   Gaia24beh   
+ 
+ 
+  (a)  
+ 
+ The spatial distribution shows that this source can be located on the edge of the cluster UPK_127. We use the distance 741           +  17    −  15      {}_{-15}^{+17}    pc from BJ21. 
+  
+  (b)  
+ 
+ Source observed during burst. 
+  
+  (c)  
+ 
+ The 2MASS data reveal a considerably fainter brightness phase for Gaia24beh compared to what has been observed over the following three decades, similar to the case of Gaia21faq. As illustrated in Figure   10  , (panel b), the SED exhibits a steep increase towards longer wavelengths, classifying Gaia24beh as a Class I source. The near-infrared color-color diagram in quiescence indicates an extinction of 10 magnitudes, which is higher than the value of 5.2 magnitudes estimated from continuum fitting in burst. This discrepancy suggests that a variation in extinction plays a part in the observed brightening. No BB fit was performed. 
+  
+ 
+  
+   Gaia21fji   
+ 
+ 
+  (a)  
+ 
+ The star is located toward Cygnus-L988, a cloud that supposedly has a distance of 600 pc, which aligns with both the peak of the histogram of LDN_988e and the extinction increases at 626 pc. The BJ21 distance is 225           +  22    −  18      {}_{-18}^{+22}    so it is separated from the other two estimates. We will adopt both the distances (Nagy et al., in preparation) 
+  
+  (b)  
+ 
+ This object was observed during burst. 
+  
+  (c)  
+ 
+ The photometric data of Gaia21fji suggest it is a Class I source (Figure   10  , panel c). The quiescent data are fitted by a BB at    T  T   =6000 K reddened by A  V   = 10.0 mag, in agreement with the SpT derived from the 370   −  -   450 nm fitting and the A  V    obtained from the near-infrared color-color diagram. 
+  
+ 
+  
+   Gaia21csu   
+ 
+ 
+  (a)  
+ 
+ This star is in LDN1218. The extinction rises at 856 pc, which aligns with the BJ21 distance of 834           +  93    −  78      {}_{-78}^{+93}   . 
+  
+  (b)  
+ 
+ This source was observed during quiescence with MODS and in an intermediate state with MODS and LUCI. 
+  
+  (c)  
+ 
+ In the SED (Figure   10  , panel d) we observe an excess at    λ  \lambda       ≳  \gtrsim    4.4    μ  \mu   m. Our continuum fitting indicates     T  eff   T_{\mathrm{eff}}    =3500 K and A  V   =3.8 mag, which fits most of the optical data. 
+  
+ 
+  
+ 
+ 
+ 
+ 
+  Appendix B  LBT photometry 
+
+ 
+ In this Appendix we show the tables of the optical (    g  ​  r  ​  i  ​  z   griz   ) and near-infrared (    J  ​  H  ​   K  s    JHK_{s}   ) magnitudes obtained with MODS and LUCI, respectively. 
+ 
+ 
+
+  Table 8:   Optical photometry.  
+ 
+ 
+ 
+ 
+  ID  
+  Source  
+  Date  
+  g  
+  r  
+  i  
+  z   
+ 
+ 
+ 
+  1  
+  Gaia21bkw  
+  2023 Mar 05  
+    &gt;  &gt;    20.4  a    
+  18.78  
+  16.3  a    
+  14.9  a     
+ 
+  2  
+  Gaia22efa  
+  2023 Oct 17  
+  18.8  
+  16.0  
+  14.3  
+  13.0   
+ 
+  3  
+  Gaia22bvi  
+  2023 Oct 19  
+  16.46  
+  14.72  
+  13.13  
+  12.02   
+ 
+  4  
+  Gaia22ehn  
+  2023 Oct 19  
+  20.19  
+  17.65  
+  15.46  
+  14.33   
+ 
+  5  
+  Gaia22dbd  
+  2024 Jan 10  
+  17.10  
+  15.63  
+  14.67  
+  14.08   
+ 
+  7  
+  Gaia23bri  
+  2023 Oct 19  
+  18.62  
+  17.61  
+  16.78  
+  16.06   
+ 
+  8  
+  Gaia21ebu  
+  2024 Jan 10  
+  16.75  
+  15.63  
+  14.95  
+  14.47   
+ 
+  9  
+  Gaia21aul  
+  2023 Jun 04  
+  14.59  
+  13.13  
+  12.02  
+  11.31   
+ 
+  10  
+  Gaia23bab  
+  2024 Apr 11  
+  -  
+  19.80  
+  17.46  
+  16.44   
+ 
+  11  
+  Gaia23dhi  
+  2024 Jun 07  
+  18.22  
+  17.30  
+  16.45  
+  15.88   
+ 
+  12  
+  Gaia24afw  
+  2024 Jun 07  
+  20.41  
+  18.78  
+  17.49  
+  16.70   
+ 
+  13  
+  Gaia21faq  
+  2023 Jun 04  
+  -  
+  18.39  
+  17.24  
+  16.38   
+ 
+  14  
+  Gaia24beh  
+  2024 Jun 08  
+  18.00  
+  15.69  
+  14.37  
+  13.51   
+ 
+  15  
+  Gaia21fji  
+  2023 Oct 19  
+  15.99  
+  14.61  
+  13.78  
+  13.13   
+ 
+  16  
+  Gaia21csu  
+  2022 Dec 17  
+  17.51  
+  16.27  
+  15.23  
+  14.78   
+ 
+  
+  
+  2023 Oct 19  
+  18.86  
+  17.77  
+  16.33  
+  15.35   
+ 
+     
+ 
+  Notes.   Errors are within 0.1 mag.    a   Taken from the ZTF catalog.  
+   
+ 
+ 
+
+  Table 9:   Infrared photometry.  
+ 
+ 
+ 
+ 
+  ID  
+  Source  
+  Date  
+  J  
+  H  
+  K  s     
+ 
+ 
+ 
+  1  
+  Gaia21bkw  
+  2021 Oct 15  
+  13.61  
+  11.83  
+  10.88   
+ 
+  
+  
+  2023 Feb 28  
+  12.48  
+  10.53  
+  9.50   
+ 
+  2  
+  Gaia22efa  
+  2023 Nov 23  
+  10.92  
+  9.84  
+  9.18   
+ 
+  3  
+  Gaia22bvi  
+  2023 Nov 22  
+  9.81  
+  9.10  
+  8.58   
+ 
+  5  
+  Gaia22dbd  
+  2024 Jan 09  
+  12.60  
+  11.53  
+  10.71   
+ 
+  6  
+  Gaia21arv  
+  2021 Oct 15  
+  12.74  
+  11.31  
+  10.44   
+ 
+  7  
+  Gaia23bri  
+  2023 Nov 23  
+  14.53  
+  -  
+  -   
+ 
+  
+  
+  2024 Jan 09  
+  13.80  
+  12.58  
+  11.47   
+ 
+  8  
+  Gaia21ebu  
+  2024 Jan 09  
+  13.05  
+  12.05  
+  11.54   
+ 
+  9  
+  Gaia21aul  
+  2023 Jun 04  
+  10.00  
+  8.82  
+  7.73   
+ 
+  10  
+  Gaia23bab  
+  2024 Apr 11  
+  14.11  
+  12.93  
+  12.29   
+ 
+  11  
+  Gaia23dhi  
+  2024 Jun 10  
+  14.79  
+  13.47  
+  12.56   
+ 
+  13  
+  Gaia21faq  
+  2023 Jun 04  
+  13.90  
+  12.05  
+  10.22   
+ 
+  16  
+  Gaia21csu  
+  2024 Jan 09  
+  13.17  
+  12.15  
+  11.70   
+ 
+     
+ 
+  Note.   Errors are within 0.2 mag.  
+   
+ 
+ 
+ 
+  Appendix C  LBT spectra 
+
+ 
+ Here we show the optical and near-infrared spectra of the sources of our sample. Quiescence, intermediate, and burst spectra are colored in red, green, and blue, respectively. Observation dates are indicated. Black stars are the photometric points obtained in the same night as the spectrum. The most important lines detected are labeled. 
+ 
+  
+  Figure 18:   Quiescence and intermediate state spectrum of Gaia21bkw.  
+ 
+  
+  Figure 19:   Quiescence spectrum of Gaia22efa. 
+ 
+  
+  Figure 20:   Quiescence spectrum of Gaia22bvi.  
+ 
+  
+  Figure 21:   Quiescence spectrum of Gaia22ehn. 
+ 
+  
+  Figure 22:   Intermediate state spectrum of Gaia22dbd. 
+ 
+  
+  Figure 23:   Intermediate state spectrum of Gaia21arv. 
+ 
+  
+  Figure 24:   Quiescence and intermediate state spectrum of Gaia23bri. 
+ 
+  
+  Figure 25:   Intermediate state spectrum of Gaia21ebu. 
+ 
+  
+  Figure 26:   Quiescence spectrum of Gaia21aul. 
+ 
+  
+  Figure 27:   Intermediate state spectrum of Gaia23dhi. 
+ 
+  
+  Figure 28:   Quiescence spectrum of Gaia24afw. 
+ 
+  
+  Figure 29:   Intermediate state spectrum of Gaia21faq.  
+ 
+  
+  Figure 30:   Burst spectrum of Gaia24beh. 
+ 
+  
+  Figure 31:   Burst spectrum of Gaia21fji. 
+ 
+  
+  Figure 32:   Quiescence and intermediate spectrum of Gaia21csu. 
+ 
+ 
+ 
+  Appendix D  Line fluxes 
+
+ 
+ In this Appendix we report the fluxes of Hydrogen
+(Table   10  ) and other accretion lines (Table   11  ), as well as fluxes of ejection lines (Table   12  ). 
+ 
+ 
+
+  Table 10:   Fluxes of main Hydrogen lines.  
+ 
+ 
+ 
+ 
+  Source  
+  Date  
+  H   δ  \delta     
+  H   γ  \gamma     
+  H   β  \beta     
+  H   α  \alpha     
+  Pa   δ  \delta     
+  Pa   γ  \gamma     
+  Pa   β  \beta     
+  Br   γ  \gamma      
+ 
+ 
+ 
+  
+  
+  F    ±  Δ   \pm\Delta   F (10  -16   erg s  -1   cm  -2  )  
+   
+ 
+  Gaia21bkw  
+  2021 Oct 15  
+  
+  
+  
+  
+  
+  5   ±  \pm   2  
+  11.3   ±  \pm   3.2  
+   
+ 
+  
+  2023 Feb 28  
+  
+  
+  
+  
+  
+  17.2   ±  \pm   1.9  
+  65.3   ±  \pm   3.2  
+  86.8   ±  \pm   4.1   
+ 
+  
+  2023 Mar 05  
+  
+  
+  
+  46.7   ±  \pm   0.4  
+  
+  
+  
+   
+ 
+  Gaia22efa  
+  2023 Oct 17  
+  1.7   ±  \pm   0.14  
+  2.2   ±  \pm   0.14  
+  9.4   ±  \pm   0.1  
+  318   ±  \pm   0.2  
+  
+  
+  
+   
+ 
+  Gaia22efa  
+  2023 Nov 23  
+  
+  
+  
+  
+    −  -    940   ±  \pm   49  
+    −  -    150   ±  \pm   49  
+    −  -    105   ±  \pm   38  
+    −  -    102   ±  \pm   47   
+ 
+  Gaia22bvi  
+  2023 Oct 19  
+  105.6   ±  \pm   1.1  
+  189.1   ±  \pm   1.4  
+  713.9   ±  \pm   1.1  
+  4736   ±  \pm   1.8  
+  
+  
+  
+   
+ 
+  
+  2023 Nov 23  
+  
+  
+  
+  
+    −  -    2320   ±  \pm   160  
+  488.6   ±  \pm   130  
+  1729   ±  \pm   80  
+   
+ 
+  Gaia22ehn  
+  2023 Oct 19  
+  2.6   ±  \pm   0.4  
+  4.1   ±  \pm   0.3  
+  19.6   ±  \pm   0.2  
+  288.0   ±  \pm   0.5  
+  
+  
+  
+   
+ 
+  Gaia22dbd  
+  2024 Jan 10  
+  
+  
+  13.5   ±  \pm   1.2  
+  96.8   ±  \pm   1.2  
+  
+  
+  
+   
+ 
+  Gaia21arv  
+  2021 Oct 15  
+  
+  
+  
+  
+  
+  
+  17.2   ±  \pm   4.6  
+  66.3   ±  \pm   11   
+ 
+  Gaia23bri  
+  2023 Oct 19  
+  
+  
+  
+  140.1   ±  \pm   0.9  
+  
+  
+  
+   
+ 
+  
+  2023 Nov 23  
+  
+  
+  
+  
+  
+  14.1   ±  \pm   1.7  
+  44.6   ±  \pm   1.7  
+   
+ 
+  
+  2024 Jan 09  
+  
+  
+  
+  
+  
+  23.6   ±  \pm   1.7  
+  78.3   ±  \pm   2.0  
+  40.5   ±  \pm   3   
+ 
+  Gaia21ebu  
+  2024 Jan 10  
+  
+  
+    −  -    12.5   ±  \pm   1.0  
+  31.8   ±  \pm   0.5  
+  
+  
+  
+   
+ 
+  Gaia21aul  
+  2023 Jun 04  
+    −  -    108   ±  \pm   10  
+    −  -    104   ±  \pm   7.4  
+    −  -    95.5   ±  \pm   8.8  
+  2429   ±  \pm   22  
+    −  -    852   ±  \pm   70  
+  907   ±  \pm   43  
+  2565   ±  \pm   88  
+  (   −  -   224) 442   ±  \pm   110   
+ 
+  Gaia23bab  
+  2024 Apr 11  
+  
+  
+  
+  25.7   ±  \pm   0.1  
+  7.8   ±  \pm   1.1  
+  13.0   ±  \pm   1.0  
+  13.1   ±  \pm   1.0  
+  9.1   ±  \pm   2.3   
+ 
+  Gaia23dhi  
+  2024 Jun 07  
+    −  -    6.1   ±  \pm   0.1  
+    −  -    5.2   ±  \pm   0.1  
+    −  -    7.5   ±  \pm   0.1  
+  3.1   ±  \pm   0.1  
+    −  -    33.4   ±  \pm   0.1  
+  
+    −  -    27    ±  \pm   0.1  
+    −  -    4.0   ±  \pm   0.1   
+ 
+  Gaia24afw  
+  2024 Jun 07  
+  
+  
+  1.1   ±  \pm   0.4  
+  36.9   ±  \pm   0.1  
+  
+  
+  
+   
+ 
+  Gaia21faq  
+  2023 Jun 04  
+  
+  
+  1.6   ±  \pm   0.4  
+  65.8   ±  \pm   0.6  
+  34.1   ±  \pm   1.9  
+  47.7   ±  \pm   1.2  
+  172.6   ±  \pm   1.4  
+  282.0   ±  \pm   2.3   
+ 
+  Gaia24beh  
+  2024 Jun 07  
+  17.8   ±  \pm   0.4  
+  33.6   ±  \pm   0.4  
+  132.7   ±  \pm   0.4  
+  2631   ±  \pm   1.1  
+  
+  
+  
+   
+ 
+  Gaia21fji  
+  2023 Oct 19  
+  (   −  -   18) 9.6   ±  \pm   1.7  
+  (   −  -   44) 28.5   ±  \pm   1.6  
+  236   ±  \pm   1.6  
+  7047   ±  \pm   3.3  
+  
+  
+  
+   
+ 
+  Gaia21csu  
+  2023 Oct 19  
+  
+  
+  6.4   ±  \pm   0.5  
+  26.9   ±  \pm   1.0  
+  
+  
+  
+   
+ 
+  
+  2024 Jan 09  
+  
+  
+  
+  
+  
+  
+  16.2   ±  \pm   2.4  
+   
+ 
+     
+ 
+  Note.   Negative numbers in parenthesis represent fluxes of absorption components.  
+   
+ 
+ 
+
+  Table 11:   Fluxes of other accretion lines.  
+ 
+ 
+ 
+ 
+  Source  
+  Date  
+  OI 8448  
+  HeI 4925  
+  HeI 5020  
+  HeI 5876  
+  CaII 8500  
+  CaII 8544  
+  CaII 8664   
+ 
+ 
+ 
+  
+  
+  F    ±  Δ   \pm\Delta   F (10  -16   erg s  -1   cm  -2  )  
+   
+ 
+  Gaia21bkw  
+  2023 Mar 05  
+  6.7   ±  \pm   0.4  
+  
+  
+  
+  11.5   ±  \pm   0.4  
+  9.9   ±  \pm   0.4  
+  8.8   ±  \pm   0.5   
+ 
+  Gaia22efa  
+  2023 Oct 17  
+  
+  
+  
+  
+  237   ±  \pm   0.2  
+  219   ±  \pm   0.2  
+  203   ±  \pm   0.2   
+ 
+  Gaia22bvi  
+  2023 Oct 19  
+  257.3   ±  \pm   1.7  
+  95.6   ±  \pm   1.1  
+  96.6   ±  \pm   1.0  
+  46.2   ±  \pm   1.8  
+  2576   ±  \pm   1.6  
+  2767   ±  \pm   2.0  
+  2415   ±  \pm   1.8   
+ 
+  Gaia22ehn  
+  2023 Oct 19  
+  
+  
+  
+  4.6   ±  \pm   0.7  
+  22.1   ±  \pm   0.7  
+  15.5   ±  \pm   0.6  
+  15.8   ±  \pm   0.5   
+ 
+  Gaia23bri  
+  2023 Oct 19  
+  6.1   ±  \pm   0.4  
+  
+  
+  
+  24.5   ±  \pm   0.6  
+  19.6   ±  \pm   0.7  
+  12.9   ±  \pm   0.6   
+ 
+  Gaia21aul  
+  2023 Jun 04  
+  402   ±  \pm   19  
+  
+  
+  
+  1230   ±  \pm   18  
+  978   ±  \pm   22  
+  771   ±  \pm   19   
+ 
+  Gaia23bab  
+  2024 Apr 11  
+  2.9   ±  \pm   0.1  
+  
+  
+  1.1   ±  \pm   0.1  
+  2.5   ±  \pm   0.1  
+  2.4   ±  \pm   0.1  
+  2.2   ±  \pm   0.1   
+ 
+  Gaia23dhi  
+  2024 Jun 10  
+  
+  
+  
+  
+  
+    −  -    6.8   ±  \pm   0.1  
+    −  -    3.9   ±  \pm   0.1   
+ 
+  Gaia21faq  
+  2023 Jun 04  
+  10.7   ±  \pm   0.6  
+  
+  
+  
+  107   ±  \pm   0.6  
+  104   ±  \pm   0.5  
+  94   ±  \pm   0.5   
+ 
+  Gaia24beh  
+  2024 Jun 07  
+  519.8   ±  \pm   0.6  
+  55.8   ±  \pm   0.4  
+  57.7   ±  \pm   0.4  
+  65.9   ±  \pm   0.5  
+  2886   ±  \pm   0.7  
+  2947   ±  \pm   0.7  
+  2538   ±  \pm   0.7   
+ 
+  Gaia21fji  
+  2023 Oct 19  
+  744.2   ±  \pm   3.3  
+  84.6   ±  \pm   1.8  
+  112.3   ±  \pm   1.9  
+  
+  76.7   ±  \pm   2.4  
+  84.2   ±  \pm   3.0  
+  81.4   ±  \pm   3.2   
+ 
+     
+ 
+  Note.   Negative numbers in parenthesis represent fluxes of absorption components.  
+   
+ 
+ 
+
+  Table 12:   Fluxes of main ejection lines.  
+ 
+ 
+ 
+ 
+  Source  
+  Date  
+  HeI 1.08  
+  [OI]6300  
+  [SII]6732  
+  [NI]1.04  
+  [NII]6584  
+  [FeII]1.25  
+  H 2  2.12   
+ 
+  
+  
+  F    ±  Δ   \pm\Delta   F (10  -16   erg s  -1   cm  -2  )   
+ 
+ 
+ 
+  Gaia21bkw  
+  2021 Oct 15  
+  24.0   ±  \pm   1.8  
+  
+  
+  
+  
+  
+   
+ 
+  
+  2023 Feb 28  
+  (   −  -   8) 26.0   ±  \pm   1.6  
+  
+  
+  
+  
+  
+   
+ 
+  Gaia22efa  
+  2023 Nov 23  
+    −  -    721   ±  \pm   39  
+  
+  
+  
+  
+  
+   
+ 
+  Gaia22bvi  
+  2023 Oct 19  
+  
+  190.5   ±  \pm   1.7  
+  
+  
+  
+  
+   
+ 
+  
+  2023 Nov 23  
+    −  -    933   ±  \pm   67  
+  
+  
+  
+  
+  
+   
+ 
+  Gaia22ehn  
+  2023 Oct 19  
+  
+  83.9   ±  \pm   0.6  
+  20.4   ±  \pm   0.6  
+  
+  11.0   ±  \pm   0.6  
+  
+   
+ 
+  Gaia21arv  
+  2021 Oct 15  
+  (   −  -   24.3) 33.5   ±  \pm   4.1  
+  
+  
+  
+  
+  
+  35.1   ±  \pm   0.6   
+ 
+  Gaia23bri  
+  2023 Oct 19  
+  
+  2.2   ±  \pm   0.4  
+  
+  
+  
+  
+   
+ 
+  
+  2023 Nov 23  
+  37.2   ±  \pm   1.3  
+  
+  
+  
+  
+  
+   
+ 
+  
+  2024 Jan 09  
+  37.9   ±  \pm   1.7  
+  
+  
+  
+  
+  
+   
+ 
+  Gaia21ebu  
+  2024 Jan 09  
+    −  -    51.2   ±  \pm   1.1  
+  
+  
+  
+  
+  
+   
+ 
+  Gaia21aul  
+  2023 Jun 04  
+  (   −  -   53.9) 16.7   ±  \pm   43  
+  24.7   ±  \pm   18  
+  
+  
+  
+  
+   
+ 
+  Gaia23bab  
+  2024 Apr 11  
+  11.4   ±  \pm   1.0  
+  0.5   ±  \pm   0.1  
+  
+  
+  
+  
+   
+ 
+  Gaia23dhi  
+  2024 Jun 07  
+    −  -    33.4   ±  \pm   9.1  
+  
+  
+  
+  
+  
+   
+ 
+  Gaia24afw  
+  2024 Jun 07  
+  
+  1.5   ±  \pm   0.1  
+  
+  
+  
+  
+   
+ 
+  Gaia21faq  
+  2023 Jun 04  
+  
+  35.6   ±  \pm   0.5  
+  11.7   ±  \pm   0.5  
+  71.2   ±  \pm   1.8  
+  
+  96.5   ±  \pm   1.2  
+  184.5   ±  \pm   2.5   
+ 
+  Gaia24beh  
+  2024 Jun 07  
+  
+  94.7   ±  \pm   0.6  
+  17.8   ±  \pm   0.7  
+  
+  
+  
+   
+ 
+  Gaia21fji  
+  2023 Oct 19  
+  
+  198.2   ±  \pm   2.8  
+  56.0   ±  \pm   3.3  
+  
+  
+  
+   
+ 
+  Gaia21csu  
+  2023 Oct 19  
+  
+  19.4   ±  \pm   1.1  
+  13.8   ±  \pm   0.9  
+  
+  
+  
+   
+ 
+     
+ 
+  Note.   Negative numbers in parenthesis represent fluxes of absorption components.  
+   
+ 
+ 
+ We acknowledge ESA Gaia, DPAC and the Photometric Science Alerts Team (http://gsaweb.ast.cam.ac.uk/alerts). This work has made use of data from the European Space Agency (ESA) mission
+ Gaia  ( https://www.cosmos.esa.int/gaia ), processed by the  Gaia 
+Data Processing and Analysis Consortium (DPAC,
+ https://www.cosmos.esa.int/web/gaia/dpac/consortium ). Funding for the DPAC
+has been provided by national institutions, in particular the institutions
+participating in the  Gaia  Multilateral Agreement.
+We acknowledge support from the Large Grant INAF 2022 “YSOs Outflows, Disks and Accretion: towards a global framework for the evolution of planet forming systems (YODA)” and from PRIN-MUR 2022 20228JPA3A “The path to star and planet formation in the JWST era (PATH)”.
+This project has received funding from the European Research Council (ERC) via the ERC Synergy Grant ECOGAL (grant 855130). Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the European Research Council Executive Agency. Neither the European Union nor the granting authority can be held responsible for them.
+We acknowledge the Hungarian National Research, Development and Innovation Office grant OTKA FK 146023. We acknowledge support from the ESA PRODEX contract nr. 4000132054. Zs. N. was supported by the János Bolyai Research Scholarship of the Hungarian Academy of Sciences.
+This research has made use of the Spanish Virtual Observatory (https://svo.cab.inta-csic.es) project funded by MCIN/AEI/10.13039/501100011033/ through grant PID2020-112949GB-I00.
+
+ 
+  
+ 
+ References 
+
+ 
+      
+  [1] 
+  Alcalá, J. M., Manara, C. F., Natta, A., et al. 2017, A&amp;A, 600, A20. doi:10.1051/0004-6361/201629929
+
+  
+      
+  [2] 
+  Alcalá, J. M., Natta, A., Manara, C. F., et al. 2014, A&amp;A, 561, A2. doi:10.1051/0004-6361/201322254
+
+  
+      
+  [3] 
+  Aspin, C. &amp; Reipurth, B. 2003, AJ, 126, 6, 2936. doi:10.1086/379172
+
+  
+      
+  [4] 
+  Audard, M., Ábrahám, P., Dunham, M. M., et al. 2014, Protostars and Planets VI, 387. doi:10.2458/azu_uapress_9780816531240-ch017
+
+  
+      
+  [5] 
+  Bae, J., Hartmann, L., Zhu, Z., et al. 2014, ApJ, 795, 1, 61. doi:10.1088/0004-637X/795/1/61
+
+  
+      
+  [6] 
+  Bailer-Jones, C. A. L., Rybizki, J., Fouesneau, M., et al. 2021, AJ, 161, 147. doi:10.3847/1538-3881/abd806
+
+  
+      
+  [7] 
+  Bell, K. R. &amp; Lin, D. N. C. 1994, ApJ, 427, 987. doi:10.1086/174206
+
+  
+      
+  [8] 
+  Bellm, E. C., Kulkarni, S. R., Graham, M. J., et al. 2019, PASP, 131, 995, 018002. doi:10.1088/1538-3873/aaecbe
+
+  
+      
+  [9] 
+  Bonnell, I. &amp; Bastien, P. 1992, ApJ, 401, L31. doi:10.1086/186663
+
+  
+      
+  [10] 
+  Borchert, E. M. A., Price, D. J., Pinte, C., et al. 2022, MNRAS, 517, 3, 4436. doi:10.1093/mnras/stac2872
+
+  
+      
+  [11] 
+  Bouvier, J., Alencar, S. H. P., Boutelier, T., et al. 2007, A&amp;A, 463, 3, 1017. doi:10.1051/0004-6361:20066021
+
+  
+      
+  [12] 
+  Caratti o Garatti, A., Stecklum, B., Garcia Lopez, R., et al. 2017, Nature Physics, 13, 3, 276. doi:10.1038/nphys3942
+
+  
+      
+  [13] 
+  Cardelli, J. A., Clayton, G. C., &amp; Mathis, J. S. 1989, ApJ, 345, 245. doi:10.1086/167900
+
+  
+      
+  [14] 
+  Chambers, K. C., Magnier, E. A., Metcalfe, N., et al. 2016, , arXiv:1612.05560. doi:10.48550/arXiv.1612.05560
+
+  
+      
+  [15] 
+  Connelley, M. S. &amp; Reipurth, B. 2018, ApJ, 861, 2, 145. doi:10.3847/1538-4357/aaba7b
+
+  
+      
+  [16] 
+  Contreras Peña, C., Lee, J.-E., Lee, H.-G., et al. 2025, ApJ, 987, 1, 23. doi:10.3847/1538-4357/add25f
+
+  
+      
+  [17] 
+  Contreras Peña, C., Lee, J.-E., Herczeg, G., et al., 2025, JKAS, arXiv:2509.24876
+
+  
+      
+  [18] 
+  Cruz-Sáenz de Miera, F., Kóspál, Á., Ábrahám, P., et al. 2022, ApJ, 927, 125. doi:10.3847/1538-4357/
+
+  
+      
+  [19] 
+  Cruz-Sáenz de Miera, F., Kóspál, Á., Abrahám, P., et al. 2023, A&amp;A, 678, A88. doi:10.1051/0004-6361/202347063
+
+  
+      
+  [20] 
+  Cutri, R. M., Mainzer, A., Conrow, T., et al. 2015, Explanatory Supplement to the NEOWISE Data Release Products, 1.
+
+  
+      
+  [21] 
+  Dahm, S. E. &amp; Hillenbrand, L. A. 2020, AJ, 160, 6, 278. doi:10.3847/1538-3881/abbfa2
+
+  
+      
+  [22] 
+  Dong, R., Liu, H. B., Cuello, N., et al. 2022, Nature Astronomy, 6, 331. doi:10.1038/s41550-021-01558-y
+
+  
+      
+  [23] 
+  Dullemond, C. P., Küffmeier, M., Goicovic, F., et al. 2019, A&amp;A, 628, A20. doi:10.1051/0004-6361/201832632
+
+  
+      
+  [24] 
+  Edenhofer, G., Zucker, C., Frank, P. et al. 2024, A&amp;A, 685, A82. doi:10.1051/0004-6361/202347628
+
+  
+      
+  [25] 
+  Fiorellino, E., Ábrahám, P., Kóspál, Á., et al. 2024, A&amp;A, 686, A160. doi:10.1051/0004-6361/202347777
+
+  
+      
+  [26] 
+  Fiorellino, E., Manara, C. F., Nisini, B., et al. 2021, A&amp;A, 650, A43. doi:10.1051/0004-6361/202039264
+
+  
+      
+  [27] 
+  Fischer, W. J., Hillenbrand, L. A., Herczeg, G. J., et al. 2023, Protostars and Planets VII, 534, 355. doi:10.48550/arXiv.2203.11257
+
+  
+      
+  [28] 
+  Fischer, W. J., Safron, E., &amp; Megeath, S. T. 2019, ApJ, 872, 2, 183. doi:10.3847/1538-4357/ab01dc
+
+  
+      
+  [29] 
+  Gaia Collaboration, Prusti, T., de Bruijne, J. H. J., et al. 2016, A&amp;A, 595, A1. doi:10.1051/0004-6361/201629272
+
+  
+      
+  [30] 
+  Gargiulo, A., Fumana, M., Bisogni, S., et al. 2022, MNRAS, 514, 2902. doi:10.1093/mnras/stac1065
+
+  
+      
+  [31] 
+  Giannini, T., Giunta, A., Gangi, M., et al. 2022, ApJ, 929, 2, 129. doi:10.3847/1538-4357/ac5a49
+
+  
+      
+  [32] 
+  Giannini, T., Schisano, E., Nisini, B., et al. 2024, ApJ, 967, 1, 41. doi:10.3847/1538-4357/ad39e2
+
+  
+      
+  [33] 
+  Ghosh, A., Sharma, S., Ninan, J. P., et al. 2022, ApJ, 926, 1, 68. doi:10.3847/1538-4357/ac41c2
+
+  
+      
+  [34] 
+  Green, G. M. 2018, The Journal of Open Source Software, 3, 695, doi:10.21105/joss.00695
+
+  
+      
+  [35] 
+  Green, G. M., Schlafly, E., Zucker, C. et al. 2019, ApJ, 887, 93. doi:10.3847/1538-4357/ab5362
+
+  
+      
+  [36] 
+  Greene, T. P. &amp; Lada, C. J. 1996, AJ, 112, 2184. doi:10.1086/118173
+
+  
+      
+  [37] 
+  Gullbring, E., Hartmann, L., Briceño, C., et al. 1998, ApJ, 492, 1, 323. doi:10.1086/305032
+
+  
+      
+  [38] 
+  Jayasinghe, T., Kochanek, C. S., Stanek, K. Z., et al. 2018, MNRAS, 477, 3, 3145. doi:10.1093/mnras/sty838
+
+  
+      
+  [39] 
+  Hartmann, L. &amp; Kenyon, S. J. 1996, ARA&amp;A, 34, 207. doi:10.1146/annurev.astro.34.1.207
+
+  
+      
+  [40] 
+  Hartmann, L., Calvet, N., Gullbring, E., et al. 1998, ApJ, 495, 1, 385. doi:10.1086/305277
+
+  
+      
+  [41] 
+  Herbig, G. H. 1977, ApJ, 217, 693. doi:10.1086/155615
+
+  
+      
+  [42] 
+  Herbig, G. H. 1989, European Southern Observatory Conference and Workshop Proceedings, 33, 233.
+
+  
+      
+  [43] 
+  Hernández, J., Calvet, N., Hartmann, L., et al. 2005, AJ, 129, 856. doi:10.1086/426918
+
+  
+      
+  [44] 
+  Hillenbrand, L. A., Contreras Peña, C., Morrell, S., et al. 2018, ApJ, 869, 146. doi:10.3847/1538-4357/aaf414
+
+  
+      
+  [45] 
+  Hillenbrand, L. A., Reipurth, B., Connelley, M., et al. 2019, AJ, 158, 6, 240. doi:10.3847/1538-3881/ab4e16
+
+  
+      
+  [46] 
+  Hodapp, K. W., Denneau, L., Tucker, M., et al. 2020, AJ, 160, 4, 164. doi:10.3847/1538-3881/abad96
+
+  
+      
+  [47] 
+  Hodapp, K. W., Reipurth, B., Pettersson, B., et al. 2019, AJ, 158, 241. doi:10.3847/1538-3881/ab471a
+
+  
+      
+  [48] 
+  Hodgkin, S. T., Harrison, D. L., Breedt, E., et al. 2021, A&amp;A, 652, A76. doi:10.1051/0004-6361/202140735
+
+  
+      
+  [49] 
+  Hubbard, A. 2017, MNRAS, 465, 2, 1910. doi:10.1093/mnras/stw2882
+
+  
+      
+  [50] 
+  Hunt, E. L. &amp; Reffert, S. 2024, A&amp;A, 686, A42. doi:10.1051/0004-6361/202348662
+
+  
+      
+  [51] 
+  Hunter, T. R., Brogan, C. L., MacLeod, G., et al. 2017, Submillimeter Array Newsletter, 24, 2.
+
+  
+      
+  [52] 
+  Kadam, K., Vorobyov, E., Regály, Z., et al. 2020, ApJ, 895, 1, 41. doi:10.3847/1538-4357/ab8bd8
+
+  
+      
+  [53] 
+  Kennedy, G. M., Kenworthy, M. A., Pepper, J., et al. 2017, Royal Society Open Science, 4, 1, 160652. doi:10.1098/rsos.160652
+
+  
+      
+  [54] 
+  Kounkel, M., Covey, K., Moe, M., et al. 2019, AJ, 157, 5, 196. doi:10.3847/1538-3881/ab13b
+
+  
+      
+  [55] 
+  Kraus, A. L. &amp; Hillenbrand, L. A. 2007, AJ, 134, 6, 2340. doi:10.1086/522831
+
+  
+      
+  [56] 
+  Lee, Y.-H., Johnstone, D., Lee, J.-E., et al. 2021, ApJ, 920, 2, 119. doi:10.3847/1538-4357/ac1679
+
+  
+      
+  [57] 
+  Lodato, G. &amp; Clarke, C. J. 2004, MNRAS, 353, 3, 841. doi:10.1111/j.1365-2966.2004.08112.x
+
+  
+      
+  [58] 
+  Lorenzetti, D., Giannini, T., Larionov, V. M., et al. 2007, ApJ, 665, 2, 1182. doi:10.1086/519764
+
+  
+      
+  [59] 
+  Mamajek, E. E., Barenfeld, S. A., Ivanov, V. D., et al. 2015, ApJ, 800, 1, L17. doi:10.1088/2041-8205/800/1/L17
+
+  
+      
+  [60] 
+  Mainzer, A., Bauer, J., Grav, T., et al. 2011, ApJ, 731, 1, 53. doi:10.1088/0004-637X/731/1/53
+
+  
+      
+  [61] 
+  Manara, C. F., Frasca, A., Venuti, L., et al. 2021, A&amp;A, 650, A196. doi:10.1051/0004-6361/202140639
+
+  
+      
+  [62] 
+  Marton, G., Abraham, P., Szegedi-Elek, E., et al. 2019, VizieR Online Data Catalog, 2360. II/360
+
+  
+      
+  [63] 
+  Megeath, S. T., Gutermuth, R., Muzerolle, J., et al. 2012, AJ, 144, 6, 192. doi:10.1088/0004-6256/144/6/192
+
+  
+      
+  [64] 
+  Meyer, M. R., Calvet, N., &amp; Hillenbrand, L. A. 1997, AJ, 114, 288. doi:10.1086/118474
+
+  
+      
+  [65] 
+  Minniti, D., Lucas, P. W., Emerson, J. P., et al. 2010, New A, 15, 5, 433. doi:10.1016/j.newast.2009.12.002
+
+  
+      
+  [66] 
+  Murakami, H., Baba, H., Barthel, P., et al. 2007, PASJ, 59, S369. doi:10.1093/pasj/59.sp2.S369
+
+  
+      
+  [67] 
+  Nagy, Z., Kóspál, Á., Ábrahám, P., et al. 2025, ApJ, 987, 1, 37. doi:10.3847/1538-4357/add68e
+
+  
+      
+  [68] 
+  Nagy, Z., Park, S., Ábrahám, P., et al. 2023, MNRAS, 524, 3, 3344. doi:10.1093/mnras/stad2019
+
+  
+      
+  [69] 
+  Nayakshin, S., Cruz Sáenz de Miera, F., Kóspál, Á., et al. 2024, MNRAS, 530, 2, 1749. doi:10.1093/mnras/stae877
+
+  
+      
+  [70] 
+  Nayakshin, S., Owen, J. E., &amp; Elbakyan, V. 2023, MNRAS, 523, 1, 385. doi:10.1093/mnras/stad1392
+
+  
+      
+  [71] 
+  Park, S., Kóspál, Á., Ábrahám, P., et al. 2022, ApJ, 941, 165. doi:10.3847/1538-4357/aca01e
+
+  
+      
+  [72] 
+  Pecaut, M. J. &amp; Mamajek, E. E. 2013, ApJS, 208, 1, 9. doi:10.1088/0067-0049/208/1/9
+
+  
+      
+  [73] 
+  Pogge, R. W., Atwood, B., Brewer, D. F., et al. 2010, Proc. SPIE, 7735, 77350A
+
+  
+      
+  [74] 
+  Rieke, G. H., Young, E. T., Engelbracht, C. W., et al. 2004, ApJS, 154, 1, 25. doi:10.1086/422717
+
+  
+      
+  [75] 
+  Safron, E. J., Fischer, W. J., Megeath, S. T., et al. 2015, ApJ, 800, 1, L5. doi:10.1088/2041-8205/800/1/L5
+
+  
+      
+  [76] 
+  Seifert, W., Appenzeller, I., Baumeister, H., et al. 2003, Proc. SPIE, 4841, 962
+
+  
+      
+  [77] 
+  Siess, L., Dufour, E., &amp; Forestini, M. 2000, A&amp;A, 358, 593. doi:10.48550/arXiv.astro-ph/0003477
+
+  
+      
+  [78] 
+  Siwak, M., Hillenbrand, L. A., Kóspál, Á., et al. 2023, MNRAS, 524, 4, 5548. doi:10.1093/mnras/stad2135
+
+  
+      
+  [79] 
+  Skrutskie, M. F., Cutri, R. M., Stiening, R., et al. 2006, AJ, 131, 2, 1163. doi:10.1086/498708
+
+  
+      
+  [80] 
+  Szegedi-Elek, E., Ábrahám, P., Wyrzykowski, Ł., et al. 2020, ApJ, 899, 130. doi:10.3847/1538-4357/aba129
+
+  
+      
+  [81] 
+  Tripicchio, A., Severino, G., Covino, E., et al. 1997, A&amp;A, 327, 681.
+
+  
+      
+  [82] 
+  Venuti, L., Bouvier, J., Flaccomio, E., et al. 2014, A&amp;A, 570, A82. doi:10.1051/0004-6361/201423776
+
+  
+      
+  [83] 
+  Vorobyov, E. I. &amp; Basu, S. 2015, ApJ, 805, 2, 115. doi:10.1088/0004-637X/805/2/115
+
+  
+      
+  [84] 
+  Wichittanakom, C., Oudmaijer, R. D., Fairlamb, J. R., et al. 2020, MNRAS, 493, 1, 234. doi:10.1093/mnras/staa169
+
+  
+      
+  [85] 
+  Wright, E. L., Eisenhardt, P. R. M., Mainzer, A. K., et al. 2010, AJ, 140, 6, 1868. doi:10.1088/0004-6256/140/6/1868
+
+  
+      
+  [86] 
+  Zakri, W., Megeath, S. T., Fischer, W. J., et al. 2022, ApJ, 924, 2, L23. doi:10.3847/2041-8213/ac46ae
+
+  
+      
+  [87] 
+  Zhu, Z., Hartmann, L., Gammie, C., et al. 2009, ApJ, 701, 1, 620. doi:10.1088/0004-637X/701/1/620
+
+  
+    
+ 
+ 
+ 
+ 
+ 
+ 
+   
+    Experimental support, please
+     view the build logs 
+    for errors. Generated by
+     
+       
+        L
+         A 
+        T
+         E 
+       
+       xml 
+       
+     .
+   
+   
+     Instructions for reporting errors 
+     We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+      support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+      methods listed below: 
+     
+       Click the "Report Issue"  ( 
+             
+           )  button, located in the page header. 
+     
+      Tip:  You can select the relevant text first, to include it in your report. 
+     Our team has already identified  the following issues . We appreciate your time reviewing and reporting rendering errors we
+      may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+      should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+      all. 
+     Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a  list of packages that need conversion , and welcome  developer contributions . 
+   
+  
+   
+     
+       
+        We gratefully acknowledge support from our   major funders  ,
+          member institutions   ,    ,
+        and all contributors.
+       
+       
+         About   &middot; 
+         Help   &middot; 
+         Contact   &middot; 
+         Subscribe   &middot; 
+         Copyright   &middot; 
+         Privacy   &middot; 
+         Accessibility   &middot; 
+         Operational Status  (opens in new tab)  
+       
+     
+   
+  
+   
+      
+       
+     
+   
+  
+ 

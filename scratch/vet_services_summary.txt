@@ -1,0 +1,22 @@
+﻿===== 423817344029845632
+-- VSX 200 https://vsx.aavso.org/index.php?view=api.list&ra=13.368083&dec=56.672482&radius=0.0083&format=json
+{"VSXObjects":[]}
+-- ASASSN 200 https://asassn-v3.ifa.hawaii.edu/v3/stars/cone?ra=13.368083&dec=56.672482&r=10
+{"serve_id":"db0f41e10a70de2f","ra":13.368083,"dec":56.672482,"r":10.0,"truncated":false,"rows":[]}
+-- SIMBAD-CDS 404 https://simbad.cds.unistra.fr/simbad/sim-coo?Coord=13.368083%20%2B56.672482&Radius=10&Radius.unit=arcsec&output.format=ASCII
+-- SIMBAD-HARV None https://simbad.harvard.edu/simbad/sim-coo?Coord=13.368083%20%2B56.672482&Radius=10&Radius.unit=arcsec&output.format=ASCII
+ReadTimeout(ReadTimeoutError("HTTPSConnectionPool(host='simbad.harvard.edu', port=443): Read timed out. (read timeout=40)"))
+===== 190305847655407872
+-- VSX 200 https://vsx.aavso.org/index.php?view=api.list&ra=83.091152&dec=37.684257&radius=0.0083&format=json
+{"VSXObjects":[]}
+-- ASASSN 200 https://asassn-v3.ifa.hawaii.edu/v3/stars/cone?ra=83.091152&dec=37.684257&r=10
+{"serve_id":"db0f41e10a70de2f","ra":83.091152,"dec":37.684257,"r":10.0,"truncated":false,"rows":[{"star_id":1716397,"name":"AV3_053221.88+374103.3","ra":83.0911517,"dec":37.6842574,"pmra":0.55,"pmdec":-1.47,"mag":15.706268604,"mag_err":0.0143216492038,"n_fields":3,"sep_arcsec":0.0016745497424369112,"n_epochs_g":4778,"n_epochs_V":933}]}
+-- SIMBAD-CDS 404 https://simbad.cds.unistra.fr/simbad/sim-coo?Coord=83.091152%20%2B37.684257&Radius=10&Radius.unit=arcsec&output.format=ASCII
+-- SIMBAD-HARV None https://simbad.harvard.edu/simbad/sim-coo?Coord=83.091152%20%2B37.684257&Radius=10&Radius.unit=arcsec&output.format=ASCII
+ReadTimeout(ReadTimeoutError("HTTPSConnectionPool(host='simbad.harvard.edu', port=443): Read timed out. (read timeout=40)"))
+===== 589144993319723520
+-- VSX 200 https://vsx.aavso.org/index.php?view=api.list&ra=141.123888&dec=9.171586&radius=0.0083&format=json
+{"VSXObjects":{"VSXObject":[{"Name":"ASAS J092430+0910.3","RA2000":"141.12379","Declination2000":"9.17169","ProperMotionRA":"15.9000","ProperMotionDec":"-18.6000","VariabilityType":"EC","Period":"0.63351","Epoch":"2452391.94","MaxMag":"10.6 V","MinMag":"(0.3) V","Category":"Variable","OID":"89339","Constellation":"Leo"}]}}
+-- ASASSN 200 https://asassn-v3.ifa.hawaii.edu/v3/stars/cone?ra=141.123888&dec=9.171586&r=10
+{"serve_id":"db0f41e10a70de2f","ra":141.123888,"dec":9.171586,"r":10.0,"truncated":false,"rows":[{"star_id":10588871,"name":"AV3_092429.73+091017.7","ra":141.1238792,"dec":9.171596,"pmra":15.2,"pmdec":-18.63,"mag":10.812758811,"mag_err":0.0344647153744,"n_fields":1,"sep_arcsec":0.04768778301193482,"n_epochs_g":4496,"n_epochs_V":1070}]}
+-- SIMBAD-CDS 404 https://simbad.cds.unistra.fr/simbad/sim-coo?Coord=141.123888%20%2B9.171586&Radius=10&Radius.unit=arcsec&output.format=ASCII

@@ -1,0 +1,61 @@
+2607.00264 | Gaia Data Release 4 from the Final Luminosity Age Mass Estimator algorithm .
+NOT_ON_ARXIV_FOUND | Gaia Data Release 4: A Gaia view of massive and intermediate-mass stars .
+2612.02744 | Gaia Data Release 4: A Galactic Census of Stellar Magnetic Activity .
+NOT_ON_ARXIV_FOUND | Gaia Data Release 4: A neural network’s view on organizing 100 million variable sources from photometry and spectroscopy .
+NOT_ON_ARXIV_FOUND | Gaia Data Release 4: A tentative recipe for the parallax bias versus magnitude, colour, and position .
+NOT_ON_ARXIV_FOUND | Gaia Data Release 4: AVU/BAM in first 66 months of Gaia operations .
+2612.02820 | Gaia Data Release 4: Astrometric orbit determination for exoplanet discovery .
+2612.05719 | Gaia Data Release 4: Astrometric processing of resolved pairs .
+NOT_ON_ARXIV_FOUND | Gaia Data Release 4: Astrometry of the brightest stars from non-nominal observations .
+NOT_ON_ARXIV_FOUND | Gaia Data Release 4: BP/RP spectra calibration and catalogue .
+2612.03491 | Gaia Data Release 4: Characterising the variability of young stellar objects .
+2612.03531 | Gaia Data Release 4: Classical pulsating stars, a gold mine for exploring the Milky Way in space and time .
+2612.03488 | Gaia Data Release 4: Crowded-Field Image Analysis .
+NOT_ON_ARXIV_FOUND | Gaia Data Release 4: Derivation and publication of RVS data products .
+2612.03891 | Gaia Data Release 4: Diffuse light imaging .
+2612.04279 | Gaia Data Release 4: Dormant black holes discovered in binaries .
+2612.04042 | Gaia Data Release 4: Epoch Radial Velocity Spectrometer spectra and radial velocities .
+NOT_ON_ARXIV_FOUND | Gaia Data Release 4: Exoplanet orbit processing with radial velocity constraints .
+2612.03817 | Gaia Data Release 4: External calibration of BP/RP low-resolution spectroscopic data .
+2612.04025 | Gaia Data Release 4: From the Magellanic Clouds to M31 and M33 .
+NOT_ON_ARXIV_FOUND | Gaia Data Release 4: Gaia Celestial Reference Frame 4 .
+NOT_ON_ARXIV_FOUND | Gaia Data Release 4: Gaia DPAC processing, operations and tools at the processing centres .
+2612.05842 | Gaia Data Release 4: General variability detection .
+2612.03619 | Gaia Data Release 4: High accuracy dynamics of the nearest stars .
+NOT_ON_ARXIV_FOUND | Gaia Data Release 4: Identification and filtering of radial velocity outliers using machine learning .
+2310.06051 | Gaia Data Release 4: Long Period Variables .
+NOT_ON_ARXIV_FOUND | Gaia Data Release 4: Measuring and validating radial velocities of RVS double lined spectra and the related SB2 orbital solutions .
+2612.04044 | Gaia Data Release 4: Microlensing Events from All Over the Sky with Photometry, Astrometry, and Lens Masses .
+2602.20906 | Gaia Data Release 4: Modelling of drift-scan-related effects in Gaia’s point spread function .
+2612.03385 | Gaia Data Release 4: New Transiting Planet Candidates and Gaia’s View of Known Exoplanets .
+NOT_ON_ARXIV_FOUND | Gaia Data Release 4: Photometric calibrations and catalogue .
+NOT_ON_ARXIV_FOUND | Gaia Data Release 4: Preprocessing of the BP/RP spectra .
+2612.03528 | Gaia Data Release 4: Processing and validation of symbiotic star candidates .
+NOT_ON_ARXIV_FOUND | Gaia Data Release 4: Properties and validation of the radial velocities .
+NOT_ON_ARXIV_FOUND | Gaia Data Release 4: Search for Continuous Gravitational Waves in astrometric Residuals .
+NOT_ON_ARXIV_FOUND | Gaia Data Release 4: Search for binaries with compact companions through large-amplitude ellipsoidal modulation .
+NOT_ON_ARXIV_FOUND | Gaia Data Release 4: Single-lined spectroscopic binaries and multiple systems .
+NOT_ON_ARXIV_FOUND | Gaia Data Release 4: Small bodies of the Solar System: astrometric quality, orbits and dynamical model .
+2612.03779 | Gaia Data Release 4: Source environment analysis .
+2612.03559 | Gaia Data Release 4: Specific processing and validation of all-sky RR Lyrae and Cepheid stars - The Cepheid sample .
+2612.03559 | Gaia Data Release 4: Specific processing and validation of all-sky RR Lyrae and Cepheid stars - The RR Lyrae sample .
+2612.03994 | Gaia Data Release 4: Specific processing and validation of pre-main sequence oscillators .
+2612.02782 | Gaia Data Release 4: Spectroscopic characterisation of astrometric binaries by line integral analysis of RVS spectra .
+2612.02866 | Gaia Data Release 4: Statistical parameters for radial velocity, line broadening and RVS magnitude time series .
+NOT_ON_ARXIV_FOUND | Gaia Data Release 4: Summary of the variability processing and analysis .
+2612.02893 | Gaia Data Release 4: Supervised classification of variable sources .
+NOT_ON_ARXIV_FOUND | Gaia Data Release 4: Surface brightness profiles of galaxies and host galaxies of quasars .
+2612.05304 | Gaia Data Release 4: Synthetic photometry from Gaia BP/RP spectra and the Gaia-DR4 Synthetic Photometry Catalogue .
+2612.03724 | Gaia Data Release 4: The General Stellar Parametriser from spectroscopy (GSP-Spec) .
+2612.03167 | Gaia Data Release 4: The astrometric solution .
+2612.04802 | Gaia Data Release 4: The astrophysical parameters .
+2612.03434 | Gaia Data Release 4: The bottom of the main sequence .
+NOT_ON_ARXIV_FOUND | Gaia Data Release 4: The mass-luminosity relation .
+NOT_ON_ARXIV_FOUND | Gaia Data Release 4: The processing of emission-line stars by the RVS and Apsis pipelines .
+NOT_ON_ARXIV_FOUND | Gaia Data Release 4: The second Gaia catalogue of eclipsing binary candidates - astrophysical modelling .
+NOT_ON_ARXIV_FOUND | Gaia Data Release 4: The second Gaia catalogue of eclipsing binary candidates - identification and geometric modelling .
+2612.02681 | Gaia Data Release 4: The second Gaia catalogue of variable active galactic nuclei .
+NOT_ON_ARXIV_FOUND | Gaia Data Release 4: Validation of the line broadening parameters .
+2612.06191 | Gaia Data Release 4: content and properties .
+NOT_ON_ARXIV_FOUND | Gaia Data Release 4: monitoring the Basic Angle .
+2612.02808 | Gaia Data Release 4: the Gaia ESA Archive .

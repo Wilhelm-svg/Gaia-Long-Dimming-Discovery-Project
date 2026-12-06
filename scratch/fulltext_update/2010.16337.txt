@@ -1,0 +1,544 @@
+ 
+ 
+
+  document.documentElement.classList.add('js');    [2010.16337] RVS Spectra of Gaia Photometric Science Alerts 
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+ 
+     
+     
+    
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+            
+    
+    
+    
+                     
+ 
+
+  
+     Skip to main content 
+  
+  
+  
+ 
+    
+   
+     
+   
+   
+     
+       
+       
+     
+     Search 
+   
+   
+     
+         
+     
+   
+   
+     Submit 
+     Donate 
+      
+ Log in    
+ 
+ 
+   
+     
+       Search arXiv 
+       
+       
+       
+     
+     
+      Press Enter to search &middot;  Advanced search 
+     
+   
+ 
+
+     
+       
+ 
+     
+     
+--> 
+
+   
+     
+       Astrophysics > Solar and Stellar Astrophysics 
+     
+
+     
+       arXiv:2010.16337  (astro-ph)
+     
+ 
+ 
+   
+     
+  [Submitted on 30 Oct 2020] 
+      Title: RVS Spectra of Gaia Photometric Science Alerts 
+      Authors:  George Seabroke  (1),  Mark Cropper  (1),  Steven Baker  (1),  Kevin Benson  (1),  Chris Dolding  (1),  Mike Smith  (1),  Arancha Delgado  (2),  Simon Hodgkin  (2),  Diana Harrison  (2),  Guy Rixon  (2),  Lukasz Wyrzykowski  (3) ((1) MSSL-UCL, (2) IoA, Cambridge, (3) Warsaw)              View a PDF of the paper titled RVS Spectra of Gaia Photometric Science Alerts, by George Seabroke (1) and 13 other authors 
+     View PDF 
+
+
+
+     
+             Abstract: Gaia Photometric Science Alerts (GPSA) publishes Gaia G magnitudes and Blue Photometer (BP) and Red Photometer (RP) low-resolution epoch spectra of transient events. 27 high-resolution spectra from Gaia&#39;s Radial Velocity Spectrometer (RVS) of 12 GPSAs have also been published. These 27 RVS epoch spectra are presented next to their corresponding BP and RP epoch spectra in a single place for the first time. We also present one new RVS spectrum of a 13th GPSA that could not be published by the GPSA system. Of the 13 GPSA with RVS spectra, five are photometrically classified as unknown, five as supernovae (three as SN Ia, one as SN II, one as SN IIP), one as a cataclysmic variable, one as a binary microlensing event and one as a young stellar object. The five GPSAs classified as unknown are potential scientific opportunities, while all of them are a preview of the epoch RVS spectra that will be published in Gaia&#39;s fourth data release.
+     
+
+     
+     
+                
+           Comments: 
+           11 pages, 11 figures, invited proceedings from the Galactic Astronomy Workshop in Istanbul, 12-13 September 2019 ( this https URL ), to be published by Istanbul University 
+         
+ 
+           Subjects: 
+           
+             Solar and Stellar Astrophysics (astro-ph.SR) ; Astrophysics of Galaxies (astro-ph.GA) 
+          
+           Cite as: 
+             arXiv:2010.16337  [astro-ph.SR]  
+         
+         
+           &nbsp; 
+           (or  
+               arXiv:2010.16337v1  [astro-ph.SR]  for this version)
+           
+         
+         
+           &nbsp; 
+                          https://doi.org/10.48550/arXiv.2010.16337  
+               
+                    
+                 Focus to learn more 
+               
+               
+               
+                                    arXiv-issued DOI via DataCite 
+             
+           
+          
+     
+   
+ 
+     
+       Submission history  From: George Seabroke [ view email ]            [v1] 
+        Fri, 30 Oct 2020 15:54:04 UTC (5,362 KB) 
+ 
+   
+   
+      
+        
+       Full-text links: 
+       Access Paper: 
+       
+   
+View a PDF of the paper titled RVS Spectra of Gaia Photometric Science Alerts, by George Seabroke (1) and 13 other authors   View PDF   
+        view license  
+     
+          
+     Current browse context: 
+   astro-ph.SR 
+
+   
+ 
+       &lt;&nbsp;prev 
+     
+     &nbsp; | &nbsp;      
+       next&nbsp;&gt; 
+      
+    
+     new 
+      |  
+     recent 
+      |   2020-10 
+    
+    Change to browse by:
+     
+         astro-ph  
+         astro-ph.GA  
+     
+   
+
+     
+       
+         References &amp; Citations 
+         
+            SciX    Google Scholar  
+            Semantic Scholar  
+         
+          
+       
+
+ 
+     export BibTeX citation 
+     Loading... 
+ 
+
+ 
+     
+         
+             BibTeX formatted citation 
+             &times; 
+         
+         
+             loading... 
+         
+         
+             Data provided by:  
+              
+         
+     
+  
+    Bookmark   
+     
+   
+   
+     
+   
+    
+   
+ 
+ 
+    
+     Bibliographic Tools 
+     
+       Bibliographic and Citation Tools 
+       
+         
+           
+             
+               
+                
+               Bibliographic Explorer Toggle 
+             
+           
+           
+             Bibliographic Explorer   ( What is the Explorer? ) 
+           
+         
+         
+           
+             
+               
+                
+               Connected Papers Toggle 
+             
+           
+           
+             Connected Papers   ( What is Connected Papers? ) 
+           
+          
+           
+             
+               
+                
+               Litmaps Toggle 
+             
+           
+           
+             Litmaps   ( What is Litmaps? ) 
+           
+         
+         
+           
+             
+               
+                
+               scite.ai Toggle 
+             
+           
+           
+             scite Smart Citations   ( What are Smart Citations? ) 
+           
+         
+       
+          
+          
+          
+          
+     
+
+
+     
+     Code, Data, Media 
+     
+       Code, Data and Media Associated with this Article 
+       
+         
+           
+             
+               
+                
+               alphaXiv Toggle 
+             
+           
+           
+             alphaXiv   ( What is alphaXiv? ) 
+           
+         
+
+         
+           
+             
+               
+                
+               Links to Code Toggle 
+             
+           
+           
+             CatalyzeX Code Finder for Papers   ( What is CatalyzeX? ) 
+           
+         
+
+         
+           
+             
+               
+                
+               DagsHub Toggle 
+             
+           
+           
+             DagsHub   ( What is DagsHub? ) 
+           
+         
+  
+         
+           
+             
+               
+                
+               GotitPub Toggle 
+             
+           
+           
+             Gotit.pub   ( What is GotitPub? ) 
+           
+         
+
+         
+           
+             
+               
+                
+               Huggingface Toggle 
+             
+           
+           
+             Hugging Face   ( What is Huggingface? ) 
+           
+         
+
+         
+           
+             
+               
+                
+               ScienceCast Toggle 
+             
+           
+           
+             ScienceCast   ( What is ScienceCast? ) 
+           
+         
+       
+
+        
+        
+        
+        
+        
+        
+     
+
+
+       
+       Demos 
+       
+         Demos 
+         
+           
+             
+               
+                 
+                  
+                 Replicate Toggle 
+               
+             
+             
+               Replicate   ( What is Replicate? ) 
+             
+           
+           
+             
+               
+                 
+                  
+                 Spaces Toggle 
+               
+             
+             
+               Hugging Face Spaces   ( What is Spaces? ) 
+             
+           
+           
+             
+               
+                 
+                  
+                 Spaces Toggle 
+               
+             
+             
+               TXYZ.AI   ( What is TXYZ.AI? ) 
+             
+           
+         
+          
+          
+          
+       
+       
+       Related Papers 
+       
+         Recommenders and Search Tools 
+         
+           
+             
+               
+                 
+                  
+                 Link to Influence Flower 
+               
+             
+             
+               Influence Flower   ( What are Influence Flowers? ) 
+             
+           
+           
+             
+               
+                 
+                  
+                 Core recommender toggle 
+               
+             
+             
+               CORE Recommender   ( What is CORE? ) 
+             
+                      
+             
+               
+                 
+                  
+                 IArxiv recommender toggle 
+               
+             
+             
+               IArxiv Recommender 
+               ( What is IArxiv? ) 
+             
+           
+ 
+          
+         
+           
+              Author  
+              Venue  
+              Institution  
+              Topic  
+           
+           
+                
+                
+                
+                
+           
+         
+          
+          
+       
+
+       
+       
+        About arXivLabs
+       
+       
+         
+           
+             arXivLabs: experimental projects with community collaborators 
+             arXivLabs is a framework that allows collaborators to develop and share new arXiv features directly on our website. 
+             Both individuals and organizations that work with arXivLabs have embraced and accepted our values of openness, community, excellence, and user data privacy. arXiv is committed to these values and only works with partners that adhere to them. 
+             Have an idea for a project that will add value for arXiv's community?   Learn more about arXivLabs  . 
+           
+           
+                       
+           
+         
+       
+
+     
+ 
+ 
+   
+     Which authors of this paper are endorsers?  |
+     Disable MathJax  ( What is MathJax? )
+      
+   
+   mathjaxToggle(); 
+ 
+       
+     
+
+ 
+   
+     
+       
+        We gratefully acknowledge support from our   major funders  ,
+          member institutions   ,    ,
+        and all contributors.
+       
+       
+         About   &middot; 
+         Help   &middot; 
+         Contact   &middot; 
+         Subscribe   &middot; 
+         Copyright   &middot; 
+         Privacy   &middot; 
+         Accessibility   &middot; 
+         Operational Status  (opens in new tab)  
+       
+     
+   
+    
+
+ 
+
+ 
