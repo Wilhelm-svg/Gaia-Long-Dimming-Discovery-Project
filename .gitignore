@@ -9,3 +9,6 @@ __pycache__/
 *.pdf
 # DPAC known-issue fix file (URL in docs/trial_log.md #20a)
 data/known_issue/
+
+# Throwaway status/probe output from interactive sessions
+scratch/_*

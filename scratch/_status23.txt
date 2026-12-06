@@ -1,8 +1,0 @@
-﻿40424 "C:\Users\wmull\src\Gaia-Long-Dimming-Discovery-Project\.venv\Scripts\python.exe" scratch\wise_leads.py 
-31396 "C:\Users\wmull\AppData\Local\Programs\Python\Python312\python.exe" scratch\wise_leads.py 
-allwise_6099341507268272384.adql
-allwise_6099341507268272384.parquet
-lead_2mass_6099341507268272384.adql
-lead_2mass_6099341507268272384.parquet
-lead_nb6_6099341507268272384.adql
-lead_nb6_6099341507268272384.parquet

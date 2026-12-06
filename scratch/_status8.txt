@@ -1,9 +1,0 @@
-﻿alert_lc: 270
-lc: 98
-  light curves 100/277
-  light curves 150/277
-  light curves 200/277
-  light curves 250/277
-{"Name": "Gaia19dmg", "verdict": "SM_NO_OVERLAP", "sm_n": 11, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_NO_OVERLAP"}
-{"Name": "Gaia19dik", "verdict": "SM_NO_OVERLAP", "sm_n": 39, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_CONTRADICTS"}
-{"Name": "Gaia19dey", "verdict": "SM_NO_OVERLAP", "sm_n": 40, "sm_pairs": null, "sm_max_dSM": null, "null_verdict": "SM_CONTRADICTS"}
