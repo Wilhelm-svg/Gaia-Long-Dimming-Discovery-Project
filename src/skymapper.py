@@ -114,12 +114,18 @@ def compare(sm, gaia_t, gaia_g):
     return out, pairs
 
 
-def verdict_of(pairs):
-    """Verdict from faint-state pairs (also used on a subset of pairs, e.g. only injected epochs)."""
+MIN_FILTERS = 2  # trial #33: a real fade dims every filter; one faint filter happens by chance ~12% (#27b, #28)
+
+
+def verdict_of(pairs, min_filters=MIN_FILTERS):
+    """Verdict from faint-state pairs (also used on a subset of pairs, e.g. only injected epochs).
+    CONFIRMS needs confirming pairs in >= min_filters different filters (1 = the #27/#28 rule)."""
     if len(pairs) == 0:
         return {"verdict": "SM_NO_OVERLAP"}
     conf = (pairs.dSM >= 0.2) & (pairs.dSM >= 3 * pairs.sig)
     contra = (pairs.dSM + 3 * pairs.sig) < 0.3 * pairs.dG
+    n_conf_filters = pairs[conf]["filter"].nunique()
     return {"sm_pairs": len(pairs), "sm_max_dG": round(float(pairs.dG.max()), 2),
-            "sm_max_dSM": round(float(pairs.dSM.max()), 2),
-            "verdict": "SM_CONFIRMS" if conf.any() else ("SM_CONTRADICTS" if contra.any() else "SM_WEAK")}
+            "sm_max_dSM": round(float(pairs.dSM.max()), 2), "sm_conf_filters": int(n_conf_filters),
+            "verdict": "SM_CONFIRMS" if n_conf_filters >= min_filters
+            else ("SM_CONTRADICTS" if contra.any() else "SM_WEAK")}

@@ -1,0 +1,54 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-06T17:11:20 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-06T17:11:20	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FMNRAS%2F487%2F2522&-c=261.180478+-45.750697&-c.rs=10&-out.max=50&-out.add=_r	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	-c=261.180478-45.750697,rs=10.	
+#Constraint -out.add=_r
+
+#RESOURCE=yCat_2360
+#Name: II/360
+#Title: Gaia DR2 x AllWISE catalogue (Marton+, 2019)
+#INFO	ivoid=ivo://cds.vizier/ii/360	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/ii/360	    IVOID of underlying data collection
+#INFO	creator=Marton G.	    First author or institution
+#INFO	cites=bibcode:2019MNRAS.487.2522M	    Article or Data origin sources
+#INFO	journal=MNRA	    Journal name
+#INFO	original_date=2019	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/II/360	    Dataset landing page
+#INFO	publication_date=2024-01-08	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Coosys	H_2015.500:	ICRS
+#Table	II_360_catalog:
+#Name: II/360/catalog
+#Title: Gaia DR2 X AllWise catalog
+#Column	_r	(F6.3)	Distance from center (261.180478-45.750697)[ICRS], at Epoch=J2015.5	[ucd=pos.angDistance]
+#Column	Source	(I19)	Gaia DR2 source ID (gid)	[ucd=meta.id;meta.main]
+#Column	RA_ICRS	(F10.6)	Barycentric right ascension (ICRS) at Ep=2015.5 (ra)	[ucd=pos.eq.ra;meta.main]
+#Column	DE_ICRS	(F10.6)	Barycentric declination (ICRS) at Ep=2015.5 (dec)	[ucd=pos.eq.dec;meta.main]
+#Column	LE	(F8.5)	Probability of the source being an evolved star using all WISE bands (LE)	[ucd=stat.fit.goodness]
+#Column	LEG	(F8.5)	Probability of the source being an extragalactic object using all WISE bands (LEG)	[ucd=stat.fit.goodness]
+#Column	LMS	(F8.5)	Probability of the source being a main-sequence star using all WISE bands (LMS)	[ucd=stat.fit.goodness]
+#Column	LY	(F8.5)	Probability of the source being a YSO using all WISE bands (LY)	[ucd=stat.fit.goodness]
+#Column	Gmag	(F9.6)	G-band mean magnitude (Vega) (gmean)	[ucd=phot.mag;em.opt]
+#Column	tau	(F8.5)	353GHz R2.01 Planck dust opacity value (tau)	[ucd=phys.absorption.coeff]
+#Column	AllWISE	(a19)	AllWISE designation (wid)	[ucd=meta.id.cross]
+#Column	W1mag	(F6.3)	AllWISE W1 magnitude (W1mag)	[ucd=phot.mag;em.IR.3-4um]
+#Column	W2mag	(F6.3)	AllWISE W2 magnitude (W2mag)	[ucd=phot.mag;em.IR.4-8um]
+#Column	W3mag	(F6.3)	AllWISE W3 magnitude (W3mag)	[ucd=phot.flux.density;em.IR.8-15um]
+#Column	W4mag	(F6.3)	AllWISE W4 magnitude (W4mag)	[ucd=phot.flux.density;em.IR.15-30um]
+#Column	Jmag	(F6.3)	2MASS J magnitude (Jmag)	[ucd=phot.mag;em.IR.J]
+#Column	Hmag	(F6.3)	2MASS H magnitude (Hmag)	[ucd=phot.mag;em.IR.J]
+#Column	Kmag	(F6.3)	2MASS K magnitude (Kmag)	[ucd=phot.mag;em.IR.K]
+#Column	SE	(F8.5)	Probability of the source being an evolved star without W3 and W4 WISE bands (SE)	[ucd=stat.fit.goodness]
+#Column	SEG	(F8.5)	Probability of the source being an extragalactic object without W3 and W4 WISE bands (SEG)	[ucd=stat.fit.goodness]
+#Column	SMS	(F8.5)	Probability of the source being a main-sequence star without W3 and W4 WISE bands (SMS)	[ucd=stat.fit.goodness]
+#Column	SY	(F8.5)	Probability of the source being a YSO without W3 and W4 WISE bands (SY)	[ucd=stat.fit.goodness]

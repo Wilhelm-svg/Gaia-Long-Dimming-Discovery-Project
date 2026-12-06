@@ -1,0 +1,31 @@
+{
+  "positives": 90,
+  "with_overlap": 29,
+  "coverage": 0.32222222222222224,
+  "S1_confirm_frac": 0.6206896551724138,
+  "S1_ci95": [
+    0.4400222620928496,
+    0.7731220426913266
+  ],
+  "S1_pass": true,
+  "null_trials": 77,
+  "S2_false_confirm_frac": 0.09090909090909091,
+  "S2_ci95": [
+    0.04473514189357164,
+    0.17596311247051816
+  ],
+  "S2_pass": false,
+  "verdict_counts": {
+    "SM_NO_OVERLAP": 55,
+    "SM_CONFIRMS": 18,
+    "SM_WEAK": 8,
+    "SM_NO_DATA": 6,
+    "SM_CONTRADICTS": 3
+  },
+  "null_counts": {
+    "SM_CONTRADICTS": 41,
+    "SM_NO_OVERLAP": 22,
+    "SM_WEAK": 7,
+    "SM_CONFIRMS": 7
+  }
+}

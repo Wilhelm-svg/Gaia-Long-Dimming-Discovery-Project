@@ -1,0 +1,45 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-06T17:09:54 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-06T17:09:54	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=I%2F358%2Fvst&-c=260.52216+-42.45834&-c.rs=10&-out.max=50&-out.add=_r&-sort=_r&-out.all=	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	-c=260.522160-42.458340,rs=10.	
+#Constraint -out.all=
+
+#RESOURCE=yCat_1358
+#Name: I/358
+#Title: Gaia DR3 Part 4. Variability (Gaia Collaboration, 2022)
+#INFO	ivoid=ivo://cds.vizier/i/358	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/i/358	    IVOID of underlying data collection
+#INFO	creator=Gaia collaboration	    First author or institution
+#INFO	cites=bibcode:2022yCat.1358....0G	    Bibcode of the dataset
+#INFO	journal=yCat	    Journal name
+#INFO	original_date=2022	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/I/358	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.1358	    Dataset identifier that can be used for citation
+#INFO	publication_date=2023-12-19	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Coosys	H_2016.000:	ICRS
+#Table	I_358_vst:
+#Name: I/358/vst
+#Title: Short-timescale sources (vari_short_timescale)
+#Column	_r	(F6.3)	Distance from center (260.52216000000-42.45834000000)[ICRS], at Epoch=J2016.0	[ucd=pos.angDistance]
+#Column	Source	(I19)	Unique source identifier (source_id)	[ucd=meta.id;meta.main]
+#Column	SolID	(I18)	Solution Identifier (solution_id)	[ucd=meta.version]
+#Column	Ampl	(F13.10)	Amplitude estimate of all per-CCD G-band photometry (95th quantile - 5th quantile) (amplitude_estimate)	[ucd=src.var.amplitude;phot.mag;em.opt]
+#Column	NfoVTrans	(I3)	Number of FoV transits with more than 7 CCD measurements after time series cleaning (number_of_fov_transits)	[ucd=meta.number]
+#Column	FoVAbbemean	(F11.8)	Mean of per-FoV Abbe values derived from per-CCD G-band photometry (mean_of_fov_abbe_values)	[ucd=stat.value]
+#Column	NTimeScale	(I1)	[1] Number of selected timescale(s) derived from the variogram (variogram_num_points)	[ucd=meta.number]
+#Column	TimeScale	(E9.2)	Characteristic timescale(s) of variability (variogram_char_timescales)	[ucd=time.scale]
+#Column	Variogram	(D22.15)	Variogram values associated with the TimeScale (variogram_values)	[ucd=stat.value]
+#Column	Freq	(F19.16)	? Frequency search result for either G CCD (frequency)	[ucd=src.var;time.period]
+#Column	RA_ICRS	(F15.11)	Right ascension (ICRS) at Ep=2016.0 (ra)	[ucd=pos.eq.ra;meta.main]
+#Column	DE_ICRS	(F15.11)	Declination (ICRS) at Ep=2016.0 (dec)	[ucd=pos.eq.dec;meta.main]

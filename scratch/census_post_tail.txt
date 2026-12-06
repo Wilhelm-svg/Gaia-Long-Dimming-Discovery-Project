@@ -1,0 +1,5 @@
+﻿  light curves 50/554
+  light curves 100/554
+  light curves 150/554
+  light curves 200/554
+520

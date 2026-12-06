@@ -9,8 +9,9 @@ uncertain (docs/manual_alert_vetting.md).
 Steps: select fading stellar alerts -> match to DR4 within 1" -> DR4 context (gaia_source, ap_xp)
 -> G event features from the alert light curve (2014 to end of mission) -> colour slope from DR4
 epoch photometry where cached -> triage labels.
-Output: results/alert_census.csv. The labels are descriptive triage, not classifications.
-Usage: python src/alert_census.py
+Output: results/alert_census.csv (scope dr4) or results/alert_census_post.csv (scope post: alerts
+after 2020-01-20; no DR4 epochs, so no colour slope). Labels are descriptive triage, not classifications.
+Usage: python src/alert_census.py [dr4|post]
 """
 import hashlib
 
@@ -35,11 +36,14 @@ DR4_START, DR4_END = "2014-07-25", "2020-01-20"
 ISM_SLOPE = 0.52  # d(BP-RP)/dG for ISM-like dust in front of a G/K star (docs/kb/07 sect. 0)
 
 
-def select_alerts():
+def select_alerts(scope="dr4"):
+    """scope 'dr4': alert dated inside the DR4 window (DR4 epoch colours possible).
+    scope 'post': alert dated after the DR4 window (G from the alert light curve only)."""
     a = pd.read_csv(DATA / "gaia_alerts_index.csv")
     a["Date"] = pd.to_datetime(a["Date"], errors="coerce")
     com, cls = a.Comment.fillna(""), a.Class.fillna("")
-    m = (a.Date >= DR4_START) & (a.Date <= DR4_END) & com.str.contains(FADE, case=False, regex=True) \
+    win = (a.Date >= DR4_START) & (a.Date <= DR4_END) if scope == "dr4" else (a.Date > DR4_END)
+    m = win & com.str.contains(FADE, case=False, regex=True) \
         & (a.AlertMag - a.HistoricMag >= 0.5) & ~extragalactic(com) & ~extragalactic(cls)
     return a[m].reset_index(drop=True)
 
@@ -154,10 +158,10 @@ def colour_label(r):
     return "GREY" if ratio < 0.35 else ("PARTIAL" if ratio < 0.75 else "DUST_LIKE")
 
 
-def main():
-    t = select_alerts()
-    print(f"fading stellar alerts in the DR4 window: {len(t)}", flush=True)
-    t = match_dr4(t)
+def main(scope="dr4"):
+    t = select_alerts(scope)
+    print(f"fading stellar alerts ({scope}): {len(t)}", flush=True)
+    t = match_dr4(t, tag="census" if scope == "dr4" else "census_post")
     print(f"matched to DR4 within 1\": {len(t)}", flush=True)
     ctx = dr4_context(t.source_id.tolist())
     t = t.merge(ctx, on="source_id", how="left")
@@ -186,19 +190,24 @@ def main():
     has = t.n_g.fillna(0) >= 10
     t["triage"] = np.where(has, t.apply(lambda r: triage(r) if r.n_g >= 10 else "", axis=1), "NO_LC")
     t["colour"] = t.apply(colour_label, axis=1)
-    t["blue_subMS"] = (t.bp_rp < 0.7) & (t.abs_g > 3)  # CV-like corner (docs/kb/07: NL M_G ~5.6, BP-RP ~0.4)
-    t["giant"] = (t.abs_g < 2.5) & (t.bp_rp > 0.8)
+    # abs_g is dereddened, so the colour must be too (kb/09: mixing them made Gaia19dpn look 1 mag
+    # over-luminous). Without a GSP-Phot extinction both are left reddened.
+    t["bp_rp0"] = (t.bp_rp - (t.abp - t.arp).where(t.ag > 0.05)).fillna(t.bp_rp)
+    t["blue_subMS"] = (t.bp_rp0 < 0.7) & (t.abs_g > 3)  # CV-like corner (docs/kb/07: NL M_G ~5.6, BP-RP ~0.4)
+    t["giant"] = (t.abs_g < 2.5) & (t.bp_rp0 > 0.8)
     t["dr4_extragal"] = t.best_class.isin(["AGN", "QSO", "GALAXY"])  # flag, not veto: kept in the table
     t = t.sort_values(["triage", "depth"], ascending=[True, False])
-    t.to_csv(RESULTS / "alert_census.csv", index=False)
+    t.to_csv(RESULTS / ("alert_census.csv" if scope == "dr4" else "alert_census_post.csv"), index=False)
     print(t.triage.value_counts().to_string())
     print(pd.crosstab(t.triage, t.colour).to_string())
     cols = ["Name", "source_id", "Class", "best_class", "gmag", "bp_rp", "abs_g", "depth", "faint_span_d",
             "n_episodes", "col_slope", "colour", "blue_subMS", "Comment"]
     with pd.option_context("display.width", 250, "display.max_colwidth", 50):
-        print(t[t.triage == "SINGLE_EVENT"][cols].head(40).to_string(index=False))
+        # post-window alerts have no DR4 epoch colour, so some columns may be absent
+        print(t[t.triage == "SINGLE_EVENT"][[c for c in cols if c in t]].head(40).to_string(index=False))
     print("DONE")
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    main(sys.argv[1] if len(sys.argv) > 1 else "dr4")

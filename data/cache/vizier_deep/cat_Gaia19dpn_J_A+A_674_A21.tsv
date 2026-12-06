@@ -1,0 +1,54 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-06T17:10:28 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-06T17:10:28	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FA%2BA%2F674%2FA21&-c=216.992252+-44.891537&-c.rs=10&-out.max=50&-out.add=_r	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	-c=216.992252-44.891537,rs=10.	
+#Constraint -out.add=_r
+
+#RESOURCE=yCat_36740021
+#Name: J/A+A/674/A21
+#Title: KYSO - The Konkoly Optical YSO catalogue (Marton+, 2023)
+#INFO	ivoid=ivo://cds.vizier/j/a+a/674/a21	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/a+a/674/a21	    IVOID of underlying data collection
+#INFO	creator=Marton G.	    First author or institution
+#INFO	cites=bibcode:2023A&A...674A..21M	    Article or Data origin sources
+#INFO	journal=A&A	    Journal name
+#INFO	original_date=2023	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/674/A21	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.36740021	    Dataset identifier that can be used for citation
+#INFO	publication_date=2025-07-03	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_A_A_674_A21_kyso:
+#Name: J/A+A/674/A21/kyso
+#Title: *KYSO catalog
+#Column	_r	(F6.3)	Distance from center (216.992252-44.891537)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	RAJ2000	(F10.6)	Right ascension as in Ref (J2000.0) (1)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F10.6)	Declination as in Ref (J2000.0) (1)	[ucd=pos.eq.dec;meta.main]
+#Column	GLON	(F10.6)	Galactic longitude	[ucd=pos.galactic.lon]
+#Column	GLAT	(F10.6)	Galactic latitude	[ucd=pos.galactic.lat]
+#Column	SFR	(A29)	Name of Star Forming Region as in Ref (1)	[ucd=obs.field]
+#Column	Name	(A20)	Object name as in Ref (1)	[ucd=meta.id;meta.main]
+#Column	Ref	(A19)	Reference to object data	[ucd=meta.ref;pos.frame]
+#Column	Method	(a46)	YSO identification method as in Ref (1)	[ucd=meta.note]
+#Column	YSOtype	(a9)	YSO type	[ucd=src.class]
+#Column	vartype	(A9)	Variability type	[ucd=meta.note]
+#Column	RAGdeg	(F16.12)	? Gaia DR3 Right ascension (J2000.0)	[ucd=pos.eq.ra]
+#Column	DEGdeg	(F17.13)	? Gaia DR3 Declination (J2000.0)	[ucd=pos.eq.dec]
+#Column	GaiaDR3	(I19)	? Gaia DR3 source id	[ucd=meta.id]
+#Column	plx	(F7.4)	? Gaia DR3 parallax	[ucd=pos.parallax.trig]
+#Column	ruwe	(F7.4)	? Gaia DR3 renormalised unit weight error	[ucd=stat.error]
+#Column	Gmag	(F10.7)	? Gaia DR3 mean G band magnitude	[ucd=phot.mag;em.opt]
+#Column	BP-RP	(F10.7)	? Gaia DR3 mean BP-RP colour	[ucd=phot.color;em.opt.B;em.opt.R]
+#Column	angDist	(F10.6)	? Angular distance between Gaia DR3 and reference position	[ucd=meta.ref;pos.angDistance]
+#Column	rgeo	(F14.8)	? Median of the geometric distance posterior (2)	[ucd=pos.distance]
+#Column	rpgeo	(F14.8)	? Median of the photogeometric distance posterior (2)	[ucd=pos.distance]
+#Column	Simbad	(a6)	Simbad column added by the CDS	[ucd=meta.ref.url]

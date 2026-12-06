@@ -1,0 +1,42 @@
+alert LC: 127 good points, 2015.01-2024.07; baseline median 17.440, rms 0.021 (n=94, excluding 2458550-2458900)
+points > 0.1 mag below baseline: 30, JD 2458566.99 to 2458854.31
+last normal point before: JD 2458492.71 (2019-01-09 04:58:39) mag 17.43
+first normal point after: JD 2458854.49 (2020-01-05 23:38:25) mag 17.51
+first contact between JD 2458492.7 and 2458567.0 (window 74.3 d); last contact between 2458854.31 and 2458854.49 (4.2 h)
+total duration T: 287 to 362 d (0.79-0.99 yr)
+event mid-time ~ JD 2458674 = 2019.52
+max depth in alert LC: 1.79 mag
+
+In-event transit pairs < 0.3 d apart, sorted by |dI/dt| in G (normalised flux per hour):
+         jd1   dt_h   g_I1   g_I2  g_rate  g_rate_err    g_sig  bp_rate  rp_rate
+2458655.1870 1.7761 0.3656 0.5065  0.0793      0.0028  28.3983   0.0590   0.0741
+2458763.8863 1.7761 0.3610 0.2347 -0.0711      0.0032 -22.0906  -0.5045  -0.0518
+2458763.6361 1.7768 0.3237 0.4346  0.0624      0.0029  21.7815   0.0473   0.0762
+2458854.3090 4.2281 0.6783 0.9177  0.0566      0.0018  30.8278   0.0279   0.0589
+2458755.1304 1.7767 0.4377 0.5269  0.0502      0.0043  11.5685   0.0751   0.0292
+2458854.3090 6.0044 0.6783 0.9600  0.0469      0.0011  42.4737   0.0526   0.1853
+2458754.9542 4.2268 0.5942 0.4377 -0.0370      0.0017 -21.9054      NaN      NaN
+2458763.4600 4.2269 0.4662 0.3237 -0.0337      0.0009 -37.2628  -0.0380  -0.0547
+2458763.7101 6.0036 0.4346 0.2347 -0.0333      0.0011 -29.0840  -0.0303  -0.0277
+2458854.4852 1.7763 0.9177 0.9600  0.0239      0.0042   5.7141   0.1113   0.4862
+2458670.6929 1.7767 0.5930 0.5523 -0.0229      0.0024  -9.7532   0.0092  -0.0060
+2458763.3860 1.7764 0.4275 0.4662  0.0218      0.0039   5.6527  -0.0094   0.0504
+pairs with |G change| > 5 sigma: 27 of 36
+
+limb-darkening factor (u=0.6): 1.089; |dI/dt|max = 0.0793/h; 3rd largest 0.0624/h
+R*=FLAME 0.580: v_min 12.8 km/s (from 3rd largest gradient 10.1); stellar-diameter crossing time at v_min 17.5 h; if circular orbit about the star (M=0.55): a <= 2.97 au, P <= 6.89 yr
+R*=FLAME lower 0.541: v_min 12.0 km/s (from 3rd largest gradient 9.4); stellar-diameter crossing time at v_min 17.5 h; if circular orbit about the star (M=0.55): a <= 3.41 au, P <= 8.50 yr
+R*=Mamajek K9V 0.608: v_min 13.4 km/s (from 3rd largest gradient 10.6); stellar-diameter crossing time at v_min 17.5 h; if circular orbit about the star (M=0.55): a <= 2.70 au, P <= 5.99 yr
+R*=GSP-Phot 0.507: v_min 11.2 km/s (from 3rd largest gradient 8.8); stellar-diameter crossing time at v_min 17.5 h; if circular orbit about the star (M=0.55): a <= 3.88 au, P <= 10.32 yr
+
+opaque occulter covering fraction at 1.80 mag depth: 0.809; uniform screen optical depth: tau = 1.66
+no repeat of an equal event in 2015.01-2024.07: P > 4.94 yr (for strict periodicity)
+  v=  5 km/s: chord crossed in T=287 d = 0.83 au; circular orbit about the star: a=19.52 au, P=116.3 yr
+  v= 10 km/s: chord crossed in T=287 d = 1.66 au; circular orbit about the star: a=4.88 au, P=14.5 yr
+  v= 14 km/s: chord crossed in T=287 d = 2.32 au; circular orbit about the star: a=2.49 au, P=5.3 yr
+  v= 20 km/s: chord crossed in T=287 d = 3.32 au; circular orbit about the star: a=1.22 au, P=1.8 yr
+  v= 30 km/s: chord crossed in T=287 d = 4.98 au; circular orbit about the star: a=0.54 au, P=0.5 yr
+  v= 41 km/s: chord crossed in T=287 d = 6.80 au; circular orbit about the star: a=0.29 au, P=0.2 yr
+  companion on circular orbit P=4.9 yr: a=2.38 au, v=14.3 km/s, chord 2.38 au, disc radius ~1.19 au needs m >= 7.649 Msun (8013 M_Jup) for r_disc <= 0.3 R_Hill
+  companion on circular orbit P=7.0 yr: a=3.00 au, v=12.8 km/s, chord 2.12 au, disc radius ~1.06 au needs m >= 2.689 Msun (2817 M_Jup) for r_disc <= 0.3 R_Hill
+  companion on circular orbit P=10.0 yr: a=3.80 au, v=11.3 km/s, chord 1.88 au, disc radius ~0.94 au needs m >= 0.922 Msun (966 M_Jup) for r_disc <= 0.3 R_Hill

@@ -27,11 +27,11 @@ def gaia_g(lc):
     return t, g
 
 
-def main():
+def main(seed=20261208, tag=""):
     v = pd.read_csv(RESULTS / "validation_v1.csv", dtype={"source_id": "int64"})
     pos = v[v.DecDeg < 0].reset_index(drop=True)
-    print(f"southern alert dimmers: {len(pos)}", flush=True)
-    rows, rng = [], np.random.default_rng(20261208)
+    print(f"southern alert dimmers: {len(pos)}; seed {seed}; min_filters {skymapper.MIN_FILTERS}", flush=True)
+    rows, rng = [], np.random.default_rng(seed)
     for r in pos.itertuples():
         row = {"Name": r.Name, "source_id": r.source_id, "dec": r.DecDeg}
         try:  # Gaia G from the alert light curve (DataLink too slow; G is all compare() needs)
@@ -54,6 +54,9 @@ def main():
                 ts = np.sort(t)
                 k = np.searchsorted(ts, c)
                 half = max(50.0, c - ts[k - 1] + 1, ts[k] - c + 1)
+                # diagnostics only (trial #33a): how well Gaia constrains the star at the null epoch
+                row["null_gap_d"] = round(float(ts[k] - ts[k - 1]), 1)
+                row["frac_faint"] = round(float(np.mean(g > np.quantile(g, 0.2) + 0.5)), 3)
                 g_fake = g + 1.0 * (np.abs(t - c) <= half)
                 _, npairs = skymapper.compare(sm, t, g_fake)
                 # Judge only SkyMapper epochs inside the fake dip: the star's real fades elsewhere must
@@ -65,7 +68,7 @@ def main():
         print(json.dumps({k: row.get(k) for k in ("Name", "verdict", "sm_n", "sm_pairs", "sm_max_dSM",
                                                   "null_verdict")}, default=str), flush=True)
     d = pd.DataFrame(rows)
-    d.to_csv(RESULTS / "skymapper_validation.csv", index=False)
+    d.to_csv(RESULTS / f"skymapper_validation{tag}.csv", index=False)
     usable = d[d.verdict.isin(["SM_CONFIRMS", "SM_CONTRADICTS", "SM_WEAK"])]
     k, n = int((usable.verdict == "SM_CONFIRMS").sum()), len(usable)
     nul = d[d.get("null_verdict", pd.Series(dtype=str)).notna()] if "null_verdict" in d else d.iloc[0:0]
@@ -76,10 +79,12 @@ def main():
          "S2_pass": nn > 0 and kn / nn <= 0.05,
          "verdict_counts": d.verdict.value_counts().to_dict(),
          "null_counts": nul.null_verdict.value_counts().to_dict() if nn else {}}
-    (RESULTS / "skymapper_validation_summary.json").write_text(json.dumps(s, indent=2, default=float))
+    (RESULTS / f"skymapper_validation_summary{tag}.json").write_text(json.dumps(s, indent=2, default=float))
     print(json.dumps(s, indent=2, default=float))
     print("DONE")
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    # trial #33: python src/validate_skymapper.py 20261209 _t33
+    main(int(sys.argv[1]) if len(sys.argv) > 1 else 20261208, sys.argv[2] if len(sys.argv) > 2 else "")

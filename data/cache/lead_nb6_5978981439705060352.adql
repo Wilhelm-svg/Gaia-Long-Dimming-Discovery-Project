@@ -1,0 +1,3 @@
+-- service: https://gaia.ari.uni-heidelberg.de/tap
+-- fetched: 2026-12-06 21:04:52
+SELECT source_id, phot_g_mean_mag, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',258.8260576016392,-33.616823012186465))*3600 AS sep FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',258.8260576016392,-33.616823012186465,0.0016666666666666668))

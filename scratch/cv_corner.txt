@@ -1,0 +1,49 @@
+rows 277 with abs_g 172
+blue_subMS     False  True 
+triage                     
+LONG_STATE        41      5
+NO_FADE_IN_LC      6      0
+REPEATER         132     27
+SINGLE_EVENT      33      7
+SYMMETRIC_VAR     23      3
+     Name   Class best_class       triage      gmag   bp_rp0    abs_g  depth  n_episodes  faint_span_d        dec          b                                                                                         Comment
+Gaia17cxp unknown        YSO     REPEATER 18.200788 0.385985 3.126283  0.880           3        1414.1 -24.172282  -0.853350                                                       Gaia source declines and rises by 0.8 mag
+Gaia19dtt unknown        YSO     REPEATER 18.245106 0.483820 3.290652  1.600           2        1023.8  61.425437   4.042902                                     red source in nebula dips by more than 1 mag, candidate YSO
+Gaia20aic unknown        YSO   LONG_STATE 18.828148 0.556922 3.363629  2.530          10        3364.3  24.068413  -0.908432                                                                 candidate YSO dims by ~1.5 mags
+Gaia17afi unknown        YSO SINGLE_EVENT 17.828796 0.612892 3.472690  1.350           1          86.7  -6.195908 -19.633783 slow deep (>1 mag) decline in red star 0.27 arcsec from V1757 Ori (Variable Star of Orion Type)
+Gaia18dzf     YSO        YSO     REPEATER 18.832090 0.559392 3.516694  1.440           7        2876.9  62.589286   2.732840                                                                            YSO dims by 1.5 mags
+Gaia18aun unknown        YSO     REPEATER 17.566410 0.665998 3.572590  1.460           7        2752.5 -46.052862  -1.913556              possible YSO (near young open cluster NGC 6250) showing repeat deep dimming events
+Gaia19amz     YSO        YSO     REPEATER 12.338927 0.597877 3.593390  1.780           9        2557.6  -2.380129 -23.212049                                                                  YSO V1012 Ori dims by 1.5 mags
+Gaia18czn     YSO        YSO     REPEATER 14.885900 0.607950 3.710037  1.210           7        3069.0  -7.061420 -19.697680                                                        Gaia source dims by more than 1 mag, YSO
+Gaia19dok     YSO        YSO     REPEATER 16.685835 0.521917 3.717142  1.408           3        2104.3   0.158859 -14.347572                                                known YSO 2MASS J05462588+0009319 fades by 1 mag
+Gaia18adm unknown        YSO     REPEATER 18.218578 0.526550 3.790032  1.240           5        2147.2 -34.159157   2.216648                                            possible YSO (showing dips), declines by 1 magnitude
+Gaia19bnp unknown        YSO     REPEATER 18.823883 0.432118 3.861981  1.190           9        2868.5 -54.340319   4.501337                                                            red star dims by 1 mag over 5 months
+Gaia18asf unknown        YSO   LONG_STATE 15.940923 0.581716 3.887834  3.690           4        2460.3   0.232937 -17.226340                                           dusty M dwarf dims by 2 magnitudes and changes colour
+Gaia19anf     YSO        YSO     REPEATER 15.028423 0.677422 3.935635  1.690           8        3186.2  -6.386124 -19.559623                                                                    YSO V584 Ori dims by 1.7 mag
+Gaia18beu     YSO        YSO     REPEATER 14.528169 0.692611 4.034616  2.220           5        2177.3   1.497617 -11.908491                                                                    YSO fades by 2 mag in <1 day
+Gaia19avr unknown        YSO     REPEATER 18.749098 0.458730 4.034958  1.330           5        2533.8   9.519117   2.064273                             red star in NGC2264 (the Cone Nebula) fades by 1 mag, candidate YSO
+Gaia16bnz unknown          S     REPEATER 12.973969 0.438025 4.035928  1.060           2        1732.0  49.358944  -4.778905                                               1.3 mag decline in 13th mag blue source over >1yr
+Gaia19cyj      CV          S     REPEATER 15.561132 0.097780 4.056536  5.300           2        2009.5  43.416504 -19.413915                          known VY Scl-type CV HV And fades by more than 3 mag - anti-dwarf nova
+Gaia19apf unknown          S     REPEATER 17.115742 0.355511 4.114326  3.110           4        2480.9 -49.829927  12.327919                                                      blue source fades by 1.7 mag over 7 months
+Gaia19bcc unknown          S     REPEATER 19.163431 0.489452 4.120169  1.310           9        2781.0 -60.507094   0.674315                                                erratically variable red source fades by 1.3 mag
+Gaia19dzh      dM        YSO     REPEATER 16.493435 0.614773 4.330300  1.910           7        2735.7   2.968585   3.367550                                                    emission line red dwarf star dims by 1.5 mag
+Gaia19aow unknown  SOLARLIKE SINGLE_EVENT 17.612175 0.649307 4.382778  1.680           1          97.6  13.369442   1.217881                                                        Gaia source fades by 1.5 mag over 1 year
+Gaia19dkw unknown        ECL SINGLE_EVENT 17.318604 0.218143 4.404958  1.940           1         255.6 -25.540794 -13.427327                                                            Gaia source declines by almost 1 mag
+Gaia18ace unknown          S     REPEATER 17.563360 0.503685 4.476281  2.306           3        2840.2 -58.534020  -8.935589                                  blue variable Galactic plane Gaia source fades by 2 magnitudes
+Gaia20aew unknown          S   LONG_STATE 17.033175 0.402712 4.727821  3.778           2        2938.2 -33.152750 -14.043584                                           blue source dims by almost 3 mag, previous event seen
+Gaia19bbp unknown          S     REPEATER 18.512367 0.626616 4.810679  2.230           3        1947.6 -63.501410  -3.989861                                              Gaia source fades by more than 1 mag over 9 months
+Gaia19bnf unknown        YSO     REPEATER 15.806778 0.585562 4.856584  2.800           7        3036.6  48.623019 -12.462231                                         red galactic plane star fades by 1 mag - candidate RCrB
+Gaia19asz unknown          S     REPEATER 16.544071 0.590097 5.097894  3.550           3        2442.2  46.279972   8.826157                                                  blue star dims by 2.5 mag and becomes very red
+Gaia19axx unknown        NaN     REPEATER 18.448320 0.643025 5.127379  1.190           3        2773.3 -20.591916   3.997604                                           blue Galactic plane object fades by 1 mag over a year
+Gaia19buj unknown        NaN SINGLE_EVENT 17.867126 0.452986 5.173103  1.894           1         313.2   0.959762 -11.116960                                       Gaia source dims by ~2mags and becomes redder over 1 year
+Gaia19bdy unknown          S SINGLE_EVENT 17.183256 0.542168 5.342458  2.560           1         293.2 -58.435162  -0.681461          blue source fades by 3 mag over 5 months then brightens by 1 mag, candidate R CrB star
+Gaia19elx unknown          S     REPEATER 15.828958 0.457548 5.349671  4.130           2        1137.3  55.617017  -0.837458                                                                     blue star fades by 3.5 mags
+Gaia19anb unknown        ECL SINGLE_EVENT 15.506965 0.343982 5.405317  2.478           1         416.1  24.494200 -37.121913                                                         blue star dims by 1.2 mag over 7 months
+Gaia19cas      CV          S     REPEATER 15.497388 0.619472 5.468075  3.380           6        2931.5  -3.664227 -20.800357                                                   Known CV gets dimmer by 2.5mag within 2 days.
+Gaia19bmt unknown          S SINGLE_EVENT 18.399302 0.692005 5.567528  2.100           1         249.4  70.441357   9.405305                                            Gaia source dims by 1.5 mags and becomes much redder
+Gaia19fhp unknown          S     REPEATER 17.890574 0.576172 5.762722  1.250           5        2738.1 -10.912916 -11.250509                                              slow decline of more than 1 mag in blue DSS source
+Gaia19bly unknown          S     REPEATER 17.890177 0.644125 5.916410  1.692           4        2500.2 -64.296648  -1.897804                                                                      erratic star dims by 1 mag
+Gaia18dih unknown          S   LONG_STATE 18.263430 0.481489 6.124541  2.630           7        3396.0 -67.823972 -10.442491                                          variable blue Gaia source fades by 2 mag over 5 months
+Gaia16bbg unknown          S     REPEATER 18.828950 0.579346 6.663005  1.806           3        3204.9  30.054001   4.971271                                                             variable blue star shows >1 mag dip
+Gaia19bgg unknown          S   LONG_STATE 16.815746 0.675133 7.479539  2.624           5        3365.0  25.199206  -5.815196           Gaia source dims by 2 mags, close to X-ray source 1RXS J201731.9+251154, candidate CV
+DONE

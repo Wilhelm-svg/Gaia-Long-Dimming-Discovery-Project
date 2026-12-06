@@ -1,0 +1,68 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-06T17:11:31 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-06T17:11:31	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FA%2BA%2F677%2FA59&-c=261.180478+-45.750697&-c.rs=10&-out.max=50&-out.add=_r	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	-c=261.180478-45.750697,rs=10.	
+#Constraint -out.add=_r
+
+#RESOURCE=yCat_36770059
+#Name: J/A+A/677/A59
+#Title: SigMA clusters in Sco-Cen (Ratzenboeck+, 2023)
+#INFO	ivoid=ivo://cds.vizier/j/a+a/677/a59	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/a+a/677/a59	    IVOID of underlying data collection
+#INFO	creator=Ratzenboeck S.	    First author or institution
+#INFO	cites=bibcode:2023A&A...677A..59R	    Article or Data origin sources
+#INFO	journal=A&A	    Journal name
+#INFO	original_date=2023	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/677/A59	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.36770059	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-01-30	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Coosys	G:	galactic
+#Table	J_A_A_677_A59_table3:
+#Name: J/A+A/677/A59/table3
+#Title: Overview of the 37 SigMA clusters in Sco-Cen, assigned to seven subregions
+#Column	_r	(F2)	Distance from center (343.59-05.58)[Galactic]	[ucd=pos.angDistance]
+#Column	SigMA	(I2)	[1/37] Membership label for each source (co-moving cluster identification number)	[ucd=meta.id;meta.main]
+#Column	Region	(A4)	Subregion (1)	[ucd=obs.field]
+#Column	Group	(a16)	Group name	[ucd=meta.id]
+#Column	Bstar	(a11)	Brightest star (2)	[ucd=meta.id]
+#Column	Nr	(I4)	Number of stars	[ucd=meta.number]
+#Column	GLON	(F6.2)	Median Galactic longitude (3)	[ucd=pos.galactic.lon]
+#Column	GLAT	(F6.2)	Median Galactic latitude (3)	[ucd=pos.galactic.lat]
+#Column	plx	(F5.2)	Median parallax (3)	[ucd=pos.parallax;stat.median]
+#Column	Dist	(I3)	Distance (3)	[ucd=pos.distance]
+#Column	X	(I3)	Median X position (3)	[ucd=pos.distance;pos.cartesian.x;stat.median]
+#Column	Y	(I4)	Median Y position (3)	[ucd=pos.distance;pos.cartesian.y;stat.median]
+#Column	Z	(I3)	Median Z position (3)	[ucd=pos.distance;pos.cartesian.z;stat.median]
+#Column	Simbad	(a6)	Simbad column added by the CDS	[ucd=meta.ref.url]
+#Column	_RA.icrs	(F8.4)	Right ascension (ICRS) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.ra]
+#Column	_DE.icrs	(F8.4)	Declination (ICRS) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.dec]
+#Table	J_A_A_677_A59_tablee1:
+#Name: J/A+A/677/A59/tablee1
+#Title: Sco-Cen cluster information
+#Column	_r	(F5.2)	Distance from center (261.18048-45.75070)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	GaiaDR3	(I19)	Gaia DR3 unique source identifier	[ucd=meta.id;meta.main]
+#Column	SigMA	(I2)	[1/37] Membership label for each source (co-moving cluster identification number)	[ucd=meta.id]
+#Column	stability	(F5.1)	[0/100] Source fidelity measure	[ucd=stat.fit.goodness]
+#Column	Dist	(F7.7)	Distance to source	[ucd=pos.distance]
+#Column	X	(F7.7)	Galactic Cartesian X position	[ucd=pos.distance;pos.cartesian.x;pos.galactic]
+#Column	Y	(F7.7)	Galactic Cartesian Y position	[ucd=pos.distance;pos.cartesian.y;pos.galactic]
+#Column	Z	(F7.7)	Galactic Cartesian Z position	[ucd=pos.distance;pos.cartesian.z;pos.galactic]
+#Column	VtRA	(F6.6)	Tangential velocity in RA direction	[ucd=phys.veloc.transverse]
+#Column	VtDE	(F6.6)	Tangential velocity in DE direction	[ucd=phys.veloc.transverse]
+#Column	VtRALSR	(F6.6)	Tangential velocity (RA) in LSR	[ucd=phys.veloc.transverse]
+#Column	VtDELSR	(F6.6)	Tangential velocity (DE) in LSR	[ucd=phys.veloc.transverse]
+#Column	RV	(F6.6)	Estimated radial velocity	[ucd=phys.veloc;pos.heliocentric]
+#Column	Simbad	(a6)	Simbad column added by the CDS	[ucd=meta.ref.url]
+#Column	_RA	(F9.5)	Positions from Gaia DR3 (right ascension part)	[ucd=pos.eq.ra;meta.main]
+#Column	_DE	(F9.5)	Positions from Gaia DR3 (declination part)	[ucd=pos.eq.dec;meta.main]

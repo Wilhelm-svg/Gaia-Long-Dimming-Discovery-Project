@@ -1,5 +1,40 @@
 # Progress log
 
+## 2026-12-07, session 7: root causes fixed (services, shell), novelty check done, new red-dwarf leads
+
+**Root causes and fixes**
+| Problem | Root cause (verified) | Fix |
+|---|---|---|
+| SIMBAD "down all week" | CDS Strasbourg offline since late Oct 2026 after a cybersecurity incident (CDS notice); not Gaia traffic | IDIA mirror (0.8 s) with Harvard fallback in `novelty.simbad_tap`; live tests with positive controls (`tests/test_services.py`) |
+| Gaia TAP 503s | ESA archive overloaded | automatic failover to ARI Heidelberg (`tap.GAIA_MIRRORS`), verified on DR4 `gaia_source` |
+| VizieR | TAPVizieR at CDS/IDIA not answering | `asu-tsv` at IDIA or Harvard (both verified) |
+| Shell freezes | long or console-attached commands lose output and block the queue behind them | `tools/bg.py` (DETACHED_PROCESS, logs in `logs/`) and `tools/status.py`; `.ps1` blocked by execution policy, so Python |
+| Scripts crashing when imported | `dimming.py` parsed `sys.argv` at import | parse only under `__main__` |
+| SkyMapper false confirmations | single faint epochs on variable stars; the null is contaminated by real fades between Gaia epochs (#33a) | two-filter rule (#33: false rate 0.12 to 0.09, sensitivity 0.90 to 0.62); tuning stopped; ATLAS takes over as the second instrument |
+| No second instrument at dec -45 before 2020 | ZTF does not reach; ASAS-SN too shallow | ATLAS forced photometry client `src/atlas.py` (token in git-ignored `.env`); first queue run in progress |
+
+**Results**
+- **Novelty (trial #32):** SIMBAD has no object within 10" of Gaia19dpn, Gaia19bis or Gaia17akq. The same check links Gaia19aow to Tzanidakis+2025, so it would have caught a published event.
+- **Census cross-matched with SIMBAD:** DR4 window 277 alerts: 174 known variables, 80 not in SIMBAD. Post-2020 window 554 alerts: 304 known variables, 192 not in SIMBAD.
+- **Novelty-first pool** (single events, depth >= 1 mag, not in SIMBAD): 14 (DR4 window) + 29 (post-2020), in `results/novel_pool*.csv`.
+- **Red-dwarf faders** (M_G > 7.5, (BP-RP)0 > 1.5): 26 of 831 alerts, most of them known YSOs. Two new single-event red dwarfs that SIMBAD does not list:
+  - **Gaia20emj:** M_G 9.0, flat for 5.5 yr, then about 1 mag down for about 2 yr (2020.5-2022.5) and back. VSX has only a tentative "EA:" (eclipsing) label.
+  - **Gaia20eil:** M_G 10.4, flat 2014-2019, then erratic fading 2019.5-2022.5.
+  - Both are being checked with `src/lead_check.py` (the Gaia19dpn playbook, automated).
+
+## 2026-12-07, session 6: Gaia19dpn evidence package, post-2020 census
+
+- **Gaia19dpn (best lead) now has three independent instruments.** NEOWISE W1 is +0.59 mag (15.7 robust sd) mid-event and at baseline in the visits before and after (trial #31). Together with Gaia and SkyMapper, the extinction is nearly grey from 0.6 to 3.4 µm.
+- **Corrections from re-checking:**
+  - Gaia19dpn is not over-luminous: a dereddened M_G had been paired with a reddened colour. It is a K9V/M0V field dwarf with no youth indicators (kb/09). `alert_census.py` now uses the dereddened `bp_rp0` for its CMD flags.
+  - kb/09's hour-scale structure was reproduced (17 of 24 in-event same-day pairs > 5 sigma; 0 of 17 outside).
+  - Occulter limits were re-derived: a limb-darkened single edge on a circular orbit leaves only 5.3 < P < 6.9 yr, which predicts a repeat in 2024.5-2026.9. ATLAS forced photometry is the test.
+- **Tests that failed and are recorded:**
+  - TESS simple aperture photometry is inconclusive: the background is biased at this faint level (#30). New `src/tess.py`.
+  - DR4 ESP-ELS H-alpha misses the known VY Scl HV And, so it cannot test the census faders for CV emission (#29).
+- **Census extended** to alerts after the DR4 window (`alert_census.py post`, 557 alerts), so published post-2020 dippers such as Gaia21bcv are in scope. Test added.
+- **Environment:** the kb/09 agent's `banyan_sigma` install downgraded numpy, scipy, pandas and astropy in `.venv`. It restored them (20/20 tests pass) and moved BANYAN to `scratch/_banyan_venv`. Rule: install new packages into a separate venv.
+
 ## 2026-12-06, session 5: what works, industry research, pivot to the fading-alert census
 
 - **Review:** full read of docs, KB, code and results. Decisions in `docs/strategy_review_2026-12-06c.md`.

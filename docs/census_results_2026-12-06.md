@@ -45,6 +45,23 @@ Yield of this first pass (SNAD-style): of 11 shortlisted, 6 are known or tentati
 
 With the bright-side baseline (#28): sensitivity 26/29 = 0.90, false confirmation 9/77 = 0.12, coverage 29/90 = 0.32. A single-epoch SkyMapper confirmation is supporting evidence (likelihood ratio about 7.5), not proof. The three leads are stronger than that: each shows the fade in two or more SkyMapper filters on the same night, with the size ordering expected for its colour behaviour (Gaia19bis r > i > z, ISM-like; Gaia19dpn i ≈ z, grey).
 
+## Gaia19dpn against the evidence package (2026-12-07)
+
+The checklist is `docs/candidate_checklist.md` plus the minimum evidence package in `docs/kb/05` §3. Details are in `docs/vetting_log.md`, `docs/kb/09`, and trial log #30-#31.
+
+| Requirement | Status | Evidence |
+|---|---|---|
+| Seen by two or more independent instruments | **Done (3)** | Gaia G/BP/RP; SkyMapper i, z (2019.27, -0.39 mag, >5 sigma); NEOWISE W1, W2 (2019.54, +0.59 mag, 15.7 robust sd). TESS inconclusive (aperture photometry too crude). |
+| Artefacts and blends excluded | **Mostly done** | No Gaia source within 6"; RUWE 1.01; ipd_frac_multi_peak 0; NEOWISE nb = 1, cc_flags clean; same-day changes appear in G, BP and RP together. |
+| Host characterised | **Done** | K9V/M0V dwarf on the main sequence; Teff 3900 K, R 0.58 R_sun, d 566 pc; no youth indicators. |
+| Colour behaviour | **Done** | Near-grey from 0.6 to 3.4 µm (Gaia slope 0.18 ± 0.05 vs ISM 0.52; SkyMapper i ≈ z; W1 fade 0.57 where ISM dust would give < 0.15). |
+| Long-baseline uniqueness | **Partly** | Flat 2015-2018 and 2020-2024 in Gaia (±0.02 mag) and NEOWISE 2014-2024 (±0.04). DASCH/APPLAUSE plates not checked (G 17.4 is near or beyond plate limits). |
+| Physical model with size/speed limits | **Partly** | A single limb-darkened edge on a circular orbit needs v >= 12.8 km/s (P <= 6.9 yr), and coverage gives P > 5.3 yr: only 5.3-6.9 yr survives, predicting a repeat in 2024.5-2026.9, which none of our data cover. Clumpy material, an eccentric orbit or an unbound occulter are the alternatives. ATLAS forced photometry can test the repeat. |
+| Novelty (SIMBAD, VSX, literature) | **Mostly done** | SIMBAD (IDIA mirror, 2026-12-07): no object within 10"; the same check links Gaia19aow to Tzanidakis+2025, so it would catch a published event (trial #32). VSX: alert entry only. Local full-text grep and arXiv listing search: nothing. Still missing: an ADS full-text search for papers that mention the star without SIMBAD linking it (needs an ADS API token). |
+| Trial count stated | **Done** | One of 3 open leads from 11 shortlisted, from 277 census alerts; trial log #26-#31. |
+
+Gaia19dpn is the project's best lead. To call it a candidate, two things are missing: the SIMBAD/ADS novelty check, and a decision on whether its behaviour matches a known class such as ASASSN-24fw-like grey occultations (kb/09 §3).
+
 ## Next steps
 
 1. Lead context: Gaia neighbours within 6", ZTF for Gaia19aow (dec +13; the 2019 event overlaps ZTF), and the evidence package for each of the four.

@@ -1,0 +1,75 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-06T17:10:58 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-06T17:10:58	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FA%2BA%2F661%2FA1&-c=216.992252+-44.891537&-c.rs=10&-out.max=50&-out.add=_r	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	-c=216.992252-44.891537,rs=10.	
+#Constraint -out.add=_r
+
+#RESOURCE=yCat_36610001
+#Name: J/A+A/661/A1
+#Title: The eFEDS X-ray catalogs (V7.4) (Brunner+, 2022)
+#INFO	ivoid=ivo://cds.vizier/j/a+a/661/a1	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/a+a/661/a1	    IVOID of underlying data collection
+#INFO	creator=Brunner H.	    First author or institution
+#INFO	cites=bibcode:2022A&A...661A...1B	    Article or Data origin sources
+#INFO	journal=A&A	    Journal name
+#INFO	original_date=2022	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/661/A1	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.36610001	    Dataset identifier that can be used for citation
+#INFO	publication_date=2022-09-08	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Coosys	H:	ICRS
+#Table	J_A_A_661_A1_main:
+#Name: J/A+A/661/A1/main
+#Title: eFEDS main X-ray catalog, converted from eFEDS_c001_main_V7.4.fits
+#Column	_r	(F6.3)	Distance from center (216.99225200000-44.89153700000)[ICRS]	[ucd=pos.angDistance]
+#Column	Name	(A22)	Source name, eFEDS JHHMMSS.s+DDMMSS (Name)	[ucd=meta.id;meta.main]
+#Column	ID-SRC	(I5)	[1/32684] Source ID for main and supp catalogs(ID_SRC)	[ucd=meta.id]
+#Column	ID-hard	(I6)	? Source ID in the eFEDS hard-band selected catalog (ID_hard)	[ucd=meta.id]
+#Column	RA_ICRS	(F15.11)	[126.24/145.66] Uncorrected RA (ICRS) (RA)	[ucd=pos.eq.ra;meta.main]
+#Column	DE_ICRS	(F15.11)	[-2.95/6.03] Uncorrected Dec (ICRS) (DEC)	[ucd=pos.eq.dec;meta.main]
+#Column	RAcdeg	(F15.11)	[126.24/145.66] Corrected RA (ICRS) (RA_CORR)	[ucd=pos.eq.ra]
+#Column	DEcdeg	(F15.11)	[-2.95/6.03] Corrected Dec (ICRS) (DEC_CORR)	[ucd=pos.eq.dec]
+#Column	MLRate	(F9.6)	Source count rate measured by PSF-fitting (ML_RATE)	[ucd=phot.count;em.X-ray]
+#Column	MLCts	(F11.6)	Source net counts measured from count rate (ML_CTS)	[ucd=phot.count]
+#Column	MLFlux	(D12.5)	Source flux converted from count rate (ML_FLUX)	[ucd=phot.flux;em.X-ray]
+#Column	inArea90	(I1)	Whether in the 0.2-2.3keV exp>500s region, which comprises 90% area (inArea90)	[ucd=meta.code]
+#Table	J_A_A_661_A1_supp:
+#Name: J/A+A/661/A1/supp
+#Title: eFEDS supplementary catalog, converted from eFEDS_c001_supp_V7.4.fits
+#Column	_r	(F6.3)	Distance from center (216.99225200000-44.89153700000)[ICRS]	[ucd=pos.angDistance]
+#Column	Name	(A22)	Source name, eFEDS JHHMMSS.s+DDMMSS (Name)	[ucd=meta.id;meta.main]
+#Column	ID-SRC	(I5)	[1/32684] Source ID for main and supp catalogs(ID_SRC)	[ucd=meta.id]
+#Column	ID-hard	(I6)	? Source ID in the eFEDS hard-band selected catalog (ID_hard)	[ucd=meta.id]
+#Column	RA_ICRS	(F15.11)	[126.24/145.66] Uncorrected RA (ICRS) (RA)	[ucd=pos.eq.ra;meta.main]
+#Column	DE_ICRS	(F15.11)	[-2.95/6.03] Uncorrected Dec (ICRS) (DEC)	[ucd=pos.eq.dec;meta.main]
+#Column	RAcdeg	(F15.11)	[126.24/145.66] Corrected RA (ICRS) (RA_CORR)	[ucd=pos.eq.ra]
+#Column	DEcdeg	(F15.11)	[-2.95/6.03] Corrected Dec (ICRS) (DEC_CORR)	[ucd=pos.eq.dec]
+#Column	MLRate	(F9.6)	Source count rate measured by PSF-fitting (ML_RATE)	[ucd=phot.count;em.X-ray]
+#Column	MLCts	(F11.6)	Source net counts measured from count rate (ML_CTS)	[ucd=phot.count]
+#Column	MLFlux	(D12.5)	Source flux converted from count rate (ML_FLUX)	[ucd=phot.flux;em.X-ray]
+#Column	inArea90	(I1)	Whether in the 0.2-2.3keV exp>500s region, which comprises 90% area (inArea90)	[ucd=meta.code]
+#Table	J_A_A_661_A1_hard:
+#Name: J/A+A/661/A1/hard
+#Title: eFEDS hard-band selected catalog, converted from eFEDS_c001_hard_V7.5.fits)
+#Column	_r	(F6.3)	Distance from center (216.99225200000-44.89153700000)[ICRS]	[ucd=pos.angDistance]
+#Column	Name	(A22)	Source name, eFEDS JHHMMSS.s+DDMMSS (Name)	[ucd=meta.id;meta.main]
+#Column	ID-SRC	(I5)	[1/28075] Source ID for hard catalog (ID_SRC)	[ucd=meta.id]
+#Column	ID-main	(I6)	? Source ID in the single-band detected, eFEDS main catalog (ID_main)	[ucd=meta.id]
+#Column	RA_ICRS	(F15.11)	[127.17/145.14] Uncorrected RA (ICRS) (RA)	[ucd=pos.eq.ra;meta.main]
+#Column	DE_ICRS	(F15.11)	[-2.49/5.63] Uncorrected Dec (ICRS) (DEC)	[ucd=pos.eq.dec;meta.main]
+#Column	RAcdeg	(F15.11)	Corrected RA (ICRS) (RA_CORR)	[ucd=pos.eq.ra]
+#Column	DEcdeg	(F15.11)	Corrected Dec (ICRS) (DEC_CORR)	[ucd=pos.eq.dec]
+#Column	MLRate0	(F9.6)	Source count rate (ML_RATE_0)	[ucd=phot.count;em.X-ray]
+#Column	MLCts0	(F11.6)	Source net counts, combining 3 bands (ML_CTS_0)	[ucd=phot.count;em.X-ray]
+#Column	MLFlux0	(D12.5)	Source flux (ML_FLUX_0)	[ucd=phot.flux;em.X-ray]
+#Column	inArea90	(I1)	True if in the 0.2-2.3keV exp>500s region, which comprises 90% area (inArea90)	[ucd=meta.code]

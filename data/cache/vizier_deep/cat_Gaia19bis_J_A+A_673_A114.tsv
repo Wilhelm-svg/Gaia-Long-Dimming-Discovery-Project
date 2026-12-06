@@ -1,0 +1,116 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-06T17:11:38 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-06T17:11:38	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FA%2BA%2F673%2FA114&-c=261.180478+-45.750697&-c.rs=10&-out.max=50&-out.add=_r	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	-c=261.180478-45.750697,rs=10.	
+#Constraint -out.add=_r
+
+#RESOURCE=yCat_36730114
+#Name: J/A+A/673/A114
+#Title: Improving the open cluster census. II. (Hunt+, 2023)
+#INFO	ivoid=ivo://cds.vizier/j/a+a/673/a114	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/a+a/673/a114	    IVOID of underlying data collection
+#INFO	creator=Hunt E.L.	    First author or institution
+#INFO	cites=bibcode:2023A&A...673A.114H	    Article or Data origin sources
+#INFO	journal=A&A	    Journal name
+#INFO	original_date=2023	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/673/A114	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier/bc-n1/lbbe	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-07-01	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Coosys	H_2016.000:	ICRS
+#Table	J_A_A_673_A114_clusters:
+#Name: J/A+A/673/A114/clusters
+#Title: Main catalogue (Table 3)
+#Column	_r	(F6.3)	Distance from center (261.18047800000-45.75069700000)[ICRS], at Epoch=J2016.0	[ucd=pos.angDistance]
+#Column	Name	(a20)	Main accepted cluster name (1)	[ucd=meta.id;meta.main]
+#Column	ID	(I4)	? Internal cluster ID	[ucd=meta.id]
+#Column	Type	(A1)	[omg] Type of object (o: open cluster, m: moving group, g: globular cluster)	[ucd=src.class]
+#Column	N	(I6)	[10/153797] Number of member stars	[ucd=meta.number]
+#Column	RA_ICRS	(F15.11)	Right ascension of densest point (ICRS) at Ep=2016.0	[ucd=pos.eq.ra;meta.main]
+#Column	DE_ICRS	(F15.11)	Declination of densest point (ICRS) at Ep=2016.0	[ucd=pos.eq.dec;meta.main]
+#Column	r50	(F11.8)	Radius containing 50% of members within the tidal radius	[ucd=phys.angSize]
+#Column	pmRA	(F13.8)	Mean proper motion in right ascension multipled by cos(dec)	[ucd=pos.pm;pos.eq.ra]
+#Column	pmDE	(F12.8)	Mean proper motion in declination	[ucd=pos.pm;pos.eq.dec]
+#Column	Plx	(F12.8)	Mean parallax	[ucd=pos.parallax;stat.mean]
+#Column	dist50	(F15.8)	50th percentile of maximum likelihood distance	[ucd=pos.distance]
+#Column	X	(F16.8)	X coordinate in galactocentric galactic coordinates	[ucd=pos.cartesian.x;pos.galactocentric;pos.galactic]
+#Column	Y	(F16.8)	Y coordinate in galactocentric galactic coordinates	[ucd=pos.cartesian.y;pos.galactocentric;pos.galactic]
+#Column	Z	(F16.8)	Z coordinate in galactocentric galactic coordinates	[ucd=pos.cartesian.z;pos.galactocentric;pos.galactic]
+#Column	RV	(F13.8)	? Mean Gaia DR3 radial velocity	[ucd=phys.veloc;pos.heliocentric]
+#Column	isMerged	(I1)	[0/1] Flag indicating manually merged cluster membership list	[ucd=meta.code]
+#Column	isGMMMemb	(I1)	[0/1] Flag indicating cluster membership list constructed using additional Gaussian mixture model post-processing step	[ucd=meta.code]
+#Column	_RA.icrs	(F15.11)	Right ascension (ICRS) at Epoch=J2000, proper motions taken into account	[ucd=pos.eq.ra]
+#Column	_DE.icrs	(F15.11)	Declination (ICRS) at Epoch=J2000, proper motions taken into account	[ucd=pos.eq.dec]
+#Table	J_A_A_673_A114_members:
+#Name: J/A+A/673/A114/members
+#Title: Member stars of clusters (corrected version)
+#Column	_r	(F6.3)	Distance from center (261.18047800000-45.75069700000)[ICRS], at Epoch=J2016.0	[ucd=pos.angDistance]
+#Column	Name	(a20)	Main accepted cluster name	[ucd=meta.id.parent]
+#Column	ID	(I4)	? Internal cluster ID	[ucd=meta.id]
+#Column	GaiaDR3	(I19)	Gaia DR3 source ID	[ucd=meta.id;meta.main]
+#Column	inrt	(A5)	Flag indicating if cluster is within tidal radius (i.e. is a good member)	[ucd=meta.code]
+#Column	Prob	(F21.18)	[0/1] Membership probability	[ucd=stat.probability]
+#Column	RA_ICRS	(F15.11)	Right ascension of star (ICRS) at Ep=2016.0	[ucd=pos.eq.ra;meta.main]
+#Column	DE_ICRS	(F15.11)	Declination of star (ICRS) at Ep=2016.0	[ucd=pos.eq.dec;meta.main]
+#Column	pmRA	(D24.17)	Mean proper motion in right ascension multipled by cos(dec)	[ucd=pos.pm;pos.eq.ra]
+#Column	pmDE	(D24.17)	Mean proper motion in declination	[ucd=pos.pm;pos.eq.dec]
+#Column	Plx	(D24.17)	Mean parallax	[ucd=pos.parallax;stat.mean]
+#Column	Gmag	(F19.16)	Mean G-band magnitude	[ucd=phot.mag;em.opt]
+#Column	BPmag	(F19.16)	Mean BP-band magnitude	[ucd=phot.mag;em.opt.B]
+#Column	RPmag	(F19.16)	Mean RP-band magnitude	[ucd=phot.mag;em.opt.R]
+#Column	RV	(D24.17)	? Mean Gaia DR3 radial velocity	[ucd=phys.veloc;pos.heliocentric]
+#Column	_RA.icrs	(F15.11)	Right ascension (ICRS) at Epoch=J2000, proper motions taken into account	[ucd=pos.eq.ra]
+#Column	_DE.icrs	(F15.11)	Declination (ICRS) at Epoch=J2000, proper motions taken into account	[ucd=pos.eq.dec]
+#Table	J_A_A_673_A114_clustrej:
+#Name: J/A+A/673/A114/clustrej
+#Title: Objects rejected from main catalogue
+#Column	_r	(F6.3)	Distance from center (261.18047800000-45.75069700000)[ICRS], at Epoch=J2016.0	[ucd=pos.angDistance]
+#Column	Name	(a15)	Main accepted cluster name	[ucd=meta.id;meta.main]
+#Column	ID	(I4)	[7167/7787] Internal cluster ID	[ucd=meta.id]
+#Column	Type	(A1)	[omg] Type of object (o: open cluster, m: moving group, g: globular cluster)	[ucd=src.class]
+#Column	N	(I6)	[10/104862] Number of member stars	[ucd=meta.number]
+#Column	RA_ICRS	(F15.11)	Right ascension of densest point (ICRS) at Ep=2016.0	[ucd=pos.eq.ra;meta.main]
+#Column	DE_ICRS	(F15.11)	Declination of densest point (ICRS) at Ep=2016.0	[ucd=pos.eq.dec;meta.main]
+#Column	r50	(F11.8)	Radius containing 50% of members within the tidal radius	[ucd=phys.angSize]
+#Column	pmRA	(F13.8)	Mean proper motion in right ascension multipled by cos(dec)	[ucd=pos.pm;pos.eq.ra]
+#Column	pmDE	(F12.8)	Mean proper motion in declination	[ucd=pos.pm;pos.eq.dec]
+#Column	Plx	(F12.8)	Mean parallax	[ucd=pos.parallax;stat.mean]
+#Column	dist50	(F16.8)	50th percentile of maximum likelihood distance	[ucd=pos.distance]
+#Column	X	(F16.8)	X coordinate in galactocentric galactic coordinates	[ucd=pos.cartesian.x;pos.galactic;pos.galactocentric]
+#Column	Y	(F16.8)	Y coordinate in galactocentric galactic coordinates	[ucd=pos.cartesian.y;pos.galactocentric;pos.galactic]
+#Column	Z	(F16.8)	Z coordinate in galactocentric galactic coordinates	[ucd=pos.cartesian.z;pos.galactocentric;pos.galactic]
+#Column	RV	(F13.8)	? Mean Gaia DR3 radial velocity	[ucd=phys.veloc;pos.heliocentric]
+#Column	isMerged	(I1)	[0/1] Flag indicating manually merged cluster membership list	[ucd=meta.code]
+#Column	isGMMMemb	(I1)	[0/1] Flag indicating cluster membership list constructed using additional Gaussian mixture model post-processing step	[ucd=meta.code]
+#Column	_RA.icrs	(F15.11)	Right ascension (ICRS) at Epoch=J2000, proper motions taken into account	[ucd=pos.eq.ra]
+#Column	_DE.icrs	(F15.11)	Declination (ICRS) at Epoch=J2000, proper motions taken into account	[ucd=pos.eq.dec]
+#Table	J_A_A_673_A114_membrej:
+#Name: J/A+A/673/A114/membrej
+#Title: Member stars of rejected clusters
+#Column	_r	(F6.3)	Distance from center (261.18047800000-45.75069700000)[ICRS], at Epoch=J2016.0	[ucd=pos.angDistance]
+#Column	Name	(a15)	Main accepted cluster name	[ucd=meta.id.parent]
+#Column	ID	(I4)	[7167/7787] Internal cluster ID	[ucd=meta.id]
+#Column	GaiaDR3	(I19)	Gaia DR3 source ID	[ucd=meta.id;meta.main]
+#Column	inrt	(I1)	[0/1] Flag indicating if cluster is within tidal radius (i.e. is a good member)	[ucd=meta.code]
+#Column	Prob	(F11.8)	[0/1] Membership probability	[ucd=stat.probability]
+#Column	RA_ICRS	(F15.11)	Right ascension of star (ICRS) at Ep=2016.0	[ucd=pos.eq.ra;meta.main]
+#Column	DE_ICRS	(F15.11)	Declination of star (ICRS) at Ep=2016.0	[ucd=pos.eq.dec;meta.main]
+#Column	pmRA	(E10.3)	Mean proper motion in right ascension multipled by cos(dec)	[ucd=pos.pm;pos.eq.ra]
+#Column	pmDE	(E10.3)	Mean proper motion in declination	[ucd=pos.pm;pos.eq.dec]
+#Column	Plx	(E10.3)	Mean parallax	[ucd=pos.parallax;stat.mean]
+#Column	Gmag	(F10.7)	Mean G-band magnitude	[ucd=phot.mag;em.opt]
+#Column	BPmag	(F10.7)	Mean BP-band magnitude	[ucd=phot.mag;em.opt.B]
+#Column	RPmag	(F10.7)	Mean RP-band magnitude	[ucd=phot.mag;em.opt.R]
+#Column	RV	(F13.8)	? Mean Gaia DR3 radial velocity	[ucd=phys.veloc;pos.heliocentric]
+#Column	_RA.icrs	(F15.11)	Right ascension (ICRS) at Epoch=J2000, proper motions taken into account	[ucd=pos.eq.ra]
+#Column	_DE.icrs	(F15.11)	Declination (ICRS) at Epoch=J2000, proper motions taken into account	[ucd=pos.eq.dec]

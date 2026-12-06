@@ -1,0 +1,7 @@
+﻿6099341507268272384_s011.fits 5739840
+6099341507268272384_s038.fits 16957440
+6099341507268272384_s065.fits 53732160
+"C:\Users\wmull\src\Gaia-Long-Dimming-Discovery-Project\.venv\Scripts\python.exe" scratch\tess_dpn.py
+"C:\Users\wmull\AppData\Local\Programs\Python\Python312\python.exe" scratch\tess_dpn.py
+"C:\Users\wmull\src\Gaia-Long-Dimming-Discovery-Project\.venv\Scripts\python.exe" -u src\alert_census.py post
+"C:\Users\wmull\AppData\Local\Programs\Python\Python312\python.exe" -u src\alert_census.py post

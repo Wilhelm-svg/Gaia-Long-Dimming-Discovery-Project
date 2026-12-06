@@ -25,11 +25,14 @@ import pandas as pd
 
 from tap import DATA, query
 
-N_PIX = int(sys.argv[1]) if len(sys.argv) > 1 else 40
-SEED = int(sys.argv[2]) if len(sys.argv) > 2 else 1
-SKEW = float(sys.argv[3]) if len(sys.argv) > 3 else 1.2
-ABBE = float(sys.argv[4]) if len(sys.argv) > 4 else 0.65
-RANGE = float(sys.argv[5]) if len(sys.argv) > 5 else 0.45
+# Command-line arguments only when run as a script: importing this module (validate_alerts ->
+# validate_skymapper) used to parse the importer's arguments (2026-12-07).
+_ARGS = sys.argv[1:] if __name__ == "__main__" else []
+N_PIX = int(_ARGS[0]) if len(_ARGS) > 0 else 40
+SEED = int(_ARGS[1]) if len(_ARGS) > 1 else 1
+SKEW = float(_ARGS[2]) if len(_ARGS) > 2 else 1.2
+ABBE = float(_ARGS[3]) if len(_ARGS) > 3 else 0.65
+RANGE = float(_ARGS[4]) if len(_ARGS) > 4 else 0.45
 SPAN = 2**35 * 4**8
 
 ADQL = """

@@ -1,0 +1,3 @@
+-- service: https://irsa.ipac.caltech.edu/TAP
+-- fetched: 2026-12-06 18:51:14
+SELECT mjd, ra, dec, w1mpro, w1sigmpro, w2mpro, w2sigmpro, qual_frame, cc_flags, moon_masked, w1rchi2, w2rchi2, nb, na, saa_sep, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 216.992252, -44.891537))*3600 AS sep FROM neowiser_p1bs_psd WHERE CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 216.992252, -44.891537, 0.0008333333333333334)) = 1

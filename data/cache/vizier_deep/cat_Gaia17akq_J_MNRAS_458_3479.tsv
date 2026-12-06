@@ -1,0 +1,75 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-06T17:12:12 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-06T17:12:12	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FMNRAS%2F458%2F3479&-c=260.52216+-42.45834&-c.rs=10&-out.max=50&-out.add=_r	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	-c=260.522160-42.458340,rs=10.	
+#Constraint -out.add=_r
+
+#RESOURCE=yCat_74583479
+#Name: J/MNRAS/458/3479
+#Title: SVM selection of WISE YSO Candidates (Marton+, 2016)
+#INFO	ivoid=ivo://cds.vizier/j/mnras/458/3479	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/mnras/458/3479	    IVOID of underlying data collection
+#INFO	creator=Marton G.	    First author or institution
+#INFO	cites=bibcode:2016MNRAS.458.3479M	    Article or Data origin sources
+#INFO	journal=MNRA	    Journal name
+#INFO	original_date=2016	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/MNRAS/458/3479	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.74583479	    Dataset identifier that can be used for citation
+#INFO	publication_date=2024-08-16	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_MNRAS_458_3479_clasi-ii:
+#Name: J/MNRAS/458/3479/clasi-ii
+#Title: Class I/II YSO candidates
+#Column	_r	(F6.3)	Distance from center (260.5221600-42.4583400)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	Name	(A20)	AllWISE Identifier	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(F11.7)	Right ascension (J2000.0)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F11.7)	Declination (J2000.0)	[ucd=pos.eq.dec;meta.main]
+#Column	GLON	(F11.7)	Galactic longitude	[ucd=pos.galactic.lon]
+#Column	GLAT	(F11.7)	Galactic latitude	[ucd=pos.galactic.lat]
+#Column	W1mag	(F6.3)	Instrumental profile-fit photometry magnitude, band 1	[ucd=phot.mag;em.IR.3-4um]
+#Column	W2mag	(F6.3)	Instrumental profile-fit photometry magnitude, band	[ucd=phot.mag;em.IR.4-8um]
+#Column	W3mag	(F6.3)	Instrumental profile-fit photometry magnitude, band 3	[ucd=phot.flux.density;em.IR.8-15um]
+#Column	W4mag	(F6.3)	Instrumental profile-fit photometry magnitude, band 4	[ucd=phot.flux.density;em.IR.15-30um]
+#Column	extflag	(I1)	Probability that source morphology is not consistent with single PSF	[ucd=stat.fit.goodness]
+#Column	phQual	(A4)	Photometric quality of each band (A=highest, U=upper limit)	[ucd=meta.code.qual]
+#Column	2MASSKey	(I10)	Closest associated 2MASS All-Sky Release PSC key	[ucd=meta.id]
+#Column	Jmag	(F6.3)	J magnitude entry of the associated 2MASS All-Sky PSC source	[ucd=phot.mag;em.IR.J]
+#Column	Hmag	(F6.3)	H magnitude entry of the associated 2MASS All-Sky PSC source	[ucd=phot.mag;em.IR.H]
+#Column	Ksmag	(F6.3)	Ks magnitude entry of the associated 2MASS All-Sky PSC source	[ucd=phot.mag;em.IR.K]
+#Column	SName	(a33)	Source identifier as listed in SIMBAD (1)	[ucd=meta.id]
+#Column	SType	(A3)	SIMBAD maintype of the identified source (1)	[ucd=src.class]
+#Column	SDist	(F6.3)	? Angular distance between AllWISE position and the SIMBAD counterpart (1)	[ucd=pos.angDistance]
+#Column	tau	(F10.7)	Optical depth at 353GHz from Planck HFI_CompMap_ThermalDustModel_2048_R1.20.fits	[ucd=phys.absorption.opticalDepth]
+#Table	J_MNRAS_458_3479_clasiii:
+#Name: J/MNRAS/458/3479/clasiii
+#Title: Class III and more evolved YSO candidates
+#Column	_r	(F6.3)	Distance from center (260.5221600-42.4583400)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	Name	(A20)	AllWISE Identifier	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(F11.7)	Right ascension (J2000.0)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F11.7)	Declination (J2000.0)	[ucd=pos.eq.dec;meta.main]
+#Column	GLON	(F11.7)	Galactic longitude	[ucd=pos.galactic.lon]
+#Column	GLAT	(F11.7)	Galactic latitude	[ucd=pos.galactic.lat]
+#Column	W1mag	(F6.3)	Instrumental profile-fit photometry magnitude, band 1	[ucd=phot.mag;em.IR.3-4um]
+#Column	W2mag	(F6.3)	Instrumental profile-fit photometry magnitude, band	[ucd=phot.mag;em.IR.4-8um]
+#Column	W3mag	(F6.3)	Instrumental profile-fit photometry magnitude, band 3	[ucd=phot.flux.density;em.IR.8-15um]
+#Column	W4mag	(F6.3)	Instrumental profile-fit photometry magnitude, band 4	[ucd=phot.flux.density;em.IR.15-30um]
+#Column	extflag	(I1)	Probability that source morphology is not consistent with single PSF	[ucd=stat.fit.goodness]
+#Column	phQual	(A4)	Photometric quality of each band (A=highest, U=upper limit)	[ucd=meta.code.qual]
+#Column	2MASSKey	(I10)	Closest associated 2MASS All-Sky Release PSC key	[ucd=meta.id]
+#Column	Jmag	(F6.3)	J magnitude entry of the associated 2MASS All-Sky PSC source	[ucd=phot.mag;em.IR.J]
+#Column	Hmag	(F6.3)	H magnitude entry of the associated 2MASS All-Sky PSC source	[ucd=phot.mag;em.IR.H]
+#Column	Ksmag	(F6.3)	Ks magnitude entry of the associated 2MASS All-Sky PSC source	[ucd=phot.mag;em.IR.K]
+#Column	SName	(a33)	Source identifier as listed in SIMBAD (1)	[ucd=meta.id]
+#Column	SType	(A3)	SIMBAD maintype of the identified source (1)	[ucd=src.class]
+#Column	SDist	(F6.3)	? Angular distance between AllWISE position and the SIMBAD counterpart (1)	[ucd=pos.angDistance]
+#Column	tau	(F10.7)	Optical depth at 353GHz from Planck HFI_CompMap_ThermalDustModel_2048_R1.20.fits	[ucd=phys.absorption.opticalDepth]

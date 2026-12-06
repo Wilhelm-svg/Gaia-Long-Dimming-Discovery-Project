@@ -1,0 +1,69 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-06T17:11:33 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-06T17:11:33	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FApJ%2F917%2F23&-c=261.180478+-45.750697&-c.rs=10&-out.max=50&-out.add=_r	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	-c=261.180478-45.750697,rs=10.	
+#Constraint -out.add=_r
+
+#RESOURCE=yCat_19170023
+#Name: J/ApJ/917/23
+#Title: SPYGLASS. I. Mapping young stellar structures (Kerr+, 2021)
+#INFO	ivoid=ivo://cds.vizier/j/apj/917/23	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/apj/917/23	    IVOID of underlying data collection
+#INFO	creator=Kerr R.M.P.	    First author or institution
+#INFO	cites=bibcode:2021ApJ...917...23K	    Article or Data origin sources
+#INFO	journal=ApJ	    Journal name
+#INFO	original_date=2021	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJ/917/23	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.19170023	    Dataset identifier that can be used for citation
+#INFO	publication_date=2025-11-12	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Coosys	H_2015.500:	ICRS
+#Table	J_ApJ_917_23_table1:
+#Name: J/ApJ/917/23/table1
+#Title: *The full catalog of all Gaia objects we identify with P(Age<50Myr)>0.1
+#Column	_r	(F4.1)	Distance from center (261.1805-45.7507)[ICRS], at Epoch=J2015.5	[ucd=pos.angDistance]
+#Column	Seq	(I5)	[0/30517] Running index identifier	[ucd=meta.id]
+#Column	TLC	(I2)	[-1/27] Top Level cluster identifier (1)	[ucd=stat.param]
+#Column	EOM	(I2)	[-1/27] Excess of Mass cluster identifier (1)	[ucd=stat.param]
+#Column	Leaf	(A1)	[A-I] Leaf cluster identifier (G1)	[ucd=stat.param]
+#Column	Gaia	(I19)	Gaia DR2 identifier	[ucd=meta.id;meta.main]
+#Column	RA_ICRS	(F8.4)	Gaia DR2 Right Ascension (ICRS) at Ep=2015.5	[ucd=pos.eq.ra;meta.main]
+#Column	DE_ICRS	(F8.4)	Gaia DR2 Declination (ICRS) at Ep=2015.5	[ucd=pos.eq.dec;meta.main]
+#Column	plx	(F6.2)	[3/167.1] Gaia DR2 parallax	[ucd=pos.parallax.trig]
+#Column	Gmag	(F4.1)	[3.3/19.1] Gaia DR2 G band magnitude	[ucd=phot.mag;em.opt]
+#Column	bp-rp	(F4.1)	[-2.6/5.2] Gaia DR2 (blue-red) passband color index	[ucd=phot.color;em.opt.B;em.opt.R]
+#Column	Prob	(F5.2)	[0.1/1] Probability that object age<50Myr	[ucd=stat.probability]
+#Column	Age	(F4.1)	[2/50]? Stellar age	[ucd=time.age]
+#Column	E_Age	(F5.1)	[0/212]? Upper uncertainty in Age	[ucd=stat.error;stat.max]
+#Column	e_Age	(F4.1)	[0.1/24]? Lower uncertainty in Age	[ucd=stat.error;time.age]
+#Column	Simbad	(a6)	Simbad column added by the CDS	[ucd=meta.ref.url]
+#Column	_RA.icrs	(F8.4)	Right ascension (ICRS) at Epoch=J2015.5 (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.ra]
+#Column	_DE.icrs	(F8.4)	Declination (ICRS) at Epoch=J2015.5 (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.dec]
+#Table	J_ApJ_917_23_table2:
+#Name: J/ApJ/917/23/table2
+#Title: *The full catalog of Gaia stars with space-velocity positions consistent with our photometrically young populations
+#Column	_r	(F4.1)	Distance from center (261.1805-45.7507)[ICRS], at Epoch=J2015.5	[ucd=pos.angDistance]
+#Column	Seq	(I5)	[0/94423] ID Running index identifier (1)	[ucd=meta.id]
+#Column	TLC	(I2)	[1/27] Top Level cluster identifier	[ucd=stat.param]
+#Column	EOM	(I2)	[-1/27] Excess of Mass cluster identifier (2)	[ucd=stat.param]
+#Column	Leaf	(A1)	[A-I] Leaf cluster identifier (G1)	[ucd=stat.param]
+#Column	Gaia	(I19)	Gaia DR2 identifier	[ucd=meta.id;meta.main]
+#Column	RA_ICRS	(F8.4)	Gaia DR2 Right Ascension (ICRS) at Ep=2015.5	[ucd=pos.eq.ra;meta.main]
+#Column	DE_ICRS	(F8.4)	Gaia DR2 Declination (ICRS) at Ep=2015.5	[ucd=pos.eq.dec;meta.main]
+#Column	plx	(F6.3)	[3/81] Gaia DR2 parallax	[ucd=pos.parallax.trig]
+#Column	Gmag	(F5.2)	[3.23/20.52] Gaia DR2 G band magnitude	[ucd=phot.mag;em.opt]
+#Column	bp-rp	(F5.2)	[-0.6/5.3] Gaia DR2 (blue-red) passband color index	[ucd=phot.color;em.opt.B;em.opt.R]
+#Column	Weight	(F5.2)	[0/1] Weight parameter (3)	[ucd=stat.fit.param]
+#Column	Simbad	(a6)	Simbad column added by the CDS	[ucd=meta.ref.url]
+#Column	_RA.icrs	(F8.4)	Right ascension (ICRS) at Epoch=J2015.5 (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.ra]
+#Column	_DE.icrs	(F8.4)	Declination (ICRS) at Epoch=J2015.5 (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.dec]

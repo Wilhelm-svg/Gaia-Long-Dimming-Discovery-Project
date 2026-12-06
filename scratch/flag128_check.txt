@@ -1,0 +1,15 @@
+Gaia19dpn: dG in (-1,0.1]: 46 transits, bit-128 set in 0
+Gaia19dpn: dG in (0.1,0.3]: 1 transits, bit-128 set in 0
+Gaia19dpn: dG in (0.3,0.6]: 11 transits, bit-128 set in 11
+Gaia19dpn: dG in (0.6,5]: 18 transits, bit-128 set in 18
+
+Gaia19bis: dG in (-1,0.1]: 41 transits, bit-128 set in 0
+Gaia19bis: dG in (0.1,0.3]: 9 transits, bit-128 set in 0
+Gaia19bis: dG in (0.3,0.6]: 2 transits, bit-128 set in 2
+Gaia19bis: dG in (0.6,5]: 8 transits, bit-128 set in 8
+
+Gaia17akq: dG in (-1,0.1]: 27 transits, bit-128 set in 1
+Gaia17akq: dG in (0.1,0.3]: 11 transits, bit-128 set in 0
+Gaia17akq: dG in (0.3,0.6]: 4 transits, bit-128 set in 0
+Gaia17akq: dG in (0.6,5]: 16 transits, bit-128 set in 4
+

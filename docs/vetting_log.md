@@ -58,6 +58,25 @@ Each entry follows `docs/candidate_checklist.md`. Verdicts: **REJECTED** (explai
 - Not in VSX beyond the alert ("*"). No hit in the 13 competitor full texts or the 68 DR4 full texts.
 - Why it matters: a grey, year-long, 1.8-mag single occultation of an isolated M dwarf, with a flat baseline before and after. Grey extinction implies large grains or an opaque body. Known look-alikes to rule out: a YSO dipper (would need youth and IR excess; M_G 8.05 is ~1 mag above the main sequence at this colour, which young age or binarity could explain), an eclipsing companion with a disc (one event constrains P > ~5 yr), or contamination (no neighbours within 6").
 - Next: AllWISE/CatWISE colours for an IR excess, NEOWISE through 2019, a literature/SIMBAD check when CDS is up, and kinematic youth tests (Gaia proper motion vs nearby young associations).
+- **Update 2026-12-07 (kb/09 plus own re-checks):**
+  - Correction: not over-luminous. Dereddened BP-RP is 1.71-1.89 (GSP-Phot E(BP-RP) 0.32; `scratch/check_dpn.txt`), so M_G 8.03-8.05 sits on the K9V/M0V main sequence (Mamajek table). The earlier "1 mag above the MS" mixed a dereddened M_G with a reddened colour; `alert_census.py` now derives `bp_rp0` for the CMD flags.
+  - No youth indicator found: no H-alpha emission (ESP-ELS EW -0.20 ± 0.46 Å), W1-W2 0.04, no W3/W4 detection, BANYAN Σ field (P = 1.0), v_LSR >= 29 km/s for any RV. No Gaia NSS solution, RUWE 1.01.
+  - **Hour-scale structure, reproduced:** within the event, consecutive Gaia transits 0.07-0.25 d apart differ by up to 0.47 mag in G (34 sigma); 17 of 24 same-day pairs exceed 5 sigma. Outside the event, 0 of 17 pairs exceed 2 sigma (max 0.028 mag; baseline sd 0.009). Several jumps move G, BP and RP together (e.g. 2019.467: -0.35, -0.31, -0.31). The occulter is clumpy on a scale crossed in hours.
+  - **NEOWISE confirms the event in the infrared (third instrument; `scratch/neowise_dpn.txt`, `scratch/neowise_qual.txt`).** 311 single exposures within 3", all at 0.1-1.1" from the AllWISE position, nb = 1 (no blending in the profile fit), cc_flags clean.
+    - 22 non-event visits (2014-2024): W1 median 14.134, robust sd 0.037, largest deviation 0.068.
+    - Visit 2019.54 (11 exposures, mid-event): W1 14.724, +0.59 mag = 15.7 robust sd; W2 +0.24 (4.7 sd). Visits 2019.10 and 2020.10 are at baseline (+0.006, -0.002 in W1), bracketing the event the same way Gaia does.
+    - Not a frame-quality effect: comparing only qual_frame = 5 exposures, event 14.724 vs non-event 14.150 (n = 124), dW1 = +0.57.
+    - Gaia G on the nearest epochs: 17.96-18.04 at 2019.509 (12 d before) and 18.99-19.19 at 2019.627 (31 d after), i.e. dG between ~0.6 and ~1.7 at the NEOWISE epoch. ISM dust would give A_W1/A_G ≈ 0.06-0.08, i.e. a W1 fade under 0.15 mag. A 0.57-mag W1 fade means **the occulter is close to grey from 0.6 to 3.4 µm**: large grains (much larger than a few µm) or optically thick material. The smaller W2 fade (0.24) shows some wavelength dependence between 3.4 and 4.6 µm, or reflects the hour-scale variability within the visit; not resolved.
+    - The event is now seen by three independent instruments: Gaia (G, BP, RP), SkyMapper (i, z, 2019.27) and NEOWISE (W1, W2, 2019.54).
+  - **TESS (`src/tess.py`, `scratch/tess_dpn*.txt`, `results/tess_gaia19dpn.png`): inconclusive.** Sectors 11 (during the event, 2019-04/05), 38, 65 and 102 exist. The 2x2-pixel aperture flux in sector 11 is 0.53 of sectors 38/65, which is what Gaia's G (0.4-0.9 mag down around then) predicts, but one control aperture shows the same 0.50 ratio and two controls are negative, so the ring background is wrong at this faint level (target 28-54 e/s on a 147-165 e/s background). Simple aperture photometry cannot attribute the drop to the star. Needs Gaia-informed PSF photometry (TGLC, Han & Brandt 2023) or a proper difference-imaging pipeline.
+  - **Occulter limits, re-derived independently (`scratch/occulter_dpn.py`):**
+    - Steepest same-day change: +0.145 of the baseline flux in 1.78 h (G 18.49 → 18.13, 2019.467). For a single straight edge crossing a uniform disc of R = 0.58 R_sun, dF/dt <= 2v/(πR), so **v >= 14.4 km/s** (kb/09 found 12.8 km/s from a different pair).
+    - On a circular orbit around this 0.55 M_sun star that speed means a <= 2.4 au and **P <= 4.9 yr**.
+    - Baseline coverage (alert epochs 2015-2024 and NEOWISE visits to 2024.5) excludes any repeat with **P < 5.3 yr** (the 0.79-yr event, 2019.23-2020.01, would have been seen again).
+    - For a uniform disc, no single-edge occulter on a circular orbit fits both limits. With linear limb darkening (u = 0.6, Kenworthy & Mamajek 2015 eq. 1, as in kb/09 §4), the bound relaxes to v >= 12.8 km/s and P <= 6.9 yr. That leaves **one narrow window, 5.3 yr < P < 6.9 yr**, which predicts the next event between about 2024.5 and 2026.9.
+    - None of our data cover that window: the alert light curve ends 2024.06, NEOWISE ended 2024.5, ZTF does not reach dec -45, ASAS-SN is too shallow (g ≈ 18.5), and TESS sector 102 (2026.24-2026.31) is dominated by scattered light in simple aperture photometry.
+    - **Most decisive next test: ATLAS forced photometry (southern units, 2022-2026; free account at fallingstar-data.com) for 2024.5-2026.9.** A second event there would give the period and confirm a bound occulter. No event there leaves clumpy material (more total edge length allows a lower speed, matching the hour-scale structure), an eccentric orbit, or an unbound foreground object.
+    - Caveat: the bound assumes one straight edge; many small clumps relax it further.
 
 ### Gaia19bis (Gaia DR4 5952026151942675328): LEAD, dust extinction event
 - Star: Teff 5435 K, G 17.3, parallax 0.280 ± 0.081 (3.5 sigma), M_G ≈ 3.3 (uncertain), no Gaia neighbour brighter than G 19.8 within 6". dec -45.8, b -5.6.
@@ -66,6 +85,22 @@ Each entry follows `docs/candidate_checklist.md`. Verdicts: **REJECTED** (explai
 - **Second instrument (SkyMapper, manual reading), 2019.29 vs 2016-17:** r 17.24 → 19.18 (1.94), i 16.86 → 18.16 (1.30), z 16.67 → 17.70 (1.03). Ratios r : i : z = 1 : 0.67 : 0.53, against 1 : 0.74 : 0.55 for R_V = 3.1 dust (Schlafly & Finkbeiner 2011 PS1 coefficients; band-system mismatch approximate). Strongly confirmed, and dust-like.
 - Most likely classes (kb/07): YSO/UXor-type extinction event or a small-grain dust cloud crossing the line of sight; an RCB decline is unlikely (the decline took ~1.5 yr, not days to weeks). Next: WISE colours (Class II excess? RCB cut?), star-forming-region membership.
 - The frozen SkyMapper rule (#27) missed this confirmation because a long fade moved the median Gaia baseline: root cause fixed and re-tested as trial #28.
+
+## Gaia20emj (Gaia DR4 139780157325418240): LEAD, red dwarf with a grey ~2-yr dimming (2026-12-07)
+Sources: `logs/lead_check.out`, `logs/emj_colour.out`, `logs/neowise_emj.out`.
+- **Star:** G 18.45, M_G 9.02, (BP-RP)0 2.02 (about M1-M2V), parallax 1.72 mas (d ≈ 580 pc). RUWE 1.03, ipd_frac_multi_peak 0, **no Gaia source within 6"**. RA 42.82, Dec +33.96, b -22.6 (high latitude, no star-forming region). AllWISE W1-W2 0.07 (photospheric), no W3/W4.
+- **Novelty:** no SIMBAD object within 10" (IDIA); VSX has only the alert entry with a tentative "EA:" (eclipsing) type; nothing in the local full texts. It is an M dwarf (Teff below 4000 K), so it is **outside the Tzanidakis+2025 sample** (Teff 4000-7220 K, `scratch/lit/tzanidakis.txt` l. 97), although it is in ZTF's footprint.
+- **Event, two independent instruments:**
+  - Gaia alert G: flat at 18.45-18.49 (half-year medians) for 2015.0-2020.0, 19.3-19.5 from 2020.5 to 2022.0, back to 18.50 from 2023.
+  - ZTF (904 r, 401 g, 141 i epochs): r 18.64 baseline; monthly medians step down by 0.8 mag between 2020.2 and 2020.4, sit 0.9-1.3 mag down until 2021.8, then recover gradually through 2022 (0.5 → 0.07 mag). Deepest single epoch 1.57 mag. Inside the minimum the scatter is 0.17 mag against 0.04 at baseline, so the occulter has structure.
+- **Colour: grey.** Same-night ZTF slopes dg/dr = 1.01 ± 0.06 and di/dr = 0.88 ± 0.02 (ISM dust ≈ 1.40 and ≈ 0.72; grey 1 and 1). g fades exactly as much as r; i slightly less.
+- **Shape:** fast ingress (weeks), roughly flat ~1.5-yr bottom with 0.17-mag flickering, slow ~1-yr egress. The fast-in, slow-out order is the reverse of Gaia19dpn's.
+- **Interpretation (not established):** a grey occultation of an isolated, old-looking M dwarf, like Gaia19dpn. VSX's "EA:" means someone read it as an eclipse; a ~2-yr eclipse of an M dwarf with no repeat in 2015-2025 would itself need a very long period and a large dark occulter, which is the disc case.
+- **Next:** NEOWISE during the event (pending), ATLAS (2015-2026, cadence ~2 d), and an occulter-speed limit from the ZTF ingress.
+
+## Gaia20eil (Gaia DR4 5532841299512423680): weaker lead
+- M_G 10.4, (BP-RP)0 3.0 (mid-M dwarf), d ≈ 345 pc, RUWE 0.97, two faint neighbours within 6" (nearest 4.2", 1.2 mag fainter). Not in SIMBAD; VSX "YSO:" (tentative).
+- Flat 2014.5-2019.0 (18.73-18.84), then erratic fading 2019.5-2022.5 (half-year medians down to 19.69), back to 18.9 by 2023. The alert itself calls it erratic. Dec -43.6: no ZTF; SkyMapper and ATLAS needed.
 
 ## Batch vetting with `vet_chain.py` (2026-12-06): Sesame/SIMBAD, then Gaia 3" crowding, then ZTF DR24 stats
 - Dimming pool (60): KNOWN 29, NO_ZTF (dec < -30) 15, CROWDED 8, ZTF_CONFIRMED 5, ZTF_FLAT 3 (`results/dimming_review_pool_candidates_vet.csv`).

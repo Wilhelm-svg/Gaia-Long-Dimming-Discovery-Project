@@ -1,0 +1,38 @@
+===== Gaia19dpn [lead] Gaia DR4 6099341507268272384  RA 216.99225 Dec -44.89154
+  no SIMBAD object within 10"
+===== Gaia19bis [lead] Gaia DR4 5952026151942675328  RA 261.18048 Dec -45.75070
+  no SIMBAD object within 10"
+===== Gaia17akq [lead] Gaia DR4 5959498364248569088  RA 260.52217 Dec -42.45834
+  no SIMBAD object within 10"
+===== Gaia19cyj [control (HV And, VY Scl CV)] Gaia DR4 387544008745199360  RA 10.23080 Dec 43.41650
+  0.10"  V* HV And  otype=CV*  nbref=32
+     ids: Gaia DR2 387544008745199360|UCAC4 668-003170|2MASS J00405537+4324594|Gaia DR3 387544008745199360|AAVSO 0035+42|SV* SON 10777|V* HV And|FBS 0038+431|FBS B  209
+     refs ERROR: SIMBAD rejected the query: ATE&gt; "\"" &lt;REGULAR_IDENTIFIER_CANDIDATE&gt; "\"" "\"" "\"" "\"" "\"" "\"" "\"" &lt;REGULAR_IDENTIFIER_CANDIDATE&gt; "\"" "\"" "\"" &lt;REGULAR_IDENTIFIER_CANDIDATE&gt; "\"" 
+(HINT: "year" is not supported in ADQL, but is however a reserved word. To use it as a column/table/schema name/alias, write it between double quotes.)</INFO>
+<INFO name="PROVIDER" value="CDS">
+===== Gaia19cbi [control (V487 Vel, DY Per)] Gaia DR4 5310712325515083904  RA 139.50660 Dec -54.04092
+  0.17"  V* V487 Vel  otype=RC*  nbref=21
+     ids: TIC 386416507|WISE J091801.57-540227.1|Gaia DR3 5310712325507242496|C* 1427|CGCS 2473|IRAS 09164-5349|USNO-B1.0 0359-00143722|[ELL90]  90|[W71b] 045-06|V* V487 Vel|ASAS J091802-5402.5|[TCW2013] ASAS-DYPer-1|2MASS J09180158-5402273|DENIS J091801.6-540227|Gaia DR2 5310712325507242496
+     refs ERROR: SIMBAD rejected the query: ATE&gt; "\"" &lt;REGULAR_IDENTIFIER_CANDIDATE&gt; "\"" "\"" "\"" "\"" "\"" "\"" "\"" &lt;REGULAR_IDENTIFIER_CANDIDATE&gt; "\"" "\"" "\"" &lt;REGULAR_IDENTIFIER_CANDIDATE&gt; "\"" 
+(HINT: "year" is not supported in ADQL, but is however a reserved word. To use it as a column/table/schema name/alias, write it between double quotes.)</INFO>
+<INFO name="PROVIDER" value="CDS">
+===== Gaia19epi [control (IGR J17329-2731)] Gaia DR4 4061336747511224704  RA 263.21111 Dec -27.50044
+  0.04"  2MASS J17325067-2730015  otype=LP?  nbref=3
+     ids: TIC 195353585|Gaia DR3 4061336747511224704|2MASS J17325067-2730015
+     refs ERROR: SIMBAD rejected the query: ATE&gt; "\"" &lt;REGULAR_IDENTIFIER_CANDIDATE&gt; "\"" "\"" "\"" "\"" "\"" "\"" "\"" &lt;REGULAR_IDENTIFIER_CANDIDATE&gt; "\"" "\"" "\"" &lt;REGULAR_IDENTIFIER_CANDIDATE&gt; "\"" 
+(HINT: "year" is not supported in ADQL, but is however a reserved word. To use it as a column/table/schema name/alias, write it between double quotes.)</INFO>
+<INFO name="PROVIDER" value="CDS">
+  3.38"  IGR J17329-2731  otype=XB*  nbref=26
+     ids: SRGA J173250.9-273000|IGR J17329-2731
+===== Gaia19aow [control (in Tzanidakis+2025)] Gaia DR4 4319330107178019200  RA 288.43875 Dec 13.36944
+  0.06"  PN G047.3+01.2  otype=PN  nbref=1
+     ids: Gaia DR3 4319330107178019200|2MASS J19134530+1322100|PSO J288.4387+13.3694|PN G047.3+01.2
+     refs ERROR: SIMBAD rejected the query: ATE&gt; "\"" &lt;REGULAR_IDENTIFIER_CANDIDATE&gt; "\"" "\"" "\"" "\"" "\"" "\"" "\"" &lt;REGULAR_IDENTIFIER_CANDIDATE&gt; "\"" "\"" "\"" &lt;REGULAR_IDENTIFIER_CANDIDATE&gt; "\"" 
+(HINT: "year" is not supported in ADQL, but is however a reserved word. To use it as a column/table/schema name/alias, write it between double quotes.)</INFO>
+<INFO name="PROVIDER" value="CDS">
+  0.14"  ZTF18aaypgug  otype=ev  nbref=1
+     ids: ZTF18aaypgug|Gaia 19aow
+     refs ERROR: SIMBAD rejected the query: ATE&gt; "\"" &lt;REGULAR_IDENTIFIER_CANDIDATE&gt; "\"" "\"" "\"" "\"" "\"" "\"" "\"" &lt;REGULAR_IDENTIFIER_CANDIDATE&gt; "\"" "\"" "\"" &lt;REGULAR_IDENTIFIER_CANDIDATE&gt; "\"" 
+(HINT: "year" is not supported in ADQL, but is however a reserved word. To use it as a column/table/schema name/alias, write it between double quotes.)</INFO>
+<INFO name="PROVIDER" value="CDS">
+DONE

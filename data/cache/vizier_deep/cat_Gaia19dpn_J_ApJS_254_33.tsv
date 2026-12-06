@@ -1,0 +1,96 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-06T17:10:26 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-06T17:10:26	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FApJS%2F254%2F33&-c=216.992252+-44.891537&-c.rs=10&-out.max=50&-out.add=_r	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	-c=216.992252-44.891537,rs=10.	
+#Constraint -out.add=_r
+
+#RESOURCE=yCat_22540033
+#Name: J/ApJS/254/33
+#Title: Gal. midplane Spitzer/IRAC candidate YSOs (SPICY) (Kuhn+, 2021)
+#INFO	ivoid=ivo://cds.vizier/j/apjs/254/33	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/apjs/254/33	    IVOID of underlying data collection
+#INFO	creator=Kuhn M.A.	    First author or institution
+#INFO	cites=bibcode:2021ApJS..254...33K	    Article or Data origin sources
+#INFO	journal=ApJS	    Journal name
+#INFO	original_date=2021	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJS/254/33	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.22540033	    Dataset identifier that can be used for citation
+#INFO	publication_date=2022-01-19	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Coosys	H:	ICRS
+#Coosys	G:	galactic
+#Table	J_ApJS_254_33_table1:
+#Name: J/ApJS/254/33/table1
+#Title: Spitzer/IRAC Candidate YSOs (SPICY)
+#Column	_r	(F6.3)	Distance from center (216.992252-44.891537)[ICRS]	[ucd=pos.angDistance]
+#Column	SPICY	(I6)	[1/117446]? SPICY designation	[ucd=meta.id;meta.main]
+#Column	RA_ICRS	(F10.6)	[125.6/346.5] Right ascension (ICRS)	[ucd=pos.eq.ra;meta.main]
+#Column	DE_ICRS	(F10.6)	[-64/62.4] Declination (ICRS)	[ucd=pos.eq.dec;meta.main]
+#Column	class	(a9)	YSO class (2)	[ucd=src.class]
+#Column	alpha	(E11.4)	[-3.1/6.1]? Spectral index used for YSO class (3)	[ucd=spect.index]
+#Column	Group	(A10)	HDBSCAN group (as in Table 2) to which the star is assigned	[ucd=meta.id.parent]
+#Column	var	(I1)	[1/3]? ZTF light-curve variability flag (3=high variability) (5)	[ucd=meta.code;src.var]
+#Column	o_ZTFrmag	(I3)	[10/319]? Number of good ZTF r-band observations used (n_ZTFrmag)	[ucd=meta.number]
+#Column	ZTFrmag	(F7.4)	[12.4/21.5]? ZTF mean magnitude in the r-band	[ucd=phot.mag;em.opt.R]
+#Column	Spitzer	(A26)	Spitzer source designation from GLIMPSE ("SSTCYGXC", "SSTGLMC", "SSTSMOGC" or "SSTVELC" sources)	[ucd=meta.id]
+#Column	3.6mag	(F6.3)	[7/17] Spitzer/IRAC 3.6um band magnitude	[ucd=phot.mag;em.IR.3-4um]
+#Column	4.5mag	(F6.3)	[6.5/14.5] Spitzer/IRAC 4.5um band magnitude	[ucd=phot.mag;em.IR.4-8um]
+#Column	5.8mag	(F6.3)	[4.5/14.1]? Spitzer/IRAC 5.8um band magnitude	[ucd=phot.flux.density;em.IR.4-8um]
+#Column	8.0mag	(F6.3)	[4/13.3]? Spitzer/IRAC 8um band magnitude	[ucd=phot.flux.density;em.IR.8-15um]
+#Column	o_3.6mag	(I2)	[1/24]? Number of detections in the 3.6um band (n_3.6mag)	[ucd=meta.number]
+#Column	o_4.5mag	(I2)	[1/18]? Number of detections in the 4.5um band (n_4.5mag)	[ucd=meta.number]
+#Column	o_5.8mag	(I2)	[0/24]? Number of detections in the 5.8um band (n_5.8mag)	[ucd=meta.number]
+#Column	o_8.0mag	(I2)	[0/20]? Number of detections in the 8.0um band (n_8.0mag)	[ucd=meta.number]
+#Column	2MASS	(A16)	2MASS source name (HHMMSSss+DDMMSSs; J2000)	[ucd=meta.id.cross]
+#Column	UKIDSS	(A19)	UKIDSS source designation (JHHMMSS.ss+DDMMSS.s)	[ucd=meta.id.cross]
+#Column	VIRAC	(I9)	? VIRAC DR1 source designation	[ucd=meta.id.cross]
+#Column	GaiaDR2	(I19)	? Gaia DR2 source designation	[ucd=meta.id.cross]
+#Column	MIPS	(A18)	Spitzer/MIPS source designation	[ucd=meta.id.cross]
+#Column	WISEA	(A19)	AllWISE source designation (JHHMMSS.ss+DDMMSS.s) (AllWISE)	[ucd=meta.id.cross]
+#Column	ZTFDR3	(I16)	? ZTF DR3 source designation	[ucd=meta.id.cross]
+#Column	Np	(I5)	Number of photometry measurements for this star (link to fig25.dat)	[ucd=meta.number]
+#Column	LC	(A2)	Interactive LC Plot	[ucd=meta.ref.url]
+#Table	J_ApJS_254_33_table2:
+#Name: J/ApJS/254/33/table2
+#Title: *YSO groups from HDBSCAN
+#Column	_r	(F5.2)	Distance from center (320.35569+14.68961)[Galactic]	[ucd=pos.angDistance]
+#Column	Group	(A10)	Group designation (GLL.l+B.b)	[ucd=meta.id;meta.main]
+#Column	GLON	(F9.5)	Central Galactic longitude (l0) (1)	[ucd=pos.galactic.lon]
+#Column	GLAT	(F9.5)	[-2.62/3.63] Central Galactic latitude (b0) (1)	[ucd=pos.galactic.lat]
+#Column	plx	(F6.3)	[0.05/1.7]? Mean parallax (1)	[ucd=pos.parallax.trig]
+#Column	e_plx	(F6.3)	[0.04/0.7]? Parallax uncertainty (1)	[ucd=stat.error;pos.parallax]
+#Column	pmGLON	(F7.3)	[-14/1]? Mean proper motion in GLON (pml) (1)	[ucd=pos.pm;stat.mean]
+#Column	e_pmGLON	(F6.3)	[0.07/3.1]? pmGLON uncertainty (e_pml) (1)	[ucd=stat.error]
+#Column	pmGLAT	(F7.3)	[-4.3/6.6]? Mean proper motion in GLAT (pmb) (1)	[ucd=pos.pm;stat.mean]
+#Column	e_pmGLAT	(F6.3)	[0.07/2.6]? pmGLAT uncertainty (e_pmb) (1)	[ucd=stat.error]
+#Column	Ntot	(I4)	[30/3662]? Total number of constituents (n)	[ucd=meta.number]
+#Column	N5G	(I3)	[0/412]? Number of constituents with five-parameter Gaia astrometric solutions (nG)	[ucd=meta.number]
+#Column	Flag	(A1)	[f] Flag for potential model problems (see Section 7.1)	[ucd=meta.code.error]
+#Column	_RA.icrs	(F9.5)	Right ascension (ICRS) at Epoch=J2000, proper motions taken into account	[ucd=pos.eq.ra]
+#Column	_DE.icrs	(F9.5)	Declination (ICRS) at Epoch=J2000, proper motions taken into account	[ucd=pos.eq.dec]
+#Table	J_ApJS_254_33_fig25:
+#Name: J/ApJS/254/33/fig25
+#Title: ZTF light curves for 7585 YSO candidates showing strong variability
+#Column	_r	(F6.3)	Distance from center (216.9922520-44.8915370)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	MJD	(F13.7)	[58197.5/58846.2] Modified Julian Date (HJD-24000000.5)	[ucd=time.epoch]
+#Column	mag	(F7.4)	[12.22/22.23] ZTF magnitude	[ucd=phot.mag;em.opt.R]
+#Column	e_mag	(F7.4)	[0/0.5] Uncertainty in mag (magerr)	[ucd=stat.error;phot.mag]
+#Column	Flags	(I4)	[0/4352]? Catalog flags for source from PSF-fitting catalog (catflags)	[ucd=meta.code.error]
+#Column	RAJ2000	(F11.7)	Right ascension (J2000) (ra)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F11.7)	Declination (J2000) (dec)	[ucd=pos.eq.dec;meta.main]
+#Column	chi2	(F6.3)	[0.03/35] Chi-squared statistic for PSF fit (chi)	[ucd=stat.fit.chi2]
+#Column	magLim	(F5.2)	[17.7/22.1] Approximate 5-sigma limiting magnitude corresponding to epoch-based PSF-fit catalog (limitmag)	[ucd=phot.mag]
+#Column	magZP	(F9.6)	[25.39/26.5] Magnitude zeropoint from photometric calibration	[ucd=phot.mag;arith.zp]
+#Column	e_magZP	(F7.4)	[0.01/0.05] RMS deviation in magnitude zeropoint (magzprms)	[ucd=stat.error]
+#Column	Airmass	(F6.3)	[1/2.91] Airmass at approximately the center of the focal plane at time of exposure	[ucd=obs.airMass]
+#Column	SPICY	(I6)	[53590/117446] SPICY designation	[ucd=meta.id;meta.main]

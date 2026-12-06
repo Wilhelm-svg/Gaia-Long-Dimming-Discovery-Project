@@ -16,7 +16,23 @@ The goal is to find uncatalogued anomalies in Gaia DR4 (released 2026-12-02) on 
 ```
 All archive queries are cached in `data/cache` (parquet plus the ADQL text, for provenance).
 
-Note for Windows: start long jobs in their own process, not with `Start-Process -NoNewWindow` from an interactive shell, which shares the console and can wedge it.
+## Running long jobs (Windows)
+Anything that takes more than ~20 s goes through the detached launcher, and progress is read from `logs/`:
+```
+.venv\Scripts\python.exe tools\bg.py src\alert_census.py post     # returns immediately
+.venv\Scripts\python.exe tools\status.py                          # running jobs + log tails
+```
+Root cause (2026-12-06/07): long or console-attached commands in the agent's interactive PowerShell lost their output and blocked the commands queued behind them. `tools/bg.py` starts the job with `DETACHED_PROCESS`, so it holds no console handles. `.ps1` scripts are blocked by the execution policy here, so the helpers are Python.
+
+## External services (state on 2026-12-07)
+| Need | Use | Notes |
+|---|---|---|
+| SIMBAD | IDIA mirror `https://simbad.idia.ac.za/simbad/sim-tap` (0.8 s), Harvard as fallback | CDS Strasbourg offline since late Oct 2026 (cybersecurity incident). `novelty.simbad_cone`, `simbad_refs` |
+| VizieR | `https://vizier.idia.ac.za/viz-bin/asu-tsv` or Harvard `asu-tsv` | TAPVizieR at CDS and IDIA does not answer |
+| Gaia DR4 TAP | ESA, failing over to ARI Heidelberg `https://gaia.ari.uni-heidelberg.de/tap` | automatic in `tap.query` |
+| Gaia epoch photometry | alert light curves (`src/alert_lc.py`) first; DataLink only for BP/RP colour | DataLink ~1 source/min |
+| ATLAS forced photometry | `src/atlas.py` | token in the git-ignored `.env` (`ATLAS_TOKEN=...`); never commit it |
+| Live service checks | `.venv\Scripts\python.exe -m pytest tests\test_services.py -q` | positive controls, so a dead mirror fails loudly |
 
 ## Environment
 - Python 3.12 venv in `.venv`.

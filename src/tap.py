@@ -15,6 +15,9 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA, RESULTS = ROOT / "data", ROOT / "results"
 CACHE = DATA / "cache"
 GAIA_TAP = "https://gea.esac.esa.int/tap-server/tap"
+# Gaia DR4 is also served by the ARI Heidelberg partner data centre (verified 2026-12-07: gaiadr4.gaia_source
+# answered in 3 s while ESA returned 503). Gaia queries fail over to it; cached results record the service used.
+GAIA_MIRRORS = [GAIA_TAP, "https://gaia.ari.uni-heidelberg.de/tap"]
 SIMBAD_TAP = "https://simbad.cds.unistra.fr/simbad/sim-tap"
 VIZIER_TAP = "https://tapvizier.cds.unistra.fr/TAPVizieR/tap"
 
@@ -61,9 +64,11 @@ def query(adql, name=None, service=GAIA_TAP, mode="sync", retries=4, timeout=180
     if pq.exists() and not refresh:
         return pd.read_parquet(pq)
     last = None
+    services = GAIA_MIRRORS if service == GAIA_TAP else [service]
     for attempt in range(retries):
+        svc = services[attempt % len(services)]  # alternate ESA and the mirror on failures
         try:
-            text = (_post_sync if mode == "sync" else _run_async)(service, adql, timeout)
+            text = (_post_sync if mode == "sync" else _run_async)(svc, adql, timeout)
             df = pd.read_csv(io.StringIO(text))
             if df.empty:  # never cache an empty result; it is usually a query mistake
                 print(f"WARNING: query {name} returned 0 rows (not cached)")
@@ -72,10 +77,12 @@ def query(adql, name=None, service=GAIA_TAP, mode="sync", retries=4, timeout=180
                 raise QueryError(f"query {name} returned exactly {len(df)} rows: likely truncated by a "
                                    f"service row limit; split the query")
             df.to_parquet(pq, index=False)
-            txt.write_text(f"-- service: {service}\n-- fetched: {time.strftime('%Y-%m-%d %H:%M:%S')}\n{adql}\n")
+            txt.write_text(f"-- service: {svc}\n-- fetched: {time.strftime('%Y-%m-%d %H:%M:%S')}\n{adql}\n")
             return df
-        except QueryError:
-            raise
+        except QueryError as e:
+            if svc == service:  # the primary rejected the query itself: retrying will not help
+                raise
+            last = e  # a mirror may lack a table or column the primary has: fall back to the primary
         except Exception as e:  # archive returns 503 under load; back off and retry
             last = e
             print(f"  retry {attempt + 1}/{retries} for {name}: {str(e)[:120]}", flush=True)

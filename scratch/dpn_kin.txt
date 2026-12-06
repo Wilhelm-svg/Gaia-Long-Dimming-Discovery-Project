@@ -1,0 +1,38 @@
+ra: 216.99225171550265
+dec: -44.891536722077305
+parallax: 1.7666205614989507
+parallax_error: 0.067914814
+pmra: -15.190096474732965
+pmra_error: 0.036295332
+pmdec: -1.568805386249623
+pmdec_error: 0.029931566
+ruwe: 1.0120322
+astrometric_excess_noise: 0.0
+tentative_parallax_bias: -0.04914761066013077
+phot_g_mean_mag: 17.413021
+bp_rp: 2.2093945
+radial_velocity: nan
+rv_invalid_reason: 8388608.0
+rv_expected_sig_to_noise: 0.6339209
+ruwe: 1.0120322
+phot_variable_best_class: SOLARLIKE
+
+d = 566 pc (1/plx); d(bias-corrected plx 1.8158) = 551 pc; v_tan = 41.0 km/s
+
+Heliocentric UVW (km/s) for assumed RV; add (11.1, 12.24, 7.25) for LSR (Schoenrich+2010)
+  RV  -60: U   -72.0 V    +8.6 W    -4.2 | XYZ (pc) 422 -349 144
+  RV  -40: U   -57.1 V    -3.8 W    +0.9 | XYZ (pc) 422 -349 144
+  RV  -20: U   -42.2 V   -16.1 W    +6.0 | XYZ (pc) 422 -349 144
+  RV   +0: U   -27.3 V   -28.5 W   +11.1 | XYZ (pc) 422 -349 144
+  RV  +20: U   -12.4 V   -40.8 W   +16.1 | XYZ (pc) 422 -349 144
+  RV  +40: U    +2.5 V   -53.1 W   +21.2 | XYZ (pc) 422 -349 144
+  RV  +60: U   +17.4 V   -65.5 W   +26.3 | XYZ (pc) 422 -349 144
+
+raw parallax: DM 8.764; M_G (no ext) 8.65; M_G0 (A_G 0.6151) 8.03; sigma(M_G) from parallax 0.083
+
+parallax - tentative_parallax_bias: DM 8.705; M_G (no ext) 8.71; M_G0 (A_G 0.6151) 8.09; sigma(M_G) from parallax 0.081
+BP-RP: catalogue mean 2.209; pre-event epoch median 2.030; dereddened (E(BP-RP) 0.3194) 1.890 / 1.711
+  MS M_G at BP-RP 2.21 (mean colour, reddened): 9.23
+  MS M_G at BP-RP 2.03 (baseline colour, reddened): 8.63
+  MS M_G at BP-RP 1.89 (mean colour, dereddened): 8.27
+  MS M_G at BP-RP 1.71 (baseline colour, dereddened): 7.63

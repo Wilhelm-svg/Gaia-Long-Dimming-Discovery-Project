@@ -1,0 +1,100 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-06T17:10:21 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-06T17:10:21	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=IV%2F39%2Ftic82&-c=260.52216+-42.45834&-c.rs=10&-out.max=50&-out.add=_r&-sort=_r&-out.all=	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	-c=260.522160-42.458340,rs=10.	
+#Constraint -out.all=
+
+#RESOURCE=yCat_4039
+#Name: IV/39
+#Title: TESS Input Catalog version 8.2 (TIC v8.2) (Paegert+, 2021)
+#INFO	ivoid=ivo://cds.vizier/iv/39	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/iv/39	    IVOID of underlying data collection
+#INFO	creator=Paegert M.	    First author or institution
+#INFO	cites=bibcode:2021arXiv210804778P	    Article or Data origin sources
+#INFO	journal=arXi	    Journal name
+#INFO	original_date=2021	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/IV/39	    Dataset landing page
+#INFO	publication_date=2024-02-20	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Coosys	J2000_2000.000:	eq_FK5 J2000
+#Table	IV_39_tic82:
+#Name: IV/39/tic82
+#Title: Transiting Exoplanet Survey Satellite (TESS) Input Catalog - v8.2 (TIC-8.2), outpout (on a total of 1,727,987,580 sources)
+#Column	_r	(F6.3)	Distance from center (260.52216000000-42.45834000000)[FK5/J2000], at Epoch=J2000.0	[ucd=pos.angDistance]
+#Column	TIC	(I11)	[1/10005000540] TESS Input Catalog identifier ( ID ) (1)	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(F15.11)	Right Ascension (J2000) (ra) (2)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F15.11)	Declination (J2000) (dec) (2)	[ucd=pos.eq.dec;meta.main]
+#Column	TYC	(a12)	Tycho2 identifier	[ucd=meta.id]
+#Column	UCAC4	(a10)	UCAC4 identifier (UCAC)	[ucd=meta.id]
+#Column	2MASS	(a17)	2MASS identifier (HHMMSSss+DDMMSSs, J2000) (TWOMASS)	[ucd=meta.id]
+#Column	GAIA	(I19)	? GAIA DR2 identifier	[ucd=meta.id]
+#Column	S/G	(a8)	Object Type (stellarity: "STAR" or "EXTENDED") (objType)	[ucd=src.class.starGalaxy]
+#Column	Ref	(a11)	The source of the object in the TIC (typeSrc)	[ucd=meta.bib]
+#Column	pmRA	(F9.3)	[-4411/6766]? Proper motion in Right Ascension	[ucd=pos.pm;pos.eq.ra]
+#Column	e_pmRA	(F7.3)	[0/200]? Uncertainty in pmRA	[ucd=stat.error;pos.pm;pos.eq.ra]
+#Column	pmDE	(F9.3)	[-5818/10363]? Proper motion in Declination (pmDEC)	[ucd=pos.pm;pos.eq.dec]
+#Column	e_pmDE	(F6.3)	[0.01/99]? Uncertainty in pmDE (e_pmDEC)	[ucd=stat.error;pos.pm;pos.eq.dec]
+#Column	r_pm	(a6)	Source of the proper motion (PMflag) (4)	[ucd=meta.ref;pos.frame]
+#Column	Teff	(F7.1)	[2717/79742]? Effective temperature (11)	[ucd=phys.temperature.effective]
+#Column	s_Teff	(F7.1)	[0/27791]? Uncertainty in Teff ( e_Teff ) (12)	[ucd=stat.error;phys.temperature.effective]
+#Column	logg	(F7.4)	[3/6.6]? Log of the surface gravity (13)	[ucd=phys.gravity]
+#Column	s_logg	(F7.4)	[0.0004/4.9]? Uncertainty in logg ( e_logg ) (12)	[ucd=stat.error]
+#Column	[M/H]	(F7.4)	[-4.7/1.4]? Metallicity (MH) (14)	[ucd=phys.abund.Z]
+#Column	e_[M/H]	(F7.4)	[0.001/0.5]? Uncertainty in [M/H] (e_MH) (15)	[ucd=stat.error;phys.abund]
+#Column	Rad	(F8.3)	[0.05/2753]? Radius (rad) (16)	[ucd=phys.size.radius]
+#Column	s_Rad	(F6.3)	[0.001/13]? Uncertainty in Rad ( e_rad ) (12)	[ucd=stat.error]
+#Column	Mass	(F6.3)	[0.08/3.3]? Mass (17)	[ucd=phys.mass]
+#Column	s_Mass	(F6.3)	[0.01/1.7]? Uncertainty in Mass ( e_mass ) (12)	[ucd=stat.error;phys.mass]
+#Column	LClass	(a8)	Luminosity Class (lumclass) (18)	[ucd=src.class.luminosity]
+#Column	Dist	(F12.4)	[1/1567769]? Distance from Bailer-Jones+ (2018, I/347) (d)	[ucd=pos.distance;pos.heliocentric]
+#Column	s_Dist	(F12.4)	[0.0003/1565730]? Uncertainty in Dist (e_d) (12)	[ucd=stat.error]
+#Column	Ncont	(I5)	[6/15080]? Number of contaminants found within 10" of the star, used in the calculation of the contamination ratio (numcont)	[ucd=meta.number]
+#Column	Rcont	(F10.4)	[0/40556]? Contamination ratio (contratio) (20)	[ucd=stat.fit.omc]
+#Column	e_Mass	(F6.3)	[0/2]? Negative error for Mass (eneg_Mass)	[ucd=stat.error;phys.mass;stat.min]
+#Column	E_Mass	(F6.3)	[0.03/2]? Positive error for Mass (epos_Mass)	[ucd=stat.error;phys.mass;stat.max]
+#Column	e_Rad	(F6.3)	[0.008/3.1]? Negative error for Radius (eneg_Rad)	[ucd=stat.error;phys.size.radius;stat.min]
+#Column	E_Rad	(F6.3)	[0.01/24]? Positive error for Radius (epos_Rad)	[ucd=stat.error;phys.size.radius;stat.max]
+#Column	e_logg	(F7.4)	[0.02/1.7]? Negative error for Surface Gravity (eneg_logg)	[ucd=stat.error;phys.gravity;stat.min]
+#Column	E_logg	(F7.4)	[0.01/0.7]? Positive error for Surface Gravity (epos_logg)	[ucd=stat.error;phys.gravity;stat.max]
+#Column	e_Dist	(F10.4)	[0.0003/19098]? Negative Error for Distance (eneg_dist) (24)	[ucd=stat.error;pos.distance;stat.min]
+#Column	E_Dist	(F14.4)	[0.0003/155560992]? Positive Error for Distance (epos_dist) (24)	[ucd=stat.error;pos.distance;stat.max]
+#Column	r_Dist	(a6)	Source of distance (distflag) (4)	[ucd=meta.ref;pos.frame]
+#Column	e_Teff	(F6.1)	[7/6390]? Negative error for effective temperature (eneg_Teff)	[ucd=stat.error;phys.temperature.effective;stat.min]
+#Column	E_Teff	(F6.1)	[10/4809]? Positive error for effective temperature (epos_Teff)	[ucd=stat.error;phys.temperature.effective;stat.max]
+#Column	r_Teff	(a6)	Source of effective Temperature (Tefflag) (4)	[ucd=meta.ref;pos.frame]
+#Column	e_RAJ2000	(F13.6)	[4.6e-5/281160]? Error in RAdeg (e_RA)	[ucd=stat.error;pos.eq.ra]
+#Column	e_DEJ2000	(F13.6)	[4e-5/241060]? Error in DEdeg (e_Dec)	[ucd=stat.error;pos.eq.dec]
+#Column	RAOdeg	(F15.11)	? RA from original catalog (RA_orig)	[ucd=pos.eq.ra]
+#Column	DEOdeg	(F15.11)	? Dec from original catalog (Dec_orig)	[ucd=pos.eq.dec]
+#Column	e_RAOdeg	(F13.6)	[4.6e-5/281160]? RA error as given in original catalog (e_RA_orig)	[ucd=stat.error;pos.eq.ra]
+#Column	e_DEOdeg	(F13.6)	[4e-5/241060]? DEC error as given in original catalog (e_Dec_orig)	[ucd=stat.error;pos.eq.dec]
+#Column	Sloan	(a5)	Display the SDSS data for this object	[ucd=meta.ref.url]
+_r	TIC	RAJ2000	DEJ2000	TYC	UCAC4	2MASS	GAIA	S/G	Ref	pmRA	e_pmRA	pmDE	e_pmDE	r_pm	Teff	s_Teff	logg	s_logg	[M/H]	e_[M/H]	Rad	s_Rad	Mass	s_Mass	LClass	Dist	s_Dist	Ncont	Rcont	e_Mass	E_Mass	e_Rad	E_Rad	e_logg	E_logg	e_Dist	E_Dist	r_Dist	e_Teff	E_Teff	r_Teff	e_RAJ2000	e_DEJ2000	RAOdeg	DEOdeg	e_RAOdeg	e_DEOdeg	Sloan
+arcsec	 	deg	deg	 	 	 	 	 	 	mas/yr	mas/yr	mas/yr	mas/yr	 	K	K	[cm/s2]	[cm/s2]	[Sun]	[Sun]	Rsun	Rsun	Msun	Msun	 	pc	pc	 	 	Msun	Msun	Rsun	Rsun	[cm/s2]	[cm/s2]	pc	pc	 	K	K	 	mas	mas	deg	deg	mas	mas	
+------	-----------	---------------	---------------	------------	----------	-----------------	-------------------	--------	-----------	---------	-------	---------	------	------	-------	-------	-------	-------	-------	-------	--------	------	------	------	--------	------------	------------	-----	----------	------	------	------	------	-------	-------	----------	--------------	------	------	------	------	-------------	-------------	---------------	---------------	-------------	-------------	-----
+ 0.103	  217444447	260.52217372199	-42.45831324870	            	          	17220531-4227300 	5959498364248569088	STAR    	tmgaia2    	   -1.346	  0.280	   -5.989	 0.193	gaia2 	 5911.0	  161.0	 3.8465	       	       	       	   2.054	      	 1.080	      	DWARF   	   3360.9000	   1852.6900	     	          	      	      	      	      	       	       	 1230.1400	     2475.2500	bj2018	      	      	dered 	     4.661477	     2.992654	260.52216586568	-42.45833903287	     0.145193	     0.112504	Sloan
+ 2.218	 1538506997	260.52135267999	-42.45849809402	            	          	                 	5959498368612478464	STAR    	gaia2      	         	       	         	      	      	       	       	       	       	       	       	        	      	      	      	        	            	            	     	          	      	      	      	      	       	       	          	              	      	      	      	      	    29.047291	    13.992447	260.52135267999	-42.45849809402	    29.047291	    13.992447	Sloan
+ 4.648	 1538506934	260.52390443638	-42.45844135932	            	          	                 	5959498368573489664	STAR    	gaia2      	         	       	         	      	      	       	       	       	       	       	       	        	      	      	      	        	            	            	     	          	      	      	      	      	       	       	          	              	      	      	      	      	     3.493883	     1.944869	260.52390443638	-42.45844135932	     3.493883	     1.944869	Sloan
+ 4.954	 1538506963	260.52078788808	-42.45740798160	            	          	                 	5959498368583410432	STAR    	gaia2      	         	       	         	      	      	       	       	       	       	       	       	        	      	      	      	        	            	            	     	          	      	      	      	      	       	       	          	              	      	      	      	      	    29.384982	    18.577726	260.52078788808	-42.45740798160	    29.384982	    18.577726	Sloan
+ 5.569	 1538506964	260.52020357760	-42.45889670673	            	          	                 	5959498368583410816	STAR    	gaia2      	         	       	         	      	      	       	       	       	       	       	       	        	      	      	      	        	            	            	     	          	      	      	      	      	       	       	          	              	      	      	      	      	     9.430650	     5.834105	260.52020357760	-42.45889670673	     9.430650	     5.834105	Sloan
+ 6.026	 1538506935	260.52441299227	-42.45853650866	            	          	                 	5959498368573489792	STAR    	gaia2      	   -0.317	  1.381	   -6.859	 0.878	gaia2 	       	       	       	       	       	       	        	      	      	      	        	   3397.5500	   2380.7200	     	          	      	      	      	      	       	       	 1770.0900	     2991.3400	bj2018	      	      	      	    22.979250	    13.625183	260.52441114314	-42.45856604232	     0.824494	     0.533869	Sloan
+ 6.675	 1538507000	260.52464043020	-42.45804087672	            	          	                 	5959498368612799872	STAR    	gaia2      	         	       	         	      	      	       	       	       	       	       	       	        	      	      	      	        	            	            	     	          	      	      	      	      	       	       	          	              	      	      	      	      	    22.733425	    13.526379	260.52464043020	-42.45804087672	    22.733425	    13.526379	Sloan
+ 6.917	 1538507465	260.51964219203	-42.45784903928	            	          	                 	5959498574731923200	STAR    	gaia2      	   -4.715	  0.454	   -6.357	 0.336	gaia2 	       	       	       	       	       	       	        	      	      	      	        	   2773.7900	   2025.9600	     	          	      	      	      	      	       	       	 1289.4400	     2762.4900	bj2018	      	      	      	     7.552931	     5.213896	260.51961467607	-42.45787641000	     0.266514	     0.206682	Sloan
+ 7.199	  217444430	260.51980013887	-42.45735606587	            	238-119108	17220475-4227266 	5959498574769505664	STAR    	tmgaia2    	    0.452	  0.096	   -1.407	 0.072	gaia2 	 5220.0	  124.0	       	       	       	       	  12.966	      	      	      	GIANT   	   5031.8700	   1677.9500	     	          	      	      	      	      	       	       	 1266.3800	     2089.5200	bj2018	      	      	dered 	     1.589248	     1.116885	260.51980277618	-42.45736212495	     0.053043	     0.043871	Sloan
+ 7.429	 1538506965	260.52155314501	-42.46035448383	            	          	                 	5959498368583411200	STAR    	gaia2      	         	       	         	      	      	       	       	       	       	       	       	        	      	      	      	        	            	            	     	          	      	      	      	      	       	       	          	              	      	      	      	      	     5.628258	     3.750639	260.52155314501	-42.46035448383	     5.628258	     3.750639	Sloan
+ 7.764	 1538506936	260.52504856698	-42.45867057475	            	          	                 	5959498368573489920	STAR    	gaia2      	   -3.472	  1.014	   -5.258	 0.627	gaia2 	       	       	       	       	       	       	        	      	      	      	        	   1043.6400	   1043.6400	     	          	      	      	      	      	       	       	  495.5200	     2870.4900	bj2018	      	      	      	    16.868584	     9.729928	260.52502830643	-42.45869321393	     0.491115	     0.351296	Sloan
+ 8.239	 1538506948	260.52007858611	-42.46003710562	            	          	                 	5959498368577711104	STAR    	gaia2      	         	       	         	      	      	       	       	       	       	       	       	        	      	      	      	        	            	            	     	          	      	      	      	      	       	       	          	              	      	      	      	      	     3.350592	     1.846368	260.52007858611	-42.46003710562	     3.350592	     1.846368	Sloan
+ 8.285	 1538506940	260.52252157351	-42.45605398959	            	          	                 	5959498368573492736	STAR    	gaia2      	   -0.327	  0.803	   -2.462	 0.498	gaia2 	 6860.0	  305.0	 4.5881	       	       	       	   1.027	      	 1.490	      	DWARF   	   3912.6800	   2370.3600	     	          	      	      	      	      	       	       	 1773.9800	     2966.7400	bj2018	      	      	dered 	    13.362155	     7.723412	260.52251966345	-42.45606458841	     0.390255	     0.283845	Sloan
+ 9.720	 1538506933	260.52551309885	-42.45942197849	            	          	                 	5959498368573488896	STAR    	gaia2      	    0.527	  0.534	   -2.948	 0.367	gaia2 	 6226.0	  466.0	 4.0543	       	       	       	   1.704	      	 1.200	      	DWARF   	   4439.7200	   2426.5800	     	          	      	      	      	      	       	       	 1851.0300	     3002.1400	bj2018	      	      	dered 	     8.882366	     5.699516	260.52551617669	-42.45943466929	     0.311548	     0.226588	Sloan
+ 9.876	 1538506932	260.52522344254	-42.45989495008	            	          	                 	5959498368573488640	STAR    	gaia2      	   -2.010	  0.506	   -3.854	 0.350	gaia2 	       	       	       	       	       	       	        	      	      	      	        	   2892.0300	   2100.5600	     	          	      	      	      	      	       	       	 1367.0300	     2834.1000	bj2018	      	      	      	     8.413420	     5.433379	260.52521170989	-42.45991154335	     0.279133	     0.210665	Sloan
+

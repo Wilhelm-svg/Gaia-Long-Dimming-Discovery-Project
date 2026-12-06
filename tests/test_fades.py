@@ -11,6 +11,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from alert_census import event_features, triage, colour_label, extragalactic  # noqa: E402
 
 
+def test_post_scope_selects_only_after_dr4_window():
+    from alert_census import select_alerts, DR4_END
+    post = select_alerts("post")
+    assert len(post) > 0 and (post.Date > DR4_END).all()
+    assert "Gaia21bcv" in set(post.Name)  # published post-window dipper (Hodapp+2024) must be selected
+
+
 def test_alert_lc_parser_drops_untrusted_and_converts_time(tmp_path, monkeypatch):
     import alert_lc
     monkeypatch.setattr(alert_lc, "ADIR", tmp_path)
@@ -89,9 +96,11 @@ def test_long_low_state_in_the_middle_is_long_state():
     assert triage(f) == "LONG_STATE"
 
 
-def _sm(times_gaia, mags):
+def _sm(times_gaia, mags, filters=("i", "z")):
+    """The same epochs observed in each filter (SkyMapper takes i and z back to back)."""
     mjd = np.asarray(times_gaia) + skymapper.GAIA_T0 - skymapper.MJD_TO_JD
-    return pd.DataFrame({"filter": "i", "mjd": mjd, "mag_psf": mags, "e_mag_psf": 0.03})
+    return pd.concat([pd.DataFrame({"filter": f, "mjd": mjd, "mag_psf": mags, "e_mag_psf": 0.03}) for f in filters],
+                     ignore_index=True)
 
 
 def test_skymapper_confirms_a_real_fade():
@@ -99,6 +108,13 @@ def test_skymapper_confirms_a_real_fade():
     sm = _sm([1000, 1100, 1500, 1600], [16.5, 16.5, 17.8, 17.9])  # faint while Gaia is faint
     res, _ = skymapper.compare(sm, T, g)
     assert res["verdict"] == "SM_CONFIRMS"
+
+
+def test_skymapper_one_faint_filter_is_not_a_confirmation():
+    """Trial #33: one faint filter alone occurs by chance in ~12% of null trials."""
+    g = 17 + box(1400, 1700, 1.5)
+    res, _ = skymapper.compare(_sm([1000, 1100, 1500, 1600], [16.5, 16.5, 17.8, 17.9], filters=("i",)), T, g)
+    assert res["verdict"] != "SM_CONFIRMS"
 
 
 def test_skymapper_contradicts_a_gaia_only_fade():

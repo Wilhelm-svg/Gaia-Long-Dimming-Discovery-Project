@@ -1,0 +1,140 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-06T17:12:15 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-06T17:12:15	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FA%2BA%2F620%2FA172&-c=260.52216+-42.45834&-c.rs=10&-out.max=50&-out.add=_r	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	-c=260.522160-42.458340,rs=10.	
+#Constraint -out.add=_r
+
+#RESOURCE=yCat_36200172
+#Name: J/A+A/620/A172
+#Title: Solar neighbourhood young stars 3D mapping (Zari+, 2018)
+#INFO	ivoid=ivo://cds.vizier/j/a+a/620/a172	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/a+a/620/a172	    IVOID of underlying data collection
+#INFO	creator=Zari E.	    First author or institution
+#INFO	cites=bibcode:2018A&A...620A.172Z	    Article or Data origin sources
+#INFO	journal=A&A	    Journal name
+#INFO	original_date=2018	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/620/A172	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.36200172	    Dataset identifier that can be used for citation
+#INFO	publication_date=2025-11-27	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Coosys	G:	galactic
+#Table	J_A_A_620_A172_pms:
+#Name: J/A+A/620/A172/pms
+#Title: Pre-main sequence table data
+#Column	_r	(F6.3)	Distance from center (346.05510872619-03.34024050611)[Galactic]	[ucd=pos.angDistance]
+#Column	Source	(I19)	Unique source identifier (unique within a single release) (source_id)	[ucd=meta.id;meta.main]
+#Column	GLON	(F15.11)	Galactic longitude (l)	[ucd=pos.galactic.lon]
+#Column	GLAT	(F15.11)	Galactic latitude (b)	[ucd=pos.galactic.lat]
+#Column	Plx	(F10.4)	Parallax (parallax)	[ucd=pos.parallax.trig]
+#Column	e_Plx	(F7.4)	Standard error of parallax (parallax_error)	[ucd=stat.error;pos.parallax]
+#Column	pmGLON	(F9.3)	proper motion in galactic longitude, pmGLON*cosGLAT (pm_l_cosb)	[ucd=pos.pm;pos.galactic.lon]
+#Column	e_pmGLON	(F6.3)	Standard error of proper motion in galactic longitude (pm_l_error)	[ucd=stat.error]
+#Column	pmGLAT	(F9.3)	Proper motion in galactic latitude (pm_b)	[ucd=pos.pm;pos.galactic.lat]
+#Column	e_pmGLAT	(F6.3)	Standard error of proper motion in galactic latitude (pm_b_error)	[ucd=stat.error]
+#Column	pmlbcorr	(F7.4)	Correlation between proper motion in galactic longitude and proper motion in galactic latitude (pml_pmb_corr)	[ucd=stat.correlation]
+#Column	RV	(F8.3)	? radial velocity (radial_velocity)	[ucd=phys.veloc;pos.heliocentric]
+#Column	e_RV	(F6.3)	? radial velocity error (radial_velocity_error)	[ucd=stat.error]
+#Column	Gmag	(F8.5)	G-band mean magnitude (phot_g_mean_mag)	[ucd=phot.mag;em.opt]
+#Column	BPmag	(F8.5)	BP band mean magnitude (phot_bp_mean_mag)	[ucd=phot.mag;em.opt.B]
+#Column	RPmag	(F8.5)	RP band mean magnitude (phot_rp_mean_mag)	[ucd=phot.mag;em.opt.R]
+#Column	E(BR/RP)	(F8.5)	BP/RP excess factor (phot_bp_rp_excess_factor)	[ucd=arith.factor]
+#Column	chi2AL	(D12.5)	AL chi-square value (astrometric_chi2_al)	[ucd=stat.fit.param]
+#Column	NgAL	(I4)	Number of good observation AL (astrometric_n_good_obs_al)	[ucd=meta.number]
+#Column	AG	(F7.4)	Extinction in G-band (A_G)	[ucd=phys.absorption]
+#Column	E(BP-RP)	(F7.4)	Colour excess in BP-RP (E_BPminRP)	[ucd=phot.color.excess]
+#Column	UWE	(F7.4)	? Unit Weight Error, as defined in Lindegren et al., 2018A&A...616A...2L, Cat. I.345), only in pms.,dat file (UWE)	[ucd=stat.weight]
+#Column	Simbad	(a6)	Simbad column added by the CDS	[ucd=meta.ref.url]
+#Column	_RA.icrs	(F15.11)	Right ascension (ICRS) at Epoch=J2000. (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.ra]
+#Column	_DE.icrs	(F15.11)	Declination (ICRS) at Epoch=J2000. (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.dec]
+#Table	J_A_A_620_A172_ums:
+#Name: J/A+A/620/A172/ums
+#Title: Upper main sequence table data
+#Column	_r	(F6.3)	Distance from center (346.05510872619-03.34024050611)[Galactic]	[ucd=pos.angDistance]
+#Column	Source	(I19)	Unique source identifier (unique within a single release) (source_id)	[ucd=meta.id;meta.main]
+#Column	GLON	(F15.11)	Galactic longitude (l)	[ucd=pos.galactic.lon]
+#Column	GLAT	(F15.11)	Galactic latitude (b)	[ucd=pos.galactic.lat]
+#Column	Plx	(F10.4)	Parallax (parallax)	[ucd=pos.parallax.trig]
+#Column	e_Plx	(F7.4)	Standard error of parallax (parallax_error)	[ucd=stat.error;pos.parallax]
+#Column	pmGLON	(F9.3)	proper motion in galactic longitude, pmGLON*cosGLAT (pm_l_cosb)	[ucd=pos.pm;pos.galactic.lon]
+#Column	e_pmGLON	(F6.3)	Standard error of proper motion in galactic longitude (pm_l_error)	[ucd=stat.error]
+#Column	pmGLAT	(F9.3)	Proper motion in galactic latitude (pm_b)	[ucd=pos.pm;pos.galactic.lat]
+#Column	e_pmGLAT	(F6.3)	Standard error of proper motion in galactic latitude (pm_b_error)	[ucd=stat.error]
+#Column	pmlbcorr	(F7.4)	Correlation between proper motion in galactic longitude and proper motion in galactic latitude (pml_pmb_corr)	[ucd=stat.correlation]
+#Column	RV	(F8.3)	? radial velocity (radial_velocity)	[ucd=phys.veloc;pos.heliocentric]
+#Column	e_RV	(F6.3)	? radial velocity error (radial_velocity_error)	[ucd=stat.error]
+#Column	Gmag	(F8.5)	G-band mean magnitude (phot_g_mean_mag)	[ucd=phot.mag;em.opt]
+#Column	BPmag	(F8.5)	BP band mean magnitude (phot_bp_mean_mag)	[ucd=phot.mag;em.opt.B]
+#Column	RPmag	(F8.5)	RP band mean magnitude (phot_rp_mean_mag)	[ucd=phot.mag;em.opt.R]
+#Column	E(BR/RP)	(F8.5)	BP/RP excess factor (phot_bp_rp_excess_factor)	[ucd=arith.factor]
+#Column	chi2AL	(D12.5)	AL chi-square value (astrometric_chi2_al)	[ucd=stat.fit.param]
+#Column	NgAL	(I4)	Number of good observation AL (astrometric_n_good_obs_al)	[ucd=meta.number]
+#Column	AG	(F7.4)	Extinction in G-band (A_G)	[ucd=phys.absorption]
+#Column	E(BP-RP)	(F7.4)	Colour excess in BP-RP (E_BPminRP)	[ucd=phot.color.excess]
+#Column	UWE	(F7.4)	? Unit Weight Error, as defined in Lindegren et al., 2018A&A...616A...2L, Cat. I.345), only in pms.,dat file (UWE)	[ucd=stat.weight]
+#Column	Simbad	(a6)	Simbad column added by the CDS	[ucd=meta.ref.url]
+#Column	_RA.icrs	(F15.11)	Right ascension (ICRS) at Epoch=J2000. (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.ra]
+#Column	_DE.icrs	(F15.11)	Declination (ICRS) at Epoch=J2000. (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.dec]
+#Table	J_A_A_620_A172_pmsvt2:
+#Name: J/A+A/620/A172/pmsvt2
+#Title: Pre-main sequence stars within the S=2 level in tangential velocity
+#Column	_r	(F6.3)	Distance from center (346.05510872619-03.34024050611)[Galactic]	[ucd=pos.angDistance]
+#Column	Source	(I19)	Unique source identifier (unique within a single release) (source_id)	[ucd=meta.id;meta.main]
+#Column	GLON	(F15.11)	Galactic longitude (l)	[ucd=pos.galactic.lon]
+#Column	GLAT	(F15.11)	Galactic latitude (b)	[ucd=pos.galactic.lat]
+#Column	Plx	(F10.4)	Parallax (parallax)	[ucd=pos.parallax.trig]
+#Column	e_Plx	(F7.4)	Standard error of parallax (parallax_error)	[ucd=stat.error;pos.parallax]
+#Column	pmGLON	(F9.3)	proper motion in galactic longitude, pmGLON*cosGLAT (pm_l_cosb)	[ucd=pos.pm;pos.galactic.lon]
+#Column	e_pmGLON	(F6.3)	Standard error of proper motion in galactic longitude (pm_l_error)	[ucd=stat.error]
+#Column	pmGLAT	(F9.3)	Proper motion in galactic latitude (pm_b)	[ucd=pos.pm;pos.galactic.lat]
+#Column	e_pmGLAT	(F6.3)	Standard error of proper motion in galactic latitude (pm_b_error)	[ucd=stat.error]
+#Column	pmlbcorr	(F7.4)	Correlation between proper motion in galactic longitude and proper motion in galactic latitude (pml_pmb_corr)	[ucd=stat.correlation]
+#Column	RV	(F8.3)	? radial velocity (radial_velocity)	[ucd=phys.veloc;pos.heliocentric]
+#Column	e_RV	(F6.3)	? radial velocity error (radial_velocity_error)	[ucd=stat.error]
+#Column	Gmag	(F8.5)	G-band mean magnitude (phot_g_mean_mag)	[ucd=phot.mag;em.opt]
+#Column	BPmag	(F8.5)	BP band mean magnitude (phot_bp_mean_mag)	[ucd=phot.mag;em.opt.B]
+#Column	RPmag	(F8.5)	RP band mean magnitude (phot_rp_mean_mag)	[ucd=phot.mag;em.opt.R]
+#Column	E(BR/RP)	(F8.5)	BP/RP excess factor (phot_bp_rp_excess_factor)	[ucd=arith.factor]
+#Column	chi2AL	(D12.5)	AL chi-square value (astrometric_chi2_al)	[ucd=stat.fit.param]
+#Column	NgAL	(I4)	Number of good observation AL (astrometric_n_good_obs_al)	[ucd=meta.number]
+#Column	AG	(F7.4)	Extinction in G-band (A_G)	[ucd=phys.absorption]
+#Column	E(BP-RP)	(F7.4)	Colour excess in BP-RP (E_BPminRP)	[ucd=phot.color.excess]
+#Column	UWE	(F7.4)	? Unit Weight Error, as defined in Lindegren et al., 2018A&A...616A...2L, Cat. I.345), only in pms.,dat file (UWE)	[ucd=stat.weight]
+#Column	_RA.icrs	(F15.11)	Right ascension (ICRS) at Epoch=J2000. (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.ra]
+#Column	_DE.icrs	(F15.11)	Declination (ICRS) at Epoch=J2000. (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.dec]
+#Table	J_A_A_620_A172_pmsvt3:
+#Name: J/A+A/620/A172/pmsvt3
+#Title: Pre-main sequence stars within the S=3 level in tangential velocity
+#Column	_r	(F6.3)	Distance from center (346.05510872619-03.34024050611)[Galactic]	[ucd=pos.angDistance]
+#Column	Source	(I19)	Unique source identifier (unique within a single release) (source_id)	[ucd=meta.id;meta.main]
+#Column	GLON	(F15.11)	Galactic longitude (l)	[ucd=pos.galactic.lon]
+#Column	GLAT	(F15.11)	Galactic latitude (b)	[ucd=pos.galactic.lat]
+#Column	Plx	(F10.4)	Parallax (parallax)	[ucd=pos.parallax.trig]
+#Column	e_Plx	(F7.4)	Standard error of parallax (parallax_error)	[ucd=stat.error;pos.parallax]
+#Column	pmGLON	(F9.3)	proper motion in galactic longitude, pmGLON*cosGLAT (pm_l_cosb)	[ucd=pos.pm;pos.galactic.lon]
+#Column	e_pmGLON	(F6.3)	Standard error of proper motion in galactic longitude (pm_l_error)	[ucd=stat.error]
+#Column	pmGLAT	(F9.3)	Proper motion in galactic latitude (pm_b)	[ucd=pos.pm;pos.galactic.lat]
+#Column	e_pmGLAT	(F6.3)	Standard error of proper motion in galactic latitude (pm_b_error)	[ucd=stat.error]
+#Column	pmlbcorr	(F7.4)	Correlation between proper motion in galactic longitude and proper motion in galactic latitude (pml_pmb_corr)	[ucd=stat.correlation]
+#Column	RV	(F8.3)	? radial velocity (radial_velocity)	[ucd=phys.veloc;pos.heliocentric]
+#Column	e_RV	(F6.3)	? radial velocity error (radial_velocity_error)	[ucd=stat.error]
+#Column	Gmag	(F8.5)	G-band mean magnitude (phot_g_mean_mag)	[ucd=phot.mag;em.opt]
+#Column	BPmag	(F8.5)	BP band mean magnitude (phot_bp_mean_mag)	[ucd=phot.mag;em.opt.B]
+#Column	RPmag	(F8.5)	RP band mean magnitude (phot_rp_mean_mag)	[ucd=phot.mag;em.opt.R]
+#Column	E(BR/RP)	(F8.5)	BP/RP excess factor (phot_bp_rp_excess_factor)	[ucd=arith.factor]
+#Column	chi2AL	(D12.5)	AL chi-square value (astrometric_chi2_al)	[ucd=stat.fit.param]
+#Column	NgAL	(I4)	Number of good observation AL (astrometric_n_good_obs_al)	[ucd=meta.number]
+#Column	AG	(F7.4)	Extinction in G-band (A_G)	[ucd=phys.absorption]
+#Column	E(BP-RP)	(F7.4)	Colour excess in BP-RP (E_BPminRP)	[ucd=phot.color.excess]
+#Column	UWE	(F7.4)	? Unit Weight Error, as defined in Lindegren et al., 2018A&A...616A...2L, Cat. I.345), only in pms.,dat file (UWE)	[ucd=stat.weight]
+#Column	_RA.icrs	(F15.11)	Right ascension (ICRS) at Epoch=J2000. (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.ra]
+#Column	_DE.icrs	(F15.11)	Declination (ICRS) at Epoch=J2000. (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.dec]

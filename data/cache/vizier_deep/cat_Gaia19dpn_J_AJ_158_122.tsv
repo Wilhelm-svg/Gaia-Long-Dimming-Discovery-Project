@@ -1,0 +1,78 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-06T17:10:46 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-06T17:10:46	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FAJ%2F158%2F122&-c=216.992252+-44.891537&-c.rs=10&-out.max=50&-out.add=_r	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	-c=216.992252-44.891537,rs=10.	
+#Constraint -out.add=_r
+
+#RESOURCE=yCat_51580122
+#Name: J/AJ/158/122
+#Title: Local structure & star formation history of the MW (Kounkel+, 2019)
+#INFO	ivoid=ivo://cds.vizier/j/aj/158/122	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/aj/158/122	    IVOID of underlying data collection
+#INFO	creator=Kounkel M.	    First author or institution
+#INFO	cites=bibcode:2019AJ....158..122K	    Article or Data origin sources
+#INFO	journal=AJ	    Journal name
+#INFO	original_date=2019	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/AJ/158/122	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.51580122	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-01-20	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Coosys	G:	galactic
+#Table	J_AJ_158_122_table2:
+#Name: J/AJ/158/122/table2
+#Title: Identified structures and their average properties
+#Column	_r	(F6.3)	Distance from center (320.3556850+14.68960885)[Galactic]	[ucd=pos.angDistance]
+#Column	Theia	(I4)	[1/1640] Theia group identifier	[ucd=meta.id]
+#Column	N*	(I3)	Number of clustered sources in Table 1	[ucd=meta.number]
+#Column	logAge	(F8.5)	[6.14485/9.95276] Log average group age	[ucd=time.age;stat.mean]
+#Column	Av	(F11.8)	[-0.150042/3.5] Average extinction	[ucd=phys.absorption;stat.mean]
+#Column	String	(A1)	[y] Is the group a string?	[ucd=meta.code]
+#Column	Width	(F9.5)	[1.07648/142.145] Projected width	[ucd=phys.size.diameter]
+#Column	Height	(F9.6)	[0.800295/42.0466] Projected height	[ucd=phys.size]
+#Column	Length	(F9.5)	[36.9384/842.096]? String length	[ucd=src.morph.scLength]
+#Column	GLON	(F11.7)	Galactic longitude of string	[ucd=pos.galactic.lon]
+#Column	GLAT	(F12.8)	Galactic latitude of string	[ucd=pos.galactic.lat]
+#Column	plx	(F6.3)	[1.03705/20.4046] Mean Gaia DR2 parallax	[ucd=pos.parallax.trig]
+#Column	pmGLON	(F11.7)	[-72.7092/55.5468] Mean proper motion in the direction of Galactic longitude	[ucd=pos.pm]
+#Column	pmGLAT	(F13.9)	[-30.415/31.9572] Mean proper motion in the direction of Galactic latitude	[ucd=pos.pm]
+#Column	SimbadName	(f)	Simbad column added by the CDS	[ucd=meta.id]
+#Column	_RA.icrs	(F11.7)	Right ascension (ICRS) at Epoch=J2000. (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.ra]
+#Column	_DE.icrs	(F12.8)	Declination (ICRS) at Epoch=J2000. (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.dec]
+#Table	J_AJ_158_122_table3:
+#Name: J/AJ/158/122/table3
+#Title: Traces of the strings
+#Column	_r	(F6.3)	Distance from center (320.4+14.68960885)[Galactic]	[ucd=pos.angDistance]
+#Column	Theia	(I4)	[9/1640] Theia group identifier	[ucd=meta.id]
+#Column	GLON	(F5.1)	Galactic longitude of string	[ucd=pos.galactic.lon]
+#Column	GLAT	(F12.8)	Galactic latitude of string	[ucd=pos.galactic.lat]
+#Column	plx	(F6.3)	[1.0416428/13.381758] Average Gaia DR2 parallax	[ucd=pos.parallax.trig]
+#Column	pmGLON	(F12.8)	[-42.3994/82.52] Proper motion in the direction of Galactic longitude	[ucd=pos.pm]
+#Column	pmGLAT	(F12.8)	[-17.027/23.8086] Proper motion in the direction of Galactic latitude	[ucd=pos.pm]
+#Column	RV	(F12.8)	[-74.975/77.1295] Radial velocity	[ucd=phys.veloc;pos.heliocentric]
+#Column	X	(F11.6)	[-822.651/916.136] X position in the heliocentric XYZ reference frame	[ucd=pos.distance;pos.frame;pos.heliocentric]
+#Column	Y	(F11.6)	[-949.328/911.592] Y position in the heliocentric XYZ reference frame	[ucd=pos.distance;pos.frame;pos.heliocentric]
+#Column	Z	(F12.7)	[-337.227/278.461] Z position in the heliocentric XYZ reference frame	[ucd=pos.distance;pos.frame;pos.heliocentric]
+#Column	U	(F12.8)	[-82.3504/78.9483]? U velocity vector, positive toward the Galactic anticenter	[ucd=phys.veloc;pos.cartesian.x]
+#Column	V	(F12.8)	[-62.7682/73.4662]? V velocity vector, positive in the direction of Galactic rotation	[ucd=phys.veloc;pos.cartesian.y]
+#Column	W	(F12.8)	[-32.2203/24.7684]? W velocity vector, positive toward the North Galactic Pole	[ucd=phys.veloc;pos.cartesian.z]
+#Column	_RA.icrs	(F8.4)	Right ascension (ICRS) at Epoch=J2000. (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.ra]
+#Column	_DE.icrs	(F12.8)	Declination (ICRS) at Epoch=J2000. (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.dec]
+#Table	J_AJ_158_122_table1:
+#Name: J/AJ/158/122/table1
+#Title: Clustered sources
+#Column	_r	(F6.3)	Distance from center (216.99225200000-44.89153700000)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	Gaia	(I19)	Gaia DR2 source identifier	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(F15.11)	Right Ascension in decimal degrees (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F15.11)	Declination in decimal degrees (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	Theia	(I4)	[1/1640] Theia group identifier	[ucd=meta.id]
+#Column	Simbad	(a6)	Simbad column added by the CDS	[ucd=meta.ref.url]

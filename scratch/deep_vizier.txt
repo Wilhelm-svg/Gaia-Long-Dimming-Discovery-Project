@@ -1,0 +1,114 @@
+
+===== Gaia19dpn 216.992252 -44.891537
+  B/vsx/vsx                    VSX: 1 rows within 10"
+      HEADER: _r	OID	Name	V	RAJ2000	DEJ2000	Type	l_max	max	u_max	n_max	f_min	l_min	min	u_min	n_min	l_Period	Period	u_Period	Sp
+       0.34	  844616	Gaia19dpn                     	0	216.99239	-44.89153	*                             	 	 17.400	 	G         	 	 	 19.200	 	G       	 	                   	 	
+  II/366/catalog               ASAS-SN variables (Christy+2023): 0 rows within 10"
+  J/AJ/156/241/table4          ATLAS variables (Heinze+2018): 0 rows within 10"
+  I/358/vclassre               Gaia DR3 vari_classifier_result: 0 rows within 10"
+  I/358/vst                    Gaia DR3 vari_summary: 0 rows within 10"
+  J/ApJS/254/33/table1         SPICY (Kuhn+2021): 0 rows within 10"
+  J/A+A/674/A21/table1         Gaia DR3 YSO candidates (Marton+2023) [cat id UNVERIFIED]: 0 rows within 10"
+  J/MNRAS/487/2522/table       Gaia DR2+WISE YSO candidates (Marton+2019) [cat id UNVERIFIED]: 0 rows within 10"
+  J/MNRAS/458/3479/models      AllWISE YSO candidates (Marton+2016) [cat id UNVERIFIED]: 0 rows within 10"
+  J/A+A/620/A172/pms           Zari+2018 Gaia DR2 PMS within 500 pc: 0 rows within 10"
+  J/A+A/623/A112/table1        Damiani+2019 Sco-Cen PMS [cat id UNVERIFIED]: 0 rows within 10"
+  J/A+A/677/A59/table1         Ratzenbock+2023 Sco-Cen SigMA [cat id UNVERIFIED]: 0 rows within 10"
+  J/ApJ/917/23/table1          Kerr+2021 SPYGLASS young stars [cat id UNVERIFIED]: 0 rows within 10"
+  J/AJ/158/122/table1          Kounkel & Covey 2019 strings [cat id UNVERIFIED]: 0 rows within 10"
+  J/A+A/673/A114/members       Hunt & Reffert 2023 cluster members: 0 rows within 10"
+  J/ApJS/258/16/tess-ebs       TESS EBs (Prsa+2022) [cat id UNVERIFIED]: 0 rows within 10"
+  IV/39/tic82                  TESS Input Catalog v8.2: 1 rows within 10"
+      HEADER: _r	TIC	RAJ2000	DEJ2000	TYC	UCAC4	2MASS	GAIA	S/G	Ref	pmRA	e_pmRA	pmDE	e_pmDE	r_pm	Teff	s_Teff	logg	s_logg	[M/H]	e_[M/H]	Rad	s_Rad	Mass	s_Mass	LClass	Dist	s_Dist	Ncont	Rcont	e_Mass	E_Mass	e_Rad	E_Rad	e_logg	E_logg	e_Dist	E_Dist	r_Dist	e_Teff	E_Teff	r_Teff	e_RAJ2000	e_DEJ2000	RAOdeg	DEOdeg	e_RAOdeg	e_DEOdeg	Sloan
+       0.274	  127248511	216.99235909400	-44.89152996399	            	          	14275816-4453295 	6099341507268272384	STAR    	tmgaia2    	  -15.704	  0.312	   -1.364	 0.403	gaia2 	 3764.0	  157.0	 4.7140	 0.0530	       	       	   0.527	 0.062	 0.524	 0.060	DWARF   	    571.1010	     93.0935	     	          	      	      	      	      	       	       	          	              	bj2018	      	      	cdw
+  II/246/out                   2MASS PSC: 1 rows within 10"
+      HEADER: _r	RAJ2000	DEJ2000	2MASS	Jmag	e_Jmag	Hmag	e_Hmag	Kmag	e_Kmag	Qflg	Rflg	Bflg	Cflg	Xflg	Aflg
+       0.290	216.992365	-44.891529	14275816-4453295 	15.021	 0.042	14.342	 0.038	14.265	 0.064	AAA	222	111	000	0	0
+  II/328/allwise               AllWISE: 1 rows within 10"
+      HEADER: _r	AllWISE	RAJ2000	DEJ2000	Im	W1mag	e_W1mag	W2mag	e_W2mag	W3mag	e_W3mag	W4mag	e_W4mag	Jmag	e_Jmag	Hmag	e_Hmag	Kmag	e_Kmag	ccf	ex	var	pmRA	e_pmRA	pmDE	e_pmDE	qph	d2M	2M
+       0.110	J142758.15-445329.5	216.9922931	-44.8915459	Im	14.105	 0.028	14.064	 0.046	11.994	      	 8.805	      	15.021	 0.042	14.342	 0.038	14.265	 0.064	0000	0	00nn	     10	    126	    216	    138	AAUU	 0.193	2M
+  II/365/catwise               CatWISE2020: 0 rows within 10"
+  J/A+A/682/A34/erass1-m       eRASS1 main [cat id UNVERIFIED]: 0 rows within 10"
+  II/335/galex_ais             GALEX AIS: 0 rows within 10"
+  I/355/gaiadr3                Gaia DR3 (for 2MASS/DR3 names): 2 rows within 10"
+      HEADER: _r	RA_ICRS	DE_ICRS	Source	e_RA_ICRS	e_DE_ICRS	Plx	e_Plx	PM	pmRA	e_pmRA	pmDE	e_pmDE	RUWE	FG	e_FG	Gmag	FBP	e_FBP	BPmag	FRP	e_FRP	RPmag	BP-RP	RV	e_RV	Vbroad	GRVSmag	QSO	Gal	NSS	XPcont	XPsamp	RVS	EpochPh	EpochRV	MCMCGSP	MCMCMSC	And	Teff	logg	[Fe/H]	Dist	A0	HIP	PS1	SDSS13	SKYM2	TYC2	URAT1	AllWISE	APASS9	GSC23	RAVE5	2MASS	RAVE6	RAJ2000	DEJ2000
+       0.022	216.99226063404	-44.89153605266	6099341507268272384	 0.0911	 0.0836	   1.7676	 0.1150	   15.338	  -15.262	 0.129	   -1.517	 0.137	  1.045	      2126.96844	 2.3461e+00	17.367964	 5.8446e+02	 1.3047e+01	18.421648	 2.2246e+03	 1.1254e+01	16.379763	 2.041885	       	     	        	         	0	0	0	1	0	0	0	0	1	1	0	 3727.8	 4.6346	-0.7133	  494.6177	 0.5355	      	                  	              
+       7.005	216.98983246710	-44.89061608672	6099341507265384832	 3.4658	 2.1341	         	       	         	         	      	         	      	       	        84.75128	 1.4889e+00	20.867000	 4.1425e+01	 1.7188e+01	21.295395	 1.0647e+02	 3.1122e+01	19.679796	 1.615599	       	     	        	         	0	0	0	0	0	0	0	0	0	0	0	       	       	       	          	       	      	                  	              
+
+===== Gaia19bis 261.180478 -45.750697
+  B/vsx/vsx                    VSX: 1 rows within 10"
+      HEADER: _r	OID	Name	V	RAJ2000	DEJ2000	Type	l_max	max	u_max	n_max	f_min	l_min	min	u_min	n_min	l_Period	Period	u_Period	Sp
+       0.07	  687451	Gaia19bis                     	0	261.18045	-45.75069	VAR                           	 	 17.200	 	G         	 	 	 19.000	 	G       	 	                   	 	
+  II/366/catalog               ASAS-SN variables (Christy+2023): 0 rows within 10"
+  J/AJ/156/241/table4          ATLAS variables (Heinze+2018): 0 rows within 10"
+  I/358/vclassre               Gaia DR3 vari_classifier_result: 0 rows within 10"
+  I/358/vst                    Gaia DR3 vari_summary: 0 rows within 10"
+  J/ApJS/254/33/table1         SPICY (Kuhn+2021): 0 rows within 10"
+  J/A+A/674/A21/table1         Gaia DR3 YSO candidates (Marton+2023) [cat id UNVERIFIED]: 0 rows within 10"
+  J/MNRAS/487/2522/table       Gaia DR2+WISE YSO candidates (Marton+2019) [cat id UNVERIFIED]: 0 rows within 10"
+  J/MNRAS/458/3479/models      AllWISE YSO candidates (Marton+2016) [cat id UNVERIFIED]: 0 rows within 10"
+  J/A+A/620/A172/pms           Zari+2018 Gaia DR2 PMS within 500 pc: 0 rows within 10"
+  J/A+A/623/A112/table1        Damiani+2019 Sco-Cen PMS [cat id UNVERIFIED]: 0 rows within 10"
+  J/A+A/677/A59/table1         Ratzenbock+2023 Sco-Cen SigMA [cat id UNVERIFIED]: 0 rows within 10"
+  J/ApJ/917/23/table1          Kerr+2021 SPYGLASS young stars [cat id UNVERIFIED]: 0 rows within 10"
+  J/AJ/158/122/table1          Kounkel & Covey 2019 strings [cat id UNVERIFIED]: 0 rows within 10"
+  J/A+A/673/A114/members       Hunt & Reffert 2023 cluster members: 0 rows within 10"
+  J/ApJS/258/16/tess-ebs       TESS EBs (Prsa+2022) [cat id UNVERIFIED]: 0 rows within 10"
+  IV/39/tic82                  TESS Input Catalog v8.2: 11 rows within 10"
+      HEADER: _r	TIC	RAJ2000	DEJ2000	TYC	UCAC4	2MASS	GAIA	S/G	Ref	pmRA	e_pmRA	pmDE	e_pmDE	r_pm	Teff	s_Teff	logg	s_logg	[M/H]	e_[M/H]	Rad	s_Rad	Mass	s_Mass	LClass	Dist	s_Dist	Ncont	Rcont	e_Mass	E_Mass	e_Rad	E_Rad	e_logg	E_logg	e_Dist	E_Dist	r_Dist	e_Teff	E_Teff	r_Teff	e_RAJ2000	e_DEJ2000	RAOdeg	DEOdeg	e_RAOdeg	e_DEOdeg	Sloan
+       0.014	  217793437	261.18047266559	-45.75069820536	            	          	17244331-4545025 	5952026151942675328	STAR    	tmgaia2    	    0.818	  0.219	    0.138	 0.146	gaia2 	 5989.0	  155.0	 4.3623	       	       	       	   1.144	      	 1.100	      	DWARF   	   2568.6100	   1057.9000	     	          	      	      	      	      	       	       	  705.5500	     1410.2500	bj2018	      	      	der
+       2.302	 1523754135	261.18139450778	-45.75069803682	            	          	                 	5952026156267820800	STAR    	gaia2      	         	       	         	      	      	       	       	       	       	       	       	        	      	      	      	        	            	            	     	          	      	      	      	      	       	       	          	              	      	      	      	   
+       4.324	 1523754069	261.17937226777	-45.75161763629	            	          	                 	5952026156262849152	STAR    	gaia2      	   -5.685	  0.853	   -8.470	 0.609	gaia2 	 6594.0	  585.0	       	       	       	       	        	      	      	      	DWARF   	   4499.5600	   2747.4300	     	          	      	      	      	      	       	       	 2091.3500	     3403.5100	bj2018	      	      	der
+  II/246/out                   2MASS PSC: 2 rows within 10"
+      HEADER: _r	RAJ2000	DEJ2000	2MASS	Jmag	e_Jmag	Hmag	e_Hmag	Kmag	e_Kmag	Qflg	Rflg	Bflg	Cflg	Xflg	Aflg
+       0.021	261.180482	-45.750702	17244331-4545025 	15.729	 0.056	15.299	 0.090	15.194	 0.131	AAB	222	111	000	0	0
+       9.047	261.183949	-45.750027	17244414-4545000 	16.520	 0.114	16.153	      	16.026	      	BUU	200	100	000	0	0
+  II/328/allwise               AllWISE: 0 rows within 10"
+  II/365/catwise               CatWISE2020: 0 rows within 10"
+  J/A+A/682/A34/erass1-m       eRASS1 main [cat id UNVERIFIED]: 0 rows within 10"
+  II/335/galex_ais             GALEX AIS: 0 rows within 10"
+  I/355/gaiadr3                Gaia DR3 (for 2MASS/DR3 names): 11 rows within 10"
+      HEADER: _r	RA_ICRS	DE_ICRS	Source	e_RA_ICRS	e_DE_ICRS	Plx	e_Plx	PM	pmRA	e_pmRA	pmDE	e_pmDE	RUWE	FG	e_FG	Gmag	FBP	e_FBP	BPmag	FRP	e_FRP	RPmag	BP-RP	RV	e_RV	Vbroad	GRVSmag	QSO	Gal	NSS	XPcont	XPsamp	RVS	EpochPh	EpochRV	MCMCGSP	MCMCMSC	And	Teff	logg	[Fe/H]	Dist	A0	HIP	PS1	SDSS13	SKYM2	TYC2	URAT1	AllWISE	APASS9	GSC23	RAVE5	2MASS	RAVE6	RAJ2000	DEJ2000
+       0.002	261.18047789333	-45.75069759462	5952026151942675328	 0.0913	 0.0582	   0.3480	 0.1037	    0.843	    0.836	 0.187	    0.110	 0.091	  1.021	      2318.25508	 1.0729e+01	17.274464	 1.0347e+03	 1.4174e+01	17.801481	 1.8796e+03	 1.3001e+01	16.562723	 1.238758	       	     	        	         	0	0	0	1	0	0	0	0	1	1	0	 4971.6	 4.8063	-1.9125	  930.8990	 0.4750	      	                  	              
+       2.300	261.18139359668	-45.75069826767	5952026156267820800	 2.9692	 1.8598	         	       	         	         	      	         	      	       	        87.19729	 1.3102e+00	20.836110	 6.9357e+01	 9.9513e+00	20.735813	 1.1414e+02	 1.0813e+01	19.604340	 1.131474	       	     	        	         	0	0	0	0	0	0	0	0	0	0	0	       	       	       	          	       	      	                  	              
+       4.487	261.17933606322	-45.75165529737	5952026156262849152	 0.3877	 0.2577	  -0.2724	 0.4525	   10.161	   -4.916	 0.601	   -8.893	 0.379	  1.041	       232.58301	 9.6497e-01	19.770922	 8.6569e+01	 5.4028e+00	20.495132	 1.7916e+02	 7.8984e+00	19.114763	 1.380369	       	     	        	         	0	0	0	0	0	0	0	0	0	0	0	       	       	       	          	       	      	                  	              
+
+===== Gaia17akq 260.52216 -42.45834
+  B/vsx/vsx                    VSX: 1 rows within 10"
+      HEADER: _r	OID	Name	V	RAJ2000	DEJ2000	Type	l_max	max	u_max	n_max	f_min	l_min	min	u_min	n_min	l_Period	Period	u_Period	Sp
+       0.04	  477382	Gaia17akq                     	0	260.52216	-42.45833	VAR                           	 	 17.900	 	G         	 	 	 19.500	 	G       	 	                   	 	
+  II/366/catalog               ASAS-SN variables (Christy+2023): 0 rows within 10"
+  J/AJ/156/241/table4          ATLAS variables (Heinze+2018): 0 rows within 10"
+  I/358/vclassre               Gaia DR3 vari_classifier_result: 0 rows within 10"
+  I/358/vst                    Gaia DR3 vari_summary: 0 rows within 10"
+  J/ApJS/254/33/table1         SPICY (Kuhn+2021): 0 rows within 10"
+  J/A+A/674/A21/table1         Gaia DR3 YSO candidates (Marton+2023) [cat id UNVERIFIED]: 0 rows within 10"
+  J/MNRAS/487/2522/table       Gaia DR2+WISE YSO candidates (Marton+2019) [cat id UNVERIFIED]: 0 rows within 10"
+  J/MNRAS/458/3479/models      AllWISE YSO candidates (Marton+2016) [cat id UNVERIFIED]: 0 rows within 10"
+  J/A+A/620/A172/pms           Zari+2018 Gaia DR2 PMS within 500 pc: 0 rows within 10"
+  J/A+A/623/A112/table1        Damiani+2019 Sco-Cen PMS [cat id UNVERIFIED]: 0 rows within 10"
+  J/A+A/677/A59/table1         Ratzenbock+2023 Sco-Cen SigMA [cat id UNVERIFIED]: 0 rows within 10"
+  J/ApJ/917/23/table1          Kerr+2021 SPYGLASS young stars [cat id UNVERIFIED]: 0 rows within 10"
+  J/AJ/158/122/table1          Kounkel & Covey 2019 strings [cat id UNVERIFIED]: 0 rows within 10"
+  J/A+A/673/A114/members       Hunt & Reffert 2023 cluster members: 0 rows within 10"
+  J/ApJS/258/16/tess-ebs       TESS EBs (Prsa+2022) [cat id UNVERIFIED]: 0 rows within 10"
+  IV/39/tic82                  TESS Input Catalog v8.2: 15 rows within 10"
+      HEADER: _r	TIC	RAJ2000	DEJ2000	TYC	UCAC4	2MASS	GAIA	S/G	Ref	pmRA	e_pmRA	pmDE	e_pmDE	r_pm	Teff	s_Teff	logg	s_logg	[M/H]	e_[M/H]	Rad	s_Rad	Mass	s_Mass	LClass	Dist	s_Dist	Ncont	Rcont	e_Mass	E_Mass	e_Rad	E_Rad	e_logg	E_logg	e_Dist	E_Dist	r_Dist	e_Teff	E_Teff	r_Teff	e_RAJ2000	e_DEJ2000	RAOdeg	DEOdeg	e_RAOdeg	e_DEOdeg	Sloan
+       0.103	  217444447	260.52217372199	-42.45831324870	            	          	17220531-4227300 	5959498364248569088	STAR    	tmgaia2    	   -1.346	  0.280	   -5.989	 0.193	gaia2 	 5911.0	  161.0	 3.8465	       	       	       	   2.054	      	 1.080	      	DWARF   	   3360.9000	   1852.6900	     	          	      	      	      	      	       	       	 1230.1400	     2475.2500	bj2018	      	      	der
+       2.218	 1538506997	260.52135267999	-42.45849809402	            	          	                 	5959498368612478464	STAR    	gaia2      	         	       	         	      	      	       	       	       	       	       	       	        	      	      	      	        	            	            	     	          	      	      	      	      	       	       	          	              	      	      	      	   
+       4.648	 1538506934	260.52390443638	-42.45844135932	            	          	                 	5959498368573489664	STAR    	gaia2      	         	       	         	      	      	       	       	       	       	       	       	        	      	      	      	        	            	            	     	          	      	      	      	      	       	       	          	              	      	      	      	   
+  II/246/out                   2MASS PSC: 2 rows within 10"
+      HEADER: _r	RAJ2000	DEJ2000	2MASS	Jmag	e_Jmag	Hmag	e_Hmag	Kmag	e_Kmag	Qflg	Rflg	Bflg	Cflg	Xflg	Aflg
+       0.041	260.522164	-42.458351	17220531-4227300 	15.758	 0.074	15.166	 0.104	14.878	 0.103	AAA	222	111	ppp	0	0
+       7.145	260.519795	-42.457394	17220475-4227266 	12.856	 0.024	12.019	 0.026	11.748	 0.023	AAA	222	111	s00	0	0
+  II/328/allwise               AllWISE: 1 rows within 10"
+      HEADER: _r	AllWISE	RAJ2000	DEJ2000	Im	W1mag	e_W1mag	W2mag	e_W2mag	W3mag	e_W3mag	W4mag	e_W4mag	Jmag	e_Jmag	Hmag	e_Hmag	Kmag	e_Kmag	ccf	ex	var	pmRA	e_pmRA	pmDE	e_pmDE	qph	d2M	2M
+       7.048	J172204.75-422726.6	260.5198300	-42.4574033	Im	11.609	 0.024	11.779	 0.023	11.248	      	 8.961	      	12.856	 0.024	12.019	 0.026	11.748	 0.023	00P0	0	10nn	    -66	     59	    -57	     59	AAUU	 0.099	2M
+  II/365/catwise               CatWISE2020: 0 rows within 10"
+  J/A+A/682/A34/erass1-m       eRASS1 main [cat id UNVERIFIED]: 0 rows within 10"
+  II/335/galex_ais             GALEX AIS: 0 rows within 10"
+  I/355/gaiadr3                Gaia DR3 (for 2MASS/DR3 names): 15 rows within 10"
+      HEADER: _r	RA_ICRS	DE_ICRS	Source	e_RA_ICRS	e_DE_ICRS	Plx	e_Plx	PM	pmRA	e_pmRA	pmDE	e_pmDE	RUWE	FG	e_FG	Gmag	FBP	e_FBP	BPmag	FRP	e_FRP	RPmag	BP-RP	RV	e_RV	Vbroad	GRVSmag	QSO	Gal	NSS	XPcont	XPsamp	RVS	EpochPh	EpochRV	MCMCGSP	MCMCMSC	And	Teff	logg	[Fe/H]	Dist	A0	HIP	PS1	SDSS13	SKYM2	TYC2	URAT1	AllWISE	APASS9	GSC23	RAVE5	2MASS	RAVE6	RAJ2000	DEJ2000
+       0.015	260.52216570365	-42.45833986140	5959498364248569088	 0.1503	 0.0871	   0.2230	 0.1702	    6.284	   -0.915	 0.205	   -6.217	 0.163	  0.962	      1204.09850	 6.0781e+00	17.985712	 2.8217e+02	 1.9938e+01	19.212280	 1.2458e+03	 1.8292e+01	17.009287	 2.202993	       	     	        	         	0	0	0	0	0	0	0	0	1	1	0	 3582.7	 4.4182	-1.1236	  593.9897	 0.3051	      	                  	              
+       2.209	260.52135560740	-42.45849651666	5959498368612478464	19.2693	 8.9432	         	       	         	         	      	         	      	       	        67.91986	 1.5733e+00	21.107374	 3.3243e+01	 8.4535e-01	21.534277	 4.6594e+01	 1.4806e+01	20.577074	 0.957203	       	     	        	         	0	0	0	0	0	0	0	0	0	0	0	       	       	       	          	       	      	                  	              
+       4.652	260.52390613826	-42.45844155094	5959498368573489664	 1.6016	 0.8803	   0.4103	 1.0010	    8.784	   -2.532	 1.730	   -8.411	 1.212	  1.067	       137.79163	 9.4281e-01	20.339310	           	           	         	 1.9353e+02	 4.1556e+01	19.031048	         	       	     	        	         	0	0	0	0	0	0	0	0	0	0	0	       	       	       	          	       	      	                  	              

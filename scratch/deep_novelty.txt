@@ -1,0 +1,270 @@
+
+===== Gaia19dpn 6099341507268272384 216.992252 -44.891537
+SIMBAD https://simbad.cds.unistra.fr/simbad/sim-tap/sync HTTP 404
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f8fafc">
+  <title>Page unavailable â CDS</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-synthesis: none;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      background: #f8fafc;
+      color: #172b45;
+    }
+    .topline {
+      height: 5px;
+      background: linear-gradient(90deg, #1c4e83, #3c9db6);
+    }
+    .site-header {
+      padding: 34px clamp(24px, 7vw, 110px);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 700;
+      color: #54718f;
+    }
+    main {
+      width: min(1180px, 100%);
+      margin: auto;
+      padding: 48px clamp(24px, 7vw, 110px) 90px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(220px, 1fr);
+      align-items: center;
+      gap: clamp(40px, 7vw, 110px);
+    }
+    .status {
+      color: #2a7898;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      font-weight: 700;
+      margin: 0 0 18px;
+    }
+    .status::before {
+      content: "";
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      margin-right: 12px;
+      border-radius: 50%;
+      background: #3d9bb0;
+      vertical-align: 1px;
+    }
+    .error-code {
+      font-size: clamp(100px, 15vw, 190px);
+      font-weight: 750;
+      line-height: .9;
+      letter-spacing: -.075em;
+      margin: 0 0 31px;
+      color: #dce6ee;
+    }
+    h1 {
+      font-size: clamp(29px, 3.4vw, 45px);
+      font-weight: 650;
+      letter-spacing: -.038em;
+      line-height: 1.14;
+      margin: 0 0 22px;
+      m
+SIMBAD https://simbad.harvard.edu/simbad/sim-tap/sync ERROR HTTPSConnectionPool(host='simbad.harvard.edu', port=443): Read timed out. (read timeout=60)
+VSX 10": {"VSXObjects":{"VSXObject":[{"Name":"Gaia19dpn","AUID":"000-BNG-449","RA2000":"216.99238","Declination2000":"-44.89153","VariabilityType":"*","MaxMag":"17.4 G","MinMag":"19.2 G","Discoverer":"Gaia","Category":"Variable","OID":"844616","Constellation":"Lup"}]}}
+
+===== Gaia19bis 5952026151942675328 261.180478 -45.750697
+SIMBAD https://simbad.cds.unistra.fr/simbad/sim-tap/sync HTTP 404
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f8fafc">
+  <title>Page unavailable â CDS</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-synthesis: none;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      background: #f8fafc;
+      color: #172b45;
+    }
+    .topline {
+      height: 5px;
+      background: linear-gradient(90deg, #1c4e83, #3c9db6);
+    }
+    .site-header {
+      padding: 34px clamp(24px, 7vw, 110px);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 700;
+      color: #54718f;
+    }
+    main {
+      width: min(1180px, 100%);
+      margin: auto;
+      padding: 48px clamp(24px, 7vw, 110px) 90px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(220px, 1fr);
+      align-items: center;
+      gap: clamp(40px, 7vw, 110px);
+    }
+    .status {
+      color: #2a7898;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      font-weight: 700;
+      margin: 0 0 18px;
+    }
+    .status::before {
+      content: "";
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      margin-right: 12px;
+      border-radius: 50%;
+      background: #3d9bb0;
+      vertical-align: 1px;
+    }
+    .error-code {
+      font-size: clamp(100px, 15vw, 190px);
+      font-weight: 750;
+      line-height: .9;
+      letter-spacing: -.075em;
+      margin: 0 0 31px;
+      color: #dce6ee;
+    }
+    h1 {
+      font-size: clamp(29px, 3.4vw, 45px);
+      font-weight: 650;
+      letter-spacing: -.038em;
+      line-height: 1.14;
+      margin: 0 0 22px;
+      m
+SIMBAD https://simbad.harvard.edu/simbad/sim-tap/sync ERROR HTTPSConnectionPool(host='simbad.harvard.edu', port=443): Read timed out. (read timeout=60)
+VSX 10": {"VSXObjects":{"VSXObject":[{"Name":"Gaia19bis","AUID":"000-BNC-099","RA2000":"261.18046","Declination2000":"-45.75069","VariabilityType":"VAR","MaxMag":"17.2 G","MinMag":"19.0 G","Discoverer":"Gaia","Category":"Variable","OID":"687451","Constellation":"Ara"}]}}
+
+===== Gaia17akq 5959498364248569088 260.52216 -42.45834
+SIMBAD https://simbad.cds.unistra.fr/simbad/sim-tap/sync HTTP 404
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f8fafc">
+  <title>Page unavailable â CDS</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-synthesis: none;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      background: #f8fafc;
+      color: #172b45;
+    }
+    .topline {
+      height: 5px;
+      background: linear-gradient(90deg, #1c4e83, #3c9db6);
+    }
+    .site-header {
+      padding: 34px clamp(24px, 7vw, 110px);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 700;
+      color: #54718f;
+    }
+    main {
+      width: min(1180px, 100%);
+      margin: auto;
+      padding: 48px clamp(24px, 7vw, 110px) 90px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(220px, 1fr);
+      align-items: center;
+      gap: clamp(40px, 7vw, 110px);
+    }
+    .status {
+      color: #2a7898;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      font-weight: 700;
+      margin: 0 0 18px;
+    }
+    .status::before {
+      content: "";
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      margin-right: 12px;
+      border-radius: 50%;
+      background: #3d9bb0;
+      vertical-align: 1px;
+    }
+    .error-code {
+      font-size: clamp(100px, 15vw, 190px);
+      font-weight: 750;
+      line-height: .9;
+      letter-spacing: -.075em;
+      margin: 0 0 31px;
+      color: #dce6ee;
+    }
+    h1 {
+      font-size: clamp(29px, 3.4vw, 45px);
+      font-weight: 650;
+      letter-spacing: -.038em;
+      line-height: 1.14;
+      margin: 0 0 22px;
+      m
+SIMBAD https://simbad.harvard.edu/simbad/sim-tap/sync ERROR HTTPSConnectionPool(host='simbad.harvard.edu', port=443): Read timed out. (read timeout=60)
+VSX 10": {"VSXObjects":{"VSXObject":[{"Name":"Gaia17akq","AUID":"000-BMF-838","RA2000":"260.52217","Declination2000":"-42.45833","VariabilityType":"VAR","MaxMag":"17.9 G","MinMag":"19.5 G","Discoverer":"Gaia","Category":"Variable","OID":"477382","Constellation":"Sco"}]}}
+
+--- DR4 dr3: 3 rows
+             source_id        dr3_source_id  angular_distance  magnitude_difference  probable_match
+0  5959498364248569088  5959498364248569088          0.066016              0.356234           False
+1  6099341507268272384  6099341507268272384          0.068995              0.045057            True
+2  5952026151942675328  5952026151942675328          0.094939              0.034199            True
+
+--- DR4 gs: ERROR <VOTABLE version="1.2" xmlns="http://www.ivoa.net/xml/VOTable/v1.2">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="ERROR">
+Cannot parse query 'SELECT source_id, ra, dec, l, b, parallax, parallax_error, pmra, pmra_error, pmdec, pmdec_error, radial_velocity, radial_velocity_error, ruwe, phot_g_mean_mag, bp_rp, non_single_star, ipd_frac_multi_peak, ipd_gof_harmonic_amplitude FROM gaiadr4
+
+--- DR4 nss2b: 0 rows
+Empty DataFrame
+Columns: [solution_id, source_id, solution_type, original_solution_types, subtype, bit_index, obj_func_value, gof, significance, efficiency, bic, flags, correlations, astrometric_n_obs_al, astrometric_n_good_obs_al, ra, ra_error, dec, dec_error, parallax, parallax_error, pmra, pmra_error, pmdec, pmdec_error, period, period_error, t_periastron, t_periastron_error, eccentricity, eccentricity_error, inclination, inclination_error, arg_periastron, arg_periastron_error, pos_ascending_node, pos_ascending_node_error, semi_major_axis, semi_major_axis_error, a_thiele_innes, a_thiele_innes_error, b_thiele_innes, b_thiele_innes_error, f_thiele_innes, f_thiele_innes_error, g_thiele_innes, g_thiele_innes_error, astrometric_jitter, astrometric_jitter_error, ref_flux_g, flux_factor_cms_vim, flux_factor_cms_vim_error, tuwe_uncertainty_rescaled, tuwe, rv_used, rv_used_in_astrometry, rv_n_obs_primary, rv_n_good_obs_primary, rv_n_obs_secondary, rv_n_good_obs_secondary, center_of_mass_velocity, center_of_mass_velocity_error, semi_amplitude_primary, semi_amplitude_primary_error, semi_amplitude_secondary, semi_amplitude_secondary_error, velocity_scan_angle_sine1, velocity_scan_angle_sine1_error, velocity_scan_angle_cosine1, velocity_scan_angle_cosine1_error, velocity_scan_angle_sine2, velocity_scan_angle_sine2_error, velocity_scan_angle_cosine2, velocity_scan_angle_cosine2_error, largest_gap_in_phase, conf_spectro_period, f_statistics, mass_function, sb2_orth_corr_coeff, n_sucessive_empty_bins, n_edge_observations, n_significant_periods, highest_peaks_ratio, bootstrap_probability, phot_g_n_obs, phot_g_n_good_obs, esinw, esinw_error, ecosw, ecosw_error, mass_ratio, mass_ratio_error, fill_factor_primary, fill_factor_primary_error, fill_factor_secondary, fill_factor_secondary_error, temperature_primary, temperature_primary_error, temperature_secondary, temperature_secondary_error, ...]
+Index: []
+
+--- DR4 nssacc: 0 rows
+Empty DataFrame
+Columns: [solution_id, source_id, solution_type, correlations, obj_func_value, gof, significance, efficiency, flags, rv_used, astrometric_jitter, rv_used_in_astrometry, astrometric_n_obs_al, astrometric_n_good_obs_al, ra, ra_error, dec, dec_error, parallax, parallax_error, pmra, pmra_error, pmdec, pmdec_error, pseudocolour, pseudocolour_error, acceleration_ra, acceleration_ra_error, acceleration_dec, acceleration_dec_error, derivative_acceleration_ra, derivative_acceleration_ra_error, derivative_acceleration_dec, derivative_acceleration_dec_error, ref_flux_g, flux_factor_cms_vim, flux_factor_cms_vim_error, d_ra_var_bary, d_ra_var_bary_error, d_dec_var_bary, d_dec_var_bary_error, pm_ra_var_bary, pm_ra_var_bary_error, pm_dec_var_bary, pm_dec_var_bary_error, derivative_acceleration_ra_var, derivative_acceleration_ra_var_error, derivative_acceleration_dec_var, derivative_acceleration_dec_var_error, acceleration_rho, acceleration_rho_error, ruwe, astrometric_chi2_al, astrometric_excess_noise, matched_observations_used, visibility_periods_available, visibility_periods_used, astrometric_sigma5d_max, blended, nu_eff_used_in_astrometry, tuwe, tuwe_uncertainty_rescaled]
+Index: []

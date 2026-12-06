@@ -19,24 +19,61 @@ import requests
 
 from tap import CACHE
 
-SIMBAD_TAP = "https://simbad.harvard.edu/simbad/sim-tap/sync"
+# CDS Strasbourg has been offline since late October 2026 (cybersecurity incident; CDS SIMBAD page).
+# Official mirrors, fastest first: IDIA (South Africa; 0.8 s on 2026-12-07 with HV And as positive
+# control), then Harvard CfA (timed out the same day).
+SIMBAD_MIRRORS = ["https://simbad.idia.ac.za/simbad/sim-tap/sync",
+                  "https://simbad.harvard.edu/simbad/sim-tap/sync"]
+SIMBAD_TAP = SIMBAD_MIRRORS[0]
 VSX_API = "https://vsx.aavso.org/index.php"
 RADIUS_DEG = 3.0 / 3600
 NCACHE = CACHE / "novelty"
 
 
+def simbad_tap(adql, timeout=30):
+    """Run ADQL on the first SIMBAD mirror that answers; returns list of dicts."""
+    errors = []
+    for url in SIMBAD_MIRRORS:
+        try:
+            r = requests.post(url, timeout=timeout, data={"REQUEST": "doQuery", "LANG": "ADQL",
+                                                          "FORMAT": "json", "QUERY": adql})
+        except Exception as e:  # mirror down or slow: try the next one
+            errors.append(f"{url}: {str(e)[:100]}")
+            continue
+        if r.status_code == 400:  # the query itself is wrong: another mirror will say the same
+            raise ValueError(f"SIMBAD rejected the query: {r.text[-600:]}")
+        if r.status_code != 200:
+            errors.append(f"{url}: HTTP {r.status_code}")
+            continue
+        js = r.json()
+        names = [c["name"] for c in js["metadata"]]
+        return [dict(zip(names, row)) for row in js.get("data", [])]
+    raise RuntimeError("all SIMBAD mirrors failed: " + " | ".join(errors))
+
+
 def _simbad(ra, dec):
-    q = (f"SELECT TOP 1 main_id, otype, nbref, DISTANCE(POINT('ICRS', ra, dec), "
-         f"POINT('ICRS', {ra}, {dec}))*3600 AS sep FROM basic WHERE CONTAINS(POINT('ICRS', ra, dec), "
-         f"CIRCLE('ICRS', {ra}, {dec}, {RADIUS_DEG})) = 1 ORDER BY sep")
-    r = requests.get(SIMBAD_TAP, timeout=20, params={"REQUEST": "doQuery", "LANG": "ADQL",
-                                                      "FORMAT": "json", "QUERY": q})
-    r.raise_for_status()
-    js = r.json()
-    if not js.get("data"):
-        return {}
-    names = [c["name"] for c in js["metadata"]]
-    return dict(zip(names, js["data"][0]))
+    rows = simbad_tap(f"SELECT TOP 1 oid, main_id, otype, nbref, DISTANCE(POINT('ICRS', ra, dec), "
+                      f"POINT('ICRS', {ra}, {dec}))*3600 AS sep FROM basic WHERE CONTAINS(POINT('ICRS', ra, dec), "
+                      f"CIRCLE('ICRS', {ra}, {dec}, {RADIUS_DEG})) = 1 ORDER BY sep")
+    return rows[0] if rows else {}
+
+
+def simbad_cone(ra, dec, radius_arcsec=10.0):
+    """All SIMBAD objects within radius, nearest first, with type, reference count and identifiers."""
+    return simbad_tap(f"SELECT b.oid, b.main_id, b.otype, b.nbref, DISTANCE(POINT('ICRS', b.ra, b.dec), "
+                      f"POINT('ICRS', {ra}, {dec}))*3600 AS sep, i.ids FROM basic AS b "
+                      f"LEFT OUTER JOIN ids AS i ON i.oidref = b.oid "
+                      f"WHERE CONTAINS(POINT('ICRS', b.ra, b.dec), CIRCLE('ICRS', {ra}, {dec}, {radius_arcsec / 3600})) = 1 "
+                      f"ORDER BY sep")
+
+
+def simbad_refs(oid):
+    """Papers SIMBAD links to an object (bibcode, year, title): a partial substitute for ADS."""
+    # "year" is an ADQL reserved word and must be quoted (server hint, 2026-12-07)
+    # and ORDER BY needs an unqualified alias here
+    rows = simbad_tap(f'SELECT r.bibcode, r."year" AS yr, r.title FROM has_ref AS h JOIN ref AS r ON r.oidbib = h.oidbibref '
+                      f'WHERE h.oidref = {int(oid)} ORDER BY yr')
+    return [{**r, "year": r.pop("yr")} for r in rows]
 
 
 def _vsx(ra, dec):

@@ -1,0 +1,12 @@
+control HV And at 10.23080 43.41650
+SIMBAD IDIA -> OK 1 rows in 0.8s: [{'main_id': 'V* HV And', 'otype': 'CV*', 'nbref': 32, 'sep': 0.09775228245180499}]
+SIMBAD Harvard -> FAIL in 61.1s: HTTPSConnectionPool(host='simbad.harvard.edu', port=443): Read timed out. (read timeout=60)
+SIMBAD CDS -> HTTP 404 in 1.5s: '<!doctype html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <meta name="'
+VizieR TAP IDIA -> FAIL in 0.4s: HTTPSConnectionPool(host='tapvizier.idia.ac.za', port=443): Max retries exceeded with url: /TAPVizieR/tap/sync (Caused by NameResolutionError("HTTPSCo
+VizieR TAP CDS -> FAIL in 21.5s: HTTPSConnectionPool(host='tapvizier.cds.unistra.fr', port=443): Max retries exceeded with url: /TAPVizieR/tap/sync (Caused by ConnectTimeoutError(<HTT
+VizieR asu IDIA -> HTTP 200 in 1.3s, last lines: ['------------------------------\t------------------------------', 'HV And                        \tNL/VY']
+VizieR asu Harvard -> HTTP 200 in 1.6s, last lines: ['------------------------------\t------------------------------', 'HV And                        \tNL/VY']
+Gaia ESA -> HTTP 503 in 1.4s: '<html>\n<head>\n<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />\n<style type="text/css">\nbody { background-color: white; color: bla'
+Gaia ARI Heidelberg -> OK 1 rows in 3.3s: [{'source_id': 387544008745199360, 'phot_g_mean_mag': 15.561132}]
+Gaia AIP -> HTTP 502 in 1.6s: 'Bad Gateway'
+DONE

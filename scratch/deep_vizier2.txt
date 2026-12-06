@@ -1,0 +1,64 @@
+
+===== Gaia19dpn 216.992252 -44.891537
+  II/366             HTTP 200; title: ASAS-SN catalog of variable stars (Jayasinghe+, 2018-2020); tables searched 1; tables with rows: 0
+  J/AJ/156/241       HTTP 200; title: A first catalog of variable stars measured by ATLAS (Heinze+, 2018); tables searched 1; tables with rows: 0
+  I/358              HTTP 200; title: Gaia DR3 Part 4. Variability (Gaia Collaboration, 2022); tables searched 17; tables with rows: 0
+  J/ApJS/254/33      HTTP 200; title: Gal. midplane Spitzer/IRAC candidate YSOs (SPICY) (Kuhn+, 2021); tables searched 3; tables with rows: 0
+  J/A+A/674/A21      HTTP 200; title: KYSO - The Konkoly Optical YSO catalogue (Marton+, 2023); tables searched 1; tables with rows: 0
+  J/MNRAS/487/2522   HTTP 200; title: Gaia DR2 x AllWISE catalogue (Marton+, 2019); tables searched 0; tables with rows: 0
+  J/MNRAS/458/3479   HTTP 200; title: SVM selection of WISE YSO Candidates (Marton+, 2016); tables searched 2; tables with rows: 0
+  J/A+A/620/A172     HTTP 200; title: Solar neighbourhood young stars 3D mapping (Zari+, 2018); tables searched 4; tables with rows: 0
+  J/A+A/623/A112     HTTP 200; title: The Sco OB2 population from Gaia DR2 data (Damiani+, 2019); tables searched 3; tables with rows: 0
+  J/A+A/677/A59      HTTP 200; title: SigMA clusters in Sco-Cen (Ratzenboeck+, 2023); tables searched 2; tables with rows: 0
+  J/ApJ/917/23       HTTP 200; title: SPYGLASS. I. Mapping young stellar structures (Kerr+, 2021); tables searched 2; tables with rows: 0
+  J/AJ/158/122       HTTP 200; title: Local structure & star formation history of the MW (Kounkel+, 2019); tables searched 3; tables with rows: 0
+  J/A+A/673/A114     HTTP 200; title: Improving the open cluster census. II. (Hunt+, 2023); tables searched 4; tables with rows: 0
+  J/ApJS/258/16      HTTP 200; title: TESS Eclipsing Binary stars. I. Sectors 1-26 (Prsa+, 2022); tables searched 1; tables with rows: 0
+  II/365             HTTP 200; title: The CatWISE2020 catalog (updated version 28-Jan-2021) (Marocco+, 2021); tables searched 1; tables with rows: 0
+  J/A+A/682/A34      HTTP 200; title: SRG/eROSITA all-sky survey catalogs (eRASS1) (Merloni+, 2024); tables searched 3; tables with rows: 0
+  J/A+A/661/A1       HTTP 200; title: The eFEDS X-ray catalogs (V7.4) (Brunner+, 2022); tables searched 3; tables with rows: 0
+  J/AJ/167/196       HTTP 200; title: The solar neighborhood LI. RECONS & TESS obs. (Kar+, 2024); tables searched 2; tables with rows: 0
+  J/A+A/688/A1       HTTP 200; title: ?; tables searched 0; tables with rows: 0; ERRORS: ['#INFO\tError=Table or Catalog not found: J/A+A/688/A1']
+
+===== Gaia19bis 261.180478 -45.750697
+  II/366             HTTP 200; title: ASAS-SN catalog of variable stars (Jayasinghe+, 2018-2020); tables searched 1; tables with rows: 0
+  J/AJ/156/241       HTTP 200; title: A first catalog of variable stars measured by ATLAS (Heinze+, 2018); tables searched 1; tables with rows: 0
+  I/358              HTTP 200; title: Gaia DR3 Part 4. Variability (Gaia Collaboration, 2022); tables searched 17; tables with rows: 0
+  J/ApJS/254/33      HTTP 200; title: Gal. midplane Spitzer/IRAC candidate YSOs (SPICY) (Kuhn+, 2021); tables searched 3; tables with rows: 0
+  J/A+A/674/A21      HTTP 200; title: KYSO - The Konkoly Optical YSO catalogue (Marton+, 2023); tables searched 1; tables with rows: 0
+  J/MNRAS/487/2522   HTTP 200; title: Gaia DR2 x AllWISE catalogue (Marton+, 2019); tables searched 0; tables with rows: 0
+  J/MNRAS/458/3479   HTTP 200; title: SVM selection of WISE YSO Candidates (Marton+, 2016); tables searched 2; tables with rows: 0
+  J/A+A/620/A172     HTTP 200; title: Solar neighbourhood young stars 3D mapping (Zari+, 2018); tables searched 4; tables with rows: 0
+  J/A+A/623/A112     HTTP 200; title: The Sco OB2 population from Gaia DR2 data (Damiani+, 2019); tables searched 3; tables with rows: 0
+  J/A+A/677/A59      HTTP 200; title: SigMA clusters in Sco-Cen (Ratzenboeck+, 2023); tables searched 2; tables with rows: 0
+  J/ApJ/917/23       HTTP 200; title: SPYGLASS. I. Mapping young stellar structures (Kerr+, 2021); tables searched 2; tables with rows: 0
+  J/AJ/158/122       HTTP 200; title: Local structure & star formation history of the MW (Kounkel+, 2019); tables searched 3; tables with rows: 0
+  J/A+A/673/A114     HTTP 200; title: Improving the open cluster census. II. (Hunt+, 2023); tables searched 4; tables with rows: 0
+  J/ApJS/258/16      HTTP 200; title: TESS Eclipsing Binary stars. I. Sectors 1-26 (Prsa+, 2022); tables searched 1; tables with rows: 0
+  II/365             HTTP 200; title: The CatWISE2020 catalog (updated version 28-Jan-2021) (Marocco+, 2021); tables searched 1; tables with rows: 0
+  J/A+A/682/A34      HTTP 200; title: SRG/eROSITA all-sky survey catalogs (eRASS1) (Merloni+, 2024); tables searched 3; tables with rows: 0
+  J/A+A/661/A1       HTTP 200; title: The eFEDS X-ray catalogs (V7.4) (Brunner+, 2022); tables searched 3; tables with rows: 0
+  J/AJ/167/196       HTTP 200; title: The solar neighborhood LI. RECONS & TESS obs. (Kar+, 2024); tables searched 2; tables with rows: 0
+  J/A+A/688/A1       HTTP 200; title: ?; tables searched 0; tables with rows: 0; ERRORS: ['#INFO\tError=Table or Catalog not found: J/A+A/688/A1']
+
+===== Gaia17akq 260.52216 -42.45834
+  II/366             HTTP 200; title: ASAS-SN catalog of variable stars (Jayasinghe+, 2018-2020); tables searched 1; tables with rows: 0
+  J/AJ/156/241       HTTP 200; title: A first catalog of variable stars measured by ATLAS (Heinze+, 2018); tables searched 1; tables with rows: 0
+  I/358              HTTP 200; title: Gaia DR3 Part 4. Variability (Gaia Collaboration, 2022); tables searched 17; tables with rows: 1
+      I/358/scalerts: 1 rows; first:  0.015	5959498364248569088	66520318014411805	Gaia17akq	4662457546106209562	260.52216570365	-42.45833986140
+  J/ApJS/254/33      HTTP 200; title: Gal. midplane Spitzer/IRAC candidate YSOs (SPICY) (Kuhn+, 2021); tables searched 3; tables with rows: 0
+  J/A+A/674/A21      HTTP 200; title: KYSO - The Konkoly Optical YSO catalogue (Marton+, 2023); tables searched 1; tables with rows: 0
+  J/MNRAS/487/2522   HTTP 200; title: Gaia DR2 x AllWISE catalogue (Marton+, 2019); tables searched 0; tables with rows: 0
+  J/MNRAS/458/3479   HTTP 200; title: SVM selection of WISE YSO Candidates (Marton+, 2016); tables searched 2; tables with rows: 0
+  J/A+A/620/A172     HTTP 200; title: Solar neighbourhood young stars 3D mapping (Zari+, 2018); tables searched 4; tables with rows: 0
+  J/A+A/623/A112     HTTP 200; title: The Sco OB2 population from Gaia DR2 data (Damiani+, 2019); tables searched 3; tables with rows: 0
+  J/A+A/677/A59      HTTP 200; title: SigMA clusters in Sco-Cen (Ratzenboeck+, 2023); tables searched 2; tables with rows: 0
+  J/ApJ/917/23       HTTP 200; title: SPYGLASS. I. Mapping young stellar structures (Kerr+, 2021); tables searched 2; tables with rows: 0
+  J/AJ/158/122       HTTP 200; title: Local structure & star formation history of the MW (Kounkel+, 2019); tables searched 3; tables with rows: 0
+  J/A+A/673/A114     HTTP 200; title: Improving the open cluster census. II. (Hunt+, 2023); tables searched 4; tables with rows: 0
+  J/ApJS/258/16      HTTP 200; title: TESS Eclipsing Binary stars. I. Sectors 1-26 (Prsa+, 2022); tables searched 1; tables with rows: 0
+  II/365             HTTP 200; title: The CatWISE2020 catalog (updated version 28-Jan-2021) (Marocco+, 2021); tables searched 1; tables with rows: 0
+  J/A+A/682/A34      HTTP 200; title: SRG/eROSITA all-sky survey catalogs (eRASS1) (Merloni+, 2024); tables searched 3; tables with rows: 0
+  J/A+A/661/A1       HTTP 200; title: The eFEDS X-ray catalogs (V7.4) (Brunner+, 2022); tables searched 3; tables with rows: 0
+  J/AJ/167/196       HTTP 200; title: The solar neighborhood LI. RECONS & TESS obs. (Kar+, 2024); tables searched 2; tables with rows: 0
+  J/A+A/688/A1       HTTP 200; title: ?; tables searched 0; tables with rows: 0; ERRORS: ['#INFO\tError=Table or Catalog not found: J/A+A/688/A1']

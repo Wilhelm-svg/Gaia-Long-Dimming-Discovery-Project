@@ -1,0 +1,25 @@
+
+===== Gaia19dpn
+  Sesame vizier.cfa.harvard.edu 'Gaia DR3 6099341507268272384': HTTP 200: # Gaia DR3 6099341507268272384	#Q1457191 | #! *** NNNothing found ***  (from cache) |  | #====Done (2026-Dec-06,17:19:55z)====
+  Sesame vizier.cfa.harvard.edu 'Gaia19dpn': HTTP 200: # Gaia19dpn	#Q1457193 | #! *** NNNothing found ***  (from cache) |  | #====Done (2026-Dec-06,17:19:57z)====
+  Sesame vizier.cfa.harvard.edu '2MASS J14275816-4453295': HTTP 200: # 2MASS J14275816-4453295	#Q1457196 | #! *** NNNothing found ***  (from cache) |  | #====Done (2026-Dec-06,17:19:58z)====
+  Sesame cds.unistra.fr 'Gaia DR3 6099341507268272384': HTTP 200: # Gaia DR3 6099341507268272384	#Q1457198 | #! *** NNNothing found ***  (from cache) |  | #====Done (2026-Dec-06,17:20:01z)====
+  Sesame cds.unistra.fr 'Gaia19dpn': HTTP 200: # Gaia19dpn	#Q1457200 | #! *** NNNothing found ***  (from cache) |  | #====Done (2026-Dec-06,17:20:04z)====
+  Sesame cds.unistra.fr '2MASS J14275816-4453295': HTTP 200: # 2MASS J14275816-4453295	#Q1457201 | #! *** NNNothing found ***  (from cache) |  | #====Done (2026-Dec-06,17:20:06z)====
+  SIMBAD Harvard TAP 10": HTTP 504: '<html>\r\n<head><title>504 Gateway Time-out</title></head>\r\n<body>\r\n<center><h1>504 Gateway Time-out</h1></center>\r\n<hr><center>nginx/1.29.0</center>\r\n</body>\r\n</html>\r\n'
+
+===== Gaia19bis
+  Sesame vizier.cfa.harvard.edu 'Gaia DR3 5952026151942675328': HTTP 200: # Gaia DR3 5952026151942675328	#Q1457247 | #! *** NNNothing found ***  (from cache) |  | #====Done (2026-Dec-06,17:21:09z)====
+  Sesame vizier.cfa.harvard.edu 'Gaia19bis': HTTP 200: # Gaia19bis	#Q1457248 | #! *** NNNothing found ***  (from cache) |  | #====Done (2026-Dec-06,17:21:10z)====
+  Sesame vizier.cfa.harvard.edu '2MASS J17244331-4545025': HTTP 200: # 2MASS J17244331-4545025	#Q1457251 | #! *** NNNothing found ***  (from cache) |  | #====Done (2026-Dec-06,17:21:12z)====
+  Sesame cds.unistra.fr 'Gaia DR3 5952026151942675328': HTTP 200: # Gaia DR3 5952026151942675328	#Q1457256 | #! *** NNNothing found ***  (from cache) |  | #====Done (2026-Dec-06,17:21:15z)====
+  Sesame cds.unistra.fr 'Gaia19bis': HTTP 200: # Gaia19bis	#Q1457260 | #! *** NNNothing found ***  (from cache) |  | #====Done (2026-Dec-06,17:21:17z)====
+  Sesame cds.unistra.fr '2MASS J17244331-4545025': HTTP 200: # 2MASS J17244331-4545025	#Q1457266 | #! *** NNNothing found ***  (from cache) |  | #====Done (2026-Dec-06,17:21:20z)====
+  SIMBAD Harvard TAP 10": HTTP 504: '<html>\r\n<head><title>504 Gateway Time-out</title></head>\r\n<body>\r\n<center><h1>504 Gateway Time-out</h1></center>\r\n<hr><center>nginx/1.29.0</center>\r\n</body>\r\n</html>\r\n'
+
+===== Gaia17akq
+  Sesame vizier.cfa.harvard.edu 'Gaia DR3 5959498364248569088': HTTP 200: # Gaia DR3 5959498364248569088	#Q1457304 | #! *** NNNothing found ***  (from cache) |  | #====Done (2026-Dec-06,17:22:23z)====
+  Sesame vizier.cfa.harvard.edu 'Gaia17akq': HTTP 200: # Gaia17akq	#Q1457308 | #! *** NNNothing found ***  (from cache) |  | #====Done (2026-Dec-06,17:22:25z)====
+  Sesame cds.unistra.fr 'Gaia DR3 5959498364248569088': HTTP 200: # Gaia DR3 5959498364248569088	#Q1457313 | #! *** NNNothing found ***  (from cache) |  | #====Done (2026-Dec-06,17:22:27z)====
+  Sesame cds.unistra.fr 'Gaia17akq': HTTP 200: # Gaia17akq	#Q1457314 | #! *** NNNothing found ***  (from cache) |  | #====Done (2026-Dec-06,17:22:30z)====
+  SIMBAD Harvard TAP 10": HTTP 504: '<html>\r\n<head><title>504 Gateway Time-out</title></head>\r\n<body>\r\n<center><h1>504 Gateway Time-out</h1></center>\r\n<hr><center>nginx/1.29.0</center>\r\n</body>\r\n</html>\r\n'
