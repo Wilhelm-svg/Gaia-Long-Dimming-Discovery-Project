@@ -20,7 +20,9 @@
 - **Red-dwarf faders** (M_G > 7.5, (BP-RP)0 > 1.5): 26 of 831 alerts, most of them known YSOs. Two new single-event red dwarfs that SIMBAD does not list:
   - **Gaia20emj:** M_G 9.0, flat for 5.5 yr, then about 1 mag down for about 2 yr (2020.5-2022.5) and back. VSX has only a tentative "EA:" (eclipsing) label.
   - **Gaia20eil:** M_G 10.4, flat 2014-2019, then erratic fading 2019.5-2022.5.
-  - Both are being checked with `src/lead_check.py` (the Gaia19dpn playbook, automated).
+  - Both checked with `src/lead_check.py` (the Gaia19dpn playbook, automated). **Gaia20emj is now the second strong lead:** isolated (nothing within 6"), confirmed by ZTF (904 r epochs: ~1.1 mag down 2020.4-2021.8, recovered by 2023), and **grey** (dg/dr 1.01 ± 0.06 vs 1.40 for ISM dust). It is an M dwarf, so it is outside the Tzanidakis+2025 FGK sample. Details in `docs/vetting_log.md`.
+- **Still running when the session ended (detached; results land in `data/atlas/`, `scratch/atlas_leads.txt`, `logs/neowise_emj.out`):** the ATLAS forced photometry for Gaia19dpn, Gaia19bis and Gaia17akq (a shared queue of ~1,100 tasks), and NEOWISE for Gaia20emj.
+- **Still open:** an ADS full-text search (needs an ADS API token) for papers that mention a lead without SIMBAD linking it.
 
 ## 2026-12-07, session 6: Gaia19dpn evidence package, post-2020 census
 

@@ -96,7 +96,8 @@ Sources: `logs/lead_check.out`, `logs/emj_colour.out`, `logs/neowise_emj.out`.
 - **Colour: grey.** Same-night ZTF slopes dg/dr = 1.01 ± 0.06 and di/dr = 0.88 ± 0.02 (ISM dust ≈ 1.40 and ≈ 0.72; grey 1 and 1). g fades exactly as much as r; i slightly less.
 - **Shape:** fast ingress (weeks), roughly flat ~1.5-yr bottom with 0.17-mag flickering, slow ~1-yr egress. The fast-in, slow-out order is the reverse of Gaia19dpn's.
 - **Interpretation (not established):** a grey occultation of an isolated, old-looking M dwarf, like Gaia19dpn. VSX's "EA:" means someone read it as an eclipse; a ~2-yr eclipse of an M dwarf with no repeat in 2015-2025 would itself need a very long period and a large dark occulter, which is the disc case.
-- **Next:** NEOWISE during the event (pending), ATLAS (2015-2026, cadence ~2 d), and an occulter-speed limit from the ZTF ingress.
+- **Occulter limit (`scratch/occulter_emj.py`):** the steepest significant night-to-night ZTF change (+0.24 of baseline flux in 0.97 d, 5.1 sigma, during egress) gives v >= 1.35 km/s for R = 0.47 R_sun. That allows a circular orbit out to ~240 au, so unlike Gaia19dpn there is no tension with a bound occulter: a distant, slow disc or cloud fits.
+- **Next:** NEOWISE during the event (query running), ATLAS (2015-2026, cadence ~2 d).
 
 ## Gaia20eil (Gaia DR4 5532841299512423680): weaker lead
 - M_G 10.4, (BP-RP)0 3.0 (mid-M dwarf), d ≈ 345 pc, RUWE 0.97, two faint neighbours within 6" (nearest 4.2", 1.2 mag fainter). Not in SIMBAD; VSX "YSO:" (tentative).
