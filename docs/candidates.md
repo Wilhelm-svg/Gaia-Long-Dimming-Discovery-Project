@@ -4,41 +4,45 @@ Pool: 860 census alerts (fading single events, long states and repeaters, depth 
 
 | Tier | Meaning | Count | Fraction |
 |---|---|---|---|
-| A | novel, isolated, >= 2 instruments confirm | 6 | 0.01 |
-| B | novel, isolated, 1 instrument confirms | 25 | 0.03 |
-| C | novel, isolated, not yet independently confirmed | 143 | 0.17 |
+| A | novel, isolated, >= 2 instruments confirm | 7 | 0.01 |
+| B | novel, isolated, 1 instrument confirms | 31 | 0.04 |
+| C | novel, isolated, not yet independently confirmed | 136 | 0.16 |
 | X | contradicted by an instrument | 2 | 0.00 |
 | crowded | novel but a bright Gaia neighbour within 6" | 76 | 0.09 |
 | known | in SIMBAD or in an ADS paper | 561 | 0.65 |
 | extragal | DR4 classifies it AGN/QSO/galaxy (out of scope) | 47 | 0.05 |
 
-- ztf: {'WEAK': 55, 'CONFIRMS': 16, 'NO_COVERAGE': 13, 'ERROR': 8}; null-window false confirmations 0/44
+- ztf: {'WEAK': 53, 'NO_COVERAGE': 26, 'CONFIRMS': 24, 'ERROR': 6}; null-window false confirmations 0/51
 - skymapper: {'NO_COVERAGE': 418, 'WEAK': 50, 'CONFIRMS': 40, 'CONTRADICTS': 9}; null-window false confirmations 2/239
 - neowise: {'WEAK': 404, 'NO_COVERAGE': 361, 'CONFIRMS': 94, 'BLENDED': 1}; null-window false confirmations 13/515
-- atlas: {'CONFIRMS': 3, 'WEAK': 3, 'NO_COVERAGE': 1, 'CONTRADICTS': 1}; null-window false confirmations 0/6
-- asassn: {'NO_COVERAGE': 20, 'WEAK': 14, 'CONFIRMS': 3}; null-window false confirmations 0/14
+- atlas: {'WEAK': 4, 'CONFIRMS': 3, 'NO_COVERAGE': 1, 'CONTRADICTS': 1}; null-window false confirmations 0/7
+- asassn: {'NO_COVERAGE': 24, 'WEAK': 12, 'CONFIRMS': 3}; null-window false confirmations 0/14
 
-## Tier A (6)
+## Tier A (7)
 
 | Name | scope | triage | gmag | abs_g | bp_rp0 | dec | b | depth | faint_span_d | confirmed_by | best_class | vsx_type | Comment |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Gaia20dhm | _post | SINGLE_EVENT | 15.35 | 4.64 | 0.82 | -53.39 | -7.35 | 1.33 | 598.30 | skymapper,neowise,asassn | SOLARLIKE | nan | long term decline followed by sudden dip |
 | Gaia20emj | _post | SINGLE_EVENT | 18.45 | 9.02 | 2.02 | 33.96 | -22.64 | 1.26 | 548.10 | ztf,neowise,atlas | nan | nan | dramatic ~1 mag decline in previously constant red dwarf star |
+| Gaia20bjh | _post | LONG_STATE | 15.19 | 3.80 | 0.68 | 43.22 | -0.93 | 2.96 | 1480.90 | ztf,neowise | ECL | nan | erratic ~3 mag decline in galactic plane source |
 | Gaia20bwc | _post | SINGLE_EVENT | 17.13 | nan | 2.34 | -5.64 | 2.55 | 2.54 | 367.40 | neowise,atlas | LPV | nan | ~3 mag decline in red Gaia source |
 | Gaia21ban | _post | LONG_STATE | 17.92 | 5.23 | 0.70 | -11.68 | -8.68 | 2.45 | 1819.20 | skymapper,neowise | nan | nan | blue Gaia source with faint GALEX detection fades by 2 mag, candidate VY Scl-type CV |
 | Gaia19bis | dr4 | SINGLE_EVENT | 17.31 | 3.30 | 0.75 | -45.75 | -5.58 | 2.11 | 1675.50 | skymapper,atlas | nan | nan | long-term decline of 1.5 mags in Gaia source |
 | Gaia23btd | _post | LONG_STATE | 14.56 | nan | 0.19 | -54.75 | -2.90 | 2.04 | 594.60 | neowise,asassn | nan | nan | Galactic plane source declines slowly by 1.6 mag |
 
-## Tier B (25)
+## Tier B (31)
 
 | Name | scope | triage | gmag | abs_g | bp_rp0 | dec | b | depth | faint_span_d | confirmed_by | best_class | vsx_type | Comment |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Gaia20bjh | _post | LONG_STATE | 15.19 | 3.80 | 0.68 | 43.22 | -0.93 | 2.96 | 1480.90 | neowise | ECL | nan | erratic ~3 mag decline in galactic plane source |
 | Gaia21foy | _post | SINGLE_EVENT | 17.89 | 6.12 | 0.88 | 8.75 | -7.64 | 2.79 | 392.90 | ztf | S | nan | ~1.5 mag dimming in Gaia source |
+| Gaia20ckj | _post | LONG_STATE | 18.36 | 3.40 | 0.59 | 62.28 | -0.37 | 2.75 | 1915.10 | ztf | YSO | nan | erratic decline in YSO |
+| DR4_4082117822140976000 | _rd | SINGLE_EVENT | 17.62 | 8.34 | 1.95 | -21.00 | -13.45 | 2.58 | 983.70 | ztf | SOLARLIKE | nan | DR4 v5 red-dwarf hit (trial #37) |
 | Gaia24cus | _post | LONG_STATE | 16.08 | 1.88 | 0.95 | -2.10 | -1.75 | 2.45 | 375.90 | ztf | YSO | nan | ~2 mag dimming in Gaia source |
 | Gaia21etu | _post | REPEATER | 18.07 | nan | 0.28 | 5.58 | -16.90 | 2.41 | 1570.90 | ztf | nan | nan | Erratic dimming of candidate CV |
 | Gaia21diw | _post | LONG_STATE | 18.02 | nan | 1.00 | -24.01 | -0.81 | 2.33 | 982.70 | ztf | LPV | nan | 1.5 mag dimming in Gaia source |
+| DR4_2241990009599974656 | _rd | LONG_STATE | 16.54 | 10.75 | 2.74 | 63.28 | 20.09 | 2.17 | 376.40 | ztf | SOLARLIKE | nan | DR4 v5 red-dwarf hit (trial #37) |
 | Gaia19dpp | dr4 | SINGLE_EVENT | 19.06 | nan | 6.71 | 9.89 | 0.79 | 2.06 | 1455.70 | neowise | LPV | nan | very red Galactic plane star dips slowly by 1 mag over 1 year |
+| Gaia19alg | dr4 | LONG_STATE | 16.88 | 1.98 | 0.79 | 29.08 | 1.71 | 2.03 | 1813.40 | ztf | nan | UXOR: | >1 mag decline in an emission line Galactic Plane star |
 | Gaia20acc | dr4 | REPEATER | 18.58 | nan | 0.99 | 62.52 | -0.35 | 2.03 | 1913.20 | ztf | YSO | UXOR | 1 mag dimming event in red Galactic plane source, possible YSO |
 | Gaia24chr | _post | LONG_STATE | 17.07 | 2.10 | 1.06 | 11.90 | 0.09 | 1.87 | 659.60 | ztf | nan | nan | long term fading in Gaia source |
 | DR4_2275497832614711808 | _rd | LONG_STATE | 18.21 | 7.74 | 1.88 | 71.57 | 19.15 | 1.72 | 595.80 | neowise | nan | nan | DR4 v5 red-dwarf hit (trial #37) |
@@ -48,11 +52,14 @@ Pool: 860 census alerts (fading single events, long states and repeaters, depth 
 | Gaia17bml | dr4 | SINGLE_EVENT | 18.95 | nan | 0.99 | 58.14 | -0.90 | 1.57 | 378.00 | ztf | LPV | nan | long term decline in gaia source near star forming region (~1.4 mags in ~160 days), candidate YSO |
 | Gaia20clt | _post | REPEATER | 16.90 | nan | 0.95 | -63.00 | -2.95 | 1.42 | 1665.80 | skymapper | LPV | nan | ~1 mag decline in Gaia source |
 | Gaia20ayl | _post | LONG_STATE | 18.13 | nan | 0.66 | -15.48 | 7.01 | 1.36 | 1676.10 | ztf | S | nan | long term decline of ~1 mag in Gaia source |
+| Gaia21bfp | _post | LONG_STATE | 18.51 | 3.56 | 0.81 | -9.37 | -15.68 | 1.35 | 1055.00 | ztf | YSO | nan | red Gaia source fades by 0.6 mag |
 | Gaia20euy | _post | REPEATER | 18.80 | nan | 0.83 | -10.62 | -10.63 | 1.31 | 1438.10 | skymapper | nan | nan | long term decline of more than 1 mag in Gaia source |
 | Gaia19bzt | dr4 | SINGLE_EVENT | 19.69 | nan | 0.83 | -9.11 | -2.17 | 1.27 | 261.40 | ztf | YSO | nan | red Gaia source in the Galactic plane fades by a magnitude |
 | Gaia20dgu | _post | SINGLE_EVENT | 18.90 | 4.72 | 0.85 | 50.47 | 2.61 | 1.20 | 0.40 | ztf | nan | nan | red source in emission nebula fades by 1 mag, candidate YSO |
+| DR4_4193424820194687104 | _rd | SINGLE_EVENT | 17.38 | 8.31 | 2.07 | -10.54 | -17.22 | 1.19 | 425.80 | ztf | SOLARLIKE | nan | DR4 v5 red-dwarf hit (trial #37) |
 | Gaia20aft | dr4 | SINGLE_EVENT | 18.38 | nan | 0.14 | 32.80 | 1.53 | 1.18 | 263.50 | ztf | LPV | nan | 1 mag drop in a red Galactic plane source - candidate YSO |
 | Gaia20fev | _post | REPEATER | 19.05 | nan | 0.86 | 60.67 | -1.45 | 1.18 | 2442.90 | ztf | nan | nan | long-term erratic decline of ~1 mag in Gaia source |
+| Gaia23cjc | _post | LONG_STATE | 16.75 | 4.62 | 0.51 | -29.11 | 12.55 | 1.15 | 326.10 | ztf | CV | nan | A blue source near Galactic plane dims by 1.5 mag over 1.5 year. |
 | Gaia23djt | _post | LONG_STATE | 17.57 | 1.25 | 0.90 | -35.62 | -0.42 | 1.11 | 546.00 | neowise | YSO | nan | erratic red star dims by 1 mag near star forming region |
 | Gaia20bkx | _post | REPEATER | 16.64 | 7.08 | 1.50 | 7.82 | -13.56 | 1.11 | 1264.10 | neowise | SOLARLIKE | nan | ~1 mag decline in Gaia source |
 | Gaia19and | dr4 | SINGLE_EVENT | 17.47 | 4.20 | 0.81 | 23.58 | -0.34 | 0.94 | 198.40 | ztf | SOLARLIKE | nan | Galactic plane source dims by almost 1 mag over 5 months |

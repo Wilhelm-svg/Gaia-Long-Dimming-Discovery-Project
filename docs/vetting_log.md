@@ -130,6 +130,14 @@ Tier A from the batch chain (ASAS-SN confirms; NEOWISE was blended, see trial #4
 - **Dilution explains the shallower ground-survey depths (`logs/btd_neighbours.out`):** a G = 16.64 neighbour lies at 2.7", and 12 fainter Gaia sources within 8". If only the target fades by 2.05 mag, a 5" aperture would see 1.31 mag, 8" 1.18 mag and 16" 0.56 mag. That brackets ATLAS c (~1.0) and ASAS-SN g (~0.95). Gaia resolves the 2.7" neighbour, so the fading star is the target itself.
 - **Next:** a check of the Gaia alert comment history and TNS; spectral type (the GSP-Phot Teff 7660 K at A_G 2.6 is uncertain); a repeat search in older data (no ZTF; check DASCH/APASS/SuperCOSMOS coverage at Dec -55).
 
+## Red-dwarf channel first leads (trial #37 R1, 2026-12-07; `logs/rd_leads.out`)
+None of these was ever alerted on. All are off-plane (|b| > 10), M_G 7.7-11.7 dwarfs with no Gaia neighbour within 6" unless stated.
+- **DR4_2275497832614711808 (tier B, NEOWISE confirms):** G 18.2, M_G 7.7, (BP-RP) 1.88, b +19, Dec +71.6. G 17.7-17.9 for 2014.5-2017.5, then 18.2-18.8 for 2018.0-2020.0 (LONG_STATE, 1.7 mag at the deepest). DR4 colour slope 0.32 ± 0.07 (partly reddening). ZTF covers it (pending in `survey_batch ztf`).
+- **DR4_2241990009599974656 (tier C):** G 16.5, **M_G 10.75 (a mid-M dwarf, nearby)**, b +20, Dec +63. A steady decline: 16.44 (2014.5) → 16.56 (2017.0) → 16.70 (2018.5) → 17.61 (2019.5) → **18.25 (2020.0, 1.8 mag down and still fading when DR4 ends)**. Colour slope 0.35 ± 0.12. ZTF (2018-) should show where it went next; this is the highest-priority follow-up of the channel.
+- **DR4_4082117822140976000 (tier C):** G 17.6, M_G 8.3, b -13. Flat at 17.6, then a deep dip to 20.1 at 2015.5 (2.5 mag) and partial recovery through 2017, flat again 2018-2020. Colour slope 0.74 ± 0.16: dust-like. Two faint neighbours within 6".
+- **DR4_129302606085916800 (tier C):** G 18.7, M_G 9.9, b -26. Flat 2014.5-2019.5, then 20.13 at 2020.0 (a sudden 1.5-mag drop at the end of DR4).
+- **DR4_2909980191473118336 (B, SkyMapper) and DR4_6507100337928293632 (B, NEOWISE):** shallow (0.84-0.90 mag) late-DR4 fades in faint M dwarfs. Lower priority.
+
 ## Gaia20eil (Gaia DR4 5532841299512423680): weaker lead
 - M_G 10.4, (BP-RP)0 3.0 (mid-M dwarf), d ≈ 345 pc, RUWE 0.97, two faint neighbours within 6" (nearest 4.2", 1.2 mag fainter). Not in SIMBAD; VSX "YSO:" (tentative).
 - Flat 2014.5-2019.0 (18.73-18.84), then erratic fading 2019.5-2022.5 (half-year medians down to 19.69), back to 18.9 by 2023. The alert itself calls it erratic. Dec -43.6: no ZTF; SkyMapper and ATLAS needed.

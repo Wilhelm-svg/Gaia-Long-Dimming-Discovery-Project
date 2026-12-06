@@ -1,5 +1,12 @@
 # Progress log
 
+## 2026-12-07, session 9: retrospective, root-cause data access, first non-dimming channel
+- **Retrospective against the 11 principles:** `docs/review_2026-12-07_retrospective.md`. Main finding: all leads so far are fading stars (Principles 2 and 9 graded C and D), while DR4 products that DPAC "left to the community" (kb/03 §3) were untouched.
+- **Data access root causes fixed:** DR4 epoch photometry from the ESA bulk CDN (#42), ATLAS task resume, as_completed batches, persistent TAP failover, cached neighbour queries. Playbook: `docs/kb/10-data-access-playbook.md`.
+- **Red-dwarf channel (#37 R1):** 372 DR4 light curves; 3 tier B, 14 tier C. Highest priority: DR4_2241990009599974656, a nearby M dwarf fading by 1.8 mag through 2014-2020.
+- **First non-dimming channel (#44, running):** single-lined RV variables with > 40 km/s amplitude, no NSS solution, photometrically constant. The controls Gaia BH1 and BH2 pass the revised cuts (#44a). Queries run as 192 sync chunks on ARI (`logs/rv44.out`).
+- **Running in background:** ZTF on new tier rows (`logs/chain_slow2.out`, then report and the #43 before/after comparison), ATLAS batch (`logs/chain_atlas.out`).
+
 ## 2026-12-07, session 8: automated evidence chain at scale; new lead Gaia20dhm; two new search channels
 
 **Verification is now a batch job, not a manual playbook.** `src/evidence.py` checks every lead in the pool (759 alerts) against SkyMapper, NEOWISE, SIMBAD, VSX, ADS and Gaia neighbours in about 30 s from caches. The slow surveys (ZTF, ATLAS, ASAS-SN) run only on the novel tiers (`src/survey_batch.py`, `src/atlas_batch.py`). `src/report.py` writes the tiered list `docs/candidates.md`.
