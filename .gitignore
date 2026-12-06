@@ -1,0 +1,11 @@
+# Environment and tool caches (regenerable)
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Third-party downloads that can be fetched again
+# arXiv PDFs (text extracts in scratch/*.txt are kept)
+*.pdf
+# DPAC known-issue fix file (URL in docs/trial_log.md #20a)
+data/known_issue/

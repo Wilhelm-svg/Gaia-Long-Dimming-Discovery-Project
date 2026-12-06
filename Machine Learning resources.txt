@@ -1,0 +1,188 @@
+Machine Learning resources:
+I would build this as a proper research library with three distinct pillars:
+1. Quantitative finance: How to conduct systematic research, develop hypotheses, test thousands of possibilities, avoid overfitting and distinguish genuine discoveries from statistical noise. Particularly Marcos López de Prado and David Bailey.
+2. Gaia research: What astronomers have already done with Gaia, which data products and methods they use, and where machine learning could uncover unexplored populations.
+3. Astronomical discovery in general: How researchers have discovered unusual stars, black holes, compact objects, anomalous light curves and entirely new classes of astronomical phenomena.
+I've expanded the collection below, prioritising original research papers, established methodologies and actual discovery case studies.
+1. Quantitative finance — research methodology
+Marcos M. López de Prado
+Primary researcher's publication archive
+- Complete publication archive — Marcos M. López de Prado
+- Google Scholar — Marcos López de Prado
+- ResearchGate — Marcos López de Prado
+Core papers
+1. Finance as an Industrial Science (2017)
+2. A Data Science Solution to the Multiple-Testing Crisis in Financial Research (2019)
+3. Detection of False Investment Strategies Using Unsupervised Learning Methods (2019)
+4. The Probability of Backtest Overfitting (2017)
+5. The Deflated Sharpe Ratio: Correcting for Selection Bias, Backtest Overfitting and Non-Normality (2014)
+6. Confidence and Power of the Sharpe Ratio under Multiple Testing (2022)
+7. How Backtest Overfitting in Finance Leads to False Discoveries (2021)
+8. The False Strategy Theorem: A Financial Application of Experimental Mathematics (2021)
+9. Being Honest in Backtest Reporting: A Template for Disclosing Multiple Tests (2018)
+10. How Hard Is It to Pick the Right Model? (2018)
+11. Beyond Econometrics: A Roadmap Towards Financial Machine Learning (2022)
+12. Pseudo-Mathematics and Financial Charlatanism: The Effects of Backtest Overfitting on Out-of-Sample Performance (2014)
+13. The False Discovery Rate in Finance: Identification Failure and Search-Adjusted Estimation (2026)
+14. What Is the False Discovery Rate in Finance? (2026)
+David H. Bailey and quantitative research
+Bailey's work complements López de Prado's, particularly on statistical overfitting and the mathematical limitations of large-scale experimentation.
+15. David H. Bailey — Research publications
+16. The Probability of Backtest Overfitting
+17. Pseudo-Mathematics and Financial Charlatanism
+18. The Deflated Sharpe Ratio
+19. Backtest Overfitting in Financial Markets
+Other quantitative research and scientific validation
+20. The Seven Sins of Quantitative Investing — Campbell Harvey
+21. The Cross-Section of Expected Stock Returns — Fama & French
+22. A Reality Check for Data Snooping — Halbert White
+23. False Discovery Rate: A Practical and Powerful Approach to Multiple Testing — Benjamini & Hochberg
+24. The Garden of Forking Paths — Andrew Gelman
+25. The Winner's Curse: Bias in the Selection of the Best
+26. The File Drawer Problem and Meta-Analysis
+2. Gaia — direct astronomical research
+This is arguably the most important section for our actual mission.
+
+We need papers from researchers who have worked directly with Gaia data, including the Gaia Data Processing and Analysis Consortium (DPAC), and researchers using Gaia to identify unusual stellar populations.
+Gaia machine learning, unsupervised learning and anomaly detection
+Highest relevance to our methodology
+1. Learning Novel Representations of Variable Sources from Multi-modal Gaia Data via Autoencoders (2025)
+2. Gaia DR3: All-Sky Classification of 12.4 Million Variable Sources into 25 Classes (2023)
+3. Gaia DR3: Summary of the Content and Survey Properties (2023)
+4. Gaia DR3: Variability Processing and Analysis Results (2023)
+5. Gaia DR2: Summary of the Variability Processing and Analysis Results (2019)
+6. Gaia DR3: The First Gaia Catalogue of Long-Period Variable Candidates
+7. Unsupervised Machine Learning and Gaia — Research by P. Huijse and collaborators
+8. Variational Autoencoders for Gaia XP Spectra — Laroche & Speagle
+9. Gaia DR3: A Catalogue of Variable Sources and Their Classification
+10. Gaia DR3: Cross-Match of Variable Objects with External Catalogues — Gavras et al.
+Gaia astrometry, hidden companions and compact objects
+This is especially relevant to our hidden-remnant direction.
+11. Gaia Data Release 3: Astrometric Binary Star Processing (2023)
+12. Gaia Data Release 3: Stellar Multiplicity, a Teaser for the Hidden Treasure (2023)
+13. Gaia DR3 Detectability of Unresolved Binary Systems (2024)
+14. Identifying Compact Object Candidates Using Gaia DR3 Astrometric Accelerations and Jerks (2026)
+15. Dormant Black Hole Candidates from Gaia DR3 Summary Diagnostics (2026)
+16. Gaia BH1: A Sun-like Star Orbiting a Black Hole (2022)
+17. Gaia BH2: A Wide Black Hole Binary
+18. Gaia BH3: A Very Massive Black Hole in a Binary System
+19. The Enigmatic Origin of Two Dormant BH Binaries: Gaia BH1 and Gaia BH2 (2024)
+20. Combing the Brown Dwarf Desert with Gaia DR3 (2023)
+Gaia variability, dimming and unusual stellar systems
+21. Gaia17bpp: A Giant Star with the Deepest and Longest Known Dimming Event (2023)
+22. ASASSN-21co: A Long-Period Binary with a Circumsecondary Disk
+23. Gaia DR3: Long-Period Variable Stars
+24. Gaia Scanning Law and Spurious Periods in Time Series
+25. Gaia Data Release 3: Non-Single Star Solutions
+Gaia research resources and data
+26. Gaia Archive
+27. Gaia DR3 Documentation
+28. Gaia DR3 Known Issues
+29. Gaia Data Release Publications
+30. Gaia Collaboration — Publications
+31. Gaia ESA — Data Releases
+3. Astronomy — machine learning and anomaly discovery
+This section goes beyond Gaia. We want to study how other astronomical teams have approached the discovery of unknown objects, rare phenomena and unexpected patterns.
+Unsupervised learning and astronomical anomaly detection
+Essential reading
+1. Systematic Serendipity: A Test of Unsupervised Machine Learning as a Method for Anomaly Detection (2019)
+2. A Method for Finding Anomalous Astronomical Light Curves and Their Analogues (2021)
+3. Anomaly Detection in the Zwicky Transient Facility DR3 (2021)
+4. Astronomaly at Scale: Searching for Anomalies Amongst 4 Million Galaxies (2024)
+5. Enabling Unsupervised Discovery in Astronomical Images Through Self-Supervised Representations (2024)
+6. Astronomaly: Anomaly Detection in Astronomical Surveys
+7. Anomaly Detection in Astronomical Data — SNAD
+8. Anomaly Detection in Galaxy Spectra — Baron & Poznanski
+9. Unsupervised Random Forests for Astronomical Anomaly Detection
+10. Machine Learning for Astronomical Surveys — Review
+Deep learning and self-supervised astronomy
+11. The Multimodal Universe: Learning from Multiple Astronomical Data Modalities
+12. Deep Learning for Astronomical Data Analysis
+13. Deep Learning in Astronomy: A Review
+14. Self-Supervised Learning for Astronomy
+15. Contrastive Learning for Astronomical Data
+16. Variational Autoencoders for Astronomical Applications
+17. Deep Generative Models for Astronomical Data
+Time-series analysis and unusual light curves
+18. Matrix Profile I: All Pairs Similarity Joins for Time Series (2016)
+19. A Bayesian Approach to Blocks in Astronomical Time Series (1998)
+20. Lomb–Scargle Periodograms (1982)
+21. Gaussian Processes for Machine Learning
+22. Time Series Anomaly Detection Survey
+23. Astronomical Time-Series Analysis — Review
+24. Classification and Anomaly Detection of Astronomical Light Curves
+4. Astronomy — actual discoveries and unusual phenomena
+This is an important category in its own right. We need to understand how previous discoveries were made, what evidence was used, which signals were initially overlooked and how researchers established that the objects were genuinely unusual.
+Black holes and compact objects
+1. Gaia BH1 — Discovery of a Sun-like Star Orbiting a Black Hole
+2. Gaia BH2 — Discovery and Characterisation
+3. Gaia BH3 — A Very Massive Black Hole in a Wide Binary
+4. A Black Hole in a Binary System with a Giant Star — NGC 3201
+5. VFTS 243: A Dormant Black Hole in a Binary System
+6. The First Direct Detection of Gravitational Waves — GW150914
+7. Intermediate-Mass Black Holes in Globular Clusters
+8. Searching for Isolated Black Holes Through Microlensing
+Unusual stars, dimming and occultations
+9. Boyajian's Star — Planet Hunters IX: KIC 8462852
+10. The Long-Term Dimming of Boyajian's Star
+11. VVV-WIT-08: A Giant Star Eclipsed by a Giant Disk
+12. Gaia17bpp: A Giant Star with the Deepest and Longest Known Dimming Event
+13. ASASSN-21co: A Long-Period Eclipsing System
+14. Epsilon Aurigae — The Enigmatic Eclipsing Binary
+15. The Discovery of KIC 8462852's Unusual Dimming
+Exoplanets and planetary discoveries
+16. Planet Hunters: Finding Transiting Planets Through Citizen Science
+17. Machine Learning for Exoplanet Detection
+18. Deep Learning for Exoplanet Detection in Kepler Data
+19. Planet Nine — Evidence for a Distant Giant Planet
+20. TESS: Transiting Exoplanet Survey Satellite Mission
+Unusual galaxies and transient phenomena
+21. The Discovery of Hoag's Object
+22. Hanny's Voorwerp — A Giant Ionised Gas Cloud
+23. Odd Radio Circles — A New Class of Extragalactic Radio Sources
+24. Fast Radio Bursts: The Discovery of FRBs
+25. The Discovery of a Repeating Fast Radio Burst
+26. The First Interstellar Object: 1I/'Oumuamua
+27. The Discovery of the First Interstellar Comet: 2I/Borisov
+28. The First Confirmed Detection of a Neutron Star Merger: GW170817
+5. Machine learning algorithms and statistical techniques
+These are the original methodologies we should understand when building our own discovery pipeline.
+Anomaly detection
+1. Isolation Forest
+2. Local Outlier Factor
+3. One-Class Support Vector Machines
+4. Deep One-Class Classification
+5. Local Outlier Probabilities
+6. Anomaly Detection: A Survey
+Clustering and dimensionality reduction
+7. UMAP
+8. HDBSCAN
+9. t-SNE
+10. DBSCAN
+11. Self-Organising Maps
+12. Deep Embedded Clustering
+Statistical validation
+13. False Discovery Rate — Benjamini & Hochberg
+14. Family-Wise Error Rate and Multiple Hypothesis Testing
+15. Bootstrap Methods
+16. Permutation Tests
+17. Bayesian Model Selection
+18. Extreme Value Theory and Rare Event Detection
+
+6. Astronomy surveys and research infrastructure
+These are useful for exploring data beyond Gaia and potentially validating discoveries against independent observations.
+- ESA Gaia
+- Gaia Archive
+- NASA TESS
+- NASA Kepler Archive
+- Zwicky Transient Facility
+- Vera C. Rubin Observatory
+- Pan-STARRS
+- ASAS-SN
+- OGLE Survey
+- NASA Exoplanet Archive
+- SIMBAD Astronomical Database
+- VizieR Catalogue Service
+- NASA/IPAC Infrared Science Archive
+- MAST Archive
+- Astroquery

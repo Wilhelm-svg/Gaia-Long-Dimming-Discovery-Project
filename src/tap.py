@@ -1,0 +1,83 @@
+"""Minimal TAP client with caching and provenance.
+
+Each query result is cached as parquet in data/cache/<name>.parquet and the ADQL
+text is stored alongside it (<name>.adql), so every result can be reproduced.
+"""
+import hashlib
+import io
+import time
+from pathlib import Path
+
+import pandas as pd
+import requests
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA, RESULTS = ROOT / "data", ROOT / "results"
+CACHE = DATA / "cache"
+GAIA_TAP = "https://gea.esac.esa.int/tap-server/tap"
+SIMBAD_TAP = "https://simbad.cds.unistra.fr/simbad/sim-tap"
+VIZIER_TAP = "https://tapvizier.cds.unistra.fr/TAPVizieR/tap"
+
+
+class QueryError(ValueError):
+    """The service rejected the query itself (HTTP 400): retrying will not help."""
+
+
+def _post_sync(service, adql, timeout):
+    r = requests.post(f"{service}/sync", timeout=timeout,
+                      data={"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv", "QUERY": adql})
+    if r.status_code == 400:
+        raise QueryError(r.text[-1500:])
+    r.raise_for_status()
+    return r.text
+
+
+def _run_async(service, adql, timeout):
+    r = requests.post(f"{service}/async", timeout=60, allow_redirects=False,
+                      data={"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv",
+                            "PHASE": "RUN", "QUERY": adql})
+    if r.status_code not in (200, 303):
+        r.raise_for_status()
+    job = r.headers.get("Location") or r.url
+    t0 = time.time()
+    while time.time() - t0 < timeout:
+        phase = requests.get(f"{job}/phase", timeout=60).text.strip()
+        if phase == "COMPLETED":
+            res = requests.get(f"{job}/results/result", timeout=timeout)
+            res.raise_for_status()
+            return res.text
+        if phase in ("ERROR", "ABORTED"):
+            err = requests.get(f"{job}/error", timeout=60).text
+            raise RuntimeError(f"TAP job {phase}: {err[-1500:]}")
+        time.sleep(5)
+    raise TimeoutError(f"TAP job not finished after {timeout}s: {job}")
+
+
+def query(adql, name=None, service=GAIA_TAP, mode="sync", retries=4, timeout=180, refresh=False):
+    """Run an ADQL query and return a DataFrame, using the on-disk cache when present."""
+    name = name or hashlib.sha1((service + adql).encode()).hexdigest()[:16]
+    CACHE.mkdir(parents=True, exist_ok=True)
+    pq, txt = CACHE / f"{name}.parquet", CACHE / f"{name}.adql"
+    if pq.exists() and not refresh:
+        return pd.read_parquet(pq)
+    last = None
+    for attempt in range(retries):
+        try:
+            text = (_post_sync if mode == "sync" else _run_async)(service, adql, timeout)
+            df = pd.read_csv(io.StringIO(text))
+            if df.empty:  # never cache an empty result; it is usually a query mistake
+                print(f"WARNING: query {name} returned 0 rows (not cached)")
+                return df
+            if len(df) in (2000, 50000):  # archive row caps seen here: sync TOP default, anonymous async
+                raise QueryError(f"query {name} returned exactly {len(df)} rows: likely truncated by a "
+                                   f"service row limit; split the query")
+            df.to_parquet(pq, index=False)
+            txt.write_text(f"-- service: {service}\n-- fetched: {time.strftime('%Y-%m-%d %H:%M:%S')}\n{adql}\n")
+            return df
+        except QueryError:
+            raise
+        except Exception as e:  # archive returns 503 under load; back off and retry
+            last = e
+            print(f"  retry {attempt + 1}/{retries} for {name}: {str(e)[:120]}", flush=True)
+            time.sleep(min(15 * (attempt + 1), 60))
+    raise RuntimeError(f"query {name} failed after {retries} tries: {last}")

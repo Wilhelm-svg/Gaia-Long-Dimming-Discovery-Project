@@ -1,0 +1,151 @@
+I would make this a separate theoretical astrophysics library. These should primarily be review papers, theoretical papers and foundational astrophysics research — not machine-learning papers.
+1. Stellar astrophysics — how stars work
+
+This is the foundation. Understanding stellar evolution helps us identify stars that shouldn't exist, stars behaving unexpectedly and objects that might be in unusual evolutionary stages.
+1. Stellar Structure and Evolution — Kippenhahn, Weigert & Weiss
+2. Stellar Evolution — An Introduction (review and textbook references)
+3. The Evolution of Stars and Stellar Populations — Salaris & Cassisi
+4. The Evolution of Massive Stars
+5. The Evolution of Low-Mass Stars
+6. The Physics of Stellar Evolution
+7. The Hertzsprung–Russell Diagram and Stellar Evolution
+8. Stellar Rotation and Evolution
+9. Magnetic Fields in Stars
+10. Stellar Pulsation Theory
+2. Stellar death, compact remnants and black holes
+
+
+This is one of the most important sections for our hidden-remnant search.
+
+We need to understand what happens when stars reach the end of their lives, what remnants they leave behind, and how those remnants interact with other objects.
+1. The Evolution of Compact Binary Star Systems — Postnov & Yungelson
+2. Formation and Evolution of Accreting Compact Objects (2023)
+3. The Physics of White Dwarfs
+4. Neutron Stars: The Physics of Compact Objects
+5. The Physics of Neutron Stars
+6. Black Hole Formation and Evolution
+7. The Physics of Black Holes
+8. Supernova Explosions and Their Progenitors
+9. The Fate of Massive Stars
+10. The Formation of Black Holes from Stellar Collapse
+11. Theory, Simulations, and Observations of Stellar Mergers (2026)
+12. The Black Hole Mass Function
+3. Binary star systems and stellar interactions
+
+
+I would give this topic substantial attention.
+
+A huge amount of unusual astrophysical behaviour comes from two stars interacting. A seemingly ordinary star can have an invisible companion, exchange mass, experience orbital changes or develop circumstellar material.
+1. Gaia's Binary Star Renaissance — Kareem El-Badry (2024)
+2. The Evolution of Compact Binary Star Systems
+3. Simulations of Common-Envelope Evolution in Binary Stellar Systems (2023)
+4. Evolving Low- and Intermediate-Mass Binaries: Departures from Classical Theory (2026)
+5. Circumbinary Accretion: From Binary Stars to Massive Binary Black Holes
+6. Binary Star Evolution and Mass Transfer
+7. The Formation of Compact Object Binaries
+8. Stellar Mergers and Their Astrophysical Consequences
+9. Tidal Interactions in Binary Stars
+10. The Physics of Roche-Lobe Overflow
+4. Circumstellar material, dust, disks and occultations
+
+
+
+This is particularly important for our long-dimming investigation.
+
+A star can appear to dim because of material passing in front of it, dust clouds, disks, orbiting companions, stellar winds or changes in its own atmosphere.
+
+We need to understand the physics of all these mechanisms.
+1. Dusty Circumstellar Disks — Review
+2. The Physics of Circumstellar Disks
+3. Protoplanetary Disks: Physics, Chemistry and Evolution
+4. The Physics of Dust in the Interstellar Medium
+5. Dust Formation in Stellar Environments
+6. The Dust Attenuation Law in Galaxies
+7. The Physics of Eclipsing Binary Stars
+8. Occultation Events in Stellar Systems
+9. The Physics of Disintegrating Exoplanets
+10. Variable Extinction and Circumstellar Dust
+11. Long-Period Eclipsing Binaries and Circumstellar Disks
+12. The Physics of Stellar Winds
+5. Variable stars and stellar pulsation
+
+
+
+
+Stars aren't necessarily constant sources of light. Some expand and contract, some rotate with spots on their surfaces, some experience magnetic activity and others undergo dramatic changes in luminosity.
+
+Understanding normal variability is crucial because it gives us a baseline against which to identify genuinely abnormal behaviour.
+1. The Role of Long-Period Variable Stars in Observational Astrophysics (2026)
+2. Stellar Pulsations: Theory and Observations
+3. Asteroseismology: Probing the Interiors of Stars
+4. The Physics of Cepheid Variable Stars
+5. Mira Variables and Long-Period Variables
+6. Stellar Magnetic Activity and Magnetic Cycles
+7. Starspots and Stellar Rotation
+8. Flares on Stars: Physical Mechanisms and Observations
+9. The Physics of Stellar Convection
+10. Stellar Oscillations and Internal Structure
+6. Gravitational physics, gravitational lensing and dark objects
+
+
+
+This is another particularly exciting direction.
+
+A massive object doesn't necessarily need to emit light for us to detect it. Its gravitational influence can reveal its existence through the motion of other objects, distortions of light or gravitational waves.
+1. Gravitational Lensing — Theory and Applications
+2. Microlensing: Theory and Applications
+3. Astrometric Microlensing and the Detection of Dark Objects
+4. Astrometry-Only Detection of Microlensing Events with Gaia (2025)
+5. Probing Extended Dark Objects Through Astrometric Microlensing from Gaia (2026)
+6. Gravitational Waves from Compact Binary Mergers
+7. The Physics of Gravitational-Wave Sources
+8. Primordial Black Holes: Formation and Astrophysical Constraints
+9. Dark Matter and Compact Objects
+10. The Physics of Boson Stars
+11. The Physics of Exotic Compact Objects
+12. Gravitational Waves and Tests of General Relativity
+7. Galactic astronomy — how our galaxy works
+
+
+
+
+We also need to understand the larger environment in which these objects exist.
+
+Galactic structure, stellar populations, metallicity, star formation history and stellar kinematics can all reveal unusual populations.
+1. The Structure and Dynamics of the Milky Way
+2. The Stellar Populations of the Milky Way
+3. The Formation and Evolution of the Milky Way
+4. Galactic Archaeology with Gaia
+5. The Gaia Sausage and Enceladus
+6. The Stellar Halo of the Milky Way
+7. The Dynamics of Star Clusters
+8. Globular Clusters and Their Evolution
+9. Hypervelocity Stars and Their Origins
+10. The Galactic Centre and Its Supermassive Black Hole
+8. Rare and transient astronomical phenomena
+
+
+
+This is where we start looking at phenomena that challenge existing explanations.
+1. Fast Radio Bursts: A Review
+2. The Physics of Gamma-Ray Bursts
+3. Supernovae: Theory and Observations
+4. Kilonovae and Neutron Star Mergers
+5. Tidal Disruption Events: Stars Destroyed by Black Holes
+6. Changing-Look Active Galactic Nuclei
+7. Luminous Red Novae and Stellar Mergers
+8. The Physics of Peculiar Supernovae
+9. Interstellar Objects and Their Origins
+10. Unusual Transient Astronomical Events
+9. More exotic theoretical astrophysics
+I would also explore these because they expose us to possible explanations outside the usual stellar-evolution models.
+1. Boson Stars: Gravitational Solitons
+2. Gravastars and Alternative Black Hole Models
+3. Wormholes and Their Astrophysical Signatures
+4. Primordial Black Holes and Dark Matter
+5. The Physics of Magnetars
+6. Quark Stars and Strange Matter
+7. Theoretical Models of Dark Stars
+8. Intermediate-Mass Black Holes
+9. The Physics of Ultra-Compact Objects
+10. Exotic Compact Objects and Their Observational Signatures
