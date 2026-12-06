@@ -54,6 +54,17 @@ def select_alerts(scope="dr4"):
             if (RESULTS / f).exists():
                 done |= set(pd.read_csv(RESULTS / f, usecols=["Name"]).Name)
         return a[a.Name.isin(set(s.Name) - done)].reset_index(drop=True)
+    if scope == "weird":
+        # Trial #41: top 2% unsupervised-RF weirdness (src/weirdness.py), not already in a census scope.
+        # Only the dipping ones (Cody M > 0.25, depth >= 0.8, as #36) can be tested by the fade chain.
+        w = pd.read_csv(RESULTS / "weirdness.csv")
+        w = w[w.pct >= 98]
+        w = w[(w.asym_m > 0.25) & (w.depth >= 0.8)]
+        done = set()
+        for f in ("alert_census.csv", "alert_census_post.csv", "alert_census_scan.csv"):
+            if (RESULTS / f).exists():
+                done |= set(pd.read_csv(RESULTS / f, usecols=["Name"]).Name)
+        return a[a.Name.isin(set(w.Name) - done)].reset_index(drop=True)
     win = (a.Date >= DR4_START) & (a.Date <= DR4_END) if scope == "dr4" else (a.Date > DR4_END)
     m = win & com.str.contains(FADE, case=False, regex=True) \
         & (a.AlertMag - a.HistoricMag >= 0.5) & ~extragalactic(com) & ~extragalactic(cls)

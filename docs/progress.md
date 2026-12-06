@@ -14,7 +14,12 @@
 - **Comment-free alert scan** (`src/alert_scan.py`, trial #36). Without the comment filter, LONG_STATE alerts are mostly outbursts. Fixed with the Cody M > 0.25 dipping cut, which keeps all 7 controls. The cached-only run over 5,082 alerts gives 86 new fading alerts.
 
 **Defects found and fixed this session**
-- **NEOWISE blending (#40):** a neighbour within 3" was mixed into the light curve (Gaia23btd's W1 alternated 11.1/15.1). Now only the nearest detection per exposure is kept, plus a blend flag. Re-run in progress.
+- **NEOWISE blending (#40):** a neighbour within 3" was mixed into the light curve (Gaia23btd's W1 alternated 11.1/15.1). Now only the nearest detection per exposure is kept, plus a blend flag. On re-run, 5 of 762 stars are blended and all 79 earlier NEOWISE confirmations still stand (1 is now reported as BLENDED).
+- **Gaia20dhm's apparent 12 µm excess** (AllWISE W3 S/N 7.2) was **rejected** on the image: a PSF-matched check gives 1.1σ against the field's own background.
+
+**Unsupervised RF anomaly ranking (#41, Baron & Poznanski 2017 method; `src/weirdness.py`).** The ranking was run on 4,018 cached alert light curves without our labels. It puts 5 of our 7 leads in its top 7% (median 95th percentile), and its score does not track sampling (rho -0.09). Of the 13 dippers in its top 2%, 12 are already in our census. So the census is close to complete for the cached alerts, and more alerts will not produce many more candidates. The remaining large, unexplored population is the 372 non-YSO DR4 red-dwarf hits (#37), which wait on ESA DataLink.
+
+**Current tiers (pool 832, with the scan scope):** A 4 (Gaia20dhm, Gaia21ban, Gaia23btd, Gaia20emj), B 25, C 127, X 2, crowded 74, known 553, extragal 47.
 - **Atomic CSV writes** (git "short read" while a job was writing); **UTF-8 job output** (a paper title crashed a job under cp1252); **ASAS-SN HTTP 429** (serialised requests with Retry-After); **gsaweb timeouts** (offline mode for cached alert light curves); **LOG10 on negative parallax** in ADQL.
 
 **Service status at the end of the session:** ESA TAP and DataLink return 503 (ARI Heidelberg failover works for gaia_source; ARI has no epoch photometry). gsaweb is not answering. IRSA, SkyMapper, ASAS-SN, ADS and SIMBAD (IDIA) work. The ATLAS queue is slow.
