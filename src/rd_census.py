@@ -6,7 +6,8 @@ so census_simbad.py, evidence.py and report.py run on them unchanged.
   processed in priority order and resumable, because every light curve is cached).
 Priority: not a DR4 YSO first (off-plane YSOs sit in well-studied star-forming regions: Principle 1;
 527/899 hits, mostly Taurus/Orion), then not DR4 ECL, then larger G range. Extinction is not corrected (|b| > 10; no GSP-Phot column fetched).
-Output: results/alert_census_rd.csv. Usage: python src/rd_census.py [max_dr4_lcs]
+Also used for the FGK-dwarf hits of trial #47 (--pop fgk: results/fgk_dimmers.csv -> alert_census_fgk.csv).
+Output: results/alert_census_rd.csv. Usage: python src/rd_census.py [max_dr4_lcs] [--offline] [--pop rd|fgk]
 """
 import sys
 
@@ -30,8 +31,8 @@ def gaia_lc(name, sid):
     return alert_lc.fetch(name)
 
 
-def main(max_dr4=400):
-    d = pd.read_csv(RESULTS / "rd_dimmers.csv", dtype={"source_id": "int64"})
+def main(max_dr4=400, pop="rd"):
+    d = pd.read_csv(RESULTS / f"{pop}_dimmers.csv", dtype={"source_id": "int64"})
     # the DR4 query's n_g (vari_summary epoch count) would clash with event_features' n_g on merge
     d = d[~d.spurious].rename(columns={"n_g": "n_g_vs"})
     a = pd.read_csv(DATA / "gaia_alerts_index.csv")
@@ -41,7 +42,8 @@ def main(max_dr4=400):
         k = int(np.argmin(sep.to_numpy()))
         hit = sep.iloc[k] < 1.5
         names.append(a.Name.iloc[k] if hit else f"DR4_{r.source_id}")
-        comments.append(a.Comment.iloc[k] if hit else "DR4 v5 red-dwarf hit (trial #37)")
+        comments.append(a.Comment.iloc[k] if hit else {"rd": "DR4 v5 red-dwarf hit (trial #37)",
+                                                        "fgk": "DR4 v5 FGK-dwarf hit (trial #47)"}[pop])
     d["Name"], d["Comment"] = names, comments
     d["yso"] = d.best_class.eq("YSO") | d.in_vari_yso.astype(str).str.lower().eq("true")
     d["ecl"] = d.best_class.eq("ECL")  # eclipses are a known explanation: after unclassified stars
@@ -78,7 +80,7 @@ def main(max_dr4=400):
     d["bp_rp0"] = d.bp_rp  # no extinction correction (see docstring)
     d["dr4_extragal"] = False
     d = d[d.triage != "NO_LC"]  # rows without a light curve yet are added by a later run (cache-first)
-    save_csv(d, RESULTS / "alert_census_rd.csv")
+    save_csv(d, RESULTS / f"alert_census_{pop}.csv")
     print(d.triage.value_counts().to_string())
     print(pd.crosstab(d.triage, d.yso).to_string())
     print("DONE")
@@ -86,5 +88,6 @@ def main(max_dr4=400):
 
 if __name__ == "__main__":
     alert_lc.OFFLINE = "--offline" in sys.argv
-    args = [x for x in sys.argv[1:] if x != "--offline"]
-    main(int(args[0]) if args else 400)
+    pop = sys.argv[sys.argv.index("--pop") + 1] if "--pop" in sys.argv else "rd"
+    args = [x for x in sys.argv[1:] if x not in ("--offline", "--pop", pop)]
+    main(int(args[0]) if args else 400, pop)

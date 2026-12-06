@@ -1,5 +1,12 @@
 # Progress log
 
+## 2026-12-07, session 10: three non-dimming channels tested; two stopped by their own checks, one redirected
+- **RV anomalies (#44c, #44d):** the first population (G_RVS < 13) was mostly a pipeline artefact that the DPAC paper documents (Lobel+2026 §2.4.1: faint-star template mismatch, spurious ±200-300 km/s amplitude shoulders). We had not read that section before setting cuts. Cut moved to G_RVS <= 12; BH1 is lost as a control, BH2 kept. New epoch-RV verifier from the bulk CDN (`src/rv_epochs.py`, 6/6 tests). It rejects single bad transits using the field-of-view pair 106 min apart, and recovers BH1's 185-d period from DR4 epochs alone. BH1's own DR4 summary amplitude (266.7 km/s) is set by one bad transit; its true peak-to-peak is ~135 km/s.
+- **VIMs (#45): stopped.** The pre-registered validity test failed (VIM axes vs resolved neighbours: 0.31 aligned, random 0.33). The test itself was poorly designed: VIM companions are usually unresolved. Recorded so it is not retried.
+- **Short-timescale table (#46, #46a): raw search stopped.** The rule built from 94 SIMBAD BLAPs returns ~470k hits all-sky, dominated by artefacts (frequency pile-up at 67-68 /d, 40% blended). While checking the controls we found that **DR4 has a new BLAP class**; it labels 30 of 41 known BLAPs. Channel redirected to vetting DR4 BLAP-class sources that are not yet known (#46b): SIMBAD, quality, HR position, independent ZTF period (`src/blap_ztf.py`, validated on known BLAPs first).
+- **FGK-dwarf dimmers (#47, pre-registered):** the v5 rule over all-sky FGK dwarfs; Tzanidakis+2025 covered this class with ZTF only (Dec > -30, 2018 onwards). Queries on ARI take ~600 s per chunk, so the plan is being profiled (`scratch/fgk_probe.py`).
+- **Infrastructure:** `gaia_bulk` now reads any bulk product (`product="rv_single"`); `tap.py` treats ARI's 100,000-row sync cap as truncation; `rv_anomalies` splits chunks that time out.
+
 ## 2026-12-07, session 9: retrospective, root-cause data access, first non-dimming channel
 - **Retrospective against the 11 principles:** `docs/review_2026-12-07_retrospective.md`. Main finding: all leads so far are fading stars (Principles 2 and 9 graded C and D), while DR4 products that DPAC "left to the community" (kb/03 §3) were untouched.
 - **Data access root causes fixed:** DR4 epoch photometry from the ESA bulk CDN (#42), ATLAS task resume, as_completed batches, persistent TAP failover, cached neighbour queries. Playbook: `docs/kb/10-data-access-playbook.md`.

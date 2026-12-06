@@ -1,0 +1,6 @@
+-- service: https://gaia.ari.uni-heidelberg.de/tap
+-- fetched: 2026-12-07 00:43:24
+SELECT g.source_id, g.phot_g_mean_mag AS g, g.bp_rp, g.parallax, s.frequency, s.amplitude_estimate AS amp,
+            s.number_of_fov_transits AS nfov, s.mean_of_fov_abbe_values AS abbe, s.variogram_char_timescales AS tau
+            FROM gaiadr4.gaia_source AS g LEFT OUTER JOIN gaiadr4.vari_short_timescale AS s ON s.source_id = g.source_id
+            WHERE 1=CONTAINS(POINT('ICRS', g.ra, g.dec), CIRCLE('ICRS', 231.47483333333332, -52.081888888888884, 0.0005555555555555556))

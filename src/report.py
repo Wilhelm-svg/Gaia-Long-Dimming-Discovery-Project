@@ -30,7 +30,7 @@ def main():
     # not stellar dimming candidates (trial #38: 15 of the first 28 tier A/B rows were DR4 AGN).
     cen = pd.concat([pd.read_csv(RESULTS / f, usecols=["Name", "dr4_extragal", "best_class"])
                      for f in ("alert_census.csv", "alert_census_post.csv", "alert_census_scan.csv",
-                               "alert_census_rd.csv", "alert_census_weird.csv")
+                               "alert_census_rd.csv", "alert_census_weird.csv", "alert_census_fgk.csv")
                      if (RESULTS / f).exists()]).drop_duplicates("Name")
     e = e.drop(columns=["dr4_extragal", "best_class"], errors="ignore").merge(cen, on="Name", how="left")
     sv = [s for s in SURVEYS if s in e]

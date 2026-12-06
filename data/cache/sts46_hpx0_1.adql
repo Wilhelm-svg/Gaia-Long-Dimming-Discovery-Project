@@ -1,0 +1,12 @@
+-- service: https://gaia.ari.uni-heidelberg.de/tap
+-- fetched: 2026-12-07 00:48:38
+
+SELECT s.source_id, s.frequency, s.amplitude_estimate AS amp, s.number_of_fov_transits AS nfov,
+       s.mean_of_fov_abbe_values AS fov_abbe, s.variogram_char_timescales AS tau,
+       g.ra, g.dec, g.l, g.b, g.phot_g_mean_mag AS gmag, g.bp_rp, g.parallax, g.parallax_over_error AS plx_snr,
+       g.ruwe, g.ipd_frac_multi_peak AS ipd_mp, g.phot_variable_best_class AS vclass
+FROM gaiadr4.vari_short_timescale AS s JOIN gaiadr4.gaia_source AS g ON g.source_id = s.source_id
+WHERE s.source_id BETWEEN 576460752303423488 AND 1152921504606846975
+  AND s.frequency > 25 AND s.amplitude_estimate > 0.14 AND s.number_of_fov_transits >= 40
+  AND g.phot_g_mean_mag < 19.5
+

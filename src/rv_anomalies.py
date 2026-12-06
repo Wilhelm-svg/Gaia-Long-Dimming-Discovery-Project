@@ -1,7 +1,8 @@
 """Trial #44: large-amplitude RV variables with no explanation in Gaia DR4 (no NSS solution, photometrically
 not variable, astrometrically single). Pre-registered cuts in docs/trial_log.md #44.
 
-Run on the ARI mirror (ESA TAP returns 503); 48 HEALPix level-1 source_id chunks, cached per chunk.
+Run on the ARI mirror (ESA TAP returns 503); 192 HEALPix level-2 source_id chunks, cached per chunk, split
+further on timeouts.
 Controls: Gaia BH1 and BH2 are queried with the same RV cuts but without the NSS veto (R0).
 Output: results/rv_anomalies.csv. Usage: python src/rv_anomalies.py [n_chunks]
 """
@@ -11,7 +12,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 import pandas as pd
 
-from tap import RESULTS, query, save_csv
+from tap import CACHE, RESULTS, query, save_csv
 
 SPAN1 = 2**35 * 4**11
 # Trial #44a (revised after R0, before any candidate was seen): G_RVS < 13 (BH1 has 12.83) and amplitude
@@ -42,17 +43,36 @@ CONTROLS = {"Gaia BH1": 4373465352415301632, "Gaia BH2": 5870569352746779008}
 
 SPAN2 = SPAN1 // 4  # HEALPix level 2: 192 chunks. ARI's async queue held jobs QUEUED for minutes on
 # 2026-12-07 while sync answered in seconds, so small sync queries are used.
+# Trial #44c: G_RVS <= 12. Lobel+2026 (arXiv 2612.02866 §2.4.1) document template-mismatch RV artefacts and
+# spurious robust-amplitude shoulders at +-200-300 km/s for fainter stars, with a sharp change at G_RVS = 12
+# (improved template assignment brighter than 12). In the first 6 chunks, 96% of the G_RVS < 13 rows were
+# fainter than 12 (median amplitude 187 km/s, 57% with |skew| > 3). BH1 (12.83) is lost; BH2 (11.14) stays.
+GRVS_MAX = 12.0
+NOT_EXPLAINED = " AND (f.non_single_star = 0 OR f.non_single_star IS NULL) AND (f.phot_variable_flag IS NULL OR f.phot_variable_flag <> 'VARIABLE')"
+
+
+def _range(lo, hi, name, depth=0):
+    """Query one source_id range; on failure (ARI read timeouts on dense chunks) split it in 4, twice at most."""
+    w = f"r.source_id BETWEEN {lo} AND {hi} AND r.external_apparent_grvs <= {GRVS_MAX} AND " + RV_CUTS + NOT_EXPLAINED
+    try:
+        return query(SELECT.format(where=w), name=name, mode="sync", timeout=600, retries=2)
+    except Exception as e:
+        if depth >= 2:
+            print(f"  {name}: FAILED {str(e)[:100]}", flush=True)
+            return pd.DataFrame()
+        step = (hi - lo + 1) // 4
+        return pd.concat([_range(lo + k * step, lo + (k + 1) * step - 1, f"{name}_{k}", depth + 1) for k in range(4)],
+                         ignore_index=True)
 
 
 def chunk(p):
-    w = f"r.source_id BETWEEN {p * SPAN2} AND {(p + 1) * SPAN2 - 1} AND " + RV_CUTS + \
-        " AND (f.non_single_star = 0 OR f.non_single_star IS NULL) AND (f.phot_variable_flag IS NULL OR f.phot_variable_flag <> 'VARIABLE')"
     t0 = time.time()
-    try:
-        d = query(SELECT.format(where=w), name=f"rv44_hpx2_{p}", mode="sync", timeout=600)
-    except Exception as e:  # keep going; a rerun fills the gaps from the cache
-        print(f"  chunk {p}: FAILED {str(e)[:100]}", flush=True)
-        return pd.DataFrame()
+    old = CACHE / f"rv44_hpx2_{p}.parquet"  # G_RVS < 13 results from the first run: filter locally
+    if old.exists():
+        d = pd.read_parquet(old)
+        d = d[d.grvs <= GRVS_MAX]
+    else:
+        d = _range(p * SPAN2, (p + 1) * SPAN2 - 1, f"rv44c_hpx2_{p}")
     print(f"  chunk {p}: {len(d)} rows ({time.time() - t0:.0f}s)", flush=True)
     return d
 
@@ -60,7 +80,8 @@ def chunk(p):
 def controls():
     ids = ",".join(str(v) for v in CONTROLS.values())
     allc = query(SELECT.format(where=f"r.source_id IN ({ids})"), name="rv44_controls_all")
-    cut = query(SELECT.format(where=f"r.source_id IN ({ids}) AND " + RV_CUTS), name="rv44_controls_cut")
+    cut = query(SELECT.format(where=f"r.source_id IN ({ids}) AND r.external_apparent_grvs <= {GRVS_MAX} AND " + RV_CUTS),
+                name="rv44c_controls_cut")
     for k, v in CONTROLS.items():
         a = allc[allc.source_id == v]
         print(f"R0 {k}: passes RV cuts = {v in set(cut.source_id)}; values:",
@@ -69,7 +90,7 @@ def controls():
 
 def main(n=192):
     controls()
-    with ThreadPoolExecutor(4) as ex:
+    with ThreadPoolExecutor(3) as ex:
         parts = list(ex.map(chunk, range(n)))
     d = pd.concat([x for x in parts if len(x)], ignore_index=True)
     d = d[~d.sb2.astype(str).str.lower().isin(["true", "1", "t"])]  # single-lined only

@@ -100,7 +100,8 @@ def query(adql, name=None, service=GAIA_TAP, mode="sync", retries=4, timeout=180
             if df.empty:  # never cache an empty result; it is usually a query mistake
                 print(f"WARNING: query {name} returned 0 rows (not cached)")
                 return df
-            if len(df) in (2000, 50000):  # archive row caps seen here: sync TOP default, anonymous async
+            # archive row caps seen here: sync TOP default, anonymous async, ARI sync (100000, 2026-12-07)
+            if len(df) in (2000, 50000, 100000):
                 raise QueryError(f"query {name} returned exactly {len(df)} rows: likely truncated by a "
                                    f"service row limit; split the query")
             df.to_parquet(pq, index=False)

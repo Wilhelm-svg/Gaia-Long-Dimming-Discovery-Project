@@ -1,0 +1,7 @@
+-- service: https://gaia.ari.uni-heidelberg.de/tap
+-- fetched: 2026-12-07 00:28:33
+SELECT v.source_id, v.solution_type, v.vim_d_ra, v.vim_d_ra_error, v.vim_d_dec, v.vim_d_dec_error,
+       v.derivative_vim_d_ra, v.derivative_vim_d_dec, v.significance, v.parallax, v.parallax_error, v.ref_flux_g,
+       g.ra, g.dec, g.l, g.b, g.phot_g_mean_mag AS gmag, g.bp_rp, f.phot_variable_best_class AS vclass, f.non_single_star AS nss
+FROM gaiadr4.nss_vim_fl AS v JOIN gaiadr4.gaia_source AS g ON g.source_id = v.source_id
+JOIN gaiadr4.all_source_flags AS f ON f.source_id = v.source_id

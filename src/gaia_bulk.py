@@ -32,6 +32,13 @@ from tap import CACHE
 BASE = "https://cdn.gea.esac.esa.int/Gaia/gdr4/Photometry/EpochPhotometry/"
 LIST = CACHE / "gdr4_epoch_photometry_files.txt"
 FOOT = CACHE / "gdr4_epoch_photometry_footers.json"
+# Other bulk products with the same region/sector layout (checked 2026-12-07: RvsEpochParametersSingle has
+# 793 region directories and its own _data_file_sizes.txt). product -> (base URL, file list, footer cache)
+PRODUCTS = {
+    "photometry": (BASE, LIST, FOOT),
+    "rv_single": ("https://cdn.gea.esac.esa.int/Gaia/gdr4/Spectroscopy/RvsEpochParametersSingle/",
+                  CACHE / "gdr4_rv_single_files.txt", CACHE / "gdr4_rv_single_footers.json"),
+}
 # Only the columns the pipeline reads (alert_census.event_features): each column chunk is ~5 MB per row
 # group, so 10 columns cost ~45 MB per row group instead of ~110 MB for all 23.
 COLS = ["source_id", "transit_id", "g_obs_time", "g_mag", "g_flux_over_error", "bp_mag", "bp_flux_over_error",
@@ -93,12 +100,13 @@ DEBUG = False
 WORKERS = 8  # parallel row-group downloads (one connection gave ~1.9 MB/s: 65 MB in 35 s)
 
 
-def files():
+def files(product="photometry"):
     """{region code: [(relative path, size), ...] sorted by name} from the bulk file list (cached)."""
-    if not LIST.exists():
-        LIST.write_text(requests.get(BASE + "_data_file_sizes.txt", timeout=300).text)
+    base, lst, _ = PRODUCTS[product]
+    if not lst.exists():
+        lst.write_text(requests.get(base + "_data_file_sizes.txt", timeout=300).text)
     out = {}
-    for line in LIST.read_text().splitlines():
+    for line in lst.read_text().splitlines():
         if not line.strip():
             continue
         path, size = line.split("\t")
@@ -123,42 +131,44 @@ def region_of(source_id, regions):
     raise KeyError(f"no bulk region for {source_id}")
 
 
-def _footers():
+def _footers(product="photometry"):
     """Footer cache. A corrupt file (written non-atomically by parallel threads before 2026-12-07) is
     renamed to .bad and rebuilt: it is only a cache of public file metadata."""
-    if not FOOT.exists():
+    foot = PRODUCTS[product][2]
+    if not foot.exists():
         return {}
     try:
-        return json.loads(FOOT.read_text())
+        return json.loads(foot.read_text())
     except json.JSONDecodeError:
-        FOOT.replace(FOOT.with_suffix(".bad"))
+        foot.replace(foot.with_suffix(".bad"))
         print("  footer cache was corrupt: set aside as .bad, rebuilding", flush=True)
         return {}
 
 
-def footer(path, size, cache):
+def footer(path, size, cache, product="photometry"):
     """Row-group source_id ranges of one file: [[min, max, row_group], ...] (cached on disk)."""
+    base, _, foot = PRODUCTS[product]
     if path not in cache:
-        pf = pq.ParquetFile(HTTPRange(BASE + path, size))
+        pf = pq.ParquetFile(HTTPRange(base + path, size))
         md, i = pf.metadata, pf.schema_arrow.get_field_index("source_id")
         cache[path] = [[md.row_group(k).column(i).statistics.min, md.row_group(k).column(i).statistics.max, k]
                        for k in range(md.num_row_groups)]
         with _lock:  # merge with what other threads/processes saved; atomic replace
-            disk = _footers()
+            disk = _footers(product)
             disk.update(cache)
-            tmp = FOOT.with_suffix(".tmp")
+            tmp = foot.with_suffix(".tmp")
             tmp.write_text(json.dumps(disk))
-            tmp.replace(FOOT)
+            tmp.replace(foot)
     return cache[path]
 
 
-def locate(source_id, regions, cache):
+def locate(source_id, regions, cache, product="photometry"):
     """(path, size, row groups) holding source_id, by binary search over the region's files."""
     fl = regions[region_of(source_id, regions)]
     lo, hi = 0, len(fl) - 1
     while lo <= hi:
         mid = (lo + hi) // 2
-        rgs = footer(*fl[mid], cache)
+        rgs = footer(*fl[mid], cache, product)
         if source_id < rgs[0][0]:
             hi = mid - 1
         elif source_id > rgs[-1][1]:
@@ -172,19 +182,21 @@ G_COLS = ["source_id", "g_obs_time", "g_mag"]  # progressive filtering: ~15 MB p
 LC_G = CACHE.parent / "lc_g"  # G-only light curves, kept apart so they never stand in for full ones
 
 
-def fetch(source_ids, cols=None, outdir=None):
+def fetch(source_ids, cols=None, outdir=None, product="photometry"):
     """Bulk-route equivalent of lightcurves.fetch: writes <outdir>/<sid>.parquet for every source found
     (default: all pipeline columns into data/lc). Sources sharing a file and row group are read
-    together. Returns {sid: DataFrame}."""
-    cols, outdir = cols or COLS, outdir or lightcurves.LC
+    together. Returns {sid: DataFrame}. product="rv_single" reads epoch RVs (cols=None: all columns)."""
+    base = PRODUCTS[product][0]
+    if product == "photometry":
+        cols, outdir = cols or COLS, outdir or lightcurves.LC
     outdir.mkdir(parents=True, exist_ok=True)
     todo = sorted(int(s) for s in source_ids if not (outdir / f"{int(s)}.parquet").exists())
-    regions, cache = files(), _footers()
+    regions, cache = files(product), _footers(product)
     groups = {}
     from concurrent.futures import ThreadPoolExecutor
     t0 = time.time()
     with ThreadPoolExecutor(WORKERS) as ex:  # footer binary searches in parallel (~1 s per footer read)
-        locs = list(ex.map(lambda s: locate(s, regions, cache), todo))
+        locs = list(ex.map(lambda s: locate(s, regions, cache, product), todo))
     print(f"  located {sum(l is not None for l in locs)}/{len(todo)} in {time.time() - t0:.0f}s", flush=True)
     for s, loc in zip(todo, locs):
         if loc is None:
@@ -195,7 +207,7 @@ def fetch(source_ids, cols=None, outdir=None):
     def read(item):
         (path, size, rgs), sids = item
         t0 = time.time()
-        f = HTTPRange(BASE + path, size)
+        f = HTTPRange(base + path, size)
         tab = pq.ParquetFile(f).read_row_groups(list(rgs), columns=cols).to_pandas()
         d = tab[tab.source_id.isin(sids)]
         for sid, g in d.groupby("source_id"):
