@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Human Verification</title>
+    <style>
+        body {
+            font-family: "Arial";
+        }
+    </style>
+    <script type="text/javascript">
+    window.awsWafCookieDomainList = [];
+    window.gokuProps = {
+"key":"AQIDAHjcYu/GjX+QlghicBgQ/7bFaQZ+m5FKCMDnO+vTbNg96AGFNbyjpVLUsccdEoURUqOnAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMD5GNfeWiKi0NxmawAgEQgDulSdsNP7rEtlLv3PomCRZOmndBk1FYOhd8ObYVm18X/3j9VbQkK3LlZC8nP5V1cIZLjfGWJmtJR77QHA==",
+          "iv":"CgAH1zOBHgAAALw5",
+          "context":"v9QOkQ2idyhsWNqPIrpteB5/AD2yXDsCoxpbt6wBB/1OGFhba190TT7dR0BIAMzVWx6rv1d2mzJb5xi/506XSUoqLh0r5j94h8lbaa73q1J/1piXsnjTaJ9nu01LyJ0DFKAHDVvl3H2MCJDVd6CcRwM0LFv/MiaXRejgHCD59q4RaOPTTf1JiKIhSaMIOKBElMeMcOQEtpPxUOl/S9jnTaGrb1Q7vwR2vhqkU9TfB6IFwx7nqF7jzn7HvC4liGLDdbbPZaffJM0ocSl7qN0UasPBLPB8K9N8/rOvUXb7k99pfPCPOVojko7ADgsfAWXEOe+L9zanKY/OGiNG+BruIl2D75PiSuuRh0YeFd5fK3UFqw=="
+};
+    </script>
+    <script src="https://586a0179ad19.590d0858.us-east-1.token.awswaf.com/586a0179ad19/1607b7e70814/8c23f56a6e2d/challenge.js"></script>
+    <script src="https://586a0179ad19.590d0858.us-east-1.captcha.awswaf.com/586a0179ad19/1607b7e70814/8c23f56a6e2d/captcha.js"></script>
+</head>
+<body>
+    <div id="captcha-container"></div>
+    <script type="text/javascript">
+        AwsWafIntegration.saveReferrer();
+        window.addEventListener("load", function() {
+          const container = document.querySelector("#captcha-container");
+          CaptchaScript.renderCaptcha(container, async (voucher) => {
+              await ChallengeScript.submitCaptcha(voucher);
+              window.location.reload(true);
+          }
+      );
+    });
+    </script>
+    <noscript>
+        <h1>JavaScript is disabled</h1>
+        In order to continue, you need to verify that you're not a robot by solving a CAPTCHA puzzle.
+         The CAPTCHA puzzle requires JavaScript. Enable JavaScript and then reload the page.
+    </noscript>
+</body>
+</html>

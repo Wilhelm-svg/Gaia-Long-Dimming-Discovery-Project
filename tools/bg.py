@@ -17,7 +17,10 @@ def main(argv):
     if not argv:
         sys.exit(__doc__)
     LOGS.mkdir(exist_ok=True)
-    name = Path(argv[1] if argv[0] == "-m" and len(argv) > 1 else argv[0]).stem
+    name = None
+    if argv[0] == "--log":  # --log NAME: separate logs for two runs of the same script
+        name, argv = argv[1], argv[2:]
+    name = name or Path(argv[1] if argv[0] == "-m" and len(argv) > 1 else argv[0]).stem
     out, err = open(LOGS / f"{name}.out", "w"), open(LOGS / f"{name}.err", "w")
     flags = getattr(subprocess, "DETACHED_PROCESS", 0) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
     p = subprocess.Popen([sys.executable, "-u", *argv], cwd=ROOT, stdout=out, stderr=err,

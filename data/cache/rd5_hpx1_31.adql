@@ -1,0 +1,27 @@
+-- service: https://gea.esac.esa.int/tap-server/tap
+-- fetched: 2026-12-06 22:06:38
+
+SELECT v.source_id, v.num_selected_g_fov AS n_g, v.median_mag_g_fov AS g_med,
+       v.range_mag_g_fov AS g_range, v.skewness_mag_g_fov AS g_skew, v.abbe_mag_g_fov AS g_abbe,
+       v.time_duration_g_fov AS g_span, v.range_mag_bp AS bp_range, v.range_mag_rp AS rp_range,
+       v.in_vari_yso, v.in_vari_eclipsing_binary, v.in_vari_long_period_variable,
+       v.in_vari_microlensing, v.in_vari_agn,
+       g.ra, g.dec, g.l, g.b, g.phot_g_mean_mag AS gmag, g.bp_rp, g.parallax,
+       g.parallax_over_error AS plx_snr, g.ruwe, g.ipd_frac_multi_peak AS ipd_mp,
+       g.phot_variable_best_class AS best_class,
+       s.phot_g_scanangle_sig24 AS sig24, s.astro_scanangle_sig35 AS sig35
+FROM gaiadr4.vari_summary AS v
+JOIN gaiadr4.gaia_source AS g ON g.source_id = v.source_id
+LEFT OUTER JOIN gaiadr4.spurious_signal AS s ON s.source_id = v.source_id
+WHERE v.source_id BETWEEN 4467570830351532032 AND 4611686018427387903
+  AND v.num_selected_g_fov >= 40 AND v.range_mag_g_fov > 0.45
+  AND v.skewness_mag_g_fov > 1.2 AND v.abbe_mag_g_fov < 0.65
+  AND (g.ruwe IS NULL OR g.ruwe < 1.4) AND g.ipd_frac_multi_peak <= 5
+  AND g.phot_g_mean_mag < 19.5
+  AND (g.classprob_dsc_combmod_quasar IS NULL OR g.classprob_dsc_combmod_quasar < 0.25)
+  AND (g.classprob_dsc_combmod_galaxy IS NULL OR g.classprob_dsc_combmod_galaxy < 0.25)
+  AND v.in_vari_agn = 'false'
+
+  AND g.parallax_over_error > 5 AND g.bp_rp > 1.5 AND ABS(g.b) > 10
+  AND g.parallax > POWER(10.0, (6.5 - g.phot_g_mean_mag) / 5.0 + 2.0)
+

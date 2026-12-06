@@ -18,3 +18,5 @@ data/tess/
 # Throwaway status/probe output from interactive sessions
 scratch/_*
 logs/
+
+*.tmp

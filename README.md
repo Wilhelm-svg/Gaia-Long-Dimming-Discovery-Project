@@ -22,7 +22,7 @@ Anything that takes more than ~20 s goes through the detached launcher, and prog
 .venv\Scripts\python.exe tools\bg.py src\alert_census.py post     # returns immediately
 .venv\Scripts\python.exe tools\status.py                          # running jobs + log tails
 ```
-Root cause (2026-12-06/07): long or console-attached commands in the agent's interactive PowerShell lost their output and blocked the commands queued behind them. `tools/bg.py` starts the job with `DETACHED_PROCESS`, so it holds no console handles. `.ps1` scripts are blocked by the execution policy here, so the helpers are Python.
+Root cause (2026-12-06/07, confirmed with timestamps): the agent's shell tool returns after about 10-15 s without output, but the command keeps running in the same shell, and every later command waits behind it. So a `Start-Sleep 240` or a 2-minute script "freezes" the shell for its whole duration. Rule: nothing longer than ~10 s in the interactive shell, including sleeps. `tools/bg.py` starts the job with `DETACHED_PROCESS`, so it holds no console handles. `.ps1` scripts are blocked by the execution policy here, so the helpers are Python.
 
 ## External services (state on 2026-12-07)
 | Need | Use | Notes |
@@ -31,7 +31,12 @@ Root cause (2026-12-06/07): long or console-attached commands in the agent's int
 | VizieR | `https://vizier.idia.ac.za/viz-bin/asu-tsv` or Harvard `asu-tsv` | TAPVizieR at CDS and IDIA does not answer |
 | Gaia DR4 TAP | ESA, failing over to ARI Heidelberg `https://gaia.ari.uni-heidelberg.de/tap` | automatic in `tap.query` |
 | Gaia epoch photometry | alert light curves (`src/alert_lc.py`) first; DataLink only for BP/RP colour | DataLink ~1 source/min |
-| ATLAS forced photometry | `src/atlas.py` | token in the git-ignored `.env` (`ATLAS_TOKEN=...`); never commit it |
+| ATLAS forced photometry | `src/atlas.py`, batch: `src/atlas_batch.py` | token in the git-ignored `.env` (`ATLAS_TOKEN=...`); never commit it. Difference flux: per-camera reference correction in `evidence.atlas_lc` |
+| ADS literature (full text) | `evidence.ads` | `ADS_TOKEN` in `.env`; TNS discovery reports are excluded as "papers" |
+| NEOWISE, many stars at once | `src/neowise_batch.py` (IRSA TAP_UPLOAD) | one job for 200 positions instead of a 3-5 min cone each; matches the cones exactly |
+
+## Batch evidence chain
+`src/evidence.py` runs every check on every census lead (neighbours, SIMBAD status, VSX, ADS, ZTF, SkyMapper, NEOWISE; ATLAS via `atlas_batch.py`) with one window test per survey and a null window on the same star. Output `results/evidence.csv`, ranked by the number of independent instruments that confirm. `src/alert_scan.py` scans the light curves of all ~13,000 stellar alerts for fades, whatever the alert comment says.
 | Live service checks | `.venv\Scripts\python.exe -m pytest tests\test_services.py -q` | positive controls, so a dead mirror fails loudly |
 
 ## Environment

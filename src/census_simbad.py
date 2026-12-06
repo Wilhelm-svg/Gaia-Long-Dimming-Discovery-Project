@@ -19,7 +19,7 @@ VAR_TYPES = {"V*", "Ir*", "Er*", "Ro*", "Pu*", "LP*", "Mi*", "RR*", "Ce*", "cC*"
 
 
 def main(scope="dr4"):
-    sfx = "" if scope == "dr4" else "_post"
+    sfx = "" if scope == "dr4" else f"_{scope}"
     c = pd.read_csv(RESULTS / f"alert_census{sfx}.csv", dtype={"source_id": "int64"})
     rows = []
     for i in range(0, len(c), 40):

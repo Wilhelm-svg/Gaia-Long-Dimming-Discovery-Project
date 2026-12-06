@@ -18,8 +18,18 @@ GAIA_TAP = "https://gea.esac.esa.int/tap-server/tap"
 # Gaia DR4 is also served by the ARI Heidelberg partner data centre (verified 2026-12-07: gaiadr4.gaia_source
 # answered in 3 s while ESA returned 503). Gaia queries fail over to it; cached results record the service used.
 GAIA_MIRRORS = [GAIA_TAP, "https://gaia.ari.uni-heidelberg.de/tap"]
+_last_good = {"gaia": GAIA_TAP}  # failover memory: skip a server that just returned 503
 SIMBAD_TAP = "https://simbad.cds.unistra.fr/simbad/sim-tap"
 VIZIER_TAP = "https://tapvizier.cds.unistra.fr/TAPVizieR/tap"
+
+
+def save_csv(df, path):
+    """Atomic CSV write (temp file + os.replace), so readers such as `git add` or report.py never see a
+    half-written file while a batch job is updating it (git 'short read' error, 2026-12-07)."""
+    import os
+    tmp = Path(str(path) + ".tmp")
+    df.to_csv(tmp, index=False)
+    os.replace(tmp, path)
 
 
 class QueryError(ValueError):
@@ -64,7 +74,10 @@ def query(adql, name=None, service=GAIA_TAP, mode="sync", retries=4, timeout=180
     if pq.exists() and not refresh:
         return pd.read_parquet(pq)
     last = None
-    services = GAIA_MIRRORS if service == GAIA_TAP else [service]
+    services = list(GAIA_MIRRORS) if service == GAIA_TAP else [service]
+    if service == GAIA_TAP and _last_good["gaia"] in services:  # start with the mirror that last worked
+        services.remove(_last_good["gaia"])
+        services.insert(0, _last_good["gaia"])
     for attempt in range(retries):
         svc = services[attempt % len(services)]  # alternate ESA and the mirror on failures
         try:
@@ -78,6 +91,8 @@ def query(adql, name=None, service=GAIA_TAP, mode="sync", retries=4, timeout=180
                                    f"service row limit; split the query")
             df.to_parquet(pq, index=False)
             txt.write_text(f"-- service: {svc}\n-- fetched: {time.strftime('%Y-%m-%d %H:%M:%S')}\n{adql}\n")
+            if service == GAIA_TAP:
+                _last_good["gaia"] = svc
             return df
         except QueryError as e:
             if svc == service:  # the primary rejected the query itself: retrying will not help
@@ -86,5 +101,8 @@ def query(adql, name=None, service=GAIA_TAP, mode="sync", retries=4, timeout=180
         except Exception as e:  # archive returns 503 under load; back off and retry
             last = e
             print(f"  retry {attempt + 1}/{retries} for {name}: {str(e)[:120]}", flush=True)
+            # a mirror is waiting: switch at once; back off only after every server has failed
+            if (attempt + 1) % len(services):
+                continue
             time.sleep(min(15 * (attempt + 1), 60))
     raise RuntimeError(f"query {name} failed after {retries} tries: {last}")

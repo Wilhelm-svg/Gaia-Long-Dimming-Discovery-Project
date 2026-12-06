@@ -42,6 +42,18 @@ def select_alerts(scope="dr4"):
     a = pd.read_csv(DATA / "gaia_alerts_index.csv")
     a["Date"] = pd.to_datetime(a["Date"], errors="coerce")
     com, cls = a.Comment.fillna(""), a.Class.fillna("")
+    if scope == "scan":
+        # Fades found by the light-curve scan of all stellar alerts (src/alert_scan.py) that the
+        # comment-word census missed (e.g. Gaia17bpp, alerted as a rise).
+        s = pd.read_csv(RESULTS / "alert_scan.csv")
+        # Trial #36: without the comment filter, LONG_STATE is dominated by outbursts (Cody M < -0.25,
+        # 376/382 in the first 1,587 scanned); keep the dipping side only (M > 0.25; all 7 controls >= 0.70).
+        s = s[s.triage.isin(["SINGLE_EVENT", "LONG_STATE", "REPEATER"]) & (s.depth >= 0.8) & (s.asym_m > 0.25)]
+        done = set()
+        for f in ("alert_census.csv", "alert_census_post.csv"):
+            if (RESULTS / f).exists():
+                done |= set(pd.read_csv(RESULTS / f, usecols=["Name"]).Name)
+        return a[a.Name.isin(set(s.Name) - done)].reset_index(drop=True)
     win = (a.Date >= DR4_START) & (a.Date <= DR4_END) if scope == "dr4" else (a.Date > DR4_END)
     m = win & com.str.contains(FADE, case=False, regex=True) \
         & (a.AlertMag - a.HistoricMag >= 0.5) & ~extragalactic(com) & ~extragalactic(cls)
@@ -161,7 +173,7 @@ def colour_label(r):
 def main(scope="dr4"):
     t = select_alerts(scope)
     print(f"fading stellar alerts ({scope}): {len(t)}", flush=True)
-    t = match_dr4(t, tag="census" if scope == "dr4" else "census_post")
+    t = match_dr4(t, tag="census" if scope == "dr4" else f"census_{scope}")
     print(f"matched to DR4 within 1\": {len(t)}", flush=True)
     ctx = dr4_context(t.source_id.tolist())
     t = t.merge(ctx, on="source_id", how="left")
@@ -197,7 +209,7 @@ def main(scope="dr4"):
     t["giant"] = (t.abs_g < 2.5) & (t.bp_rp0 > 0.8)
     t["dr4_extragal"] = t.best_class.isin(["AGN", "QSO", "GALAXY"])  # flag, not veto: kept in the table
     t = t.sort_values(["triage", "depth"], ascending=[True, False])
-    t.to_csv(RESULTS / ("alert_census.csv" if scope == "dr4" else "alert_census_post.csv"), index=False)
+    t.to_csv(RESULTS / ("alert_census.csv" if scope == "dr4" else f"alert_census_{scope}.csv"), index=False)
     print(t.triage.value_counts().to_string())
     print(pd.crosstab(t.triage, t.colour).to_string())
     cols = ["Name", "source_id", "Class", "best_class", "gmag", "bp_rp", "abs_g", "depth", "faint_span_d",

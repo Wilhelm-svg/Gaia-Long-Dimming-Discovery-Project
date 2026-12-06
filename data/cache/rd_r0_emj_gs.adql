@@ -1,0 +1,5 @@
+-- service: https://gaia.ari.uni-heidelberg.de/tap
+-- fetched: 2026-12-06 22:13:02
+SELECT source_id, ruwe, ipd_frac_multi_peak AS ipd, phot_g_mean_mag AS gmag, bp_rp, parallax,
+ parallax_over_error AS plx_snr, b, classprob_dsc_combmod_quasar AS pq, classprob_dsc_combmod_galaxy AS pg
+ FROM gaiadr4.gaia_source WHERE source_id = 139780157325418240
