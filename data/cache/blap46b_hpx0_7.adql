@@ -1,0 +1,12 @@
+-- service: https://gea.esac.esa.int/tap-server/tap
+-- fetched: 2026-12-07 01:41:24
+
+SELECT c.source_id, c.classifier_best_class_prob AS p_class, c.prob_blap, c.prob_sdb, c.prob_wd, c.prob_dsct_sxphe,
+       c.prob_s, c.used_in_training, g.ra, g.dec, g.l, g.b, g.phot_g_mean_mag AS gmag, g.bp_rp, g.parallax,
+       g.parallax_over_error AS plx_snr, g.ruwe, g.ipd_frac_multi_peak AS ipd_mp,
+       s.frequency, s.amplitude_estimate AS amp, s.number_of_fov_transits AS nfov
+FROM gaiadr4.vari_classifier_result AS c
+JOIN gaiadr4.gaia_source AS g ON g.source_id = c.source_id
+LEFT OUTER JOIN gaiadr4.vari_short_timescale AS s ON s.source_id = c.source_id
+WHERE c.source_id BETWEEN 4035225266123964416 AND 4611686018427387903 AND c.classifier_best_class_name = 'BLAP'
+

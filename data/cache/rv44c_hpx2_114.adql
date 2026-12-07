@@ -1,0 +1,21 @@
+-- service: https://gaia.ari.uni-heidelberg.de/tap
+-- fetched: 2026-12-07 01:27:00
+
+SELECT r.source_id, g.ra, g.dec, g.l, g.b, g.phot_g_mean_mag AS gmag, g.bp_rp, g.parallax, g.parallax_over_error AS plx_snr,
+       g.ruwe, r.external_apparent_grvs AS grvs, r.rv_nb_stat_transits_robust AS n_rv, r.rv_amplitude_robust AS rv_amp,
+       r.rv_mean_of_errors_robust AS rv_err, r.rv_chisq_pvalue AS rv_p, r.rv_median_robust AS rv_med,
+       r.rv_std_dev_robust AS rv_sd, r.rv_time_duration AS rv_span, r.rv_skewness, r.rv_abbe_value AS rv_abbe,
+       r.vbroad, r.rv_template_teff AS t_teff, r.rv_template_logg AS t_logg, r.fraction_double_lined AS f_dl,
+       r.scan_angle_signal_significance AS sa_sig, r.rv_assumed_sb2 AS sb2, f.non_single_star AS nss,
+       f.phot_variable_flag AS pvar
+FROM gaiadr4.all_source_rvs AS r
+JOIN gaiadr4.gaia_source AS g ON g.source_id = r.source_id
+JOIN gaiadr4.all_source_flags AS f ON f.source_id = r.source_id
+WHERE r.source_id BETWEEN 4107282860161892352 AND 4143311657180856319 AND r.external_apparent_grvs <= 12.0 AND 
+  r.external_apparent_grvs < 13 AND r.rv_nb_stat_transits_robust >= 15 AND r.rv_chisq_pvalue < 0.0000000001
+  AND r.rv_amplitude_robust > 40 AND r.rv_amplitude_robust > 10 * r.rv_mean_of_errors_robust
+  AND (r.fraction_double_lined < 0.1 OR r.fraction_double_lined IS NULL)
+  AND (r.fraction_emission_lines < 0.1 OR r.fraction_emission_lines IS NULL)
+  AND (g.ruwe IS NULL OR g.ruwe < 1.4) AND g.parallax_over_error > 5
+ AND (f.non_single_star = 0 OR f.non_single_star IS NULL) AND (f.phot_variable_flag IS NULL OR f.phot_variable_flag <> 'VARIABLE')
+

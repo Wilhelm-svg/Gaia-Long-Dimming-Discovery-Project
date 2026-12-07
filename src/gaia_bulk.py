@@ -38,7 +38,66 @@ PRODUCTS = {
     "photometry": (BASE, LIST, FOOT),
     "rv_single": ("https://cdn.gea.esac.esa.int/Gaia/gdr4/Spectroscopy/RvsEpochParametersSingle/",
                   CACHE / "gdr4_rv_single_files.txt", CACHE / "gdr4_rv_single_footers.json"),
+    # whole-table scans (scan()): ARI answers range queries on vari_* tables in ~600-900 s whatever the
+    # range, i.e. a full scan per query (2026-12-07), so 48 chunked queries cost 48 full scans
+    "vari_classifier": ("https://cdn.gea.esac.esa.int/Gaia/gdr4/Variability/VariClassifierResult/",
+                        CACHE / "gdr4_vari_classifier_files.txt", None),
+    "vari_summary": ("https://cdn.gea.esac.esa.int/Gaia/gdr4/Variability/VariSummary/",
+                     CACHE / "gdr4_vari_summary_files.txt", None),
+    "vari_sts": ("https://cdn.gea.esac.esa.int/Gaia/gdr4/Variability/VariShortTimescale/",
+                 CACHE / "gdr4_vari_sts_files.txt", None),
 }
+
+
+def file_list(product):
+    """[(relative path, size)] of every data file of a bulk product (cached list)."""
+    base, lst, _ = PRODUCTS[product]
+    if not lst.exists():
+        lst.write_text(requests.get(base + "_data_file_sizes.txt", timeout=300).text)
+    out = []
+    for line in lst.read_text().splitlines():
+        if line.strip() and "\t" in line:
+            path, size = line.split("\t")
+            out.append((path[2:] if path.startswith("./") else path, int(size)))
+    return out
+
+
+def scan(product, cols, keep, name, workers=8, limit=None):
+    """Read only `cols` from every file of `product`, keep the rows selected by keep(DataFrame) -> mask,
+    and cache each file's result (data/cache/scan_<name>/), so a rerun resumes. Returns all kept rows."""
+    from concurrent.futures import ThreadPoolExecutor
+    base = PRODUCTS[product][0]
+    outdir = CACHE / f"scan_{name}"
+    outdir.mkdir(parents=True, exist_ok=True)
+    fl = file_list(product)[:limit]
+    stats = {"bytes": 0, "rows": 0}
+
+    def one(item):
+        path, size = item
+        out = outdir / (path.replace("/", "_") + ".parquet")
+        if out.exists():
+            return pd.read_parquet(out)
+        f = HTTPRange(base + path, size)
+        pf = pq.ParquetFile(f)
+        parts = []
+        for k in range(pf.metadata.num_row_groups):
+            t = pf.read_row_group(k, columns=cols).to_pandas()
+            stats["rows"] += len(t)
+            parts.append(t[keep(t)])
+        d = pd.concat(parts, ignore_index=True)
+        d.to_parquet(out, index=False)
+        stats["bytes"] += f.fetched
+        return d
+
+    t0 = time.time()
+    res = []
+    with ThreadPoolExecutor(workers) as ex:
+        for i, d in enumerate(ex.map(one, fl)):
+            res.append(d)
+            if (i + 1) % 50 == 0 or i + 1 == len(fl):
+                print(f"  {i + 1}/{len(fl)} files, {stats['rows']:,} rows read, {stats['bytes'] / 1e9:.2f} GB, "
+                      f"{sum(len(x) for x in res):,} kept, {time.time() - t0:.0f}s", flush=True)
+    return pd.concat(res, ignore_index=True)
 # Only the columns the pipeline reads (alert_census.event_features): each column chunk is ~5 MB per row
 # group, so 10 columns cost ~45 MB per row group instead of ~110 MB for all 23.
 COLS = ["source_id", "transit_id", "g_obs_time", "g_mag", "g_flux_over_error", "bp_mag", "bp_flux_over_error",

@@ -1,0 +1,4 @@
+-- service: https://gea.esac.esa.int/tap-server/tap
+-- fetched: 2026-12-07 10:35:58
+SELECT source_id, ra, dec, phot_g_mean_mag AS g FROM gaiadr4.gaia_source
+        WHERE 1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 149.1746147833914, -9.788784383922826, 0.0033333333333333335))

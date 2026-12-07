@@ -32,19 +32,27 @@ def period(sid, ra, dec):
     if len(z) < 80:
         return {"source_id": sid, "ztf": "TOO_FEW", "n_ztf": len(z)}
     z = z.copy()
-    keys = [k for k in ("filtercode", "field", "ccdid") if k in z]
-    z["dm"] = z.mag - z.groupby(keys).mag.transform("median")
     t = Time(z.mjd.to_numpy(), format="mjd", scale="utc")
     bjd = (t.tdb + t.light_travel_time(SkyCoord(ra * u.deg, dec * u.deg), location=PALOMAR)).mjd
-    T = bjd.max() - bjd.min()
-    f = np.arange(FMIN, FMAX, 1 / (5 * T))
-    ls = LombScargle(bjd, z.dm.to_numpy(), z.magerr.to_numpy())
-    p = ls.power(f, method="fast")
+    return {"source_id": sid, "ztf": "OK", "n_ztf": len(z), **peak(bjd, detrend(z), z.magerr.to_numpy())}
+
+
+def detrend(z):
+    """Magnitude offsets from each filter/field/CCD median."""
+    keys = [k for k in ("filtercode", "field", "ccdid") if k in z]
+    return (z.mag - z.groupby(keys).mag.transform("median")).to_numpy()
+
+
+def peak(t, dm, err):
+    """Highest Lomb-Scargle peak in 10-75 min periods: frequency, power, Baluev FAP, model amplitude."""
+    f = np.arange(FMIN, FMAX, 1 / (5 * (t.max() - t.min())))
+    ls = LombScargle(t, dm, err)
+    p = ls.power(f, method="fast", assume_regular_frequency=True)  # np.arange grid is regular
     k = int(np.argmax(p))
     fap = float(ls.false_alarm_probability(p[k], minimum_frequency=FMIN, maximum_frequency=FMAX))
-    y = ls.model(bjd, f[k])
-    return {"source_id": sid, "ztf": "OK", "n_ztf": len(z), "f_ztf": float(f[k]), "p_ztf_min": 1440 / f[k],
-            "power": float(p[k]), "fap": fap, "amp_ztf": float(y.max() - y.min())}
+    y = ls.model(t, f[k])
+    return {"f_ztf": float(f[k]), "p_ztf_min": 1440 / f[k], "power": float(p[k]), "fap": fap,
+            "amp_ztf": float(y.max() - y.min())}
 
 
 def match(f_ztf, f_ref):

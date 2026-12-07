@@ -45,6 +45,12 @@ def test_single_outlier_is_artefact():
     assert stats(synth(v))["verdict"] == "ARTEFACT_LIKE"
 
 
+def test_two_bad_epochs_at_one_end_is_artefact():
+    v = np.random.default_rng(4).normal(0, 2, 40)
+    v[[5, 25]] = 700.0  # two separate bad epochs, nothing in between (TYC 2059-363-1 pattern)
+    assert stats(synth(v))["verdict"] == "ARTEFACT_LIKE"
+
+
 def test_outlier_contradicted_by_its_pair_is_rejected():
     rng = np.random.default_rng(3)
     t = np.sort(rng.uniform(0, 2000, 30))

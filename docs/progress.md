@@ -1,5 +1,12 @@
 # Progress log
 
+## 2026-12-07, session 11: first non-dimming candidates; ARI bottleneck bypassed
+- **Tiers after the 60-star ATLAS batch: A 16, B 27, C 125** (was A 7, B 31, C 136). About half of the A list carries a DR4 class (YSO, LPV, CV, ECL) that may explain the fade; the strongest unexplained ones are Gaia20dhm, Gaia20emj, Gaia21foy, Gaia19bis, Gaia23btd and Gaia19and.
+- **RV channel (#44e): 12 new single-lined binary candidates.** Ranking by amplitude gave 30/30 bad transits. Ranking by robust scatter gave 18 orbit-like stars. 4 of them have Gaia DR3 SB1 orbits, and our periods match 3 of those to < 0.1% (the fourth at 2P), which is an independent check of the method. Three candidates have ~1-day periods and minimum companion masses of 0.07-0.11 Msun (brown-dwarf desert). Side finding: those 4 DR3 orbits have no DR4 NSS solution.
+- **Root cause of the slow ARI queries:** vari_* range queries take ~600-900 s however small the range (a full scan each). Fix: read the public bulk parquet files column-wise (`gaia_bulk.scan`). A classifier test read 8 files in 8 s (0.01 GB); VariSummary is 135 GB on disk but only ~2.5 GB in the needed columns. This unblocks the rare-class search (#48) and the FGK-dwarf dimmer search (#47).
+- **Running:** full classifier scan, then `blap_channel.py` (`logs/rare_scan.out`, `logs/rare48_after.out`); v5 vari_summary scan, then the FGK population cut (`logs/v5_after.out`); ZTF injection-recovery for the BLAP period test (`logs/blap_inject2.out`).
+- Review: `docs/review_2026-12-07_session10.md`.
+
 ## 2026-12-07, session 10: three non-dimming channels tested; two stopped by their own checks, one redirected
 - **RV anomalies (#44c, #44d):** the first population (G_RVS < 13) was mostly a pipeline artefact that the DPAC paper documents (Lobel+2026 §2.4.1: faint-star template mismatch, spurious ±200-300 km/s amplitude shoulders). We had not read that section before setting cuts. Cut moved to G_RVS <= 12; BH1 is lost as a control, BH2 kept. New epoch-RV verifier from the bulk CDN (`src/rv_epochs.py`, 6/6 tests). It rejects single bad transits using the field-of-view pair 106 min apart, and recovers BH1's 185-d period from DR4 epochs alone. BH1's own DR4 summary amplitude (266.7 km/s) is set by one bad transit; its true peak-to-peak is ~135 km/s.
 - **VIMs (#45): stopped.** The pre-registered validity test failed (VIM axes vs resolved neighbours: 0.31 aligned, random 0.33). The test itself was poorly designed: VIM companions are usually unresolved. Recorded so it is not retried.

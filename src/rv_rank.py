@@ -30,11 +30,16 @@ def m2_min(k_kms, p_days, m1):
     return m2
 
 
-def main(top=200):
+def main(top=200, robust=False):
     d = pd.read_csv(RESULTS / "rv_anomalies.csv", dtype={"source_id": "int64"})
     n0 = len(d)
     d = d[(d.abs_g > 3.5) & d.bp_rp.between(0.5, 1.6) & (d.vbroad.isna() | (d.vbroad < 30)) & d.t_teff.between(4000, 7000)].copy()
     d["score"] = d.rv_amp / d.rv_err.clip(lower=1)
+    if robust:  # #44e: amplitude ranking selected single bad transits (29/30 ARTEFACT_LIKE in #44d)
+        # rank by scatter, which one transit cannot inflate much; drop stars whose peak-to-peak is far
+        # larger than their scatter (one transit with n ~ 30 gives amp/sd ~ 5.5; BH2 4.4; a sinusoid 2.8)
+        d = d[d.rv_amp / d.rv_sd < 4.5].copy()
+        d["score"] = d.rv_sd / d.rv_err.clip(lower=1)
     d["m1"] = m1_from_mg(d.abs_g)
     d["m2_min_1d"] = m2_min(d.rv_amp / 2, 1.0, d.m1)
     d = d.sort_values("score", ascending=False)
@@ -56,7 +61,7 @@ def main(top=200):
         best.append({"source_id": r.source_id, "simbad_id": m.main_id.iloc[0] if len(m) else None,
                      "simbad_otype": m.otype.iloc[0] if len(m) else None, "simbad_nbref": m.nbref.iloc[0] if len(m) else None})
     t = t.merge(pd.DataFrame(best), on="source_id", how="left")
-    save_csv(t, RESULTS / "rv_top.csv")
+    save_csv(t, RESULTS / ("rv_top_robust.csv" if robust else "rv_top.csv"))
     print(t.simbad_otype.fillna("NOT_IN_SIMBAD").value_counts().head(15).to_string())
     cols = ["source_id", "gmag", "abs_g", "bp_rp", "rv_amp", "rv_err", "n_rv", "rv_span", "vbroad", "score", "m2_min_1d",
             "simbad_id", "simbad_otype"]
@@ -65,4 +70,5 @@ def main(top=200):
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    main(robust="--robust" in sys.argv)

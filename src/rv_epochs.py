@@ -14,8 +14,9 @@ Per star:
   3. amp_clean = peak-to-peak of epoch RVs; n_hi / n_lo = epochs in the top / bottom 40% of that range
      (a single bad epoch is alone at its end); p_const = chi-square probability of a constant RV.
   4. information only: Lomb-Scargle period (0.5-2000 d), K and mass function of the best sinusoid.
-Verdict ORBIT_CANDIDATE if amp_clean >= 40 km/s, n_hi >= 2, n_lo >= 2 and p_const < 1e-10; else ARTEFACT_LIKE.
-Output: results/rv_epochs.csv. Usage: python src/rv_epochs.py [top_n]
+Verdict ORBIT_CANDIDATE if amp_clean >= 40 km/s, n_hi >= 2, n_lo >= 2, n_mid >= 2 (epochs in the middle
+60% of the range) and p_const < 1e-10; else ARTEFACT_LIKE.
+Output: results/rv_epochs*.csv. Usage: python src/rv_epochs.py [top_n] [rv_top*.csv]
 """
 import sys
 
@@ -34,7 +35,12 @@ PAIR_DT = 0.3  # days
 
 
 def clean(d):
-    return d[d.radial_velocity.notna() & d.radial_velocity_error.notna()].sort_values("obs_time_rv").reset_index(drop=True)
+    """Transits with an RV, minus those > 350 km/s from the median: the same cut DPAC uses for its robust
+    statistics (Lobel+2026 §2.4.1). Without it, transits at +-600-1300 km/s set 'amplitudes' of 1000+ km/s
+    (#44e: 5492748016027803008, 6033699112598121344)."""
+    d = d[d.radial_velocity.notna() & d.radial_velocity_error.notna()]
+    d = d[(d.radial_velocity - d.radial_velocity.median()).abs() <= 350]
+    return d.sort_values("obs_time_rv").reset_index(drop=True)
 
 
 def pair_reject(t, v, e):
@@ -74,10 +80,13 @@ def stats(d):
     # top / bottom 40% of the range, not the median: an eccentric orbit (BH1, e = 0.45) piles its epochs on
     # one side of the median, but still visits both ends of its range more than once
     n_hi, n_lo = int((ve >= ve.max() - 0.4 * amp).sum()), int((ve <= ve.min() + 0.4 * amp).sum())
+    # a real orbit also passes through the middle of its range; a pair of bad epochs at one end does not
+    # (#44e: TYC 2059-363-1 had 2 epochs near +700 km/s, 43 near 0 and none between)
+    n_mid = int(((ve > ve.min() + 0.2 * amp) & (ve < ve.max() - 0.2 * amp)).sum())
     wm = np.sum(ve / ee ** 2) / np.sum(1 / ee ** 2)
     p_const = float(chi2.sf(np.sum(((ve - wm) / ee) ** 2), len(ve) - 1))
     out = {"n": len(v), "n_rejected": int(bad.sum()), "n_epochs": len(ve), "amp_raw": float(np.ptp(v)), "amp_clean": float(amp),
-           "n_hi": n_hi, "n_lo": n_lo, "p_const": p_const, "span_d": float(te.max() - te.min())}
+           "n_hi": n_hi, "n_lo": n_lo, "n_mid": n_mid, "p_const": p_const, "span_d": float(te.max() - te.min())}
     if len(ve) >= 6:
         ls = LombScargle(te, ve, ee)
         f, p = ls.autopower(minimum_frequency=1 / 2000, maximum_frequency=1 / 0.5, samples_per_peak=10)
@@ -86,20 +95,20 @@ def stats(d):
         K = float((y.max() - y.min()) / 2)
         out.update({"period_d": float(1 / f[k]), "ls_power": float(p[k]), "K": K,
                     "f_m": (1 / f[k]) * DAY * (K * 1e3) ** 3 / (2 * np.pi * G) / MSUN})
-    ok = amp >= 40 and n_hi >= 2 and n_lo >= 2 and p_const < 1e-10
+    ok = amp >= 40 and n_hi >= 2 and n_lo >= 2 and n_mid >= 2 and p_const < 1e-10
     out["verdict"] = "ORBIT_CANDIDATE" if ok else "ARTEFACT_LIKE"
     return out
 
 
-def main(top=30):
-    t = pd.read_csv(RESULTS / "rv_top.csv", dtype={"source_id": "int64"}).head(top)
+def main(top=30, src="rv_top.csv"):
+    t = pd.read_csv(RESULTS / src, dtype={"source_id": "int64"}).head(top)
     got = gaia_bulk.fetch(t.source_id.tolist(), cols=COLS, outdir=OUT, product="rv_single")
     rows = [{"source_id": s, **stats(clean(got[s]))} if s in got else {"source_id": s, "verdict": "NO_EPOCHS"}
             for s in t.source_id]
     r = t.merge(pd.DataFrame(rows), on="source_id", how="left")
-    save_csv(r, RESULTS / "rv_epochs.csv")
+    save_csv(r, RESULTS / src.replace("rv_top", "rv_epochs"))
     print(r.verdict.value_counts().to_string())
-    cols = ["source_id", "gmag", "abs_g", "bp_rp", "rv_amp", "n", "n_rejected", "n_epochs", "amp_clean", "n_hi", "n_lo",
+    cols = ["source_id", "gmag", "abs_g", "bp_rp", "rv_amp", "n", "n_rejected", "n_epochs", "amp_clean", "n_hi", "n_lo", "n_mid",
             "p_const", "period_d", "K", "f_m", "verdict", "simbad_id", "simbad_otype"]
     pd.set_option("display.width", 250)
     print(r[[c for c in cols if c in r]].round(3).to_string(index=False))
@@ -107,4 +116,4 @@ def main(top=30):
 
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]) if len(sys.argv) > 1 else 30)
+    main(int(sys.argv[1]) if len(sys.argv) > 1 else 30, sys.argv[2] if len(sys.argv) > 2 else "rv_top.csv")

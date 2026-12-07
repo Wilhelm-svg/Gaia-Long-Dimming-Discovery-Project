@@ -1,0 +1,4 @@
+-- service: https://gaia.ari.uni-heidelberg.de/tap
+-- fetched: 2026-12-07 10:36:26
+SELECT source_id, ra, dec, phot_g_mean_mag AS g FROM gaiadr4.gaia_source
+        WHERE 1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 188.60459398777897, -19.11733774887964, 0.0033333333333333335))
