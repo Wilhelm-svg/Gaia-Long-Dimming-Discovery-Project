@@ -1,0 +1,61 @@
+# Lessons learned, days 1-3 (2026-12-08)
+
+Updates `review_2026-12-07_retrospective.md` (trials #1-#43) with trials #44-#60. Every number points to
+`docs/trial_log.md`. Each lesson is a rule we now follow.
+
+## 1. Results so far
+| Track | Best result | Status |
+|---|---|---|
+| Fading stars (alerts, #1-#43) | 6 tier-A leads (Gaia20dhm, Gaia20emj, Gaia23btd, Gaia19dpn, Gaia19bis, Gaia20bwc) | written up in `candidates.md`; no new work since day 2 |
+| RV binaries (#44) | 5 new SB1 Keplerian orbits with no DR4 NSS solution (#44h) | done |
+| Rare classifier classes (#49-#52) | 140 new hot-subdwarf candidates (67 composite); 8 WR candidates absent from the WR catalogue | done, need spectra |
+| **Dark companions (#54-#63)** | **584 massive (1.3-2.2 Msun) dark-companion candidates; 28 whose Gaia RVs follow the astrometric orbit's phase, shape and dark-companion amplitude (permutation-tested, Bonferroni over 318); 0 ADS papers for any; 3798169910636154368 also confirmed by LAMOST and DESI** | strongest track; follow-up list in `followup_targets.md` |
+
+## 2. What works (keep doing)
+| Practice | Evidence |
+|---|---|
+| **One physical formula before any ML.** | The astrometric mass function f = (alpha/parallax)^3 / P^2, one line, recovered Gaia BH1-3 within 15% and 7 of DPAC's 26 DR4 black holes (#54b), and 34 of 50 El-Badry+2024 neutron-star systems (#54c). No model was trained. |
+| Copying a validated published method, then adding one new observable | El-Badry+2024 RV validation -> #55; Shahaf+2019 triple argument -> #57; Price-Whelan's Joker linear trick -> #44h. Each worked on its first controls. |
+| Positive controls and ordinary-object baselines in every test | Caught: missing G_RVS rule (#55 v1, controls 14/29), a validation design flaw (#57), weak GALEX test (#56 baseline scatter 0.44 mag). |
+| Pre-registering thresholds, logging failures | 60 trials logged, including 6 failed validations; nothing is claimed that its own pre-registered test did not support. |
+| Independent instruments decide | One DESI spectrum and three LAMOST nights did more than three Gaia-only checks (#58, #60). |
+| Using two independent Gaia instruments against each other | With the right reference epoch, the astrometric orbit predicts the RV curve's phase and shape; 51/53 binaries and all 17 candidates match (abs(r) > 0.9, #61). That turns "RVs vary at the right period" into a near parameter-free test. |
+| Targeted extraction instead of bulk download | 63,211 DESI stars x Gaia in 2 minutes through a server-side crossmatch (NOIRLab); DR4 NSS tables kept locally (5.9M rows). |
+| Root-causing "outages" | DataLink (DR3 parameters), NOIRLab (missing anonymous token), CADC (moved domain), VizieR China-VO (http only), SIMBAD (different host name). None was really down. |
+
+## 3. What did not work (stop doing)
+| Problem | Cost | Rule now |
+|---|---|---|
+| **A 400-day time-conversion bug** (MJD - 54797 instead of MJD - 55197) in new code | A false 8-sigma "DESI contradiction"; the best candidate was demoted for a day (#58) | One tested conversion (`src/gaia_time.py`). A surprising cross-instrument mismatch is first checked for time and unit bugs (`candidate_checklist.md` #8). |
+| Choosing a threshold after seeing the controls | 15 of 17 dark companions rest on the exploratory G_RVS <= 12.5 limit (#55) | Exploratory limits must be re-tested on fresh data (#59 does this). |
+| Physics labels before the population test | "611 neutron stars" (#54b) became "584 massive compact companions" once the mass distribution showed no gap (#54c) | Population shape before class labels. |
+| Validation rules that test the wrong branch of a model | #57's smallest-R rule failed on ordinary binaries | Write the validation from the physics of the control objects, not of the candidates. |
+| Unsupervised anomaly scores as a gate | Gaia20dhm at the 67th weirdness percentile (#41) | ML ranks within a channel; it never removes objects alone. |
+| Summary statistics as selection | 315/372 red-dwarf hits had no real fade (#37) | Summary statistics pre-select; epoch data decide. |
+| Photometric proxies for mass | Photometric mass ratio did not predict massive companions (2.5% vs 2.6%, #53) | Drop proxies that fail their first baseline. |
+| Process handling | Stopping a terminal left `bg.py` children running; a stale run nearly overwrote fresh results | Check and kill child PIDs; print per-item progress in long loops. |
+| **Carrying a DR3 convention into DR4** (t_periastron reference epoch J2016.0; DR4 uses J2017.5) | #55's periastron comparison failed even for controls and was shelved as "unresolved" for a day | When a comparison fails for the controls too, scan the suspected constant (#61 found J2017.5 in one run). Every release-dependent constant lives in `gaia_time.py`. |
+| Tests that cannot fail | #59 passed 113/113, but with K ~ 10 km/s and tolerance 14 km/s a random phase passes 98% of the time | Pre-register an informativeness requirement (chance agreement < 50%) next to the pass rate. |
+
+## 4. Where simple beat complex in our own work
+- The one-line astrometric mass function matched DPAC's dedicated black-hole pipeline on 7 of their 26 systems and reproduced published masses within 15% (#54b).
+- A linear least-squares grid (The Joker's trick) gave Keplerian orbits that matched DR3 on 3 of 4 controls (#44h) without MCMC.
+- A fixed-period sinusoid/Keplerian with two linear parameters was enough to confirm 17 orbits from Gaia RVs (#55).
+- RF "weirdness" (the only ML ranker we tried at scale) was the weakest selector we used (#41).
+So far no task needed a model more complex than least squares. ML stays available for a problem where a
+simple baseline has been measured first and found wanting.
+
+## 5. Principles, re-graded
+| # | Principle | Day 2 | Day 3 | Change |
+|---|---|---|---|---|
+| 1 | Unexplored first | B | A- | DR4 astrometric orbits are 6 days old; no public dark-companion triage of them exists. |
+| 2 | Discovery probability | C | B+ | Moved effort to the track with the best yield per hour. |
+| 3 | Resources | A | A | NOIRLab server-side crossmatch; local NSS tables. |
+| 4 | Learn from others | B | A- | Every dark-companion step copies a published method. |
+| 5 | Rigor | A- | B+ | Pre-registration held, but the time bug reached a written verdict before it was caught. |
+| 6 | AI/ML | C | C | Deliberately: simple physics models beat the ML we tried. |
+| 7 | Question assumptions | B | B+ | NS label rejected by our own population test. |
+| 8 | Biases, look-elsewhere | B | B | 2-sigma robustness and baselines, but no formal FDR over the 584. |
+| 9 | Curiosity | D | C+ | WR, sdB, BLAP, SB1 channels opened; fading leads paused. |
+| 10 | Repetition | A | A- | Reusable modules; the time conversion was duplicated by hand (fixed). |
+| 11 | Timeframe | B | B | Day 3 of ~14; one well-supported candidate and a ranked list of 17. |

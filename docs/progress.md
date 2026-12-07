@@ -1,5 +1,34 @@
 # Progress log
 
+## 2026-12-08, session 22: our "DESI contradiction" was our bug; the candidate is confirmed twice
+- **#58 retracted.** The DESI mismatch for 3798169910636154368 came from converting MJD to Gaia time with
+  MJD - 54797 instead of MJD - 55197 (400 days). With the right time, DESI (2022) sits on the Gaia orbit
+  (residual -1.8 km/s, tolerance 13.4). `src/gaia_time.py` now holds the only conversion, with tests.
+- **#60: LAMOST DR6 medium-resolution spectra (2018, 3 nights, 32 spectra) also sit on the Gaia orbit**
+  (3/3, offset -6 km/s, the usual LAMOST zero point). The combined Gaia + LAMOST + DESI periodogram peaks at
+  48.637 d, the astrometric period (FAP 1e-15).
+- So 3798169910636154368 is an M dwarf (0.62 Msun) orbited every 48.6 d, nearly circularly (e = 0.07), by a
+  dark 1.34-1.41 Msun companion, with the orbit confirmed by Gaia astrometry, Gaia RVs, LAMOST and DESI.
+  No paper mentions it (ADS, #56); no hot WD in GALEX (#56); a twin-M-dwarf inner pair is excluded (#57).
+- New bulk source: 63,211 bright Gaia stars with single-night DESI DR1 spectra (`data/desi_dr1_bright.parquet`,
+  2 min via NOIRLab); 2,105 of them have quality DR4 astrometric orbits. Used as a baseline in #59.
+- How the bug was caught: a second independent instrument (LAMOST) gave an absurd +42 km/s zero point.
+  Lesson: when a result surprises, suspect units and time systems first; one tested conversion function.
+- **#59 DESI baseline: 113/113 ordinary binaries consistent, but the test is weak** (their K ~ 10 km/s is below
+  the 14 km/s tolerance; only 8 informative cases, all consistent). No evidence against Gaia epoch-RV orbits
+  up to G_RVS 13, but no proof either.
+- **#61: second root cause found. DR4 t_periastron is counted from J2017.5, not J2016.0.** A scan of the
+  reference epoch put 51/53 binaries' RV curves on their astrometric orbits (abs(r) > 0.9) at exactly J2017.5.
+  All 17 candidates match in phase and shape, not only period. This unlocks #62: a 2-parameter, phase-locked
+  RV test that artefacts cannot pass, applied to all 584 candidates with no brightness cut.
+- **#62/#63: 28 dark companions now pass the phase-locked test** (318 candidates had >= 8 RV epochs). All 28
+  survive a 20,000-permutation false-alarm test with Bonferroni over the 318 (controls 12/12). 14 of them are
+  new (fainter than the #55 limit); all 14 have 0 ADS papers. Masses 1.30-1.59 Msun, periods 11-1460 d.
+  `results/dark28.csv`, `docs/followup_targets.md`.
+- Honest limit: the controls fail validation (a) above G_RVS 12.5 (2/18) by *non-detection*, never by a wrong
+  amplitude, so the test is conservative there: real dark companions among the fainter candidates are missed,
+  but the 28 that pass are not made up.
+
 ## 2026-12-07, session 21: DataLink fixed; triples ruled out for 11 of the 17 dark companions (#57)
 - **Gaia DataLink works.** Root cause was our DR3-style request; DR4 needs `RELEASE=Gaia DR4`, bare source_ids
   and `DATA_STRUCTURE=DATAMODEL_GAIA`. Its epoch RVs are identical to the bulk-CDN copies for 17/17 stars.

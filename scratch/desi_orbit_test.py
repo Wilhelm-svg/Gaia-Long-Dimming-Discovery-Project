@@ -13,7 +13,7 @@ from rv_kepler import kepler_E  # noqa: E402
 from triple_test import rv_epochs_dl  # noqa: E402
 
 SID, MJD, RV_DESI, E_DESI = 3798169910636154368, 59638.328866, 105.780035, 0.277026
-T_DESI = MJD - 54797.0  # obs_time_rv = BJD - 2455197.5; MJD = JD - 2400000.5
+T_DESI = MJD - 55197.0  # obs_time_rv = BJD - 2455197.5 = MJD - 55197 (v1 used 54797: bug, 400 d off)
 RNG = np.random.default_rng(58)
 
 

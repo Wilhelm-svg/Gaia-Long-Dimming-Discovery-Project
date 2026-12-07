@@ -233,3 +233,50 @@ ads_api,HTTP,https://api.adsabs.harvard.edu/v1/search/query?q=star,200.0,True,1.
 vsx,HTTP,https://vsx.aavso.org/index.php?view=api.object&ident=RCB&format=json,200.0,True,1.3,"{""VSXObject"":[]}",2026-12-07T21:58
 mast_api,HTTP,https://mast.stsci.edu/api/v0/invoke,200.0,True,1.6,"{""resolvedCoordinate"":[{""searchString"":""m101"",""resolver"":""SIMBAD"",""cached"":true,",2026-12-07T21:58
 arxiv,HTTP,https://export.arxiv.org/api/query?search_query=all:Gaia&max_results=1,200.0,True,0.4,"<?xml version='1.0' encoding='UTF-8'?> <feed xmlns:opensearch=""http://a9.com/-/s",2026-12-07T21:58
+esa_gaia,TAP,https://gea.esac.esa.int/tap-server/tap,200.0,True,2.7,table_name public.igsl_source_catalog_ids,2026-12-07T23:24
+ari_gaia,TAP,https://gaia.ari.uni-heidelberg.de/tap,200.0,True,3.9,"table_name ""TAP_SCHEMA.schemas""",2026-12-07T23:24
+aip_gaia,TAP,https://gaia.aip.de/tap,200.0,False,2.2,<!DOCTYPE html> <head> <title>Leibniz-Institut f&uuml;r Astrophysik Potsdam,2026-12-07T23:24
+gavo_dc,TAP,https://dc.g-vo.org/tap,200.0,True,2.8,table_name gcns.main,2026-12-07T23:24
+cadc,TAP,https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/argus,200.0,True,2.7,table_name tap_schema.schemas,2026-12-07T23:24
+cadc_youcat,TAP,https://ws-uv.canfar.net/youcat,200.0,True,22.7,table_name cfht.kidslens,2026-12-07T23:24
+noirlab_datalab,TAP,https://datalab.noirlab.edu/tap,,False,91.5,"HTTPSConnectionPool(host='datalab.noirlab.edu', port=443): Read timed out. (read",2026-12-07T23:24
+irsa,TAP,https://irsa.ipac.caltech.edu/TAP,200.0,True,1.6,table_name xmm_cat_s05,2026-12-07T23:24
+mast_panstarrs,TAP,https://mast.stsci.edu/vo-tap/api/v0.1/ps1dr2,200.0,True,53.6,"<?xml version=""1.0"" encoding=""utf-8""?> <!-- Produced with MAST VOTable encoder v",2026-12-07T23:24
+mast_caom,TAP,https://mast.stsci.edu/vo-tap/api/v0.1/caom,200.0,True,32.7,"<?xml version=""1.0"" encoding=""utf-8""?> <!-- Produced with MAST VOTable encoder v",2026-12-07T23:24
+heasarc,TAP,https://heasarc.gsfc.nasa.gov/xamin/vo/tap,200.0,True,3.1,"<?xml version=""1.0""?> <VOTABLE xmlns=""http://www.ivoa.net/xml/VOTable/v1.3"" xsi:",2026-12-07T23:24
+ned,TAP,https://ned.ipac.caltech.edu/tap,200.0,True,1.8,"table_name ""TAP_SCHEMA.schemas""",2026-12-07T23:24
+esasky,TAP,https://sky.esa.int/esasky-tap/tap,503.0,False,2.1,"<!DOCTYPE HTML PUBLIC ""-//IETF//DTD HTML 2.0//EN""> <html><head> <title>503 Servi",2026-12-07T23:24
+eso_cat,TAP,https://archive.eso.org/tap_cat,200.0,True,2.2,table_name safcat.UltraVISTA_V3,2026-12-07T23:24
+skymapper,TAP,https://api.skymapper.nci.org.au/public/tap,200.0,True,3.0,table_name dr3.master,2026-12-07T23:24
+simbad_cds,TAP,https://simbad.cds.unistra.fr/simbad/sim-tap,404.0,False,1.2,"<!doctype html> <html lang=""en""> <head> <meta charset=""utf-8""> <meta name=""v",2026-12-07T23:24
+simbad_idia,TAP,https://simbad.idia.ac.za/simbad/sim-tap,200.0,True,0.5,"table_name ""basic""",2026-12-07T23:24
+simbad_harvard,TAP,https://simbad.harvard.edu/simbad/sim-tap,200.0,True,1.6,"table_name ""basic""",2026-12-07T23:24
+simbad_cfa,TAP,https://simbad.cfa.harvard.edu/simbad/sim-tap,200.0,True,1.5,"table_name ""basic""",2026-12-07T23:24
+tapvizier_cds,TAP,https://tapvizier.cds.unistra.fr/TAPVizieR/tap,,False,21.6,"HTTPSConnectionPool(host='tapvizier.cds.unistra.fr', port=443): Max retries exce",2026-12-07T23:24
+tapvizier_idia,TAP,https://tapvizier.idia.ac.za/TAPVizieR/tap,,False,0.2,"HTTPSConnectionPool(host='tapvizier.idia.ac.za', port=443): Max retries exceeded",2026-12-07T23:24
+vizier_idia_tap,TAP,https://vizier.idia.ac.za/TAPVizieR/tap,404.0,False,0.4,"<!DOCTYPE HTML PUBLIC ""-//W3C//DTD HTML 4.01//EN"" ""http://www.w3.org/TR/html4/st",2026-12-07T23:24
+tapvizier_harvard,TAP,https://tapvizier.cfa.harvard.edu/TAPVizieR/tap,,False,0.3,"HTTPSConnectionPool(host='tapvizier.cfa.harvard.edu', port=443): Max retries exc",2026-12-07T23:24
+vizier.cds.unistra.fr,VizieR,https://vizier.cds.unistra.fr/viz-bin/asu-tsv?-source=I/239/hip_main&-out.max=1&-out=HIP,404.0,False,2.0,"<!doctype html> <html lang=""en""> <head> <meta charset=""utf-8""> <meta name=""v",2026-12-07T23:24
+vizier.u-strasbg.fr,VizieR,https://vizier.u-strasbg.fr/viz-bin/asu-tsv?-source=I/239/hip_main&-out.max=1&-out=HIP,404.0,False,2.0,"<!doctype html> <html lang=""en""> <head> <meta charset=""utf-8""> <meta name=""v",2026-12-07T23:24
+vizier.cfa.harvard.edu,VizieR,https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=I/239/hip_main&-out.max=1&-out=HIP,200.0,True,1.7,# # VizieR Astronomical Server vizier.cfa.harvard.edu # Date: 2026-12-07T21,2026-12-07T23:24
+vizier.iucaa.in,VizieR,https://vizier.iucaa.in/viz-bin/asu-tsv?-source=I/239/hip_main&-out.max=1&-out=HIP,,False,21.1,"HTTPSConnectionPool(host='vizier.iucaa.in', port=443): Max retries exceeded with",2026-12-07T23:24
+vizier.nao.ac.jp,VizieR,http://vizier.nao.ac.jp/viz-bin/asu-tsv?-source=I/239/hip_main&-out.max=1&-out=HIP,,False,21.0,"HTTPConnectionPool(host='vizier.nao.ac.jp', port=80): Max retries exceeded with ",2026-12-07T23:24
+vizier.inasan.ru,VizieR,https://vizier.inasan.ru/viz-bin/asu-tsv?-source=I/239/hip_main&-out.max=1&-out=HIP,,False,4.3,"HTTPSConnectionPool(host='vizier.inasan.ru', port=443): Max retries exceeded wit",2026-12-07T23:24
+vizier.idia.ac.za,VizieR,https://vizier.idia.ac.za/viz-bin/asu-tsv?-source=I/239/hip_main&-out.max=1&-out=HIP,200.0,True,4.2,# # VizieR Astronomical Server vizier.idia.ac.za # Date: 2026-12-07T21:21:2,2026-12-07T23:24
+vizier.china-vo.org,VizieR,http://vizier.china-vo.org/viz-bin/asu-tsv?-source=I/239/hip_main&-out.max=1&-out=HIP,200.0,True,26.5,# # VizieR Astronomical Server vizier.china-vo.org # Date: 2026-12-07T21:21,2026-12-07T23:24
+gaia_datalink_dr4,HTTP,https://gea.esac.esa.int/data-server/data?RETRIEVAL_TYPE=EPOCH_PHOTOMETRY&ID=4373465352415301632&RELEASE=Gaia+DR4&DATA_STRUCTURE=DATAMODEL_GAIA&FORMAT=csv&LINKING_PARAMETER=SOURCE_ID&VALID_DATA=false,200.0,True,25.8,"solution_id,source_id,transit_id,g_n_obs,g_obs_time,g_flux,g_flux_error,g_flux_o",2026-12-07T23:24
+cds_hips2fits,HTTP,https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS/P/DSS2/color&ra=262.1712&dec=-0.5809&fov=0.02&width=64&height=64&format=jpg,200.0,True,2.1,���� BWCSAXES = 2 / Number of coordinate axes,2026-12-07T23:24
+cds_mocserver,HTTP,https://alasky.cds.unistra.fr/MocServer/query?ID=CDS/I/355/gaiadr3&get=record&fmt=json,200.0,True,2.0,"[ { ""ID"":""CDS/I/355/gaiadr3"", ""publisher_id"":""ivo://CDS"", ""obs_id"":""I/355/gaiadr",2026-12-07T23:24
+sesame_idia,HTTP,https://vizier.idia.ac.za/viz-bin/nph-sesame/-ox/?Vega,200.0,True,1.0,"<?xml version=""1.0"" encoding=""UTF-8""?> <Sesame xmlns:xsi=""http://www.w3.org/2001",2026-12-07T23:24
+sdss_skyserver,HTTP,https://skyserver.sdss.org/dr17/SkyServerWS/SearchTools/SqlSearch?cmd=SELECT+TOP+1+apogee_id+FROM+apogeeStar&format=csv,200.0,True,2.0,#Table1 apogee_id 19140272-1554055,2026-12-07T23:24
+noirlab_rest,HTTP,https://datalab.noirlab.edu/query/query,200.0,False,2.9,ra 0,2026-12-07T23:24
+irsa_dust,HTTP,https://irsa.ipac.caltech.edu/cgi-bin/DUST/nph-dust?locstr=262.1712+-0.5809+equ+j2000&regSize=2.0,200.0,True,2.4,"<?xml version=""1.0""?> <results status=""ok""> <input> <objname> 262.171",2026-12-07T23:24
+gaia_bulk_cdn,HTTP,https://cdn.gea.esac.esa.int/Gaia/gdr4/_catalogue_sizes.txt,200.0,True,1.7,"NOTE: All sizes are in SI units, e.g., multiples of 1000 bytes, rather than bina",2026-12-07T23:24
+gsaweb_alerts,HTTP,https://gsaweb.ast.cam.ac.uk/alerts/alertsindex,,False,21.0,"HTTPSConnectionPool(host='gsaweb.ast.cam.ac.uk', port=443): Max retries exceeded",2026-12-07T23:24
+ztf_lc_api,HTTP,https://irsa.ipac.caltech.edu/cgi-bin/ZTF/nph_light_curves?POS=CIRCLE+262.1712+-0.5809+0.0004&FORMAT=csv,200.0,True,81.5,"oid,expid,hjd,mjd,mag,magerr,catflags,filtercode,ra,dec,chi,sharp,filefracday,fi",2026-12-07T23:24
+asassn_v3,HTTP,https://asassn-v3.ifa.hawaii.edu/,200.0,True,2.2,"<!doctype html> <html lang=""en""> <head> <meta charset=""utf-8""> <meta name=""viewp",2026-12-07T23:24
+atlas_fp,HTTP,https://fallingstar-data.com/forcedphot/,200.0,True,1.6,"<!DOCTYPE html> <html lang=""en""> <head> <meta char",2026-12-07T23:24
+ads_api,HTTP,https://api.adsabs.harvard.edu/v1/search/query?q=star,200.0,True,1.8,"{""responseHeader"": {""status"": 0, ""QTime"": 13, ""params"": {""q"": ""star"", ""fl"": ""id,",2026-12-07T23:24
+vsx,HTTP,https://vsx.aavso.org/index.php?view=api.object&ident=RCB&format=json,200.0,True,1.5,"{""VSXObject"":[]}",2026-12-07T23:24
+mast_api,HTTP,https://mast.stsci.edu/api/v0/invoke,200.0,True,6.9,"{""resolvedCoordinate"":[{""searchString"":""m101"",""resolver"":""SIMBAD"",""cached"":true,",2026-12-07T23:24
+arxiv,HTTP,https://export.arxiv.org/api/query?search_query=all:Gaia&max_results=1,200.0,True,1.1,"<?xml version='1.0' encoding='UTF-8'?> <feed xmlns:opensearch=""http://a9.com/-/s",2026-12-07T23:24

@@ -29,7 +29,7 @@ from tap import DATA, RESULTS, query, save_csv
 
 OMEGAS = np.linspace(0, 2 * np.pi, 36, endpoint=False)
 PHASES = np.linspace(0, 1, 48, endpoint=False)
-J2016 = 2191.5  # t_periastron is days from J2016.0 (BJD 2457389.0); obs_time_rv is BJD - 2455197.5
+J2016 = 2739.375  # DR4 t_periastron is days from J2017.5 (not J2016.0 as first assumed; #61); name kept
 
 
 def fit_fixed(t, v, e_rv, P, ecc):

@@ -11,5 +11,6 @@ An object is called a **lead** when a score flags it. It becomes a **candidate**
 | 5 | Has a physical explanation we can state | e.g. disk occultation (grey dip), dust (reddened dip), blend (flat RV with large amplitude), binary (RV excess); the alternatives are listed and ruled out | 4, 5 |
 | 6 | Survives the trial count | it comes from a logged trial; we note how many objects were searched; the top of a ranked list is re-measured, not trusted (winner's curse) | 8 |
 | 7 | Written up honestly | what is known, what is new, what is uncertain; no claim beyond the evidence | 5 |
+| 8 | Cross-instrument times are right | convert external MJDs only with `src/gaia_time.py` (Gaia epoch time = MJD - 55197); a surprising mismatch with another instrument is first checked for a time or unit bug (#58/#60: a 400-d offset produced a false 8-sigma "inconsistency") | 5, 8 |
 
 Expected yield, based on SNAD's ZTF DR3 experience: about 68% of outliers are artefacts, 24% already known, 8% new. A short list of 100 leads should produce a handful of candidates.

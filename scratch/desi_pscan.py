@@ -13,7 +13,7 @@ from cc_rvtest import fit_fixed  # noqa: E402
 from rv_kepler import kepler_E  # noqa: E402
 from triple_test import rv_epochs_dl  # noqa: E402
 
-SID, RV_DESI, E_DESI, T_DESI, e = 3798169910636154368, 105.780035, 0.277026, 59638.328866 - 54797.0, 0.069
+SID, RV_DESI, E_DESI, T_DESI, e = 3798169910636154368, 105.780035, 0.277026, 59638.328866 - 55197.0, 0.069  # v1 used 54797 (bug)
 
 
 def model(p, t, P, e):  # same as desi_orbit_test.py
