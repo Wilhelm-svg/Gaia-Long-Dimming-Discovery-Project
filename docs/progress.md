@@ -1,5 +1,12 @@
 # Progress log
 
+## 2026-12-07, session 18: the "611 NS candidates" re-examined (#54c)
+- The companion-mass distribution of 316k DR4 orbits around solar-type stars declines smoothly through
+  1.3 Msun with no gap, so Gaia alone cannot separate neutron stars from ultramassive white dwarfs. The claim
+  is downgraded to **584 new massive compact-companion candidates (126 robust at 2 sigma)**.
+- Positive control: the method recovers 34 of 50 El-Badry+2024 DR3 NS-candidate systems that have DR4 orbits.
+- Novelty sources added: Shahaf+2023 full DR3 triage table (VizieR IDIA, 101k ids) and El-Badry+2024 (arXiv HTML).
+
 ## 2026-12-07, session 17: compact-companion channel closed honestly; literature check; astrometric triage
 - **#53/#53b compact companions:** Gaia's own epoch RVs fold at the photometric period with the right phase
   (40/42 significant K within 15 deg) and reproduce DR4's spectroscopic orbits (median K error 3%, P 19/19).
