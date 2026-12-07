@@ -1,0 +1,85 @@
+#
+#   VizieR Astronomical Server vizier.idia.ac.za
+#    Date: 2026-12-07T14:43:49 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-07T14:43:49	  Query execution date
+#INFO	request=https://vizier.idia.ac.za/viz-bin/asu-tsv?-source=J%2FAJ%2F143%2F149&-c=308.946172+%2B41.379064&-c.rs=5.0&-out=%2A%2A&-out.max=20&-out.add=_r&-sort=_r&-oc.form=dec	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	-c=308.946172+41.379064,rs=5.	
+#Constraint -oc.form=dec
+
+#RESOURCE=yCat_51430149
+#Name: J/AJ/143/149
+#Title: NIR spectroscopy of Galactic Wolf-Rayet stars. II. (Shara+, 2012)
+#INFO	ivoid=ivo://cds.vizier/j/aj/143/149	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/aj/143/149	    IVOID of underlying data collection
+#INFO	creator=Shara M.M.	    First author or institution
+#INFO	cites=bibcode:2012AJ....143..149S	    Article or Data origin sources
+#INFO	journal=AJ	    Journal name
+#INFO	original_date=2012	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/AJ/143/149	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.51430149	    Dataset identifier that can be used for citation
+#INFO	publication_date=2017-06-21	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_AJ_143_149_knownWR:
+#Name: J/AJ/143/149/knownWR
+#Title: Previously identified Wolf-Rayet stars
+#Column	_r	(F5.3)	Distance from center (20 35 47.08+41 22 44.63)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	Name	(A10)	Wolf-Rayet star name	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(A11)	Hour of Right Ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A12)	Degree of Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	GLON	(F6.2)	Galactic longitude l	[ucd=pos.galactic.lon]
+#Column	GLAT	(F5.2)	Galactic latitude b	[ucd=pos.galactic.lat]
+#Column	Bmag	(F5.2)	[15.23/20.75]? NOMAD B band magnitude (from Cat. I/297)	[ucd=phot.mag;em.opt.B]
+#Column	Vmag	(F5.2)	[14.49/17.74]? NOMAD V band magnitude (from Cat I/297)	[ucd=phot.mag;em.opt.V]
+#Column	Rmag	(F5.2)	[13.31/20.02]? NOMAD R band magnitude (from Cat. I/297)	[ucd=phot.mag;em.opt.R]
+#Column	Jmag	(F6.3)	[8.61/18.08] 2MASS J magnitude	[ucd=phot.mag;em.IR.J]
+#Column	Hmag	(F6.3)	[7.99/15.06] 2MASS H magnitude	[ucd=phot.mag;em.IR.H]
+#Column	Ksmag	(F5.2)	[7.8/14.37] 2MASS Ks magnitude	[ucd=phot.mag;em.IR.K]
+#Column	u_SpT	(A2)	[ :] Uncertainty flag on SpT (G1)	[ucd=meta.code.error]
+#Column	SpT	(a22)	Wolf-Rayet spectral subtype	[ucd=src.spType]
+#Column	AKs.J	(F5.2)	? Interstellar K_s_-band extinction estimated using the 2MASS J-K_s_ color and subtype values provided in Crowther et al. (2006MNRAS.372.1407C)	[ucd=phys.absorption]
+#Column	AKs.H	(F5.2)	? Interstellar K_s_-band extinction estimated using the 2MASS H-K_s_ color and subtype values provided in Crowther et al. (2006MNRAS.372.1407C)	[ucd=phys.absorption]
+#Column	AKs	(F5.2)	? The average of the two values AKs.J and AKs.H	[ucd=phys.absorption]
+#Column	KsMag	(F5.2)	? The subtype-specific absolute magnitude derived for spectral subtypes by Crowther et al. (2006MNRAS.372.1407C)	[ucd=phot.mag;em.IR.K]
+#Column	DM	(F5.2)	? Distance modulus	[ucd=phot.mag.distMod]
+#Column	d	(F5.2)	? Heliocentric distance (with typical uncertainties of 25%)	[ucd=pos.distance;pos.heliocentric]
+#Column	RG	(F5.2)	? Galactocentric distance R_G_ (with typical uncertainties of 25%)	[ucd=pos.distance;pos.galactocentric]
+#Column	NOMAD	(I3)	Cross-match with the NOMAD catalog (Cat. I/297) within 1"	[ucd=meta.ref.url]
+#Column	2M	(A2)	Display the 2MASS data (Cutri et al. 2003, Cat. II/246)	[ucd=meta.ref.url]
+#Column	Simbad	(a6)	Simbad column added by the CDS	[ucd=meta.ref.url]
+#Table	J_AJ_143_149_newWR:
+#Name: J/AJ/143/149/newWR
+#Title: New Wolf-Rayet stars
+#Column	_r	(F5.3)	Distance from center (20 35 47.08+41 22 44.63)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	Name	(A10)	Wolf-Rayet star name	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(A11)	Hour of Right Ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A12)	Degree of Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	GLON	(F6.2)	Galactic longitude l	[ucd=pos.galactic.lon]
+#Column	GLAT	(F5.2)	Galactic latitude b	[ucd=pos.galactic.lat]
+#Column	Bmag	(F5.2)	[15.23/20.75]? NOMAD B band magnitude (from Cat. I/297)	[ucd=phot.mag;em.opt.B]
+#Column	Vmag	(F5.2)	[14.49/17.74]? NOMAD V band magnitude (from Cat I/297)	[ucd=phot.mag;em.opt.V]
+#Column	Rmag	(F5.2)	[13.31/20.02]? NOMAD R band magnitude (from Cat. I/297)	[ucd=phot.mag;em.opt.R]
+#Column	Jmag	(F6.3)	[8.61/18.08] 2MASS J magnitude	[ucd=phot.mag;em.IR.J]
+#Column	Hmag	(F6.3)	[7.99/15.06] 2MASS H magnitude	[ucd=phot.mag;em.IR.H]
+#Column	Ksmag	(F5.2)	[7.8/14.37] 2MASS Ks magnitude	[ucd=phot.mag;em.IR.K]
+#Column	u_SpT	(A2)	[ :] Uncertainty flag on SpT (G1)	[ucd=meta.code.error]
+#Column	SpT	(a22)	Wolf-Rayet spectral subtype	[ucd=src.spType]
+#Column	AKs.J	(F5.2)	? Interstellar K_s_-band extinction estimated using the 2MASS J-K_s_ color and subtype values provided in Crowther et al. (2006MNRAS.372.1407C)	[ucd=phys.absorption]
+#Column	AKs.H	(F5.2)	? Interstellar K_s_-band extinction estimated using the 2MASS H-K_s_ color and subtype values provided in Crowther et al. (2006MNRAS.372.1407C)	[ucd=phys.absorption]
+#Column	AKs	(F5.2)	? The average of the two values AKs.J and AKs.H	[ucd=phys.absorption]
+#Column	KsMag	(F5.2)	? The subtype-specific absolute magnitude derived for spectral subtypes by Crowther et al. (2006MNRAS.372.1407C)	[ucd=phot.mag;em.IR.K]
+#Column	DM	(F5.2)	? Distance modulus	[ucd=phot.mag.distMod]
+#Column	d	(F5.2)	? Heliocentric distance (with typical uncertainties of 25%)	[ucd=pos.distance;pos.heliocentric]
+#Column	RG	(F5.2)	? Galactocentric distance R_G_ (with typical uncertainties of 25%)	[ucd=pos.distance;pos.galactocentric]
+#Column	NOMAD	(I3)	Cross-match with the NOMAD catalog (Cat. I/297) within 1"	[ucd=meta.ref.url]
+#Column	2M	(A2)	Display the 2MASS data (Cutri et al. 2003, Cat. II/246)	[ucd=meta.ref.url]
+#Column	Simbad	(a6)	Simbad column added by the CDS	[ucd=meta.ref.url]

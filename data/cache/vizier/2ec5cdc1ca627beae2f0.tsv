@@ -1,0 +1,86 @@
+#
+#   VizieR Astronomical Server vizier.idia.ac.za
+#    Date: 2026-12-07T14:43:31 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-07T14:43:31	  Query execution date
+#INFO	request=https://vizier.idia.ac.za/viz-bin/asu-tsv?-source=J%2FMNRAS%2F488%2F1282&-c=304.283801+%2B41.124141&-c.rs=5.0&-out=%2A%2A&-out.max=20&-out.add=_r&-sort=_r&-oc.form=dec	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	-c=304.283801+41.124141,rs=5.	
+#Constraint -oc.form=dec
+
+#RESOURCE=yCat_74881282
+#Name: J/MNRAS/488/1282
+#Title: Variable dust emission by WC type Wolf-Rayets (Williams, 2019)
+#INFO	ivoid=ivo://cds.vizier/j/mnras/488/1282	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/mnras/488/1282	    IVOID of underlying data collection
+#INFO	creator=Williams P.M.	    First author or institution
+#INFO	cites=bibcode:2019MNRAS.488.1282W	    Article or Data origin sources
+#INFO	journal=MNRA	    Journal name
+#INFO	original_date=2019	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/MNRAS/488/1282	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.74881282	    Dataset identifier that can be used for citation
+#INFO	publication_date=2024-08-19	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Coosys	J2000_2000.000:	eq_FK5 J2000
+#Table	J_MNRAS_488_1282_table1:
+#Name: J/MNRAS/488/1282/table1
+#Title: Galactic program stars
+#Column	_r	(F4.2)	Distance from center (304.28380+41.12414)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	WR	(A6)	Running number from the Galactic Wolf-Rayet catalogue (Rosslowe & Crowther 2015MNRAS.447.2322R)	[ucd=meta.id]
+#Column	Name	(a25)	Star name	[ucd=meta.id;meta.main]
+#Column	SpType	(a8)	Wolf-Rayet spectral type (1)	[ucd=src.spType]
+#Column	W1mag	(F5.2)	NEOWISE-R W1 (3.4um) band magnitude	[ucd=phot.mag;em.IR.3-4um]
+#Column	e_W1mag	(F5.2)	Error on W1mag	[ucd=stat.error;phot.mag]
+#Column	RW1mag	(F4.1)	Long-term variability metric R for W1mag (G1)	[ucd=meta.code;src.var]
+#Column	W2mag	(F5.2)	NEOWISE-R W2 (4.6um) band magnitude	[ucd=phot.mag;em.IR.4-8um]
+#Column	e_W2mag	(F5.2)	Error on W2mag	[ucd=stat.error;phot.mag]
+#Column	RW2mag	(F4.1)	Long-term variability metric R for W2mag (G1)	[ucd=meta.code;src.var]
+#Column	f_Name	(A1)	[*dw] Flag on Name (2)	[ucd=meta.code]
+#Column	SimbadName	(a25)	Simbad column added by the CDS	[ucd=meta.id]
+#Column	_RA	(F9.5)	Right Ascension (J2000) from SIMBAD (not part of the original data)	[ucd=pos.eq.ra;meta.main]
+#Column	_DE	(F9.5)	Declination (J2000) from SIMBAD (not part of the original data)	[ucd=pos.eq.dec;meta.main]
+#Table	J_MNRAS_488_1282_table2:
+#Name: J/MNRAS/488/1282/table2
+#Title: Large Magellanic Cloud program stars
+#Column	_r	(F4.2)	Distance from center (304.28380+41.12414)[FK5/J2000], at Epoch=J2000.0	[ucd=pos.angDistance]
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	BAT99	(I3)	BAT99 identifier (NNN) (Breysacher, Azzopardi & Testor 1999A&AS..137..117B)	[ucd=meta.id]
+#Column	Name	(A8)	Star name	[ucd=meta.id;meta.main]
+#Column	SpType	(a13)	Wolf-Rayet spectral type	[ucd=src.spType]
+#Column	W1mag	(F5.2)	NEOWISE-R W1 (3.4um) band magnitude	[ucd=phot.mag;em.IR.3-4um]
+#Column	e_W1mag	(F5.2)	Error on W1mag	[ucd=stat.error;phot.mag]
+#Column	RW1mag	(F4.1)	Long-term variability metric R for W1mag (G1)	[ucd=meta.code;src.var]
+#Column	W2mag	(F5.2)	NEOWISE-R W2 (4.6um) band magnitude	[ucd=phot.mag;em.IR.4-8um]
+#Column	e_W2mag	(F5.2)	Error on W2mag	[ucd=stat.error;phot.mag]
+#Column	RW2mag	(F4.1)	Long-term variability metric R for W2mag (G1)	[ucd=meta.code;src.var]
+#Column	f_Name	(A1)	Flag on Name (1)	[ucd=meta.code]
+#Column	Simbad	(a6)	Simbad column added by the CDS	[ucd=meta.ref.url]
+#Column	_RA	(F9.5)	Right Ascension (J2000) from SIMBAD (not part of the original data)	[ucd=pos.eq.ra;meta.main]
+#Column	_DE	(F9.5)	Declination (J2000) from SIMBAD (not part of the original data)	[ucd=pos.eq.dec;meta.main]
+#Table	J_MNRAS_488_1282_table19:
+#Name: J/MNRAS/488/1282/table19
+#Title: Properties of WR stars showing variation in their dust emission, including orbital information or indications of possible binarity
+#Column	_r	(F4.2)	Distance from center (304.28380+41.12414)[FK5/J2000], at Epoch=J2000.0	[ucd=pos.angDistance]
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	Name	(a9)	Star name	[ucd=meta.id;meta.main]
+#Column	SpType	(a11)	Spectral type	[ucd=src.spType]
+#Column	Binary	(a22)	Orbital information and possible binarity	[ucd=meta.code]
+#Column	r_SpType	(A3)	? References (4)	[ucd=meta.ref;pos.frame]
+#Column	Var	(A2)	Type of variability (1)	[ucd=meta.note]
+#Column	Tmax	(a28)	Dates of IR maxima	[ucd=time.epoch]
+#Column	l_DeltaL	(A1)	Limit flag on DeltaL	[ucd=meta.code.error]
+#Column	DeltaL	(F5.2)	? Amplitude (2)	[ucd=phot.mag]
+#Column	l_Period	(A1)	[~>] Limit flag on Period	[ucd=meta.code.error;time.period]
+#Column	Period	(F5.2)	? Period of the dust emission	[ucd=time.period]
+#Column	f_Period	(A1)	Flag on Period (3)	[ucd=meta.code]
+#Column	r_Tmax	(a5)	References (4)	[ucd=meta.ref;pos.frame]
+#Column	Simbad	(a6)	Simbad column added by the CDS	[ucd=meta.ref.url]
+#Column	_RA	(F9.5)	Right Ascension (J2000) from SIMBAD (not part of the original data)	[ucd=pos.eq.ra;meta.main]
+#Column	_DE	(F9.5)	Declination (J2000) from SIMBAD (not part of the original data)	[ucd=pos.eq.dec;meta.main]

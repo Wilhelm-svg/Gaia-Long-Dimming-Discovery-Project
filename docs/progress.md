@@ -1,5 +1,11 @@
 # Progress log
 
+## 2026-12-07, session 15: independent Gaia modules as a second opinion
+- **Hot subdwarfs:** DR4 ESP-HS gives the new candidates the same median Teff as known sdBs (25,985 vs 25,300 K; 59 with data).
+- **Wolf-Rayet (#51b):** 9 candidates where the DR4 variability classifier and ESP-ELS (XP spectra) both say WR, none in SIMBAD or 4 WR catalogues. The rest of the 1,925 WR-class sources are mostly young emission-line stars.
+- **BLAPs (#46d):** an alias-tolerant two-band rule (null FP 0.03, recovery 0.67, controls 16/28) plus an edge test leaves 1 new candidate, 4124383293997895552 (P = 58.2 min); 1 more is ambiguous with SX Phe, and 1 was an edge artefact.
+- **Recap numbers** from disk: `logs/recap.out`.
+
 ## 2026-12-07, session 14: second data-access pass; 140 new hot-subdwarf candidates
 - **Hot subdwarfs (#49b): 140 new candidates.** DR4 SDB class, not in SIMBAD and in none of 6 published hot-subdwarf catalogues (controls 29/30 found), with a GALEX UV excess. Composite or reddened single sdB: to be decided by DR4 ESP-HS/GSP-Phot (#51, running).
 - **BLAP period test v3 passes** injection-recovery (two-band agreement: null FP 1%, recovery 0.60). Now running on 25 candidates plus 44 known BLAPs as controls (`logs/blap46d.out`); the bulge controls do have ZTF data (the earlier failures were transient IRSA errors).

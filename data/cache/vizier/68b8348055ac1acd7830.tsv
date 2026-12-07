@@ -1,0 +1,46 @@
+#
+#   VizieR Astronomical Server vizier.idia.ac.za
+#    Date: 2026-12-07T14:42:12 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-07T14:42:12	  Query execution date
+#INFO	request=https://vizier.idia.ac.za/viz-bin/asu-tsv?-source=III%2F215&-c=251.952747+-46.044243&-c.rs=5.0&-out=%2A%2A&-out.max=20&-out.add=_r&-sort=_r&-oc.form=dec	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	-c=251.952747-46.044243,rs=5.	
+#Constraint -oc.form=dec
+
+#RESOURCE=yCat_3215
+#Name: III/215
+#Title: 7th Catalog of Galactic Wolf-Rayet stars (van der Hucht, 2001)
+#INFO	ivoid=ivo://cds.vizier/iii/215	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/iii/215	    IVOID of underlying data collection
+#INFO	creator=van der Hucht K.A.	    First author or institution
+#INFO	cites=bibcode:2001NewAR..45..135V	    Article or Data origin sources
+#INFO	journal=NewA	    Journal name
+#INFO	original_date=2001	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/III/215	    Dataset landing page
+#INFO	publication_date=2003-07-22	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	III_215_table13:
+#Name: III/215/table13
+#Title: Locations of galactic WR stars
+#Column	_r	(F5.3)	Distance from center (16 47 48.66-46 02 39.27)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	New	(A1)	[N*] non-blank indicates a new star, and * indicates a note in the file notes.txt	[ucd=meta.note]
+#Column	WR	(a5)	Running number from the VIth Catalogue (1)	[ucd=meta.id;meta.main]
+#Column	Name	(a14)	Star name (2)	[ucd=meta.id]
+#Column	GCVS	(a9)	Variable star name	[ucd=meta.id]
+#Column	OName	(a15)	Other name HD, Th, He3-, Wra, or AS (2)	[ucd=meta.id]
+#Column	LS	(a12)	LS, LSS, SPH and SS catalogue numbers	[ucd=meta.id]
+#Column	Aname	(a14)	Astrometric catalogue numbers (3)	[ucd=meta.id]
+#Column	RAJ2000	(A11)	Right Ascension J2000 (hours)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A12)	Declination J2000 (degrees)	[ucd=pos.eq.dec;meta.main]
+#Column	r_Pos	(a5)	Position Reference	[ucd=meta.ref]
+#Column	GLON	(F6.2)	Galactic Longitude	[ucd=pos.galactic.lon]
+#Column	GLAT	(F6.2)	Galactic Latitude	[ucd=pos.galactic.lat]
+#Column	r_FC	(a9)	References for finding charts	[ucd=meta.ref]
