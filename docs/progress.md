@@ -1,5 +1,22 @@
 # Progress log
 
+## 2026-12-07, session 16: blocked sources reopened; orbits fitted; a new DR4 channel
+- **Wolf-Rayet (#51c, #51d):** the Sheffield WR catalogue block was a TLS certificate mismatch; plain HTTP serves
+  it (718 stars). Controls 186/193 matched; 1 of our 9 candidates is known (WR 111-6), **8 remain absent**. Their
+  2MASS/WISE colours sit in the known-WR range and none looks like a dusty YSO. No LAMOST spectra (outside the
+  footprint); ARI has no DR3 astrophysical_parameters table, so DR3 ESP-ELS labels could not be checked.
+- **Keplerian orbits (#44h):** a Joker-style grid plus least squares, eccentric model only if BIC drops by > 10.
+  Pre-registered validation PASS 3/4 against DR3 SB1 orbits (P within 0.013%, e within 0.02, K within 1%).
+  **5 new SB1 orbits with unique periods**: TYC 6191-151-1 (15.571 d, M2,min 0.94), BD-06 5173 (5.718 d, 0.75),
+  TYC 4797-1158-1 (10.507 d, 0.66), TYC 2363-1395-1 (50.51 d, e 0.82, 0.71), HD 314256 (6.065 d, 0.27).
+- **New-in-DR4 products surveyed (`docs/kb/13-dr4-new-products.md`):** microlensing, transits, flares, LPVs,
+  SB1s and black-hole binaries already have DR4 papers; the ellipsoidal compact-companion table (6,224 stars)
+  has none. **#53** tests those candidates with Gaia's own epoch RVs (running; 477 of 660 bright ones are RV
+  variable).
+- **Data access:** DR4 Gaia tables exist only at ESA and ARI (10 TAP services searched); ARI's "too busy" 503
+  now gets 30-240 s waits; service-matrix false negatives (ADS, MAST, AIP) fixed; DR4 NSS orbits being reduced
+  to a local table for all future novelty checks.
+
 ## 2026-12-07, session 15: independent Gaia modules as a second opinion
 - **Hot subdwarfs:** DR4 ESP-HS gives the new candidates the same median Teff as known sdBs (25,985 vs 25,300 K; 59 with data).
 - **Wolf-Rayet (#51b):** 9 candidates where the DR4 variability classifier and ESP-ELS (XP spectra) both say WR, none in SIMBAD or 4 WR catalogues. The rest of the 1,925 WR-class sources are mostly young emission-line stars.

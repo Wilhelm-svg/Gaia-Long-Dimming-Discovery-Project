@@ -43,6 +43,24 @@ Re-run the matrix before blaming a channel on "no data".
 - **ARI slowness**: vari_* range queries are full scans; chunking multiplied the cost. Bulk files instead.
 - **ZTF period FAP**: not a service problem but an uncalibrated statistic (#46c).
 
+## Third pass (2026-12-07 evening): more blocks traced to their causes
+- **Galactic WR catalogue (Rosslowe & Crowther, Sheffield)**: the HTTPS certificate does not cover
+  `pacrowther.staff.shef.ac.uk`; plain HTTP serves the same public table (718 stars, refs to 2026).
+  `scratch/wrcat_fetch.py` + `scratch/wrcat_match.py`; parsed copy in `data/cache/wrcat.csv`. Wayback answered 429.
+- **ARI has no `gaiadr3.astrophysical_parameters`** (HTTP 400 "Unknown table"), so DR3 ESP-ELS labels cannot
+  come from ARI; IRSA and GAVO DC do not host it either. ARI also answers **503 "TAP service too busy"** under
+  load: wait 30-240 s between tries (`cc_channel.ari`), never hammer it.
+- **Service-matrix false negatives**: ADS was probed without its token (401) and the MAST API without a request
+  (500); AIP refuses POST on /sync (405) and its GET answers an HTML page, so AIP's TAP endpoint is not at /tap.
+  The probes now send what the pipeline sends; error notes now show the service's own message.
+- **Gaia DR4 mirrors**: a TAP_SCHEMA search of 10 services (`scratch/dr4_mirrors.py`) found DR4 Gaia tables
+  only at ESA and ARI. The bulk CDN stays the primary route for everything that is not a primary-key lookup.
+- **Small whole tables are cheaper from the CDN than from any TAP**: VariCompactCompanion (22 MB),
+  VariPlanetaryTransit (4 MB), VariMicrolensing (23 MB), VariFlaringStar (94 MB) download whole in minutes with
+  `gaia_bulk.scan(product, None, all_rows, name, workers=32)`; tiny files are latency-bound, so use many workers.
+- **Our own launch race**: a job launched in the same step as the file it runs was written fails with "No such
+  file" (3 times today). Write the file, then launch in the next step.
+
 ## How to find a catalogue
 1. RegTAP on GAVO DC: `SELECT ivoid, res_title FROM rr.resource WHERE ivoid LIKE 'ivo://cds.vizier/%' AND
    1=ivo_nocasematch(res_title, '%keyword%')`.

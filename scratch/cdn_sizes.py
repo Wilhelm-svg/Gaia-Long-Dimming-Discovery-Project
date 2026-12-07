@@ -1,18 +1,14 @@
-"""Gaia DR4 EpochPhotometry bulk files: naming, count, sizes; and the parquet schema of one file
-(read only its footer with HTTP range requests, so nothing large is downloaded)."""
-import io
-import re
+"""Size and file count of DR4 bulk products: python scratch/cdn_sizes.py Folder/Product ..."""
+import sys
 import requests
-
-B = "https://cdn.gea.esac.esa.int/Gaia/gdr4/Photometry/EpochPhotometry/"
-t = requests.get(B + "_data_file_sizes.txt", timeout=120).text
-lines = [l for l in t.splitlines() if l.strip()]
-print("lines", len(lines))
-print("\n".join(lines[:8]))
-print("...")
-print("\n".join(lines[-3:]))
-sizes = [int(m.group(1)) for l in lines if (m := re.search(r"(\d{6,})", l))]
-if sizes:
-    print(f"files {len(sizes)}, median size {sorted(sizes)[len(sizes)//2]/1e6:.0f} MB, total {sum(sizes)/1e12:.2f} TB")
-open("data/cache/gdr4_epoch_photometry_files.txt", "w").write(t)
+BASE = "https://cdn.gea.esac.esa.int/Gaia/gdr4/"
+for p in sys.argv[1:]:
+    try:
+        r = requests.get(BASE + p + "/_data_file_sizes.txt", timeout=120)
+        lines = [l for l in r.text.splitlines() if "\t" in l]
+        tot = sum(int(l.split("\t")[1]) for l in lines)
+        print(f"{p}: HTTP {r.status_code}, {len(lines)} files, {tot / 1e9:.3f} GB; first {lines[:1]}", flush=True)
+        open(f"data/cache/gdr4_{p.split('/')[-1]}_files.txt", "w").write(r.text)
+    except Exception as e:
+        print(p, "ERROR", str(e)[:100])
 print("DONE")

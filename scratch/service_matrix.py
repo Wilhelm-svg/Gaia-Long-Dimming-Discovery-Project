@@ -44,7 +44,9 @@ def try_get(fn):
             r = fn()
             # v1 required > 50 characters, which marked short valid TAP answers ("table_name x") as failures
             ok = r.status_code == 200 and len(r.text.strip()) > 5 and 'value="ERROR"' not in r.text[:3000]
-            return {"status": r.status_code, "ok": ok, "secs": round(time.time() - t0, 1), "note": r.text[:80].replace("\n", " ")}
+            i = r.text.find('value="ERROR"')  # show the service's own error message, not the XML header
+            note = r.text[i:i + 300] if i >= 0 else r.text[:80]
+            return {"status": r.status_code, "ok": ok, "secs": round(time.time() - t0, 1), "note": " ".join(note.split())[:160]}
         except Exception as e:
             last = {"status": None, "ok": False, "secs": round(time.time() - t0, 1), "note": str(e)[:80]}
         time.sleep(20)
@@ -53,8 +55,12 @@ def try_get(fn):
 
 def tap(item):
     name, url = item
-    return {"service": name, "kind": "TAP", "url": url, **try_get(lambda: requests.post(
-        url + "/sync", data={"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv", "QUERY": Q}, timeout=90))}
+    p = {"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv", "QUERY": Q}
+
+    def go():  # some services (AIP) answer 405 to POST on /sync; the TAP standard also allows GET
+        r = requests.post(url + "/sync", data=p, timeout=90)
+        return requests.get(url + "/sync", params=p, timeout=90) if r.status_code == 405 else r
+    return {"service": name, "kind": "TAP", "url": url, **try_get(go)}
 
 
 def viz(host):
@@ -76,9 +82,24 @@ HTTP = {  # non-TAP services the pipeline uses (GET; 200 with content = up)
 }
 
 
+def _env(key):
+    for line in open(".env", encoding="utf-8"):
+        if line.startswith(key + "="):
+            return line.split("=", 1)[1].strip().strip('"')
+
+
 def http(item):
+    """v1 probed ADS without its token (401) and the MAST API without a request (500): both were probe
+    failures, not outages. They now get the same kind of call the pipeline makes."""
     name, url = item
-    return {"service": name, "kind": "HTTP", "url": url, **try_get(lambda: requests.get(url, timeout=90))}
+    if name == "ads_api":
+        fn = lambda: requests.get(url, headers={"Authorization": f"Bearer {_env('ADS_TOKEN')}"}, timeout=90)
+    elif name == "mast_api":
+        req = '{"service": "Mast.Name.Lookup", "params": {"input": "M101", "format": "json"}, "format": "json"}'
+        fn = lambda: requests.post(url, data={"request": req}, timeout=90)
+    else:
+        fn = lambda: requests.get(url, timeout=90)
+    return {"service": name, "kind": "HTTP", "url": url, **try_get(fn)}
 
 
 with ThreadPoolExecutor(8) as ex:

@@ -1,0 +1,15 @@
+service,status,n_dr4_tables,tables
+esa_gaia,503.0,,"<html>
+<head>
+<meta http-equiv=""Content-Type"" content=""text/html; charset=UTF-8"" />
+<style type=""tex"
+ari_gaia,503.0,,"<?xml version=""1.0"" encoding=""utf-8""?>
+<VOTABLE version=""1.4"" xmlns=""http://www.ivoa.net/xml/VOTable"
+aip_gaia,200.0,0.0,
+gavo_dc,200.0,1.0,rave.dr4
+noirlab_datalab,,,"HTTPSConnectionPool(host='datalab.noirlab.edu', port=443): Read timed out. (read timeout=120)"
+irsa,200.0,18.0,dr4_MM; dr4_clouds_full; dr4_clouds_hrel; dr4_clouds_ysoc; dr4_cores_full; dr4_cores_hrel; dr4_cores_ysoc; dr4_off_cloud_full; dr4_off_cloud_hrel; dr4_off_cloud_ysoc; dr4_stars_full; dr4_stars_hrel; dr4_stars_ysoc; dr4_trans1_full; dr4_trans2_full; gpipsdr4; hermesdr4xid250; slphotdr4
+mast_caom,200.0,16.0,"<!-- Produced with MAST VOTable encoder version 1.0 -->; <VOTABLE version=""1.4"" xmlns=""http://www.ivoa.net/xml/VOTable/v1.3"" xmlns:xsi=""http://www.w3.org/2001/XMLSchema-instance"" xsi:schemaLocation=""http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3"">; <RESOURCE type=""results"">; <INFO name=""QUERY_STATUS"" value=""OK""/>; <INFO name=""QUERY"" value=""SELECT table_name FROM TAP_SCHEMA.tables WHERE table_name LIKE '%dr4%' OR table_name LIKE '%DR4%'""/>; <TABLE>; <FIELD name=""table_name"" datatype=""char"" arraysize=""*"">; <DESCRIPTION>Fully qualified table name</DESCRIPTION></FIELD>; "
+eso_cat,200.0,4.0,safcat.GES_iDR4_PIII2016_Catalogue_v3_fits_V2; safcat.KiDS_DR4_0_ugriZYJHKs_cat_fits_V3; safcat.UVISTA_5band_cat_dr4_rc_v2_fits_V3; safcat.KiDS_DR4_1_ugriZYJHKs_cat_fits
+skymapper,200.0,8.0,ext.atlas_dr4; dr4.master; dr4.photometry; dr4.images; dr4.ccds; dr4.mosaic; ext.kids_dr4p1; dr4.master_sed
+cadc,,,"HTTPSConnectionPool(host='ws.cadc-ccda.hia-iha.nrc-canada.ca', port=443): Max retries exceeded with "

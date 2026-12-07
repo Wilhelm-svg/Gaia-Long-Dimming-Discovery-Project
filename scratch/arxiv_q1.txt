@@ -1,0 +1,8 @@
+abs:"Gaia" AND abs:"compact companion" AND abs:ellipsoidal
+abs:"Gaia DR4" AND abs:ellipsoidal
+abs:"Gaia DR4" AND abs:transit AND abs:planet
+abs:"Gaia DR4" AND abs:flare
+abs:"Gaia DR4" AND abs:"Wolf-Rayet"
+abs:"Gaia DR4" AND abs:"hot subdwarf"
+abs:"Gaia DR4" AND abs:"spectroscopic binaries"
+abs:"Gaia Data Release 4" AND abs:"compact companions"

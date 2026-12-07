@@ -1,23 +1,17 @@
-"""Ad-hoc arXiv API search. Usage: python scratch/arxiv_q.py "<query>" [max] [--abs]
-Prints id, date, first author, title (and abstract if --abs)."""
+"""arXiv search: python scratch/arxiv_q.py "query1" "query2" ... (arXiv API syntax). Prints date, id, title."""
+import re
 import sys
-import urllib.parse
-import urllib.request
-import xml.etree.ElementTree as ET
+import time
+import requests
 
-NS = {"a": "http://www.w3.org/2005/Atom"}
-q = sys.argv[1]
-n = int(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[2].isdigit() else 50
-show_abs = "--abs" in sys.argv
-url = ("http://export.arxiv.org/api/query?search_query=" + urllib.parse.quote(q)
-       + f"&sortBy=submittedDate&sortOrder=descending&max_results={n}")
-root = ET.fromstring(urllib.request.urlopen(url, timeout=60).read())
-entries = root.findall("a:entry", NS)
-print(f"# {len(entries)} hits: {q}")
-for e in entries:
-    aid = e.find("a:id", NS).text.rsplit("/abs/", 1)[-1]
-    au = [a.find("a:name", NS).text for a in e.findall("a:author", NS)]
-    t = " ".join(e.find("a:title", NS).text.split())
-    print(f"{aid} {e.find('a:published', NS).text[:10]} {au[0] if au else ''}{' +' + str(len(au)-1) if len(au) > 1 else ''} | {t}")
-    if show_abs:
-        print("   ", " ".join(e.find("a:summary", NS).text.split())[:900])
+# PowerShell mangles embedded double quotes in arguments, so queries can also come from a file (one per line)
+qs = open(sys.argv[2]).read().splitlines() if sys.argv[1:2] == ["--file"] else sys.argv[1:]
+for q in [x for x in qs if x.strip()]:
+    r = requests.get("https://export.arxiv.org/api/query", params={"search_query": q, "sortBy": "submittedDate",
+                     "sortOrder": "descending", "max_results": 15}, timeout=90)
+    print(f"== {q}")
+    for e in re.findall(r"<entry>(.*?)</entry>", r.text, re.S):
+        t = " ".join(re.search(r"<title>(.*?)</title>", e, re.S).group(1).split())
+        print(" ", re.search(r"<published>(.{10})", e).group(1), re.search(r"<id>http://arxiv.org/abs/(.*?)</id>", e).group(1), t[:150])
+    time.sleep(3)
+print("DONE")

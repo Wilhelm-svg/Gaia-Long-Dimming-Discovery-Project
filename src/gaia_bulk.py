@@ -54,6 +54,11 @@ PRODUCTS = {
     "ap_xp": ("https://cdn.gea.esac.esa.int/Gaia/gdr4/Astrophysical_parameters/ApXp/",
               CACHE / "gdr4_ap_xp_files.txt", CACHE / "gdr4_ap_xp_footers.json"),
 }
+# small new-in-DR4 variability tables (4-94 MB each, scratch/cdn_sizes.py): read whole with scan()
+for _p in ["VariCompactCompanion", "VariPlanetaryTransit", "VariMicrolensing", "VariFlaringStar", "VariEclipsingBinary",
+           "Non-single_stars/NssTwoBodyOrbit"]:
+    _f, _n = _p.split("/") if "/" in _p else ("Variability", _p)
+    PRODUCTS[_n] = (f"https://cdn.gea.esac.esa.int/Gaia/gdr4/{_f}/{_n}/", CACHE / f"gdr4_{_n}_files.txt", None)
 
 
 def file_list(product):

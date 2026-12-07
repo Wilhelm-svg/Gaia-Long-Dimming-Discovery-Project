@@ -1,0 +1,5 @@
+abs:Gaia AND abs:ellipsoidal AND abs:"mass ratio"
+abs:Gaia AND abs:ellipsoidal AND abs:"black hole"
+abs:"Gaia" AND abs:"transit candidates" AND abs:photometry
+abs:"Gaia Data Release 4" AND abs:variability
+abs:"Gaia Data Release 4" AND abs:"eclipsing binaries"
