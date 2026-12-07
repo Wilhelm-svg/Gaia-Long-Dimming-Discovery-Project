@@ -1,0 +1,75 @@
+#
+#   VizieR Astronomical Server vizier.idia.ac.za
+#    Date: 2026-12-07T12:45:55 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-07T12:45:56	  Query execution date
+#INFO	request=https://vizier.idia.ac.za/viz-bin/asu-tsv?-source=J%2FA%2BA%2F635%2FA14&-c=284.674190+-2.336471&-c.rs=3.0&-out=%2A%2A&-out.max=20&-out.add=_r&-sort=_r&-oc.form=dec	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	-c=284.674190-02.336471,rs=3.	
+#Constraint -oc.form=dec
+
+#RESOURCE=yCat_36350014
+#Name: J/A+A/635/A14
+#Title: New R Coronae Borealis stars (Tisserand+, 2020)
+#INFO	ivoid=ivo://cds.vizier/j/a+a/635/a14	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/a+a/635/a14	    IVOID of underlying data collection
+#INFO	creator=Tisserand P.	    First author or institution
+#INFO	cites=bibcode:2020A&A...635A..14T	    Article or Data origin sources
+#INFO	journal=A&A	    Journal name
+#INFO	original_date=2020	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/635/A14	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.36350014	    Dataset identifier that can be used for citation
+#INFO	publication_date=2023-01-11	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_A_A_635_A14_table2:
+#Name: J/A+A/635/A14/table2
+#Title: Coordinates and magnitudes of the selected objects
+#Column	_r	(F5.3)	Distance from center (284.6741900-02.3364710)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	ID	(I4)	[1/9040] Target of interest identifier	[ucd=meta.id]
+#Column	WiseID	(A19)	WISE All-Sky catalogue source designation, JHHMMSS.ss+DDMMSS.s	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(F11.7)	Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F11.7)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	GLON	(F11.7)	Galactic longitude	[ucd=pos.galactic.lon]
+#Column	GLAT	(F11.7)	Galactic latitude	[ucd=pos.galactic.lat]
+#Column	[3.4]	(F7.3)	WISE 3.4um magnitude	[ucd=phot.mag;em.IR.3-4um]
+#Column	e_[3.4]	(F7.3)	? WISE 3.4um magnitude error	[ucd=stat.error]
+#Column	[4.6]	(F7.3)	WISE 4.6um magnitude	[ucd=phot.mag;em.IR.4-8um]
+#Column	e_[4.6]	(F7.3)	WISE 4.6um magnitude error	[ucd=stat.error]
+#Column	[12]	(F7.3)	WISE 12um magnitude	[ucd=phot.flux.density;em.IR.8-15um]
+#Column	e_[12]	(F7.3)	WISE 12um magnitude error	[ucd=stat.error]
+#Column	[22]	(F7.3)	WISE 22um magnitude	[ucd=phot.flux.density;em.IR.15-30um]
+#Column	e_[22]	(F7.3)	? WISE 22um magnitude error	[ucd=stat.error]
+#Column	Jmag	(F7.3)	2MASS J magnitude	[ucd=phot.mag;em.IR.J]
+#Column	e_Jmag	(F7.3)	? 2MASS J magnitude error	[ucd=stat.error;phot.mag]
+#Column	Hmag	(F7.3)	2MASS H magnitude	[ucd=phot.mag;em.IR.H]
+#Column	e_Hmag	(F7.3)	? 2MASS H magnitude error	[ucd=stat.error;phot.mag]
+#Column	Kmag	(F7.3)	2MASS K magnitude	[ucd=phot.mag;em.IR.K]
+#Column	e_Kmag	(F7.3)	? 2MASS K magnitude error	[ucd=stat.error;phot.mag]
+#Column	SName	(a30)	SIMBAD name	[ucd=meta.id]
+#Column	SType	(A4)	SIMBAD object type, (1)	[ucd=src.class]
+#Column	SSpClass	(a11)	SIMBAD spectral classification	[ucd=src.class]
+#Table	J_A_A_635_A14_list:
+#Name: J/A+A/635/A14/list
+#Title: List of fits spectra for 47 sources, all new RCB stars, except KDM-6546 with is a CH-star
+#Column	_r	(F4.2)	Distance from center (18 58 41.81-02 20 11.3)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	RAJ2000	(A11)	Right Ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A11)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	Nx	(I4)	Number of pixels along X-axis	[ucd=meta.number]
+#Column	Obs.date	(A19)	Observation date	[ucd=time.epoch;obs]
+#Column	bWave	(F7.2)	Lower value of wavelength interval	[ucd=em.wl;phys.atmol.transition]
+#Column	BWave	(F7.2)	Upper value of wavelength interval	[ucd=em.wl;phys.atmol.transition]
+#Column	dWave	(F9.6)	Wavelength resolution	[ucd=spect.resolution]
+#Column	size	(I2)	Size of FITS file	[ucd=phys.size;meta.fits]
+#Column	sp	(A2)	Show the spectrum	[ucd=meta.ref.url]
+#Column	FileName	(A39)	Name of FITS file, in subdirectory fits	[ucd=meta.id;meta.fits]
+#Column	Title	(A39)	Title of the FITS file	[ucd=meta.title;meta.fits]
+#Column	AssocData	(A4)	Associated Data web page	[ucd=meta.ref.url]
+#Column	SimbadName	(A24)	Simbad column added by the CDS	[ucd=meta.id]

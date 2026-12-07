@@ -1,0 +1,64 @@
+"""VizieR cone queries through the working mirrors (2026-12-07 service matrix, results/service_matrix.csv):
+vizier.idia.ac.za and vizier.cfa.harvard.edu answer the classic ASU CGI in 1-4 s, while CDS Strasbourg (and
+TAPVizieR everywhere) is down after the October 2026 incident.
+
+Root cause of the earlier "VizieR down everywhere": (1) astroquery reads its server once at import, so
+setting conf.server later still sent queries to CDS; (2) the all-catalogue cone (no -source) is heavy and
+timed out on CfA. Fix: plain HTTP to the mirror with a named catalogue (-source), patient retries, cache.
+A failed query raises VizierError; callers must record "not done", never "no match" (#49 lesson).
+"""
+import hashlib
+import io
+import time
+
+import pandas as pd
+import requests
+
+from tap import CACHE
+
+MIRRORS = ["https://vizier.idia.ac.za", "https://vizier.cfa.harvard.edu", "https://vizier.cds.unistra.fr"]
+DIR = CACHE / "vizier"
+
+
+class VizierError(RuntimeError):
+    pass
+
+
+def cone(source, ra, dec, radius_arcsec=3.0, columns="**", max_rows=20, tries=4):
+    """Rows of VizieR table `source` (e.g. 'J/A+A/662/A40/table') within radius of (ra, dec), sorted by
+    distance (_r column, arcsec). Empty DataFrame = the query worked and found nothing."""
+    DIR.mkdir(parents=True, exist_ok=True)
+    key = hashlib.sha1(f"{source}|{ra:.6f}|{dec:.6f}|{radius_arcsec}|{columns}".encode()).hexdigest()[:20]
+    f = DIR / f"{key}.tsv"
+    if f.exists():
+        return _parse(f.read_text(encoding="utf-8"))
+    params = {"-source": source, "-c": f"{ra:.6f} {dec:+.6f}", "-c.rs": radius_arcsec, "-out": columns,
+              "-out.max": max_rows, "-out.add": "_r", "-sort": "_r", "-oc.form": "dec"}
+    last = None
+    for attempt in range(tries):
+        for m in MIRRORS:
+            try:
+                r = requests.get(f"{m}/viz-bin/asu-tsv", params=params, timeout=120)
+                if r.status_code == 200 and "VizieR Astronomical Server" in r.text[:400]:
+                    errs = [l for l in r.text.splitlines() if l.startswith("#***")]
+                    if errs:  # e.g. an unknown catalogue: a real error, not "no match"
+                        raise VizierError(f"{source}: {' '.join(errs)[:300]}")
+                    f.write_text(r.text, encoding="utf-8")
+                    return _parse(r.text)
+                last = f"{m}: HTTP {r.status_code}"
+            except VizierError:
+                raise
+            except Exception as e:
+                last = f"{m}: {str(e)[:80]}"
+        time.sleep(15 * (attempt + 1))  # patience: mirrors are shared and busy
+    raise VizierError(f"{source} at {ra:.5f} {dec:+.5f}: all mirrors failed ({last})")
+
+
+def _parse(text):
+    lines = [l for l in text.splitlines() if l and not l.startswith("#")]
+    if len(lines) < 3:  # header, units, dashes: no data rows
+        return pd.DataFrame()
+    head, rows = lines[0], [l for l in lines[3:] if not l.startswith("---")]
+    if not rows:
+        return pd.DataFrame()
+    return pd.read_csv(io.StringIO("\n".join([head] + rows)), sep="\t")

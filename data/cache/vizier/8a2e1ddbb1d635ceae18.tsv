@@ -1,0 +1,52 @@
+#
+#   VizieR Astronomical Server vizier.idia.ac.za
+#    Date: 2026-12-07T12:44:09 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-07T12:44:09	  Query execution date
+#INFO	request=https://vizier.idia.ac.za/viz-bin/asu-tsv?-source=J%2Fother%2FRAA%2F19.64&-c=54.562818+%2B33.901861&-c.rs=3.0&-out=%2A%2A&-out.max=20&-out.add=_r&-sort=_r&-oc.form=dec	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	-c=054.562818+33.901861,rs=3.	
+#Constraint -oc.form=dec
+
+#RESOURCE=yCat_1040001905
+#Name: J/other/RAA/19.64
+#Title: LAMOST spectroscopic binaries & variable stars (Qian+, 2019)
+#INFO	ivoid=ivo://cds.vizier/j/other/raa/19.64	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/other/raa/19.64	    IVOID of underlying data collection
+#INFO	creator=Qian S.-B.	    First author or institution
+#INFO	cites=bibcode:2019RAA....19...64Q	    Article or Data origin sources
+#INFO	journal=RAA	    Journal name
+#INFO	original_date=2019	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/other/RAA/19.64	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier/dx/bjkge	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-02-10	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_other_RAA_19_64_table1:
+#Name: J/other/RAA/19.64/table1
+#Title: Stellar atmospheric parameters for new binary and variable star candidates detected by LAMOST
+#Column	_r	(F4.2)	Distance from center (054.56282+33.90186)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	Name	(A19)	Variable star identifier, CHHMMSS.ss_DDMMSS.s	[ucd=meta.id;meta.main]
+#Column	Obs.start	(A10)	Observational date of the beginning dateset	[ucd=time]
+#Column	Obs.end	(A10)	Observational date of the end dateset	[ucd=time.epoch]
+#Column	N	(A4)	Times of observations	[ucd=meta.number]
+#Column	Teff	(F7.2)	Effective temperature	[ucd=phys.temperature.effective]
+#Column	e_Teff	(F6.2)	? Error of the effective temperature	[ucd=stat.error;phys.temperature.effective]
+#Column	logg	(F6.3)	Gravitational acceleration logg	[ucd=phys.gravity]
+#Column	e_logg	(F6.3)	? Error of the gravitational acceleration	[ucd=stat.error]
+#Column	[Fe/H]	(F6.3)	Metallicity	[ucd=phys.abund.Z]
+#Column	e_[Fe/H]	(F6.3)	? Error of Metallicity	[ucd=stat.error;phys.abund.Fe]
+#Column	RVlow	(F7.2)	Lowest radial velocity	[ucd=spect.dopplerVeloc;stat.min]
+#Column	e_RVlow	(F8.2)	? Error of the lowest radial velocity	[ucd=stat.error]
+#Column	RVhigh	(F7.2)	Highest radial velocity	[ucd=spect.dopplerVeloc;stat.max]
+#Column	e_RVhigh	(F8.2)	? Error of the highest radial velocity	[ucd=stat.error]
+#Column	DRV	(F7.2)	Differences between the lowest and the highest radial velocities	[ucd=phys.veloc;arith.diff]
+#Column	e_DRV	(F8.2)	? Error of the radial velocities difference	[ucd=stat.error]
+#Column	_RA	(F9.5)	Position from CName (right ascension part)	[ucd=pos.eq.ra;meta.main]
+#Column	_DE	(F9.5)	Position from CName (declination part)	[ucd=pos.eq.dec;meta.main]

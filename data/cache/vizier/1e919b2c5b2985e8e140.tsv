@@ -1,0 +1,52 @@
+#
+#   VizieR Astronomical Server vizier.idia.ac.za
+#    Date: 2026-12-07T12:48:53 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-07T12:48:53	  Query execution date
+#INFO	request=https://vizier.idia.ac.za/viz-bin/asu-tsv?-source=J%2FA%2BA%2F693%2FA245&-c=309.537757+%2B24.342379&-c.rs=3.0&-out=%2A%2A&-out.max=20&-out.add=_r&-sort=_r&-oc.form=dec	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	-c=309.537757+24.342379,rs=3.	
+#Constraint -oc.form=dec
+
+#RESOURCE=yCat_36930245
+#Name: J/A+A/693/A245
+#Title: Catalog of hot subdwarf candidates (Wu+, 2025)
+#INFO	ivoid=ivo://cds.vizier/j/a+a/693/a245	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/a+a/693/a245	    IVOID of underlying data collection
+#INFO	creator=Wu H.	    First author or institution
+#INFO	cites=bibcode:2025A&A...693A.245W	    Article or Data origin sources
+#INFO	journal=A&A	    Journal name
+#INFO	original_date=2025	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/693/A245	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.36930245	    Dataset identifier that can be used for citation
+#INFO	publication_date=2025-03-03	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_A_A_693_A245_table9:
+#Name: J/A+A/693/A245/table9
+#Title: 6804 Catalog of hot subdwarf candidates
+#Column	_r	(F5.3)	Distance from center (309.537757000+24.342379000)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	RAJ2000	(F13.9)	Right Ascension (J2000) (RA)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F13.9)	Declination (J2000) (DEC)	[ucd=pos.eq.dec;meta.main]
+#Column	SDSS	(A19)	objID in SDSS DR17 (SDSSDR17_objID)	[ucd=meta.id;meta.main]
+#Column	GaiaDR3	(A19)	source_id in Gaia DR3 (GaiaDR3_source_id)	[ucd=meta.id]
+#Column	2prob	(F11.8)	Two-class classification predicted probability (Two_probability)	[ucd=stat.fit.goodness]
+#Column	2episnorm	(E11.4)	Two-class classification epistemic uncertainty (normalised) (Two_epistemic_norm)	[ucd=stat.error]
+#Column	2aleanorm	(F12.9)	Two-class classification aleatoric uncertainty (normalised) (Two_aleatoric_norm)	[ucd=stat.error]
+#Column	2epissoft	(E11.4)	Two-class classification epistemic uncertainty (soft) (Two_epistemic_soft)	[ucd=stat.error]
+#Column	2aleasoft	(F12.9)	Two-class classification aleatoric uncertainty (soft) (Two_aleatoric_soft)	[ucd=stat.error]
+#Column	2rel	(A3)	Two-class classification reliability (Two_reliability)	[ucd=meta.code.qual]
+#Column	3prob	(F11.8)	Three-class classification predicted probability (Three_probability)	[ucd=stat.fit.goodness]
+#Column	3episnorm	(E11.4)	Three-class classification Epistemic uncertainty (normalised) (Three_epistemic_norm)	[ucd=stat.error]
+#Column	3aleanorm	(F12.9)	Three-class classification aleatoric uncertainty (normalised) (Three_aleatoric_norm)	[ucd=stat.error]
+#Column	3epissoft	(E11.4)	Three-class classification epistemic uncertainty (soft) (Three_epistemic_soft)	[ucd=stat.error]
+#Column	3aleasoft	(E11.4)	Three-class classification aleatoric uncertainty (soft) (Three_aleatoric_soft)	[ucd=stat.error]
+#Column	3rel	(A3)	Three-class classification Reliability (Three_reliability)	[ucd=meta.code.qual]
+#Column	Source	(A6)	The source of candidates, Culpan or New (Source)	[ucd=meta.note]
+#Column	Highconf	(A3)	[Yes No] Confidence status of candidates (High_confidence)	[ucd=meta.code.status;stat.fit.param]

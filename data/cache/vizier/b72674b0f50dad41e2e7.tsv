@@ -1,0 +1,50 @@
+#
+#   VizieR Astronomical Server vizier.idia.ac.za
+#    Date: 2026-12-07T12:45:00 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-07T12:45:01	  Query execution date
+#INFO	request=https://vizier.idia.ac.za/viz-bin/asu-tsv?-source=J%2FAJ%2F156%2F148&-c=272.489819+-27.471834&-c.rs=3.0&-out=%2A%2A&-out.max=20&-out.add=_r&-sort=_r&-oc.form=dec	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	-c=272.489819-27.471834,rs=3.	
+#Constraint -oc.form=dec
+
+#RESOURCE=yCat_51560148
+#Name: J/AJ/156/148
+#Title: Multiwavelength photometry of RCB stars (Montiel+, 2018)
+#INFO	ivoid=ivo://cds.vizier/j/aj/156/148	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/aj/156/148	    IVOID of underlying data collection
+#INFO	creator=Montiel E.J.	    First author or institution
+#INFO	cites=bibcode:2018AJ....156..148M	    Article or Data origin sources
+#INFO	journal=AJ	    Journal name
+#INFO	original_date=2018	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/AJ/156/148	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.51560148	    Dataset identifier that can be used for citation
+#INFO	publication_date=2019-03-27	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_AJ_156_148_table1:
+#Name: J/AJ/156/148/table1
+#Title: Stellar properties and new observations of R Coronae Borealis (RCB) and hydrogen-deficient (HdC) stars
+#Column	_r	(F5.3)	Distance from center (18 09 57.56-27 28 18.60)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	Star	(a9)	Star name	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(A11)	Hour of Right Ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A12)	Degree of Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	Vmag	(F4.1)	[5.8/12]? Maximum Johnson V band magnitude	[ucd=phot.mag;em.opt.V]
+#Column	Dist	(F5.2)	[1.4/11.5]? Modeled distance	[ucd=pos.distance]
+#Column	n_Dist	(A1)	[c] Note on Dist (1)	[ucd=meta.note]
+#Column	DistG	(F5.2)	[1.31/9.14]? Gaia DR2 (Cat. I/345) distance	[ucd=pos.distance;pos.heliocentric]
+#Column	e_DistG	(F5.2)	[0.18/4.5]? Lower limit uncertainty in DistG	[ucd=stat.error;stat.min]
+#Column	E_DistG	(F6.2)	[0.24/275]? Upper limit uncertainty in DistG	[ucd=stat.error;stat.max]
+#Column	n_DistG	(A1)	[b] Note on DistG (2)	[ucd=meta.note]
+#Column	Lum	(I5)	[5200/11760]? Modeled luminosity	[ucd=phys.luminosity]
+#Column	n_Lum	(A1)	[c] Note on Lum (1)	[ucd=meta.note]
+#Column	Teff	(I5)	[6250/16000]? Effective temperature	[ucd=phys.temperature.effective]
+#Column	Obs	(A5)	Source(s) of observation (3)	[ucd=meta.code]
+#Column	Tab	(I2)	[2/10] Number of the table containing multiwavelength photometry	[ucd=meta.number]
+#Column	Simbad	(a6)	Simbad column added by the CDS	[ucd=meta.ref.url]

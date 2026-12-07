@@ -53,7 +53,7 @@ def from_bulk():
     source_id (primary key: fast) and short-timescale frequencies from a bulk scan of VariShortTimescale."""
     import gaia_bulk
     c = pd.read_csv(RESULTS / "rare_classifier_bulk.csv", dtype={"source_id": "int64"}).rename(
-        columns={"classifier_best_class_name": "cls", "classifier_best_class_prob": "p_class"})
+        columns={"classifier_best_class_name": "cls", "classifier_best_class_prob": "p_class"}).drop_duplicates("source_id")
     ids = c.source_id.tolist()
     batches = [ids[i:i + 500] for i in range(0, len(ids), 500)]
     with ThreadPoolExecutor(3) as ex:

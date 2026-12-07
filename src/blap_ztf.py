@@ -38,16 +38,27 @@ def period(sid, ra, dec):
 
 
 def detrend(z):
-    """Magnitude offsets from each filter/field/CCD median."""
+    """Magnitude offsets from the median of each filter/field/CCD and 10-day bin. #46c: with whole-season
+    medians, slow variability leaked into the 10-75 min window and 37% of non-BLAP light curves gave a
+    'significant' peak; 10-day bins remove trends but keep a < 75-min signal (hundreds of cycles per bin)."""
     keys = [k for k in ("filtercode", "field", "ccdid") if k in z]
-    return (z.mag - z.groupby(keys).mag.transform("median")).to_numpy()
+    b = (z.mjd // 10).astype(int).rename("bin10")
+    return (z.mag - z.groupby(keys + [b]).mag.transform("median")).to_numpy()
+
+
+def alias_mask(f, width=0.05):
+    """True away from integer multiples of the solar and sidereal day (#46c null peaks sat at 46, 47, 48,
+    49 and 96 /d: a ground survey's daily sampling folds slow signals there)."""
+    return (np.abs(f - np.round(f)) > width) & (np.abs(f / 1.0027379 - np.round(f / 1.0027379)) > width)
 
 
 def peak(t, dm, err):
-    """Highest Lomb-Scargle peak in 10-75 min periods: frequency, power, Baluev FAP, model amplitude."""
+    """Highest Lomb-Scargle peak in 10-75 min periods away from daily aliases: frequency, power, Baluev
+    FAP (uncalibrated: see #46c), model amplitude."""
     f = np.arange(FMIN, FMAX, 1 / (5 * (t.max() - t.min())))
     ls = LombScargle(t, dm, err)
     p = ls.power(f, method="fast", assume_regular_frequency=True)  # np.arange grid is regular
+    p = np.where(alias_mask(f), p, 0.0)
     k = int(np.argmax(p))
     fap = float(ls.false_alarm_probability(p[k], minimum_frequency=FMIN, maximum_frequency=FMAX))
     y = ls.model(t, f[k])

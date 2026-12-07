@@ -23,7 +23,9 @@ from tap import CACHE
 # Official mirrors, fastest first: IDIA (South Africa; 0.8 s on 2026-12-07 with HV And as positive
 # control), then Harvard CfA (timed out the same day).
 SIMBAD_MIRRORS = ["https://simbad.idia.ac.za/simbad/sim-tap/sync",
-                  "https://simbad.harvard.edu/simbad/sim-tap/sync"]
+                  "https://simbad.cfa.harvard.edu/simbad/sim-tap/sync",  # official CDS mirror name
+                  "https://simbad.harvard.edu/simbad/sim-tap/sync",
+                  "https://simbad.cds.unistra.fr/simbad/sim-tap/sync"]  # last: returns when CDS is back
 SIMBAD_TAP = SIMBAD_MIRRORS[0]
 VSX_API = "https://vsx.aavso.org/index.php"
 RADIUS_DEG = 3.0 / 3600

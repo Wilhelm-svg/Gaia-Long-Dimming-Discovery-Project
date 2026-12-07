@@ -46,6 +46,16 @@ copy what works, under-studied data, validate everything). Evidence is from `doc
    candidates; most effort went into finding out which DR4 products are artefact-dominated. That knowledge
    is now written down (kb/10, kb/11), so it should not be paid for twice.
 
+## Added after session 12
+6. **Silent failures.** VizieR returned errors for every query (CDS is down), and two scripts counted
+   that as "no catalogue match". Rule: a check that errors must report ERROR and be counted as not done,
+   never as a negative.
+7. **Calibrate significance on real data before using it.** The ZTF Lomb-Scargle FAP said < 1e-4 for 37%
+   of non-BLAP light curves. Injection-recovery on real light curves (#46c) is now required before any
+   period-based confirmation.
+8. **Physics checks catch what statistics miss.** The "brown dwarf" reading of the 1-day RV candidates
+   failed a simple synchronisation argument (#44f). Each candidate class gets one physical consistency test.
+
 ## What changes
 - Robust ranking + independent confirmation is the template for every new channel.
 - The DR4 classifier's rare classes (#48) are the cheapest route to new anomaly candidates: DPAC has

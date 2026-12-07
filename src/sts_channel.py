@@ -44,14 +44,21 @@ def chunk(p):
 
 
 def simbad(t, r_as=2.0):
-    rows = []
+    """SIMBAD 2" match. Rows without a position, and rows of a failed batch, get simbad_id 'ERROR' so they
+    are never counted as 'not in SIMBAD' (one failed batch did exactly that in #48 R1)."""
+    rows, failed = [], set()
+    t = t.drop_duplicates("source_id")
     for i in range(0, len(t), 40):
-        c = t.iloc[i:i + 40]
+        c = t.iloc[i:i + 40].dropna(subset=["ra", "dec"])
+        if c.empty:
+            continue
         circ = " OR ".join(f"1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', {r.ra}, {r.dec}, {r_as/3600}))" for r in c.itertuples())
         try:
             rows += simbad_tap(f"SELECT main_id, otype, nbref, ra, dec FROM basic WHERE {circ}", timeout=120)
         except Exception as e:
+            failed |= set(c.source_id)
             print(f"  SIMBAD batch {i}: FAILED {str(e)[:80]}", flush=True)
+    failed |= set(t[t.ra.isna() | t.dec.isna()].source_id)
     s = pd.DataFrame(rows)
     out = []
     for r in t.itertuples():
@@ -59,6 +66,9 @@ def simbad(t, r_as=2.0):
         if len(s):
             sep = np.hypot((s.ra - r.ra) * np.cos(np.radians(r.dec)), s.dec - r.dec) * 3600
             m = s[sep < r_as].assign(sep=sep[sep < r_as]).sort_values("sep")
+        if r.source_id in failed:
+            out.append({"source_id": r.source_id, "simbad_id": "ERROR", "simbad_otype": None, "simbad_nbref": None})
+            continue
         out.append({"source_id": r.source_id, "simbad_id": m.main_id.iloc[0] if len(m) else None,
                     "simbad_otype": m.otype.iloc[0] if len(m) else None, "simbad_nbref": m.nbref.iloc[0] if len(m) else None})
     return t.merge(pd.DataFrame(out), on="source_id", how="left")

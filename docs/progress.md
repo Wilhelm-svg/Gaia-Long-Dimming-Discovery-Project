@@ -1,5 +1,20 @@
 # Progress log
 
+## 2026-12-07, session 13: data access fixed at the root where possible, routed around where not
+- **Service matrix (#50, `docs/kb/12-data-sources.md`):** 29 endpoints tested. VizieR works through the IDIA and CfA mirrors (the earlier "all down" was our astroquery override never applying, plus a heavy all-catalogue query). The IVO registry on GAVO DC finds any catalogue by keyword. LAMOST DR6 multi-epoch RVs and RAVE are on GAVO DC. SIMBAD CfA mirror name fixed. Silent ERROR-as-"no match" fixed in the SIMBAD batches.
+- **Still down, routed around:** ESA Gaia TAP (bulk CDN + ARI primary keys), CDS (mirrors), TAPVizieR (ASU cones), reg.g-vo.org (dc.g-vo.org).
+- **Catalogue checks now possible (`src/catalog_check.py`):** 0 of the 18 new RCB-class sources are in Tisserand+2020 or J/AJ/156/148 (controls 17/30 match). 0 of the 18 RV stars are in SB9/SBX/LAMOST-SB/APOGEE (bright-star catalogues, so weak). The SDB check against 6 hot-subdwarf catalogues is running.
+- **FGK-dwarf dimmers (#47 R1):** 300 DR4 light curves, 51 dipping events in the pool; tiers now A 16, B 28, C 150, X 9. ZTF and ASAS-SN on all A/B/C rows are running (`logs/chain_surveys.out`).
+- **BLAP ZTF test v2 (#46c):** no threshold meets null FP <= 0.05 with recovery >= 0.6 (best: power 0.20, FP 0.042, recovery 0.57), so it is not usable as pre-registered. The two-band agreement test (v3) is running.
+
+## 2026-12-07, session 12: rare-class scan, UV test, physics check of the RV candidates
+- **Rare DR4 classes (#48), whole sky via bulk files:** 8,578 non-WD sources; not in SIMBAD: WR 1,925 (faint, reddened, \|b\| < 2: purity unknown), SDB 344, BLAP 62, RCB 18 (mostly too faint for RCB), ACYG 3.
+- **GALEX UV test (#49, MAST):** 161 of the 166 new SDB-class sources with GALEX show a strong UV excess. They are optically redder than single sdBs, so they are candidate hot subdwarfs with cool companions. The pre-registered method check failed as written (known sdBs -2.09, target < -3, because the FGK relation was extrapolated), but the test separates the reference sets 59/64 vs 1/36.
+- **RV candidates (#44f):** the ~1-day "brown dwarf" periods conflict with low line broadening (synchronisation), so those periods are uncertain. The longer-period ones need dark companions of 0.5-0.9 Msun (candidate white dwarfs, IK Peg-like). GALEX shows no hot companion for the 6 with data.
+- **BLAP ZTF test (#46c v1) failed:** 37% null false positives at FAP < 1e-4 (daily-alias and slow-trend leakage), so the earlier "4 confirmed" BLAPs are withdrawn. v2 (10-day detrending, alias mask) is running (`logs/blap_inject3.out`).
+- **Services:** VizieR is unreachable on every mirror tried (CDS 404; CfA, IUCAA, NAO time out), so earlier VizieR novelty checks returned nothing silently and are void. GALEX now comes from MAST.
+- **FGK-dwarf dimmers (#47):** the v5 rule over all 402.8M vari_summary rows (10.7 GB read) gives 202,802 hits, 69,098 after the gaia_source clauses, and 1,107 FGK dwarfs after the scan-angle filter (859 ECL). Light curves and evidence are running (`logs/chain_fgk.out`).
+
 ## 2026-12-07, session 11: first non-dimming candidates; ARI bottleneck bypassed
 - **Tiers after the 60-star ATLAS batch: A 16, B 27, C 125** (was A 7, B 31, C 136). About half of the A list carries a DR4 class (YSO, LPV, CV, ECL) that may explain the fade; the strongest unexplained ones are Gaia20dhm, Gaia20emj, Gaia21foy, Gaia19bis, Gaia23btd and Gaia19and.
 - **RV channel (#44e): 12 new single-lined binary candidates.** Ranking by amplitude gave 30/30 bad transits. Ranking by robust scatter gave 18 orbit-like stars. 4 of them have Gaia DR3 SB1 orbits, and our periods match 3 of those to < 0.1% (the fourth at 2P), which is an independent check of the method. Three candidates have ~1-day periods and minimum companion masses of 0.07-0.11 Msun (brown-dwarf desert). Side finding: those 4 DR3 orbits have no DR4 NSS solution.

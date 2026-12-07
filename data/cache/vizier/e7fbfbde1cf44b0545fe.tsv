@@ -1,0 +1,120 @@
+#
+#   VizieR Astronomical Server vizier.idia.ac.za
+#    Date: 2026-12-07T12:51:11 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-07T12:51:12	  Query execution date
+#INFO	request=https://vizier.idia.ac.za/viz-bin/asu-tsv?-source=J%2FA%2BA%2F710%2FA319&-c=292.314764+%2B53.527687&-c.rs=3.0&-out=%2A%2A&-out.max=20&-out.add=_r&-sort=_r&-oc.form=dec	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	-c=292.314764+53.527687,rs=3.	
+#Constraint -oc.form=dec
+
+#RESOURCE=yCat_37100319
+#Name: J/A+A/710/A319
+#Title: Candidate hot subdwarf binaries from LAMOST DR12 (Yang+, 2026)
+#INFO	ivoid=ivo://cds.vizier/j/a+a/710/a319	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/a+a/710/a319	    IVOID of underlying data collection
+#INFO	creator=Yang B.	    First author or institution
+#INFO	cites=bibcode:2026A&A...710A.319Y	    Article or Data origin sources
+#INFO	journal=A&A	    Journal name
+#INFO	original_date=2026	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/710/A319	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier/bc-p6/ldbj	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-10-08	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Coosys	H:	ICRS
+#Table	J_A_A_710_A319_main2:
+#Name: J/A+A/710/A319/main2
+#Title: Main catalog
+#Column	_r	(F5.3)	Distance from center (292.314764+53.527687)[ICRS]	[ucd=pos.angDistance]
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	UID	(A15)	Internal unique source identifier	[ucd=meta.id;meta.main]
+#Column	ObsID	(I10)	LAMOST observation identifier	[ucd=meta.id;obs.param;obs]
+#Column	RA_ICRS	(F10.6)	LAMOST right ascension (ICRS)	[ucd=pos.eq.ra;meta.main]
+#Column	DE_ICRS	(F10.6)	LAMOST declination (ICRS)	[ucd=pos.eq.dec;meta.main]
+#Column	SNRg	(F6.2)	LAMOST g band S/N	[ucd=stat.snr]
+#Column	zLAMOST	(E10.3)	LAMOST pipeline redshift	[ucd=src.redshift;pos.heliocentric]
+#Column	RAGdeg	(F10.6)	? Gaia DR3 right ascension (ICRS) at Ep=2016.0	[ucd=pos.eq.ra]
+#Column	DEGdeg	(F9.6)	? Gaia DR3 declination (ICRS) at Ep=2016.0	[ucd=pos.eq.dec]
+#Column	GMatch	(F7.4)	? LAMOST Gaia match distance	[ucd=pos.angDistance]
+#Column	Pbin	(F7.4)	Mean binary probability	[ucd=stat.fit.goodness]
+#Column	e_Pbin	(F7.4)	Standard deviation of Pbin	[ucd=stat.error]
+#Column	BinEvid	(a9)	Evidence tag	[ucd=meta.code]
+#Column	FUPrior	(A1)	Follow up priority	[ucd=meta.code]
+#Column	RVRes	(A3)	? RV data set	[ucd=meta.id]
+#Column	NRV	(I2)	? Number of RV epochs	[ucd=meta.number]
+#Column	RVlogP	(F8.4)	? log10(p) for RV constancy	[ucd=stat.fit.param]
+#Column	n_RVlogP	(A1)	[i] i for -infinity	[ucd=meta.note]
+#Column	dRVmax	(F6.2)	? Maximum RV span	[ucd=phys.veloc]
+#Column	e_dRVmax	(F5.2)	? Uncertainty of dRVmax	[ucd=stat.error]
+#Column	GaiaDR3	(I19)	? Gaia DR3 source_id (some erroneous identifiers)	[ucd=meta.id]
+#Column	Plx	(F7.4)	? Gaia parallax	[ucd=pos.parallax]
+#Column	e_Plx	(F7.4)	? Uncertainty in Plx	[ucd=stat.error;pos.parallax]
+#Column	pmRA	(F7.3)	? Gaia PM in RA*cos(Dec)	[ucd=pos.pm;pos.eq.ra]
+#Column	e_pmRA	(F6.3)	? Uncertainty in pmRA	[ucd=stat.error;pos.pm;pos.eq.ra]
+#Column	pmDE	(F8.3)	? Gaia PM in Dec	[ucd=pos.pm;pos.eq.dec]
+#Column	e_pmDE	(F6.3)	? Uncertainty in pmDE	[ucd=stat.error;pos.pm;pos.eq.dec]
+#Column	RUWE	(F6.3)	? Gaia RUWE index	[ucd=stat.error]
+#Column	Gmag	(F7.4)	? Gaia G mean magnitude	[ucd=phot.mag;em.opt]
+#Column	BPmag	(F7.4)	? Gaia BP mean magnitude	[ucd=phot.mag;em.opt.B]
+#Column	RPmag	(F7.4)	? Gaia RP mean magnitude	[ucd=phot.mag;em.opt.R]
+#Column	BP-RP	(F7.4)	? Gaia BP-RP color index	[ucd=phot.color;em.opt.B;em.opt.R]
+#Column	GDist	(F8.2)	? Gaia based distance	[ucd=pos.distance]
+#Column	AV	(F6.3)	? V band extinction	[ucd=phys.absorption]
+#Column	Teff1	(F7.1)	? Primary effective temperature	[ucd=phys.temperature.effective]
+#Column	logg1	(F4.1)	? Primary surface gravity	[ucd=phys.gravity]
+#Column	Teff2	(F7.1)	? Companion effective temperature	[ucd=phys.temperature.effective]
+#Column	logg2	(F4.1)	? Companion surface gravity	[ucd=phys.gravity]
+#Column	Rad1	(F9.6)	? Primary radius	[ucd=phys.size.radius]
+#Column	Lum1	(F11.6)	? Primary luminosity	[ucd=phys.luminosity]
+#Column	Rad2	(F9.6)	? Companion radius	[ucd=phys.size.radius]
+#Column	Lum2	(E10.3)	? Companion luminosity	[ucd=phys.luminosity]
+#Table	J_A_A_710_A319_xmat2:
+#Name: J/A+A/710/A319/xmat2
+#Title: Literature subset
+#Column	_r	(F5.3)	Distance from center (292.314764+53.527687)[ICRS]	[ucd=pos.angDistance]
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	UID	(A15)	Internal unique source identifier	[ucd=meta.id;meta.main]
+#Column	ObsID	(I9)	LAMOST observation identifier	[ucd=meta.id;obs.param;obs]
+#Column	GaiaDR3	(I19)	? Gaia DR3 source_id (some erroneous identifiers)	[ucd=meta.id]
+#Column	RA_ICRS	(F10.6)	LAMOST right ascension (ICRS)	[ucd=pos.eq.ra;meta.main]
+#Column	DE_ICRS	(F10.6)	LAMOST declination (ICRS)	[ucd=pos.eq.dec;meta.main]
+#Column	RAGdeg	(F10.6)	? Gaia DR3 right ascension (ICRS) at Ep=2016.0	[ucd=pos.eq.ra]
+#Column	DEGdeg	(F9.6)	? Gaia DR3 declination (ICRS) at Ep=2016.0	[ucd=pos.eq.dec]
+#Column	SNRg	(F6.2)	LAMOST g band S/N	[ucd=stat.snr]
+#Column	zLAMOST	(E10.3)	LAMOST pipeline redshift	[ucd=src.redshift;pos.heliocentric]
+#Column	Pbin	(F7.4)	Mean binary probability	[ucd=stat.fit.goodness]
+#Column	e_Pbin	(F7.4)	Standard deviation of Pbin	[ucd=stat.error]
+#Column	BinEvid	(a9)	Evidence tag	[ucd=meta.code]
+#Column	FUPrior	(A1)	Follow up priority	[ucd=meta.code]
+#Column	RVRes	(A3)	? RV data set	[ucd=meta.id]
+#Column	NRV	(I2)	? Number of RV epochs	[ucd=meta.number]
+#Column	RVlogP	(F8.4)	? log10(p) for RV constancy	[ucd=stat.fit.param]
+#Column	dRVmax	(F5.2)	? Maximum RV span	[ucd=phys.veloc]
+#Column	e_dRVmax	(F5.2)	? Uncertainty of dRVmax	[ucd=stat.error]
+#Column	Teff1	(F7.1)	? Primary effective temperature	[ucd=phys.temperature.effective]
+#Column	logg1	(F4.1)	? Primary surface gravity	[ucd=phys.gravity]
+#Column	Teff2	(F7.1)	? Companion effective temperature	[ucd=phys.temperature.effective]
+#Column	logg2	(F4.1)	? Companion surface gravity	[ucd=phys.gravity]
+#Column	Plx	(F7.4)	? Gaia parallax	[ucd=pos.parallax]
+#Column	e_Plx	(F7.4)	? Uncertainty in Plx	[ucd=stat.error;pos.parallax]
+#Column	RUWE	(F6.3)	? Gaia RUWE index	[ucd=stat.error]
+#Column	Gmag	(F7.4)	? Gaia G mean magnitude	[ucd=phot.mag;em.opt]
+#Column	BP-RP	(F7.4)	? Gaia BP-RP color index	[ucd=phot.color;em.opt.B;em.opt.R]
+#Column	Ref	(a25)	Matched literature reference (1)	[ucd=meta.ref;pos.frame]
+#Column	SpClass	(a7)	? Source paper spectral class	[ucd=meta.bib]
+#Column	HeClass	(A4)	? Source paper helium class	[ucd=src.class]
+#Column	LumClass	(A4)	? Source paper luminosity class	[ucd=meta.bib]
+#Column	sTeff	(I5)	? Source paper effective temperature	[ucd=phys.temperature]
+#Column	slogg	(F5.2)	? Source paper surface gravity	[ucd=phys.gravity]
+#Column	slogHe	(F5.2)	? Source paper log(NHe/NH)	[ucd=phys.abund]
+#Column	sSNRu	(F6.2)	? Source paper u band S/N	[ucd=stat.snr]
+#Column	PerG	(F9.6)	? Source paper Gaia period	[ucd=time.period]
+#Column	e_PerG	(F7)	? Error in PerG	[ucd=stat.error]
+#Column	PerT	(F9.6)	? Source paper TESS period	[ucd=time.period]
+#Column	e_PerT	(F7)	? Error in PerT	[ucd=stat.error]
