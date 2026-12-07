@@ -1,5 +1,29 @@
 # Progress log
 
+## 2026-12-07, session 21: DataLink fixed; triples ruled out for 11 of the 17 dark companions (#57)
+- **Gaia DataLink works.** Root cause was our DR3-style request; DR4 needs `RELEASE=Gaia DR4`, bare source_ids
+  and `DATA_STRUCTURE=DATAMODEL_GAIA`. Its epoch RVs are identical to the bulk-CDN copies for 17/17 stars.
+  It is ~2000x lighter (~25 kB vs ~20 MB per star) but slower per star (~12 s with 3 threads vs ~3 s), so it
+  is the route for tens of stars and for products awkward in bulk. `src/datalink.py`.
+- Two more mirrors: VizieR China-VO over plain http, SIMBAD at simbad.cfa.harvard.edu. NOIRLab TAP gives 502
+  (server side). Restored CDS services (HiPS2FITS, MocServer, Sesame/IDIA) added to the service matrix.
+- **#57: a twin main-sequence inner pair cannot reproduce the photocentre orbit for 11 of the 17
+  RV-confirmed dark companions, even with the orbit size lowered by 2 sigma** (Shahaf+2019 argument; the twin
+  is the faintest way to hide the mass). DPAC's flux ratios for all 17 are ~0, independent support.
+- The pre-registered validation failed for a design reason (the smallest-R rule picks the wrong of two
+  solutions for luminous binaries). The post-hoc check that matters passed: with DPAC flux ratios, the
+  RV-to-astrometry amplitude ratio follows f/|f - beta| (90% within 2 sigma). My simple light model cannot
+  predict beta for single binaries, so RV-based triple exclusions are not used.
+- Lesson: a baseline of ordinary objects caught a flaw before it became a claim, again (#55 v1, #57).
+- **NOIRLab Data Lab unlocked** (REST + public anonymous token; TAP is 502): DESI DR1, NSC DR2 multi-epoch
+  photometry, Legacy Surveys, DELVE, SkyMapper, VHS and precomputed Gaia DR3 crossmatches. **CADC was never
+  down: it moved to nrc-cnrc.gc.ca** (found through the registry).
+- **#58: first independent-instrument RV for a dark-companion candidate fails.** DESI DR1 observed
+  3798169910636154368 in 2022; its RV misses the Gaia orbit extrapolated 25 cycles by 58 km/s (8 sigma).
+  A DESI control (96 RV-constant stars, sigma 4.3 km/s) makes a DESI error unlikely. The star is demoted.
+  Note: 15 of the 17 were confirmed only under the exploratory G_RVS <= 12.5 limit (#55); only
+  2828547783337411200 and 390469736170792832 pass the pre-registered G_RVS <= 12.
+
 ## 2026-12-07, session 20: the 17 RV-confirmed dark companions characterised (#56)
 - Two independent masses (photocentre orbit; RV amplitude + inclination) agree for most; **9 have both >= 1.3 Msun**.
 - GALEX shows no hot white dwarf in any of the 11 with UV data; ADS has no paper on any of the 17.

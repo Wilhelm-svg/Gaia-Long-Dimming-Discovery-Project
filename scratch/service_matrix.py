@@ -13,7 +13,9 @@ TAP = {
     "ari_gaia": "https://gaia.ari.uni-heidelberg.de/tap",
     "aip_gaia": "https://gaia.aip.de/tap",
     "gavo_dc": "https://dc.g-vo.org/tap",
-    "cadc": "https://ws.cadc-ccda.hia-iha.nrc-canada.ca/argus",
+    # CADC moved from nrc-canada.ca to nrc-cnrc.gc.ca; the registry access URL works (round 6)
+    "cadc": "https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/argus",
+    "cadc_youcat": "https://ws-uv.canfar.net/youcat",
     "noirlab_datalab": "https://datalab.noirlab.edu/tap",
     "irsa": "https://irsa.ipac.caltech.edu/TAP",
     "mast_panstarrs": "https://mast.stsci.edu/vo-tap/api/v0.1/ps1dr2",  # path names from MAST's own error text
@@ -26,6 +28,7 @@ TAP = {
     "simbad_cds": "https://simbad.cds.unistra.fr/simbad/sim-tap",
     "simbad_idia": "https://simbad.idia.ac.za/simbad/sim-tap",
     "simbad_harvard": "https://simbad.harvard.edu/simbad/sim-tap",
+    "simbad_cfa": "https://simbad.cfa.harvard.edu/simbad/sim-tap",  # host name from the CDS status page (works, round 6)
     "tapvizier_cds": "https://tapvizier.cds.unistra.fr/TAPVizieR/tap",
     "tapvizier_idia": "https://tapvizier.idia.ac.za/TAPVizieR/tap",
     "vizier_idia_tap": "https://vizier.idia.ac.za/TAPVizieR/tap",
@@ -70,13 +73,25 @@ def tap(item):
     return {"service": name, "kind": "TAP", "url": url, **try_get(go)}
 
 
+HTTP_ONLY = {"vizier.nao.ac.jp", "vizier.china-vo.org"}  # CDS lists these with http:// (round 6: china-vo answers)
+
+
 def viz(host):
-    url = f"https://{host}/viz-bin/asu-tsv?-source=I/239/hip_main&-out.max=1&-out=HIP"
+    url = f"{'http' if host in HTTP_ONLY else 'https'}://{host}/viz-bin/asu-tsv?-source=I/239/hip_main&-out.max=1&-out=HIP"
     return {"service": host, "kind": "VizieR", "url": url, **try_get(lambda: requests.get(url, timeout=90))}
 
 
 HTTP = {  # non-TAP services the pipeline uses (GET; 200 with content = up)
-    "gaia_datalink": "https://gea.esac.esa.int/data-server/data?RETRIEVAL_TYPE=EPOCH_PHOTOMETRY&ID=Gaia+DR3+4373465352415301632&FORMAT=csv",
+    # DR4 parameters (round 6 root cause: DR3-style INDIVIDUAL without RELEASE gives an empty body or HTTP 500)
+    "gaia_datalink_dr4": "https://gea.esac.esa.int/data-server/data?RETRIEVAL_TYPE=EPOCH_PHOTOMETRY&ID=4373465352415301632"
+                         "&RELEASE=Gaia+DR4&DATA_STRUCTURE=DATAMODEL_GAIA&FORMAT=csv&LINKING_PARAMETER=SOURCE_ID&VALID_DATA=false",
+    "cds_hips2fits": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS/P/DSS2/color&ra=262.1712"
+                     "&dec=-0.5809&fov=0.02&width=64&height=64&format=jpg",
+    "cds_mocserver": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS/I/355/gaiadr3&get=record&fmt=json",
+    "sesame_idia": "https://vizier.idia.ac.za/viz-bin/nph-sesame/-ox/?Vega",
+    "sdss_skyserver": "https://skyserver.sdss.org/dr17/SkyServerWS/SearchTools/SqlSearch?cmd=SELECT+TOP+1+apogee_id+FROM+apogeeStar&format=csv",
+    "noirlab_rest": "https://datalab.noirlab.edu/query/query",
+    "irsa_dust": "https://irsa.ipac.caltech.edu/cgi-bin/DUST/nph-dust?locstr=262.1712+-0.5809+equ+j2000&regSize=2.0",
     "gaia_bulk_cdn": "https://cdn.gea.esac.esa.int/Gaia/gdr4/_catalogue_sizes.txt",
     "gsaweb_alerts": "https://gsaweb.ast.cam.ac.uk/alerts/alertsindex",
     "ztf_lc_api": "https://irsa.ipac.caltech.edu/cgi-bin/ZTF/nph_light_curves?POS=CIRCLE+262.1712+-0.5809+0.0004&FORMAT=csv",
@@ -101,6 +116,10 @@ def http(item):
     name, url = item
     if name == "ads_api":
         fn = lambda: requests.get(url, headers={"Authorization": f"Bearer {_env('ADS_TOKEN')}"}, timeout=90)
+    elif name == "noirlab_rest":  # TAP gives 502; REST needs the public anonymous token (round 6)
+        fn = lambda: requests.get(url, params={"sql": "SELECT ra FROM allwise.source LIMIT 1", "ofmt": "csv", "out": "",
+                                               "async": "false"},
+                                  headers={"X-DL-AuthToken": "anonymous.0.0.anon_access", "User-Agent": "dl-client"}, timeout=90)
     elif name == "mast_api":
         req = '{"service": "Mast.Name.Lookup", "params": {"input": "M101", "format": "json"}, "format": "json"}'
         fn = lambda: requests.post(url, data={"request": req}, timeout=90)

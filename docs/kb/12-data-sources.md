@@ -92,6 +92,33 @@ Re-run the matrix before blaming a channel on "no data".
   ~18 min with the existing parallel fetch. Acceptable; no faster route found (DataLink still returns empty).
 - Still down: CDS hosts and all TAPVizieR, CADC, ESASky, AIP TAP, NOIRLab, gsaweb, DataLink.
 
+## Sixth pass (2026-12-07 ~23:00): DataLink fixed, two more mirrors
+- **Gaia DataLink root cause: our parameters, not the service.** We sent the DR3 form
+  (`ID=Gaia DR3 <id>`, `DATA_STRUCTURE=INDIVIDUAL`, no `RELEASE`): empty body or HTTP 500. DR4 wants
+  `RELEASE=Gaia DR4`, `ID=<bare source_id>[,<id>...]`, `DATA_STRUCTURE=DATAMODEL_GAIA` (or `DATAMODEL_STANDARD`),
+  `LINKING_PARAMETER=SOURCE_ID`, `FORMAT=csv`, `VALID_DATA=false` (ESA "Datalink products serialisation" page).
+  GET and POST both work. `src/datalink.py` (cached per product and source).
+- **Cost: ~10-30 kB per star, but ~18 s of server time per star** (1 id 26 s, 2 ids 45 s, 3 ids 62 s). With
+  3 concurrent batches of 5: ~12 s per star. The bulk CDN costs ~20 MB per star but ~3 s per star in parallel.
+  Rule: DataLink for tens of stars or for products that are awkward in bulk (epoch astrometry, XP/RVS
+  spectra); the bulk CDN for hundreds of stars.
+- **VizieR China-VO mirror answers over plain http** (`http://vizier.china-vo.org`, VizieR 7.6.1); we had only
+  tried https. NAOJ (`http://vizier.nao.ac.jp`) still times out on port 80.
+- **SIMBAD at `simbad.cfa.harvard.edu`** (the host name on the CDS status page) answers TAP.
+- CDS services restored after the incident (status page): HiPS2FITS cutouts, MocServer, Sesame on the IDIA mirror.
+  All are in `scratch/service_matrix.py` now.
+- **NOIRLab Astro Data Lab works through its REST query manager.** Its TAP answers 502 (server side); the REST
+  call answered 401 because it needs a token, and the public anonymous token `anonymous.0.0.anon_access`
+  (header `X-DL-AuthToken`, as the astro-datalab client sends) works. `src/noirlab.py`. 93 schemas, including
+  **DESI DR1** (`desi_dr1.zpix`: spectra and redshifts, c z = RV for stars), **NOIRLab Source Catalog DR2**
+  (`nsc_dr2.meas`: multi-epoch photometry; `nsc_dr2.variable`), Legacy Surveys DR10/DR11, DELVE, DECaPS,
+  SkyMapper DR4, VHS, UKIDSS, unWISE, CatWISE, SDSS DR17, Gaia DR1-DR3 (no DR4), and precomputed 1.5"
+  crossmatches of Gaia DR3 to all of them (`gaia_dr3.x1p5__gaia_source__<schema>__<table>`).
+- **CADC was never down for us: it moved domain.** The old host `ws.cadc-ccda.hia-iha.nrc-canada.ca` is
+  dead; the registry (GAVO RegTAP `rr.interface`) gives `https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/argus`,
+  which answers TAP. Also `https://ws-uv.canfar.net/youcat` (CANFAR user catalogues). Lesson: when a service
+  "is down", ask the registry for its current access URL before waiting.
+
 ## How to find a catalogue
 1. RegTAP on GAVO DC: `SELECT ivoid, res_title FROM rr.resource WHERE ivoid LIKE 'ivo://cds.vizier/%' AND
    1=ivo_nocasematch(res_title, '%keyword%')`.
