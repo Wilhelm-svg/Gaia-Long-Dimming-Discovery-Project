@@ -1,5 +1,11 @@
 # Progress log
 
+## 2026-12-07, session 20: the 17 RV-confirmed dark companions characterised (#56)
+- Two independent masses (photocentre orbit; RV amplitude + inclination) agree for most; **9 have both >= 1.3 Msun**.
+- GALEX shows no hot white dwarf in any of the 11 with UV data; ADS has no paper on any of the 17.
+- Ranking for spectroscopy: eccentric long-period systems (NS-like, after El-Badry+2024) first; the three
+  near-circular 40-84 d systems are most likely massive post-mass-transfer white dwarfs, still unusual.
+
 ## 2026-12-07, session 19: Gaia's own RVs test the massive compact companions (#55)
 - The astrometric orbit predicts the RV amplitude of a star with a dark companion, with no free parameter.
   DR4 epoch RVs check it. The first run failed its validation (14/29 controls) because I forgot the known
