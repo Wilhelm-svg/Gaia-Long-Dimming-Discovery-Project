@@ -1,0 +1,14 @@
+#
+#   VizieR Astronomical Server vizier.idia.ac.za
+#    Date: 2026-12-07T13:29:18 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-07T13:29:18	  Query execution date
+#INFO	request=https://vizier.idia.ac.za/viz-bin/asu-tsv?-source=J%2FA%2BA%2F711%2FA217&-c=264.446465+-16.918857&-c.rs=3.0&-out=%2A%2A&-out.max=20&-out.add=_r&-sort=_r&-oc.form=dec	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	Error=Table or Catalog not found: J/A+A/711/A217	

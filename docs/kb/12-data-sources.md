@@ -24,6 +24,19 @@ Re-run the matrix before blaming a channel on "no data".
 | TAPVizieR, CDS XMatch | down everywhere | use `src/vizier.py` cones instead |
 | reg.g-vo.org | TLS certificate fails | use dc.g-vo.org/tap for RegTAP queries |
 
+## Second pass (same day, `results/service_matrix_history.csv` keeps every run)
+- ESA Gaia TAP is **intermittent** (one 200 after 32 s, then 503 again); DataLink answers 200 with an empty
+  body; gsaweb (Gaia alerts) refuses connections. All three are routed around, so nothing waits on them.
+- **The bulk CDN has far more than epoch data** (`Gaia/gdr4/`, 21 product folders): `Astrophysical_parameters/`
+  ApXp (GSP-Phot Teff, extinction; 295 GB, which ARI lacks), ApHot (ESP-HS hot-star Teff/log g, 1 GB), ApEmission
+  (ESP-ELS incl. Wolf-Rayet WC/WN probabilities, 4.4 GB), extinction maps; `Science_Alerts/` (10,856 alerts mapped
+  to DR4 source_ids, 213 kB); `Cross_match/`, `Non-single_stars/`, `SpuriousSignal/`, `GaiaSource/`. Same
+  region/sector layout, so `gaia_bulk.fetch(product=...)` (per source) and `gaia_bulk.scan(...)` (whole table,
+  selected columns) both work.
+- **Alerts without the alerts server:** the Science_Alerts map plus DR4 epoch photometry covers every alert of
+  2015-2020; `rd_census.gaia_lc` falls back to DR4 photometry when an alert light curve is not cached.
+- Other services used by the pipeline answer: ZTF light-curve API (13.5 s), ASAS-SN V3, ATLAS, VSX, arXiv.
+
 ## Root causes we had wrongly attributed to "the service is down"
 - **VizieR**: astroquery reads `conf.server` once at import, so changing it later still queried CDS; and the
   all-catalogue cone (no `-source`) is too heavy for the CfA mirror. Named-catalogue cones on IDIA/CfA work.

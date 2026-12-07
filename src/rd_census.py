@@ -21,14 +21,23 @@ from alert_census import event_features, triage
 from tap import DATA, RESULTS, save_csv
 
 
+ALERT_CACHED = {p.stem for p in (DATA / "alert_lc").glob("*")}
+
+
 def gaia_lc(name, sid):
-    """G light curve for a census Name: alert light curve, or DR4 epoch photometry for DR4_ names."""
-    if str(name).startswith("DR4_"):
-        for f in (lightcurves.LC / f"{int(sid)}.parquet", gaia_bulk.LC_G / f"{int(sid)}.parquet"):  # full, else G-only
-            if f.exists():
-                return pd.read_parquet(f)
-        return pd.DataFrame(columns=["g_obs_time", "g_mag"])
-    return alert_lc.fetch(name)
+    """G light curve for a census Name: the alert light curve if we have it, else DR4 epoch photometry.
+    The alerts server (gsaweb) has been down since 2026-12-07, so for alerts without a cached light curve
+    the DR4 epoch photometry (bulk CDN; covers 2014.6-2020.1) is used instead of failing (root-cause fix:
+    5,800+ pre-2020 alerts had never been light-curve-scanned for this reason)."""
+    if not str(name).startswith("DR4_"):
+        try:
+            return alert_lc.fetch(name)
+        except Exception:
+            pass
+    for f in (lightcurves.LC / f"{int(sid)}.parquet", gaia_bulk.LC_G / f"{int(sid)}.parquet"):  # full, else G-only
+        if f.exists():
+            return pd.read_parquet(f)
+    return pd.DataFrame(columns=["g_obs_time", "g_mag"])
 
 
 def main(max_dr4=400, pop="rd"):
@@ -43,13 +52,14 @@ def main(max_dr4=400, pop="rd"):
         hit = sep.iloc[k] < 1.5
         names.append(a.Name.iloc[k] if hit else f"DR4_{r.source_id}")
         comments.append(a.Comment.iloc[k] if hit else {"rd": "DR4 v5 red-dwarf hit (trial #37)",
-                                                        "fgk": "DR4 v5 FGK-dwarf hit (trial #47)"}[pop])
+                                                        "fgk": "DR4 v5 FGK-dwarf hit (trial #47)",
+                                                        "alerts": "DR4 v5 hit of a 2015-2020 alert (trial #52)"}[pop])
     d["Name"], d["Comment"] = names, comments
     d["yso"] = d.best_class.eq("YSO") | d.in_vari_yso.astype(str).str.lower().eq("true")
     d["ecl"] = d.best_class.eq("ECL")  # eclipses are a known explanation: after unclassified stars
     d = d.sort_values(["yso", "ecl", "g_range"], ascending=[True, True, False]).reset_index(drop=True)
     print(f"hits {len(d)}; with an alert {(~d.Name.str.startswith('DR4_')).sum()}; DR4 YSO {d.yso.sum()}", flush=True)
-    need = d[d.Name.str.startswith("DR4_")].source_id.head(max_dr4).tolist()
+    need = d[d.Name.str.startswith("DR4_") | ~d.Name.isin(ALERT_CACHED)].source_id.head(max_dr4).tolist()
     # Progressive filtering (Principle 3): stage 1 reads G only from the bulk CDN (~12 MB per row group,
     # trial #42); stage 2 reads all colour columns only for stars whose G light curve is a dipping event.
     if need:
@@ -71,7 +81,7 @@ def main(max_dr4=400, pop="rd"):
 
     f = features(d)
     keep = f[f.triage.isin(["SINGLE_EVENT", "LONG_STATE", "REPEATER"]) & (f.depth >= 0.8) & (f.asym_m > 0.25)]
-    full = [s for s in keep.source_id if s in set(need)]
+    full = [s for s in keep.source_id if s in set(need)]  # DR4-light-curve rows only
     if full:
         lightcurves.fetch(full)  # bulk first, DataLink fallback: adds BP/RP for the colour slope
         print(f"stage 2 (all columns): {len(full)} dipping candidates", flush=True)

@@ -47,6 +47,8 @@ def main():
     with ThreadPoolExecutor(4) as ex:
         g = pd.DataFrame(list(ex.map(one, s.itertuples())))
     d = s.merge(g, on="source_id", how="left").drop_duplicates("source_id")
+    for col in ("nuv_mag", "fuv_mag"):  # GALEX uses -999 for "no measurement"; it leaked into #49 once
+        d.loc[d[col] < -90, col] = np.nan
     d["nuv_g"] = d.nuv_mag - d.gmag
     ref = d[(d["sample"] == "ref_fgk") & d.nuv_g.notna()]
     bins = np.arange(0.4, 1.7, 0.1)

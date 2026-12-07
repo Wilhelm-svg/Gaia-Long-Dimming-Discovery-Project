@@ -24,7 +24,7 @@ class VizierError(RuntimeError):
     pass
 
 
-def cone(source, ra, dec, radius_arcsec=3.0, columns="**", max_rows=20, tries=4):
+def cone(source, ra, dec, radius_arcsec=3.0, columns="**", max_rows=20, tries=6):
     """Rows of VizieR table `source` (e.g. 'J/A+A/662/A40/table') within radius of (ra, dec), sorted by
     distance (_r column, arcsec). Empty DataFrame = the query worked and found nothing."""
     DIR.mkdir(parents=True, exist_ok=True)
@@ -55,10 +55,22 @@ def cone(source, ra, dec, radius_arcsec=3.0, columns="**", max_rows=20, tries=4)
 
 
 def _parse(text):
-    lines = [l for l in text.splitlines() if l and not l.startswith("#")]
-    if len(lines) < 3:  # header, units, dashes: no data rows
-        return pd.DataFrame()
-    head, rows = lines[0], [l for l in lines[3:] if not l.startswith("---")]
-    if not rows:
-        return pd.DataFrame()
-    return pd.read_csv(io.StringIO("\n".join([head] + rows)), sep="\t")
+    """ASU-TSV may hold several tables (one per catalogue table), each with its own header, units and
+    dashes lines; parse them separately and stack them (the first version assumed one table and crashed
+    with 'Expected 26 fields, saw 132')."""
+    parts, cur, name = [], [], None
+    for l in text.splitlines() + ["#Table\tEND:"]:
+        if l.startswith("#Table"):
+            if cur:
+                parts.append((name, cur))
+            cur, name = [], l.split("\t")[-1].strip(":") if "\t" in l else l
+        elif l and not l.startswith("#"):
+            cur.append(l)
+    out = []
+    for name, lines in parts:
+        if len(lines) < 3:  # header, units, dashes and no data rows
+            continue
+        rows = [x for x in lines[3:] if not x.startswith("---")]
+        if rows:
+            out.append(pd.read_csv(io.StringIO("\n".join([lines[0]] + rows)), sep="\t").assign(_table=name))
+    return pd.concat(out, ignore_index=True) if out else pd.DataFrame()

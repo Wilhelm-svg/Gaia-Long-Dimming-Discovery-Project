@@ -231,7 +231,7 @@ def event_window_v2(name, sid=None):
 
 def load_pool():
     parts = []
-    for sfx in ("", "_post", "_scan", "_rd", "_weird", "_fgk"):
+    for sfx in ("", "_post", "_scan", "_rd", "_weird", "_fgk", "_alerts"):
         if not (RESULTS / f"alert_census{sfx}_simbad.csv").exists():
             continue
         c = pd.read_csv(RESULTS / f"alert_census{sfx}.csv", dtype={"source_id": "int64"})

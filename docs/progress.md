@@ -1,5 +1,10 @@
 # Progress log
 
+## 2026-12-07, session 14: second data-access pass; 140 new hot-subdwarf candidates
+- **Hot subdwarfs (#49b): 140 new candidates.** DR4 SDB class, not in SIMBAD and in none of 6 published hot-subdwarf catalogues (controls 29/30 found), with a GALEX UV excess. Composite or reddened single sdB: to be decided by DR4 ESP-HS/GSP-Phot (#51, running).
+- **BLAP period test v3 passes** injection-recovery (two-band agreement: null FP 1%, recovery 0.60). Now running on 25 candidates plus 44 known BLAPs as controls (`logs/blap46d.out`); the bulge controls do have ZTF data (the earlier failures were transient IRSA errors).
+- **Data access:** the bulk CDN also holds ApXp/ApHot/ApEmission (which ARI lacks) and the Science-Alerts-to-DR4 map; `gaia_bulk` reads them. `rd_census` falls back to DR4 photometry when an alert light curve is unavailable (pre-2020 alerts, #52: 21 new pool rows, mostly known variables). The VizieR multi-table parser, the GALEX -999 sentinel and transient mirror failures (more patient retries) are fixed. ESA TAP is intermittent, DataLink returns empty bodies, gsaweb refuses connections: all routed around. `results/service_matrix_history.csv` logs every probe.
+
 ## 2026-12-07, session 13: data access fixed at the root where possible, routed around where not
 - **Service matrix (#50, `docs/kb/12-data-sources.md`):** 29 endpoints tested. VizieR works through the IDIA and CfA mirrors (the earlier "all down" was our astroquery override never applying, plus a heavy all-catalogue query). The IVO registry on GAVO DC finds any catalogue by keyword. LAMOST DR6 multi-epoch RVs and RAVE are on GAVO DC. SIMBAD CfA mirror name fixed. Silent ERROR-as-"no match" fixed in the SIMBAD batches.
 - **Still down, routed around:** ESA Gaia TAP (bulk CDN + ARI primary keys), CDS (mirrors), TAPVizieR (ASU cones), reg.g-vo.org (dc.g-vo.org).

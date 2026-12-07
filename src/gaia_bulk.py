@@ -46,6 +46,13 @@ PRODUCTS = {
                      CACHE / "gdr4_vari_summary_files.txt", None),
     "vari_sts": ("https://cdn.gea.esac.esa.int/Gaia/gdr4/Variability/VariShortTimescale/",
                  CACHE / "gdr4_vari_sts_files.txt", None),
+    # astrophysical parameters: ARI has no ap_xp; all of these are on the CDN in the same layout
+    "ap_hot": ("https://cdn.gea.esac.esa.int/Gaia/gdr4/Astrophysical_parameters/ApHot/",
+               CACHE / "gdr4_ap_hot_files.txt", CACHE / "gdr4_ap_hot_footers.json"),
+    "ap_emission": ("https://cdn.gea.esac.esa.int/Gaia/gdr4/Astrophysical_parameters/ApEmission/",
+                    CACHE / "gdr4_ap_emission_files.txt", CACHE / "gdr4_ap_emission_footers.json"),
+    "ap_xp": ("https://cdn.gea.esac.esa.int/Gaia/gdr4/Astrophysical_parameters/ApXp/",
+              CACHE / "gdr4_ap_xp_files.txt", CACHE / "gdr4_ap_xp_footers.json"),
 }
 
 
