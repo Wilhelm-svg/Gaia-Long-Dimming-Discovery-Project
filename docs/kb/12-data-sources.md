@@ -81,6 +81,17 @@ Re-run the matrix before blaming a channel on "no data".
 - **Our own guard misfired:** `tap.query` treats exactly 2,000 rows as a silent row cap; an IN list of 2,000
   ids legitimately returns 2,000. Chunk IN lists at 1,999.
 
+## Fifth pass (2026-12-07 ~22:00): 28 of 39 endpoints up
+- Up now: ESA and ARI Gaia TAP, GAVO, IRSA, MAST (Pan-STARRS `ps1dr2`, CAOM, API), HEASARC, NED, ESO, SkyMapper,
+  SIMBAD (IDIA and Harvard, which is back), VizieR (IDIA, CfA), bulk CDN, ZTF, ASAS-SN, ATLAS, ADS, VSX, arXiv.
+- **New source: SDSS DR17 (APOGEE spectra and RVs) through SkyServer's SQL web service**,
+  `https://skyserver.sdss.org/dr17/SkyServerWS/SearchTools/SqlSearch?cmd=<SQL>&format=csv` (tables apogeeStar:
+  nvisits, vscatter; apogeeVisit: per-visit RVs). Positive control 2M00431825+6154402 recovered. `src/ext_rv.py`.
+  APOGEE targeted mostly giants, northern and disk fields; none of our bright dwarf binaries is in it.
+- **DR4 epoch RVs cost ~20 MB per star from the bulk CDN** (one large row group per star group): 352 stars in
+  ~18 min with the existing parallel fetch. Acceptable; no faster route found (DataLink still returns empty).
+- Still down: CDS hosts and all TAPVizieR, CADC, ESASky, AIP TAP, NOIRLab, gsaweb, DataLink.
+
 ## How to find a catalogue
 1. RegTAP on GAVO DC: `SELECT ivoid, res_title FROM rr.resource WHERE ivoid LIKE 'ivo://cds.vizier/%' AND
    1=ivo_nocasematch(res_title, '%keyword%')`.

@@ -1,5 +1,14 @@
 # Progress log
 
+## 2026-12-07, session 19: Gaia's own RVs test the massive compact companions (#55)
+- The astrometric orbit predicts the RV amplitude of a star with a dark companion, with no free parameter.
+  DR4 epoch RVs check it. The first run failed its validation (14/29 controls) because I forgot the known
+  G_RVS <= 12 artefact rule; with it, controls pass 6/6.
+- **17 candidates with astrometry-only DR4 orbits now have independent RV confirmation that the companion is
+  dark and 1.3-1.55 Msun** (`results/cc_dark_confirmed.csv`); 5 have periods of 12-84 days.
+- New data source: SDSS DR17 APOGEE through the SkyServer SQL web service (positive control OK). None of our
+  SB1, WR, BLAP or f(M) leads are in APOGEE; LAMOST has one epoch for TYC 4797-1158-1 (consistent with its orbit).
+
 ## 2026-12-07, session 18: the "611 NS candidates" re-examined (#54c)
 - The companion-mass distribution of 316k DR4 orbits around solar-type stars declines smoothly through
   1.3 Msun with no gap, so Gaia alone cannot separate neutron stars from ultramassive white dwarfs. The claim
