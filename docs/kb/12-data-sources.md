@@ -61,6 +61,26 @@ Re-run the matrix before blaming a channel on "no data".
 - **Our own launch race**: a job launched in the same step as the file it runs was written fails with "No such
   file" (3 times today). Write the file, then launch in the next step.
 
+## Fourth pass (2026-12-07 ~17:00)
+- **ESA Gaia TAP is back** (200 in 2.8 s). Patience worked: the DR3 tables ARI lacks were fetched at once
+  (`scratch/esa_dr3_checks.py`, cached). Keep using `tap.query` (ESA first, ARI failover); run DR3-only lookups
+  in a batch whenever the matrix shows ESA up.
+- **More probe false negatives fixed:** MAST Pan-STARRS TAP path is `ps1dr2` (MAST's own error message lists
+  the valid paths); HEASARC rejects FORMAT=csv but works with the VOTable default; AIP's /tap/sync returns an
+  HTML page (now counted as down, not up). ADS and the MAST API answer once probed properly.
+- **IRSA DUST service** (`cgi-bin/DUST/nph-dust`, Schlafly & Finkbeiner E(B-V)) works and is cached per position
+  (`sdb_redden.ebv`); a missing value is ERROR, never zero.
+- **ADS full-text novelty check** (`src/ads_check.py`) with a positive control (Gaia BH2: 18 papers).
+- **The DR4 NSS orbit tables are now local** (5.9M two-body solutions, NssMasses): every future binary
+  candidate is checked against DR4's own orbits with no network call. 32 workers read the 1,788 small files in
+  ~10 min (16 workers took 40 min).
+- Still down: CADC, ESASky, TAPVizieR, CDS hosts, gsaweb, NOIRLab (timeouts today), DataLink (empty body).
+- **Root cause of slow bulk scans:** `gaia_bulk.scan` read small files with one HTTP range request per column
+  chunk, so it was latency-bound (~10 files/min on NssTwoBodyOrbit). Files < 30 MB are now fetched with one GET
+  and parsed in memory: 1,788 files in 6 min. 
+- **Our own guard misfired:** `tap.query` treats exactly 2,000 rows as a silent row cap; an IN list of 2,000
+  ids legitimately returns 2,000. Chunk IN lists at 1,999.
+
 ## How to find a catalogue
 1. RegTAP on GAVO DC: `SELECT ivoid, res_title FROM rr.resource WHERE ivoid LIKE 'ivo://cds.vizier/%' AND
    1=ivo_nocasematch(res_title, '%keyword%')`.

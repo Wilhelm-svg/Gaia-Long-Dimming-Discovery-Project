@@ -21,7 +21,12 @@ NssTwoBodyOrbit (2.6 GB), NssMultiplicity (2.2 GB), NssMasses (155 MB), NssMulti
 NssNonLinearSpectro (51 MB), NssAccelerationAstro, NssResolvedPair, OpticalPair, NssVimFl, supplements.
 DR4 papers: SB1 and multiple systems (2612.07386), astrometric binary processing (2612.04623), brown-dwarf
 desert (2612.06171), 14 proposed black-hole binaries (2612.06390), blue-straggler orbits (2612.07958).
-**Our RV channel must check NssTwoBodyOrbit before calling an SB1 "new".**
+**Our RV channel must check NssTwoBodyOrbit before calling an SB1 "new".** Done: `data/dr4_nss_orbits.parquet`
+(5.9M rows), `data/dr4_nss_astro.parquet` (3.66M astrometric orbits with a, parallax), `data/dr4_nss_masses.parquet`.
+DR4 dormant BHs: Gaia Collaboration 2612.04279 (26 systems; criteria M2 > 5 Msun and > 2 M1). Its source_ids are
+in the arXiv HTML, so `src/astro_vet.py` extracts them for novelty checks.
+DR4 traps: `ref_flux_g` is empty for Orbital/AstroSpectroSB1 solutions (get G from gaia_source); short-period
+(85-89 d) high-mass astrometric solutions near the ecliptic poles at significance ~20 look like artefacts.
 
 ## Lessons from the DR3 versions (copy what worked, avoid what failed)
 - Ellipsoidal compact-companion candidates (Gomel+2023, DR3, 6,306 sources): spectroscopic follow-up of the 14

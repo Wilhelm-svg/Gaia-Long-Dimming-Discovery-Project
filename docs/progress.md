@@ -1,5 +1,27 @@
 # Progress log
 
+## 2026-12-07, session 17: compact-companion channel closed honestly; literature check; astrometric triage
+- **#53/#53b compact companions:** Gaia's own epoch RVs fold at the photometric period with the right phase
+  (40/42 significant K within 15 deg) and reproduce DR4's spectroscopic orbits (median K error 3%, P 19/19).
+  But the photometric mass ratio does not predict a massive companion (2.5% vs 2.6%), as in DR3. Only 2 bright
+  stars have f(M) >= 1 Msun and both already have DR4 SB1 orbits; 3401898906303342848 (red giant, P 35.65 d,
+  f(M) 3.4 Msun) is a lead for a luminous-companion vs dark-companion test.
+- **ADS novelty check (`src/ads_check.py`, control Gaia BH2: 18 papers):** 0 papers for all 8 WR, 5 SB1, the BLAP,
+  the f(M) lead and all 140 sdBs; dimming leads have only their TNS alert reports (8 DR4-only ones have none).
+- **DR3 cross-checks now that ESA TAP is back:** none of the 8 WR candidates had a DR3 ESP-ELS label (the WR
+  classification is new in DR4); 1 of 660 #53 stars was in the DR3 compact-companion list.
+- **DR4 NSS orbits local (5.9M) and NssMasses (4.3M):** none of our 18 RV orbit candidates has a DR4 orbit.
+- **Hot subdwarfs (#49c):** with the full dust column as maximum extinction, 67/140 new candidates are
+  sdB + cool-star composites (known sdBs: 21/200) and 50 are consistent with single sdBs. The novelty is a
+  selection effect: composites are redder and fall outside the colour windows of existing catalogues.
+- **Astrometric dark-companion triage (#54, #54b), 3.66M DR4 orbits:** validation 3/3 (BH1-3); 7 of our 10
+  clean BH candidates are in the Gaia Collaboration's 26-BH list, recovered independently. The 3 others are
+  artefact suspects (P 85-89 d, all within 13 deg of the ecliptic poles). **611 new neutron-star-mass
+  dark-companion candidates (144 with M2 >= 1.5 Msun)** around main-sequence stars, none in DR4 papers or SIMBAD.
+- **Data access fixed today:** small bulk files are read with one GET instead of per-column range requests
+  (30x faster: NssTwoBodyOrbit in 6 min instead of ~2.5 h); `tap.query`'s 2,000-row cap guard misfired on a
+  2,000-id IN list (chunks are now 1,999); IRSA from Python works (the earlier TLS EOF was transient).
+
 ## 2026-12-07, session 16: blocked sources reopened; orbits fitted; a new DR4 channel
 - **Wolf-Rayet (#51c, #51d):** the Sheffield WR catalogue block was a TLS certificate mismatch; plain HTTP serves
   it (718 stars). Controls 186/193 matched; 1 of our 9 candidates is known (WR 111-6), **8 remain absent**. Their

@@ -1,1 +1,1 @@
-https://gaia.ari.uni-heidelberg.de/tap 1796652407.5176864
+https://gea.esac.esa.int/tap-server/tap 1796664490.1788616

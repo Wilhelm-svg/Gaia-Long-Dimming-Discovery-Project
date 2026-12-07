@@ -89,7 +89,21 @@ def scan(product, cols, keep, name, workers=8, limit=None):
         out = outdir / (path.replace("/", "_") + ".parquet")
         if out.exists():
             return pd.read_parquet(out)
-        f = HTTPRange(base + path, size)
+        if size < 30e6:  # small file: one GET beats one range request per column chunk (latency-bound,
+            # 2026-12-07: NssTwoBodyOrbit 14 columns ran at ~10 files/min with ranges)
+            for k in range(4):
+                try:
+                    r = requests.get(base + path, timeout=300)
+                    r.raise_for_status()
+                    break
+                except Exception:
+                    if k == 3:
+                        raise
+                    time.sleep(10 * (k + 1))
+            f, nbytes = io.BytesIO(r.content), len(r.content)
+        else:
+            f = HTTPRange(base + path, size)
+            nbytes = None
         pf = pq.ParquetFile(f)
         parts = []
         for k in range(pf.metadata.num_row_groups):
@@ -98,7 +112,7 @@ def scan(product, cols, keep, name, workers=8, limit=None):
             parts.append(t[keep(t)])
         d = pd.concat(parts, ignore_index=True)
         d.to_parquet(out, index=False)
-        stats["bytes"] += f.fetched
+        stats["bytes"] += nbytes if nbytes is not None else f.fetched
         return d
 
     t0 = time.time()

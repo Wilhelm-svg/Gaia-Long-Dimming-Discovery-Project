@@ -1,0 +1,5 @@
+ti:"Gaia Data Release 4" AND abs:"black hole"
+ti:"Gaia DR4" AND ti:"black holes"
+abs:"dormant black holes" AND abs:"Gaia DR4"
+ti:"Gaia Data Release 4" AND abs:"compact companions"
+ti:"Gaia Data Release 4" AND abs:"white dwarf"

@@ -15,6 +15,13 @@ data/known_issue/
 # TESScut FITS cubes (tens of MB each; src/tess.py re-downloads them)
 data/tess/
 
+# Whole-table copies of public DR4 bulk products (0.1-0.4 GB each, over GitHub's 100 MB file limit);
+# rebuilt by scratch/nss_scan.py, scratch/nss_astro_scan.py, scratch/dl_new_vari.py from the ESA CDN
+data/dr4_nss_*.parquet
+data/Vari*.parquet
+data/cache/scan_nss_*/
+data/cache/scan_vari*/
+
 # Throwaway status/probe output from interactive sessions
 scratch/_*
 logs/

@@ -16,7 +16,7 @@ TAP = {
     "cadc": "https://ws.cadc-ccda.hia-iha.nrc-canada.ca/argus",
     "noirlab_datalab": "https://datalab.noirlab.edu/tap",
     "irsa": "https://irsa.ipac.caltech.edu/TAP",
-    "mast_panstarrs": "https://mast.stsci.edu/vo-tap/api/v0.1/panstarrs",
+    "mast_panstarrs": "https://mast.stsci.edu/vo-tap/api/v0.1/ps1dr2",  # path names from MAST's own error text
     "mast_caom": "https://mast.stsci.edu/vo-tap/api/v0.1/caom",
     "heasarc": "https://heasarc.gsfc.nasa.gov/xamin/vo/tap",
     "ned": "https://ned.ipac.caltech.edu/tap",
@@ -36,6 +36,10 @@ VIZ = ["vizier.cds.unistra.fr", "vizier.u-strasbg.fr", "vizier.cfa.harvard.edu",
 Q = "SELECT TOP 1 table_name FROM TAP_SCHEMA.tables"
 
 
+def kind_tap(r):
+    return "/sync" in r.url
+
+
 def try_get(fn):
     last = None
     for attempt in range(2):
@@ -44,6 +48,8 @@ def try_get(fn):
             r = fn()
             # v1 required > 50 characters, which marked short valid TAP answers ("table_name x") as failures
             ok = r.status_code == 200 and len(r.text.strip()) > 5 and 'value="ERROR"' not in r.text[:3000]
+            if kind_tap(r) and r.text.lstrip()[:15].lower().startswith("<!doctype html"):
+                ok = False  # a web page, not a TAP answer (AIP's /tap/sync, 2026-12-07)
             i = r.text.find('value="ERROR"')  # show the service's own error message, not the XML header
             note = r.text[i:i + 300] if i >= 0 else r.text[:80]
             return {"status": r.status_code, "ok": ok, "secs": round(time.time() - t0, 1), "note": " ".join(note.split())[:160]}
@@ -55,7 +61,8 @@ def try_get(fn):
 
 def tap(item):
     name, url = item
-    p = {"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv", "QUERY": Q}
+    # HEASARC rejects FORMAT=csv ("Unsupported format"): ask it for the TAP default (VOTable)
+    p = {"REQUEST": "doQuery", "LANG": "ADQL", "QUERY": Q, **({} if name == "heasarc" else {"FORMAT": "csv"})}
 
     def go():  # some services (AIP) answer 405 to POST on /sync; the TAP standard also allows GET
         r = requests.post(url + "/sync", data=p, timeout=90)
