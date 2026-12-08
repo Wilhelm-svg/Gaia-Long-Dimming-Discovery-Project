@@ -47,10 +47,11 @@ def amrf_limits(M1):
     return a_single, a_twin
 
 
-def main(sol="Orbital", m1lo=0.4, m1hi=1.4, tag="", sigmin=20.0, plxmin=10.0):
+def main(sol="Orbital", m1lo=0.4, m1hi=1.4, tag="", sigmin=20.0, plxmin=10.0, mgmin=2.5):
     """#78: defaults. #78d (pre-registered in the trial log): sol AstroSpectroSB1 and/or M dwarf hosts m1 0.15-0.4,
-    same rules and the same V1-V3 checks (V1 only where Shahaf stars exist)."""
-    grid = np.linspace(0.12, 1.6, 149)
+    same rules and the same V1-V3 checks (V1 only where Shahaf stars exist). #97: A/early-F hosts, m1 1.4-2.4 with
+    the main-sequence floor M_G > mgmin = 0.5 instead of 2.5."""
+    grid = np.linspace(0.12, max(1.6, m1hi + 0.2), 149)
     lim = np.array([amrf_limits(m) for m in grid])
     a_s, a_t = (lambda m: np.interp(m, grid, lim[:, 0])), (lambda m: np.interp(m, grid, lim[:, 1]))
     print(f"limits: M1 0.5 single {a_s(0.5):.3f} twin {a_t(0.5):.3f}; M1 1.0 single {a_s(1.0):.3f} twin {a_t(1.0):.3f}"
@@ -84,7 +85,7 @@ def main(sol="Orbital", m1lo=0.4, m1hi=1.4, tag="", sigmin=20.0, plxmin=10.0):
                     for i in range(0, len(ids), 1999)], ignore_index=True)
     need = need.drop(columns=[c for c in ("ra", "dec") if c in need]).merge(ph, on="source_id", how="left")  # one position set (#78b crash)
     need["abs_g"] = need.phot_g_mean_mag + 5 * np.log10(need.parallax / 100)
-    need["ms"] = (need.abs_g > 4 * need.bp_rp - 1.5) & (need.abs_g > 2.5)
+    need["ms"] = (need.abs_g > 4 * need.bp_rp - 1.5) & (need.abs_g > mgmin)
 
     # V1 recall on Shahaf class III
     c = need[need.source_id.isin(sh)]
@@ -123,6 +124,6 @@ if __name__ == "__main__":
     import sys
     if len(sys.argv) > 1:  # e.g. python src/amrf_dr4.py Orbital 0.15 0.4 _mdw
         main(sys.argv[1], float(sys.argv[2]), float(sys.argv[3]), sys.argv[4],
-             *(float(x) for x in sys.argv[5:7]))  # optional: sigmin plxmin (#78f loose tier)
+             *(float(x) for x in sys.argv[5:8]))  # optional: sigmin plxmin (#78f loose tier) mgmin (#97)
     else:
         main()

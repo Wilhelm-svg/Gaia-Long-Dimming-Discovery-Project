@@ -95,3 +95,21 @@ simple baseline has been measured first and found wanting.
 | 9 | Curiosity | D | C+ | WR, sdB, BLAP, SB1 channels opened; fading leads paused. |
 | 10 | Repetition | A | A- | Reusable modules; the time conversion was duplicated by hand (fixed). |
 | 11 | Timeframe | B | B | Day 3 of ~14; one well-supported candidate and a ranked list of 17. |
+
+## 6. Day 4 (2026-12-09): what worked, what did not
+What worked: **host-class x DR4 orbit** channels with a physical population test. Take a published, well-defined
+host catalogue (Gentile Fusillo WDs, Culpan hot subdwarfs, DR4 Cepheids), match it to the DR4 NSS orbits, and
+ask whether the orbits look post-interaction (circular). WDs (#88c, median e 0.16 vs 0.33) and hot subdwarfs (#89b,
+0.15 vs 0.26) passed; Cepheids (#90b) recovered 8 literature orbits at the right periods. Each gives hundreds of
+first orbits for known objects in an hour.
+
+What did not work:
+- Small populations: cluster WD+MS orbits (8, #92) and compact-companion ellipsoidals with SB1 orbits (25, #91)
+  are too few for a population test. Check n before building the test.
+- DPAC derived fields without a sanity check: resolved-pair invisible-companion limits reach 5e5 Msun (#94).
+  Look at the quantiles of any DPAC-derived quantity before selecting on it.
+- Rule bugs caught by the output itself: #90 counted Pulsation rows as orbits. Always print solution types.
+- Topics already covered in < 2 weeks: DR4 microlensing (DPAC paper + a BH paper), LSPs. A 5-minute arXiv search
+  before each new channel saved hours.
+- Tooling: a foreground command that outlives its timeout keeps running and blocks the shell; later commands queue
+  behind it. Launch everything through `r.bat` (background) and keep foreground commands short.
