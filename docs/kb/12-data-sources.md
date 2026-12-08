@@ -127,3 +127,10 @@ Re-run the matrix before blaming a channel on "no data".
 ## Rules
 - A failed query is ERROR, never "no match" (`vizier.VizierError`, `sts_channel.simbad` marks failed batches).
 - Be patient: retries with growing waits (15-45 s) before giving up; shared services are busy, not dead.
+
+## Seventh pass (2026-12-08)
+- **Batch crossmatch instead of per-star cones (GAVO DC):** POST `UPLOAD=t,param:t` with a VOTable of (source_id, ra, dec) and JOIN `tap_upload.t` against `lamost6.ssa_mrs` on `CONTAINS(ssa_location, CIRCLE(...))`: 400 stars per call, 3,427 stars in 2 min instead of ~6 h; validated 40/40 identical to cones (`src/ext_phase.prefetch`, `scratch/_upload_check.py`).
+- **VizieR mirrors hold different catalogues:** J/A+A/711/A217 is on CfA but not IDIA. `vizier.cone` now tries every mirror on 'not found' and ignores cached 'not found' replies (they had been cached as empty results).
+- **SIMBAD positions are J2000; DR4 is J2017.5.** Every SIMBAD match (`sts_channel.simbad`, `census_simbad`) now moves positions back with DR4 proper motions first.
+- **ATLAS forced photometry:** on 2026-12-08 tasks sat 30-60 min queued and > 1 h running each (server load), so ATLAS runs as its own job with a 10-min heartbeat, never as a step that blocks other results.
+- **LAMOST MRS multi-epoch coverage is sparse:** only 4 of 3,427 dark-companion candidates have >= 3 nights. Count coverage with one query before building a test on a survey.

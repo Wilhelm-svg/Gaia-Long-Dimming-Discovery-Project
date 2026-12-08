@@ -51,6 +51,7 @@ def main():
 def post(d):
     """Purity diagnostic first (#65a): the first run's SIMBAD-known members were mostly not hot subdwarfs
     ('*' 224, EB* 216, HS? 118, HS* 85, galaxies 47), so ~29k 'candidates' would be mostly contaminants."""
+    d = d.rename(columns={"ra_x": "ra", "dec_x": "dec"}).drop(columns=["ra_y", "dec_y"], errors="ignore")
     k = d[d.role == "known"].copy()
     k["is_hs"] = k.simbad_otype.fillna("").str.contains(r"HS|sd", regex=True)
     cols = ["teff_esphs", "logg_esphs", "ebpminrp_esphs", "bp_rp", "abs_g", "ruwe", "gmag", "parallax_over_error"]
@@ -59,6 +60,16 @@ def post(d):
     if "--diag" in sys.argv:
         print("DONE")
         return
+    # #65b, chosen on the known members only (scratch/_sdb_box.py) before any candidate was inspected: the
+    # contaminants are cool stars that ESP-HS fits as hot with large extinction (median BP-RP 1.26,
+    # E(BP-RP) 1.61). Box BP-RP < 0.3 and E(BP-RP)_esphs < 0.8: purity 0.75, recall 0.96 on the known.
+    box = (d.bp_rp < 0.3) & (d.ebpminrp_esphs < 0.8)
+    d.loc[(d.role == "candidate") & ~box, "role"] = "outside_box"
+    c = d[d.role == "candidate"].drop(columns=[x for x in d.columns if x.startswith("simbad")])
+    c = c.merge(simbad(c[["source_id", "ra", "dec"]]), on="source_id", how="left")  # again, with the J2000 fix
+    kn = c[c.simbad_id.notna()].source_id
+    d.loc[d.source_id.isin(kn), "role"] = "known"
+    print(f"box candidates {int((d.role == 'candidate').sum())} ({len(kn)} more found in SIMBAD with the J2000 fix)", flush=True)
     ref = pd.read_csv(RESULTS / "uv_excess.csv")
     ref = ref[(ref["sample"] == "ref_fgk") & ref.nuv_g.notna()]
     fit = np.polyfit(ref.bp_rp, ref.nuv_g, 1)
@@ -74,8 +85,9 @@ def post(d):
         g = pd.DataFrame(list(ex.map(one, cand.itertuples())))
     d = d.merge(g, on="source_id", how="left")
     for col in ("nuv_mag", "fuv_mag"):
-        if col in d:
-            d.loc[d[col] < -90, col] = np.nan
+        if col not in d:  # the first run crashed here: no star had a GALEX match, so the column never existed
+            d[col] = np.nan
+        d.loc[d[col] < -90, col] = np.nan
     d["uv_excess"] = d.nuv_mag - d.gmag - np.polyval(fit, d.bp_rp)
     d["uv"] = np.where(d.role != "candidate", "", np.where(d.nuv_mag.isna(), "NO_GALEX",
                                                              np.where(d.uv_excess < -1.5, "UV_EXCESS", "NORMAL")))

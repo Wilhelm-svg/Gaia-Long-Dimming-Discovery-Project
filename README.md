@@ -16,6 +16,15 @@ The goal is to find uncatalogued anomalies in Gaia DR4 (released 2026-12-02) on 
 ```
 All archive queries are cached in `data/cache` (parquet plus the ADQL text, for provenance).
 
+## Is a long job healthy? (`.\st`)
+`.\st` (tools/watch.py) prints one line per job started with `tools\bg.py`: RUNNING (log moved in the last
+15 min, with the latest progress/ETA line), STALLED (alive, silent > 15 min), CRASHED (gone without DONE, a
+non-zero chain step, or a Traceback, with the error line), DONE. It also counts ERROR/FAILED lines, because a
+job can "run" while every query fails. `.\st 30` changes the stall limit; `.\st log NAME` shows a log's tail.
+Validated on three deliberate test jobs (crash, stall, ok): all three classified correctly. New loops use
+`src/progress.py` (bar, count, ETA). Rule: run a new pipeline on a handful of items first (most scripts take a
+limit argument), and check `.\st` a few minutes after any launch, not hours later.
+
 ## Running long jobs (Windows)
 Anything that takes more than ~20 s goes through the detached launcher, and progress is read from `logs/`:
 ```

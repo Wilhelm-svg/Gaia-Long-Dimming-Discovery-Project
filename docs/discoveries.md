@@ -1,0 +1,24 @@
+# Candidate catalogue summary (2026-12-08, updated as channels finish)
+
+Every count below is read from the listed file and the trial log entry. "New" means: not in SIMBAD within 2"
+(positions moved to J2000), not in the catalogues and papers listed for that channel, and passing the
+channel's pre-registered test. None of these is a confirmed discovery; each needs spectroscopy or other
+follow-up. Known look-alikes are listed per channel.
+
+| Channel | New candidates | Independent support | Main look-alikes not yet excluded | File | Trials |
+|---|---|---|---|---|---|
+| WD-mass dark companions (astrometric M2 > M1, Gaia RVs follow the astrometric orbit) | **184** (22 also exclude an inner twin pair) | phase-locked RV test, 200k-permutation null with Bonferroni over 2,922; 22 DR3 class-III recovered as a check | hierarchical triples with unequal inner pairs | `results/wd_dark_final.csv` | #64, #64b-d |
+| NS-mass dark companions (1.3-2.2 Msun) | **27** phase-locked (28 minus 1 in Zhao+2026); 584 astrometric-only | Gaia RVs; one star also LAMOST + DESI (published by Zhao+2026) | massive WDs; triples (11 of 17 tested excluded) | `results/dark28.csv`, `results/ns_candidates_new.csv` | #54-#63 |
+| Hot subdwarfs, variability classifier | **140** (67 sdB + cool-companion composites) | GALEX UV excess; DR4 ESP-HS Teff; 6 catalogues (re-checked after the mirror fix) | reddened single sdBs (50), WDs | `results/sdb_new_candidates.csv` | #48-#49d |
+| Hot subdwarfs, XP spectra (ESP-HS box) | **59** (16 with UV excess) | 6 catalogues, controls 30/30 | the box purity (0.75) was measured on catalogued stars | `results/sdb_xp.csv` | #65-#65b |
+| Wolf-Rayet stars | **8** | two DR4 modules agree; WR catalogue controls 186/193; IR colours | Be stars, PN nuclei, YSOs | `results/wrcat_match.csv` | #51b-d |
+| SB1 binaries with Keplerian orbits, no DR3/DR4 orbit | **5** (more pending from #44i) | DR3-orbit validation 3/4; RAVE for one | triples, RV jitter | `results/rv_kepler.csv` | #44e-i |
+| BLAP | **1** (4124383293997895552) | two-band ZTF period | SX Phe stars | `results/blap_2band.csv` | #46d |
+| Fading stars (Gaia alerts and DR4 dimmers) | tier A **20**, B **26**, C 155 | 1-3 other instruments per star | YSOs, LPVs, CVs (DR4 classes flagged) | `docs/candidates.md` | #23-#47b |
+
+Channels that gave no new objects (recorded so they are not repeated): VIMs (#45), raw short-timescale search
+(#46a), ellipsoidal compact companions (#53), UCD H-alpha flares (#21b, method works, all 6 stars known),
+LAMOST second-spectrograph test (#66, 4 of 3,427 testable), "luminous M2 > M1" triples (#64e, check failed).
+
+Running: dark companions of giants (#67), of A/late-B stars (#68), UV/ADS vetting of the 184 (#64f), SB1
+orbits for the full RV ranking (#44i), ATLAS for the fading pool.

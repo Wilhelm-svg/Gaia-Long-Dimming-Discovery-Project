@@ -31,7 +31,10 @@ def cone(source, ra, dec, radius_arcsec=3.0, columns="**", max_rows=20, tries=6)
     key = hashlib.sha1(f"{source}|{ra:.6f}|{dec:.6f}|{radius_arcsec}|{columns}".encode()).hexdigest()[:20]
     f = DIR / f"{key}.tsv"
     if f.exists():
-        return _parse(f.read_text(encoding="utf-8"))
+        txt = f.read_text(encoding="utf-8")
+        if "Error=Table or Catalog not found" not in txt:  # cached before the 2026-12-08 fix: not a result
+            return _parse(txt)
+        f.unlink()
     params = {"-source": source, "-c": f"{ra:.6f} {dec:+.6f}", "-c.rs": radius_arcsec, "-out": columns,
               "-out.max": max_rows, "-out.add": "_r", "-sort": "_r", "-oc.form": "dec"}
     last = None
@@ -43,15 +46,17 @@ def cone(source, ra, dec, radius_arcsec=3.0, columns="**", max_rows=20, tries=6)
                     # VizieR 7.6 reports a wrong catalogue id as "#INFO\tError=Table or Catalog not found"
                     # (not "#***"); that was silently read as "no match" (found 2026-12-08, #64b)
                     errs = [l for l in r.text.splitlines() if l.startswith("#***") or l.startswith("#INFO\tError=")]
-                    if errs:  # e.g. an unknown catalogue: a real error, not "no match"
-                        raise VizierError(f"{source}: {' '.join(errs)[:300]}")
+                    if errs:  # e.g. an unknown catalogue: a real error, not "no match". Mirrors differ in
+                        # what they hold (J/A+A/711/A217: missing on IDIA, present on CfA), so try the others
+                        last = f"{m}: {' '.join(errs)[:200]}"
+                        continue
                     f.write_text(r.text, encoding="utf-8")
                     return _parse(r.text)
                 last = f"{m}: HTTP {r.status_code}"
-            except VizierError:
-                raise
             except Exception as e:
                 last = f"{m}: {str(e)[:80]}"
+        if last and "not found" in last:
+            raise VizierError(f"{source}: not on any mirror ({last})")
         time.sleep(15 * (attempt + 1))  # patience: mirrors are shared and busy
     raise VizierError(f"{source} at {ra:.5f} {dec:+.5f}: all mirrors failed ({last})")
 

@@ -71,6 +71,7 @@ def main():
     sl["gmag"] = sl.g
     sl["abs_g"] = sl.g + 5 * np.log10(sl.parallax / 100)
     print(f"photometry for {sl.gmag.notna().sum():,} of {len(sl):,}", flush=True)
+    save_csv(sl, RESULTS / "astro_shortlist.csv")  # whole shortlist incl. evolved primaries (#67 uses M_G <= 2.5)
     ms = sl[(sl.abs_g > 2.5)].copy()
     ms["cls"] = np.select([ms.M2_dark >= 3, (ms.M2_dark >= 1.3) & (ms.M2_dark > ms.m1_used), ms.M2_dark > ms.m1_used],
                           ["BH_CANDIDATE", "NS_CANDIDATE", "WD_LIKE"], "LUMINOUS_OK")

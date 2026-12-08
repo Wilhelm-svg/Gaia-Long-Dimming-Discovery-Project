@@ -27,6 +27,8 @@ def main(argv):
     env = {**__import__("os").environ, "PYTHONIOENCODING": "utf-8"}
     p = subprocess.Popen([sys.executable, "-u", *argv], cwd=ROOT, stdout=out, stderr=err, env=env,
                          stdin=subprocess.DEVNULL, creationflags=flags, close_fds=True)
+    # pid file for tools/watch.py: lets the watcher tell "still running" from "died silently"
+    (LOGS / f"{name}.pid").write_text(f"{p.pid} {__import__('time').time():.0f} {' '.join(argv)}")
     print(f"started {name} pid {p.pid} -> logs\\{name}.out")
 
 

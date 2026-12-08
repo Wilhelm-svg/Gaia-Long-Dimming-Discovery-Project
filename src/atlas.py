@@ -75,6 +75,11 @@ def fetch(source_id, ra, dec, mjd_min=57000.0, poll=30, max_wait=6 * 3600):
                 break
             if time.time() - t0 > max_wait:  # keep the task (and its .task file): a rerun resumes it
                 raise TimeoutError(f"ATLAS task not finished after {max_wait} s: {task_url}")
+            waited = time.time() - t0
+            if waited > 0 and int(waited) // 600 != int(waited - poll) // 600:  # heartbeat every 10 min, so
+                # tools/watch.py sees "waiting on the ATLAS server", not a silent stall
+                print(f"    ATLAS {int(source_id)}: waiting {waited / 60:.0f} min, server "
+                      f"{'started ' + j['starttimestamp'] if j.get('starttimestamp') else 'not started (queued)'}", flush=True)
             time.sleep(poll)
     return pd.read_csv(io.StringIO(f.read_text(encoding="utf-8").replace("###", "")), sep=r"\s+")
 

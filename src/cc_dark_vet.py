@@ -39,8 +39,10 @@ def phot(ids, tag):
     return pd.concat(out, ignore_index=True)
 
 
-def main():
-    c = pd.read_csv(RESULTS / "cc_dark_confirmed.csv", dtype={"source_id": "int64"})
+def main(src="cc_dark_confirmed.csv", out="cc_dark_vet.csv"):
+    c = pd.read_csv(RESULTS / src, dtype={"source_id": "int64"})
+    if "robust2s" not in c:
+        c["robust2s"] = np.nan
     c["M2_spec"] = m2_spec(c.period, c.K_obs, c.eccentricity, c.inclination, c.m1_used)
 
     a = pd.read_parquet(DATA / "dr4_nss_astro.parquet")
@@ -73,7 +75,7 @@ def main():
     n_ctrl, _ = search('full:"5870569352746779008"', tok)
     print(f"ADS control Gaia BH2: {n_ctrl} papers")
     c["ads_n"] = [search(f'full:"{s}"', tok)[0] for s in c.source_id]
-    save_csv(c, RESULTS / "cc_dark_vet.csv")
+    save_csv(c, RESULTS / out)
     pd.set_option("display.width", 250)
     cols = ["source_id", "period", "eccentricity", "inclination", "g", "bp_rp_gs", "abs_g", "m1_used", "M2_dark", "M2_spec", "K_obs",
             "K_pred", "nuv_g", "nuv_resid", "uv", "ads_n", "robust2s"]
@@ -83,4 +85,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    main(*sys.argv[1:3])  # [input.csv output.csv]: #64f runs it on the new WD-mass companions

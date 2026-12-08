@@ -86,7 +86,13 @@ def query(adql, name=None, service=GAIA_TAP, mode="sync", retries=4, timeout=180
     CACHE.mkdir(parents=True, exist_ok=True)
     pq, txt = CACHE / f"{name}.parquet", CACHE / f"{name}.adql"
     if pq.exists() and not refresh:
-        return pd.read_parquet(pq)
+        # The cache is keyed by name, so a caller reusing a name for a different query silently got the old
+        # rows (2026-12-08: cc_dark_vet's "cc56_phot" returned the 17 stars of #56 for the 184 of #64f). Serve
+        # the cache only if the stored ADQL is the same query.
+        old = txt.read_text().split("\n", 2)[-1].strip() if txt.exists() else None
+        if old is None or old == adql.strip():
+            return pd.read_parquet(pq)
+        print(f"WARNING: cache {name} holds a different query; refetching", flush=True)
     last = None
     services = list(GAIA_MIRRORS) if service == GAIA_TAP else [service]
     if service == GAIA_TAP and _last_good["gaia"] in services:  # start with the mirror that last worked

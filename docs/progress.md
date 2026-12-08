@@ -14,6 +14,13 @@
   (was 12). Keplerian fits running; top-1000 run queued (#44i).
 - Running: FGK dimmers 1,107/1,107 light curves (#47b) then evidence chain; ESP-HS hot subdwarfs (#65,
   212,792 hot compact XP fits before the parallax cut); UCD flare test D4; RV top 1000.
+- **Later the same session:** SIMBAD matching now moves DR4 positions to J2000 (root cause of 5/6 "new" UCD flare
+  stars); WD-mass result after the fix and the G <= 15 extension: **184 new, 22 also twin-excluded** (#64d).
+  D4 PASS (15 vs 0 two-channel flare events, all on known UCDs). ESP-HS sdB selection has purity 0.24 (#65a);
+  a box chosen on the known members (purity 0.75) leaves 61 to check (#65b, running). RV channel complete:
+  591 ranked stars, 360 ORBIT_CANDIDATE, 290 binarity unknown; Keplerian fits running. LAMOST + Gaia
+  phase-locked test for 3,427 untestable candidates running (#66). 39 "luminous M2 > M1" systems failed their
+  per-object check (#64e).
 - Shell lesson: long one-line commands are echoed many times (token cost); write text with files, keep
   commands short; `Start-Sleep` blocks the shell for its duration.
 

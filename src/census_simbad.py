@@ -21,6 +21,9 @@ VAR_TYPES = {"V*", "Ir*", "Er*", "Ro*", "Pu*", "LP*", "Mi*", "RR*", "Ce*", "cC*"
 def main(scope="dr4"):
     sfx = "" if scope == "dr4" else f"_{scope}"
     c = pd.read_csv(RESULTS / f"alert_census{sfx}.csv", dtype={"source_id": "int64"})
+    # SIMBAD is epoch J2000, DR4 J2017.5: move positions back first (red-dwarf scopes are nearby, high-pm stars)
+    from sts_channel import _to_j2000
+    c = c.drop(columns=["ra", "dec"]).merge(_to_j2000(c[["source_id", "ra", "dec"]].drop_duplicates("source_id")), on="source_id")
     rows = []
     for i in range(0, len(c), 40):
         b = c.iloc[i:i + 40]

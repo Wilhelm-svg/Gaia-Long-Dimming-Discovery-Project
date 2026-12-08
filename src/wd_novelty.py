@@ -14,16 +14,19 @@ import pandas as pd
 import requests
 
 from sts_channel import simbad
-from tap import RESULTS, save_csv
+from tap import RESULTS, query, save_csv
 from vizier import VizierError, cone
 
 
-def main():
-    n = pd.read_csv(RESULTS / "phase_wd_null.csv", dtype={"source_id": "int64"})
+def main(pop="wd"):
+    """pop: wd (#64), giants (#67), massive (#68); files results/phase_<pop>[_null].csv."""
+    n = pd.read_csv(RESULTS / f"phase_{pop}_null.csv", dtype={"source_id": "int64"})
     n = n[n.survives.astype(bool)]
-    w = pd.read_csv(RESULTS / "phase_wd.csv", dtype={"source_id": "int64"})
-    pos = pd.read_csv(RESULTS / "astro_triage.csv", dtype={"source_id": "int64"}, usecols=["source_id", "ra", "dec"],
-                      low_memory=False)
+    w = pd.read_csv(RESULTS / f"phase_{pop}.csv", dtype={"source_id": "int64"})
+    ids = n.source_id.tolist()
+    pos = query("SELECT source_id, ra, dec FROM gaiadr4.gaia_source WHERE source_id IN (" + ",".join(map(str, ids or [0])) + ")",
+                name=f"nov_{pop}_{len(ids)}_{sum(ids) % 1000003}") if len(ids) < 2000 else \
+        pd.read_csv(RESULTS / "astro_triage.csv", dtype={"source_id": "int64"}, usecols=["source_id", "ra", "dec"], low_memory=False)
     t = n[["source_id", "p_null"]].merge(w, on="source_id").merge(pos.drop_duplicates("source_id"), on="source_id")
     print(f"survivors: {len(t)}", flush=True)
     dr3 = pd.read_csv(RESULTS / "dr3_cc_ids.csv", dtype={"source_id": "int64"})
@@ -53,7 +56,7 @@ def main():
     t.loc[t.simbad_id.notna() & ~t.simbad_id.eq("ERROR"), "status"] = "IN_SIMBAD"
     t.loc[known, "status"] = "KNOWN_COMPACT_LIST"
     t.loc[(t.status == "NEW") & (t.simbad_id.eq("ERROR") | t.shahaf2024.eq("ERROR")), "status"] = "UNCHECKED"
-    save_csv(t, RESULTS / "wd_dark_novelty.csv")
+    save_csv(t, RESULTS / ("wd_dark_novelty.csv" if pop == "wd" else f"{pop}_dark_novelty.csv"))
     print("Shahaf+2024 cone:", t.shahaf2024.value_counts().to_dict(), "| dr3 lists:", int(t.dr3_lists.notna().sum()),
           "| Zhao+2026:", int(t.zhao2026.sum()))
     print(t.status.value_counts().to_string())
@@ -62,4 +65,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    main(sys.argv[1] if len(sys.argv) > 1 else "wd")

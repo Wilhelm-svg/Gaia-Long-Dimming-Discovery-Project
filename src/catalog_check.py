@@ -32,7 +32,8 @@ def targets(name):
     if name == "sdbxp":  # trial #65; controls = SIMBAD-known hot subdwarfs inside the same ESP-HS selection
         d = pd.read_csv(RESULTS / "sdb_xp.csv", dtype={"source_id": "int64"})
         new = d[d.role == "candidate"]
-        kn = d[d.simbad_otype.fillna("").str.contains("sd", case=False)]
+        kn = d[d.simbad_otype.fillna("").str.contains(r"HS|sd", regex=True)]  # SIMBAD codes are HS*/HS?: the
+        # first version matched "sd" only and ran with no controls at all
         both = pd.concat([new, kn.sample(min(30, len(kn)), random_state=1).assign(role="control")])
         return both[["source_id", "ra", "dec", "gmag", "bp_rp", "role", "simbad_id", "simbad_otype"]]
     c = pd.read_csv(RESULTS / "rv_candidates_checked.csv", dtype={"source_id": "int64"})
