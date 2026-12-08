@@ -1,5 +1,22 @@
 # Progress log
 
+## 2026-12-08, session 23: deepening existing pipelines (decision: depth first, new data only through validated code)
+- **Novelty hit:** Zhao+2026 (arXiv 2612.09075, posted 12-05) lists 3798169910636154368, our best NS-mass dark
+  companion. ADS had not indexed it. Novelty checks now include source_ids pulled from recent arXiv HTML.
+- **#64: the #62 phase-locked RV test, unchanged, on 2,159 WD-mass (M2 > M1) dark-companion candidates:** 374
+  DARK_CONFIRMED, 345 survive a 200,000-permutation null with Bonferroni over 2,148. **197 are new** (not in
+  SIMBAD, not DR3 class III in Shahaf+2023, not in Zhao+2026); 22 recovered DR3 class-III candidates. 27 of the
+  new ones also exclude an inner twin-MS triple (#64c). `results/wd_dark_final.csv`.
+- **Two of our own bugs caught before they reached a claim:** VizieR's "Table or Catalog not found" was read as
+  "no match" (fixed in `vizier.cone`; all 16 catalogue ids used earlier exist), and Shahaf's PIII (0-1, labelled
+  %) was thresholded at 50 (fixed to 0.5, checked on the matches).
+- **RV-binary channel:** epoch-RV check on 200 stars instead of 40: 105 ORBIT_CANDIDATE, 81 with unknown binarity
+  (was 12). Keplerian fits running; top-1000 run queued (#44i).
+- Running: FGK dimmers 1,107/1,107 light curves (#47b) then evidence chain; ESP-HS hot subdwarfs (#65,
+  212,792 hot compact XP fits before the parallax cut); UCD flare test D4; RV top 1000.
+- Shell lesson: long one-line commands are echoed many times (token cost); write text with files, keep
+  commands short; `Start-Sleep` blocks the shell for its duration.
+
 ## 2026-12-08, session 22: our "DESI contradiction" was our bug; the candidate is confirmed twice
 - **#58 retracted.** The DESI mismatch for 3798169910636154368 came from converting MJD to Gaia time with
   MJD - 54797 instead of MJD - 55197 (400 days). With the right time, DESI (2022) sits on the Gaia orbit

@@ -35,8 +35,10 @@ def snr_ratio_many(V, E, x, Kp):
     return np.abs(K) / sK, np.abs(K) / Kp
 
 
-def main():
-    r = pd.read_csv(RESULTS / "phase_rvtest.csv", dtype={"source_id": "int64"})
+def main(src="phase_rvtest.csv", out="phase_null.csv"):
+    r = pd.read_csv(RESULTS / src, dtype={"source_id": "int64"})
+    if "grvs" not in r:
+        r["grvs"] = np.nan
     n_tested = int(((r.set == "candidate") & r.snr.notna()).sum())
     thr = 0.05 / n_tested
     todo = r[r.verdict == "DARK_CONFIRMED"]
@@ -56,7 +58,7 @@ def main():
                      "max_null_snr": float(snr.max()), "p_null": p, "survives": p < thr})
         print(f"  {t.set} {t.source_id}: snr {t.snr:.1f}, null max {snr.max():.1f}, p {p:.1e} {'SURVIVES' if p < thr else ''}", flush=True)
     res = pd.DataFrame(rows)
-    save_csv(res, RESULTS / "phase_null.csv")
+    save_csv(res, RESULTS / out)
     c = res[res.set == "control"]
     print(f"controls surviving: {int(c.survives.sum())}/{len(c)} -> null usable: {'YES' if c.survives.mean() >= 0.9 else 'NO'}")
     k = res[res.set == "candidate"]
@@ -65,4 +67,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    # Usage: phase_null.py [src.csv out.csv nperm]; #64 needs more permutations (Bonferroni over ~1,000 stars)
+    if len(sys.argv) > 3:
+        NPERM = int(sys.argv[3])
+    main(*sys.argv[1:3]) if len(sys.argv) > 2 else main()

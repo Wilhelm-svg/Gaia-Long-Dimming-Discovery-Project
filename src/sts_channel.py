@@ -48,6 +48,8 @@ def simbad(t, r_as=2.0):
     are never counted as 'not in SIMBAD' (one failed batch did exactly that in #48 R1)."""
     rows, failed = [], set()
     t = t.drop_duplicates("source_id")
+    orig = t[["source_id", "ra", "dec"]]
+    t = _to_j2000(t)
     for i in range(0, len(t), 40):
         c = t.iloc[i:i + 40].dropna(subset=["ra", "dec"])
         if c.empty:
@@ -71,7 +73,26 @@ def simbad(t, r_as=2.0):
             continue
         out.append({"source_id": r.source_id, "simbad_id": m.main_id.iloc[0] if len(m) else None,
                     "simbad_otype": m.otype.iloc[0] if len(m) else None, "simbad_nbref": m.nbref.iloc[0] if len(m) else None})
+    t = t.drop(columns=["ra", "dec"]).merge(orig, on="source_id")  # return the caller's DR4 positions
     return t.merge(pd.DataFrame(out), on="source_id", how="left")
+
+
+def _to_j2000(t):
+    """SIMBAD positions are epoch J2000; DR4 positions are J2017.5. A star moving 115 mas/yr shifts 2" in
+    17.5 yr, so without this the 2" match missed nearby stars (found 2026-12-08: an 8.7 pc ultracool dwarf
+    came out 'not in SIMBAD'). Proper motions are fetched from DR4 gaia_source if the caller has none."""
+    t = t.copy()
+    if not {"pmra", "pmdec"} <= set(t.columns):
+        ids, pm = t.source_id.astype("int64").tolist(), []
+        for i in range(0, len(ids), 1999):
+            pm.append(query("SELECT source_id, pmra, pmdec FROM gaiadr4.gaia_source WHERE source_id IN ("
+                            + ",".join(map(str, ids[i:i + 1999])) + ")", name=f"pm_{hash(tuple(ids[i:i + 1999])) & 0xffffffff:x}"))
+        t = t.merge(pd.concat(pm, ignore_index=True), on="source_id", how="left")
+    ok = t.pmra.notna() & t.pmdec.notna()
+    dt = -17.5
+    t.loc[ok, "ra"] = t.ra[ok] + t.pmra[ok] * dt / 3.6e6 / np.maximum(np.cos(np.radians(t.dec[ok])), 1e-6)
+    t.loc[ok, "dec"] = t.dec[ok] + t.pmdec[ok] * dt / 3.6e6
+    return t.drop(columns=["pmra", "pmdec"])
 
 
 def main():

@@ -16,6 +16,7 @@ from vizier import VizierError, cone
 CATS = {
     "sdb": ["J/A+A/621/A38", "J/A+A/662/A40", "J/A+A/635/A193", "J/A+A/693/A245", "J/A+A/710/A319", "J/A+A/711/A217"],
     "rcb": ["J/A+A/635/A14", "J/AJ/156/148"],
+    "sdbxp": ["J/A+A/621/A38", "J/A+A/662/A40", "J/A+A/635/A193", "J/A+A/693/A245", "J/A+A/710/A319", "J/A+A/711/A217"],
     "rv": ["B/sb9", "B/sbx", "J/other/RAA/19.64", "III/286"],
 }
 
@@ -28,6 +29,12 @@ def targets(name):
         known = d[(d.cls == cls) & d.simbad_id.notna()].sample(min(30, int(((d.cls == cls) & d.simbad_id.notna()).sum())),
                                                                 random_state=1).assign(role="control")
         return pd.concat([new, known])[["source_id", "ra", "dec", "gmag", "bp_rp", "role", "simbad_id", "simbad_otype"]]
+    if name == "sdbxp":  # trial #65; controls = SIMBAD-known hot subdwarfs inside the same ESP-HS selection
+        d = pd.read_csv(RESULTS / "sdb_xp.csv", dtype={"source_id": "int64"})
+        new = d[d.role == "candidate"]
+        kn = d[d.simbad_otype.fillna("").str.contains("sd", case=False)]
+        both = pd.concat([new, kn.sample(min(30, len(kn)), random_state=1).assign(role="control")])
+        return both[["source_id", "ra", "dec", "gmag", "bp_rp", "role", "simbad_id", "simbad_otype"]]
     c = pd.read_csv(RESULTS / "rv_candidates_checked.csv", dtype={"source_id": "int64"})
     c["role"] = c.status.map({"BINARITY_UNKNOWN": "candidate"}).fillna("control")  # known SBs = controls
     return c[["source_id", "ra", "dec", "gmag", "bp_rp", "role", "simbad_id", "simbad_otype"]]

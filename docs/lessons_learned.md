@@ -37,6 +37,15 @@ Updates `review_2026-12-07_retrospective.md` (trials #1-#43) with trials #44-#60
 | **Carrying a DR3 convention into DR4** (t_periastron reference epoch J2016.0; DR4 uses J2017.5) | #55's periastron comparison failed even for controls and was shelved as "unresolved" for a day | When a comparison fails for the controls too, scan the suspected constant (#61 found J2017.5 in one run). Every release-dependent constant lives in `gaia_time.py`. |
 | Tests that cannot fail | #59 passed 113/113, but with K ~ 10 km/s and tolerance 14 km/s a random phase passes 98% of the time | Pre-register an informativeness requirement (chance agreement < 50%) next to the pass rate. |
 
+## 3b. Day 4 (trials #64-#65): depth beat breadth, and our own code was again the main risk
+| Finding | Evidence | Rule now |
+|---|---|---|
+| Re-running a validated test on an untested population is the cheapest yield we have | #62's phase-locked test on 2,159 WD-mass candidates: 345 survive the null, 197 new (#64), one new ~100-line file | Before a new channel, list which validated tests have not seen their full population |
+| Deepening summary-statistic channels gives little | FGK dimmers: 804 more light curves added ~16 pool rows (#47b) | Spend compute on channels whose test has high purity |
+| Three silent "no match" paths in one day, all ours | VizieR "Table or Catalog not found" parsed as empty; Shahaf PIII thresholded at 50 on a 0-1 column; SIMBAD matched J2017.5 positions against J2000 (5/6 UCD flare sources falsely "new") | Every novelty check gets a positive control from the same sample; units are read from data |
+| ADS lags arXiv by days | Zhao+2026 (posted 12-05) had our best NS candidate | arXiv HTML id extraction is part of novelty |
+| A cheap re-check of old lists after a fix | After the SIMBAD fix: sdB 140, NS 584, dark 28 stay new (0 now in SIMBAD) | Re-run old lists after any fix to a shared helper |
+
 ## 4. Where simple beat complex in our own work
 - The one-line astrometric mass function matched DPAC's dedicated black-hole pipeline on 7 of their 26 systems and reproduced published masses within 15% (#54b).
 - A linear least-squares grid (The Joker's trick) gave Keplerian orbits that matched DR3 on 3 of 4 controls (#44h) without MCMC.

@@ -71,4 +71,5 @@ def main(top=200, robust=False):
 
 if __name__ == "__main__":
     import sys
-    main(robust="--robust" in sys.argv)
+    top = int(sys.argv[sys.argv.index("--top") + 1]) if "--top" in sys.argv else 200
+    main(top=top, robust="--robust" in sys.argv)

@@ -40,7 +40,9 @@ def cone(source, ra, dec, radius_arcsec=3.0, columns="**", max_rows=20, tries=6)
             try:
                 r = requests.get(f"{m}/viz-bin/asu-tsv", params=params, timeout=120)
                 if r.status_code == 200 and "VizieR Astronomical Server" in r.text[:400]:
-                    errs = [l for l in r.text.splitlines() if l.startswith("#***")]
+                    # VizieR 7.6 reports a wrong catalogue id as "#INFO\tError=Table or Catalog not found"
+                    # (not "#***"); that was silently read as "no match" (found 2026-12-08, #64b)
+                    errs = [l for l in r.text.splitlines() if l.startswith("#***") or l.startswith("#INFO\tError=")]
                     if errs:  # e.g. an unknown catalogue: a real error, not "no match"
                         raise VizierError(f"{source}: {' '.join(errs)[:300]}")
                     f.write_text(r.text, encoding="utf-8")
