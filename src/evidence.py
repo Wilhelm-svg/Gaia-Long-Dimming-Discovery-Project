@@ -130,14 +130,20 @@ def neowise(r):
     return d.mjd.to_numpy(), d.w1mpro.to_numpy(), 60.0  # visit bins
 
 
-def atlas_lc(r, w0, w1):
+ATLAS_PAD_CHECK = 500  # days of baseline either side of the event for the stability re-test
+
+
+def atlas_lc(r, w0, w1, pad=None):
     """ATLAS forced photometry is difference flux against a reference that differs per camera, so each
     camera (Obs prefix) and filter gets its own baseline before the star's total flux is added back.
-    Total flux in uJy is taken from Gaia G (an approximation for c/o; noted in trial #34)."""
+    Total flux in uJy is taken from Gaia G (an approximation for c/o; noted in trial #34).
+    pad: keep only epochs within the event +- pad days (stability re-test; cached data, no new request)."""
     import atlas
-    # request only the event +- 800 d (2026-12-08: ATLAS tasks took > 1 h each under load; the window test
-    # needs baseline bins either side of the event, not the full 2015-2026 history)
-    d = atlas.clean(atlas.fetch(int(r.source_id), r.ra, r.dec, mjd_min=max(57000.0, w0 - 800), mjd_max=w1 + 800))
+    # Full history again (2026-12-08): the +-800 d request kept 89% of images (median event 2,611 d), so it
+    # barely helped the queue, and it changed 4/39 verdicts against full history (scratch/_atlas_window.py).
+    d = atlas.clean(atlas.fetch(int(r.source_id), r.ra, r.dec))
+    if pad is not None:
+        d = d[(d.MJD >= w0 - pad) & (d.MJD <= w1 + pad)]
     if len(d) == 0:
         return None
     fstar = 3631e6 * 10 ** (-0.4 * r.g_base)
@@ -289,6 +295,14 @@ def survey_row(r, name, fn, min_faint, floor, atlas=False):
     open_end = [(r.w1, 1e6)] if getattr(r, "ends_faint", False) == True else []  # noqa: E712 (NaN-safe)
     res = window_test(t, y, r.w0, r.w1, exclude=open_end, min_faint=min_faint, floor=floor, group=grp,
                       contra_depth=None if name == "neowise" else r.depth)
+    if atlas and res["verdict"] in ("CONFIRMS", "CONTRADICTS"):
+        # Stability re-test: a verdict that flips when the baseline is cut to +-500 d depends on which
+        # quiet epochs were included, so it is not counted (8/39 flipped at +-300/500 d in the window test).
+        lc2 = atlas_lc(r, r.w0, r.w1, pad=ATLAS_PAD_CHECK)
+        v2 = None if lc2 is None else window_test(lc2[0], lc2[1], r.w0, r.w1, exclude=open_end, min_faint=min_faint,
+                                                  floor=floor, group=grp, contra_depth=r.depth)["verdict"]
+        if v2 != res["verdict"]:
+            res["verdict"] = "UNSTABLE"
     a = gaia_lc(r.Name, r.source_id)
     nw = null_window(r.w0, r.w1, t, a.g_obs_time.to_numpy() + GAIA_MJD0, a.g_mag.to_numpy(), r.g_base)
     null = None
