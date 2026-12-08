@@ -22,6 +22,9 @@ def main(pop="wd"):
     """pop: wd (#64), giants (#67), massive (#68); files results/phase_<pop>[_null].csv."""
     n = pd.read_csv(RESULTS / f"phase_{pop}_null.csv", dtype={"source_id": "int64"})
     n = n[n.survives.astype(bool)]
+    cand = RESULTS / f"{pop}_dark_candidates.csv"
+    if pop != "wd" and cand.exists():  # evolved hosts: only rows that passed #67b need a novelty check
+        n = n[n.source_id.isin(pd.read_csv(cand).source_id)]
     w = pd.read_csv(RESULTS / f"phase_{pop}.csv", dtype={"source_id": "int64"})
     ids = n.source_id.tolist()
     pos = query("SELECT source_id, ra, dec FROM gaiadr4.gaia_source WHERE source_id IN (" + ",".join(map(str, ids or [0])) + ")",
