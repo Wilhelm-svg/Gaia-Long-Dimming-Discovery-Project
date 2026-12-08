@@ -7810,6 +7810,7 @@ source_id,channels,n_channels,tiers
 4036303513468232576,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)"
 4036435729739800576,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)"
 4036694969661070080,triple,1,A: coplanarity signature (#79c)
+4037037093875526656,wd_eclipsing,1,"C: DR4 EclipsingBinary solution on a GF21 WD, SIMBAD <= 4 refs (#88f)"
 4037044240733690240,triple,1,A: coplanarity signature (#79c)
 4037052418353016704,lp_eclipser,1,"B: edge-on test 9/14 (#81), novelty not checked"
 4037262356360642944,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)"
@@ -14033,6 +14034,7 @@ source_id,channels,n_channels,tiers
 5903996086732461696,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)"
 5904192036010656640,sdb_wide_orbit,1,"B: new orbits of hot subdwarfs, circular like post-RLOF (#89b)"
 5904918164677650432,wd_amrf_loose,1,B: loose quality (#78f)
+5905031586167265920,wd_eclipsing,1,"C: DR4 EclipsingBinary solution on a GF21 WD, SIMBAD <= 4 refs (#88f)"
 5905147069250728960,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)"
 5905185655237942912,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)"
 5905279040691933952,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)"
@@ -16112,6 +16114,7 @@ source_id,channels,n_channels,tiers
 6633469751929588608,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)"
 6633863823777332352,sdb_wide_orbit,1,"B: new orbits of hot subdwarfs, circular like post-RLOF (#89b)"
 6634343657516547968,wd_host_orbit,1,"B: new orbit around a GF21 white dwarf, circular like post-interaction (#88c)"
+6634532571652409856,wd_eclipsing,1,"C: DR4 EclipsingBinary solution on a GF21 WD, SIMBAD <= 4 refs (#88f)"
 6635130117568842496,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)"
 6635414483062467712,wd_amrf_loose,1,B: loose quality (#78f)
 6635765605226653696,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)"

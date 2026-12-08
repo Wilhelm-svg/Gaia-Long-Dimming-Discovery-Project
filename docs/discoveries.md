@@ -1,7 +1,7 @@
 # Candidate catalogue summary (2026-12-09, updated as channels finish)
 
-**Master table for vetting: `results/master_candidates.csv` (`src/build_catalogue.py`), 16,855 unique new candidates
-across 17 channels (incl. the loose-quality AMRF tier B: 4,786 WD + 159 NS); 302 sit in two or more channels (NS
+**Master table for vetting: `results/master_candidates.csv` (`src/build_catalogue.py`), 16,858 unique new candidates
+across 18 channels (incl. the loose-quality AMRF tier B: 4,786 WD + 159 NS); 302 sit in two or more channels (NS
 candidates are a subset of the AMRF lists by design).** Added 2026-12-09: new orbits of known hot subdwarfs (436),
 white dwarfs (408; 12 with a dark companion > 1 Msun, 8 with M2 < 0.08 if dark) and little-studied Cepheids (19).
 Tier A = passed a population test that could fail (AMRF WD FGK 7,819; AMRF WD M-dwarf 335; AMRF NS 111; triples
@@ -37,6 +37,11 @@ follow-up. Known look-alikes are listed per channel.
 Channels that gave no new objects (recorded so they are not repeated): VIMs (#45), raw short-timescale search
 (#46a), ellipsoidal compact companions (#53), UCD H-alpha flares (#21b, method works, all 6 stars known),
 LAMOST second-spectrograph test (#66, 4 of 3,427 testable), "luminous M2 > M1" triples (#64e, check failed).
+Added 2026-12-09: DR4 compact-companion ellipsoidals x SB1 (#91, underpowered), resolved visual orbits (#93b: only
+kappa For, known), resolved-pair invisible-companion limits (#94, unphysical values), flares on hot stars and WDs
+(#95, FAIL), Be-star orbits (#96, not circular: FAIL), AMRF on A/F hosts (#97, V2 FAIL), cluster WD+MS and blue
+stragglers (#92, #98, too few). Small leads from these: 2 IFMR-violating cluster WD companions (#92), 1 blue
+straggler with a WD-like orbit in NGC 2627 (#98), 3 eclipsing GF21 WDs (#88f, channel `wd_eclipsing`).
 
 Novelty checks applied to every list (#71): SIMBAD at J2000, arXiv HTML ids of 155 papers since 2026-06
 (control Zhao+2026 recovered), DPAC's DR4 BH table (126 rows). ADS full text: done for the WD lists; running for

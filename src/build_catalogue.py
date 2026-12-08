@@ -24,6 +24,7 @@ CH = [  # (channel, file, row filter, tier note)
      "B: WD + dark companion >= 1 Msun (massive WD or NS), lower limit (#88c)"),
     ("wd_substellar", "wd_orbits_vet.csv", "status != 'IN_PAPER_OR_BH_TABLE' and M2_dark_M1_0p6 < 0.08 and significance >= 10",
      "C: WD + M2 < 0.08 if dark; a luminous WD companion also fits (#88c)"),
+    ("wd_eclipsing", "wd_eclipsing.csv", None, "C: DR4 EclipsingBinary solution on a GF21 WD, SIMBAD <= 4 refs (#88f)"),
     ("pulsator_orbit", "puls_binaries_v2.csv", "not in_arxiv and simbad_nbref < 50",
      "B: orbit of a Cepheid/RR Lyr, little-studied star; 8 known Cepheid orbits recovered (#90b)"),
     ("sb1_new_orbit", "sb1_new.csv", None, "C: catalogue check weak (#44j)"),
