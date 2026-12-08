@@ -1,7 +1,8 @@
 # Candidate catalogue summary (2026-12-08, updated as channels finish)
 
-**Master table for vetting: `results/master_candidates.csv` (`src/build_catalogue.py`), 11,214 unique new candidates
-across 12 channels; 115 sit in two channels (mostly NS candidates, which are a subset of the AMRF list by design).**
+**Master table for vetting: `results/master_candidates.csv` (`src/build_catalogue.py`), 16,000 unique new candidates
+across 12 channels (incl. the loose-quality AMRF tier B: 4,786 WD + 159 NS); 274 sit in two channels (NS candidates are
+a subset of the AMRF lists by design).**
 Tier A = passed a population test that could fail (AMRF WD FGK 7,819; AMRF WD M-dwarf 335; AMRF NS 111; triples
 2,685 not in DPAC's multiple-orbit tables); tier B/C = per-star checks only. The loose-quality AMRF tier (#78f) is
 added only if it passes its own eccentricity and specificity tests (queued).
