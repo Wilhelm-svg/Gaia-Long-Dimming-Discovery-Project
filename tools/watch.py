@@ -53,7 +53,7 @@ def main():
         nonzero = [l for l in exits if not l.startswith("=== exit 0 ")]
         tb = any(l.startswith("Traceback") for l in le)
         done = bool(lo) and lo[-1].strip() == "DONE" and not nonzero
-        if done and not run:
+        if done:  # a finished log wins: Windows reuses PIDs, so "alive" can be a different process
             state = "DONE"
         elif run and age > STALE:
             state = "STALLED"

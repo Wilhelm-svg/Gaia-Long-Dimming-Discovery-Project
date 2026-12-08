@@ -55,8 +55,14 @@ def main(name):
     t = targets(name)
     jobs = [(r, c) for r in t.itertuples() for c in CATS[name]]
     print(f"{len(t)} stars x {len(CATS[name])} catalogues = {len(jobs)} cones; roles {t.role.value_counts().to_dict()}", flush=True)
+    from progress import Progress
+    p = Progress(len(jobs), f"cones ({name})")
+    rows = []
     with ThreadPoolExecutor(4) as ex:
-        res = pd.DataFrame(list(ex.map(check, jobs)))
+        for x in ex.map(check, jobs):  # progress bar: the first version ran 30+ min with no output at all
+            rows.append(x)
+            p.tick()
+    res = pd.DataFrame(rows)
     w = res.pivot(index="source_id", columns="cat", values="result").reset_index()
     d = t.merge(w, on="source_id", how="left")
     cats = CATS[name]

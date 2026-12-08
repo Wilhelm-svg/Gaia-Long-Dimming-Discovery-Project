@@ -7,14 +7,15 @@ follow-up. Known look-alikes are listed per channel.
 
 | Channel | New candidates | Independent support | Main look-alikes not yet excluded | File | Trials |
 |---|---|---|---|---|---|
-| WD-mass dark companions (astrometric M2 > M1, Gaia RVs follow the astrometric orbit) | **184** (22 also exclude an inner twin pair) | phase-locked RV test, 200k-permutation null with Bonferroni over 2,922; 22 DR3 class-III recovered as a check | hierarchical triples with unequal inner pairs | `results/wd_dark_final.csv` | #64, #64b-d |
+| WD-mass dark companions (astrometric M2 > M1, Gaia RVs follow the astrometric orbit) | **184** (22 also exclude an inner twin pair); +35 more at FDR 5% (all 374 pass BH, ~19 false expected) | phase-locked RV test, 200k-permutation null with Bonferroni over 2,922; 22 DR3 class-III recovered as a check; second mass from RV agrees (median 1.05); ADS 0/184; GALEX: 1 UV excess (4121262398955539840, a hot WD candidate), 81 no excess (cool WDs), 80 no GALEX | hierarchical triples with unequal inner pairs | `results/wd_dark_final.csv` | #64, #64b-d |
 | NS-mass dark companions (1.3-2.2 Msun) | **27** phase-locked (28 minus 1 in Zhao+2026); 584 astrometric-only | Gaia RVs; one star also LAMOST + DESI (published by Zhao+2026) | massive WDs; triples (11 of 17 tested excluded) | `results/dark28.csv`, `results/ns_candidates_new.csv` | #54-#63 |
 | Hot subdwarfs, variability classifier | **140** (67 sdB + cool-companion composites) | GALEX UV excess; DR4 ESP-HS Teff; 6 catalogues (re-checked after the mirror fix) | reddened single sdBs (50), WDs | `results/sdb_new_candidates.csv` | #48-#49d |
 | Hot subdwarfs, XP spectra (ESP-HS box) | **59** (16 with UV excess) | 6 catalogues, controls 30/30 | the box purity (0.75) was measured on catalogued stars | `results/sdb_xp.csv` | #65-#65b |
 | Wolf-Rayet stars | **8** | two DR4 modules agree; WR catalogue controls 186/193; IR colours | Be stars, PN nuclei, YSOs | `results/wrcat_match.csv` | #51b-d |
-| SB1 binaries with Keplerian orbits, no DR3/DR4 orbit | **5** (more pending from #44i) | DR3-orbit validation 3/4; RAVE for one | triples, RV jitter | `results/rv_kepler.csv` | #44e-i |
+| SB1 binaries with Keplerian orbits, no DR3/DR4 orbit | **83** (unique period, chi2_red < 3, e below the grid bound; 25 with M2,min > 0.6 Msun) | DR3-orbit validation 3/4; SB9/SBX/LAMOST/APOGEE check running | triples, RV jitter, aliases (203 of 360 aliased were excluded) | `results/sb1_new.csv` | #44e-i |
 | BLAP | **1** (4124383293997895552) | two-band ZTF period | SX Phe stars | `results/blap_2band.csv` | #46d |
-| Fading stars (Gaia alerts and DR4 dimmers) | tier A **20**, B **26**, C 155 | 1-3 other instruments per star | YSOs, LPVs, CVs (DR4 classes flagged) | `docs/candidates.md` | #23-#47b |
+| Dark companions of evolved stars (giants; intermediate-mass giants) | **30 + 19** before novelty (M2 1.4-10 Msun; 10 with M2 >= 3) | phase-locked RVs + null; single-MS and twin-MS companions excluded astrometrically (control 0/18 false exclusions); DPAC flux ratio < 0.2; 2 recovered from DPAC's BH table | M1 from DPAC isochrones for giants; mass loss | `results/giants_dark_final.csv`, `results/massive_dark_final.csv` | #67, #67b, #68 |
+| Fading stars (Gaia alerts and DR4 dimmers) | tier A **26**, B **22**, C 148 (NSC DECam now counted) | 1-3 other instruments per star | YSOs, LPVs, CVs (DR4 classes flagged) | `docs/candidates.md` | #23-#47b |
 
 Channels that gave no new objects (recorded so they are not repeated): VIMs (#45), raw short-timescale search
 (#46a), ellipsoidal compact companions (#53), UCD H-alpha flares (#21b, method works, all 6 stars known),

@@ -1,4 +1,4 @@
-"""Batch evidence chain: run every independent check on every lead, cache-first and in parallel.
+﻿"""Batch evidence chain: run every independent check on every lead, cache-first and in parallel.
 
 Replaces the per-lead manual playbook (vetting_log Gaia19dpn) with one reusable job (Principle 10).
 For each lead (a census row with a Gaia event window [w0, w1] from its alert light curve):
@@ -102,6 +102,22 @@ def smapper(r):
     return sm.mjd.to_numpy(), (sm.mag_psf - med).to_numpy(), 1.0
 
 
+def nsc(r):
+    """NOIRLab Source Catalog DR2 (DECam 2012-2019, southern/equatorial, to ~23 mag; trial #69): the fast
+    route to the pre-2020 southern sky that otherwise only ATLAS covers. Each filter as offsets from its own
+    median, like SkyMapper. Query: object cone (1"), then its measurements by objectid (~3 s per star)."""
+    import noirlab
+    o = noirlab.query(f"SELECT id FROM nsc_dr2.object WHERE q3c_radial_query(ra, dec, {r.ra}, {r.dec}, 0.0003)")
+    if o.empty:
+        return None
+    m = noirlab.query(f"SELECT mjd, filter, mag_auto, magerr_auto FROM nsc_dr2.meas WHERE objectid = '{o.iloc[0]['id']}'")
+    m = m[(m.mag_auto < 50) & (m.magerr_auto < 0.2)]
+    if len(m) < 3:
+        return None
+    med = m.groupby("filter").mag_auto.transform("median")
+    return m.mjd.to_numpy(), (m.mag_auto - med).to_numpy(), 1.0
+
+
 def neowise(r):
     from wise import blended, neowise as nw
     if (CACHE / f"neowise2_{int(r.source_id)}.empty").exists():  # neowise_batch found no detections
@@ -119,7 +135,9 @@ def atlas_lc(r, w0, w1):
     camera (Obs prefix) and filter gets its own baseline before the star's total flux is added back.
     Total flux in uJy is taken from Gaia G (an approximation for c/o; noted in trial #34)."""
     import atlas
-    d = atlas.clean(atlas.fetch(int(r.source_id), r.ra, r.dec, mjd_min=max(57000.0, w0 - 800)))
+    # request only the event +- 800 d (2026-12-08: ATLAS tasks took > 1 h each under load; the window test
+    # needs baseline bins either side of the event, not the full 2015-2026 history)
+    d = atlas.clean(atlas.fetch(int(r.source_id), r.ra, r.dec, mjd_min=max(57000.0, w0 - 800), mjd_max=w1 + 800))
     if len(d) == 0:
         return None
     fstar = 3631e6 * 10 ** (-0.4 * r.g_base)
@@ -145,6 +163,7 @@ def asas(r):
 # (1-2 min each from the IRSA API) last.
 SURVEYS = {"skymapper": (smapper, lambda r: r.dec < 5, 2, 0.2),
            "neowise": (neowise, lambda r: True, 1, 0.15),
+           "nsc": (nsc, lambda r: r.dec < 30, 2, 0.2),
            "asassn": (asas, lambda r: r.gmag < 17.0, 3, 0.2),
            "ztf": (ztf, lambda r: r.dec > -30, 3, 0.2)}
 
@@ -329,7 +348,7 @@ def save(pool, rows, final=False):
     e = pool[["Name", "source_id", "scope", "triage", "ra", "dec", "l", "b", "gmag", "abs_g", "bp_rp0", "depth",
               "faint_span_d", "n_episodes", "simbad_status", "simbad_otype", "Comment"]].merge(
         pd.DataFrame(rows.values()), on=["Name", "source_id"])
-    sv = [s for s in ("ztf", "skymapper", "neowise", "atlas", "asassn") if s in e]
+    sv = [s for s in ("ztf", "skymapper", "neowise", "nsc", "atlas", "asassn") if s in e]
     e["n_confirm"] = sum((e[s] == "CONFIRMS").astype(int) for s in sv)
     e["n_contradict"] = sum((e[s] == "CONTRADICTS").astype(int) for s in sv)
     e["neowise_blend"] = e.source_id.map(BLEND)

@@ -34,7 +34,7 @@ def token():
     return t
 
 
-def fetch(source_id, ra, dec, mjd_min=57000.0, poll=30, max_wait=6 * 3600):
+def fetch(source_id, ra, dec, mjd_min=57000.0, poll=30, max_wait=6 * 3600, mjd_max=None):
     """Return the raw ATLAS forced-photometry table for one position (cached).
     The task URL is stored in data/atlas/<id>.task as soon as it is queued, so a restarted job resumes
     polling the same task instead of queueing a duplicate (2026-12-07: duplicates from killed jobs held
@@ -46,7 +46,8 @@ def fetch(source_id, ra, dec, mjd_min=57000.0, poll=30, max_wait=6 * 3600):
         task_url = tf.read_text().strip() if tf.exists() else None
         while not task_url:
             r = requests.post(f"{BASE}/queue/", headers=h, timeout=60,
-                              data={"ra": ra, "dec": dec, "mjd_min": mjd_min, "send_email": False})
+                              data={"ra": ra, "dec": dec, "mjd_min": mjd_min, "send_email": False,
+                                    **({"mjd_max": mjd_max} if mjd_max else {})})  # fewer images = less server time
             if r.status_code == 201:
                 task_url = r.json()["url"]
                 tf.write_text(task_url)

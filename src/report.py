@@ -1,4 +1,4 @@
-"""Tiered candidate list and yield fractions from results/evidence.csv (+ evidence_atlas.csv if present).
+﻿"""Tiered candidate list and yield fractions from results/evidence.csv (+ evidence_atlas.csv if present).
 
 Tiers (fixed rules; trial #34 pre-registration describes the inputs):
   A  novel (no SIMBAD object within 3", no ADS paper beyond TNS reports), isolated (no Gaia neighbour
@@ -13,7 +13,7 @@ import pandas as pd
 
 from tap import ROOT, RESULTS
 
-SURVEYS = ["ztf", "skymapper", "neowise", "atlas", "asassn"]
+SURVEYS = ["ztf", "skymapper", "neowise", "nsc", "atlas", "asassn"]  # nsc counted after #69 E2 PASS (4/230)
 
 
 def main():
