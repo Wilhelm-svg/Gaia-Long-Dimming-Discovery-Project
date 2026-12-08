@@ -61,7 +61,12 @@ def main():
             return pd.concat([fetch(lo, mid, name + "a"), fetch(mid + 1, hi, name + "b")], ignore_index=True)
 
     for p in range(48):
-        d = fetch(p * span, (p + 1) * span - 1, f"hvs80q_{p}")
+        if p in (28, 29, 30, 31):  # bulge chunks: server ABORTs after long timeouts, so pre-split into 8 parts
+            sub = span // 8
+            d = pd.concat([fetch(p * span + k * sub, p * span + (k + 1) * sub - 1 if k < 7 else (p + 1) * span - 1, f"hvs80q_{p}_{k}")
+                           for k in range(8)], ignore_index=True)
+        else:
+            d = fetch(p * span, (p + 1) * span - 1, f"hvs80q_{p}")
         print(f"  chunk {p}/48: {len(d)}", flush=True)
         parts.append(d)
     t = pd.concat(parts, ignore_index=True)
