@@ -47,17 +47,19 @@ def amrf_limits(M1):
     return a_single, a_twin
 
 
-def main():
-    grid = np.linspace(0.3, 1.6, 131)
+def main(sol="Orbital", m1lo=0.4, m1hi=1.4, tag=""):
+    """#78: defaults. #78d (pre-registered in the trial log): sol AstroSpectroSB1 and/or M dwarf hosts m1 0.15-0.4,
+    same rules and the same V1-V3 checks (V1 only where Shahaf stars exist)."""
+    grid = np.linspace(0.12, 1.6, 149)
     lim = np.array([amrf_limits(m) for m in grid])
     a_s, a_t = (lambda m: np.interp(m, grid, lim[:, 0])), (lambda m: np.interp(m, grid, lim[:, 1]))
     print(f"limits: M1 0.5 single {a_s(0.5):.3f} twin {a_t(0.5):.3f}; M1 1.0 single {a_s(1.0):.3f} twin {a_t(1.0):.3f}"
           f" (Shahaf+2019 Fig: twin limit ~0.4-0.5 for solar-type)", flush=True)
     a = pd.read_parquet(DATA / "dr4_nss_astro.parquet").drop_duplicates("source_id")
     m = pd.read_parquet(DATA / "dr4_nss_masses.parquet").drop_duplicates("source_id")[["source_id", "m1", "m1_upper", "fluxratio"]]
-    q = a[(a.solution_type == "Orbital") & (a.significance >= 20) & (a.parallax / a.parallax_error >= 10) & (a.period < 1500)]
+    q = a[(a.solution_type == sol) & (a.significance >= 20) & (a.parallax / a.parallax_error >= 10) & (a.period < 1500)]
     q = q.merge(m, on="source_id")
-    q = q[q.m1.between(0.4, 1.4)].copy()
+    q = q[q.m1.between(m1lo, m1hi)].copy()
     Pyr = q.period / 365.25
     q["A"] = q.semi_major_axis / q.parallax * q.m1 ** (-1 / 3) * Pyr ** (-2 / 3)
     q["sA"] = q.A * np.sqrt((q.semi_major_axis_error / q.semi_major_axis) ** 2 + (q.parallax_error / q.parallax) ** 2
@@ -80,7 +82,7 @@ def main():
     ph = pd.concat([query("SELECT source_id, ra, dec, phot_g_mean_mag, bp_rp FROM gaiadr4.gaia_source WHERE source_id IN ("
                           + ",".join(map(str, ids[i:i + 1999])) + ")", name=f"amrf78_{i}_{len(ids)}")
                     for i in range(0, len(ids), 1999)], ignore_index=True)
-    need = need.merge(ph, on="source_id", how="left")
+    need = need.drop(columns=[c for c in ("ra", "dec") if c in need]).merge(ph, on="source_id", how="left")  # one position set (#78b crash)
     need["abs_g"] = need.phot_g_mean_mag + 5 * np.log10(need.parallax / 100)
     need["ms"] = (need.abs_g > 4 * need.bp_rp - 1.5) & (need.abs_g > 2.5)
 
@@ -101,7 +103,7 @@ def main():
               f"{b.eccentricity.median():.3f}; KS p {p:.2g} -> {v}")
     print(f"class III MS: {len(iii)}; robust {int(iii.robust_III.sum())}; in Shahaf+2023 {int(iii.in_shahaf.sum())}; "
           f"robust and not in Shahaf {int((iii.robust_III & ~iii.in_shahaf).sum())}")
-    save_csv(iii, RESULTS / "amrf_dr4.csv")
+    save_csv(iii, RESULTS / f"amrf_dr4{tag}.csv")
     print("DONE")
 
 
@@ -118,4 +120,8 @@ def shahaf_ids():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    if len(sys.argv) > 1:  # e.g. python src/amrf_dr4.py Orbital 0.15 0.4 _mdw
+        main(sys.argv[1], float(sys.argv[2]), float(sys.argv[3]), sys.argv[4])
+    else:
+        main()

@@ -15,8 +15,8 @@ from sts_channel import simbad
 from tap import RESULTS, query, save_csv
 
 
-def main():
-    t = pd.read_csv(RESULTS / "amrf_dr4.csv", dtype={"source_id": "int64"})
+def main(tag=""):
+    t = pd.read_csv(RESULTS / f"amrf_dr4{tag}.csv", dtype={"source_id": "int64"})
     t = t[t.robust_III].copy()
     if "ra" not in t:  # amrf_dr4.csv merged two position sources (NSS table and gaia_source): ra_x/ra_y
         t["ra"], t["dec"] = t.ra_y.fillna(t.ra_x), t.dec_y.fillna(t.dec_x)
@@ -44,9 +44,10 @@ def main():
     print(f"no DR3 orbit at all (cannot be in any DR3 list): {int(t.new_in_dr4_orbit.sum())} of {len(t)}; "
           f"NEW and no DR3 orbit: {int(((t.status == 'NEW') & t.new_in_dr4_orbit).sum())}")
     print("SIMBAD otypes of IN_SIMBAD:", t[t.status == "IN_SIMBAD"].simbad_otype.value_counts().head(10).to_dict())
-    save_csv(t, RESULTS / "amrf_dr4_novelty.csv")
+    save_csv(t, RESULTS / f"amrf_dr4{tag}_novelty.csv")
     print("DONE")
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    main(sys.argv[1] if len(sys.argv) > 1 else "")

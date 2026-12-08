@@ -42,9 +42,11 @@ def vgc(ra, dec, plx, pmra, pmdec, rv):
 
 def main():
     parts = []
-    for p in range(12):
-        d = query(SQL.format(lo=p * SPAN0, hi=(p + 1) * SPAN0 - 1), name=f"hvs80_{p}", mode="async", timeout=1800)
-        print(f"  chunk {p}: {len(d)}", flush=True)
+    # 48 HEALPix level-1 chunks: the first run's level-0 chunk 3 was ABORTED by the server and then hung on retry
+    span = SPAN0 // 4
+    for p in range(48):
+        d = query(SQL.format(lo=p * span, hi=(p + 1) * span - 1), name=f"hvs80L1_{p}", mode="async", timeout=900)
+        print(f"  chunk {p}/48: {len(d)}", flush=True)
         parts.append(d)
     t = pd.concat(parts, ignore_index=True)
     colcheck(t, ["parallax", "pmra", "radial_velocity", "radial_velocity_error", "rv_nb_transits", "external_apparent_grvs",
