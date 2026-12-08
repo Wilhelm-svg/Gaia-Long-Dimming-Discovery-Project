@@ -47,7 +47,7 @@ def amrf_limits(M1):
     return a_single, a_twin
 
 
-def main(sol="Orbital", m1lo=0.4, m1hi=1.4, tag=""):
+def main(sol="Orbital", m1lo=0.4, m1hi=1.4, tag="", sigmin=20.0, plxmin=10.0):
     """#78: defaults. #78d (pre-registered in the trial log): sol AstroSpectroSB1 and/or M dwarf hosts m1 0.15-0.4,
     same rules and the same V1-V3 checks (V1 only where Shahaf stars exist)."""
     grid = np.linspace(0.12, 1.6, 149)
@@ -57,7 +57,7 @@ def main(sol="Orbital", m1lo=0.4, m1hi=1.4, tag=""):
           f" (Shahaf+2019 Fig: twin limit ~0.4-0.5 for solar-type)", flush=True)
     a = pd.read_parquet(DATA / "dr4_nss_astro.parquet").drop_duplicates("source_id")
     m = pd.read_parquet(DATA / "dr4_nss_masses.parquet").drop_duplicates("source_id")[["source_id", "m1", "m1_upper", "fluxratio"]]
-    q = a[(a.solution_type == sol) & (a.significance >= 20) & (a.parallax / a.parallax_error >= 10) & (a.period < 1500)]
+    q = a[(a.solution_type == sol) & (a.significance >= sigmin) & (a.parallax / a.parallax_error >= plxmin) & (a.period < 1500)]
     q = q.merge(m, on="source_id")
     q = q[q.m1.between(m1lo, m1hi)].copy()
     Pyr = q.period / 365.25
@@ -122,6 +122,7 @@ def shahaf_ids():
 if __name__ == "__main__":
     import sys
     if len(sys.argv) > 1:  # e.g. python src/amrf_dr4.py Orbital 0.15 0.4 _mdw
-        main(sys.argv[1], float(sys.argv[2]), float(sys.argv[3]), sys.argv[4])
+        main(sys.argv[1], float(sys.argv[2]), float(sys.argv[3]), sys.argv[4],
+             *(float(x) for x in sys.argv[5:7]))  # optional: sigmin plxmin (#78f loose tier)
     else:
         main()

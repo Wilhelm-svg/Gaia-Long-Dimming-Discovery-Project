@@ -1,5 +1,11 @@
 # Candidate catalogue summary (2026-12-08, updated as channels finish)
 
+**Master table for vetting: `results/master_candidates.csv` (`src/build_catalogue.py`), 11,214 unique new candidates
+across 12 channels; 115 sit in two channels (mostly NS candidates, which are a subset of the AMRF list by design).**
+Tier A = passed a population test that could fail (AMRF WD FGK 7,819; AMRF WD M-dwarf 335; AMRF NS 111; triples
+2,685 not in DPAC's multiple-orbit tables); tier B/C = per-star checks only. The loose-quality AMRF tier (#78f) is
+added only if it passes its own eccentricity and specificity tests (queued).
+
 Every count below is read from the listed file and the trial log entry. "New" means: not in SIMBAD within 2"
 (positions moved to J2000), not in the catalogues and papers listed for that channel, and passing the
 channel's pre-registered test. None of these is a confirmed discovery; each needs spectroscopy or other

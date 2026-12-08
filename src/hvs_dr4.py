@@ -29,7 +29,11 @@ SQL = """SELECT source_id, ra, dec, l, b, parallax, parallax_error, pmra, pmra_e
  phot_g_mean_mag, bp_rp
 FROM gaiadr4.gaia_source WHERE source_id BETWEEN {lo} AND {hi} AND radial_velocity IS NOT NULL
  AND parallax_over_error > 5 AND parallax > 0
+ AND rv_nb_transits >= 10 AND external_apparent_grvs <= 12.5
  AND (ABS(radial_velocity) > 300 OR 4.74047 * SQRT(pmra*pmra + pmdec*pmdec) / parallax > 400)"""
+# The two pre-registered RV quality gates (>= 10 transits, G_RVS <= 12.5) moved server-side on run 3: the dense
+# bulge chunk 28 hit the 50,000-row cap twice and its halves were ABORTED by the server. Same final candidates
+# (rows failing these gates could only ever be RV_SUSPECT), far fewer rows.
 GC = Galactocentric(galcen_distance=8.122 * u.kpc, z_sun=20.8 * u.pc,
                     galcen_v_sun=CartesianDifferential([12.9, 245.6, 7.78] * u.km / u.s))
 
@@ -57,7 +61,7 @@ def main():
             return pd.concat([fetch(lo, mid, name + "a"), fetch(mid + 1, hi, name + "b")], ignore_index=True)
 
     for p in range(48):
-        d = fetch(p * span, (p + 1) * span - 1, f"hvs80L1_{p}")
+        d = fetch(p * span, (p + 1) * span - 1, f"hvs80q_{p}")
         print(f"  chunk {p}/48: {len(d)}", flush=True)
         parts.append(d)
     t = pd.concat(parts, ignore_index=True)
