@@ -53,11 +53,11 @@ def main():
         """Dense sky regions exceed the 50,000-row service cap (chunk 28, second run): split in halves until they fit."""
         try:
             return query(SQL.format(lo=lo, hi=hi), name=name, mode="async", timeout=900)
-        except QueryError as e:
-            if "exactly" not in str(e):
+        except Exception as e:  # row cap OR server ABORT (dense bulge chunk 28 aborted even with the gates)
+            if len(name) > len("hvs80q_28") + 5:  # at most 5 splits (1/32 of a chunk), then give up loudly
                 raise
             mid = (lo + hi) // 2
-            print(f"    {name} hit the row cap; splitting", flush=True)
+            print(f"    {name} failed ({str(e)[:60]}); splitting", flush=True)
             return pd.concat([fetch(lo, mid, name + "a"), fetch(mid + 1, hi, name + "b")], ignore_index=True)
 
     for p in range(48):
