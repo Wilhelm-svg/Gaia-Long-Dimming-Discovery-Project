@@ -21,7 +21,7 @@ import pandas as pd
 import astropy.units as u
 from astropy.coordinates import Galactocentric, SkyCoord, CartesianDifferential
 from colcheck import colcheck
-from tap import RESULTS, query, save_csv
+from tap import QueryError, RESULTS, query, save_csv
 
 SPAN0 = 2**35 * 4**12
 SQL = """SELECT source_id, ra, dec, l, b, parallax, parallax_error, pmra, pmra_error, pmdec, pmdec_error,
@@ -44,8 +44,20 @@ def main():
     parts = []
     # 48 HEALPix level-1 chunks: the first run's level-0 chunk 3 was ABORTED by the server and then hung on retry
     span = SPAN0 // 4
+
+    def fetch(lo, hi, name):
+        """Dense sky regions exceed the 50,000-row service cap (chunk 28, second run): split in halves until they fit."""
+        try:
+            return query(SQL.format(lo=lo, hi=hi), name=name, mode="async", timeout=900)
+        except QueryError as e:
+            if "exactly" not in str(e):
+                raise
+            mid = (lo + hi) // 2
+            print(f"    {name} hit the row cap; splitting", flush=True)
+            return pd.concat([fetch(lo, mid, name + "a"), fetch(mid + 1, hi, name + "b")], ignore_index=True)
+
     for p in range(48):
-        d = query(SQL.format(lo=p * span, hi=(p + 1) * span - 1), name=f"hvs80L1_{p}", mode="async", timeout=900)
+        d = fetch(p * span, (p + 1) * span - 1, f"hvs80L1_{p}")
         print(f"  chunk {p}/48: {len(d)}", flush=True)
         parts.append(d)
     t = pd.concat(parts, ignore_index=True)

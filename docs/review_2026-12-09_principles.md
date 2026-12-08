@@ -29,6 +29,18 @@ Every number cites a trial in `docs/trial_log.md`. Purpose: decide what to keep,
 | WD-mass M2 > M1 (#64) | 184 -> 22 twin-excluded | failed e test except twin-excluded | downgraded |
 | Fading stars (#1-#47) | 48 tier A/B | 64% of the pool already known | stopped |
 
+### Update after #78b-#84 (same evening)
+| Channel | New | Validation that could have failed |
+|---|---|---|
+| AMRF WD companions, FGK hosts | 7,819 (6,992 with no DR3 orbit) | recall 84%, specificity 96%, WD-like e |
+| AMRF WD companions, M-dwarf hosts | 335 | recall 40/40, specificity 19/19, e median 0.077 |
+| AMRF NS candidates (El-Badry selection) | 111 | 17 El-Badry DR3 NS recovered; eccentric as published NS |
+| Triples from two-solution sources | ~2,750 (72 in DPAC's multiple-orbit tables, 78 in MSC) | coplanarity signature, SB1 control flat |
+| Long-period eclipsers with an independent orbit | 80 | edge-on inclinations 9/14 vs 19% |
+| AMRF on ASB1 orbits | 0 (closed) | failed the eccentricity test, as pre-registered |
+Running: high-velocity stars (#80, non-binary), spin-orbit synchronisation (#84, relationship between two products).
+Lesson confirmed again: copying the published selection and adding one population test that can fail is what works.
+
 ## 4. Decisions
 1. AMRF DR4 class III becomes the main catalogue; novelty (#78b) separates DR4-only orbits (no DR3 orbit, so in no DR3 list).
 2. Triples (#79) are the breadth bet: a relationship between two independent Gaia measurements, new in DR4.
