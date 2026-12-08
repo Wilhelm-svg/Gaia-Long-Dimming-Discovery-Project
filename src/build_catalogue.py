@@ -29,6 +29,9 @@ for ch, f, q, tier in CH:
     d = pd.read_csv(p, low_memory=False)
     if q:
         d = d.query(q)
+    if ch == "ns_amrf_loose":  # built before the loose novelty check: keep only stars that check calls NEW
+        nov = pd.read_csv(R / "amrf_dr4_looseonly_novelty.csv", usecols=["source_id", "status"])
+        d = d[d.source_id.isin(nov[nov.status == "NEW"].source_id)]
     if "source_id" not in d:
         print(f"  {ch}: no source_id column (skipped)")
         continue
