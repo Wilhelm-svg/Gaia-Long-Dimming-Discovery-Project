@@ -7,10 +7,10 @@ follow-up. Known look-alikes are listed per channel.
 
 | Channel | New candidates | Independent support | Main look-alikes not yet excluded | File | Trials |
 |---|---|---|---|---|---|
-| WD-mass dark companions (astrometric M2 > M1, Gaia RVs follow the astrometric orbit) | **184** (22 also exclude an inner twin pair); +35 more at FDR 5% (all 374 pass BH, ~19 false expected) | phase-locked RV test, 200k-permutation null with Bonferroni over 2,922; 22 DR3 class-III recovered as a check; second mass from RV agrees (median 1.05); ADS 0/184; GALEX: 1 UV excess (4121262398955539840, a hot WD candidate), 81 no excess (cool WDs), 80 no GALEX | hierarchical triples with unequal inner pairs | `results/wd_dark_final.csv` | #64, #64b-d |
-| NS-mass dark companions (1.3-2.2 Msun) | **27** phase-locked (28 minus 1 in Zhao+2026); 584 astrometric-only | Gaia RVs; one star also LAMOST + DESI (published by Zhao+2026) | massive WDs; triples (11 of 17 tested excluded) | `results/dark28.csv`, `results/ns_candidates_new.csv` | #54-#63 |
+| WD-mass dark companions (astrometric M2 > M1, Gaia RVs follow the astrometric orbit) | **184** (22 also exclude an inner twin pair); lower tier: **23 new** of the 35 FDR-5%-only detections (#64h: 10 in SIMBAD, 2 DR3 class III; ADS 0/23; 1 twin-excluded, 3164984700622135168; ~19 false expected over the whole FDR set, mostly here) | phase-locked RV test, 200k-permutation null with Bonferroni over 2,922; 22 DR3 class-III recovered as a check; second mass from RV agrees (median 1.05); ADS 0/184; GALEX: 1 UV excess (4121262398955539840, a hot WD candidate), 81 no excess (cool WDs), 80 no GALEX | hierarchical triples with unequal inner pairs | `results/wd_dark_final.csv` | #64, #64b-d |
+| NS-mass dark companions (1.3-2.2 Msun) | **27** phase-locked (28 minus 1 in Zhao+2026); **582** astrometric-only (584 minus 2 in the DR3 follow-up paper arXiv 2608.06453, #71) | Gaia RVs; one star also LAMOST + DESI (published by Zhao+2026) | massive WDs; triples (11 of 17 tested excluded) | `results/dark28.csv`, `results/ns_candidates_new.csv` | #54-#63 |
 | Hot subdwarfs, variability classifier | **140** (67 sdB + cool-companion composites) | GALEX UV excess; DR4 ESP-HS Teff; 6 catalogues (re-checked after the mirror fix) | reddened single sdBs (50), WDs | `results/sdb_new_candidates.csv` | #48-#49d |
-| Hot subdwarfs, XP spectra (ESP-HS box) | **59** (16 with UV excess) | 6 catalogues, controls 30/30 | the box purity (0.75) was measured on catalogued stars | `results/sdb_xp.csv` | #65-#65b |
+| Hot subdwarfs, XP spectra (ESP-HS box) | **58** (16 with UV excess); the 59th was Gaia BH10's sdB primary (DPAC DR4 BH table, 2 papers, #71) | 6 catalogues, controls 30/30 | the box purity (0.75) was measured on catalogued stars | `results/sdb_xp.csv` | #65-#65b |
 | Wolf-Rayet stars | **8** | two DR4 modules agree; WR catalogue controls 186/193; IR colours | Be stars, PN nuclei, YSOs | `results/wrcat_match.csv` | #51b-d |
 | SB1 binaries with Keplerian orbits, no DR3/DR4 orbit | **83** (unique period, chi2_red < 3, e below the grid bound; 25 with M2,min > 0.6 Msun); 6 are in SB9/SBX/LAMOST/APOGEE, so **77** uncatalogued (a weak check: those catalogues match only 6% of our known-binary controls) | DR3-orbit validation 3/4 | triples, RV jitter, aliases (203 of 360 aliased were excluded) | `results/sb1_new.csv` | #44e-i |
 | BLAP | **1** (4124383293997895552) | two-band ZTF period | SX Phe stars | `results/blap_2band.csv` | #46d |
@@ -21,5 +21,9 @@ Channels that gave no new objects (recorded so they are not repeated): VIMs (#45
 (#46a), ellipsoidal compact companions (#53), UCD H-alpha flares (#21b, method works, all 6 stars known),
 LAMOST second-spectrograph test (#66, 4 of 3,427 testable), "luminous M2 > M1" triples (#64e, check failed).
 
-Running: dark companions of giants (#67), of A/late-B stars (#68), UV/ADS vetting of the 184 (#64f), SB1
-orbits for the full RV ranking (#44i), ATLAS for the fading pool.
+Novelty checks applied to every list (#71): SIMBAD at J2000, arXiv HTML ids of 155 papers since 2026-06
+(control Zhao+2026 recovered), DPAC's DR4 BH table (126 rows). ADS full text: done for the WD lists; running for
+the other lists (`results/ads_rest.csv`).
+
+Running: ATLAS for the fading pool (queue-bound), then `atlas2` re-scores it with the #70 stability rule and
+rebuilds the tiers.

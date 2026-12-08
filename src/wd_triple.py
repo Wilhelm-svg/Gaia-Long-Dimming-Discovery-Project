@@ -33,7 +33,8 @@ def main(pop="wd"):
     if "semi_major_axis_error" not in t:
         a = pd.read_parquet(RESULTS.parent / "data" / "dr4_nss_astro.parquet", columns=["source_id", "semi_major_axis_error"])
         t = t.merge(a.drop_duplicates("source_id"), on="source_id", how="left")
-    if pop != "wd":
+    evolved = not pop.startswith("wd")  # wd, wdfdr (#64g BH-FDR extras): main-sequence hosts, twin test only
+    if evolved:
         t = t[t.M2_dark >= 1.3 * t.m1_used].copy()
     p = Progress(len(t), "E(B-V) lookups")
 
@@ -60,7 +61,7 @@ def main(pop="wd"):
     name = "wd_triple.csv" if pop == "wd" else f"{pop}_triple.csv"
     save_csv(t[["source_id", "ebv", "single", "twin", "M2_dark", "m1_used", "fluxratio", "abs_g"]], RESULTS / name)
     print(pd.crosstab(t.single, t.twin).to_string())
-    if pop != "wd":
+    if evolved:
         c = t[t.fluxratio >= 0.2]
         fx = (c.single.eq("SINGLE_EXCLUDED") & c.twin.eq("TWIN_EXCLUDED")).mean() if len(c) else float("nan")
         print(f"CONTROL (DPAC flux ratio >= 0.2, n={len(c)}): excluded fraction {fx:.2f} (should be ~0)")

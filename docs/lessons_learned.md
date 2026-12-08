@@ -46,6 +46,18 @@ Updates `review_2026-12-07_retrospective.md` (trials #1-#43) with trials #44-#60
 | ADS lags arXiv by days | Zhao+2026 (posted 12-05) had our best NS candidate | arXiv HTML id extraction is part of novelty |
 | A cheap re-check of old lists after a fix | After the SIMBAD fix: sdB 140, NS 584, dark 28 stay new (0 now in SIMBAD) | Re-run old lists after any fix to a shared helper |
 
+## 3c. Day 4 evening (trials #66-#71): what the last ten trials taught
+| Finding | Evidence | Rule now |
+|---|---|---|
+| A test validated on one population can be blind on another | Phase-locked RV test on giants: 1,464 "dark" detections, because a faint MS companion next to a giant also gives ratio ~1 (#67 R) | Before re-using a test, write down what its observable is sensitive to in the new population; add the missing discriminator (#67b triple exclusion, control 0/18) |
+| Count external coverage with one query before building a test | LAMOST: only 4/3,427 stars had >= 3 nights (#66) after the pipeline was built | One coverage count first |
+| Speed fixes can change science results | ATLAS +-800 d requests changed 4/39 verdicts and saved 11% of images; the delay was the queue (#70) | Test a speed change on cached data against the old output before using it |
+| A verdict must not depend on an arbitrary analysis choice | 3 ATLAS CONFIRMS flip when the baseline is cut to +-500 d (#70) | Stability re-test; unstable verdicts are not counted |
+| Signed quantities in physical formulas | Signed K gave NaN companion masses for 9/23 (#64h); the earlier 184 had K > 0 only, so it went unseen | abs() where physics needs magnitudes; look at NaN counts in every output table |
+| Novelty must include the DR4 papers and DPAC's own tables | Gaia BH10 (DPAC DR4 BH table, 2 papers) sat in our 59 "new" hot subdwarfs: the sdB check asked SIMBAD and 6 sdB catalogues, not the BH table (#71). 2 of 584 astrometric NS candidates are in a DR3 follow-up paper (#71) | Every list is checked against: SIMBAD (J2000), ADS full text, arXiv HTML ids, DPAC DR4 BH table |
+| Fast alternatives can replace slow services if they pass the same null | NOIRLab NSC DR2: 3 s per star, null 4/230 (#69); tier A 20 -> 26 | When a service is slow, look for a survey covering the same sky and run the same null |
+| Shell and tool failures are not data failures | Several "missing" output files today were a wedged terminal, not crashed scripts | Long work runs through `tools/bg.py` with logs; results are read from files, never from terminal echo |
+
 ## 4. Where simple beat complex in our own work
 - The one-line astrometric mass function matched DPAC's dedicated black-hole pipeline on 7 of their 26 systems and reproduced published masses within 15% (#54b).
 - A linear least-squares grid (The Joker's trick) gave Keplerian orbits that matched DR3 on 3 of 4 controls (#44h) without MCMC.

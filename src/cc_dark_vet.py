@@ -43,7 +43,9 @@ def main(src="cc_dark_confirmed.csv", out="cc_dark_vet.csv"):
     c = pd.read_csv(RESULTS / src, dtype={"source_id": "int64"})
     if "robust2s" not in c:
         c["robust2s"] = np.nan
-    c["M2_spec"] = m2_spec(c.period, c.K_obs, c.eccentricity, c.inclination, c.m1_used)
+    # |K|: the phase-locked fit returns a signed K (the sign absorbs the omega ambiguity); a negative K gave
+    # (K^3 < 0)^(1/3) = NaN for 9/23 #64h stars (2026-12-08). The #64f input happened to have K > 0 only.
+    c["M2_spec"] = m2_spec(c.period, c.K_obs.abs(), c.eccentricity, c.inclination, c.m1_used)
 
     a = pd.read_parquet(DATA / "dr4_nss_astro.parquet")
     m = pd.read_parquet(DATA / "dr4_nss_masses.parquet").drop_duplicates("source_id")[["source_id", "m1"]]
