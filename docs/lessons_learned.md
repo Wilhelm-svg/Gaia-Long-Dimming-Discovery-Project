@@ -58,6 +58,17 @@ Updates `review_2026-12-07_retrospective.md` (trials #1-#43) with trials #44-#60
 | Fast alternatives can replace slow services if they pass the same null | NOIRLab NSC DR2: 3 s per star, null 4/230 (#69); tier A 20 -> 26 | When a service is slow, look for a survey covering the same sky and run the same null |
 | Shell and tool failures are not data failures | Several "missing" output files today were a wedged terminal, not crashed scripts | Long work runs through `tools/bg.py` with logs; results are read from files, never from terminal echo |
 
+## 3d. Day 4 night (trials #73-#76)
+| Finding | Evidence | Rule now |
+|---|---|---|
+| Selecting on a noisy input biases that input | Stars picked for M2_dark > m1 have M_G-mass / DPAC m1 = 1.18, ordinary binaries 0.93 (#74c) | Every selection threshold on an estimated quantity gets a baseline from unselected objects, and a re-test at the estimate's upper bound (m1_upper) |
+| A baseline turned a worry into evidence | Candidates sit 0.57 mag fainter at fixed colour than ordinary astrometric binaries (#74d): no companion light | Compare to an ordinary population, not to a model locus alone |
+| Our twin-triple exclusion is stricter than Shahaf's | 9/21 Shahaf class III excluded by us, 3/52 non-III (#74a) | Report it as a conservative tier, not as the definition of "dark" |
+| Column names do not carry across releases | DR4 `gaia_source.grvs_mag` is mostly empty; `all_source_rvs.external_apparent_grvs` is the G_RVS we used in #55 (#76 first run kept 2/4,465) | An implausibly empty selection is a bug until proven otherwise; print each cut's count |
+| A population test from the literature caught what per-star tests missed | Known WD companions (1,159 Shahaf class III in DR4) are 46% circular; our 184 "new" are 8%, like ordinary binaries (#77b). Every per-star test (phase-locked RVs, null, novelty) had passed | Every candidate list gets one population-level comparison with the published population of the class it claims, with a control large enough to discriminate (n = 21 could not, #77) |
+| DR4 RUWE is NaN for stars with an NSS orbit | 5,924/6,000 (#76c) | Never use RUWE as a feature for NSS stars; never let NaN count as False in a fraction |
+| Re-using validated physics on a never-tested Gaia product is still the best yield | ASB1 (#75): 70 new from one script, 25 published candidates recovered blind; but #77b then showed the 70 are triple-like in eccentricity | Candidate yield is cheap; purity is the bottleneck. A channel counts only after its population test |
+
 ## 4. Where simple beat complex in our own work
 - The one-line astrometric mass function matched DPAC's dedicated black-hole pipeline on 7 of their 26 systems and reproduced published masses within 15% (#54b).
 - A linear least-squares grid (The Joker's trick) gave Keplerian orbits that matched DR3 on 3 of 4 controls (#44h) without MCMC.
