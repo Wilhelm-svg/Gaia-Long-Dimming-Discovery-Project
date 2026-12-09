@@ -25,11 +25,12 @@ def main(argv):
     flags = getattr(subprocess, "DETACHED_PROCESS", 0) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
     # UTF-8 output: a paper title with a star symbol crashed a job under Windows' cp1252 (2026-12-07)
     env = {**__import__("os").environ, "PYTHONIOENCODING": "utf-8"}
+    # NOTE (2026-12-09): stderr (tracebacks) goes to <name>.err, not .out. Reading only .out hid crashes for hours.
     p = subprocess.Popen([sys.executable, "-u", *argv], cwd=ROOT, stdout=out, stderr=err, env=env,
                          stdin=subprocess.DEVNULL, creationflags=flags, close_fds=True)
     # pid file for tools/watch.py: lets the watcher tell "still running" from "died silently"
     (LOGS / f"{name}.pid").write_text(f"{p.pid} {__import__('time').time():.0f} {' '.join(argv)}")
-    print(f"started {name} pid {p.pid} -> logs\\{name}.out")
+    print(f"started {name} pid {p.pid} -> logs\\{name}.out (errors: logs\\{name}.err)")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,285 @@
+source_id,channels,n_channels,tiers,channel,fluxratio,combination_method
+75353929898345344,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.32440826,ORBITAL_SB1_M1
+141241446934703744,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.3705055,ORBITAL_LIA_M1
+142162734599417856,triple,1,A: coplanarity signature (#79c),triple,0.35324606,ORBITAL_SB1_M1
+143794066258249472,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.2397147,ORBITAL_LIA_M1
+151001777293928576,triple,1,A: coplanarity signature (#79c),triple,0.3863032,ASTROSPECTROSB1_M1
+176961448688846080,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.5276762,ORBITAL_LIA_M1
+203698547823025024,triple,1,A: coplanarity signature (#79c),triple,0.33809593,ASTROSPECTROSB1_M1
+208578047284572416,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.29393214,ORBITAL_LIA_M1
+248092811557890048,triple,1,A: coplanarity signature (#79c),triple,0.34052932,ORBITAL_SB1_M1
+256303753939460224,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.32498837,ORBITAL_LIA_M1
+272611783419084160,triple,1,A: coplanarity signature (#79c),triple,0.22995181,ORBITAL_LIA_M1
+317433065684063360,triple,1,A: coplanarity signature (#79c),triple,0.47991958,ORBITAL_SB1_M1
+357344788018539264,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.47053477,ORBITAL_LIA_M1
+371697263049912064,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.35851228,ORBITAL_LIA_M1
+396059176551278080,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.6277079,ORBITAL_LIA_M1
+404469306629449344,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.2708502,ORBITAL_LIA_M1
+412031266577008640,triple,1,A: coplanarity signature (#79c),triple,0.88689935,ORBITAL_SB1_M1
+417349844832900096,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.40522325,ORBITAL_LIA_M1
+420082371753210368,triple,1,A: coplanarity signature (#79c),triple,0.23582305,ASTROSPECTROSB1_M1
+426220189253173760,triple,1,A: coplanarity signature (#79c),triple,1.1166636,ORBITAL_LIA_M1
+429610017964782976,triple,1,A: coplanarity signature (#79c),triple,0.20081636,ASTROSPECTROSB1_M1
+450355019235613440,lp_eclipser,1,"B: edge-on test 9/14 (#81), novelty not checked",lp_eclipser,0.2624861,ORBITAL_SB1_M1
+450885739752407552,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.20507985,ORBITAL_LIA_M1
+452646435829330944,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.32180175,ORBITAL_LIA_M1
+455158029622713088,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.5529919,ORBITAL_LIA_M1
+457152711220539648,triple,1,A: coplanarity signature (#79c),triple,0.5252383,ASTROSPECTROSB1_M1
+461536296577851776,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.43517599,ORBITAL_LIA_M1
+470018753909568640,triple,1,A: coplanarity signature (#79c),triple,0.67235476,ORBITAL_LIA_M1
+482509274716837120,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.29886815,ORBITAL_LIA_M1
+503643915425347072,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.5448796,ORBITAL_LIA_M1
+512307478642441984,lp_eclipser,1,"B: edge-on test 9/14 (#81), novelty not checked",lp_eclipser,0.24830419,ORBITAL_SB1_M1
+531656619844910720,triple,1,A: coplanarity signature (#79c),triple,0.22453146,ASTROSPECTROSB1_M1
+552398941059362816,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.52990705,ORBITAL_LIA_M1
+680533895855844352,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.5621248,ORBITAL_LIA_M1
+703013926482520320,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.2180884,ORBITAL_LIA_M1
+713748149266272896,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.42793748,ORBITAL_LIA_M1
+765496904544593920,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.24559808,ORBITAL_LIA_M1
+771192924532429568,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.33299965,ORBITAL_LIA_M1
+862625047323324032,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.5156332,ORBITAL_LIA_M1
+937511444262285440,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.20863123,ORBITAL_LIA_M1
+947300533723029504,wd_amrf_loose,1,B: loose quality (#78f),wd_amrf_loose,0.7248538,ORBITAL_LIA_M1
+1006105675455007360,triple,1,A: coplanarity signature (#79c),triple,0.5843178,ORBITAL_SB1_M1
+1032137064214862720,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.3985196,ORBITAL_LIA_M1
+1622560686478187392,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.2475704,ORBITAL_LIA_M1
+1653789634206391936,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.47862858,ORBITAL_LIA_M1
+1661827579600711296,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.35391366,ORBITAL_LIA_M1
+1733903689242773248,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.39164415,ORBITAL_LIA_M1
+1743477961619765632,triple,1,A: coplanarity signature (#79c),triple,0.20112258,ORBITAL_LIA_M1
+1765585841919040768,triple,1,A: coplanarity signature (#79c),triple,0.4564855,ORBITAL_SB1_M1
+1782521619521160320,triple,1,A: coplanarity signature (#79c),triple,0.93011844,ASTROSPECTROSB1_M1
+1799314430549448320,wd_amrf_loose,1,B: loose quality (#78f),wd_amrf_loose,0.47100028,ORBITAL_LIA_M1
+1803389220646923776,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.29988766,ORBITAL_LIA_M1
+1807550872174725760,triple,1,A: coplanarity signature (#79c),triple,0.2784366,ORBITAL_LIA_M1
+1815718663003119872,wd_amrf_loose,1,B: loose quality (#78f),wd_amrf_loose,0.3829069,ORBITAL_LIA_M1
+1816878269816843392,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.44932953,ORBITAL_LIA_M1
+1836861687493497600,triple,1,A: coplanarity signature (#79c),triple,0.21614932,ASTROSPECTROSB1_M1
+1852384455213225088,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.25117284,ORBITAL_LIA_M1
+1861343172889320448,triple,1,A: coplanarity signature (#79c),triple,0.2379733,ASTROSPECTROSB1_M1
+1861400618057343360,triple,1,A: coplanarity signature (#79c),triple,0.22732942,ORBITAL_LIA_M1
+1868174060668490368,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.35073477,ORBITAL_LIA_M1
+1938965189102460544,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.48162255,ORBITAL_LIA_M1
+1964628890010541440,triple,1,A: coplanarity signature (#79c),triple,0.39600885,ORBITAL_LIA_M1
+1965700604614046976,triple,1,A: coplanarity signature (#79c),triple,0.20780864,ORBITAL_LIA_M1
+1973651722946196224,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.24121018,ORBITAL_LIA_M1
+1977038150050457856,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.46021336,ORBITAL_LIA_M1
+1998139427445202688,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.27427244,ORBITAL_LIA_M1
+1998516663012280704,triple,1,A: coplanarity signature (#79c),triple,0.27107686,ORBITAL_LIA_M1
+1999046348437491200,triple,1,A: coplanarity signature (#79c),triple,0.33722058,ORBITAL_LIA_M1
+2015828679748625024,triple,1,A: coplanarity signature (#79c),triple,0.23676825,ORBITAL_LIA_M1
+2031627321869463808,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.30492675,ORBITAL_LIA_M1
+2038006791374120960,triple,1,A: coplanarity signature (#79c),triple,0.26440167,ASTROSPECTROSB1_M1
+2044974499632356736,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.5275485,ORBITAL_LIA_M1
+2047259078642401536,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.2553518,ORBITAL_LIA_M1
+2060395974867025536,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.7324894,ORBITAL_LIA_M1
+2081397948289133312,triple,1,A: coplanarity signature (#79c),triple,0.231079,ORBITAL_SB1_M1
+2086075927893003648,triple,1,A: coplanarity signature (#79c),triple,0.59669757,ORBITAL_SB1_M1
+2095058113253790720,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.24679656,ORBITAL_LIA_M1
+2138613239163041664,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.28453493,ORBITAL_LIA_M1
+2154267501601679360,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.5806107,ORBITAL_LIA_M1
+2182069713964690816,triple,1,A: coplanarity signature (#79c),triple,0.20662701,ORBITAL_LIA_M1
+2194957334571964288,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.41184887,ORBITAL_LIA_M1
+2259332125467159936,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.2938395,ORBITAL_LIA_M1
+2280540910197142912,triple,1,A: coplanarity signature (#79c),triple,0.46566948,ORBITAL_SB1_M1
+2497027641535186816,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.3054023,ORBITAL_LIA_M1
+2547192619035730944,triple,1,A: coplanarity signature (#79c),triple,0.4192821,ASTROSPECTROSB1_M1
+2556995418031038464,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.20534767,ORBITAL_SB1_M1
+2573305607877106176,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.20455904,ORBITAL_LIA_M1
+2686387728798450688,triple,1,A: coplanarity signature (#79c),triple,0.52659875,ORBITAL_SB1_M1
+2694638262190609408,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.24205607,ORBITAL_LIA_M1
+2711688522145833856,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.2154634,ORBITAL_LIA_M1
+2732956684800405632,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.27251658,ORBITAL_LIA_M1
+2812890394160653440,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.6582822,ORBITAL_LIA_M1
+2848625999532109056,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.59534985,ORBITAL_LIA_M1
+2924092766814136064,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.38320622,ORBITAL_LIA_M1
+2937344390191958912,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.52962905,ORBITAL_LIA_M1
+2939435382131811072,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.31960788,ORBITAL_LIA_M1
+2947602902397108992,triple,1,A: coplanarity signature (#79c),triple,0.29776776,ASTROSPECTROSB1_M1
+2951842241278768512,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.20489664,ORBITAL_LIA_M1
+2953004974825004288,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.21612558,ORBITAL_LIA_M1
+2966142798743567616,triple,1,A: coplanarity signature (#79c),triple,0.32007924,ASTROSPECTROSB1_M1
+2984540548853213696,triple,1,A: coplanarity signature (#79c),triple,0.21117392,ORBITAL_LIA_M1
+3000647397767694976,triple,1,A: coplanarity signature (#79c),triple,0.21538575,ORBITAL_LIA_M1
+3001767078566019456,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.25416932,ORBITAL_LIA_M1
+3002480043137604992,triple,1,A: coplanarity signature (#79c),triple,0.2497379,ORBITAL_LIA_M1
+3030265217371233024,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.6151134,ORBITAL_LIA_M1
+3032620921032014592,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.38035715,ORBITAL_LIA_M1
+3038942494411479552,triple,1,A: coplanarity signature (#79c),triple,0.2708454,ASTROSPECTROSB1_M1
+3041990924761779328,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.2547932,ORBITAL_LIA_M1
+3050733416593750784,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.2159329,ORBITAL_LIA_M1
+3052699618263555200,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.3117498,ORBITAL_LIA_M1
+3056397413302998144,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.4601703,ORBITAL_LIA_M1
+3066929184209527040,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.59200144,ORBITAL_LIA_M1
+3104861304577441024,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.33204406,ORBITAL_LIA_M1
+3105986727747174784,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.49065134,ORBITAL_LIA_M1
+3111716935671974272,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.22562253,ORBITAL_LIA_M1
+3131915303572219264,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.305975,ORBITAL_LIA_M1
+3148588336553610240,triple,1,A: coplanarity signature (#79c),triple,0.2466737,ORBITAL_LIA_M1
+3151256846975683200,triple,1,A: coplanarity signature (#79c),triple,0.23047677,ORBITAL_LIA_M1
+3157378755924012160,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.34823045,ORBITAL_LIA_M1
+3165993536899811584,wd_amrf_loose,1,B: loose quality (#78f),wd_amrf_loose,0.23154436,ORBITAL_LIA_M1
+3344044498533737216,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.21926123,ORBITAL_LIA_M1
+3379541028845289472,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.36659178,ORBITAL_LIA_M1
+3383133820528679808,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.35745022,ORBITAL_LIA_M1
+3400004726944300544,triple,1,A: coplanarity signature (#79c),triple,0.6257153,ASTROSPECTROSB1_M1
+3461909842927733376,triple,1,A: coplanarity signature (#79c),triple,0.34895507,ORBITAL_LIA_M1
+3604682389865813248,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.29086974,ORBITAL_LIA_M1
+3636723223851068800,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.48354277,ORBITAL_LIA_M1
+3779874758704310016,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.38444605,ORBITAL_LIA_M1
+3863793128268474112,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.36236146,ORBITAL_LIA_M1
+4037262356360642944,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.57137245,ORBITAL_LIA_M1
+4043207518763022976,triple,1,A: coplanarity signature (#79c),triple,0.21107873,ASTROSPECTROSB1_M1
+4047849759938349312,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.40903398,ORBITAL_LIA_M1
+4062962164925813120,triple,1,A: coplanarity signature (#79c),triple,0.44885528,ASTROSPECTROSB1_M1
+4097207558395879808,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.27528396,ORBITAL_LIA_M1
+4107587390523899648,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.26118803,ORBITAL_LIA_M1
+4153207880313899264,triple,1,A: coplanarity signature (#79c),triple,0.3422713,ORBITAL_LIA_M1
+4186780574509921792,triple,1,A: coplanarity signature (#79c),triple,0.81118965,ASTROSPECTROSB1_M1
+4195832239565411968,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.30257806,ORBITAL_LIA_M1
+4205393588382859392,triple,1,A: coplanarity signature (#79c),triple,0.33075225,ORBITAL_SB1_M1
+4253915380115357184,triple,1,A: coplanarity signature (#79c),triple,0.285892,ASTROSPECTROSB1_M1
+4264721036789945088,triple,1,A: coplanarity signature (#79c),triple,0.20024917,ORBITAL_LIA_M1
+4276505160044407808,triple,1,A: coplanarity signature (#79c),triple,0.25212422,ASTROSPECTROSB1_M1
+4286425675530022656,triple,1,A: coplanarity signature (#79c),triple,0.23876081,ASTROSPECTROSB1_M1
+4352469250169690112,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.2101896,ORBITAL_LIA_M1
+4385458378573979136,triple,1,A: coplanarity signature (#79c),triple,0.3994652,ORBITAL_LIA_M1
+4387356925918360960,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.6381871,ORBITAL_LIA_M1
+4425082819135608704,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.2556528,ORBITAL_LIA_M1
+4469235426538519936,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.6421021,ORBITAL_LIA_M1
+4481564387860265728,triple,1,A: coplanarity signature (#79c),triple,0.3813063,ASTROSPECTROSB1_M1
+4497494971320414976,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.3402516,ORBITAL_LIA_M1
+4509421129123023104,triple,1,A: coplanarity signature (#79c),triple,0.5960033,ASTROSPECTROSB1_M1
+4513420881871172608,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.72740716,ORBITAL_LIA_M1
+4530508632574584704,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.37966314,ORBITAL_LIA_M1
+4532854543717299968,triple,1,A: coplanarity signature (#79c),triple,0.30278575,ORBITAL_LIA_M1
+4550664020737544704,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.38442314,ORBITAL_LIA_M1
+4551004319587339904,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.20705344,ORBITAL_LIA_M1
+4595241383222713856,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.41787264,ORBITAL_LIA_M1
+4602718852566381568,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.23573427,ORBITAL_SB1_M1
+4643706515743966976,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.31290942,ORBITAL_LIA_M1
+4753627235793542528,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.5267778,ORBITAL_LIA_M1
+4825953626065320064,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.3308041,ORBITAL_LIA_M1
+5063641376833141760,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.21720125,ORBITAL_LIA_M1
+5092113539672206464,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.21176647,ORBITAL_LIA_M1
+5199379179660269568,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.23424013,ORBITAL_LIA_M1
+5244198503428419840,triple,1,A: coplanarity signature (#79c),triple,0.549156,ORBITAL_LIA_M1
+5256001623329388288,triple,1,A: coplanarity signature (#79c),triple,0.7232391,ORBITAL_SB1_M1
+5265790124356443392,triple,1,A: coplanarity signature (#79c),triple,0.3147704,ASTROSPECTROSB1_M1
+5269995898069719680,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.29511955,ORBITAL_LIA_M1
+5292527949338575872,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.20156896,ORBITAL_LIA_M1
+5305607911484913024,triple,1,A: coplanarity signature (#79c),triple,0.38542706,ORBITAL_LIA_M1
+5308364868166590080,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.36563304,ORBITAL_LIA_M1
+5308852089261803520,triple,1,A: coplanarity signature (#79c),triple,0.23091626,ASTROSPECTROSB1_M1
+5313166194926424832,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.5108571,ORBITAL_LIA_M1
+5313357131995843072,triple,1,A: coplanarity signature (#79c),triple,0.21655853,ORBITAL_LIA_M1
+5317968273289732480,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.49030632,ORBITAL_LIA_M1
+5318222848895513088,wd_amrf_loose,1,B: loose quality (#78f),wd_amrf_loose,0.63140815,ORBITAL_LIA_M1
+5323219751288437632,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.2561073,ORBITAL_LIA_M1
+5325202995378844416,triple,1,A: coplanarity signature (#79c),triple,0.22609967,ASTROSPECTROSB1_M1
+5333901712911371776,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.50605357,ORBITAL_LIA_M1
+5339079278854736512,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.6651882,ORBITAL_LIA_M1
+5340055026672234240,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.6815247,ORBITAL_LIA_M1
+5340845502491388928,triple,1,A: coplanarity signature (#79c),triple,0.23449351,ORBITAL_LIA_M1
+5341063794232480128,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.26577803,ORBITAL_LIA_M1
+5342721479809528064,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.37267414,ORBITAL_LIA_M1
+5343182415694374784,triple,1,A: coplanarity signature (#79c),triple,0.23731087,ORBITAL_LIA_M1
+5352971470795002112,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.27960554,ORBITAL_LIA_M1
+5354673205545439104,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.33634886,ORBITAL_LIA_M1
+5357676315404503040,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.29333618,ORBITAL_LIA_M1
+5373359336934245248,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.4284402,ORBITAL_LIA_M1
+5397950636038336000,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.2826418,ORBITAL_LIA_M1
+5403094976066519040,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.5023518,ORBITAL_LIA_M1
+5411089903078646912,triple,1,A: coplanarity signature (#79c),triple,0.34888357,ORBITAL_LIA_M1
+5416242111480387968,triple,1,A: coplanarity signature (#79c),triple,0.3612384,ORBITAL_LIA_M1
+5417693191951025664,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.2378973,ORBITAL_LIA_M1
+5445925833051843456,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.24689762,ORBITAL_LIA_M1
+5447541908986478208,triple,1,A: coplanarity signature (#79c),triple,0.3516883,ORBITAL_SB1_M1
+5452182226012083840,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.20441929,ORBITAL_LIA_M1
+5495072628422940288,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.23287138,ORBITAL_LIA_M1
+5498286118657448576,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.30319157,ORBITAL_LIA_M1
+5515550654543410816,triple,1,A: coplanarity signature (#79c),triple,0.21255939,ORBITAL_LIA_M1
+5523323823791820288,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.75394815,ORBITAL_LIA_M1
+5531801264598119552,triple,1,A: coplanarity signature (#79c),triple,0.26545447,ORBITAL_SB1_M1
+5532491105065699840,triple,1,A: coplanarity signature (#79c),triple,0.26949388,ORBITAL_LIA_M1
+5554402409000452736,triple,1,A: coplanarity signature (#79c),triple,0.2747414,ORBITAL_LIA_M1
+5561542607450833024,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.34785223,ORBITAL_LIA_M1
+5589978864366805760,triple,1,A: coplanarity signature (#79c),triple,0.271664,ORBITAL_LIA_M1
+5600696663201728128,triple,1,A: coplanarity signature (#79c),triple,0.4923192,ORBITAL_LIA_M1
+5603891156788111488,triple,1,A: coplanarity signature (#79c),triple,0.37423044,ORBITAL_LIA_M1
+5612812594144396160,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.22673616,ORBITAL_LIA_M1
+5615752585156756352,triple,1,A: coplanarity signature (#79c),triple,0.3185215,ASTROSPECTROSB1_M1
+5619730927461889152,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.2886158,ORBITAL_LIA_M1
+5620663210240406784,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.41885704,ORBITAL_LIA_M1
+5620814461808485632,triple,1,A: coplanarity signature (#79c),triple,0.23222835,ORBITAL_SB1_M1
+5631188800688816640,triple,1,A: coplanarity signature (#79c),triple,0.2925773,ASTROSPECTROSB1_M1
+5632052187896046592,triple,1,A: coplanarity signature (#79c),triple,0.33808964,ORBITAL_LIA_M1
+5647478924447944704,triple,1,A: coplanarity signature (#79c),triple,0.28943762,ORBITAL_SB1_M1
+5651259492098778752,triple,1,A: coplanarity signature (#79c),triple,0.2868556,ASTROSPECTROSB1_M1
+5664854334900826112,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.20782702,ORBITAL_LIA_M1
+5671584823531155712,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.26298025,ORBITAL_LIA_M1
+5694055370884308096,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.23881963,ORBITAL_LIA_M1
+5711118760551938432,triple,1,A: coplanarity signature (#79c),triple,0.33714217,ORBITAL_LIA_M1
+5711647277742445824,triple,1,A: coplanarity signature (#79c),triple,0.29891297,ASTROSPECTROSB1_M1
+5770556606793371264,triple,1,A: coplanarity signature (#79c),triple,0.22848326,ORBITAL_LIA_M1
+5772212127707160960,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.36689085,ORBITAL_LIA_M1
+5779111460094661632,triple,1,A: coplanarity signature (#79c),triple,0.30279034,ASTROSPECTROSB1_M1
+5790709692864261760,triple,1,A: coplanarity signature (#79c),triple,0.27199173,ASTROSPECTROSB1_M1
+5791467565615936384,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.45014513,ORBITAL_LIA_M1
+5791798205071900032,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.2908936,ORBITAL_LIA_M1
+5792346487718071936,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.20194612,ORBITAL_SB1_M1
+5825160931252619264,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.20656706,ORBITAL_LIA_M1
+5826368401174146944,triple,1,A: coplanarity signature (#79c),triple,0.47869432,ASTROSPECTROSB1_M1
+5834033887051545600,triple,1,A: coplanarity signature (#79c),triple,0.23177658,ORBITAL_LIA_M1
+5835912849373888896,triple,1,A: coplanarity signature (#79c),triple,0.34386975,ORBITAL_LIA_M1
+5848153987115717504,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.24754044,ORBITAL_LIA_M1
+5854118459774886272,triple,1,A: coplanarity signature (#79c),triple,0.41953117,ORBITAL_LIA_M1
+5861893759322585984,triple,1,A: coplanarity signature (#79c),triple,0.5808694,ASTROSPECTROSB1_M1
+5869566387632970752,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.76792306,ORBITAL_LIA_M1
+5874670565491917056,triple,1,A: coplanarity signature (#79c),triple,0.43109936,ASTROSPECTROSB1_M1
+5875878344651451904,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.20830467,ORBITAL_LIA_M1
+5876614639445076480,triple,1,A: coplanarity signature (#79c),triple,0.5576885,ASTROSPECTROSB1_M1
+5895797750095437312,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.72734797,ORBITAL_LIA_M1
+5898831714978714752,triple,1,A: coplanarity signature (#79c),triple,0.3835465,ORBITAL_LIA_M1
+5908483090598410752,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.4571114,ORBITAL_LIA_M1
+5913907943535843200,triple,1,A: coplanarity signature (#79c),triple,0.518652,ASTROSPECTROSB1_M1
+5916841234411868032,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.5801465,ORBITAL_LIA_M1
+5925267307418090240,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.28912923,ORBITAL_LIA_M1
+5930919965466748800,triple,1,A: coplanarity signature (#79c),triple,0.38029566,ASTROSPECTROSB1_M1
+5932851017113981568,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.27127478,ORBITAL_LIA_M1
+5940614771756332672,triple,1,A: coplanarity signature (#79c),triple,0.26434225,ORBITAL_LIA_M1
+5941202353317375360,triple,1,A: coplanarity signature (#79c),triple,0.3160326,ASTROSPECTROSB1_M1
+5941673562766138112,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.5927524,ORBITAL_LIA_M1
+5942430443422513792,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.24492055,ORBITAL_LIA_M1
+5950366821440661504,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.3347283,ORBITAL_LIA_M1
+5976255544236642944,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.35426778,ORBITAL_LIA_M1
+5979849499836069760,triple,1,A: coplanarity signature (#79c),triple,0.4149735,ORBITAL_LIA_M1
+5979917910077816832,triple,1,A: coplanarity signature (#79c),triple,0.65402013,ORBITAL_LIA_M1
+5980047210195691904,triple,1,A: coplanarity signature (#79c),triple,0.27282637,ASTROSPECTROSB1_M1
+6011056908315957376,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.30115232,ORBITAL_LIA_M1
+6021246460545889024,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.69748324,ORBITAL_LIA_M1
+6023719537066510464,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.31911588,ORBITAL_LIA_M1
+6030520772415519232,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.4139022,ORBITAL_LIA_M1
+6032055931150424320,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.5667585,ORBITAL_LIA_M1
+6054059117357027072,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.43377548,ORBITAL_LIA_M1
+6058981905779125248,triple,1,A: coplanarity signature (#79c),triple,0.61454856,ORBITAL_LIA_M1
+6060022627883590400,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.27142543,ORBITAL_LIA_M1
+6061091902940805632,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.23850785,ORBITAL_LIA_M1
+6073717423153832832,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.6452158,ORBITAL_LIA_M1
+6075909437026519552,triple,1,A: coplanarity signature (#79c),triple,0.47217354,ORBITAL_LIA_M1
+6079562358237891712,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.24258621,ORBITAL_LIA_M1
+6124162707380903296,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.39648804,ORBITAL_LIA_M1
+6133648572151223808,triple,1,A: coplanarity signature (#79c),triple,0.58666366,ORBITAL_LIA_M1
+6148808535395675648,triple,1,A: coplanarity signature (#79c),triple,0.3010027,ASTROSPECTROSB1_M1
+6178093752722346112,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.30471784,ORBITAL_SB1_M1
+6264163930965371136,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.53601426,ORBITAL_LIA_M1
+6289835779423297536,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.35631952,ORBITAL_SB1_M1
+6359482934737255168,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.40669942,ORBITAL_LIA_M1
+6396918831760679808,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.34570625,ORBITAL_LIA_M1
+6442657519044044288,triple,1,A: coplanarity signature (#79c),triple,0.5291747,ORBITAL_SB1_M1
+6481657196482716160,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.37533098,ORBITAL_LIA_M1
+6631387453004141696,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.3986599,ORBITAL_LIA_M1
+6663138531316128512,triple,1,A: coplanarity signature (#79c),triple,0.2927578,ASTROSPECTROSB1_M1
+6780013696768619520,wd_amrf_fgk,1,"A: recall 84%, specificity 96%, WD-like e (#78)",wd_amrf_fgk,0.44965446,ORBITAL_LIA_M1
+6862930514318304768,triple,1,A: coplanarity signature (#79c),triple,0.31525776,ORBITAL_LIA_M1
+6885354328115780608,triple,1,A: coplanarity signature (#79c),triple,0.34212875,ORBITAL_LIA_M1

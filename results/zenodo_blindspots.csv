@@ -1,0 +1,44 @@
+recid,file,why
+25002120,pulsar-masses-gaia-dr4-v1.0.zip,large non-text 32 MB
+24986250,tcrb-gaia-dr4-orbit-v1.0.zip,large non-text 34 MB
+24988002,RVEPHadd2_code.tar.gz,binary/archive
+24987204,tic382044802-self-lensing-binary.zip,large non-text 47 MB
+24974694,RVEPHadd_code.tar.gz,binary/archive
+24972171,ETVtriplesIIadd_code.tar.gz,binary/archive
+24970729,TEE_Apothetirio_v160.zip,large non-text 57 MB
+24969301,RVEPH_code.tar.gz,binary/archive
+24956918,E17_code.tar.gz,binary/archive
+24961410,ETVtriplesII_code.tar.gz,binary/archive
+24950799,MM_3.14_Gaia_DR4_wide_binaries_four_for_four.zip,large non-text 41 MB
+24946743,ETVtriples_code.tar.gz,binary/archive
+24902148,DR4_EPOCH_IMAGE_2432763248476007296.fits,binary/archive
+24891468,faintrv2-paper-v1.0.tar.gz,binary/archive
+24891636,astorb.dat,too large (> 400 MB)
+24885343,dr4-nss-replication-chains.tar.gz,large non-text 124 MB
+24885343,dr4-nss-replication-results-v1.zip,large non-text 112 MB
+24885343,dr4-nss-replication-h4-samples.tar.gz,large non-text 382 MB
+24885341,dr4-encounters-dr4data.tar.gz,large non-text 32 MB
+24885330,wideprior-v6-dr4-stage3-flagtiers.tar.gz,large non-text 101 MB
+24885330,wideprior-v6-dr4-stage2-sbc.tar.gz,binary/archive
+24885330,wideprior-v6-dr4-stage3-outputs.tar.gz,large non-text 32 MB
+24862331,faintrv-dr4-seal-v2.1.tar.gz,binary/archive
+24862331,faintrv-dr4-answer-v1.3.tar.gz,binary/archive
+24801501,WD-1917+386-Zenodo-v1.zip,large non-text 99 MB
+24787790,epoch_astrometry.parquet,large non-text 49 MB
+24787790,crf3_pm.parquet,large non-text 96 MB
+24772634,C-0182_sealed_test.zip,large non-text 39 MB
+24772634,C-0182_code.tar.gz,binary/archive
+24693815,gaiabh-dr4-preregistration.zip,large non-text 46 MB
+24707647,20261130 FTSM corpus v14.zip,too large (> 400 MB)
+24707647,000001_TSM_in_Pictures.pdf,large non-text 51 MB
+24667539,PAPER72_supplement_lanes_2026.zip,large non-text 147 MB
+24610825,field_pdf.npy,large non-text 40 MB
+24502304,wide_binary_orientation_v1.2.zip,large non-text 34 MB
+24881251,qumond_3d_projected_ensembles.npz.part2,large non-text 30 MB
+24881251,qumond_3d_projected_ensembles.npz.part1,large non-text 30 MB
+24917513,FSR1716_Reference_Catalogues_v1.0.zip,large non-text 255 MB
+24917513,FSR1716_Null_Catalogues_v1.0.zip,large non-text 93 MB
+24917513,FSR1716_Validation_Catalogues_v1.0.zip,large non-text 116 MB
+24917513,FSR1716_Analysis_v1.0.zip,large non-text 74 MB
+24729923,White-dwarf-clocks-v2-full-provenance.zip,large non-text 211 MB
+24505735,tic272090787-self-lensing-binary.zip,large non-text 178 MB

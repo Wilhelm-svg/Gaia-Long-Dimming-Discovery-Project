@@ -1,0 +1,10 @@
+source_id,recid,verdict,reason
+5190216502588253568,24963107,INPUT_ONLY,"CPD-76 472 self-lensing package: row of a TESS search input table (status searched, passes_all_rules False); no claim"
+5190216502588253568,24886963,INPUT_ONLY,"NS/mass-gap first look: row of the raw archive pool (header line 2236: a0, f_ast, amrf_lo); not in their 85-star gold table (lines 709-845)"
+4544483906394740864,24886963,INPUT_ONLY,"same pool table as above; not in the 85-star gold table"
+6175206194670145024,24886963,INPUT_ONLY,"same pool table as above; not in the 85-star gold table"
+6125227275168177792,24886963,INPUT_ONLY,"same pool table as above; not in the 85-star gold table"
+2061293691732075264,24886963,INPUT_ONLY,"same pool table as above; not in the 85-star gold table"
+2828547783337411200,24905796,PRIOR_CLAIM,"named as prior-reported dark companion (Paliwal, Kadlec, Stahl)"
+6902164937487256192,24863414,PRIOR_CLAIM,"Tier-B (New DR4) compact-companion candidate"
+5870509841674585472,25009919,PRIOR_CLAIM,"Note 10: possible 1.2-1.4 Msun dark companion"
