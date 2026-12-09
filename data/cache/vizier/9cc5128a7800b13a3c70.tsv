@@ -1,14 +1,54 @@
 #
-#   VizieR Astronomical Server vizier.idia.ac.za
-#    Date: 2026-12-07T13:00:48 [V7.6.1]
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-08T14:02:42 [V7.6.1]
 #   In case of problem, please report to:	cds-question@unistra.fr
 #
 #
 #Coosys	J2000:	eq_FK5 J2000
 #INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
-#INFO	request_date=2026-12-07T13:00:49	  Query execution date
-#INFO	request=https://vizier.idia.ac.za/viz-bin/asu-tsv?-source=J%2FA%2BA%2F711%2FA217&-c=277.666966+%2B22.823268&-c.rs=3.0&-out=%2A%2A&-out.max=20&-out.add=_r&-sort=_r&-oc.form=dec	  Full request URL
+#INFO	request_date=2026-12-08T14:02:42	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FA%2BA%2F711%2FA217&-c=277.666966+%2B22.823268&-c.rs=3.0&-out=%2A%2A&-out.max=20&-out.add=_r&-sort=_r&-oc.form=dec	  Full request URL
 #INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
 #INFO	server_software=VizieR/7.6.1	  Software version
 #INFO	publisher=CDS	  Data centre that produced the VOTable
-#INFO	Error=Table or Catalog not found: J/A+A/711/A217	
+#INFO	-c=277.666966+22.823268,rs=3.	
+#Constraint -oc.form=dec
+
+#RESOURCE=yCat_37110217
+#Name: J/A+A/711/A217
+#Title: Hot subdwarf binaries with deepL from Gaia and SDSS (Li+, 2026)
+#INFO	ivoid=ivo://cds.vizier/j/a+a/711/a217	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/a+a/711/a217	    IVOID of underlying data collection
+#INFO	creator=Li Q.	    First author or institution
+#INFO	cites=bibcode:2026A&A...711A.217L	    Article or Data origin sources
+#INFO	journal=A&A	    Journal name
+#INFO	original_date=2026	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/711/A217	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier/bc-p7/lcbh	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-10-18	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Coosys	H_2000.000:	ICRS
+#Table	J_A_A_711_A217_catalog:
+#Name: J/A+A/711/A217/catalog
+#Title: Astrometrics, binary probabilities, atmospheric parameters from Chi2 SED fits VOSA tool of hot subdwarf binary candidates identified with the HsdB-FusionNet framework
+#Column	_r	(F5.3)	Distance from center (277.666966000+22.823268000)[ICRS], at Epoch=J2000.0	[ucd=pos.angDistance]
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	RA_ICRS	(F13.9)	Right ascension (ICRS) at Epoch=J2000 (RA_ICRS)	[ucd=pos.eq.ra;meta.main]
+#Column	DE_ICRS	(F13.9)	Declination (ICRS) at Epoch=J2000 (DE_ICRS)	[ucd=pos.eq.dec;meta.main]
+#Column	Gaia	(A3)	Display the Gaia DR3 Part 1. Main source from Gaia Collaboration 2023A&A...674A...1G, Cat. I/355	[ucd=meta.ref.url]
+#Column	SDSS	(A4)	Display the SDSS dr16 from Ahumada et al. 2020ApJS..249....3A, Cat. V/154	[ucd=meta.ref.url]
+#Column	Pbinary	(F11.8)	Binary probability from the final HsdB-FusionNet model (binary_probability)	[ucd=stat.fit.goodness]
+#Column	e_Pbinary	(D15.8)	Predictive uncertainty from the Gaia-based BNN classifier (bnn_uncertainty)	[ucd=stat.error]
+#Column	Binary	(I1)	Predicted class label; 1=binary (predicted_class)	[ucd=meta.code]
+#Column	Class	(A6)	Text label of predicted class (predicted_label)	[ucd=src.class]
+#Column	Data	(A8)	Data used for final classification (data_source)	[ucd=meta.code]
+#Column	ID	(I4)	? Internal SED-fitting identifier (object_id)	[ucd=meta.id;meta.main]
+#Column	Chi2s	(F15.9)	? Chi-square of the single-star fit (Chi2_single)	[ucd=stat.fit.chi2]
+#Column	Chi2b	(F15.9)	? Chi-square of the binary-star fit (Chi2_binary)	[ucd=stat.fit.chi2]
+#Column	Chi2d	(F22.16)	? Chi2_single minus Chi2_binary (Delta_Chi2)	[ucd=stat.fit.chi2]
+#Column	Chi2r	(F19.15)	? Chi2_single divided by Chi2_binary (Chi2_ratio)	[ucd=stat.fit.chi2]
+#Column	Teff1	(I5)	? Effective temperature of primary (Teff1_binary) (1)	[ucd=phys.temperature.effective]
+#Column	Teff2	(I5)	? Effective temperature of companion (Teff2_binary) (1)	[ucd=phys.temperature.effective]
+#Column	logg1	(F4.1)	? Surface gravity of primary (logg1_binary) (1)	[ucd=phys.gravity]
+#Column	logg2	(F4.1)	? Surface gravity of companion (logg2_binary) (1)	[ucd=phys.gravity]
+#Column	SEDq	(a18)	SED-fitting validation flag (sed_quality) (2)	[ucd=meta.code]

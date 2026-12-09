@@ -1,0 +1,1006 @@
+%% Gaia DR4 compact companions and post-interaction binaries: a pre-registered search.
+%% AASTeX v6.31. Build: tectonic main.tex (or pdflatex + bibtex on Overleaf).
+\documentclass[twocolumn]{aastex631}
+
+\usepackage{amsmath}
+\newcommand{\gdr}[1]{\textit{Gaia}~DR#1}
+\newcommand{\msun}{M_\odot}
+\newcommand{\Msun}{\ensuremath{\,M_\odot}}
+\newcommand{\kms}{\,km\,s$^{-1}$}
+\newcommand{\Kpred}{K_{\rm pred}}
+
+\shorttitle{Compact companions and triples in Gaia DR4}
+\shortauthors{Muller}
+
+\begin{document}
+
+\title{Neutron-star and massive white-dwarf candidates, white-dwarf binaries and hierarchical triples in the first
+week of \gdr{4}:\\ a fully logged search with phase-locked radial-velocity validation}
+
+\author{Wilhelm Muller}
+\affiliation{Independent researcher}
+\email{wmull21@gmail.com}
+
+\begin{abstract}
+We searched the \gdr{4} non-single-star catalogue, in the week after its release and with laptop-scale
+resources, for binaries whose orbits imply a dark or post-interaction companion. Most rules and thresholds were fixed
+before use; the exceptions are listed and the full trial log is published. We introduce a
+phase-locked radial-velocity (RV) test: the astrometric orbit fixes the phase and shape of the primary's RV curve and,
+for a dark companion, its amplitude, so \textit{Gaia}'s epoch RVs test the orbit with two linear parameters. Of 318
+astrometric compact-companion candidates with $\geq8$ RV epochs, 28 pass a Bonferroni-corrected permutation test. After removal of previously reported systems,
+per-object checks and a hierarchical-triple test passed by \textit{Gaia}~BH1, BH2 and NS1, eight remain. Their companions have nominal masses of 1.33--1.55\Msun\
+($2\sigma$ lower bounds 1.19--1.36\Msun) in 498--1459\,d orbits with eccentricities of 0.24--0.57: new
+neutron-star or massive white-dwarf candidates. Applying the astrometric mass-ratio function triage to 1.3 million
+orbits, we find the white-dwarf signature of circular orbits only for host masses below $0.8\Msun$, as the method's
+geometry predicts; host colour, GALEX ultraviolet detections, an independent DPAC classifier and kinematic age
+agree. This yields 4,325 new
+white-dwarf-companion candidates with an expected purity of about 0.84, and 3,258 more from a looser quality cut
+(purity about 0.27). Outer orbits of 1,407 eclipsing-inner triples are preferentially edge-on
+($p=1.6\times10^{-29}$), independently confirming orbit alignment. We also give first orbits for 320 known
+hot subdwarfs, DR4 data pitfalls and negative results.
+\end{abstract}
+
+\keywords{Astrometric binary stars (79) --- Neutron stars (1108) --- White dwarf stars (1799) ---
+Triple stars (1714) --- Radial velocity (1332) --- Astrostatistics (1882)}
+
+%% ===================================================================================================
+\section{Introduction}\label{sec:intro}
+
+\textit{Gaia} \citep{Gaia2016} measures the photocentre motion of about two billion stars \citep{Brown2026}. For an unresolved binary
+whose companion contributes no light, the photocentre orbit is the orbit of the luminous star itself, and the
+astrometric mass function gives the companion mass directly once the primary mass is known. From the roughly
+165,000 astrometric orbital solutions of \gdr{3} \citep{Halbwachs2023,Arenou2023} this route produced the first
+dormant black holes outside X-ray binaries \citep{ElBadry2023a,ElBadry2023b}, a population of neutron-star (NS)
+candidates in au-scale orbits \citep{ElBadry2024a,ElBadry2024b} and thousands of white-dwarf (WD) companions to
+main-sequence stars \citep{Shahaf2023,Shahaf2024}. \textit{Gaia}~BH3 followed from pre-release DR4 epoch astrometry
+\citep{Panuzzo2024}.
+
+The same work established the two dominant failure modes: spurious astrometric solutions, and hierarchical triples,
+in which an unresolved inner pair of main-sequence stars poses as one heavy, faint companion
+\citep{Shahaf2019,Shahaf2023}. A systematic spectroscopic follow-up of \gdr{3}
+compact-object candidates found that about 60\% of the astrometric candidates do host compact objects, that tight
+WD+WD binaries can masquerade as NSs, and that about half of the spectroscopic-orbit candidates had spurious
+solutions, with most of the rest being post-mass-transfer binaries or hierarchical triples \citep{ElBadry2026}.
+
+\gdr{4} \citep{Brown2026} contains more than 3.6 million astrometric orbital solutions \citep{Arenou2026}, epoch astrometry, epoch
+photometry and, for stars brighter than $G_{\rm RVS}\approx14$, epoch radial velocities
+\citep{Blomme2026,Sartoretti2026}. DPAC has published its own dormant black holes \citep{Mazeh2026}, a WD-companion
+classification and two-Keplerian solutions \citep{Segransan2026}, and the NSS processing \citep{Arenou2026}. Community
+analyses followed within days \citep[e.g.][]{Zhao2026}. We also found 469 Zenodo records on \gdr{4} posted between
+2026 November 25 and December 9 \citep{ZenodoNotes2026}, many of them candidate lists, which shows how fast this
+ground is being covered.
+
+Our aim was to find objects and patterns in DR4 that had not yet been reported, with resources limited to a laptop and
+public archive services, in the week after the release (2026 December 2--9). The constraints shaped the method. We could not
+obtain new spectra, so every claim had to rest on DR4 itself plus archival data. We could not compete in volume with
+DPAC or large teams, so we concentrated on (i) DR4 products that did not exist at comparable scale in DR3, chiefly
+the astrometric orbits with epoch RVs and sources with several NSS solutions, and (ii) validation that could fail.
+
+This paper is organized as follows. Section~\ref{sec:data} describes the data and how we accessed them.
+Section~\ref{sec:methods} gives the research protocol and the tests, including the phase-locked RV test, which is
+the main methodological contribution. Section~\ref{sec:results} presents the candidate populations,
+Section~\ref{sec:negative} the approaches that failed, and Section~\ref{sec:discussion} the purity, the alternatives
+and the limits of the novelty checks. Section~\ref{sec:conclusions} summarizes.
+
+%% ===================================================================================================
+\section{Data}\label{sec:data}
+
+\subsection{\gdr{4} products}\label{sec:dr4}
+
+We used the following \gdr{4} tables \citep{Brown2026,Arenou2026}:
+\texttt{nss\_two\_body\_orbit} (5,901,111 solutions of all types, of which 3,664,586 are astrometric
+\texttt{Orbital} or \texttt{AstroSpectroSB1} solutions), the associated mass estimates (\texttt{nss\_masses};
+4,323,300 rows for 4,297,290 sources, giving the primary mass $\mathcal{M}_1$ with its bounds and, where an
+astrometric and a spectroscopic solution are combined, a companion flux ratio), \texttt{gaia\_source}, the epoch
+RVs of single-star RVS processing \citep{Blomme2026}, epoch photometry, the Gaia photometric science alerts inside the
+DR4 time window \citep{Hodgkin2021}, and the variability tables \citep{Gavras2026,Chornay2026,Huijse2026}. To test
+novelty against DPAC's own results we used the dormant black-hole table \citep{Mazeh2026}, the
+white-dwarf-candidate flag in \texttt{nss\_orbital\_alternative\_}\allowbreak\texttt{validation\_criteria\_k1\_a0}
+(2,625 sources) and the
+two-Keplerian table \texttt{\_k2\_a0} (1,088 rows; \citealt{Segransan2026}), and \texttt{nss\_multiple\_orbits}.
+
+\subsection{External data}\label{sec:external}
+
+For independent tests we used GALEX GUVcat \citep{Bianchi2017}, LAMOST \citep{Cui2012}, DESI DR1 \citep{DESI2025},
+ZTF \citep{Bellm2019,Masci2019}, ATLAS \citep{Tonry2018}, ASAS-SN \citep{Shappee2014,Kochanek2017}, SkyMapper DR4
+\citep{Onken2024}, NEOWISE \citep{Mainzer2014}, the NOIRLab Source Catalog \citep{Nidever2021} and the dust map of
+\citet{Schlegel1998} with the recalibration of \citet{Schlafly2011}. Published catalogues used as controls or for
+novelty are listed with each test.
+
+\subsection{Access strategy}\label{sec:access}
+
+We did not download DR4 in bulk. The NSS orbit and mass tables (about 690\,MB in columnar format) were extracted
+once from the ESA bulk distribution; everything else was obtained through server-side ADQL selections, TAP
+uploads for cross-matches, DataLink and partial reads of the bulk epoch-data files for individual sources. The
+total local footprint was about 2.7\,GB. Every archive query is cached with its ADQL text so that each number in this
+paper can be traced to its query. Several services were unavailable during the work (notably SIMBAD and VizieR at CDS); we used
+mirrors at IDIA and CfA and recorded a positive control for each so that a service failure could not pass as a
+null result.
+
+%% ===================================================================================================
+\section{Methods}\label{sec:methods}
+
+\subsection{Research protocol}\label{sec:protocol}
+
+Searching millions of objects with many configurations guarantees extreme-looking outliers by chance
+\citep{Koen2026}. We therefore followed four rules throughout.
+\begin{enumerate}
+\item Each search and check was written, with its pass/fail threshold, into a trial log before it was run on the
+data it judged, and its result was logged whether or not it passed. The log has 216 entries. The results of three
+of them (Sections~\ref{sec:wd} and \ref{sec:negative}) were written into it only during the preparation of this
+paper, and three report-stage entries (two tests and one descriptive summary, R1--R3) were added then. One entry
+records a decision to skip two topics already covered by other papers. Choices made after
+seeing data are marked as post hoc in the log and in this paper (Section~\ref{sec:purity}). When a threshold was
+changed after a failure, the change is reported, and where possible the new rule was re-tested on data not used to
+set it.
+\item Each per-object test was validated on known objects of the class (positive controls) and on ordinary objects
+(negative baselines) before use.
+\item Each candidate list had to pass at least one population-level test against the published properties of the
+class it claims, with a control sample large enough to fail. This rule was added after a per-object procedure of our
+own design passed every per-object check but produced a list with the eccentricity distribution of ordinary binaries
+(Section~\ref{sec:negative}).
+\item Where a published selection existed for a class, we applied it first and used our own variants only as
+measured comparisons.
+\end{enumerate}
+Each claim is graded on a four-level ladder: L0, candidate from per-object checks only, or from a population whose
+test failed or was uninformative; L1, member of a population whose signature passed at fixed confounders; L2,
+supported per object by a second instrument; L3, confirmed per object by an independent measurement, with the
+luminous-companion alternatives excluded.
+
+\subsection{Astrometric mass function and AMRF triage}\label{sec:amrf}
+
+For a photocentre semi-major axis $\alpha$ (mas), parallax $\varpi$ (mas) and period $P$ (yr), the astrometric mass
+function for a dark companion is
+\begin{equation}
+f_{\rm ast} = \frac{(\alpha/\varpi)^3}{P^2} = \frac{M_2^3}{(M_1+M_2)^2},
+\label{eq:fast}
+\end{equation}
+which we solve for $M_2$ with $M_1=\mathcal{M}_1$ from DR4. If the companion emits light, Eq.~(\ref{eq:fast})
+underestimates $M_2$. As a check, Eq.~(\ref{eq:fast}) recovers \textit{Gaia}~BH1, BH2 and BH3 within 15\% of the
+published masses. Of the 10 systems it places above $3\Msun$ that have a main-sequence primary and $P<1500$\,d, 7 are
+among the 26 high-confidence black holes of \citet{Mazeh2026}. The other three are in DPAC's wider black-hole archive
+table (126 rows) but show the spurious-orbit signature of Section~\ref{sec:screens}.
+
+To separate dark companions from luminous ones we used the astrometric mass-ratio function of \citet{Shahaf2019},
+$\mathcal{A}=(\alpha/\varpi)\,M_1^{-1/3}P^{-2/3}$, which for a companion of mass ratio $q$ and flux ratio $S$ equals
+$q(1+q)^{-2/3}[1-S(1+q)/(q(1+S))]$. A single main-sequence companion and, more restrictively, an unresolved
+equal-mass main-sequence inner pair (the faintest way to hide a given mass in luminous stars) set upper limits on
+$\mathcal{A}$. Systems above the twin-pair limit (class III) require a companion fainter than any main-sequence
+configuration of that mass. We computed the limits with the main-sequence mass-luminosity relation of
+\citet{Pecaut2013} (online table version 2022.04); at $M_1=0.5$ and $1.0\Msun$ they are 0.25 and 0.39 (single star) and 0.40 and 0.60 (twin pair).
+We call a class-III system robust if $\mathcal{A}-2\sigma_\mathcal{A}$ exceeds the twin limit evaluated at the upper
+bound of $\mathcal{M}_1$; this is our definition, simpler than the probabilistic classification of \citet{Shahaf2023}. The quality selection was: \texttt{Orbital} solutions with
+significance $\geq20$, $\varpi/\sigma_\varpi\geq10$, $P<1500$\,d, a main-sequence host, and
+$0.4\leq\mathcal{M}_1\leq1.4\Msun$ (FGK sample) or $0.15$--$0.4\Msun$ (M-dwarf sample). A looser tier used
+significance $\geq10$ and $\varpi/\sigma_\varpi\geq5$.
+
+\subsection{Phase-locked RV test}\label{sec:phase}
+
+For a star with an astrometric orbit $(P,e,T_{\rm p},\omega,i,\alpha)$ the primary's RV curve is
+\begin{equation}
+v(t) = \gamma + K\,s(t),\qquad s(t)=\cos[\nu(t)+\omega]+e\cos\omega,
+\label{eq:rv}
+\end{equation}
+with the true anomaly $\nu(t)$ fixed by $P$, $e$ and $T_{\rm p}$. If the companion is dark, the semi-amplitude follows
+from the astrometry with no free parameter,
+\begin{equation}
+\Kpred = \frac{2\pi\,(\alpha/\varpi)\,\sin i}{P\sqrt{1-e^2}},
+\label{eq:kpred}
+\end{equation}
+with $\alpha/\varpi$ in au and $P$ in years ($1\,{\rm au\,yr^{-1}}=4.74047$\,km\,s$^{-1}$). A luminous companion
+moves the photocentre less than the primary, so it gives $|K|/\Kpred>1$. A companion that supplies only a few per cent
+of the light, such as a low-mass M dwarf, still gives a ratio close to one. The ratio therefore confirms that the
+orbit is real and excludes bright companions, but it does not by itself show that the companion is dark
+(Section~\ref{sec:wd}).
+
+Our first version of this test fitted the phase and $\omega$ freely, with $P$ and $e$ fixed. With four free
+parameters, RV noise can imitate an orbit: at $G_{\rm RVS}>12.5$, 4 of 18 controls passed and the others returned
+amplitude ratios of 2--14 with $\chi^2_\nu=7$--100. The test passed its validation only when restricted to
+$G_{\rm RVS}\leq12$ (6 of 6 controls). Eq.~(\ref{eq:rv}) instead takes $s(t)$ from the astrometric solution and fits only $\gamma$ and a
+signed $K$ by linear least squares. The sign absorbs the $180^\circ$ ambiguity in $\omega$ of astrometry-only
+solutions. RV scatter cannot follow a curve whose phase is fixed in advance, so no magnitude limit is needed. We
+scale $\sigma_K$ by $\sqrt{\chi^2_\nu}$ when $\chi^2_\nu>1$.
+
+The test needs the correct time origin. Assuming the DR3 convention (periastron times counted from J2016.0), the
+correlation between the free-fit RV curves and the astrometric prediction was weak (7 of 53 stars with $|r|>0.9$). Scanning
+the reference epoch gave a sharp maximum at J2017.5, the DR4 reference epoch: with it, 51 of 53 stars (all 17
+candidates and 34 of 36 ordinary binaries) have $|r|>0.9$. Both signs of $r$ occur (22 positive, 29 negative), as
+expected from the $\omega$ ambiguity. We adopt J2017.5 for \texttt{t\_periastron} in DR4.
+
+The pre-registered decision rules were: at least eight epochs (transits within 0.3\,d averaged); a detection if
+$|K|/\sigma_K\geq5$; dark-consistent if, in addition, $0.7<|K|/\Kpred<1.3$. The false-alarm probability was computed
+by permuting the epoch RVs (with their errors) among the epoch times and refitting, $2\times10^4$ times per star, and
+counting permutations that meet both criteria; a candidate survives if $p<0.05/N$, with $N$ the number of stars
+tested.
+
+\textit{Validation.} The controls were 29 known systems with enough epochs: \textit{Gaia}~BH1, BH2 and the \gdr{3}
+NS candidates of \citet{ElBadry2024b} (we used all sources whose identifiers that paper lists) that have DR4 quality
+orbits. Of these, 12 were dark-consistent. This fails the pre-registered 70\% criterion. By $G_{\rm RVS}$ the
+recovery is 6/6 below 12, 4/5 between 12 and 12.5 and 2/18 above 12.5. The 16 failures above 12.5 are all
+non-detections caused by RV scatter ($\chi^2_\nu=3$--134), not wrong amplitudes. The test is therefore
+incomplete at faint $G_{\rm RVS}$ but does not produce false dark-consistent verdicts there. For 40 ordinary
+luminous binaries the phase-locked amplitude ratio agrees with a free-phase fit (Spearman $\rho=0.86$, pre-registered
+threshold 0.7). All 12 recovered controls survive the permutation null.
+
+\subsection{Hierarchical-triple test}\label{sec:triple}
+
+A luminous inner pair can mimic a dark companion of mass $M_c$. Following \citet{Shahaf2019}, for a companion of
+total mass $M_c$ supplying a fraction $\beta$ of the light, $\alpha=\varpi\,a_{\rm rel}|f-\beta|$ with
+$f=M_c/(M_1+M_c)$. We tested two luminous alternatives, a single main-sequence star and an equal-mass inner pair, using
+the main-sequence relation of \citet{Pecaut2013} and the full line-of-sight extinction of \citet{Schlafly2011}.
+The full column is the conservative choice, because it makes the primary intrinsically brightest and the companion
+easiest to hide. An alternative is excluded if no companion mass reproduces $\alpha-2\sigma_\alpha$. We also tested
+an exclusion based on the RV amplitude ratio. It failed its pre-registered validation on 39 ordinary luminous binaries
+(51\% within $2\sigma$), because $\alpha$ has two solutions for a luminous companion and our rule picked the fainter
+one. The ratio itself tracks $f/|f-\beta|$ when DPAC's flux ratio is used (90\% within $2\sigma$), but our light
+model cannot predict $\beta$ for individual binaries (Spearman $\rho=-0.03$), so we do not use RV-based exclusions. \textit{Gaia}~BH1, BH2
+and NS1 pass the test with both extinction choices. As a sensitivity case we repeated the test with the
+GSP-Phot extinction of each star \citep{Andrae2023}.
+
+\subsection{Artefact and spurious-orbit screens}\label{sec:screens}
+
+We applied three screens to every orbit-based list. (i) The goodness-of-fit rule of \citet{ElBadry2026}: in their RV
+follow-up, most \gdr{3} sources with \texttt{goodness\_of\_fit} $>6$ at $G<13$, or $>4$ at $G>13$, turned out to have
+spurious orbits. (ii) A spurious-orbit signature we found in DR4: three ``black-hole'' candidates
+with $M_2=4.8$--$5.8\Msun$, periods of 84.6--89.4\,d, significance 20--22 (at our threshold of 20) and
+ecliptic latitudes of $77^\circ$--$83^\circ$ (two of them $3^\circ$ apart with nearly equal $P$, $\alpha$ and $\varpi$). We flag
+$80<P<130$\,d with significance $<25$ in lists that are enriched in this regime relative to a baseline of the same
+significance. (iii) An image-shape screen (\texttt{ipd\_frac\_multi\_peak} $>2$ or
+\texttt{ipd\_gof\_harmonic\_amplitude} $>0.1$; \citealt{Lindegren2021,Fabricius2021,ElBadry2021}). The DR4 orbit
+pipeline already excludes multi-peak sources, so screen (iii) cannot fail for orbit-based lists. It flagged
+18\%--75\% of the lists built from photometry or from our own RV fits.
+
+\subsection{Novelty checks}\label{sec:novelty}
+
+A candidate counts as new only if it passes all of the following. Not in SIMBAD \citep{Wenger2000} within $2''$ at the
+J2000 position (DR4 positions are at J2017.5; propagating them was necessary, since without it five of six test stars
+were falsely ``new''). For the lists of up to a few hundred stars (dark companions, hot subdwarfs, SB1 orbits, Wolf-Rayet, BLAP and fading
+candidates), zero papers in an ADS full-text search; the AMRF and triple lists were too large for this check. Its \textit{Gaia} identifier absent from the arXiv full
+texts of 155 papers posted since 2026 June on DR4 and compact binaries, and from the DR4 special-issue papers. Absent
+from DPAC's black-hole table, WD flag, two-Keplerian and multiple-orbit tables. Absent from the published WD+main-sequence
+catalogues \citep{RebassaMansergas2013,RebassaMansergas2016,RebassaMansergas2025,Ren2018,Li2025} and the DR3 orbit
+triage of \citet{Shahaf2023}. Not named in any of the 469 Zenodo records on DR4 that list at most 5,000 identifiers;
+larger records are catalogue dumps, not candidate lists. For the combined candidate table this Zenodo rule was applied
+automatically, so any appearance removed a star. For the L3 and L2 systems we read every record naming them, and
+counted a record as a prior claim only if it presents the star as a candidate; rows of input tables were noted but not
+counted (Section~\ref{sec:l3}).
+Each source had a positive control: for example, the Zenodo sweep had to recover a record known to name one of our
+candidates before any ``not on Zenodo'' verdict was accepted, and the \citet{Li2025} list had to yield $\geq25{,}000$
+well-formed identifiers. We also used the absence of a DR3 orbit as a novelty argument, since every DR3-based list was
+drawn from DR3 orbits. This argument assumes that a source keeps its identifier between releases; 12,904 of our
+12,940 new AMRF identifiers (99.7\%) are present in \gdr{3} \texttt{gaia\_source}.
+
+%% ===================================================================================================
+\section{Results}\label{sec:results}
+
+Table~\ref{tab:summary} summarizes the candidate lists, their validation and their level on the claim ladder.
+The combined candidate table had 16,858 unique sources before the verification phase and 13,989 after all removals.
+The L3 and L2 systems are added to it with their own level, giving 13,991 sources: 8 at L3, 36 at L2 (the 5
+dark-companion systems of Appendix~\ref{app:l2}, the 20 RV-confirmed WD-companion orbits and the 12 UV-strong M-dwarf
+hosts, with one overlap), 8,969 at L1 and 4,978 at L0. We describe the populations in order of evidential strength.
+
+\begin{table*}
+\centering
+\caption{Candidate lists, validation and claim level.}\label{tab:summary}
+\footnotesize
+\begin{tabular}{p{5.3cm}rp{4.0cm}p{4.6cm}l}
+\hline\hline
+List & New & Population test (result) & Independent support & Level \\
+\hline
+Phase-locked dark companions, $M_2=1.3$--$1.6\Msun$ & 8 & -- & Gaia RVs (phase, shape, amplitude); DPAC flux ratio $\approx0$ & L3 \\
+Phase-locked dark companions, triple excluded only with GSP-Phot $A_G$ (4 with $M_2=1.33$--1.46\Msun, 1 WD-mass) & 5 & -- & as above & L2 \\
+AMRF WD companions, tier A ($\mathcal{M}_1<0.8\Msun$), strict and M-dwarf samples & 4,325 & $e$ WD-like per host-mass bin; purity 0.64--1.0 & GALEX NUV; DPAC WD classifier; 16 orbits RV-confirmed (L2) & L1 \\
+\quad idem, loose quality cut & 3,258 & $e$ WD-like per bin; purity 0.17--0.30 & 4 orbits RV-confirmed (L2) & L1 \\
+\quad of which UV-strong M-dwarf hosts & 12 & -- & GALEX NUV $-G<4$ (FUV for some) & L2 \\
+AMRF class III, $\mathcal{M}_1\geq0.8\Msun$ (tier C) & 4,156 & fails ($e$ as ordinary binaries) & -- & L0 \\
+AMRF NS-mass candidates ($M_{2,\rm low}>1.35\Msun$) & 123 & uninformative at $\mathcal{M}_1\geq0.8$ & 17 published NS recovered (recall only) & L0 \\
+Hierarchical triples, eclipsing inner pair & 1,098 & outer orbits edge-on, $p=10^{-29}$ & -- & L1 \\
+Hierarchical triples, SB1 inner pair & 641 & none possible (inner $i$ unknown) & -- & L0 \\
+First orbits of known hot subdwarfs & 320 & more circular than matched orbits, KS $p=10^{-51}$ & -- & L1 \\
+Long-period eclipsers with same-period orbit & 36 & edge-on, 9/14, $p=3\times10^{-4}$; covers only the 14 with an astrometric orbit & -- & L0 \\
+Fading stars (Gaia alerts, DR4 dimmers) & 22 & -- & 1--3 other surveys & L0 \\
+Other (sdB variables, SB1 orbits, giant hosts, eclipsing WDs) & 143 & -- & various & L0 \\
+\hline
+\end{tabular}
+\tablecomments{``New'' counts sources that pass every novelty check of Section~\ref{sec:novelty} and every screen of
+Section~\ref{sec:screens}. Lists overlap: a star can be in several lists (133 are), and 11 of the 13 L3 and L2
+systems are also members of the AMRF lists, mostly of tier C. The combined table has 13,991 unique sources, each with
+its highest claim level. The orbits of 408 known white dwarfs and 19 Cepheids (Section~\ref{sec:hosts}) are not
+counted, because all of them are also listed in Zenodo notes posted during this work. The eight Wolf-Rayet, one BLAP
+and 58 XP-selected hot-subdwarf candidates (Section~\ref{sec:small}) did not go through all screens and novelty checks;
+they are not counted as new and are not in the combined table.}
+\end{table*}
+
+\subsection{Eight dark companions of 1.3--1.6\,$M_\odot$ with phase-locked RV confirmation}\label{sec:l3}
+
+We applied the mass-function triage (Eq.~\ref{eq:fast}) to 1,070,528 astrometric orbits with significance $\geq20$,
+$\varpi/\sigma_\varpi\geq20$ and $P<3000$\,d. After requiring a main-sequence primary ($M_G>4(G_{\rm BP}-G_{\rm RP})-1.5$)
+and $P<1500$\,d, 700 systems have $1.3\leq M_2<3\Msun$ and $M_2>M_1$; 584 were not in SIMBAD, published DR3 lists or
+DR4 papers. A later full-text check found 2 of the 584 in the DR3 follow-up of \citet{ElBadry2026}; neither is among the
+systems discussed below. The
+companion-mass distribution of all quality orbits around $0.7$--$1.0\Msun$ hosts declines smoothly through
+1.1--1.9\Msun, without the gap that would mark a separate NS population. We therefore treat this tail as massive
+compact companions (ultramassive WDs, WD+WD pairs or NSs) and let the RVs decide.
+
+Of the 584, 318 have at least eight DR4 epoch RVs. Twenty-eight pass the phase-locked test and survive the
+permutation null at $p<1.6\times10^{-4}$ (Bonferroni over 318); 25 sit at the permutation floor of
+$5\times10^{-5}$. The expected number of false dark-consistent verdicts among 318 tests under the null is below 0.05.
+For one of the 28, archival LAMOST medium-resolution spectra from 2018 (three nights) and a DESI DR1 spectrum from 2022
+also fall on the \textit{Gaia} orbit. That system had meanwhile been published by \citet{Zhao2026}. Three
+others were named as dark-companion candidates in Zenodo notes during this work and are not counted.
+
+We then ran per-object checks modelled on \citet{ElBadry2024b,ElBadry2026}: position on the colour-magnitude diagram,
+bright neighbours within $5''$, the RV fit $\chi^2_\nu$, the DR4 variability classification and an ADS search. Of the
+24 remaining systems, 9 fail: 7 lie more than 0.5 mag above the zero-age main sequence (companion light or an evolved
+primary) and 5 have $\chi^2_\nu>5$ in the RV fit (additional RV signal), with 3 failing both. Finally we applied the
+triple test of Section~\ref{sec:triple} to the other 15. Eight systems exclude both luminous alternatives with the full
+dust column (Table~\ref{tab:l3}, Figures~\ref{fig:rv} and~\ref{fig:mp}). Four more of the 28, and two of the RV-confirmed tier-A WD candidates of Section~\ref{sec:wd},
+exclude them only if the extinction is the GSP-Phot value (full-column $A_G$ up to 4.4 mag versus 0.1--0.9 mag from
+GSP-Phot). One of these six fails the goodness-of-fit screen; we list the other five at L2 (Appendix~\ref{app:l2}).
+Three of the 28 fail because an equal-mass inner pair remains allowed.
+
+\begin{table*}
+\centering
+\caption{The eight L3 dark-companion systems.}\label{tab:l3}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrrrrrrrrrrr}
+\hline\hline
+\textit{Gaia} DR4 source\_id & R.A. & Decl. & $G$ & $\varpi$ & $P$ & $e$ & $\mathcal{M}_1$ & $M_2$ & $M_{2,\rm low}$ & $|K|$ & $\Kpred$ & $N_{\rm RV}$ & $\chi^2_\nu$ \\
+ & (deg) & (deg) & (mag) & (mas) & (d) & & ($\msun$) & ($\msun$) & ($\msun$) & (km\,s$^{-1}$) & (km\,s$^{-1}$) & & \\
+\hline
+5190216502588253568 & 125.11517 & $-85.45149$ & 13.27 & 0.73 & 650.1 & 0.50 & 1.43 & 1.51 & 1.34 & $21.7\pm2.7$ & 21.0 & 30 & 1.9 \\
+3091265538355830144 & 123.76648 & $+3.09138$ & 13.21 & 1.89 & 1459.1 & 0.56 & 1.04 & 1.33 & 1.22 & $17.8\pm2.3$ & 16.1 & 21 & 1.6 \\
+3482386700806834304 & 173.04312 & $-29.02302$ & 13.88 & 0.86 & 497.6 & 0.45 & 1.15 & 1.38 & 1.19 & $17.6\pm2.6$ & 19.4 & 28 & 1.9 \\
+4544483906394740864 & 254.90124 & $+12.96130$ & 13.10 & 0.96 & 867.2 & 0.57 & 1.30 & 1.46 & 1.30 & $10.6\pm1.7$ & 12.0 & 21 & 1.4 \\
+3296421282678681344 & 72.69543 & $+13.43437$ & 13.03 & 1.15 & 723.1 & 0.26 & 1.31 & 1.43 & 1.23 & $18.3\pm3.0$ & 15.6 & 25 & 3.0 \\
+4481997904678998912 & 273.09076 & $+9.37923$ & 13.52 & 0.71 & 595.7 & 0.24 & 1.43 & 1.44 & 1.24 & $10.2\pm1.9$ & 9.8 & 29 & 1.4 \\
+6175206194670145024 & 207.60053 & $-29.82548$ & 13.41 & 0.79 & 784.0 & 0.33 & 1.32 & 1.48 & 1.28 & $13.9\pm2.6$ & 15.3 & 24 & 1.5 \\
+6125227275168177792 & 181.48674 & $-52.75457$ & 13.15 & 0.79 & 774.6 & 0.41 & 1.38 & 1.55 & 1.36 & $12.7\pm2.5$ & 12.0 & 39 & 3.2 \\
+\hline
+\end{tabular}
+\tablecomments{Positions are the DR4 values (epoch J2017.5). $\mathcal{M}_1$ is the DR4 primary mass. $M_2$ is the dark-companion mass from Eq.~(\ref{eq:fast})
+at the nominal $\alpha$, $\varpi$ and $\mathcal{M}_1$. $M_{2,\rm low}$ uses $\alpha-2\sigma_\alpha$,
+$\varpi+2\sigma_\varpi$ and the lower bound of $\mathcal{M}_1$. $|K|$ is the phase-locked semi-amplitude and $\Kpred$
+the dark-companion prediction (Eq.~\ref{eq:kpred}). All eight have a permutation false-alarm probability at the floor
+of $5\times10^{-5}$, lie on the main sequence within 0.5 mag, have no \textit{Gaia} neighbour within $5''$ brighter
+than $G+3$, have no DR4 variability class, have no paper in ADS, and have DPAC flux ratios between $-0.09$ and
+$+0.08$ (no detected companion light). Four of the eight (5190216502588253568, 4544483906394740864,
+6175206194670145024, 6125227275168177792) appear as rows of the 121,228-row input pool of a Zenodo record of
+2026 December 6 on DR4 NS candidates, but not in that record's 85-star candidate table. 5190216502588253568 also
+appears, marked as not passing its rules, in the input table of a TESS search in a Zenodo reproduction package
+posted on 2026 December 8. We do not regard these as prior claims (Section~\ref{sec:novelty}), but note them here.}
+\end{table*}
+
+\begin{figure*}
+\centering
+\includegraphics[width=\textwidth]{figures/fig_l3_rv.pdf}
+\caption{DR4 epoch RVs of the eight L3 systems, folded on the astrometric period with phase zero at the astrometric
+periastron (counted from J2017.5). Red: the RV curve predicted by the astrometric orbit for a dark companion
+(Eq.~\ref{eq:kpred}); only $\gamma$ and the sign are fitted. Blue dashed: the phase-locked fit with free amplitude.}
+\label{fig:rv}
+\end{figure*}
+
+\begin{figure}
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_dark_mass_period.pdf}
+\caption{Dark-companion mass versus period for the 28 systems that pass the phase-locked test. Filled: the eight L3
+systems. The grey band marks the maximum mass of a realistic white dwarf, 1.38--1.40\Msun.}
+\label{fig:mp}
+\end{figure}
+
+The eight systems share several properties. The primaries are $G=13.0$--$13.9$ dwarfs of 1.0--1.4\Msun at
+0.5--1.4\,kpc. The orbits are wide (500--1460\,d) and eccentric (0.24--0.57), with nominal companion masses of
+1.33--1.55\Msun: above the 1.38--1.40\Msun\ maximum mass of a realistic white dwarf for six of the eight, and above the
+ideal Chandrasekhar mass of 1.44\Msun\ for four. At the conservative corner of all uncertainties
+(Table~\ref{tab:l3}) the lower bounds are 1.19--1.36\Msun, so none of the eight is individually shown to exceed the
+maximum WD mass. The ratio of the phase-locked amplitude to the dark-companion prediction is 0.89--1.17. The
+$\chi^2_\nu$ of the RV fits is 1.4--3.2; the two highest values (3296421282678681344 and 6125227275168177792) may
+indicate RV jitter or an additional body. The periods and eccentricities resemble those of the \gdr{3} NS candidates of
+\citet{ElBadry2024b}, and they differ from the near-circular orbits of WD companions (Section~\ref{sec:wd}).
+
+Three further properties weigh on the interpretation. (i) DPAC's own companion-mass estimates (\texttt{nss\_masses},
+which combine the astrometry with RVS line-integral or SB1 information) have lower bounds of 0.66--1.28\Msun\ for
+these systems, wider than ours; and for 2 of the 8 (5190216502588253568 and 4481997904678998912) our $M_2$ is below
+DPAC's upper bound on $\mathcal{M}_1$, so $M_2>\mathcal{M}_1$ is not secure for them. (ii) Five of the eight were in our earlier GALEX query; four of these have GALEX
+data, of which one shows no UV excess and three are unclear. There is thus no evidence for a hot WD companion, but the
+UV coverage is incomplete. (iii) For the six with tangential velocities in our sample, $v_{\rm tan}=11$--118\kms;
+none has a halo-like $v_{\rm tan}$ above 200\kms. \citet{ElBadry2024b} found 3 of their 21 NS candidates to be
+metal-poor stars on halo orbits; we have no metallicities for comparison. A fresh novelty check after
+2026 December 9 (170 arXiv papers posted December 3--10, the Zenodo search API for each identifier, and SIMBAD) found
+no prior claim for any of the 8 L3 or 5 L2 systems, and an ADS full-text search for each identifier returns no
+paper (the same query for \textit{Gaia}~BH1 returns 17). We discuss the interpretation in Section~\ref{sec:alt}.
+
+\subsection{White-dwarf companions from the AMRF}\label{sec:wd}
+
+\textit{Selection and recall.} Of 595,620 quality orbits, 336,249 fall in AMRF class I, 230,542 in class II and
+28,829 in class III; 12,971 are robust class III and 10,237 of these have main-sequence hosts. Of the 1,045
+\citet{Shahaf2023} class-III systems that have a quality DR4 orbit, 84\% are class III in DR4 (72\% robust). Among
+binaries in which DPAC measured a companion flux ratio $\geq0.2$, only 4.1\% are robust class III, against the 5\%
+limit set in advance. The M-dwarf sample recovers 40 of 40 \citet{Shahaf2023} class-III systems and contains 0 of 19
+luminous systems.
+
+\textit{The host-mass break.} Post-mass-transfer WD+main-sequence binaries have circularized orbits; the
+\citet{Shahaf2023} class-III systems in DR4 are 46\% circular ($e<0.1$) with median $e=0.11$, against 13\% and 0.28 for
+ordinary binaries. Our robust class III as a whole are intermediate (median 0.156, 34\% circular). Splitting by host mass
+explains this (Figure~\ref{fig:amrf}): below $0.8\Msun$ the class-III systems are strongly circular in every 0.1\Msun bin
+(median $e=0.07$--$0.12$, 44\%--66\% circular, against 0.32--0.33 and 5\%--7\% for class I in the same bins), while
+above $0.8\Msun$ they have the eccentricities of ordinary binaries (median 0.29--0.30, 6\%--10\% circular) in every bin.
+The break is expected from the AMRF geometry. A typical $0.6\Msun$ WD around a $1\Msun$ host gives
+$\mathcal{A}\approx0.44$, below the twin-pair limit of about 0.6, so class III among solar-type hosts requires a
+dark companion above $\sim1\Msun$, which is rare; that region is therefore dominated by contaminants. The same WD
+around a $0.5\Msun$ host gives $\mathcal{A}\approx0.7$, far above the limit of 0.4. The break survives reweighting
+on $\log P$, significance and $\mathcal{M}_1$ jointly (median-$e$ difference 0.155, excess circular fraction 0.25) and does
+not follow $G$ at fixed host mass. Eccentricity alone cannot distinguish these explanations from a bias in the
+DR4 primary masses, but two independent measurements below confirm the break.
+
+\begin{figure*}
+\centering
+\includegraphics[width=\textwidth]{figures/fig_amrf_hostmass.pdf}
+\caption{Eccentricity of robust AMRF class-III systems (red) and class-I binaries in the same host-mass bin (grey),
+for $50<P<1500$\,d. Left: median eccentricity; right: fraction with $e<0.1$. Error bars are binomial or
+asymptotic standard errors. The WD signature (circular orbits) is present below $\mathcal{M}_1=0.8\Msun$ (dotted)
+and absent above it, as the AMRF geometry predicts. Only the bins below the line form tier A.}
+\label{fig:amrf}
+\end{figure*}
+
+We therefore keep, as tier A, only class-III systems in host-mass bins that pass the pre-registered eccentricity test
+(median lower by $\geq0.10$, circular fraction higher by $\geq0.10$, KS $p<10^{-3}$). The class-III systems with
+$\mathcal{M}_1\geq0.8\Msun$ form tier C and are not claimed as WD companions. The loose tier applies the same rules
+to 1,319,321 orbits with significance $\geq10$ and $\varpi/\sigma_\varpi\geq5$ over $\mathcal{M}_1=0.15$--1.4\Msun, a set
+that contains the strict FGK and M-dwarf samples.
+
+\textit{Independent support.} (1) DPAC classified 308 of our new AMRF stars with its own colour-magnitude-based method
+on different (\texttt{OrbitalAlternative}) solutions \citep{Segransan2026}; 305 of them are in tier A or tier C. It
+flags 75.8\% of our tier A ($n=256$;
+92.5\% at $\mathcal{M}_1=0.6$--0.8) but 12.2\% of tier C ($n=49$; 0\% at 1.0--1.4\Msun). (2) GALEX near-UV detects 59
+of 287 tier-A M-dwarf hosts, against 4 of 287 class-I M dwarfs matched in $G$ and colour (Fisher $p=4\times10^{-15}$),
+and far-UV detects 19 against 1 (Figure~\ref{fig:uv}). M-dwarf activity alone does not reach $NUV-G\approx2$ with an FUV
+detection, so a hot component is required. Of the 36 stars with $NUV-G<4$, 22 turned out to be in published WD+MS
+catalogues (12 in \citealt{RebassaMansergas2013,RebassaMansergas2025,Ren2018} or \citealt{Shahaf2023}, 14 in
+\citealt{Li2025}, 4 of them in both), which confirms the UV test. Of the other 14, 12 pass every screen and are new.
+(3) Of the 263 tier-A stars bright enough for DR4 epoch RVs, 262 have at least eight epochs; 55 pass the
+phase-locked test and 53 survive a $2\times10^5$-permutation null with Bonferroni over the 262. Of these, 28 are in DPAC's WD flag, two are among the 28
+systems of Section~\ref{sec:l3}, and 23 are new. Of the 23, one fails the spurious-orbit screen and two show companion
+light in an independent SB1 solution, which leaves 20 (16 from the strict FGK sample, 4 from the loose tier). The RV-confirmed orbits are circular (median $e=0.067$, 60\% with
+$e<0.1$). This test confirms that the orbits are real, not that the companions are dark. Tier C, where
+contaminants dominate, gives a similar fraction of luminous verdicts (7\% versus 2\%, Fisher $p=0.10$), because a faint
+low-mass main-sequence companion also gives $|K|/\Kpred\approx1$. For hosts of 0.6--0.8\Msun our mass-luminosity model
+cannot exclude a single main-sequence companion that supplies almost all the light, so these 20 remain at L2 (orbit
+confirmed, companion class from the AMRF only).
+(4) The break follows host colour, which comes from DR4 photometry and not from the DPAC mass model. In a test
+pre-registered for this paper (trial R1), the fraction of robust class-III systems with $e<0.1$ is 0.08--0.10 in every
+bin bluer than $G_{\rm BP}-G_{\rm RP}=1.05$ and 0.42--0.63 in every bin redder than 1.2, with the transition at 1.05--1.2
+(0.19; Figure~\ref{fig:colvtan}, left). Because class III is itself defined with the DPAC masses, mass errors still affect which stars enter the sample, but a
+bias in those masses is unlikely to produce the break.
+(5) A WD companion exists only after its progenitor has evolved, so older stellar populations should contain more of
+them. In a pre-registered test (trial 101), the fraction of robust class-III systems among quality orbits rises
+monotonically with tangential velocity, an age proxy, from 0.014 at $v_{\rm tan}<30$\kms\ to 0.048 at 300--600\kms\
+(halo-like stars 0.037, 2.6 times the thin-disk value; Figure~\ref{fig:colvtan}, right).
+
+\begin{figure}
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_uv_mdwarf.pdf}
+\caption{GALEX $NUV-G$ for tier-A M-dwarf hosts (red) and class-I M dwarfs matched in $G$ and colour (open squares). Only
+detections are shown; the legend gives detections over sample size.}
+\label{fig:uv}
+\end{figure}
+
+\begin{figure*}
+\centering
+\includegraphics[width=\textwidth]{figures/fig_amrf_colour_vtan.pdf}
+\caption{Two independent checks of the AMRF WD-companion selection. Left: fraction of robust class-III systems with
+$e<0.1$ by host colour (DR4 photometry, independent of the DPAC mass model), for $50<P<1500$\,d (trial R1). Right:
+fraction of quality orbits ($\mathcal{M}_1=0.4$--1.4\Msun) that are robust class III, by tangential velocity, an age proxy
+(trial 101). Error bars are binomial.}
+\label{fig:colvtan}
+\end{figure*} The rise is strongest for hosts of 0.4--0.7\Msun\ (0.074 to
+0.288) and absent for hosts above 1.0\Msun, as the host-mass break predicts. Metal-poor hosts have different
+main-sequence limits, so this test is supportive rather than decisive. Tier-A candidates with $v_{\rm tan}>200$\kms\
+(halo-like WD+MS candidates) are flagged in the accompanying table.
+
+One independent test did not support the selection. For the 1,812 robust class-III systems with a DPAC flux ratio,
+mostly bright solar-type hosts, the flux ratios are not lower than those of class I (median 0.064 against 0.034, with
+15\% against 8\% above 0.2); \citet{Shahaf2023} class-III systems in the same sample are similar (median 0.065, 18\%
+above 0.2). This is
+explained by the host-mass break, since the bright systems with flux ratios are dominated by hosts above 0.8\Msun, but
+it means darkness is not measured directly for tier A. We also note an unexplained pattern: among class-III hosts of
+0.6--1.3\Msun\ with a DR4 Ca\,{\sc ii} activity index, 21.2\% lie above the 90th percentile of colour-matched class-I hosts
+(10\% expected, $n=3{,}653$), although their rotation-detection rate is not higher (20.5\% against 21.7\%). This was
+found after a pre-registered spin-up test failed and is reported as exploratory. Finally, cluster ages offer a check for
+the few tier-A systems in open clusters \citep{Hunt2023}: one tier-A star, 2102553037344560768 in HSC\,570
+(231\,Myr), would need a WD of at least 0.95\Msun\ from the initial-final mass relation but has an AMRF companion mass
+of 0.45\Msun; it may be a non-member, a post-mass-transfer helium WD or not a WD, and it is flagged in the table.
+
+\textit{Catalogue and expected purity.} After removing systems flagged by DPAC (194), published in WD+MS catalogues
+(54) or \citet{Li2025} (110), showing companion light in an independent SB1 solution (73), or failing a screen, tier A
+contains 7,583 new candidates: 4,102 from the strict FGK sample, 223 with M-dwarf hosts and 3,258 from the loose
+tier (Table~\ref{tab:tiera}). Of the 7,819 strict-sample candidates before verification, 6,992 had no DR3 orbit and so cannot appear in
+any DR3-based list. The 350 tier-A stars that had a DR3 orbit remain ``novelty unverified'' because the \citet{Shahaf2024} list was not available to us.
+Converting the circular-fraction excess of each host-mass bin into a mixture fraction gives the purities of
+Table~\ref{tab:tiera}, taking the M-dwarf sample (66\% circular) as pure and assuming contaminants have the
+eccentricities of class I. The strict FGK and M-dwarf samples have purities of 0.64--1.0 per bin, so about 3,600 of
+their 4,325 members are expected to be WD companions. The loose tier is much less pure (0.17--0.30 per bin), and we
+expect only about 900 WD companions among its 3,258 members. For comparison, \citet{Shahaf2024} identified nearly
+3,200 binaries with a probable WD companion in DR3, and DPAC flags 2,625 in DR4 \citep{Segransan2026}.
+
+\begin{table}
+\centering
+\caption{Tier-A WD-companion candidates by sample and host-mass bin.}\label{tab:tiera}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrr}
+\hline\hline
+Sample & $\mathcal{M}_1$ & $N$ & median $e$ & purity & $N_{\rm WD}$ \\
+ & ($\msun$) & & & & (expected) \\
+\hline
+FGK, strict & 0.4--0.5 & 404 & 0.084 & 0.94 & 380 \\
+ & 0.5--0.6 & 1133 & 0.090 & 0.86 & 974 \\
+ & 0.6--0.7 & 1991 & 0.091 & 0.84 & 1672 \\
+ & 0.7--0.8 & 574 & 0.105 & 0.64 & 367 \\
+M dwarf & 0.2--0.3 & 42 & 0.081 & 1.0 & 42 \\
+ & 0.3--0.4 & 181 & 0.085 & 1.0 & 181 \\
+Loose & 0.2--0.3 & 104 & 0.151 & 0.22 & 23 \\
+ & 0.3--0.4 & 240 & 0.152 & 0.30 & 72 \\
+ & 0.4--0.5 & 515 & 0.165 & 0.26 & 134 \\
+ & 0.5--0.6 & 1051 & 0.159 & 0.28 & 294 \\
+ & 0.6--0.7 & 1038 & 0.170 & 0.29 & 301 \\
+ & 0.7--0.8 & 310 & 0.217 & 0.17 & 53 \\
+\hline
+Total & & 7583 & & & 4493 \\
+\hline
+\end{tabular}
+\tablecomments{Purity is the mixture fraction of the bin, computed from its circular fraction relative to class I and
+to the M-dwarf sample (taken as pure; values slightly above 1 are set to 1). The median $e$ is that of the tier-A
+members in the table; the purities were measured on the full robust class-III sample of the bin.}
+\end{table}
+
+\subsection{NS-mass companions selected as in \citet{ElBadry2024b}}\label{sec:ns}
+
+Requiring robust AMRF class III and a companion-mass lower bound (with $\mathcal{M}_1$ at its lower limit and
+$\alpha-2\sigma_\alpha$) above 1.35\Msun gives 147 systems, 111 new; 17 of the \citet{ElBadry2024b} DR3 NS candidates are
+recovered without being used in the selection. The selection reproduces the published split: these systems are
+eccentric (median $e=0.38$, 7\% circular), like the published NS candidates, while the WD-mass class III are much more circular
+(median 0.15, 36\% circular). However, 87\% of them have $\mathcal{M}_1\geq0.8\Msun$, where the contaminants are also eccentric; at
+$\mathcal{M}_1=1.0$--1.4 the NS candidates (median $e=0.32$) and the contaminants (0.31) cannot be told apart. The
+eccentricity test is therefore uninformative for this list, and the loose-quality tier is 34 times enriched in the
+spurious-orbit signature of Section~\ref{sec:screens}. The same selection on the loose-quality tier gives 159 further
+new candidates. After the screens, 49 of the 111 strict and 74 of the 159 loose candidates remain, all at L0.
+Of these 123, 29 have a $2\sigma$ lower bound above 1.5\Msun; before the screens, none of the 95 such systems had
+enough RV epochs for the phase-locked test.
+
+\subsection{Coplanar hierarchical triples}\label{sec:triples}
+
+Unlike DR3, DR4 can give a source more than one NSS solution. Of 223,438 such sources, 15,424 pass our quality cuts
+and pair an eclipsing (EB) or SB1 solution with an astrometric orbit. In 12,145 of these the two periods are the same
+(one orbit seen by two methods). Requiring $P_{\rm out}/P_{\rm in}\geq5$ and dynamical stability
+\citep{Mardling2001} leaves 2,841 candidate inner-outer pairs in 2,829 sources (1,494 pairs with an eclipsing inner
+binary). Their outer periods show no
+pile-up at scanning-law periods.
+
+The orbits of compact triples tend to be aligned \citep{Tokovinin2017}, and an eclipsing inner pair has
+$i_{\rm in}\approx90^\circ$. If the triples are physical, their outer orbits should therefore be close to edge-on. They
+are (Figure~\ref{fig:triples}): 42.9\% of 1,407 EB-inner systems with an outer inclination have
+$|\cos i_{\rm out}|<0.3$, against 27.2\% of 6,000 ordinary orbits in the same period range (one-sided Fisher
+$p=1.6\times10^{-29}$; isotropic expectation 30\%). The excess is larger for $P_{\rm out}<1000$\,d (47.6\%), consistent
+with the stronger alignment of compact triples found by \citet{Tokovinin2017}. The SB1-inner systems, whose inner inclination is unknown, serve as a
+negative control and show no excess (27.3\%). The result holds for the subset that passes the spurious-orbit screen
+(42.6\% versus 27.2\%, $n=1{,}063$, $p=3\times10^{-23}$). \citet{Segransan2026} found alignment in 730 two-Keplerian
+astrometric solutions; our sample is independent (eclipsing inner orbits) and confirms the trend, rather than being a
+new population result. Only 79 of the 2,841 candidates are in systems of the Multiple Star Catalog
+\citep{Tokovinin2018} with three or more components. After removal of known multiples, Zenodo-named systems and
+orbits failing the spurious-orbit screen, 1,739 candidate triples remain: 1,098 with an eclipsing inner pair (L1) and
+641 with an SB1 inner pair, for which no population test is possible (L0).
+
+\begin{figure}
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_triples_alignment.pdf}
+\caption{Distribution of $|\cos i_{\rm out}|$ for the astrometric outer orbits of triples with an eclipsing inner
+pair (red), triples with an SB1 inner pair (blue) and ordinary astrometric orbits of the same period range (grey). An
+isotropic distribution is flat (dotted line).}
+\label{fig:triples}
+\end{figure}
+
+\subsection{Orbits of known white dwarfs, hot subdwarfs and Cepheids}\label{sec:hosts}
+
+We matched published catalogues of well-defined host classes to the DR4 orbits and asked whether the orbits look
+post-interaction. The comparison sample has 20 random DR4 \texttt{Orbital} solutions per host orbit, drawn from the
+same cell in $\log P$ and $\log$(significance), so that differences in period or orbit quality cannot produce the
+signal. White dwarfs from \citet{GentileFusillo2021} with $P_{\rm WD}>0.75$: 404 \texttt{Orbital} solutions with
+$50<P<2000$\,d have median $e=0.162$ (32\% with $e<0.1$) against 0.326 (9\%) for the matched comparison sample
+(KS $p=1\times10^{-40}$; Figure~\ref{fig:hosts}). The known WD + black-hole system of the DPAC table is recovered.
+These orbits are physical at population level. Of the 453 WD-host orbits, the 408 that are not in DR4 papers or
+DPAC's black-hole table and lack the spurious-orbit signature would have been our candidates, but every one of them is
+also listed in Zenodo notes posted during our work, so we do not claim them.
+
+Hot-subdwarf candidates from the EDR3-based catalogue of \citet{Culpan2022}: 539 of the 61,584 we matched have a
+DR4 NSS solution, and 438 have a wide (300--2000\,d) orbit. These are much more circular than the matched comparison sample (median $e=0.146$ and 33\% with
+$e<0.1$, against 0.306 and 10\%; KS $p=1\times10^{-51}$), and the difference persists for the orbits that pass the
+spurious-orbit screen. This is the signature of stable mass transfer. The positive period-eccentricity correlation found by \citet{Vos2017} in the small sample of
+wide sdB+MS binaries with spectroscopic orbits is not reproduced (Spearman $\rho=0.02$, $p=0.68$; pre-registered
+threshold $\rho>0.3$). Of the 438, 384 are in SIMBAD only as hot subdwarfs or candidates and 2 as spectroscopic
+binaries, so the orbits are new; after the screens and the Zenodo check, 320 first orbits remain (median $e=0.17$).
+Because both components of a composite sdB+MS system contribute to the photocentre, these astrometric orbits alone do
+not give the component masses.
+
+DR4 Cepheids with orbits: the rule recovers eight known orbits of stars classified as Cepheids at their literature
+periods (S~Mus, SU~Cyg, DL~Cas, Y~Car, V1334~Cyg, V350~Sgr, RU~Cen and AC~Her, the last an RV~Tauri star), and only
+13\% of orbits are below one year, as expected if
+closer companions have interacted \citep{Neilson2015}. Four short orbits (45--166\,d) around stars classified as
+Cepheids may be binary-evolution products that pulsate in the instability strip, analogous to the RR~Lyrae impostor
+of \citet{Pietrzynski2012}, or type~II Cepheids. All 19 new orbits also appear
+in a Zenodo note, so they are not counted.
+
+\begin{figure*}
+\centering
+\includegraphics[width=\textwidth]{figures/fig_wd_sdb_ecc.pdf}
+\caption{Cumulative eccentricity distributions of DR4 orbits around white dwarfs (left) and hot subdwarfs
+(right), compared with DR4 \texttt{Orbital} solutions matched in period and significance (20 per host orbit).}
+\label{fig:hosts}
+\end{figure*}
+
+\subsection{Smaller lists}\label{sec:small}
+
+\textit{Long-period eclipsers.} Of 4,039 DR4 EB solutions with $P>30$\,d, only 80 have an independent orbit at the same
+period. For the 14 with an astrometric inclination, 9 lie within $12^\circ$ of edge-on against 19.2\% of ordinary
+orbits (Fisher $p=3\times10^{-4}$); 36 survive the screens.
+\textit{Fading stars.} The project began with a census of fading stars among the Gaia photometric science alerts
+inside the DR4 window and an all-sky search of DR4 photometry for long, deep dimming events (motivated by the gap left
+by ZTF searches of main-sequence dippers, \citealt{Tzanidakis2025}). The DR4 selection was validated by injection
+before use: it recovers 76\% of injected events with a false-positive rate of 1\% on unaffected light curves, is
+sensitive to events of $\geq1$\,mag lasting 100--700\,d (79\%--96\% recovery for 100--300\,d, 52\%--54\% at 700\,d),
+poorly to events of 10\,d (12\%--15\%) or 1400\,d (7\%--9\%), not to 0.25-mag events, and recovers 61\% of 148 fading
+alerts classified by eye. Each candidate was
+then tested in ZTF, ATLAS, ASAS-SN, SkyMapper, NEOWISE and the NOIRLab Source Catalog with one window rule, and the same
+rule on a window where Gaia saw the star at its normal brightness measured the false-confirmation rate. That rate is
+0 of 59 (ZTF), 1 of 42 (ATLAS), 0 of 22 (ASAS-SN), 2 of 259 (SkyMapper), 4 of 230 (NSC) and 13 of 552 (NEOWISE). Of
+936 vetted events, 64\% were already known, and 22 events confirmed by one to three other surveys remain after the
+variable-star-catalogue and blend checks; 2 of these are listed by ATLAS as doubtful variables, which we did not count
+as a prior classification. Three of the first-ranked leads were removed in verification:
+Gaia20dhm and Gaia23btd are catalogued RS~CVn-type variables in \gdr{3}, and Gaia21ban has an image-shape statistic just
+above the blend limit (0.106 against 0.1). The tiers predate a later stability test of the ATLAS window, which changed
+4 of 39 ATLAS verdicts, so they were not re-scored with it.
+
+Two leads examined by hand are in the lowest automated tier (C, no automated confirmation by another survey). For
+Gaia19dpn this is because the automated event window, built from the deepest Gaia epochs, missed the shallower early
+part of the fading, where some of the other surveys' epochs fall. Gaia19dpn (\gdr{4} 6099341507268272384) is an isolated K-dwarf in the field at about 560\,pc
+whose brightness fell by up to 1.8\,mag for about a year in 2019. NEOWISE shows the same event at W1 (0.59\,mag fainter,
+15.7 times the scatter of the other visits, and 0.24\,mag in W2), ATLAS sees 38 of 39 event nights faint with a
+noise-scaled window, and SkyMapper's $i$ and $z$ epochs fall inside the event. The occulting material therefore
+also dims the star at 3.4\,$\mu$m; we have not measured the optical depth at the epoch of the NEOWISE visit, so the
+wavelength dependence of the extinction is not yet quantified. Gaia17akq (\gdr{4} 5959498364248569088) is a reddened G-type star that faded by
+1.8\,mag for about 2.5\,yr; its colour change during the event is about half as steep as for interstellar dust
+($\Delta G_{\rm RP}/\Delta G=0.895\pm0.031$), and it has no infrared excess before the event. Neither star is in SIMBAD
+within $10''$, and apart from their own alert entries (VSX, and the \gdr{3} alert table for Gaia17akq) neither is in the
+variable-star, young-star, cluster, TESS or X-ray catalogues we searched, and an ADS full-text search returns only
+their Gaia alert discovery reports. Both are L0 leads
+for spectroscopy and monitoring; they are not in the combined candidate table, which takes fading stars only from
+tiers A and B.
+\textit{Other.} 96 hot-subdwarf candidates from the DR4 variability classifier, absent from six hot-subdwarf
+catalogues including \citet{Geier2019} and \citet{Culpan2022}; 19 new SB1 orbits from our own fits to the epoch RVs;
+16 giant and 10 intermediate-mass giant hosts with dark companions of 1.8--3.0 and 2.2--4.0\Msun\ (primary masses
+from DPAC isochrones, which are less certain for giants); and two white dwarfs with a DR4 eclipsing-binary solution and
+at most four SIMBAD references. These pass the screens of Section~\ref{sec:screens}. A third eclipsing candidate,
+6634532571652409856 ($P=0.40$\,d, $M_G=16.8$ at 43\,pc, possibly a cool WD with an M or L dwarf), is named in a Zenodo
+note and so is not counted. Even under the maximum possible extinction, 67 of the original 140 hot-subdwarf candidates (48\%)
+are classed as composites with a cool companion by our pre-registered colour threshold, against 21 of 200 catalogued
+hot subdwarfs (10.5\%). Probably composites, being redder than single hot subdwarfs, fall outside the colour cuts that
+built the existing catalogues. Three further lists did not go through those screens: eight Wolf-Rayet candidates
+on which two DR4 classification modules agree and which are absent from the Galactic Wolf-Rayet catalogue; one blue
+large-amplitude pulsator candidate confirmed by a two-band ZTF period; and 58 hot-subdwarf candidates selected from the
+DR4 XP-based hot-star parameters. The selection box has a purity of 0.75 on catalogued stars (the fraction of known
+members of the box that are hot subdwarfs), and 16 of the 59 selected stars have GALEX UV excess. The 59th star is the luminous component of the DPAC black hole Gaia~BH10, which falls inside our
+selection box; it was found only when DPAC's black-hole table was added to the novelty sources. This list has not
+been checked against Zenodo. Two single objects from underpowered cluster tests are
+worth noting: the blue straggler 5645262583889580800 in NGC~2627 (1.9\,Gyr) has a 991-d, $e=0.15$ orbit like those of
+blue stragglers with WD companions \citep[cf.\ NGC~188;][]{Geller2011}, and 5558788738841587712 in HSC\,2033
+(51\,Myr) has an AMRF companion of 0.66\Msun\ where the initial-final mass relation \citep{Cummings2018} requires at
+least 1.35\Msun\ for a WD. All are at L0.
+
+\subsection{Properties of the DR4 data that affect analyses}\label{sec:dr4notes}
+
+Several findings concern the data rather than the sky; we report them because each one changed our results.
+\begin{enumerate}
+\item \texttt{t\_periastron} in \texttt{nss\_two\_body\_orbit} is counted from J2017.5. Using J2016.0, the DR3 value,
+scrambles orbital phases (Section~\ref{sec:phase}).
+\item DR4 SB1 eccentricities at $P<1$\,d are mostly spurious: 63\% of quality SB1 orbits at 0.2--1\,d have
+$e>0.1$, against 9\%--14\% at 1--3\,d, whereas real binaries this tight are circularized \citep{Meibom2005}. For
+384 sources with both an SB1 and an EB solution at the same period, the two eccentricities are uncorrelated
+(Spearman 0.08).
+\item RUWE is undefined (NaN) for sources with an NSS solution (5,924 of 6,000 tested), and
+\texttt{gaia\_source.grvs\_mag} is mostly empty; the $G_{\rm RVS}$ used for epoch-RV quality is
+\texttt{all\_source\_rvs.external\_apparent\_grvs}.
+\item Low-significance astrometric orbits at $P\approx80$--130\,d near the ecliptic poles produce spurious
+massive companions (Section~\ref{sec:screens}). The AMRF selects 23 systems with a $2\sigma$ companion-mass lower
+bound above $3\Msun$; all 23 are in DPAC's 126-row black-hole archive table, and at least 13 of them have $P=80$--110\,d,
+significance 10--22 and ecliptic latitude above $70^\circ$, the signature of the three spurious systems (the latitude
+could not be tested for some of the 23). Users of that archive table should treat such entries with caution.
+\item DR4 epoch RVs of stars with $G_{\rm RVS}>12.5$ have scatter well above their formal errors (Section~\ref{sec:phase}).
+\item All 1,943 sources in the DR4 quasar table (\texttt{gaia\_crf4}) that have an NSS solution have an EB solution,
+with a median period of 0.30\,d (10\%--90\%: 0.3--0.6\,d), within the period range of W~UMa contact binaries; 58 of
+them have a significant parallax or proper motion and are therefore stars. A quasar's stochastic variability should not
+prefer one period, so either faint contact binaries contaminate the table or the EB fits are aliases of sparse
+sampling. Our pre-registered test of membership in the reference-frame subset did not run (it looked for the wrong
+column name), so this remains unconfirmed.
+\item The archive H$\alpha$ equivalent widths of \texttt{ap\_xp\_epoch} are all zero (280,920 of 280,920) and its time
+stamps are on the on-board time scale; both are DPAC known issues, and we used DPAC's correction file for the
+widths and its conversion formula for the times.
+\item The summary RV amplitude \texttt{rv\_amplitude\_}\allowbreak\texttt{robust} is inflated by artefacts at $G_{\rm RVS}>12$, as
+\citet{Lobel2026} describe in their Section~2.4.1: in the first six sky chunks of our RV-variability selection, the median amplitude rises
+from 68\kms\ at $G_{\rm RVS}=10$--11 to 197\kms\ at 12.5--13, and 96\% of the selected rows (19,144 of 19,895) are
+fainter than $G_{\rm RVS}=12$. Even for
+\textit{Gaia}~BH1 the summary amplitude (266.7\kms) is set by one bad transit; the true peak-to-peak is about
+135\kms.
+\item The invisible-companion mass limits of resolved pairs fitted with jerk models reach $5\times10^5\Msun$ at
+separations of thousands of au and are not usable for selection.
+\item The \texttt{vari\_rotation\_modulation} periods of 455,239 binaries with NSS orbits reproduce the
+tidal-synchronization edge between $P_{\rm orb}=10$ and 30\,d that \citet{Lurie2017} found for 816 Kepler eclipsing
+binaries. A pile-up at $P_{\rm rot}/P_{\rm
+orb}=0.5$ shows ellipsoidal or two-spot signals read as rotation. The sub-synchronous peak of \citet{Lurie2017} is not
+seen, possibly because of Gaia's sampling.
+\end{enumerate}
+
+%% ===================================================================================================
+\section{Approaches that failed}\label{sec:negative}
+
+Table~\ref{tab:negative} lists the channels that gave no new objects or failed their own tests. We describe two of
+them here: the first changed the method of the whole project, and the second is a test of machine learning.
+
+\textit{Our own dark-companion rule.} Before adopting the AMRF, we selected WD candidates with our own rule,
+$M_2>M_1$ and $M_2<1.3\Msun$ for a dark companion. A total of 184 stars passed every per-object test: phase-locked RVs, the
+permutation null and the novelty checks. Their eccentricity distribution, however, was that of ordinary binaries
+(median 0.30, 8\% circular), not that of known WD companions (0.11, 46\%). Selecting on $M_2>M_1$ preferentially
+picks stars whose $M_1$ is underestimated (photometric-to-DPAC mass ratio 1.18 versus 0.93), and the twin-allowed part
+of the list is probably dominated by triples. Only a population comparison revealed this, which is why rule 3 of
+Section~\ref{sec:protocol} was added.
+
+\textit{Unsupervised anomaly detection.} An unsupervised random-forest dissimilarity \citep{Baron2017} on 4,018 alert
+light curves placed five of seven control events (the published Gaia17bpp and six of our hand-vetted fading leads) in
+the top 7\% with no tuning. Of the top 2\%, 12 of the
+13 dippers were already in our census and the thirteenth was probably extragalactic. The method worked as a
+completeness check but found nothing new, and it ranked a slow, shallow event at only the 67th percentile. The
+results of this paper rest instead on physical models (the mass function, the AMRF, Keplerian RV curves) and on
+population comparisons.
+
+\begin{table*}
+\centering
+\caption{Negative results and failed checks.}\label{tab:negative}
+\begin{tabular}{p{5.2cm}p{11.3cm}}
+\hline\hline
+Approach & Outcome \\
+\hline
+Own WD rule ($M_2>M_1$) & per-object tests passed; population test failed (Section~\ref{sec:negative}) \\
+AMRF on \texttt{AstroSpectroSB1} solutions & recall 79\% and specificity pass, but class III not circular (median $e$ 0.295 vs 0.296): closed \\
+AMRF on A/F hosts; Be-star orbits & no WD-like signal; Be-star orbits not circular \\
+RV-based triple exclusion & failed validation (51\% within $2\sigma$; two-solution ambiguity in $\alpha$, and our light model cannot predict $\beta$): not used \\
+RV amplitude ratio as darkness test (tier A vs tier C) & luminous fractions 2\% vs 7\%, $p=0.10$: confirms orbits, not darkness \\
+Photometric mass ratio as massive-companion proxy & no predictive power (2.5\% vs 2.6\%) \\
+DR4 ellipsoidal compact companions $\times$ SB1 orbits & 25 systems: underpowered \\
+Variability-induced movers; short-timescale variables & no new objects \\
+UCD epoch H$\alpha$ flares & method works (two-channel events 15 vs 0); all six stars known \\
+LAMOST multi-epoch RVs for faint candidates & 4 of 3,427 stars have $\geq3$ nights \\
+DESI single-epoch RVs as orbit test & informative for only 8 of 113 binaries \\
+Eccentric close binaries (SB1 + EB) & the two eccentricities disagree (Section~\ref{sec:dr4notes}) \\
+Flares on hot stars and WDs; cluster WD+MS and blue stragglers & failed or too few objects \\
+GSP-Spec [Ce/Fe] as WD-pollution tracer & 69 of 10,237 hosts measured; 43\% of ordinary binaries have [Ce/Fe] $\geq0.3$ \\
+Spin-orbit anomaly flags & occur at the chance rate of their bin \\
+Loose-quality triples & EB-inner excess (0.385 vs 0.280) but the SB1-inner control also shows one (0.337, $p=2\times10^{-7}$): rejected \\
+Dark companions from \texttt{AstroSpectroSB1} amplitudes & 70 new, but eccentricities of ordinary binaries (median 0.36, 4\% circular): probably triples or spurious orbits \\
+High mass-function SB1 orbits & 24 of 34 testable show extra light (luminous companion) \\
+Ba/s-process enrichment and binarity (GSP-Spec Ce) & NSS fraction not higher (ratio 0.93); orbits not more circular \\
+Spin-up of WD-companion hosts & rotation-detection rate not higher (20.5\% vs 21.7\%) \\
+DR4 latent space of variables, outlier ranking & recovers rare classes (AUC 0.84) but 14 of the top 15 outliers already known \\
+Resolved visual orbits with a too-faint component & finds only $\kappa$~For, a known triple \\
+High-velocity stars with DR4 RVs & 1,183 formally unbound and 485 high-velocity, not vetted for RV errors: no claim \\
+Microlensing, long secondary periods & skipped: already analysed with DR4 \citep{Wyrzykowski2026,Kaczmarek2026} or other Gaia data \citep{Shariat2026} \\
+\hline
+\end{tabular}
+\end{table*}
+
+\textit{Errors in our own code.} Errors in our own analysis code caused several false intermediate results. Examples
+are a 400-day error in a Modified Julian Date conversion (which produced a false 58\kms\ disagreement between a
+DESI spectrum and the Gaia orbit), \gdr{3} conventions applied to DR4 (periastron epoch, column names), Gaia
+identifiers silently converted to floating point, catalogue-service errors parsed as ``no match'', and a column in
+units of 0--1 thresholded at 50. Most were found because a positive control, a baseline or a second instrument
+disagreed; the others were found in audits. Each was traced to its cause and fixed before any result in this paper was
+derived (Appendix~\ref{app:incidents}).
+
+%% ===================================================================================================
+\section{Discussion}\label{sec:discussion}
+
+\subsection{What the eight L3 companions are}\label{sec:alt}
+
+For each L3 system the \textit{Gaia} RVs follow the phase, shape and dark-companion amplitude of the astrometric
+orbit. This excludes the main \gdr{3} failure mode, a spurious astrometric orbit. The darkness of the companion rests
+on two other arguments. Luminous single or equal-mass inner companions of the required mass cannot reproduce the
+photocentre orbit, and DPAC's flux ratios detect no companion light. The
+remaining alternatives are those that \citet{ElBadry2024a} discussed for \textit{Gaia}~NS1:
+\begin{enumerate}
+\item \textit{A single massive WD.} WD masses reach $\approx1.38$--1.40\Msun. Six of the eight have nominal
+masses above this, but none has a $2\sigma$ lower bound above it. The eccentricities (0.24--0.57) argue against a WD
+formed through mass transfer with the present primary: the strict and M-dwarf tier-A WD companions have median
+$e=0.08$--0.11 per host-mass bin (Table~\ref{tab:tiera}), and their RV-confirmed subset 0.067. Wide eccentric WD+MS binaries would require the WD progenitor to have lost its envelope without
+circularizing the orbit.
+\item \textit{An inner WD+WD pair} of total mass 1.3--1.6\Msun. Gaia data cannot exclude it. Such pairs can
+masquerade as NSs in astrometric samples \citep{ElBadry2026}; for \textit{Gaia}~NS1 the scenario was disfavoured on
+evolutionary grounds \citep{ElBadry2024a}.
+\item \textit{An unequal inner main-sequence pair.} It is brighter than an equal pair of the same total mass
+\citep{Shahaf2019}, so the twin exclusion covers it.
+\end{enumerate}
+The eccentric, au-scale orbits resemble those of the DR3 NS candidates, which are significantly more eccentric at fixed
+period than typical WD+MS binaries \citep{ElBadry2024b}; in the DR3 triage, too, WD companions cluster at
+$e\approx0.1$ and NS candidates at $e\approx0.4$ \citep{Shahaf2023}. High-resolution RV monitoring would measure $M_2\sin^3 i$
+independently of the astrometric inclination, and UV and X-ray observations would test the WD alternatives.
+
+\subsection{Purity and the look-elsewhere effect}\label{sec:purity}
+
+We quote expected numbers of real objects rather than candidate counts. For the eight L3 systems the permutation
+null, corrected for 318 tests, gives fewer than 0.05 expected false RV confirmations; the remaining risk is
+astrophysical (the alternatives above), not statistical. For tier A, the per-bin mixture estimate gives about 3,600
+real WD companions among the 4,325 strict and M-dwarf candidates and about 900 among the 3,258 loose candidates
+(Table~\ref{tab:tiera}). The estimate assumes that the M-dwarf sample is pure and that contaminants have the
+eccentricities of class I. For the triples, the population signal is unambiguous, but the fraction of physical
+triples per object cannot be inferred from the inclination distribution alone. The lists at L0 should be treated as
+target lists, not as discoveries.
+
+The 216 entries of the trial log are the relevant ``number of looks''. A result that is significant only within one of many
+configurations would not survive this accounting. The main population results (the AMRF host-mass break, the triple
+alignment and the circular orbits of WD and hot-subdwarf hosts) have $p<10^{-20}$, and the per-object
+confirmations were corrected for the number of stars tested.
+
+Several choices were made after seeing data, and we list them so that readers can weigh them.
+(1) The J2017.5 periastron epoch was found by a scan on 53 stars. It is a single constant equal to the DR4 reference
+epoch and was then applied unchanged to new stars.
+(2) The host-mass split of the AMRF sample was pre-registered only after an earlier test at fixed $G$ had shown that the
+signal follows host mass. It is predicted by the AMRF geometry and is confirmed by the DPAC classifier and by GALEX,
+neither of which was used to set it.
+(3) The circular-orbit test of the hot-subdwarf orbits was run after the pre-registered period-eccentricity test failed.
+(4) The list of 36 UV-strong M-dwarf hosts uses a colour cut ($NUV-G<4$) chosen after the population test.
+(5) The $G_{\rm RVS}$ boundary of the free-phase RV test; the phase-locked test made it unnecessary.
+(6) The phase-locked test itself failed its pre-registered recovery criterion (12 of 29 controls). We use it because
+its failures are non-detections at faint $G_{\rm RVS}$, which lower completeness but cannot create false detections;
+its false-alarm rate is set by the permutation null, not by the controls.
+(7) The spurious-orbit screen of Section~\ref{sec:screens} was defined after three spurious black-hole candidates had
+been seen. It only removes candidates.
+(8) The Zenodo rules (the 5,000-identifier limit for catalogue dumps, and not counting rows of input tables for the
+L3 and L2 systems) were set after Zenodo records naming our stars had been found.
+(9) The GSP-Phot extinction case that defines the L2 dark-companion systems was added as a sensitivity test after the
+full-column test had been run.
+
+\subsection{Limits of the novelty checks}\label{sec:novelty_limits}
+
+Novelty was the most labour-intensive part of the work and remains its weakest. We list the known gaps.
+(i) Lists that exist only as journal supplementary material, notably \citet{Shahaf2024}, were not available to us;
+350 tier-A stars with DR3 orbits are flagged accordingly. (ii) Repositories on GitHub and similar platforms were not
+searched. (iii) The Zenodo sweep read text and tables of 469 records; 43 files could not be parsed and are listed as
+blind spots. Records naming more than 5,000 identifiers were treated as catalogue dumps; for the L3 and L2 systems we
+read the records that name them by hand (Table~\ref{tab:l3}). The automatic rule used for the combined table is
+stricter than this reading: it would have removed 5190216502588253568, which is therefore not in the table of AMRF and
+other lists, only in the L3 list. (iv) SIMBAD does not hold every row of the catalogues it
+ingests: 54 published WD+MS binaries passed our SIMBAD check and were found only by matching the catalogues
+themselves.
+
+The Zenodo sweep had a second consequence. During the week of this work, other groups posted DR4 analyses that
+overlap several of our channels, including complete orbit censuses of Gaia white dwarfs and of Cepheid binaries and
+eclipse-timing confirmations of DR4 triples. Where such a note names our objects we have removed them, including the
+408 WD orbits and the 19 Cepheid orbits of Section~\ref{sec:hosts}. Independent groups reaching the same objects
+with different methods support the reality of those populations, but credit for the objects goes to whoever posted
+first. For future data releases, novelty checks should include such repositories from the start.
+
+\subsection{Lessons for small-team analyses of a new data release}\label{sec:lessons}
+
+\begin{enumerate}
+\item Published selections, applied to the populations they were designed for, passed their first validation: the
+mass function on the known black holes, the AMRF on FGK and M-dwarf \texttt{Orbital} solutions, and the
+\citet{Shahaf2019} triple argument on \textit{Gaia}~BH1, BH2 and NS1. Applied outside those populations (AMRF on
+\texttt{AstroSpectroSB1} solutions or A/F hosts) they failed, and so did most of our own variants.
+\item The productive channels combined two independent DR4 measurements of the same system: astrometry with epoch RVs,
+eclipses with astrometric inclination, a host class with orbit shape. Single-product anomaly searches had low purity.
+\item A population test against the published properties of the claimed class caught an error that every per-object
+test missed.
+\item Positive controls for every external service and every novelty source prevented several false ``new''
+verdicts.
+\item Errors in our own analysis code and artefacts in the data both produced false intermediate results, and both
+were caught by controls and baselines rather than by inspection of candidates.
+\end{enumerate}
+
+%% ===================================================================================================
+\section{Conclusions}\label{sec:conclusions}
+
+\begin{enumerate}
+\item The astrometric orbit predicts the phase and shape of the primary's RV curve. With the DR4 periastron epoch
+J2017.5, \textit{Gaia}'s own epoch RVs then test an orbit with two linear parameters, without the magnitude limit
+that a free-phase fit needs. It detects known compact-object binaries reliably at $G_{\rm RVS}\leq12.5$
+(10 of 11) and, at fainter magnitudes, fails only by non-detection.
+\item Eight systems pass this test, a hierarchical-triple test and the novelty checks (with four appearing, unclaimed,
+as rows of other groups' input tables). They contain dark companions
+of $1.33$--$1.55\Msun$ (nominal) in eccentric 500--1460\,d orbits around $G=13$--14 dwarfs: candidate neutron stars or
+massive white dwarfs for spectroscopic follow-up (Table~\ref{tab:l3}).
+\item In \gdr{4} the AMRF white-dwarf signature, circular orbits, appears only for host masses below 0.8\Msun, as
+the AMRF geometry predicts. The break appears in host colour as well as in DPAC host mass, the fraction of AMRF
+WD-companion candidates rises with kinematic age, and GALEX UV and the DPAC classifier agree; only DPAC's flux ratios, available
+mostly for the contaminated solar-type hosts, do not. The validated catalogue contains
+4,325 new candidates with an expected WD fraction of about 0.84, and 3,258 lower-quality candidates with an expected
+fraction of about 0.27 (Table~\ref{tab:tiera}).
+\item Outer orbits of eclipsing-inner triples in DR4 are preferentially edge-on ($p=1.6\times10^{-29}$), confirming
+inner-outer alignment of compact triples in an independent sample of 1,400 systems.
+\item DR4 orbits of hot subdwarfs and white dwarfs are more circular than ordinary binaries of the same period and
+orbit significance, as expected after mass transfer; 320 hot subdwarfs have first orbits, and the Vos et al.\ period-eccentricity trend is not reproduced.
+\item Among fading stars, two hand-vetted leads stand out: Gaia19dpn, a field K dwarf with a year-long dimming of up
+to 1.8\,mag seen by Gaia, NEOWISE (in the infrared), ATLAS and SkyMapper, and Gaia17akq, a 2.5-yr event with half the colour change of
+interstellar dust. Both need spectroscopy.
+\item The DR4 data properties of Section~\ref{sec:dr4notes} and the negative results of Table~\ref{tab:negative} may save
+other analyses time.
+\end{enumerate}
+
+\begin{acknowledgments}
+This work has made use of data from the European Space Agency (ESA) mission \textit{Gaia}
+(\url{https://www.cosmos.esa.int/gaia}), processed by the \textit{Gaia} Data Processing and Analysis Consortium (DPAC,
+\url{https://www.cosmos.esa.int/web/gaia/dpac/consortium}). Funding for the DPAC has been provided by national
+institutions, in particular the institutions participating in the \textit{Gaia} Multilateral Agreement. This research
+has made use of the SIMBAD database and the VizieR catalogue access tool, operated at CDS, Strasbourg, France
+\citep{Wenger2000,Ochsenbein2000}, through their mirrors at IDIA and CfA; of NASA's Astrophysics Data System; of the
+Gaia archive mirror at ARI Heidelberg; of the GAVO data centre; of NOIRLab's Astro Data Lab; of the NASA/IPAC Infrared
+Science Archive; and of data from GALEX, LAMOST, DESI, ZTF, ATLAS, ASAS-SN, SkyMapper and NEOWISE. The analysis code and
+an initial draft of this text were prepared with the help of an AI coding assistant; the author checked every
+number against the data products and the trial log, and takes responsibility for the content.
+\end{acknowledgments}
+
+\vspace{5mm}
+\facilities{Gaia, GALEX, LAMOST, Mayall (DESI), PO:1.2m (ZTF), ATLAS, ASAS-SN, Skymapper, NEOWISE}
+
+\software{Astropy \citep{Astropy2022}, astroquery \citep{Ginsburg2019}, NumPy \citep{Harris2020},
+SciPy \citep{Virtanen2020}, pandas, Matplotlib \citep{Hunter2007}, scikit-learn \citep{Pedregosa2011}, PyArrow}
+
+\section*{Data availability}
+Machine-readable tables accompany this paper: the L3 systems (\texttt{table\_l3.csv}, 8 rows), the L2 systems
+(\texttt{table\_l2.csv}, 5), the tier-A WD-companion candidates with host-mass bin and bin purity
+(\texttt{table\_tierA.csv}, 7,583), the candidate triples (\texttt{table\_triples.csv}, 1,739), the hot-subdwarf
+orbits (\texttt{table\_sdb\_orbits.csv}, 320), all 13,991 candidates with their lists and claim level
+(\texttt{table\_all\_candidates.csv}), and the 469 Zenodo records used for the novelty check
+(\texttt{table\_zenodo\_records.csv}). The complete trial log of 216 entries accompanies the tables
+(\texttt{trial\_log.md}). The analysis code and the cached ADQL queries are available from the author and will be
+deposited in a public repository on acceptance.
+
+\appendix
+
+\section{Systems at L2: triple excluded only with GSP-Phot extinction}\label{app:l2}
+
+The following systems pass the phase-locked test and the novelty checks but exclude the luminous-companion alternatives
+only if the extinction is the GSP-Phot value rather than the full line-of-sight column:
+4283361611482115968 ($P=12.1$\,d, $e=0.10$, $M_2=1.46\Msun$, 0.7 mag below the main sequence),
+4480850598662749440 (1085\,d, 0.26, 1.33\Msun), 5838328476310299264 (533\,d, 0.19, 1.37\Msun),
+2061293691732075264 (1450\,d, 0.25, 1.39\Msun; SFD $E(B-V)=1.7$), and the tier-A WD-companion candidate
+6055933406723457024 (27.2\,d, $e=0.02$). A sixth system, the tier-A candidate 4070665794467574656 (773\,d,
+$e=0.07$), fails the goodness-of-fit screen ($5.6>4$) and is not listed. The 12.1-d system has an RV
+signal-to-noise ratio of 25, the highest among the new systems of the 28, and its RVs follow the astrometric curve
+with $|K|/\Kpred=0.82$.
+2061293691732075264 appears as a row of the same Zenodo input table as four L3 systems (Table~\ref{tab:l3}).
+
+\section{Analysis incidents and their fixes}\label{app:incidents}
+
+\begin{table*}
+\centering
+\caption{Errors found during the project, how they were detected and how they were fixed.}\label{tab:incidents}
+\begin{tabular}{p{5.6cm}p{5.0cm}p{5.6cm}}
+\hline\hline
+Error & Detected by & Fix \\
+\hline
+MJD to Gaia time with a 400-d offset (false 58\kms\ DESI disagreement) & a second instrument (LAMOST) then gave an implausible $+42$\kms\ zero point & one tested conversion function \\
+DR3 periastron epoch J2016.0 used for DR4 & phase test failed for controls too & epoch scan; J2017.5 \\
+SIMBAD matched at J2017.5 positions & 5 of 6 known stars reported ``new'' & propagate to J2000 \\
+VizieR ``table not found'' read as no match & catalogue existence control & existence checked by metadata \\
+0--1 probability thresholded at 50 & counts implausible & units read from data \\
+Gaia ids converted to float64 (twice) & internal audit; SIMBAD lookups failing & ids kept as integers or strings; scan of all outputs \\
+Documented exclusion never applied & audit of the catalogue build & every exclusion in code, with printed count \\
+Triple test run on a subset of the L3 list & audit; one L3 star twin-allowed & test joined to the final list \\
+DPAC WD list published as archive table & novelty audit & DPAC tables added to novelty sources \\
+Candidate notes posted on Zenodo & chance discovery of a prior claim & Zenodo sweep with a positive control \\
+\hline
+\end{tabular}
+\end{table*}
+
+\bibliographystyle{aasjournal}
+\bibliography{refs_ads,refs_ads2,refs_ads3,refs_ads4,refs_manual}
+
+\end{document}

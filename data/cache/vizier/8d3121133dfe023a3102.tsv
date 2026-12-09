@@ -1,14 +1,75 @@
 #
-#   VizieR Astronomical Server vizier.idia.ac.za
-#    Date: 2026-12-07T12:44:33 [V7.6.1]
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-08T15:36:56 [V7.6.1]
 #   In case of problem, please report to:	cds-question@unistra.fr
 #
 #
 #Coosys	J2000:	eq_FK5 J2000
 #INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
-#INFO	request_date=2026-12-07T12:44:34	  Query execution date
-#INFO	request=https://vizier.idia.ac.za/viz-bin/asu-tsv?-source=B%2Fsbx&-c=238.718844+-49.744407&-c.rs=3.0&-out=%2A%2A&-out.max=20&-out.add=_r&-sort=_r&-oc.form=dec	  Full request URL
+#INFO	request_date=2026-12-08T15:36:56	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=B%2Fsbx&-c=238.718844+-49.744407&-c.rs=3.0&-out=%2A%2A&-out.max=20&-out.add=_r&-sort=_r&-oc.form=dec	  Full request URL
 #INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
 #INFO	server_software=VizieR/7.6.1	  Software version
 #INFO	publisher=CDS	  Data centre that produced the VOTable
-#INFO	Error=Table or Catalog not found: B/sbx	
+#INFO	-c=238.718844-49.744407,rs=3.	
+#Constraint -oc.form=dec
+
+#RESOURCE=yCat_102044
+#Name: B/sbx
+#Title: The eXtended Catalogue of Spectroscopic Binary Orbits (Merle+, 2026-)
+#INFO	ivoid=ivo://cds.vizier/b/sbx	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/b/sbx	    IVOID of underlying data collection
+#INFO	creator=Merle	    First author or institution
+#INFO	cites=bibcode:2026MNRAS.547ag351M	    Article or Data origin sources
+#INFO	journal=MNRA	    Journal name
+#INFO	original_date=2026	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/B/sbx	    Dataset landing page
+#INFO	publication_date=2026-09-17	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Coosys	H:	ICRS
+#Table	B_sbx_systems:
+#Name: B/sbx/systems
+#Title: Position, magnitudes and spectral types (\originalcolumnnames)
+#Column	_r	(F5.3)	Distance from center (238.71884399999999005-49.744407000000009589)[ICRS], at Epoch of catalog (Epoch)	[ucd=pos.angDistance]
+#Column	recno	(I4)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	Seq	(I4)	[1/4080] System Number (sn)	[ucd=meta.id;meta.main]
+#Column	RA_ICRS	(F21.17)	[0.01/359.72] Right Ascension at Epoch "Epoch" (ICRS) (ra)	[ucd=pos.eq.ra;meta.main]
+#Column	e_RA_ICRS	(D14.10)	[0.0/72.36]? Error on RA (ra_error)	[ucd=stat.error;pos.eq.ra]
+#Column	DE_ICRS	(F22.18)	[-87.06/89.27] Declination at Epoch "Epoch" (ICRS) (dec)	[ucd=pos.eq.dec;meta.main]
+#Column	e_DE_ICRS	(D14.10)	[0.0/38.69]? Error on DE (dec_error)	[ucd=stat.error;pos.eq.dec]
+#Column	Epoch	(F7.2)	[1991.25/2016.0] Epoch of position measurement (position_epoch)	[ucd=time.epoch]
+#Column	RefPos	(A19)	Source of position data (position_source)	[ucd=meta.bib;pos]
+#Column	Comp	(A7)	? Component identifier for the system (component)	[ucd=meta.id.part]
+#Column	mag1	(D11.7)	[-1.46/22.77]? Magnitude 1 (mag1)	[ucd=phot.mag]
+#Column	r_mag1	(A19)	? Source of Magnitude 1 data (mag1_source)	[ucd=meta.bib;phot.mag]
+#Column	band1	(A1)	? Photometric band for Magnitude 1 (band1)	[ucd=instr.bandpass]
+#Column	SpType1	(A28)	? Spectral type 1 (st1)	[ucd=src.spType]
+#Column	r_SpType1	(A19)	? Bibliographic reference for spectral type 1 (st1_bibcode)	[ucd=meta.bib.bibcode]
+#Column	mag2	(F7.3)	[1.33/19.7]? Magnitude 2 (mag2)	[ucd=phot.mag]
+#Column	r_mag2	(A19)	? Source of Magnitude 2 data (mag2_source)	[ucd=meta.bib;phot.mag]
+#Column	band2	(A1)	? Photometric band for Magnitude 2 (band2)	[ucd=instr.bandpass]
+#Column	SpType2	(A8)	? Spectral type 2 (st2)	[ucd=src.spType]
+#Column	r_SpType2	(A19)	? Bibliographic reference for spectral type 2 (st2_bibcode)	[ucd=meta.bib.bibcode]
+#Column	Plx	(D15.10)	[-1.33/743.0]? Stellar parallax (parallax)	[ucd=pos.parallax]
+#Column	e_Plx	(D13.10)	[0.0/4.85]? Error on parallax (parallax_error)	[ucd=stat.error;pos.parallax]
+#Column	r_Plx	(A19)	? Source of parallax data (parallax_source)	[ucd=meta.bib;pos.parallax]
+#Column	pmRA	(D16.10)	[-3678.19/3468.26]? Proper motion in Right Ascension (pmra)	[ucd=pos.pm;pos.eq.ra]
+#Column	e_pmRA	(D15.10)	[0.0/100.0]? Error in proper motion in Right Ascension (pmra_error)	[ucd=stat.error;pos.pm;pos.eq.ra]
+#Column	pmDE	(D16.10)	[-1677.83/1180.98]? Proper motion in Right Ascension (pmdec)	[ucd=pos.pm;pos.eq.dec]
+#Column	e_pmDE	(D15.10)	[0.0/100.0]? Error in proper motion in Declination (pmdec_error)	[ucd=stat.error;pos.pm;pos.eq.dec]
+#Column	EpochPm	(F8.2)	[1991.25/2016.0]? Epoch of proper motion measurement (pm_epoch)	[ucd=time.epoch]
+#Column	RefPM	(A19)	? Source of proper motion data (pm_source)	[ucd=meta.bib;pos.pm]
+#Column	Pos1900	(A10)	? Legacy coordinates for epoch 1900 (coordinates_1900_legacy)	[ucd=pos.eq]
+#Column	Pos2000	(A32)	? Legacy coordinates for epoch 2000 (coordinates_2000_legacy)	[ucd=pos.eq]
+#Column	family	(A16)	? Array of system family members (family)	[ucd=meta.id.parent]
+#Column	parent	(I4)	[123/4078]? Parent SBX system number (parent)	[ucd=meta.id.parent]
+#Column	child1	(I4)	[27/4076]? First child SBX system number (child1)	[ucd=meta.id]
+#Column	child2	(I4)	[373/4077]? Second child SBX system number (child2)	[ucd=meta.id]
+#Column	triple	(I1)	? 'True' if SBX system is part of a triple configuration (in_triple)	[ucd=meta.id.part]
+#Column	quadruple	(I1)	? 'True' if SBX system is part of a quadruple configuration (in_quadruple)	[ucd=meta.id.part]
+#Column	highOrder	(I1)	? 'True' if SBX system is part of a high-order multiple configuration (in_high_order)	[ucd=meta.id.part]
+#Column	SB9Dup	(I4)	[2169/3779]? SB9 system number of the duplicate entry (sn_duplicate)	[ucd=meta.number]
+#Column	Simbad	(A9)	Simbad Name (not part of original data)	[ucd=meta.ref]
+#Column	SBX	(A3)	Link to SBX database  (column added by CDS)	[ucd=meta.ref.url]
+#Column	_RAicrs	(F10)	Right Ascension (ICRS, epoch 2000) computed by CDS	[ucd=pos.eq.ra]
+#Column	_DEicrs	(F10)	Declination (ICRS, epoch 2000) computed by CDS	[ucd=pos.eq.dec]

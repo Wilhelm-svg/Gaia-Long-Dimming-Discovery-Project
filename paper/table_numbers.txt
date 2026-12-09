@@ -1,0 +1,39 @@
+L3 coordinates:
+          source_id        ra       dec
+5190216502588253568 125.11517 -85.45149
+3091265538355830144 123.76648   3.09138
+3482386700806834304 173.04312 -29.02302
+4544483906394740864 254.90124  12.96130
+3296421282678681344  72.69543  13.43437
+4481997904678998912 273.09076   9.37923
+6175206194670145024 207.60053 -29.82548
+6125227275168177792 181.48674 -52.75457
+
+tier A flags: {'': 7496, 'halo_vtan_gt_200': 86, 'IFMR_violation_HSC570': 1}
+
+Tier A by channel and host-mass bin:
+       channel  m1_bin    n  purity    med_e  expected
+   wd_amrf_fgk 0.4-0.5  404    0.94 0.083821     380.0
+   wd_amrf_fgk 0.5-0.6 1133    0.86 0.089781     974.0
+   wd_amrf_fgk 0.6-0.7 1991    0.84 0.091334    1672.0
+   wd_amrf_fgk 0.7-0.8  574    0.64 0.104803     367.0
+ wd_amrf_loose 0.2-0.3  104    0.22 0.151360      23.0
+ wd_amrf_loose 0.3-0.4  240    0.30 0.152310      72.0
+ wd_amrf_loose 0.4-0.5  515    0.26 0.164880     134.0
+ wd_amrf_loose 0.5-0.6 1051    0.28 0.158645     294.0
+ wd_amrf_loose 0.6-0.7 1038    0.29 0.170326     301.0
+ wd_amrf_loose 0.7-0.8  310    0.17 0.216866      53.0
+wd_amrf_mdwarf 0.2-0.3   42    1.01 0.081003      42.0
+wd_amrf_mdwarf 0.3-0.4  181    1.00 0.084522     181.0
+
+Tier A total 7583, expected real 4493
+
+triples in master 1739; inner types {'EB': 1098, 'SB1': 641}
+
+sdB orbits in master 320; median e 0.174; P range 314-1920
+
+all candidates 13991 (master 13989 + 2 L3/L2 not in master); multi-list in master 133; L3/L2 already in master 11
+
+claim levels: {'L0': 4978, 'L1': 8969, 'L2': 36, 'L3': 8}
+
+zenodo records shipped: 469

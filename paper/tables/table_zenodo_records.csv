@@ -1,0 +1,470 @@
+recid,n_ids,n_ours,title
+24930387,2657,382,The m1 = 0.65 / m2 = NULL Trap in Gaia DR4 nss_masses for White Dwarfs and an All-Sky Cooling-Track Census of 649 Detach
+24930423,686,380,"Complete Day-4 Gaia DR4 All-Sky White-Dwarf Orbital Census (685 Stars, 920 Solutions), Flat m1 = 0.65 M_sun Audit, CatWI"
+24886963,121228,180,Neutron-star and mass-gap candidates among Gaia DR4 astrometric binaries: a first look with independent epoch re-fits
+24930395,450,177,"The gaiadr4.nss_masses Hot Subdwarf Omission Blind Spot, the P ~ 91 d Scan-Law Alias Trap, and an Evolutionary Eccentric"
+25003775,114873,98,gaia-orbit-transits: Gaia binary orbits and Gaia DR4 epoch velocities tested against TESS eclipses and transits
+24883529,2059,78,Five Gaia DR4 dwarfs with dark companions near the Chandrasekhar mass
+24932095,7554,75,"All-Sky Gaia DR4 Dark Compact-Remnant Census: eROSITA X-Ray Mass-Gap Candidates, Live TESS Inner-Triple Resolution, and "
+24783628,1110978,58,"Gaia DR4 Montréal hackday data: nearby-star samples, white dwarfs, ultracool dwarfs, and photometric sequences"
+24810179,218,42,Independent cross-check of the oddball-worlds Gaia DR4 dark-companion candidate list
+24819951,255,41,Archival FEROS velocities agree with the Gaia DR4 orbit of the 1.5 Msun dark-companion candidate Gaia DR4 66875415734167
+24930428,1031,27,"Post-Mass-Transfer Circularization, Jensen 2+1 Main-Sequence Convexity Bounds, and a Direct GALEX Far-UV Thermometer for"
+24863414,78,25,gamerbooker/gaia-dr4-compact-companions: v1.2.0 — Final Dual-Referee Hardened RNAAS Release
+24774007,9953,21,Results: pre-registered predictions for Gaia DR4 scored against the release
+24739415,13919,21,"Pre-registered predictions for Gaia DR4: dark companions, nearby-planet masses, astrometric microlensing and white-dwarf"
+24886983,101678,21,"The EMONT Catalog of 100,000 New Eclipsing Binaries (GOLD v1.1)"
+24943347,51117,18,Gaia DR4 Fading Stars: an all-sky search of Gaia DR4 epoch photometry for long-duration stellar dimming events
+24955441,560,18,"All-Sky Gaia DR4 Hierarchical Eclipsing Triples, Binary Pulsator Orbits, and the 81.1% Pulsation-Solution Contamination "
+24910217,115,14,Four Bright or Southern Gaia DR4 Dwarfs with Dark Companions near and above the Chandrasekhar Mass
+24955314,169,14,"Three Unclaimed Dark Compact-Object Companions in Gaia DR4 (Gaia DR4 5750619883999186176, 3120657648832037504, and 53905"
+24903799,45073,13,"The Gaia DR4 Multi-Frontier Open Discovery Compendium (v1.0): Wide-Binary Gravity, Astrometric Microlensing Compact Obje"
+24930973,113,13,"Twelve Faint-Sky Gaia DR4 Discoveries: Coupled Optical-Infrared Dusty Dippers, Kicked Halo Dark-Companion Orbits, and Su"
+24955467,34,13,All-Sky Gaia DR4 Discovery of Nine Wide-Orbit Hot Subdwarf (sdOB/sdB) + Dark Compact-Remnant Binaries Bridging the Chand
+24930361,36,12,Fifteen Uncatalogued Gaia DR4 Dormant Neutron Star and Lower-Mass-Gap Binary Candidates (AS-006)
+24969918,1394,12,Two dark-companion candidates above the white dwarf mass limit in Gaia DR4 astrometric binaries
+24867624,11737,11,"The Unified Acoustic-Piezoelectric Spacetime Model: Non-Linear Strain Dynamics, Soliton Matter, and the Non-Singular Cos"
+24930975,142,11,"Twelve All-Sky Gaia DR4 Multi-Frontier Discoveries: Dormant Neutron-Star and Mass-Gap Binaries, Western eRASS1 X-Ray Com"
+24881199,85873,9,Replication Data and Code for: Orbital Pulsation-Modulated Variability-Induced Motion in Gaia DR4 and a Geometric Orbita
+24615588,66586,9,Pre-registration of a confirmatory analysis: eclipses at the conjunctions predicted by near-edge-on Gaia DR4 astrometric
+24955450,513,9,All-Sky Gaia DR4 3D Tilted Kozai-Lidov Triple Star Systems (nss_multiple_orbits_supp) and Disk-Carving Eccentric Young S
+24955480,364,9,All-Sky Gaia DR4 Census of Two Black-Hole Catalog Blind Spots: Five Twin-MS-Excluded Lower-Mass-Gap M/K-Dwarf Binaries a
+24857121,7027,8,TESS planet candidates with Gaia DR4 binary orbits at the transit period (data and code)
+24747494,44135,7,"Technosignatures in the Earth Transit Zone: Preregistration Materials (Samples, Code, Logs) Archived Before Gaia DR4"
+24930978,294,7,"Four Dark AstroSpectroSB1 Red-Giant Binaries, Six Hierarchical Triples, and Six All-Sky Anomaly Populations Discovered A"
+24609160,3993,7,Synthetic Starlight: Forward Modeling Blended White Dwarf–Main-Sequence Physics to Discover Hidden Binaries in Gaia DR3
+24782569,170107,6,"How many Euclid DR1 quasar candidates does Gaia DR4 show to be stars? A prediction frozen before DR4, and its grading"
+24946743,3062,6,Eclipse-timing confirmation of Gaia DR4 astrometric orbits: 9 eclipsing binaries in hierarchical triples and 6 further c
+24807017,1641,5,"Data and code for ""SDSS J103912.92+173913.4: A Gaia DR4 Edge-On 719 Day White Dwarf-Dark Remnant Binary Candidate"""
+24784851,841,5,"Eclipse Timing of Gaia DR4 Outer Orbits: One Confirmed Hierarchical Triple, Two Probable and One Candidate"
+24764959,7,5,Six Dormant Neutron Star and Lower Mass-Gap Compact Object Candidates Orbiting Main-Sequence Stars in Gaia DR4
+24930413,245,5,"The Gaia DR4 nss_masses Phantom Black-Hole Zoo: 2,474 M_sun Be-Star SB1 Artifacts, 157,764 Negative Flux Ratios, Explici"
+24961410,3962,5,Eclipse-timing confirmation of Gaia DR4 astrometric orbits II: 13 more eclipsing binaries in hierarchical triples and 7 
+24930409,6273,4,"Internal Self-Contradiction, 94.3% Catalog Turnover, 80 Hierarchical Triples, and Chromatic-Dilution Separation of Strip"
+24917498,5279,4,"The distant sky: the Hubble tension, the quasar dipole, bulk flows, the 21-cm line and cosmic birefringence read with MM"
+24547891,3443,4,Gaia DR3 orbital predictions and TESS eclipse detections for long-period companions (deposited before Gaia DR4)
+24962371,111,4,Gaia DR4 Wave 6: An Unclaimed 275 pc Eccentric 1.40 M_sun Dark Compact Companion Candidate (Gaia DR4 7785921009746688) a
+24963107,1976,4,Reproduction package for the self-lensing white dwarf binary CPD-76 472
+24720702,910,4,"Data and code for ""A 2.06 hr Irradiated Companion Candidate near the Hydrogen-Burning Limit Orbiting the White Dwarf WDJ"
+24881625,24701,3,"shikharsehgal1/tess-gaia-dr4-candidates: v1.2: corrected depths/radii, rerun checks, revised paper"
+24930369,709,3,"All-Sky Gaia DR4 x 8-Year TESS Relativistic Self-Lensing Census, Ephemeris Proof, and Luminous-Companion Contamination i"
+24867256,6877,3,"SearchChev catalogue, version 2: periodic variables among Gaia DR3 stars without a variability result (6,843 stars, 38 n"
+24985641,6340,3,"A search of 164,119 long-period Gaia DR3 orbits for eclipses in ASAS-SN and ZTF light curves: catalogue, verdicts and co"
+24958648,33,3,Independent Gaia DR4 Epoch-Astrometry Refits of Three Catalogued Compact-Remnant Candidates Outside DPAC's Black Hole Ta
+24955482,119,2,"All-Sky Gaia DR4 and eROSITA eRASS1 Census of Quiescent X-Ray Lower-Mass-Gap Red Giants, Galactic-Halo Compact Binaries,"
+24988741,15,2,A Complete All-Sky Gaia DR4 Thiele-Innes Census of Fifteen Dark Compact-Object Binary Candidates Orbiting White Dwarfs a
+24881307,671,2,"Replication Data and Code for: Astrometric-Spectroscopic Audits of Gaia DR4 Black Hole Candidates, an Archive Classifica"
+24955318,47,2,SDSS J023012.18-010106.8: An Uncataloged Hierarchical 5-Star Quintuple System ((Aa+Ab)+Ac)+(Ba+Bb) in Gaia DR4
+24888142,2628,2,Gaia DR4 and the Resoeccentric Hypothesis: A Pre-Print Resolution Route Under Real Data
+25009919,9211,2,"Gaia DR4 notes, 2026"
+24805011,193,2,Gaia DR4 Candidate Dark-Companion Binaries Around Main-Sequence Stars (RNAAS Preprints and Offline Reproducibility Packa
+24985622,130,2,Ninety-eight Gaia DR3 spectroscopic binaries tied to their TESS light curves by orbital phase
+24825014,902,2,Gaia DR4 3557553645007308800: data and code for an astrometry-only candidate dark companion of about 1.3 solar masses (s
+24851258,136,2,The Gaia DR4 planet candidate around the white dwarf Stein 2051 B is the binary's own orbital motion
+24905796,12,1,"Independent epoch-level re-fits of Gaia DR4 dark-companion candidates: four not previously reported, and five reported e"
+24788846,58505,1,"The dynamics of MM: Einstein's weak field, Friedmann's cosmology, and a boundary set by the Galaxy, with a registered te"
+24912343,6631,1,"Six long, previously unreported dimming events in Gaia DR4 epoch photometry"
+24773408,3604,1,Testing the predicted 0.72 pc encounter of 2MASS J13512574−0732369 with the Sun using Gaia DR4
+24773378,10,1,Eight Dark Chandrasekhar-Mass Compact Objects and Ultra-Massive White Dwarfs Orbiting Low-Mass Main-Sequence Dwarfs in G
+24610825,27787,1,Sealed prediction for Gaia DR4 radial velocities
+24955469,282,1,"The 99.98% Fake Ultra-Metal-Poor Trap in Gaia DR4 ap_rvs, First 3D Binary Orbit of Halo Standard HD 186478, Non-VSX Zeta"
+24503726,1450,1,PRIMEX-30 (V7.5) Software & Kinematic Analysis of 725 Wide Binary Systems (Gaia DR3) for Testing the R30 Model / Logicie
+24892993,3,1,Gaia DR4 3723361785181985280: A 647.7-Day Binary Hosting a 1.68 Solar-Mass Dark Companion Candidate
+24773766,2945,1,"Direct 3D Detection of Coplanar Disk Fragmentation, Node-Invariant von Zeipel-Lidov-Kozai Eccentricity Excitation, and S"
+24843960,1487,1,"Data and code for ""Gaia DR4 1416559074116556032: A 194 pc M-Dwarf–Dark Compact Companion Binary Candidate"""
+24843958,2,1,"Data and code for ""PHL 1040 (HE 0131+0149): A 45.5-Day Double White Dwarf Solved by Gaia DR4, UVES, and Composite SED"""
+24989743,367,1,Gaia DR4 check of 74 confirmed blended doubly eclipsing candidates
+24843956,8273,1,"Data and code for ""Gaia DR4 230386551181246208 + 230386546885708544: A 121 pc Hierarchical Triple White Dwarf Candidate"""
+24969465,7,1,"Data and verification bundle for ""A Massive Dark Compact Companion in a 1004-Day Astrometric Orbit Around the Hot Subdwa"
+24988884,4,1,Four White-Dwarf + Massive Dark-Companion Astrometric Binaries (m2 >= 0.80--1.12 Solar Masses) from Gaia DR4 Thiele-Inne
+24980773,616,1,A long-period dark-companion candidate from Gaia DR4 epoch astrometry: Gaia DR4 1003804779871935744
+24980823,38,1,"Wide-Triple-Anchored Dark Compact Remnant Gaia DR4 1319279645410447744 (2.13-2.32 M_sun), All-Sky Discovery of Uncatalog"
+24981391,4542,1,Frozen-Results Verification and Analysis-Script Package for: Empirical 2D Anisotropic Calibration of Bright-Neighbor Sys
+24988804,4,1,Four Ultra-Nearby (12.6--35.9 pc) Multi-Orbit White-Dwarf Sub-Stellar and Double-Degenerate Binary Candidates from a Com
+24878053,23072,1,"Optical fading of white dwarfs in Gaia DR4: light curves, image measurements, reduction scripts, and prior-report search"
+24992306,2,1,Gaia DR4 5222132267128185472: A 54.4-Day Compact-Object Candidate Binary Investigated with Four Space Telescopes
+24904920,20,1,"Closing Gaia DR4 Compact-Star Variability Blind Spots (4.86 s to 66 Months): Episodic-Dipping White Dwarfs, Ultra-Short-"
+24967042,37,1,Gaia DR4 Clean Partial-Arc Dark-Companion (Dormant Black Hole) Candidates
+24653839,0,0,Hot subdwarf binary detection via Machine Learning on a large Gaia XP spectra sample: high-resolution VUES follow-up ben
+24661491,0,0,Две ставки до выхода Gaia DR4: где сойдутся физики в споре о гравитации и кто первым проверит сигнал тёмной материи
+24665640,0,0,"Pre-registration: The Unified Score applied to four open problems — wide binaries, dark matter, X17, neutron lifetime (F"
+24667539,0,0,"The a0 Law with Cold Dark Energy Counted Once: the Form the Record Closes On, Its Gates, and What Stays Open (Working No"
+24669112,0,0,Full-Catalog Astrometric Binary Asteroid Search in the ESA Gaia Focused Product Release (Devine 2026)
+24669458,0,0,Our own wide-binary test of F61 on Gaia DR4: method sealed before the data (gravity stays inverse-square at low accelera
+24669883,0,0,"The laws write the outcome for wide binaries: pre-registered forecast F72, sealed before Gaia DR4"
+24675348,1003,0,"TIC 300560295: a candidate triple star with deepening eclipses, a three-star orbit model and forecasts made before Gaia "
+24692652,0,0,Data analysis for upcoming Gaia DR4
+24693432,0,0,Analysis for gaia dr4 part 2
+24693815,0,0,gaiabh: conservative dark-companion mass limits from partial Gaia DR4 astrometric orbits
+24694981,108,0,"TIC 93622019.01: a vetted giant-planet candidate on an F-type star in TESS data, first flagged by Gaia DR3 (Transit Tria"
+24695882,0,0,"Quantum Vibrational Relativity(QVR): One Conformal Coupling for Galactic Dynamics, Cosmic Expansion and Gravitational De"
+24697102,0,0,wideprior plan v5: pre-registered Gaia DR4 wide-binary test of gravity (freeze prereg-v5)
+24698956,0,0,Explainable AI for Gaia: Rapid Stellar Classification and Extinction Mapping
+24699649,0,0,"To Perfection: Space as an Energetic Field, Time as an Information Substrate"
+24699754,14608,0,Causal Memory Gravity II: Unified Cosmology and Galactic Dynamics with a DPN-Saturated SEM-RAR Response
+24707647,4,0,Foundations of Toroidal Scale Mechanics
+24712608,0,0,The Spanish REG - Coordination for DR4
+24715017,0,0,Unitivity - No - Six Month Predictions 2026-11-30
+24717171,0,0,"Analysis for upcoming Gaia DR4 , part 5"
+24718433,0,0,Preregistration: wide binaries in Gaia DR4 as a test of the 4D-fall model r7f (frozen r17)
+24723182,31,0,"Sealed reading rules for Gaia DR4: arrival-epoch position of Proxima Centauri b (ALMANAC, prepared before the DR4 releas"
+24723735,0,0,Background-Field Gradient Gravity Predicts a Monotonically Growing Wide-Binary Signal Before Gaia DR4: A First-Principle
+24723891,0,0,Background-Field Gradient Gravity: Origin of Universal Gravitation and a Test with the SPARC Sample
+24728410,0,0,Pre-registration: quantitative predictions for the wide-binary orientation test (Gaia DR4)
+24729653,95,0,Pre-registration: Density Field Dynamics predictions for wide binary stars in Gaia DR4 (frozen 30 November 2026)
+24729923,2,0,Two clocks for white dwarf cooling: Testing the reach of neon-distillation predictions in wide binaries
+24737005,1,0,"Eclipsing binaries, eclipsing-binary candidates and new variable stars from a TESS light-curve search"
+24738581,0,0,"The Entangled-Instance Framework: dark energy from a finite branching budget, the radial acceleration relation from comp"
+24740376,0,0,"One interpolating function for SPARC, the Solar System and wide binaries: external fields, inherited tensions and a pre-"
+24742583,1,0,"Pre-registration: blind search for hidden companions in Gaia DR4 epoch astrometry (gaia-orbits, gate 5 and dated note be"
+24743746,0,0,"Predictions fixed before the Gaia fourth data release: satellite dwarf galaxies, wide binary stars, and the Milky Way"
+24744952,0,0,"First-look measurement of wide-binary relative velocities in Gaia DR4, set against the minimum-jump prediction: method f"
+24745092,3,0,"Gaia DR4 Day-0 Pre-Release Blind Protocol (v1): GaiaDR4-ManifoldAE Anomaly Ranking, ESA Catalogue Audit, and Archive-Res"
+24745378,0,0,"SIT 82 and Fork F2f: Registered Gaia DR4 Wide-Binary Population Prediction (v8, Frozen 26 November 2026)"
+24745399,242,0,Super Information Theory (SIT) Companion Evidence Papers (Record 2: Papers I-III and V-VIII; Supplement to Frozen Twelve
+24745704,1541,0,"Late cosmic acceleration as a reading of the observer's clock: with Ω_c/Ω_b = 3√3, a unit that shrinks into the past giv"
+24745711,3196,0,Is one acceleration scale enough? cH₀/6 from diffuse galaxies to the Local Group
+24745744,4,0,Gaia DR4 tests of a low-acceleration anomaly in wide binaries: analysis plan of August 2026 with the table of outcomes s
+24746017,1,0,"Gaia DR4: two sealed commitments made before the data release, public receipts and verification"
+24746097,3,0,"Gaia DR4 Day-0 Pre-Release Blind Protocol (v1): GaiaDR4-ManifoldAE Anomaly Ranking, ESA Catalogue Audit, and Archive-Res"
+24748262,59,0,"Many known numbers, one reading: a census of the constants touched by a two-mirror geometry, with a registered predictio"
+24748282,1306,0,"El Gordo and the first galaxies read with MM: a cluster mass from its baryons, one step for eight JWST surveys, and a mi"
+24749625,865266,0,gaia-dpci/GaiaXPy: GaiaXPy v3.0.0
+24749661,1327,0,Can one reading rule account for the structure of the Standard Model? A compatibility map with registered checks
+24751143,9,0,Two-Height Galactic and Reserved External-Galaxy Protocol for Testing Conservative Disc-Gravity Laws (Stage 1 Outcome-Bl
+24752486,18,0,HD 45665 b (HIP 30729 b): A 3.85 Jupiter-Mass Cold Giant Planet Candidate in a Debris-Disk Solar-Twin System from Joint 
+24752647,20,0,Ten candidate dormant neutron stars in wide orbits around main-sequence stars from Gaia DR4 epoch astrometry and radial 
+24752747,13,0,Premise A Is a Unit: the Length Behind kappa = 1/2 Exists Only If the Vacuum's Source Is Counted per Steradian
+24754070,4299,0,"Data and code for ""Multi-Archive Re-Evaluation of the 0.974″ (8.12 kpc) z=1.25 Dual-Quasar Candidate J0900-0227 with Gai"
+24755969,11178,0,Predicting which stellar pairs will change rank with Gaia DR4: preregistered forecasts and complete prospective evaluati
+24756704,0,0,Where does the Milky Way's extra restoring field reside? A prospective four-force diagnostic (SIT 82 companion)
+24758102,3116,0,Full-cycle stability of bright stellar-plane markers: data and code
+24758712,351,0,Two New Cold Giant Planet Candidates from Gaia DR4 Epoch Astrometry and Hipparcos-Gaia Proper Motion Anomalies: HD 17591
+24761297,8650,0,Gaia DR4 Characterization of the Variable Extreme-Dust K5 Dwarf Gaia DR3 5628404318169472 (AllWISE J025411.56+055258.2)
+24763220,5805,0,Gaia DR4 Scored as Registered: Wide Binaries and the Milky Way Against Rows Fixed Before the Data
+24763442,95089,0,Empirical Validation of the Vacuum Condensate Hydrodynamics (VCH) Framework Using Gaia Data Release 4
+24764094,0,0,"Gaia DR5 Pre-registration, Filed Before Gaia DR5: The Clean-Astrometry Wide-Binary Subset (gamma = 1.0725 / 1.0900)"
+24764103,0,0,Closure Statement after Gaia DR4 (2026-12-02): What the Registered Results Leave Open
+24764616,0,0,A Multi-benchmark Validation of the Gaia DR4 astrometric systematics
+24764738,0,0,An Independent Test of the Gaia DR4 Parallax Bias at Bright Magnitudes
+24764961,1,0,HD 97841 (AB)b: A Coplanar 9.4 M_Jup Circumbinary Giant Planet Candidate Around a Bright (V=8.37) 40.92-Day Eclipsing Tw
+24765677,2183,0,"Simultaneous Joint Astrometric and Radial-Velocity 3D Orbits for 15 Uncataloged Binaries, Brown Dwarfs, and Dark Compact"
+24765828,67327,0,Covariant Relativistic Formulation and Cosmological Structure Growth of Vacuum Condensate Hydrodynamics
+24767223,31634,0,First-look measurement of wide-binary relative velocities in Gaia DR4: result of the method fixed before the release
+24768327,2,0,Revisiting the Orbit and Companion Mass of LB-1 with Gaia DR4 Epoch Astrometry
+24768686,16,0,Gaia DR4 Orbital and Mass Constraints on 14 Binaries Proposed to Host Black Holes
+24770424,0,0,Pre-registration: Do planetary orbits align with the CMB axis of evil? (Gaia DR4)
+24771338,264,0,New eclipsing binaries from a TESS full-frame-image search: 42 objects
+24771367,1113,0,Preregistered Gaia DR4 reliability test of faint TESS FFI periodic signals
+24771559,95,0,Out-of-sample transit timing of WASP-4 b
+24771867,7,0,Four Isolated Dark Compact-Object Candidates and Two Free-Floating Brown Dwarfs Weighed by Joint Gaia DR4 Astrometric Mi
+24771869,5,0,Four Bright Undiscovered Eclipsing Binaries and an Orbital Period Revision for HD 97841 from Gaia DR4 and NASA TESS
+24772311,6,0,Six Gravitationally Unbound Hypervelocity Wide Binaries in Gaia DR4: Challenging Hills-Mechanism and Supernova-Kick Ejec
+24772634,652,0,An elongated comoving group towards Andromeda and Triangulum with radial velocities predicted before Gaia DR4
+24772896,3,0,"Three New Gaia DR4 Circumbinary Giant Planet and Brown Dwarf Candidates Unlisted in the ESA Exoplanet Catalog, Headlined"
+24773530,9165,0,"Three-Dimensional Galactic Tomography of Conservative Disc-Gravity Laws: Identical-Rotation Vertical Tests, Depolarizati"
+24774191,61,0,"Beas stellar stream: members, track fits, and stream frame"
+24774582,2329,0,Testing Orbital Fits on Held-Out Gaia DR4 Astrometry of HD 111232 and HD 175167
+24774733,344,0,Testing the Mass of HIP 66074 b with Gaia DR4 Epoch Astrometry
+24778633,3853,0,Independent Eclipse-Timing Evidence for a Tertiary Orbit around ASAS J051837−5803.2
+24782161,0,0,"The Bare a0 Law Made Relativistic: One Action, Which Fails the Solar System at Rest, Goes Newtonian in Motion and Is Unh"
+24785335,47,0,Four candidate mass-gap compact companions to giant stars from Gaia DR4
+24785400,2599,0,esa/gaia-supdate: Gaia DR4 version
+24787790,1620,0,Gaia DR4-1k-quasars-selection
+24788766,321,0,Can the mirror of MM be read as the parity that solves the strong CP problem? Testing a critical Higgs quartic where the
+24788767,37,0,"A century-old question, one answer: where the quantum phase lives and what observing does"
+24788776,297,0,"From light to mass, and from mass to gravitons: the light cone, the bosons, a 16-microgram cat, Penrose's question and t"
+24793914,3177,0,"Gaia DR4 epoch astrometry does not confirm GJ 896 A b: code, data extract and results"
+24798411,0,0,Disentangling Astrometric Jitter from Low-Acceleration Gravity in Gaia DR3 Wide Binaries: A Monte Carlo and Shifted-Sky 
+24798450,68719,0,"Scoring a pre-registered forecast of Gaia DR4 astrometric detections around nearby K and M dwarfs: code, outputs and rec"
+24798824,12139,0,"What Carries the Gaia DR4 Wide-Binary Excess? A Flat Offset Already Present at High Acceleration, Tied to the Fainter St"
+24801501,1,0,WD 1917+386: A Gaia astrometric prediction for a candidate unseen companion
+24801732,0,0,NESS distances: Gaia DR4 neighbour fields for the NESS association step (catalogue v2)
+24803018,45,0,"Gaia DR4 Publication Suite (December 2026): Six Peer-Audited Manuscripts, Rebuilt Vector Figures, Electronic Catalogs, a"
+24806222,0,0,"Light Stands Still in Time, Matter Is a Clock (V8): Verification Code, Results, Figures and the Gaia DR4 Protocol"
+24807932,0,0,HD 170312: a bright eclipsing binary with a period of 68.95 days
+24807968,25,0,Checking a Public Hidden-Triple Veto on the Gaia DR4 Wide Binaries: the Multiple-Star Tables and RUWE Barely Move the Ve
+24808043,0,0,"Gaia DR4: first measurements, registered and post hoc"
+24810722,0,0,A Gaia DR4 acceleration-and-jerk candidate companion to the TESS planet host TOI-5532
+24811850,4248,0,PHANTOM Candidate TIC 267810977: A 1.72039-Day Transiting Small-Planet Candidate Around a K Dwarf in TESS Photometry
+24812458,14873,0,"Gaia DR4 microlensing: a re-check for dark heavy lenses with rules fixed in advance (reproduction, null result on primor"
+24812906,1001,0,Gaia DR4 3798169910636154368: data and code for a candidate 1.4 solar-mass dark companion (RNAAS note)
+24815787,126,0,"Data for ""WDJ083231.55-040806.97: A 7.20 hr Rotating Cool DQ White Dwarf with Phase-Modulated C2 Swan Absorption"""
+24816404,7123,0,Two decades of archival astrometry for the candidate outer association of 2MASS J14093388−6756545
+24817700,0,0,"Data and code for ""A CCD-row-dependent G-band offset in Gaia DR4 epoch photometry during 2015 May 8–12 (OBMT revolutions"
+24817706,35,0,"Data and code for ""Eclipse Timing Variations in Gaia DR4 Photometry Phased to Gaia DR4 Outer Orbits: 13 New Candidate Co"
+24818758,2,0,"Data and code for ""Periods and Likely Nature of Two Short-Period Variable White Dwarfs in Gaia DR4"""
+24822471,457631,0,"Gaia DR4 catalogue, cell measurements, N-body mock tables and code for vertical breathing in the Milky Way bar region"
+24824526,981,0,Gaia DR4 2092824730262458496: data and code for a candidate dark companion of about 1.4 solar masses (submitted to RNAAS
+24829397,0,0,"[? (?→|⇄?) ⇄] ΔC! ⇄ ΔM ⇄ ΔL — Vortex-Driven Emergence from a Super-Infinite Chaos Substrate at a Gödelian Boundary, thro"
+24831894,4060,0,"Code and results for: TESS Photometry of Gaia BH4: Ellipsoidal Variation, Doppler Beaming, and a Search for Self-lensing"
+24832333,0,0,"Gaia DR4, first five days: what our agent runs measured, replicated, and refuted"
+24833009,10,0,dyson-swarm-search: pre-registered search for partial Dyson swarms in Gaia DR4 epoch photometry
+24833481,7,0,ExoPlanetLab: Bayesian orbit fitting of Gaia epoch astrometry and radial velocities
+24836233,1,0,"A deep, year-long, nearly grey fading of the giant star Gaia DR3 5272719079135450880 in 2014–2015 and a possible earlier"
+24837896,2,0,Heavier than Gaia BH3: a 40–60 solar-mass black hole candidate orbiting a metal-poor red giant in Gaia DR4
+24839818,2583,0,"Data and code for ""Gaia DR4 3431656505612377856: A 97 pc Cool White Dwarf--Massive Dark Companion Binary Candidate"""
+24839892,1765,0,"Data and code for ""WD 0252-350: A Gaia DR4 79-Day Halo He+CO Double White Dwarf Candidate"""
+24839925,5742,0,"Data and code for ""Gaia DR4 5958944416543307648: An Unmodeled 2014 Multi-Band Parallax Microlensing Event with a Tentati"
+24842129,254,0,"Variable-star and binary-star results from public survey data, with dated novelty checks"
+24842222,4844,0,"Data, Code, and Preprint for: Five Prioritized Transiting Giant Exoplanet Candidates from Joint Gaia DR4 and Multi-Secto"
+24843133,124,0,Four astrometric microlensing events predicted from Gaia DR4: data and code
+24843286,501,0,"Reproducibility archive for: A Gaia DR4 search for systems of four or more stars, with a candidate seven-star system, TY"
+24843857,38,0,"A Gaia DR4 search for systems of four or more stars, with a candidate seven-star system, TYC 7188-1606-1"
+24844538,0,0,"ATHENA V23.0 [PQC-RJ45]: Deterministic Cognitive Architecture, Q1.14 FPGA Hardware Emulation, and Sovereign Multi-Domain"
+24845834,2,0,"Data and summary script for ""A Five-Year, Six-Magnitude Optical and Mid-Infrared Dimming Event in the Late-K Dwarf Gaia "
+24848142,9729,0,Gaia DR4 Wide Binaries: at Matched Acceleration the Velocity Excess over Newtonian Mock Skies is Larger at 250-500 pc th
+24848383,258,0,The Oort Cloud as an External-Field-Effect Instrument: a Conditional Joint Signature with Gaia DR4
+24848430,53562,0,How well can the position of Proxima Centauri b at a probe's arrival be known before launch?
+24848941,0,0,"Gaia DR4, wide binaries, emergent gravity, hyperelastic spacetime, 9D D-Mesh, low-energy effective action, modified grav"
+24850953,7,0,"Wide binaries in Gaia DR4 as a test of Newtonian gravity against MOND: preregistered protocol and analysis plan, version"
+24850995,30555,0,"Sealed predictions for Gaia DR4: per-star close passages, flyby network and encounter-rate reading rules (WAKE, prepared"
+24851155,265,0,The Gaia DR4 Quasar Glide and the Circular-Orbit Acceleration at the Sun: a Quantified Excess
+24851260,23657,0,"A pre-registered negative result: catalogue X-ray features do not help find spectroscopic binaries among young stars, wi"
+24851369,3236,0,"Data and code for ""Gaia DR4 1361792640455796096: A 34.7 pc Post-Common-Envelope M4V--Cool White Dwarf Binary Candidate"""
+24851371,2287,0,"Data and code for ""CNS5 #181 (WT 1109): A 24.7 pc, 28.2 hr M-Dwarf--White Dwarf Binary in Gaia DR4"""
+24851461,5297,0,"V0349 Cas (Gaia DR4 2008809775475447808): Offline-Reproducible Data, Verification Code, and Preprint"
+24852638,2146,0,"Data, code and verification for: A Previously Unrecognized Mid-T Dwarf (≈T4) at ≈36 pc Identified with Public SPHEREx Sp"
+24853266,994,0,Spurious radial velocities and unbound-star candidates in Gaia DR4: tables and code
+24853431,0,0,"Pre-Registered Zero-Parameter Gravitational Predictions for Euclid DR1, Gaia DR4, and Rubin LSST"
+24853836,9,0,"Nine long-period transiting candidates from lone TESS transits in every QLP sector, with first Gaia DR4 checks"
+24857870,98639,0,"gaia-dr4-planet-yield: pre-registered tests of Gaia DR4 exoplanet and brown-dwarf yield forecasts, companion masses, out"
+24860653,221,0,gaia-dr4-nss-tools: CDN77 Parquet OffsetIndex Reader and Gaia DR4 NSS Verification Tools
+24862331,10,0,Sealed predictions for Gaia DR4 and their check against DR4: faint-end radial velocities of the faintrv sample
+24862564,3,0,Gaia DR4 wide-binary orientation test (OSF 34wxc): pre-unblinding record
+24863345,9,0,Gaia DR4 wide-binary orientation test (OSF 34wxc): unblinded result
+24635603,373,0,"TYC 5957-1619-1 (TIC 48600821): a new multiperiodic δ Scuti star discovered in TESS photometry — discovery report, data "
+24865482,0,0,sky-anomaly: analysis rules and predictions before the first search of Gaia DR4
+24867253,0,0,"Gaia DR4 wide star pairs: the sealed test, the full run, and entangled stars (update record, 5 December 2026)"
+24476694,0,0,A Lense-Thirring QPO Signature in Gaia BH3: A 0.770.770.77 Hz Precession Signal and Spin Constraint a__ = 0.7 \pm 0.13 P
+24991770,31,0,Gaia DR4 1960994248163670912: a black hole candidate of about nine solar masses in a 685-day orbit
+24867803,35,0,NSVS 5923209: eclipse timing of a Gaia DR4 brown-dwarf candidate
+24869212,18233,0,A Single Transit-like Event in the TESS Light Curve of GJ 3702
+24873199,920,0,"Data and code for ""TIC 398268505: An Eccentric M-dwarf Eclipsing Binary in a Gaia DR4 Triple"""
+24873406,3,0,TIC 178484144: a transiting-companion candidate (giant planet or low-mass star) on an evolved F star from TESS full-fram
+24874564,8,0,"Pre-registration, round 3: wide-binary orientation test with a larger Gaia DR4 sample (Emergent Cosmological Homeostasis"
+24876016,0,0,Black holes fall like stars and do not grow with the Universe: two tests with the Gaia DR4 dormant black holes
+24876792,0,0,"Results report, round 3: wide-binary orientation test with a larger Gaia DR4 sample (Emergent Cosmological Homeostasis)"
+24876813,174731,0,Pre-registration: Wide Binaries Beyond 250 pc in Gaia DR4 — Orientation and Boost-Size Tests of Modified Inertia (Emerge
+24991761,1,0,Gaia DR4 2184403324316400128: a tidally stretched star in a 70.7-minute orbit
+24878866,0,0,"Gaia DR4 wide binaries, three days after release: an injection audit, a companion fit without pair velocities, companion"
+24881117,365,0,Replication Data and Code for: CD-56 1162 (TIC 382044802): The Brightest Repeating Self-Lensing and Doppler-Beaming Mass
+24402951,1,0,Gaia DR3 6019286920341931520 (TIC 458320995): A 47.56-Day Single-Lined Spectroscopic Binary with a High Catalogued Mass 
+24881251,450,0,Replication Data and Code for: Paired Gaia DR3-to-DR4 Audit of the Wide-Binary Velocity Tail: Astrometric Baseline Avera
+24881271,5124,0,Replication Data and Code for: Localizing Blazar Optical Cores Relative to VLBI with Exact 1/F Gaia DR4 Epoch Varstromet
+25010233,101,0,"Geometric Signatures of the Enchan Field in Gaia DR3 and DR4 Wide-Binary Dynamics: Fixed Screening, Transition Curvature"
+24881334,296,0,"Replication Data and Code for: Empirical Interlopers, Multi-Pipeline SEA|3A Astrometry, and User-Side DSC-Allosmod Selec"
+24393864,232,0,"Who enforces the laws of physics? No one, if matter is the relation itself"
+24988797,0,0,Spatial–Energetic Constraints on Anomalous Circumstellar Optical Scatterers Using Gaia DR4 Epoch Astrometry and Multiwav
+24885218,2835,0,A Dynamical Mass for Gaia-BDASOI-00595 and a Radial-Velocity Test of Gaia-BDASOI-00961
+24885229,14,0,"Gaia DR4 All-Sky Wide Binaries (<250 pc), Galactic External Field Effect, and Local Tidal Screening in the Covariant IR "
+24885330,49,0,wideprior plan v6: result on Gaia DR4 (registered decision: NEWTON FAVOURED)
+24885341,5928,0,"Close stellar encounters with the Sun in Gaia DR4: results of the pre-registered analysis (HD 7977, Gliese 710, encounte"
+24885343,1,0,Which Gaia DR3 non-single-star solutions survive in Gaia DR4? Results of a pre-registered replication audit
+24885831,0,0,"First-Principles Weyl Tidal Coherence, Deep Gaia DR4 (G < 21) and WDS Speckle Companion Audit, Mass-Scaling Measurement,"
+24988862,30,0,"Space Dealer Study AS-048: The Gaia DR4 nss_resolved_pair Blended-VIM Phantom-IMBH Trap (Up to 525,542 M_sun), Three Unc"
+24989093,1,0,HR 9107 (HD 225239): A Naked-Eye (G = 5.95) Solar-Type Star at 44.7 pc with a 106-Sigma Gaia DR4 Thiele-Innes Orbit Impl
+24887360,268,0,TOI-4647 (TIC 303204165) Inner Super-Earth Candidate c: Public Vetting Bundle and Reproducibility Archive (AS-001)
+24887362,110,0,Gaia DR4 SB2 x TESS Dynamical Stellar Masses and the Short-Period (P <= 5.2 d) RVS Line-Blending Bias (AS-002)
+24887438,0,0,Preregistration: split allegiance and Gaia DR4 wide binaries
+24989349,1,0,TIC 280866395: an eclipsing low-mass binary weighed with its Gaia DR4 astrometric orbit
+24890011,373,0,"Forecast for Gaia Data Release 4: dormant black-hole candidates in binaries, fixed before the release"
+24890326,0,0,Pluto–Charon rotational light curve in Gaia DR4 epoch photometry (2014–2019): frozen analysis plan (SHA-256 fingerprints
+24890338,896,0,"TOI-1754.01: statistical validation, transit timing variations in TESS data, and Gaia DR4 limits on outer companions"
+24890374,485,0,Independent 6-Sector TESS and Gemini-South 8m Zorro Validation Audit of TOI-6284.03 (TIC 286763141) (AS-003)
+24890376,49,0,"Cross-Domain Contradiction Audit of 4,828 TESS Planet Candidates Against Live Gaia DR4 (AS-004)"
+24890378,271,0,"Direct Gaia DR4 3D Coplanarity, In-Plane Eccentricity Heating, and Mass-Boundary Transition of Outer Cold Jupiters and B"
+24891468,1,0,"In a sealed sample, Gaia DR4 seldom repeats faint-end Gaia DR3 radial velocities with |RV| > 150 km/s that external spec"
+24891547,5,0,"Detection and Statistical Validation of Four Additional Transiting Planet Candidates in the TOI-6621, TOI-6558, TOI-5034"
+24891636,288,0,Asteroid Orbital Elements: Cross-Source Systematic-Difference Audit (Gaia DR4 vs JPL vs MPC astorb)
+24892227,0,0,"Plan: how much is Law A's predicted orientation statistic diluted under the round-3 selection? (calculation only, no new"
+24990156,177,0,TIC 141627034: a 4.5-day super-Earth candidate in TESS data (JTEL Transit Exoplanet Lab)
+24894387,6,0,"Erratum to: WAKE: a visitation-statistics atlas of the solar neighbourhood — arrival statistics, an exclusion map, and a"
+24896091,0,0,"Correction notice: wide-binary velocity-boost predictions in Entropy-Response Gravity Papers V, VI, VIII and IX"
+24896571,42,0,Badita 1: TESS and Gaia eclipse photometry of TIC 10959562
+24897893,699,0,"PHANTOM Candidate EPIC 247458708 (TIC 68573783): An 11.662-Day, 1.3-Earth-Radius Transit Candidate Around a Nearby M5 Dw"
+24900125,1,0,"One Postulate for the Galaxy Acceleration Scale: a0 = (1/2) c sqrt(G rho_Lambda), and How It Turns Einstein's 8 pi into "
+24901165,228,0,"The isotropic Schwarzschild relation ψ + Nψ = 2: a counting reading with one transfer postulate, and a closure inside ma"
+24901168,0,0,"URP+D₂ – Kosmische Prognosen 2026 Vier prospektive Resonanz-Vorhersagen für Galaxien, Neutronensterne, Gravitationslinse"
+24902148,717,0,Independent Detection and Gaia DR4 Statistical Validation of TIC 9066956 b (TIC 9066956.01): An Ultra-Short-Period Sub-N
+24902814,5088,0,"Gaia DR3 and DR4 neighbour and variability cross-check of the 148 unconfirmed signals in three prediction tables, with 3"
+24903221,8,0,Pre-registration: the external field effect in wide binaries in Vacuum Entanglement Gravity. theta(0) = pi/2 and the rel
+24990368,0,0,Relational Information Dynamics: A Parameter-Free Derivation of the Galactic Acceleration Floor from de Sitter Modular T
+24904470,0,0,Newtonian Gravity Confirmed at Low Accelerations with Gaia DR4 66-Month Wide Binaries
+24904711,39,0,Isolated Free-Floating Compact Objects Directly Weighed via Gaia DR4 66-Month Astrometric Microlensing
+24904827,58,0,"All-Sky Gaia DR4 Search for D6 Supernova Survivors and Hypervelocity Stars: Selection-Function Completeness, a -60 uas R"
+24991590,1912,0,"Two lifetimes for one neutron: 888.47 s registered for BL3, and twenty-nine anomalies of physics read with MM"
+24905321,6,0,"Unmined Zero-SPOC TESS QLP Exoplanets, Verified CTOIs, TOI-2180 c (9.74 sigma DR4), and 267 Strictly Novel Hidden Gaia D"
+24905696,0,0,"Twenty-One New Binary Asteroids, First Gaia DR4 Corroboration of (9150) Zavolokin, and a 5.9x YORP Spin-Barrier Proof fr"
+24905792,10,0,"Spectroscopically Certified 3D Dormant Black Holes and Triple-Modality Mass-Gap Candidates from Full-Sky Gaia DR4 RVS, G"
+24991718,345,0,171 cool stars with the light of a white dwarf and a path that bends: candidate white dwarf companions on orbits of year
+24906487,73,0,Results of the pre-registered Law A dilution calculation (mocks only).
+24906940,117526,0,Wide-binary candidate pair file for the round-3 and dilution analyses (Gaia DR4).
+24907015,0,0,Round 3 and the 250 to 800 pc shell: orientation results side by side.
+24907339,100,0,V2874 Cyg is a hierarchical triple: a 7.6 yr light-travel-time orbit that matches its Gaia DR4 astrometric orbit
+24907399,33,0,Multi-Sector TESS Photometric Confirmation and Characterization of Two Newly Released Gaia DR4 Eclipsing Systems
+24908240,0,0,The Galactic Acceleration Scale from de Sitter Horizon Thermodynamics: A Parameter-Free Derivation and the SPARC Test
+24910089,0,0,Siril Astrometry Catalogue extracted from Gaia DR4
+24991724,31,0,Gaia DR4 5861156055765390080: a black hole candidate of about eight solar masses orbiting an A star
+24911953,167057,0,"Bradley Continuum Wave Mechanics: Master Synthesis of Static-Space Field Equations, Astrophysical Benchmarks, and Ground"
+24991743,1,0,Gaia DR4 4783159804585078272: a candidate spinning magnetic white dwarf in an 89-minute binary
+24914100,521,0,"Unified Phase Dynamics of Feynman Path Contours: Emergent Gravitation, Relativistic Quantum Clocks, Non-Perturbative Gau"
+24914787,6729,0,The proper motion of M31 from Gaia DR4 blue supergiants: reproduction package
+24915923,1398,0,"Maximum compactness of static stars when the lapse is tied to the isotropic conformal factor, N = 2/ψ − 1"
+24991759,64,0,"The Physics of Shapes Across Forty-Four Orders of Magnitude: Probe-Dependent Sign Reversals, Two-Axis and Topological Mi"
+24917513,0,0,FSR 1716 lower-main-sequence mass functions and simulation catalogues
+24918028,1,0,Gaia DR4 3798169910636154368: a metal-poor K dwarf with a dark companion of about 1.35 solar masses
+24923266,555,0,"Eclipses of 413 Gaia DR4 binaries, found in TESS light curves"
+24923376,3,0,"Independent Confirmation, Characterization, and Statistical Validation of Transits of TOI-1117 c and the Inner Super-Ear"
+24923472,0,0,261.	Hypervelocity white dwarfs
+24924199,0,0,265. Gaia Data Release 4
+24924563,0,0,266. Reflections on the release of DR4
+24925294,0,0,Siril Spectrophotometric Catalog extracted from Gaia DR4 (uncompressed for random access)
+24928899,208,0,Gaia DR4 wide-binary velocity-distribution test on a 300-500 pc hold-out (OSF phrn9): pre-unblinding record and control-
+24387401,54016,0,SEAL_gaia: A pre-registered test of whether Gaia DR4 narrows the reading-dependence of wide-binary gravity inferences
+24930365,21,0,DR4Gaia_J1008+1944 and an Exact-int64 Multi-Survey Audit of Gaia DR4 Gravitational Lens Candidates (AS-007)
+24484755,1,0,Preregistration of Gaia DR4 wide-binary tests of two low-acceleration gravity predictions
+24930374,1013,0,"Adversarial 8-Year TESS, WCS Pixel, Gaia DR4 RVS, and GPU-SMC Bayesian Audit of Gaia DR4 Planetary Transit Candidates (A"
+24930379,5,0,Retrograde Spin-Pole Sign-Flip Bug in Gaia DR4 astrometric_satellite_phys_model and Size-Matched Characterization of 718
+24930385,236,0,"Day-4 Gaia DR4 Pipeline Traps: Confirmed Exoplanet DR3-to-DR4 source_id Re-Indexing, RUWE=NULL Silent Deletion, and a 60"
+24487578,87,0,"Does the galactic acceleration scale follow the cosmic age? A registered prediction, a0 ∝ 1/t, confronted with rotation "
+24930391,1359,0,"Two Systematic Uncertainty Traps in the Gaia DR4 vari_microlensing Catalog, 105 Rescaled Astrometric Deflections, and Tw"
+24502304,0,0,"The widest Gaia binaries are aligned with the Galactic plane, without the centre-ward alignment predicted by the MOND ex"
+24930397,0,0,"Structured Vacuum Field Theory: A Note on Dormant Growth at the Present Epoch Matthew Hunter, Claude (Anthropic) and Cha"
+24930406,197,0,Continued-Fraction Basic-Angle Spin Harmonics Across 8.39 Million Gaia DR4 vari_short_timescale Sources and a 100%-Pure 
+24505735,1,0,Reproduction archive: A Self-lensing White Dwarf 123 pc Away: TESS Pulses and Occultations in the Gaia Astrometric Binar
+24506629,4828,0,Pre-release predictions of Gaia DR4 astrometric signals from known outer companions to transiting giant planets: code an
+24930419,419,0,"The Gaia DR4 -59 uas Parallax Zero-Point Hypervelocity Trap, Complete 66-Month Re-Measurement of All 20 Milky Way Supern"
+24930421,3342,0,"The Gaia DR4 P = 0.2000 d Eclipsing-Binary Pipeline Wall, Two-Way Aliasing Proven by Eggleton Roche Physics, Direct Oute"
+24506863,0,0,The Galactic Whip: Bending-Wave Amplification in Tapering Discs as a Probe of the Milky Way Warp and of Where the Missin
+24510770,0,0,Preparing for Mira spectra in Gaia DR4: Improving the GSP-Spec pipeline in the cold giants domain
+24930447,1609,0,"All-Sky Gaia DR4 FGK Dipper Census and Forensic Variability Audit: The 28.4% `vari_summary` G-Only Artifact Trap, 433 Or"
+24930449,144,0,All-Sky Gaia DR4 `ap_chem` Heavy s-Process Audit and Barium/CH White-Dwarf Binary Census: The 11.16-Million Null-Raw Cal
+24930695,1321,0,"Five-Modality GPU Cross-Modal Surprisal on 98,000 Gaia DR4 Stars: Untheorized-Object Stress Testing, Five All-Sky Anomal"
+24512403,0,0,Chemical decoding the Galactic halo with large-scale surveys
+24517096,42549,0,"Gaia DR4 Wide Binaries: the Pre-Data Record of a Screened, Newtonian Prediction and Its Scoring Rule (Archive Note)"
+24518109,0,0,Testing the Gaia DR3 Walkaway Excess with Gaia DR4: A Preregistered Analysis
+24521154,0,0,The completion: a relativistic field theory carrying a_0 = kappa c sqrt(G rho_Lambda)
+24933877,82,0,Gaia DR4 wide-binary velocity-distribution test on a 300-500 pc hold-out (OSF phrn9): unblinded result (descriptive) and
+24941689,6,0,Multi-Sector TESS Photometric Vetting and Transit Modeling of Gaia DR4 Planet Candidate TIC 106734003 (Gaia-TROI-01147)
+24529327,650,0,Does the radial-acceleration scale depend on a galaxy's distance from us? SPARC tests and a registered prediction to tel
+24943936,21,0,"Frente C v8 — The scale flow: time, gravity, light and matter in a single field (book, edition 1.3; formulas verified in"
+24945203,20,0,"TESS Period-Alias Recovery, Transit Modeling, and Pixel-Level Vetting of Gaia DR4 Planet Candidates TIC 319294842 (Gaia-"
+24945590,1,0,TIC 388560514: a Gaia DR4 transiting giant-planet candidate recovered in TESS
+24541918,0,0,Pre-registration: orientation test of the external-field direction in wide binaries (Gaia DR4)
+24948565,1,0,Ein HLI-Puls am Periastron von Gaia BH1? Eine bedingte Vorhersage für 2027
+24950799,0,0,Gaia DR4 wide binaries: four preregistered MM models compared with a Newtonian baseline
+24951316,10377,0,"Gravity, Mass, and Electromagnetism: How Does Shape Act on the Field That One Measures?"
+24954351,2,0,A five-year disappearance of the red dwarf Gaia DR4 3005677354228593024
+24543332,0,0,Midplane Crossing Speeds of the Milky Way Phase Spiral: Gaia DR3 Benchmark and Pre-DR4 Comparison Methods
+24544812,28,0,"Wide binaries before Gaia DR4: pre-registered predictions P-WB-1, P-WB-2 and P-WB-3 of the Information–Crystal–Vortex Th"
+24955430,92,0,"All-Sky Gaia DR4 Changing-Look Active Galactic Nuclei, Synchronized 10-Year Mid-Infrared Dust Echoes, and the Host-Galax"
+24955433,88,0,"Audit of Gaia DR4 Three-Dimensional Multi-Planet Architectures: Thiele-Innes Transposition, False Retrograde Orbits, and"
+24955435,538,0,"All-Sky Gaia DR4 X-Ray Gravitationally Lensed Quasars, Dual Active Galactic Nuclei, and the 80.6% Exact-int64 Stellar-In"
+24548465,357,0,"How Fast Does the Milky Way Spin Far From Its Centre? A Prediction Sealed Before Gaia DR4, and How We Will Check It"
+24955444,2838,0,"Forensic Audit of Gaia DR4 Radial-Velocity-Constrained Single-Planet Orbits: Exact Index-Shift Pipeline Bug, Negative-Ma"
+24955446,154,0,"All-Sky Audit of Gaia DR4 Exoplanet Candidates, Live NASA TESS Transit Stress-Testing, and Twelve Verified Uncatalogued "
+24550671,606,0,"Super Information Theory (SIT) prediction registry, frozen 25 November 2026 before Gaia DR4"
+24955452,2377,0,"Direct-Mass Isolated Dark Compact Remnants in Gaia DR4 Microlensing: Complete 1,360-Event Four-Trap Audit, 66-Month Epoc"
+24955456,90,0,The Gaia DR4 Faint-RVS Solar-Apex False-Hypervelocity Trap (22/22 SDSS DR18 Spectroscopic Refutation) and Zero-Point-Res
+24955459,459,0,"66-Month Gaia DR4 EpochPhotometry and ZTF DR23 Discovery of a 5.1-Mag, 238-Day Achromatic Giant-Disk Occultation (DR4 41"
+24955463,283,0,"All-Sky Gaia DR4 Double-Lined Spectroscopic Binary Extremes, Kozai-Pumped Eccentric Triples, Exact 3D Dynamical Masses, "
+24554643,27,0,"Candidate variable stars from public TESS and ZTF data, and a corrected list of Gaia DR3 binaries with massive unseen co"
+24557744,0,0,Rapport de Prospection Exoplanétaire de l'étoile 63 Ceti (HD 13468 / HR 639)
+24955472,379,0,"Synchronized 66-Month Gaia DR4 EpochPhotometry, 10-Year NEOWISE-R Dust Echoes, and ZTF DR23 Discovery of Twenty Non-Mill"
+24955476,203,0,"Triple-Survey Discovery of a 54.69-Minute Ultra-Massive Magnetic White-Dwarf Merger Remnant (PB 6365), a 2.84-Hour CV-Ga"
+24558572,0,0,Rapport de Prospection Exoplanétaire de l'étoile V1233 Tauri (HD 27989 / HIP 20686)
+24563307,25,0,"Does the rule of three readings match the Z₆ charge condition of the Standard Model? A chiral generation on a boundary, "
+24955488,110,0,"All-Sky Audit of Gaia DR4 Planetary Transits and Bright Radial-Velocity Trends: The Sparse-Sampling Period-Alias Trap, T"
+24956918,76,0,23 candidate wide co-moving systems with a cool white dwarf or an L0 dwarf in Gaia DR4: a dated list
+24957829,1,0,Gaia DR4 1850894135919411840: a neutron star candidate in a 4.7-year orbit around a Sun-like star
+24957850,1,0,A white dwarf companion to the K dwarf EPIC 219592407 in the 2.7 Gyr old open cluster Ruprecht 147
+24958265,24,0,"A Smooth, Convex Screen for the Relativistic a0 Law Fails at Well-Posedness: a Graded Negative Result"
+24958389,211,0,"TIC 65344135.01: a 36.88-day transiting sub-Saturn candidate in public TESS data (analysis, ephemeris and follow-up pack"
+24569982,0,0,Planck in the mirror: MM's reading of why the Higgs is seventeen orders of magnitude lighter than the Planck mass — with
+24959067,217,0,TIC 165501544: a 132-day transiting planet candidate in TESS data (JTEL)
+24959583,3,0,"Two Bright, Non-Eclipsing Hierarchical Triple-Star Dark-Companion Candidates in Gaia DR4"
+24960820,3,0,Full-Sky Unsupervised Outlier Discovery in Gaia DR4: A Bright (G=7.00) 588-Sigma Mass-Gap Candidate and Nearby High-Ecce
+24573927,0,0,Deterministic Morphological Forecasts for Galactic Stellar Streams: A Universal Hydrodynamic Limit Signature for Upcomin
+24961477,2,0,Sealed predictions for a search for long-period transiting planet candidates in TESS data: SHA-256 fingerprints (version
+24961708,21,0,Four Zero-Infrared-Excess 3D AstroSpectroSB1 Dormant Black-Hole Candidates in Gaia DR4 (Including Supplementary nss_mass
+24961748,208,0,"Two precision numbers with the 2026 data: the W mass, compatible with three readings of MM one at a time, and primordial"
+24577325,0,0,Cross-Scale Parameter-Free Quantitative Predictions and Falsifiable Criteria for Precision Experiments and Astrophysical
+24962410,2,0,"Two Isolated, Photometrically Quiet Solar-Mass Stars Hosting 3D-Orbit Mass-Gap Dark Companions (2.6-2.9 Msun) in Gaia DR"
+24962853,643,0,Testing Weak-Field Gravity with Gaia DR4 Wide Binaries: Six-Model Orbit Inference and a DR3-to-DR4 Multiplicity Audit
+24962910,2,0,Two Naked-Eye Constellation Stars (pi Sculptoris at 68 pc and 36 Librae at 137 pc) Hosting 3D AstroSpectroSB1 Dark Neutr
+24580742,0,0,HOV-F: four predictions deposited before the data (28 October 2026)
+24964203,14,0,HR 6266 (HD 152293): A Previously Unrecognized Naked-Eye (V = 5.84) Binary Hosting a 2.94 Msun Mass-Gap Dark Companion C
+24964774,6,0,"HST Quasar-Pair Imaging, Two-Body QUMOND Benchmarks, and Gaia DR4 Microlensing Sensitivity Analyses: Reproducible v3 Res"
+24966405,0,0,"Unified 3D Vacuum-Capacity Wave Gravitation and Continuum Framework (VCWG v2.5): Alternative Mathematical Perspective, C"
+24966911,22387,0,"New eclipsing binaries from Gaia DR4 epoch photometry, validated with ZTF and TESS: tables, validation files and code"
+24593472,0,0,"Теория ∇Φ: геометрия градиента плотности,регулярное ядро и космологический отскок"
+24968947,0,0,"The Exponentially Expanding 5D (EE5D) Cosmic Model: A Five-Dimensional Time-Warped Framework Tested Across Supernova, CM"
+24969301,69,0,Gaia DR4 epoch radial velocities at TESS ephemerides: 26 TOI planet candidates with stellar or substellar-mass RV compan
+24969307,345,0,Neutrino Mass-Splitting Ratio and Absolute Spectrum from a Torsional Disclination of a Cosserat Medium
+24603708,0,0,"The Wide Binary Test: A Pre-Registered Prediction of the Multi-Scale Structure Framework, with Addenda: A Fourth Discrim"
+24969501,900,0,Discovery and Statistical Validation of Two Transiting Planets in TESS Multi-Planet Systems: TOI-5493 c and TOI-4185 c
+24604034,0,0,"Multi-Scale Dynamical and Gravitational Predictions Ahead of Gaia DR4: Defect-Codimension Scaling in Dwarf Spheroidals, "
+24970643,131,0,Uniform Multi-Release Gaia DR4 x DR3 x DR2 Uncataloged Hidden-Companion Catalog (131 Post-DR4 Candidates and 866 Prospec
+24970729,0,0,"Theory of Emerged Evolution (TEE) v160: Predictions, Theory, Mathematics and Reproducibility Record"
+24971178,4,0,Oracle
+24972171,759,0,Eclipse-timing confirmation of Gaia DR4 astrometric orbits II (addendum): 1 more eclipsing binary in a hierarchical trip
+24863666,0,0,The Question Is γ: what Gaia DR4 wide binaries can and cannot yet say
+24978034,0,0,Updates on GSP-Spec for Gaia DR4
+24978461,0,0,All The Stars: Transferring SDSS-V Stellar Parameters and Chemical Abundances to Gaia DR4 XP Spectra
+24978505,0,0,Gaia DR4: Gaia unveils two-billion-star map of our galaxy and beyond
+24979294,0,0,Gaia DR4 from the Clouds to M31 and M33
+24979464,1,0,Gaia DR4 6068009304224118272: a hot subdwarf candidate filling its Roche lobe in a 36.4-minute orbit
+24979644,2271,0,Wayfinding: Stellar Streams Discovered with Gaia DR4 and DELVE DR3
+24979928,669,0,Result of a pre-registered wide-binary gravity test with Gaia DR4: no excess over Newtonian gravity in the test zone (fo
+24980602,11,0,TOI-1438 (TIC 229650439.03): Discovery and Statistical Validation of an Inner 2.46-Day Sub-Earth in a Multi-Planet Syste
+24604374,0,0,Predicción congelada: las estrellas vecinas que giran hacia el mismo lado se quedan juntas según el modelo Universo-célu
+24626352,0,0,Объединение четырёх взаимодействий и решениепроблемы гравитациив теории градиента плотности ∇Φ
+24626812,0,0,Балерины и один закон дрейфа.Феноменологический закон остаточныхрелятивистских дрейфови ансамблевая опора планетной сист
+24981783,15,0,"Fourteen Dark Compact-Object Candidates Outside the Gaia DR4 Black-Hole Table, Including Three Naked-Eye Stars and Three"
+24982014,9,0,Four Isolated Free-Floating Dark Compact Objects (0.92-2.07 Msun) Weighed Directly by Gaia DR4 Astrometric Microlensing
+24982789,29,0,"Gaia DR4 Wide Binaries: Two Readings, One Pair List. A Frozen, Pre-registered Estimator Run on an Independent Published "
+24984021,47,0,"Forty slowly rotating magnetic star candidates from Gaia DR4, found by their opposite blue and red variations"
+24984098,1,0,Gaia DR4 5407178970272441856: a hot subdwarf candidate that pulsates every 8.29 minutes
+24984256,2,0,OGLE GD1377.20.00269 (Gaia DR4 5353945878618820480): a hot subdwarf candidate filling its Roche lobe in a 97.8-minute or
+24984299,1,0,Gaia DR4 5858922535341463808: a tidally stretched hot star with an unseen companion in a 2.17-hour orbit
+24984431,0,0,"Настоящий документ фиксирует результат независимой эмпирической проверки теории, описывающей избыток энергии замкнутой с"
+24627479,0,0,"Conceptual Synthesis, Mathematical Audit, and Conclusion of the PRIMEX-30 / R30 Program (2026) / Synthèse Conceptuelle, "
+24636480,0,0,"Gaia DR4 wide-binary gravity test: control sources, permitted fields and separation of calibration systems from targets"
+24986250,1,0,The Astrometric Orbit of T CrB from Gaia DR4: Code and Derived Data
+24987204,1,0,Reproduction archive: A Self-lensing Binary with a 1.0 Msun White Dwarf Candidate in a 21.7 Day Orbit from Gaia DR4 and 
+24987285,1,0,EC 22081−1916: a fast-rotating hot subdwarf with a cool companion and a 979-day Gaia orbit
+24988002,1,0,Gaia DR4 epoch radial velocities at TESS ephemerides (addendum II): TOI-7891.01 has a companion at or above the hydrogen
+24988066,0,0,RID Programme: Pre-Committed Falsification Conditions (Version-Locked Record)
+23489011,112,0,Figures and tables related to the Gaia DR4 Nearest Stars Dynamics catalogue
+24992255,33,0,"Seven candidate pairs of white dwarfs several astronomical units apart, among 30 white dwarfs and hot subdwarfs with ben"
+24636644,1945,0,dr4cast: a pre-registered forecast of Gaia DR4 substellar companions
+24992502,69,0,TOI-802 (HD 47252): Joint Validation of Two Sub-Earth Planets Around a Priority HWO Star
+24992954,16,0,TOI-1846 c and TOI-220.02: Discovery and Statistical Validation of Two Inner Sub-Earths in Continuous-Viewing-Zone Multi
+24993245,123,0,TOI-2291: Discovery and Joint Validation of an Inner Earth-Sized Planet and Outer Warm Sub-Neptune
+24993249,155,0,TOI-1082: Joint Validation of a 16.35-Day Sub-Neptune and an 11.48-Hour Ultra-Short-Period Planet
+24993851,2212,0,"The Minimal Single-Vector Master Action of Tau Core: 4D Covariant Tidal Screening, Conformal-CMC Cuscuton Structure, Qua"
+24995120,3418,0,Close stellar encounters with the Sun in Gaia DR4: tables and code
+24998227,0,0,The number 1 in front of the mirror: Mathematical Materiality from the nexus to the cosmos
+24999808,798,0,"Time dilation from counting events without pre-assigned places, and the Feynman checkerboard up to a moving atomic clock"
+25002120,3,0,Dynamical Masses of Three Pulsars with Massive Companions from Gaia DR4 Epoch Astrometry
+24638449,0,0,Wide binaries in Gaia DR4: a prediction of the minimum-jump law made before the data
+25004049,2375,0,Gaia DR4 excludes the inner brown dwarf claimed around V470 Cam
+24641587,3798,0,Every Way It Can Land: an Outcome-Complete Pre-Registration for Gaia DR4 Wide Binaries and the Milky Way
+24390327,0,0,"Double-Fibonacci and Parafermion Topological Superfluid Dynamics: Gyroscopic Holonomy, Galactic Rotation Curves, Disk Wa"
+24387977,485,0,sblunt/orbitize: 4.0.0!
+24406502,12,0,Supplément Expérimental (Post-V6) : Tests de Falsifiabilité du Modèle R30 sur CERN Open Data (CMS) et ESA Gaia DR3 — Déc
+24413749,1,0,"Matter inside mathematics, mathematics inside logic. Is quantum cognition a border of reality rather than of the brain?"
+24414170,0,0,"Pre-registration: the Gaia DR4 wide-binary test of gravity (frozen protocol, code hashes and data manifest)"
+24416476,1,0,Code and paper for: The dark companion of J0008+0128 need not be a supermassive neutron star
+24419907,75,0,Topological 6D Identification of 13 Hierarchical Triple Systems (39 Stars) and 579 Isolated Wide Binaries in ESA Gaia DR
+24429301,63,0,"From Gaia DR3 Wide Binaries to a Universe Without Dark Matter or Dark Energy: Complete Mathematical, Covariant, and Obse"
+24432611,0,0,Forecasting the 2027 Eruption Epoch and Diagnosing the Pre-Eruption Dip  of the Symbiotic Recurrent Nova T Coronae Borea
+24437325,63,0,"GAIA This consolidated monograph (Version 2.0, 26 FAIR-compliant files) presents the complete observational, mathematica"
+24438489,0,0,"Retiring a Universal Galactic Halo Cutoff: A KiDS-1000 Audit, Exact Sedenion Parity Theorems, and a Dual-Channel QUMOND "
+24444026,7304,0,"A time seen from another time: galaxy clusters read with their own rhythm, and the time of the nexus in galaxies"
+24446360,0,0,Every statement I have withdrawn: errata for the Mathematical Materiality series
+24461519,0,0,The wide-binary limit of the Nomadic Principle
+24465061,0,0,"Five structural mysteries, six open problems, one framework: MM and eight rival theories under Occam's razor"
+24466134,0,0,Emergent-scalar-field gravity as a radial acceleration relation: tests from the Solar System to Gaia DR4
+24974694,6,0,Gaia DR4 epoch radial velocities at TESS ephemerides (addendum): 6 further TOI planet candidates with RV signals at the 
